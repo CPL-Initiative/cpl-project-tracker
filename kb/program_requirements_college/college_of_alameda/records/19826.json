@@ -1,0 +1,353 @@
+{
+ "college": "College of Alameda",
+ "control_number": "19826",
+ "shape": "certificate",
+ "title": "CIS: Computer Information Systems",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47469",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 17,
+   "codes": [
+    "CIS1",
+    "CIS110",
+    "CIS201",
+    "CIS226A",
+    "CIS226B",
+    "CIS23",
+    "CIS234A",
+    "CIS234B",
+    "CIS234D",
+    "CIS234E",
+    "CIS239",
+    "CIS25A",
+    "CIS40",
+    "CIS42",
+    "CIS5",
+    "CIS6",
+    "CIS70"
+   ],
+   "flagged": [
+    "CIS1",
+    "CIS110",
+    "CIS201",
+    "CIS226A",
+    "CIS226B",
+    "CIS23",
+    "CIS234A",
+    "CIS234B",
+    "CIS234D",
+    "CIS234E",
+    "CIS239",
+    "CIS25A",
+    "CIS40",
+    "CIS42",
+    "CIS5",
+    "CIS6",
+    "CIS70"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    13.0,
+    18.0
+   ],
+   "stated": [
+    21.0,
+    23.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 13.0-18.0; the catalog states 21.0-23.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 5,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Computer Information Systems - Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 21,
+    "max": 23
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Develop an understanding of the problems and issues confronting individuals and society in general in the use of computers",
+    "Analyze problems and design solutions using the program life cycle concept, HIPO charts, and program logic flowcharts",
+    "Use and write simple Pseudo code",
+    "Create presentation-quality charts of several types"
+   ],
+   "careers": [
+    "hardware",
+    "software",
+    "networking",
+    "data science",
+    "entry level business positions requiring the use of computer applications"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Degree Major/Certificate Requirements: CIS 001",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Degree Major/Certificate Requirements",
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "CIS 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Degree Major/Certificate Requirements: CIS 005",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Degree Major/Certificate Requirements",
+    "stated": {
+     "min": 5,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "CIS 005",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Degree Major/Certificate Requirements: CIS 040 and CIS 042",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Degree Major/Certificate Requirements",
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "CIS 040",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 042",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select a minimum of 9-10 units from the following",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 10
+    },
+    "courses": [
+     {
+      "code": "CIS 006",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 023",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 025A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 070",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 201",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 226A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 226B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 234A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 234B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 234D",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 234E",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 239",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The state's title is 'CIS: Computer Information Systems'. The entry prints the program as 'Computer Information Systems - Certificate of Achievement'.",
+   "The state lists no course for this program.",
+   "The first list prints 4.00- 8.00 units and its choices as 'CIS 001 OR CIS 005 OR' the pair 'CIS 040 AND CIS 042' (8.00), so each choice is an option here. The total the entry prints, 21 - 23 units, adds up only when the pair is taken with CIS 001 or CIS 005, as the degree of the same name asks.",
+   "The figure of the second list is in its name, 'Select a minimum of 9-10 units from the following'; the figure beside it is 0.00."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_16",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47469",
+  "retrieved": "2026-12-29 16:28-16:33 PT",
+  "match_confidence": 75,
+  "match_why": "a close title, 'Computer Information Systems - Certificate of Achievement', and the same award (Certificate of Achievement); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "no_state_course_list",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-16-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52639257898, 52642965300, 52646024547, 52646854765",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "c859d715b58175df17dfbe1c53072263f036cf89c97e10015f34d8f8b2cac7e8",
+  "parser_notes": [
+   "4 lists, 17 course rows, entry 47469"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

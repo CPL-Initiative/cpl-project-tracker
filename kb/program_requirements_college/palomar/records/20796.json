@@ -1,0 +1,517 @@
+{
+ "college": "Palomar College",
+ "control_number": "20796",
+ "shape": "degree",
+ "title": "Associate in Science in Nursing",
+ "award": "A.S. Degree",
+ "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/32951",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 24,
+   "listed": 26,
+   "share": 0.923,
+   "missing": [
+    "COMMC1004",
+    "SOCIC1000"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 7,
+   "codes": [
+    "BIOL210",
+    "BIOL211",
+    "BIOL212",
+    "COMMC1000",
+    "SOC125",
+    "SOC145",
+    "SOCIC100"
+   ],
+   "flagged": [
+    "BIOL210",
+    "BIOL211",
+    "BIOL212",
+    "COMMC1000",
+    "SOC125",
+    "SOC145",
+    "SOCIC100"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    67.5,
+    67.5
+   ],
+   "stated": [
+    66.5,
+    67.5
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 67.5-67.5; the catalog states 66.5-67.5"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 9,
+   "courses": 0,
+   "count": 9,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 2,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Nursing - A.S. Degree Major (18 units or more)",
+   "measure": "units",
+   "total_units": {
+    "min": 66.5,
+    "max": 67.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Competently coordinate and administer nursing care for diverse patients, families, groups and populations with complex needs, across the lifespan and in a variety of settings.",
+    "Communicate therapeutically with patients, support persons, and members of the interdisciplinary team, including verbal, nonverbal, and written methods.",
+    "Advocate for positive individual and organizational outcomes with the interdisciplinary healthcare team through a shared purpose and workload.",
+    "Perform nursing care that minimizes risk of harm to patients, self and others in healthcare through both system effectiveness and individual performance.",
+    "Assimilate professional identity into nursing care by maintaining responsibility and accountability for nursing practice, adhering to legal and ethical standards, and exhibiting a spirit of inquiry.",
+    "Manage and coordinate care for patients and families accross the lifespan utilizing effective prioritization, delegation, and leadership skills.",
+    "Develop, implement, and evaluate an individualized teachingplan for patients, families, and care givers and members fo the healthcare team incorporating teaching and learning principles.",
+    "Formulate appropriate clinical judgments, as part of the nursing process, through the ongoing practice of noticing, interpreting, and responding to dynamic patients with complex needs.",
+    "Demonstrate competence in using electronic based resources to inform evidenced-based learning, clinical decision making, and promote safe clinical practice"
+   ],
+   "careers": [
+    "staff nurse",
+    "registered nurse"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Science Competency",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 10,
+     "max": 15
+    },
+    "courses": [
+     {
+      "code": "BIOL 210",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 211",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 212",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "English Composition",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "ENGL C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1000E",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESL 110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "HUM Any approved GE Area C course",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": []
+   },
+   {
+    "name": "PSYC C1000, 105, 110, 115, 120, 125, or 130",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "PSYC C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 105",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 115",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 120",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 125",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 130",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "SOCI C100, 105, 110, 125, 130, 135 or 145",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "SOCI C100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 105",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 125",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 130",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 135",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 145",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "COMM C1000, SPCH 105, SPCH 120 or COMM C",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "COMM C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPCH 105",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPCH 120",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "AS in Nursing Pathway: Semester I",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 10,
+     "max": 10
+    },
+    "courses": [
+     {
+      "code": "NURS 117-MS",
+      "units": 10,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "AS in Nursing Pathway: Semester II",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "NURS 118-OB",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURS 118-BH",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURS 118-P",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "AS in Nursing Pathway: Semester III",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "NURS 217-G",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURS 217-S",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURS 217-M",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "AS in Nursing Pathway: Semester IV",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 8.5,
+     "max": 8.5
+    },
+    "courses": [
+     {
+      "code": "NURS 218-MS",
+      "units": 8.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "COMM C1004",
+    "why": "printed 'COMM C', with no number"
+   },
+   {
+    "code": "SOCIC1000",
+    "why": "printed 'SOCI C100'"
+   }
+  ],
+  "notes": [
+   "The entry prints its ranges with the greater figure first: 'Total : 67.5- 66.5', the science courses '15.0- 10.0' and BIOL 212 '5.0- 0.0'. The totals here hold the same two figures, and BIOL 212 holds 5 units.",
+   "Math Competency is printed with 0.0- 4.0 units and no course of its own: 'Completion of intermediate algebra or the equivalent, or eligibility or completion of PSYC/SOC 205, BUS 204, or any course between MATH 100 and 245 (excluding MATH 197) based on multiple measures.' It is not a list here.",
+   "The entry also prints an 'LVN-RN Pathway' of 26.5 units for a student who holds a valid, active LVN license: the same courses from the second semester on. The total counts the whole pathway of 36.5 units, so it is not a list of its own here.",
+   "'HUM Any approved GE Area C course' names no course.",
+   "After its first course the sociology line prints numbers alone: 'SOCI C100, 105, 110, 125, 130, 135 or 145'. They stand here under SOC, as the state lists them and as the catalog's Cal-GETC page prints them (SOC 110, SOC 130).",
+   "Of the science courses the catalog's addendum says, for another program: 'BIOL 210, BIOL 211, and BIOL 212 are each 5 units.' (October 20, 2026)",
+   "The entry prints 'SOCI C100' and, at the end of the next line, 'COMM C' with no number. The A.A. degree's entry prints SOCI C1000 and COMM C1004 in the same places."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_16",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/32951",
+  "retrieved": "2026-12-29 16:08-16:22 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.S.); 28 of the 30 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-16-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52639257898, 52642965300, 52646024547, 52646854765",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "893bda136f0f8bc52277d0138e0f7283c716332f1780916df9f4eae49c1a2031",
+  "parser_notes": [
+   "10 lists, 31 course rows, entry 32951"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (30 listed)"
+ }
+}

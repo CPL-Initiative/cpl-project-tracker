@@ -1,0 +1,305 @@
+{
+ "college": "Palomar College",
+ "control_number": "22549",
+ "shape": "certificate",
+ "title": "Water Technology Education",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33049",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 15,
+   "codes": [
+    "CE100",
+    "WTE102",
+    "WTE149",
+    "WTE152",
+    "WTE154",
+    "WTE156",
+    "WTE158",
+    "WTE160",
+    "WTE162",
+    "WTE164",
+    "WTE166",
+    "WTE197",
+    "WTE272",
+    "WTE274",
+    "WTE51"
+   ],
+   "flagged": [
+    "CE100",
+    "WTE102",
+    "WTE149",
+    "WTE152",
+    "WTE154",
+    "WTE156",
+    "WTE158",
+    "WTE160",
+    "WTE162",
+    "WTE164",
+    "WTE166",
+    "WTE197",
+    "WTE272",
+    "WTE274",
+    "WTE51"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    30.0,
+    30.0
+   ],
+   "stated": [
+    30.0,
+    30.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Water Technology Education - A.S. Degree Major/Cert. Achievement (18 units or more)",
+   "measure": "units",
+   "total_units": {
+    "min": 30,
+    "max": 30
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Analyze data, troubleshoot a problem, and apply a solution to a water/wastewater related issue.",
+    "Perform calculations based on operational data with a myriad of variables in order to perform duties as a water or wastewater operator.",
+    "Effectively communicate both in writing and verbally how to operate water/wastewater systems and resolve common problems in a safe manner.",
+    "Describe, interpret, and apply federal, state, and local regulations for water and wastewater systems.",
+    "Develop a working knowledge of industry equipment and nomenclature that can be used when describing, analyzing, and designing water/wastewater systems.",
+    "Inspect, evaluate, and operate wastewater collection systems and wastewater treatment plants.",
+    "Inspect, evaluate, and operate water distribution systems and water treatment plants."
+   ],
+   "careers": [
+    "water and wastewater field"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Water Technology Program Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 21,
+     "max": 21
+    },
+    "courses": [
+     {
+      "code": "WTE 149",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 152",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 154",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 156",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 160",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 164",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 166",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Water Technology Electives (Select 9 units)",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "WTE 51",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 158",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 162",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 197",
+      "units": 0.5,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 272",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WTE 274",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CE 100",
+      "units": 3,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "One entry prints the certificate and the A.S. degree (08937), with one list, one total and one set of outcomes.",
+   "The state lists no course for this program.",
+   "CE 100 carries the mark *: 'Cooperative education must be related to this major.'"
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_16",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33049",
+  "retrieved": "2026-12-29 16:08-16:22 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-16-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52639257898, 52642965300, 52646024547, 52646854765",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "cc181a9cbcc7b0001e73746bf9aba8829804e270b2db386b9ebb7cb6d7f0a778",
+  "parser_notes": [
+   "2 lists, 15 course rows, entry 33049"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

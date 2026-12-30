@@ -1,0 +1,2433 @@
+{
+ "round": "catalog-check-s880r-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of San Diego City College (14), College of Alameda (14), Los Angeles Trade Technical College (12) and Palomar College (11) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "San Diego City College prints its Cal-GETC certificate with 34 units and seven outcomes. The three colleges of its district share one pattern of courses, and the record holds the ones the pattern marks as approved at City College. College of Alameda prints twelve of its fourteen programs, five of them under a title that differs from the state's. Three of those five print no outcomes. Its degree in apparel design prints its sixteen courses under their former numbers, and the entry of a noncredit certificate in English for speakers of other languages prints the courses of the credit one. Los Angeles Trade-Technical College has no record in this batch: its catalog names one of the twelve programs, Transportation Workforce Readiness (45459), in its table alone. Palomar College prints seven of its eleven programs. Its automotive programs carry new names: three stand in the catalog where the state lists six. Its general education certificate for the California State University gave way to Cal-GETC, whose certificate now holds a record.",
+ "colleges": {
+  "San Diego City College": {
+   "slug": "san_diego_city",
+   "programs": 14,
+   "catalog": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15604/15605",
+   "index_read": "the 2026-2027 online catalog's list of 229 programs, each with its number; its addendum, whose newest entry is of October 8, 2026; the entry of the Cal-GETC certificate and the six areas of the pattern it names; and the entries nearest to these programs"
+  },
+  "College of Alameda": {
+   "slug": "college_of_alameda",
+   "programs": 14,
+   "catalog": "https://coa.curriqunet.com/catalog/iq/47221",
+   "index_read": "the 2026-2027 online catalog's lists of 93 programs, one list for each of 33 departments; its table of degrees and certificates; the entries of the programs it prints; and its supplement, which holds no text"
+  },
+  "Los Angeles Trade Technical College": {
+   "slug": "los_angeles_trade_technical",
+   "programs": 12,
+   "catalog": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf",
+   "index_read": "the catalog's table of its 199 degrees and certificates with the state's number beside each (PDF pp.70-71), its program sections (PDF pp.75-237), its general education patterns (PDF pp.54-67), its course descriptions and its index (PDF pp.370-373), in one PDF of 376 pages. The reader left out 38 pages that hold an address or a list of staff; by the table and the index they are the front matter, the opening pages of the pathways and the lists of faculty. The college's page of catalogs links one file for 2026-2027 and no addendum"
+  },
+  "Palomar College": {
+   "slug": "palomar",
+   "programs": 11,
+   "catalog": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138",
+   "index_read": "the 2026-2027 online catalog's list of 217 credit programs, each with its number; its addendum, whose newest entry is of December 4, 2026; the entries of the programs it prints; and its pages on transfer"
+  }
+ },
+ "reads": [
+  {
+   "run": "52639257898",
+   "plan": "kb/college_reads/san_diego_city_missing_programs_s880.json",
+   "college": "San Diego City College",
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "sha256": "833d0f7f10f7611f",
+   "pages": 16,
+   "how": "16 pages: the catalogs the site lists, the 2026-2027 catalog's sections, its list of 229 programs, its addendum, areas 1 to 5 of the Cal-GETC pattern, and the entries nearest to these programs, three of them programs whose records hold no outcomes."
+  },
+  {
+   "run": "52642965300",
+   "plan": "kb/college_reads/san_diego_city_missing_programs_s880_2.json",
+   "college": "San Diego City College",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15605/15979",
+   "sha256": "a1c7015ef48e0da2",
+   "pages": 4,
+   "how": "4 pages: the entry of the Cal-GETC certificate, the numbers of the six areas, Area 6, and the page that offers the catalog as a download."
+  },
+  {
+   "run": "52639257898",
+   "plan": "kb/college_reads/college_of_alameda_missing_programs_s880.json",
+   "college": "College of Alameda",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47376",
+   "sha256": "35400852fe16e151",
+   "pages": 56,
+   "how": "56 pages: the catalogs the site lists, the 2026-2027 catalog's sections, the first level of its departments, and the entries nearest to these programs, one of them a program whose record holds no outcomes."
+  },
+  {
+   "run": "52642965300",
+   "plan": "kb/college_reads/college_of_alameda_missing_programs_s880_2.json",
+   "college": "College of Alameda",
+   "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+   "sha256": "fc6a5277509ade0e",
+   "pages": 42,
+   "how": "42 pages: the list of departments, the list of programs of each department that has one, the page that holds the table of degrees and certificates, the degree requirements, the supplement and the download page."
+  },
+  {
+   "run": "52646024547",
+   "plan": "kb/college_reads/college_of_alameda_missing_programs_s880_3.json",
+   "college": "College of Alameda",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47359/47228",
+   "sha256": "bc725a1ff7d15473",
+   "pages": 14,
+   "how": "14 pages: the entries of the programs the lists print, the numbers of the pages on transfer, and two pages nearest to a program they do not name."
+  },
+  {
+   "run": "52639257898",
+   "plan": "kb/college_reads/los_angeles_trade_technical_missing_programs_s880.json",
+   "college": "Los Angeles Trade Technical College",
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf",
+   "sha256": "acb704444f52f455",
+   "pages": 338,
+   "how": "The 2026-2027 catalog's PDF, every page but the 38 that hold an address or a list of staff, and the college's page of catalogs (https://www.lattc.edu/academic-resources/catalog)."
+  },
+  {
+   "run": "52642965300",
+   "plan": "kb/college_reads/los_angeles_trade_technical_missing_programs_s880_2.json",
+   "college": "Los Angeles Trade Technical College",
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf",
+   "sha256": "acb704444f52f455",
+   "pages": 1,
+   "how": "One line of the same PDF, all 376 pages searched: the first that names one of these programs, or a course of Transportation Workforce Readiness, is a course on PDF p.351, so no page the first read left out before it names one."
+  },
+  {
+   "run": "52639257898",
+   "plan": "kb/college_reads/palomar_missing_programs_s880.json",
+   "college": "Palomar College",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33523/33523/33523",
+   "sha256": "69c5c94f93ef9d48",
+   "pages": 5,
+   "how": "5 pages: the catalogs the site lists, the 2026-2027 catalog's sections, the first level of its programs, and the automotive degree nearest to these programs."
+  },
+  {
+   "run": "52642965300",
+   "plan": "kb/college_reads/palomar_missing_programs_s880_2.json",
+   "college": "Palomar College",
+   "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+   "sha256": "c1de292636888259",
+   "pages": 13,
+   "how": "13 pages: the list of 217 credit programs, the entries of the programs it prints, the addendum, and two programs whose records hold no outcomes."
+  },
+  {
+   "run": "52646024547",
+   "plan": "kb/college_reads/palomar_missing_programs_s880_3.json",
+   "college": "Palomar College",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/32565/32565/32565",
+   "sha256": "b3d2ff1adf63480f",
+   "pages": 2,
+   "how": "2 pages: the page on transfer and the numbers of its parts."
+  },
+  {
+   "run": "52646854765",
+   "plan": "kb/college_reads/palomar_missing_programs_s880_4.json",
+   "college": "Palomar College",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/32565/33383/32547",
+   "sha256": "d1fc8f3c78913c40",
+   "pages": 2,
+   "how": "2 pages: the Cal-GETC requirements with the courses of each area, and the page on the California State University."
+  }
+ ],
+ "totals": {
+  "programs": 51,
+  "answers": {
+   "a": 20,
+   "b": 3,
+   "c": 28
+  },
+  "verdicts": {
+   "CLOSE": 8,
+   "EXACT": 12,
+   "NOT LISTED": 29,
+   "RETIRED": 2
+  },
+  "letters": {
+   "D": 29,
+   "R": 8,
+   "none": 14
+  },
+  "records_filed": 20,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "San Diego City College": {
+    "programs": 14,
+    "answers": {
+     "a": 1,
+     "b": 1,
+     "c": 12
+    },
+    "verdicts": {
+     "EXACT": 1,
+     "NOT LISTED": 13
+    },
+    "letters": {
+     "D": 13,
+     "none": 1
+    },
+    "records_filed": 1,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "College of Alameda": {
+    "programs": 14,
+    "answers": {
+     "a": 12,
+     "c": 2
+    },
+    "verdicts": {
+     "CLOSE": 5,
+     "EXACT": 7,
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2,
+     "R": 5,
+     "none": 7
+    },
+    "records_filed": 12,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Los Angeles Trade Technical College": {
+    "programs": 12,
+    "answers": {
+     "c": 12
+    },
+    "verdicts": {
+     "NOT LISTED": 11,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 11,
+     "none": 1
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Palomar College": {
+    "programs": 11,
+    "answers": {
+     "a": 7,
+     "b": 2,
+     "c": 2
+    },
+    "verdicts": {
+     "CLOSE": 3,
+     "EXACT": 4,
+     "NOT LISTED": 3,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 3,
+     "R": 3,
+     "none": 5
+    },
+    "records_filed": 7,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "05232",
+   "title": "Labor Studies",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15806",
+     "status": 200,
+     "sha256": "605add3f25835993"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'Labor Studies' as an A.S. degree. It prints the title once, 'Labor Studies - Certificate of Achievement', which is 22326 and holds its own record. The state lists no course for this one to compare. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "printed_under": [
+    {
+     "cn": "22326",
+     "title": "Labor Studies",
+     "award": "Certificate of Achievement",
+     "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15806"
+    }
+   ]
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "05241",
+   "title": "Air Conditioning Refrigeration &Environmental Control Techn",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'Air Conditioning Refrigeration &Environmental Control Techn'. The words 'Air Conditioning Refrigeration' print together on none of the 20 pages read. Its programs in the field are the 7 entries of the name HVAC/R, two of them A.S. degrees, 'HVAC/R Systems Design and Control' (37617) and 'HVAC/R Service and Direct Digital Control' (37619), each with its own record. The state lists no course for this one to compare. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "37617",
+    "title": "HVAC/R Systems Design and Control",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15693"
+   }
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "05295",
+   "title": "Liberal Arts",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'Liberal Arts'. It names six A.A. degrees whose names start 'Liberal Arts and Sciences:', one for each specialization, and each has a number and a record of its own (18099, 18100, 18101, 18102, 18103, 18107). The state lists no course for this one to compare. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "09443",
+   "title": "Applied Biology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'Applied Biology'. The words 'Applied Biology' print together on none of the 20 pages read. Its biology programs are 'Biology - Associate in Science for Transfer Degree' (33825) and 'General Biology Track - Associate of Science Degree' (05223), each with its own record. The state lists no course for this one to compare. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "05223",
+    "title": "General Biology Track",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15671"
+   }
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "15405",
+   "title": "Communications Technician Apprenticeship",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'Communications Technician Apprenticeship'. The words 'Communications Technician' print together on none of the 20 pages read. Its 12 apprenticeship entries are those of San Diego Gas and Electric, San Diego Transit, San Diego Trolley and Solar Turbines. The nearest printed program is 'Electronic Communication Systems - Associate of Science Degree' (09455), which prints 12 of the 16 courses the state lists for this one and holds its own record. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 16,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "09455",
+    "title": "Electronic Communication Systems",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15647",
+    "shared_courses": 12,
+    "listed_courses": 16
+   }
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "22951",
+   "title": "Advanced Air Conditioning & Direct Digital Control",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'Advanced Air Conditioning & Direct Digital Control'. The words 'Direct Digital Control' print in two programs, 'HVAC/R Service and Direct Digital Control - Certificate of Achievement' (37620) and its A.S. degree (37619), each with a number and a record of its own. The state lists no course for this one to compare. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "37620",
+    "title": "HVAC/R Service and Direct Digital Control",
+    "award": "Certificate of Achievement",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15692"
+   }
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "38733",
+   "title": "Green Building Energy Professional",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'Green Building Energy Professional'. The words 'Green Building' print together on none of the 20 pages read. No name in the list has the word 'energy'. The state lists 6 courses for it, all under the prefix EGEE, which prints on none of those pages either. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "38735",
+   "title": "Green Building Energy Professional",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'Green Building Energy Professional'. The words 'Green Building' print together on none of the 20 pages read. No name in the list has the word 'energy'. The state lists 6 courses for it, all under the prefix EGEE, which prints on none of those pages either. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "39387",
+   "title": "Energy Analysis and Consultation",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'Energy Analysis and Consultation'. The words 'Energy Analysis' print together on none of the 20 pages read. No name in the list has the word 'energy'. The state lists 8 courses for it, all under the prefix EGEE, which prints on none of those pages either. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "39388",
+   "title": "Energy Analysis and Consultation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'Energy Analysis and Consultation'. The words 'Energy Analysis' print together on none of the 20 pages read. No name in the list has the word 'energy'. The state lists 8 courses for it, all under the prefix EGEE, which prints on none of those pages either. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "42744",
+   "title": "General Atomics CNC Machine Technician Apprenticeship",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'General Atomics CNC Machine Technician Apprenticeship'. The words 'General Atomics' print together on none of the 20 pages read. Its 12 apprenticeship entries are those of San Diego Gas and Electric, San Diego Transit, San Diego Trolley and Solar Turbines. The nearest printed program is 'Computer Numerical Control (CNC) Technology Option - Certificate of Achievement' (09468), which prints 5 of the 20 courses the state lists for this one and holds its own record. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 20,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "09468",
+    "title": "Computer Numerical Control (CNC) Technology Option",
+    "award": "Certificate of Achievement",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15781",
+    "shared_courses": 5,
+    "listed_courses": 20
+   }
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "42745",
+   "title": "General Atomics Electrical Specialist Apprenticeship",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'General Atomics Electrical Specialist Apprenticeship'. The words 'General Atomics' print together on none of the 20 pages read. Its 12 apprenticeship entries are those of San Diego Gas and Electric, San Diego Transit, San Diego Trolley and Solar Turbines. The nearest printed program is 'Electrical Control Systems Option - Certificate of Achievement' (09460), which prints 10 of the 22 courses the state lists for this one and holds its own record. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 22,
+    "active": 22
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "09460",
+    "title": "Electrical Control Systems Option",
+    "award": "Certificate of Achievement",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15642",
+    "shared_courses": 10,
+    "listed_courses": 22
+   }
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "42746",
+   "title": "General Atomics HVAC-R Technician Apprenticeship",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+     "status": 200,
+     "sha256": "539d1be638008e63"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs names no 'General Atomics HVAC-R Technician Apprenticeship'. The words 'General Atomics' print together on none of the 20 pages read. Its 12 apprenticeship entries are those of San Diego Gas and Electric, San Diego Transit, San Diego Trolley and Solar Turbines. The nearest printed program is 'HVAC/R Systems Design and Control - Associate of Science Degree' (37617), which prints 8 of the 23 courses the state lists for this one and holds its own record. Its addendum, whose newest entry is of October 8, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 23,
+    "active": 23
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "37617",
+    "title": "HVAC/R Systems Design and Control",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15693",
+    "shared_courses": 8,
+    "listed_courses": 23
+   }
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "44738",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15605/15979",
+     "status": 200,
+     "sha256": "a1c7015ef48e0da2"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15485/15485/15951",
+     "status": 200,
+     "sha256": "e87029c786052f7c"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15485/15951/17350",
+     "status": 200,
+     "sha256": "6a1db96c9c3cd4c5"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15485/15951/17356",
+     "status": 200,
+     "sha256": "ab0a1c4f60356727"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15485/15951/17361",
+     "status": 200,
+     "sha256": "6df614f4563b58d7"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15485/17349/17366",
+     "status": 200,
+     "sha256": "a37bf92f9bfdba3b"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15605/15979",
+   "evidence": "The catalog's list of 229 programs prints it once, 'California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement: City', and its entry prints 34 units and seven outcomes. The entry sends the student to the Cal-GETC pattern of the same catalog, whose six areas print the courses. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/san_diego_city/records/44738.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "01106",
+   "title": "Business: Accounting",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47410",
+     "status": 200,
+     "sha256": "a0ca895dc5334fa1"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47273/47411",
+     "status": 200,
+     "sha256": "f4efdc0d2831a191"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47273/47411",
+   "evidence": "The Business department's list names 'Accounting - A.A. Degree', and its entry prints two lists of courses, 31.00- 32.00 units and no outcome. The state's title is 'Business: Accounting'. The catalog names no other program in accounting but the certificate of the same name, and the state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "catalog_title": "Accounting - A.A. Degree",
+   "our_title": "Business: Accounting",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/01106.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "01109",
+   "title": "Apparel Design & Merchandising",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47564",
+     "status": 200,
+     "sha256": "3a8cff48e1306b1f"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47225/47566",
+     "status": 200,
+     "sha256": "bc099ccfd8f312f7"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47225/47566",
+   "evidence": "The Apparel Design & Merchandising department's list names 'Apparel Design & Merchandising A.A. Degree', and its entry prints sixteen courses, 40 units for the major, 60 for the degree and four outcomes. It prints the courses under their former numbers, each marked Historical, and the certificate of the same name prints the same sixteen titles under the present numbers. The state lists those sixteen courses.",
+   "state_courses": {
+    "listed": 16,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/01109.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "01111",
+   "title": "CIS: Computer Information Systems",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47467",
+     "status": 200,
+     "sha256": "1ff4e8c83e651a47"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47468",
+     "status": 200,
+     "sha256": "4f15fdf74df64e81"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47468",
+   "evidence": "The Computer Information Systems department's list names 'Computer Information Systems - A.A. Degree', and its entry prints two lists of courses, no total and no outcome. The state's title is 'CIS: Computer Information Systems'. The catalog names no other program in computer information systems but the certificate of the same name, and the state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "catalog_title": "Computer Information Systems - A.A. Degree",
+   "our_title": "CIS: Computer Information Systems",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/01111.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "09013",
+   "title": "Automotive Electronics Specialist",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47344",
+     "status": 200,
+     "sha256": "fd8405e7145af461"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47376",
+     "status": 200,
+     "sha256": "35400852fe16e151"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47376",
+   "evidence": "The Automotive Technology department's list names 'Automotive Electronic Specialist - A.S. Degree', and its entry prints three semesters of courses, 60 units for the degree and four outcomes. The state's title is 'Automotive Electronics Specialist', the name the list prints for the certificate beside it, and the state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898, 52642965300",
+   "catalog_title": "Automotive Electronic Specialist - A.S. Degree",
+   "our_title": "Automotive Electronics Specialist",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/09013.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "19826",
+   "title": "CIS: Computer Information Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47467",
+     "status": 200,
+     "sha256": "1ff4e8c83e651a47"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47469",
+     "status": 200,
+     "sha256": "c3ac15077a9b629f"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47469",
+   "evidence": "The Computer Information Systems department's list names 'Computer Information Systems - Certificate of Achievement', and its entry prints two lists of courses, 21 - 23 units and four outcomes. The state's title is 'CIS: Computer Information Systems'. The catalog names no other program in computer information systems but the degree of the same name, and the state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "catalog_title": "Computer Information Systems - Certificate of Achievement",
+   "our_title": "CIS: Computer Information Systems",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/19826.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "19838",
+   "title": "Apparel Design & Merchandising",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47564",
+     "status": 200,
+     "sha256": "3a8cff48e1306b1f"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47225/47565",
+     "status": 200,
+     "sha256": "cd73149ab3723de9"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47225/47565",
+   "evidence": "The Apparel Design & Merchandising department's list names 'Apparel Design & Merchandising Certificate of Achievement', and its entry prints sixteen courses, 40 units and four outcomes. The entry prints all 16 courses the state lists.",
+   "state_courses": {
+    "listed": 16,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/19838.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "19841",
+   "title": "Business: Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47410",
+     "status": 200,
+     "sha256": "a0ca895dc5334fa1"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47273/47412",
+     "status": 200,
+     "sha256": "b59c730fc660c522"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47273/47412",
+   "evidence": "The Business department's list names 'Accounting - Certificate of Achievement', and its entry prints two lists of courses, no total and no outcome. The state's title is 'Business: Accounting'. The catalog names no other program in accounting but the degree of the same name, and the state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "catalog_title": "Accounting - Certificate of Achievement",
+   "our_title": "Business: Accounting",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/19841.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "37799",
+   "title": "Research Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47386",
+     "status": 200,
+     "sha256": "62a5658731680de7"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47361/47394",
+     "status": 200,
+     "sha256": "a4a515bfe55ee15c"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47386",
+   "evidence": "The catalog's lists of 93 programs, one list for each of 33 departments, name no 'Research Skills', and neither does its table of degrees and certificates. Library Information Studies names one program, 'LIS: Digital Literacy and Critical Inquiry - Certificate of Achievement' (45995), a credit certificate that prints none of the 3 courses the state lists for this one and holds its own record. The state lists all three as inactive.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "nearest": {
+    "cn": "45995",
+    "title": "Digital Literacy and Critical Inquiry",
+    "award": "Certificate of Achievement",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47361/47394",
+    "shared_courses": 0,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "40310",
+   "title": "ESOL High Intermediate",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47441",
+     "status": 200,
+     "sha256": "143ccb7876135ef6"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47444",
+     "status": 200,
+     "sha256": "de1c5cb6e4619ef8"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47444",
+   "evidence": "The English for Speakers of Other Languages department's list names 'ESOL High Intermediate - Certificate of Competency', and its entry prints a list of credit courses, headed 'Certificate of Proficiency Requirements', 14.00 units and one outcome. The department names each level twice, once as a noncredit Certificate of Competency and once as a credit Certificate of Proficiency. The state lists four noncredit courses, three of them under the titles the entry prints for its credit courses, and the entry prints none of the four.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/40310.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "40873",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47359",
+     "status": 200,
+     "sha256": "073bd344ae709357"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47359/47228",
+     "status": 200,
+     "sha256": "bc725a1ff7d15473"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47359/47228",
+   "evidence": "The catalog's list of departments names 'Cal-GETC', its table of degrees and certificates marks it a Certificate of Achievement (CA), and its entry prints the areas of the pattern with their courses and units, 34 units in all and three outcomes. The entry prints 145 of the 156 courses the state lists.",
+   "state_courses": {
+    "listed": 156,
+    "active": 146
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/40873.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "41485",
+   "title": "Anthropology",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47494",
+     "status": 200,
+     "sha256": "e13b2d66c2aff57d"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47237/51428",
+     "status": 200,
+     "sha256": "0f0f02b715eee74d"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47237/51428",
+   "evidence": "The Anthropology department's list names 'Anthropology A.A.', and its entry prints 19 units for the major, 60 for the degree and three outcomes. The entry prints 7 of the 11 courses the state lists, two of them under their former numbers (ANTHR 001 and ANTHR 001L).",
+   "state_courses": {
+    "listed": 11,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/41485.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "41837",
+   "title": "Business Information Worker- Quick Start",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47467",
+     "status": 200,
+     "sha256": "1ff4e8c83e651a47"
+    },
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47410",
+     "status": 200,
+     "sha256": "a0ca895dc5334fa1"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47467",
+   "evidence": "The catalog's lists of 93 programs, one list for each of 33 departments, name no 'Business Information Worker- Quick Start'. The catalog's table of degrees and certificates still prints 'Business Information Worker' as a Certificate of Achievement under Computer Information Systems, but the list of that department names four other programs, the Business list names none by that name, and no page read prints its requirements.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300"
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "43962",
+   "title": "Making with the Laser Cutter",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47498",
+     "status": 200,
+     "sha256": "9563aa5a3b066f77"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47369/47503",
+     "status": 200,
+     "sha256": "1a17a1cff69b3307"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47369/47503",
+   "evidence": "The Maker Space department's list names 'Making with the Laser Cutter: Certification of Completion', and its entry prints three courses and one outcome. The entry prints all 3 courses the state lists. The catalog's table marks it a noncredit Certificate of Completion (CP 2).",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/43962.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of Alameda",
+   "slug": "college_of_alameda",
+   "cn": "46531",
+   "title": "Liberal Arts Emphasis in Science, Technology, Engineering and Mathematics (STEM)",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47540",
+     "status": 200,
+     "sha256": "eed59a1a5a8b7dea"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47221/47539/47699",
+     "status": 200,
+     "sha256": "f080cca85cbe184c"
+    },
+    {
+     "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+     "status": 200,
+     "sha256": "fc6a5277509ade0e"
+    }
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47539/47699",
+   "evidence": "The Liberal Arts department's list names 'Liberal Arts Emphasis in Science, Technology, Engineering and Mathematics (STEM)', and its entry prints three lists of courses, 21 units of general education and 18 of electives and three outcomes. The entry prints 49 of the 51 courses the state lists, three of them under their former numbers.",
+   "state_courses": {
+    "listed": 51,
+    "active": 48
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646024547",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/college_of_alameda/records/46531.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "02893",
+   "title": "Governmental Supervision",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=120",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+   "evidence": "The catalog's table of programs prints the state's number beside each of its 199 degrees and certificates, 177 credit and 22 noncredit (PDF pp.70-71); none is 'Governmental Supervision', and the number 02893 prints on no page read. The words 'Governmental Supervision' print together on none of the 338 pages read. The one supervision program it prints is Management/Supervision, a certificate (21829) and an A.A. (02892), each with its own record (PDF p.120). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "21829",
+    "title": "Management/Supervision",
+    "award": "Certificate of Achievement",
+    "page": 120
+   }
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "08486",
+   "title": "Machine Shop: CNC-Adjunct",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=83",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+   "evidence": "The catalog's table of programs prints the state's number beside each of its 199 degrees and certificates, 177 credit and 22 noncredit (PDF pp.70-71); none is 'Machine Shop: CNC-Adjunct', and the number 08486 prints on no page read. The word 'Adjunct' prints on none of the 338 pages read. The one machine shop program it prints is Machine Shop: CNC, a certificate (21860) and an A.S. (02914), each with its own record (PDF p.83). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "21860",
+    "title": "Machine Shop: CNC",
+    "award": "Certificate of Achievement",
+    "page": 83
+   }
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "12068",
+   "title": "Electronics Engineering Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=78",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+   "evidence": "The catalog's table of programs prints the state's number beside each of its 199 degrees and certificates, 177 credit and 22 noncredit (PDF pp.70-71); none is 'Electronics Engineering Technician', and the number 12068 prints on no page read. The words 'Electronics Engineering' print together on none of the 338 pages read. The nearest printed program is Electronics Communication (21841, PDF p.78), which prints 16 of the 17 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 17,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "21841",
+    "title": "Electronics Communications",
+    "award": "Certificate of Achievement",
+    "page": 78,
+    "shared_courses": 16,
+    "listed_courses": 17
+   }
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "24136",
+   "title": "Bank Teller",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=352",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+   "evidence": "The catalog's table of programs prints the state's number beside each of its 199 degrees and certificates, 177 credit and 22 noncredit (PDF pp.70-71); none is 'Bank Teller', and the number 24136 prints on no page read. The words 'Bank Teller' print only in a course of the course descriptions, 'VOC ED 080CE BANK TELLER TRAINING' (PDF p.352), and no program asks for that course.",
+   "state_courses": {
+    "listed": 10,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "30001",
+   "title": "Correctional Science",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=116",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=370",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+   "evidence": "The catalog's table of programs prints the state's number beside each of its 199 degrees and certificates, 177 credit and 22 noncredit (PDF pp.70-71); none is 'Correctional Science', and the number 30001 prints on no page read. The words 'Correctional Science' print once, in the index at the back, 'Correctional Science 116' (PDF p.370), and page 116 holds other programs. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "30002",
+   "title": "Correctional Science",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=102",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=116",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=370",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+   "evidence": "The catalog's table of programs prints the state's number beside each of its 199 degrees and certificates, 177 credit and 22 noncredit (PDF pp.70-71); none is 'Correctional Science', and the number 30002 prints on no page read. The words 'Correctional Science' print once, in the index at the back, 'Correctional Science 116' (PDF p.370), and page 116 holds other programs. The nearest printed program is Administration of Justice (32910, PDF p.102), which prints 3 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "32910",
+    "title": "Administration of Justice",
+    "award": "A.S.-T",
+    "page": 102,
+    "shared_courses": 3,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "36134",
+   "title": "CSU General Education (CSU-GE-Breadth)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=55",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=64",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=64",
+   "evidence": "The catalog's table of programs names one general education certificate, 'Cal-GETC', number T045285D (PDF p.70), and no 'CSU General Education (CSU-GE-Breadth)' (PDF pp.70-71). It says that, starting Fall 2025, 'the California General Education Transfer Curriculum (Cal-GETC) is the singular general education pathway for California Community Colleges (CCC) students' (PDF p.64). The CSU pattern stands there for 'Students with catalog rights prior to Fall 2025' (PDF p.55).",
+   "state_courses": {
+    "listed": 139,
+    "active": 126
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "36965",
+   "title": "Custodial Technician Training",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=351",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+   "evidence": "The catalog's table of programs prints the state's number beside each of its 199 degrees and certificates, 177 credit and 22 noncredit (PDF pp.70-71); none is 'Custodial Technician Training', and the number 36965 prints on no page read. The words 'Custodial Technician' print only in a course of the course descriptions, 'VOC ED 060CE CUSTODIAL TECHNICIAN TRAINING' (PDF p.351), and no program asks for that course.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "41014",
+   "title": "Master Auto Technician (ASE 1-8 Test Prep)",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=225",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+   "evidence": "The catalog's table of programs prints the state's number beside each of its 199 degrees and certificates, 177 credit and 22 noncredit (PDF pp.70-71); none is 'Master Auto Technician (ASE 1-8 Test Prep)', and the number 41014 prints on no page read. The words 'Master Auto Technician' print only in 'Advanced Master Auto Technician (ASE 1-8 & L1 Test Prep)', number T041011E, which is 41011 and holds its own record. That program prints the 8 courses the state lists for this one, VOC ED 451 to 458, and two more, 459 and 460 (PDF p.225).",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898",
+   "nearest": {
+    "cn": "41011",
+    "title": "Advanced Master Auto Technician (ASE A1-8 & L1 Test Prep)",
+    "award": "Noncredit program",
+    "page": 225,
+    "shared_courses": 8,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "44561",
+   "title": "UCTP Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=96",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+   "evidence": "The catalog's table of programs prints the state's number beside each of its 199 degrees and certificates, 177 credit and 22 noncredit (PDF pp.70-71); none is 'UCTP Physics', and the number 44561 prints on no page read. The word 'UCTP' prints on none of the 338 pages read. The table's one physics program is an A.S.-T, 'Physics T036300H' (PDF p.96), another number of the state's list, and the section does not ask for CHEM 101, CHEM 102, MATH 270 or MATH 275, four of the ten courses the state lists for this one.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "44562",
+   "title": "Peer Support Specialist Certification Training",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=70",
+   "evidence": "The catalog's table of programs prints the state's number beside each of its 199 degrees and certificates, 177 credit and 22 noncredit (PDF pp.70-71); none is 'Peer Support Specialist Certification Training', and the number 44562 prints on no page read. The words 'Peer Support' print together on none of the 338 pages read. None of its 22 noncredit programs asks for any of the four courses the state lists.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
+   "cn": "45459",
+   "title": "Transportation Workforce Readiness",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=224",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=236",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=357",
+     "status": 200,
+     "sha256": "acb704444f52f455"
+    }
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=71",
+   "evidence": "The catalog's table of programs still names 'Transportation Workforce Readiness', number T045459E, among its 22 noncredit programs (PDF p.71), and no page read prints its requirements. The noncredit section prints 25 certificates (PDF pp.224-236), and none has that name or number. The two courses the state lists, VOC ED 608CE and 609CE, print only among the course descriptions (PDF p.357).",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898"
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "05187",
+   "title": "Associate in Arts in Nursing",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/32948",
+     "status": 200,
+     "sha256": "2e7091ef57955a59"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33389/33389/33389",
+     "status": 200,
+     "sha256": "6ebb44be8d6cb5db"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/32948",
+   "evidence": "The catalog's list of 217 credit programs names 'Nursing - A.A. Degree Major (18 units or more)', and its entry prints its lists of courses, 73.5- 72.5 units and nine outcomes. A line of the entry reads 'Associate in Arts (AA) in Nursing'. It prints all 32 courses the state lists.",
+   "state_courses": {
+    "listed": 32,
+    "active": 29
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/palomar/records/05187.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "08927",
+   "title": "Auto Chassis and Drive Lines",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 60,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33019",
+     "status": 200,
+     "sha256": "c2e880066b143615"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33019",
+   "evidence": "The catalog's list of 217 credit programs names 'Automotive Chassis and Drive Lines - Certificate Achievement (18 units or more)', and its entry prints one list of courses, 18.0 units and three outcomes. The name in the list is the certificate's alone. The state's title is 'Auto Chassis and Drive Lines', and a line lower in the entry still names the degree under it: 'Auto Chassis and Drive Lines - A.S. Degree Major/Cert. Achievement (18 units or more)'. The list's own address for the entry names both awards, AutoChassisDriveLines-AS-CA. The entry prints 4 of the 11 courses the state lists.",
+   "state_courses": {
+    "listed": 11,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300",
+   "catalog_title": "Automotive Chassis and Drive Lines - Certificate Achievement (18 units or more)",
+   "our_title": "Auto Chassis and Drive Lines",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/palomar/records/08927.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "08928",
+   "title": "Auto Computer Controls and Electronic Tune-Up",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33520",
+     "status": 200,
+     "sha256": "02d8e508f3c6e91a"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33389/33389/33389",
+     "status": 200,
+     "sha256": "6ebb44be8d6cb5db"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+   "evidence": "The catalog's list of 217 credit programs names no 'Auto Computer Controls and Electronic Tune-Up' as an A.S. degree. It prints the program once, as 'Automotive Electricity and Electronics - Certificate of Achievement (18 units or more)', which is the certificate 22525 and holds its own record; its entry names no degree. The catalog's addendum, whose newest entry is of December 4, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 18,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300",
+   "printed_under": [
+    {
+     "cn": "22525",
+     "title": "Auto Computer Controls and Electronic Tune-Up",
+     "award": "Certificate of Achievement",
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33520"
+    }
+   ]
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "18328",
+   "title": "California State University General Education Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33444",
+     "status": 200,
+     "sha256": "e24cd38fdf58b9c3"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/32565/33383/32545",
+     "status": 200,
+     "sha256": "eff716314f3d533d"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33389/33389/33389",
+     "status": 200,
+     "sha256": "6ebb44be8d6cb5db"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/32565/33383/32545",
+   "evidence": "The catalog's list of 217 credit programs names one general education certificate, 'California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement (18 units or more)', and no 'California State University General Education Breadth'. The entry of that certificate calls Cal-GETC 'the singular general education pathway for California Community College (CCC) students'. The catalog's page on the California State University says that a student who began by spring 2025 and stayed enrolled may go on with 'the CSU GE or IGETC GE patterns'.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646854765"
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "18730",
+   "title": "Child Development: Child and Family Services",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33389/33389/33389",
+     "status": 200,
+     "sha256": "6ebb44be8d6cb5db"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+   "evidence": "The catalog's list of 217 credit programs names no 'Child Development: Child and Family Services'. Its five programs of the name Child Development are for administration, infant and toddler, preschool, school age, and the program with no further name; no name in the list has the word 'family'. The nearest is 'Child Development - A.S. Degree Major/Cert. Achievement (18 units or more)' (05208), which prints 12 of the 15 courses the state lists for this one and holds its own record. The catalog's addendum, whose newest entry is of December 4, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 15,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300",
+   "nearest": {
+    "cn": "05208",
+    "title": "Child Development Teacher",
+    "award": "A.S. Degree",
+    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentTeacher-AS-CA",
+    "shared_courses": 12,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "20796",
+   "title": "Associate in Science in Nursing",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/32951",
+     "status": 200,
+     "sha256": "d7167da19564ff99"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33389/33389/33389",
+     "status": 200,
+     "sha256": "6ebb44be8d6cb5db"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/32951",
+   "evidence": "The catalog's list of 217 credit programs names 'Nursing - A.S. Degree Major (18 units or more)', and its entry prints its lists of courses, 67.5- 66.5 units and nine outcomes. A line of the entry reads 'Associate in Science (AS) in Nursing'. It prints 28 of the 30 courses the state lists; the other two stand there as 'SOCI C100' and 'COMM C'.",
+   "state_courses": {
+    "listed": 30,
+    "active": 26
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/palomar/records/20796.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "22524",
+   "title": "Auto Chassis and Drive Lines",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33019",
+     "status": 200,
+     "sha256": "c2e880066b143615"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33019",
+   "evidence": "The catalog's list of 217 credit programs names 'Automotive Chassis and Drive Lines - Certificate Achievement (18 units or more)', and its entry prints one list of courses, 18.0 units and three outcomes. The state's title is 'Auto Chassis and Drive Lines', and a line lower in the entry still prints it: 'Auto Chassis and Drive Lines - A.S. Degree Major/Cert. Achievement (18 units or more)'. The entry prints 4 of the 11 courses the state lists.",
+   "state_courses": {
+    "listed": 11,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300",
+   "catalog_title": "Automotive Chassis and Drive Lines - Certificate Achievement (18 units or more)",
+   "our_title": "Auto Chassis and Drive Lines",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/palomar/records/22524.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "22525",
+   "title": "Auto Computer Controls and Electronic Tune-Up",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 60,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33520",
+     "status": 200,
+     "sha256": "02d8e508f3c6e91a"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33520",
+   "evidence": "The catalog's list of 217 credit programs names 'Automotive Electricity and Electronics - Certificate of Achievement (18 units or more)', and its entry prints one list of courses, 18.0 units and three outcomes. The state's title is 'Auto Computer Controls and Electronic Tune-Up', and no name in the list has those words. The state lists three pairs of automotive programs and the catalog prints three automotive programs. The other two answer 'Auto Chassis and Drive Lines' and 'Auto Mechanics-General', so this one is left for this title. All six of its courses are among the 18 the state lists.",
+   "state_courses": {
+    "listed": 18,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300",
+   "catalog_title": "Automotive Electricity and Electronics - Certificate of Achievement (18 units or more)",
+   "our_title": "Auto Computer Controls and Electronic Tune-Up",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/palomar/records/22525.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "22526",
+   "title": "Auto Mechanics-General",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33523/33523/33523",
+     "status": 200,
+     "sha256": "69c5c94f93ef9d48"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33389/33389/33389",
+     "status": 200,
+     "sha256": "6ebb44be8d6cb5db"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+   "evidence": "The catalog's list of 217 credit programs names no 'Auto Mechanics-General' as a certificate. It prints the program once, as 'Automotive Technology - A.S. Degree Major (18 units or more)', which is the A.S. degree 05163 and holds its own record; that record prints 11 of the 19 courses the state lists for this one, and its entry names no certificate. The catalog's addendum, whose newest entry is of December 4, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 19,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52639257898, 52642965300",
+   "printed_under": [
+    {
+     "cn": "05163",
+     "title": "Auto Mechanics-General",
+     "award": "A.S. Degree",
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/33523"
+    }
+   ]
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "22549",
+   "title": "Water Technology Education",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33049",
+     "status": 200,
+     "sha256": "50769d74ab6203d4"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33049",
+   "evidence": "The catalog's list of 217 credit programs names 'Water Technology Education - A.S. Degree Major/Cert. Achievement (18 units or more)', and its entry prints two lists of courses, 30.0 units and seven outcomes. One entry prints the certificate and the A.S. degree (08937), which holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/palomar/records/22549.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "45034",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33444",
+     "status": 200,
+     "sha256": "e24cd38fdf58b9c3"
+    },
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/32565/33383/32547",
+     "status": 200,
+     "sha256": "d1fc8f3c78913c40"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33444",
+   "evidence": "The catalog's list of 217 credit programs names 'California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement (18 units or more)', and its entry prints the six areas of the pattern, 35.0- 43.0 units and three outcomes. The catalog's page on the Cal-GETC requirements prints the courses of each area. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52642965300, 52646854765",
+   "record": {
+    "batch": "hand_filed_20261229_missing_16",
+    "file": "kb/program_requirements_college/palomar/records/45034.json",
+    "confidence": 80
+   }
+  }
+ ]
+}
