@@ -121,8 +121,21 @@ for line, want in [
     ("Certified Nursing Assistant", ["cna"]),
     ("Take the NCLEX-PN licensing examination.", ["nclex_pn"]),
     ("Analyze FAA regulations governing licensing of small Unmanned Aerial Systems (sUAS).", ["faa_drone"]),
+    ("Prepare and apply to take the State of California electrician certification exam.", ["electrician"]),
+    ("Pass the examination and receive the journeyman certification as an electrician.", ["electrician"]),
+    ("Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by "
+     "the California Division of Apprenticeship Standards.", []),
 ]:
     check("matcher: %r -> %s" % (line[:60], want or "nothing"), sorted(keys(line)) == sorted(want))
+
+# A journeyman's certification is the electrician's only where the line or the program's title says so (S880).
+journey = "Transition to the Journeyman level designation and certification."
+for title, want in (("Electrician Apprenticeship", ["electrician"]), ("Apprenticeship: Substation - Electrician", ["electrician"]),
+                    ("Sheet Metal Apprenticeship", []), ("San Diego Trolley Inc Revenue Maintainer Apprenticeship", []), (None, [])):
+    check("matcher: a journeyman's certification in %s -> %s" % (title, want or "nothing"),
+          [e["key"] for e in B.prepares_for({"title": title, "outcomes": [journey]})] == want)
+check("matcher: a title gives its context to no other entry",
+      B.prepares_for({"title": "Emergency Medical Technician Certification", "outcomes": ["Work as an EMT."]}) == [])
 
 # ── Trained by (S746) ────────────────────────────────────────────────────────────────────
 check("trainer: a two-spelling body folds to one key",

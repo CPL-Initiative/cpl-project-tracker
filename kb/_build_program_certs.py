@@ -78,6 +78,7 @@ CONTEXT = re.compile(r"certif|licens|\bexam|registry|\bboard exam", re.I)
 TESTED = re.compile(r"certif|licens|\bexam|\btests?\b|qualif|study guide", re.I)
 WELD_TESTED = re.compile(r"(?=.*weld)(?=.*(?:certif|licens|\bexam|\btests?\b|qualif))", re.I | re.S)
 LICENSED = re.compile(r"certif|licens|registry|\bNREMT\b|National Registry", re.I)
+ELECTRICIAN = re.compile(r"\belectricians?\b", re.I)
 
 I = re.I
 
@@ -128,8 +129,10 @@ CERTS = [
     ("aws_weld", "AWS welding certification", "American Welding Society",
      _c(r"\bAmerican Welding Society\b|(?-i:\bAWS\b)(?! (?:Certified )?(?:Cloud|Solutions|Developer|SysOps))|\bD1\.1\b", I), WELD_TESTED),
     ("nccer", "NCCER credential", "NCCER", _c(r"\bNCCER\b"), None),
+    # The line or the program's title must say electrician (TITLE_MAY_SAY): a trolley maintainer, a sheet metal worker and a
+    # generation mechanic reach a journeyman certification too, and none of them is an electrician's (S880).
     ("electrician", "California General Electrician certification", "California Division of Apprenticeship Standards",
-     _c(r"\bjourney(?:man|level)\b[^.;]{0,60}\b(?:certif|exam|licens)|\b(?:General|State Certified) Electrician\b|\bElectrician Certific\w*\b", I), None),
+     _c(r"\bjourney(?:man|level)\b[^.;]{0,60}\b(?:certif|exam|licens)|\b(?:General|State Certified) Electrician\b|\bElectrician Certific\w*\b", I), ELECTRICIAN),
     ("appraiser", "Real estate appraiser license", "California Bureau of Real Estate Appraisers",
      _c(r"\bBREA\b|\bBureau of Real Estate Appraisers\b|\b(?:Trainee|Residential|Certified Residential|Certified General) (?:Appraiser )?License\b|\boffice of Real Estate Appraisers\b", I), None),
     ("fcc", "FCC General Radiotelephone Operator License", "Federal Communications Commission",
@@ -231,19 +234,20 @@ CERTS = [
      _c(r"\bETA International\b|\bCertified Electronics Technician\b", I), None),
 ]
 SUPERSEDED = {"faa_ap": "faa_drone"}
+TITLE_MAY_SAY = ("electrician",)     # the entries whose context may stand in the program's title instead of the line
 CERT_BY_KEY = {c[0]: c for c in CERTS}
 
 
-def find_certs(line):
+def find_certs(line, title=""):
     """[(key, start, end)] for each closed-list certification this line names, a family's general key dropped when
-    a specific one of that family matched."""
+    a specific one of that family matched. title is the program's, for the entries of TITLE_MAY_SAY."""
     text = str(line or "")
     hits = []
     for key, _name, _issuer, pat, needs in CERTS:
         m = pat.search(text)
         if not m:
             continue
-        if needs is not None and not needs.search(text):
+        if needs is not None and not needs.search(text) and not (key in TITLE_MAY_SAY and needs.search(str(title or ""))):
             continue
         hits.append((key, m.start(), m.end()))
     keys = {k for k, _, _ in hits}
@@ -277,7 +281,7 @@ def prepares_for(program):
         for line in program.get(field) or []:
             if not isinstance(line, str):
                 continue
-            for key, a, b in find_certs(line):
+            for key, a, b in find_certs(line, program.get("title")):
                 if key in seen:
                     continue
                 seen.add(key)
@@ -340,7 +344,7 @@ def read_programs(root):
             codes = {}
             for k in sorted(L.course_set(f["record"])):
                 codes.setdefault(compact(k), k)
-            progs[ctl] = {"codes": codes, "outcomes": prog.get("outcomes") or [], "careers": prog.get("careers") or []}
+            progs[ctl] = {"title": f.get("title"), "codes": codes, "outcomes": prog.get("outcomes") or [], "careers": prog.get("careers") or []}
         out[slug] = {"college": c["college"], "programs": progs}
     return out
 

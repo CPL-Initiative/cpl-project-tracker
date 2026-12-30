@@ -47,6 +47,11 @@ those words; a line on Red Cross First Aid or cardiopulmonary resuscitation is t
 (Rio Hondo 40849, Santa Monica 36389, Cabrillo 38994). Every hit of the two rules was then read: 12 CPR and 4 Red Cross,
 all but one true (Bakersfield 45142 applies the principles of a certification and does not lead to it).
 
+**2026-12-30 (S880), one rule changed.** The electrician entry took any journeyman's certification. Its line or the program's
+title must now say electrician. Four programs lost the entry (Bakersfield 43364, Sheet Metal Apprenticeship; Imperial Valley
+16810, 21467 and 30810, Generation Mechanic and Hydro Operator), and 14 apprenticeships whose outcomes were added the same day
+never got it (12 at San Diego City, 2 at Imperial Valley). Every hit of the rule was then read: 14, all true.
+
 ## Round 4's sample
 
 | # | Key | Line (trimmed) | Verdict |
