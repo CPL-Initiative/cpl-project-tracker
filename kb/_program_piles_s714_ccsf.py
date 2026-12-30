@@ -457,6 +457,14 @@ OPTION_PARTS_HELD = {
     # verdict is none for the degree's general education alone: the page prints its 120 units and the Cal-GETC pattern,
     # and no units for the pattern. tests/missing_records_s880h_test.py holds the lists, the total and the score to the page.
     ("Fresno City College", "44252"): "none",
+    # S880: Santa Ana's Science degree, printed as two entries under the one number, 04264. The first, 'Science Degree -
+    # Astronomy Emphasis: A.S. Degree', prints 'Required Core Courses' (9.0), 'Required Courses - Astronomy Emphasis' (11.0)
+    # and 'Electives' (6.0), 'Total : 26.0'; the second, 'Science Degree - General Science Emphasis: A.S. Degree', prints
+    # the same two core courses (9.0), 'Courses' (13.0) and 'Total : 22.0'. The two lists of the first emphasis read as one
+    # option are the two printed totals, 22 to 26; read apart, the sum is 15 to 22. The verdict is none for the state's list
+    # alone: its file names no course for the program (no_state_course_list). tests/missing_records_s880p_test.py holds the
+    # lists and the totals to the page.
+    ("Santa Ana College", "04264"): "none",
 }
 
 

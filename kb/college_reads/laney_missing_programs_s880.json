@@ -1,0 +1,577 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Laney College's 17 active programs with no catalog record (live list 2026-12-29 20:23 UTC). Its 2026-2027 catalog is a curriQunet site (catalog 10434). The harvest read its 161 program entries on December 4 and kept none of their text. This read prints the catalogs the site lists, its sections, and each department's list of programs with their numbers, then the entries earlier files named for these programs. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Laney College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44166",
+   "why": "Courses & Programs: its departments, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44167",
+   "why": "the programs of the department that holds African American Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44168",
+   "why": "the programs of the department that holds Anthropology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44169",
+   "why": "the programs of the department that holds Architecture, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44170",
+   "why": "the programs of the department that holds Ceramics, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44171",
+   "why": "the programs of the department that holds Asian and Asian American Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44174",
+   "why": "the programs of the department that holds Science, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44175",
+   "why": "the programs of the department that holds Banking and Finance, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44176",
+   "why": "the programs of the department that holds Accounting, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44177",
+   "why": "the programs of the department that holds Advanced Carpentry, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44179",
+   "why": "the programs of the department that holds Chinese, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44180",
+   "why": "the programs of the department that holds CIS-Computer Programming, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44181",
+   "why": "the programs of the department that holds Communication Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44182",
+   "why": "the programs of the department that holds Building Codes and Inspections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44184",
+   "why": "the programs of the department that holds Cosmetology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44185",
+   "why": "the programs of the department that holds College Preparation and Orientation, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44186",
+   "why": "the programs of the department that holds Advanced Culinary Techniques, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44187",
+   "why": "the programs of the department that holds Dance, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44188",
+   "why": "the programs of the department that holds Ballet Dance Teaching Preparation and Performance, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44190",
+   "why": "the programs of the department that holds Electrical Technology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44191",
+   "why": "the programs of the department that holds Economics, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44192",
+   "why": "the programs of the department that holds Building Automation Systems, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44193",
+   "why": "the programs of the department that holds Engineering, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44194",
+   "why": "the programs of the department that holds English, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44195",
+   "why": "the programs of the department that holds Basic English, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44196",
+   "why": "the programs of the department that holds Ethnic Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44198",
+   "why": "the programs of the department that holds Geography, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44200",
+   "why": "the programs of the department that holds Applied Graphic Design-Digital Imaging, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44201",
+   "why": "the programs of the department that holds History, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44203",
+   "why": "the programs of the department that holds Humanities, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44204",
+   "why": "the programs of the department that holds Advanced Japanese Language and Culture, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44205",
+   "why": "the programs of the department that holds Digital Newsgathering, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44206",
+   "why": "the programs of the department that holds Kinesiology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44208",
+   "why": "the programs of the department that holds Medical Interpreting, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44209",
+   "why": "the programs of the department that holds Research Skills, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44211",
+   "why": "the programs of the department that holds Chicanx and Latinx Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44212",
+   "why": "the programs of the department that holds Management and Supervision, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44213",
+   "why": "the programs of the department that holds Advanced Precision Machining, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44214",
+   "why": "the programs of the department that holds Data Science, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44216",
+   "why": "the programs of the department that holds Chinese Music, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44217",
+   "why": "the programs of the department that holds Commercial Music, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44219",
+   "why": "the programs of the department that holds Philosophy, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44220",
+   "why": "the programs of the department that holds Photographic Foundations, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44221",
+   "why": "the programs of the department that holds Physics, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44222",
+   "why": "the programs of the department that holds Political Science, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44223",
+   "why": "the programs of the department that holds Psychology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44224",
+   "why": "the programs of the department that holds Sociology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44225",
+   "why": "the programs of the department that holds Global Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44226",
+   "why": "the programs of the department that holds Indigenous Languages and Cultures-Mam, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44228",
+   "why": "the programs of the department that holds Theatre Arts, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44229",
+   "why": "the programs of the department that holds Digital Fabrication Technology--Wood Technology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44230",
+   "why": "the programs of the department that holds Welding Technology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44855",
+   "why": "the programs of the department that holds Applied Generative AI, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44172",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44173",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44178",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44183",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44189",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44197",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44199",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44202",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44207",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44210",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44215",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44218",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44227",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44229/44512",
+   "why": "Digital Fabrication Technology--Wood Technology, a page 39777 claims",
+   "cq_view": true,
+   "cq_catalog": 10434
+  }
+ ]
+}

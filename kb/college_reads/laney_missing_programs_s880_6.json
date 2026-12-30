@@ -1,0 +1,25 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Laney College's Cal-GETC certificate (45097), the sixth read. The catalog's Cal-GETC page (catalog 10434, node 45003, run 52635061851) prints the college's '2026-2027 ADVISING FORM' as two pictures, with no text and no link. This read prints the same form's PDF from the college's own site, found by a web search for its name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Laney College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Cal-GETC",
+  "AREA"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "pdf_page_cap": 10,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laney.edu/hubfs/Laney%20College%20Cal-GETC%2026-27.pdf",
+   "why": "the college's Cal-GETC course list for 2026-2027, area by area (45097)"
+  }
+ ]
+}

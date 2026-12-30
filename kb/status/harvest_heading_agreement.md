@@ -1,8 +1,8 @@
 # Harvest heading agreement
 
-A dated snapshot of main at commit 7f8e95bcae37 (2026-12-30; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
+A dated snapshot of main at commit 16e2dc706cba (2026-12-30; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
 
-All colleges: 20555 records, 16940 agree, 182 disagree (127 of them pass on the committed files), 3433 cannot tell (235 say the heading is not in their text; 73 name an award and none of the program's title words, 70 of them passing, set aside).
+All colleges: 20577 records, 16957 agree, 182 disagree (127 of them pass on the committed files), 3438 cannot tell (235 say the heading is not in their text; 73 name an award and none of the program's title words, 70 of them passing, set aside).
 
 The heading check (a heading that names another award type and some of the program's title) would fail 97 records that pass on the committed files (passes_live), 31 of them a transfer degree and a local degree crossed. It is in no pass rule.
 
@@ -36,7 +36,7 @@ A suspect record has a heading that disagrees with its program, or was read from
 | Solano Community College | main | 156 | 137 | 1 | 1 | 18 | 0 (0) | 1 (1) | none seen | no number line |
 | Barstow Community College | main | 68 | 63 | 0 | 0 | 5 | 0 (0) | 0 (0) | none seen | no number line |
 | Cañada College | main | 70 | 65 | 0 | 0 | 5 | 0 (0) | 0 (0) | none seen | no number line |
-| Cerro Coso Community College | main | 60 | 59 | 0 | 0 | 1 | 0 (0) | 0 (0) | none seen | no number line |
+| Cerro Coso Community College | main | 62 | 61 | 0 | 0 | 1 | 0 (0) | 0 (0) | none seen | no number line |
 | College of the Canyons | main | 249 | 236 | 0 | 0 | 13 | 0 (0) | 0 (0) | none seen | no number line |
 | Compton College | main | 83 | 63 | 0 | 0 | 20 | 0 (0) | 0 (0) | none seen | no number line |
 | Copper Mountain College | main | 48 | 47 | 0 | 0 | 1 | 0 (0) | 0 (0) | none seen | no number line |
