@@ -68,11 +68,12 @@
      "public": false,
      "flags": [
       "close_match_verify",
+      "places_none_of_list",
       "course_added"
      ],
      "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=159",
      "outcomes": 6,
-     "sha256": "1337f41ab5aed89757e92d50bb2bcd6452d4f280af3b9e0450132bc0e437b774"
+     "sha256": "b86b15f24af86999542e413ae8a2472b50a69096b61abe1eaabf47c5be80f6ff"
     },
     {
      "control_number": "35347",

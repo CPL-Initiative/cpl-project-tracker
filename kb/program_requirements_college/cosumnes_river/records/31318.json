@@ -223,6 +223,7 @@
   ],
   "notes": [
    "The associate degree of the same name (31311) is headed the same way: 'A.S. in Architectural Design Technology'.",
+   "The state's file writes the seven courses with a number of its own behind the code (ADT3101909 for ADT 310), so the count of its courses placed here reads 0. Four of them print in the section: ADT 310, 314, 320 and 322.",
    "The page numbers its outcomes ('SLO #1:'); the numbers are left out."
   ]
  },
@@ -239,6 +240,7 @@
   "machine_bar": 0,
   "flags": [
    "close_match_verify",
+   "places_none_of_list",
    "course_added"
   ],
   "parser_issues": [],
@@ -249,7 +251,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "767f967288ef28738d5dd87139928fbb24489b69a99d1c37eaadfc4baee91bdd",
+  "staged_sha256": "d13a0b0ea538f453649401e3ba3c430767dcf110a1e319b52b307ec14293cc97",
   "parser_notes": [
    "the program's own section, PDF pp.159-160; one list"
   ],
