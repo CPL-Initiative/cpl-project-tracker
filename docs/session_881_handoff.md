@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 870 (Dec 30, 19:27Z): #5884 MERGED 19:27Z; #5885 READY; THE LAST STEPS
+
+- **#5884 merged 19:27:25Z.** The background job (`live_nested.sh`) prints *live at …* and two reads; look at `$S/stud/live_nested.png`.
+- **#5885** ready since 19:19Z, low risk, merges on green (about 19:35Z).
+- **The vault's note is merged** (CPLBrain 1141): the last day, and one line on the shared page. Nothing more to write there.
+- **Then, once:** post `$S/posts/c_end.md` on #3358 (JSON body with `--input`) · `mcp__claude-artifacts__unwatch` for the mock 22d041ff-4c48-4de4-976d-29e3ac2927ed · unsubscribe #5885 if it is still open · `WrapUp` · the last reply: the meter's line, the bars live, the handoff in, what was let go, *Ending now*, then the opening line for Sam as its last line.
+
 ## NEWEST STATE, 869 (Dec 30, 19:18Z): THE CLOSING HANDOFF IS #5885 (DRAFT), #5884 IN ITS TESTS
 
 - **Sam, about 11:17 AM PT, on the pictures:** *"mocks look amazing!"*
