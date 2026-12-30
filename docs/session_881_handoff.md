@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 784 (Dec 30, 12:09Z)
+
+- **Round 21 is open as #5858 (draft, head `d4b9b23158` at the first look):** 21 of the 42 are printed and filed, 21 have their answer (4 under another number, 5 retired for Cal-GETC, 12 not in the catalog); two older Las Positas records mended (39074, 45735). I read seven against the page's words: six stand; **Las Positas 30354 goes from 85 to 60** (9 units printed for a certificate of 16 to under 30; asked of its helper). After its push: ready, COBIx, then the loads from a copy of `after20.sh` (six colleges, the two mended ones by reread), then the word to round 22's helper.
+
 ## NEWEST STATE, 783 (Dec 30, 12:06Z)
 
 - **Round 22 has started** with a fourth helper (worktree `front`, branch `claude/missing-records-22-s880`, brief `$S/briefs/missing_records_22.md`, mark `s880x`, batch ending `_missing_22`, list `$S/missing22/live_list.tsv`): 43 programs at Los Angeles City, San Diego Mesa and West Valley (6 each), Chabot, Moorpark, Ventura, the Siskiyous and Taft (5 each). It builds the page file only after my word that round 21 has merged. **All four places are taken.**
