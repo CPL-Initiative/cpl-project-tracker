@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 773 (Dec 30, 11:41Z)
+
+- **Round 20 is live with its figures** (loads 11:30Z to 11:35Z, Grossmont's reread 11:36Z, display run 52741783393: 20 of 20, errors 0). Read 11:41:02Z: 20,652 records, none without a display; **19,061 of 20,282 active programs hold one, 1,221 do not.** 11 of the 16 have credit here now (Bakersfield's CSU general education up to 35 of 41 units, Chaffey's Cal-GETC up to 34 of 42), 14 have credit to adopt. Grossmont's four hold the mended lists (no credit there yet).
+
 ## NEWEST STATE, 772 (Dec 30, 11:31Z)
 
 - **Task 68, the first of Sierra's two standing warnings (7c, *CNA toward LVN*, Orange County):** the data has not changed. Chaffey's exhibit *Acute Care Nursing Assistant: Vocational Nursing Foundations* (NURVN 414) and the credential *Acute Care Nursing Assistant* (California Department of Public Health; Chaffey) are both live, read 11:3xZ. So the answer drops it, not the data: next, read the whole 7c answer and see whether that exhibit reached her prompt, and where. The smoke file's own note (line 39) says 7c wobbled on October 29 too. The second (18, CISS 310/316/327) is not looked at yet.
