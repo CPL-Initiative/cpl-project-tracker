@@ -78,9 +78,13 @@ if os.path.exists(I.OUT_A):
     for e in P:
         if e["action"] != "pin":
             held[e["action"]] = held.get(e["action"], 0) + 1
-    check({r["kind"][len("programs_item1_"):]: r["frees"]["n"] for r in mine.values()
-           if r["kind"] != "programs_item1_short_listing"} == held,
-          "one hunt row a held action, counting its programs: %r" % held)
+    # A row whose programs each have an answer leaves the list, and _row_edits keeps its count and why it is done (S880: the 21
+    # programs whose page was found in another college's catalog section).
+    rows = {r["kind"][len("programs_item1_"):]: r["frees"]["n"] for r in mine.values() if r["kind"] != "programs_item1_short_listing"}
+    done = {e["id"][len(I.SEED_PREFIX):].replace("-", "_"): e["before"]["frees"]["n"] for e in seeds["_row_edits"]
+            if e["kind"] == "close" and e["id"].startswith(I.SEED_PREFIX) and e["reason"]}
+    check({**done, **rows} == held and not set(done) & set(rows) and done == {"other_college_page": 21},
+          "one hunt row a held action, counting its programs, on the list or closed with its reason: %r" % held)
     check(all(r["owner"] and r["found_on"] == "2026-12-02" and recheck_ok(r, "2026-12-09") and r["reason"]
               and 2 <= len(r["examples"]) <= 3 for r in mine.values()),
           "each held-action row has a reason, 2-3 examples, found 2026-12-02, an owner and recheck 2026-12-09 or a later one with its note")

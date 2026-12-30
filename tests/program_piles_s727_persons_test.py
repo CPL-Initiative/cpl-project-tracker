@@ -70,8 +70,12 @@ check("upper_division_only" not in NG.GAPS and NG.ARITH_SCORE.get("unit_line_not
 check(set(r for e in W.NAMED.values() for r in [e["reason"]]) == {"no_own_page_found"}, "every named gap: no_own_page")
 f = W._load("Clovis Community College", "33501")
 check("MATH 17 is printed both" in W.gap_noted(f)[1], "33501's gap names its MATH 17 note")
+# A later round gave 45355 a record (S880), so the case is run on a stand-in for the read that was held then.
+here = W._path, W._load
+W._path, W._load = lambda *_: os.path.join(ROOT, "kb", "no such file"), lambda *_: {"score": {"coverage": {"share": 0.0}}}
 check(W.named_stands("Ventura College", "45355") == "stands" and W.posted_runs("Ventura College").get("45355"),
       "45355: a posted row S456 deleted reads as none")
+W._path, W._load = here
 check(set(W.KEYS) == set(ROWS) | NAMED | ALREADY | HELD and len(W.KEYS) == 19, "the nineteen keys")
 check(set(W.COLLEGES) == {c for c, _ in W.KEYS} and len(W.COLLEGES) == 12, "the twelve colleges")
 pr = W.precision()
@@ -87,7 +91,7 @@ check(W.claim(W._load("Clovis Community College", "36326")) ==
       "the page is shared and no note names the record's own section", "36326 holds on the own-page guard")
 check(W.shared_with("Santa Monica College", "10345") == ["03281"]
       and W.claim(W._load("Santa Monica College", "10345")) == "stands", "10345: shared, and its own section named")
-check({("West Los Angeles College", "46261"), ("Los Angeles Harbor College", "44947")} <= ANSWERED, "the named gaps a later read answered: %r" % sorted(ANSWERED))
+check({("West Los Angeles College", "46261"), ("Los Angeles Harbor College", "44947"), ("Ventura College", "45355")} <= ANSWERED, "the named gaps a later read answered: %r" % sorted(ANSWERED))
 for key in NAMED - ANSWERED:
     check(W.named_stands(*key) == "stands", "%s %s: the named gap stands" % key)
     check(not os.path.isfile(W._path(*key)), "%s %s: no record file in records/" % key)

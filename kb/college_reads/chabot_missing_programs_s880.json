@@ -1,0 +1,108 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Chabot College's 5 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is a curriQunet site (catalog 2114). Its list of 247 degrees and certificates was printed this morning (run 52661959053) and names four of the five. This read opens those four, the two automotive entries nearest to the fifth (11259), the catalog's sections, and two entries whose records hold no outcomes. The next plan reads the addendum the sections name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Chabot College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Chabot College (chabot.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://chabot.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://chabot.curriqunet.com/Catalog/_getNavigation?id=2114&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6212",
+   "why": "09661 Spanish A.A.",
+   "cq_view": true,
+   "cq_catalog": 2114
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6213",
+   "why": "32521 Spanish A.A.-T",
+   "cq_view": true,
+   "cq_catalog": 2114
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6214",
+   "why": "37697 Spanish, certificate",
+   "cq_view": true,
+   "cq_catalog": 2114
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6544",
+   "why": "40798 Technical Theater, certificate",
+   "cq_view": true,
+   "cq_catalog": 2114
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6234",
+   "why": "11259 Automotive Technology: Maintenance Training A.S.: the one automotive A.S. the list names",
+   "cq_view": true,
+   "cq_catalog": 2114
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6595",
+   "why": "11259 Automotive Technology: Maintenance Training A.S.: Automotive Maintenance Technology, certificate, the entry whose name is nearest",
+   "cq_view": true,
+   "cq_catalog": 2114
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6279",
+   "why": "Early Childhood Education A.S.-T (31250), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 2114
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6117",
+   "why": "Kinesiology A.A.-T (32061), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 2114
+  }
+ ]
+}

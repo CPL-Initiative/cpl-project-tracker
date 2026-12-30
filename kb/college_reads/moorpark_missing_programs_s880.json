@@ -1,0 +1,84 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Moorpark College's 5 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is a CourseLeaf site the district shares with Oxnard and Ventura; only its Moorpark pages are read. Its list of degrees and certificates was printed on December 29 (run 52501038755) and names three of the five (31900, 39413, 40636). This read opens those three, the departments the other two could stand under (37450, 42643) and the catalog's addendum. Every record of this college but one holds outcomes, so no page is opened for that question. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Moorpark College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "outside_hosts": {
+  "vcccd.edu": "Moorpark College's own 2026-2027 catalog (catalog.vcccd.edu/moorpark), served on its district's catalog host"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/art-history/art-history-aat/",
+   "why": "31900 Art History A.A.-T",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/chemistry/chemistry-uctp/",
+   "why": "39413 UCTP Chemistry A.S.-T: Chemistry, Associate in Science for UC Transfer",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/solartech-cocn/",
+   "why": "40636 Solar Tech (noncredit)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/mathematics/",
+   "why": "37450 Developmental Math Bridge (noncredit): the department and the programs it names",
+   "capture_view": true,
+   "links": "/mathematics/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/",
+   "why": "37450 Developmental Math Bridge (noncredit): the noncredit programs and courses",
+   "capture_view": true,
+   "links": "/noncredit-programs-courses/.",
+   "links_cap": 80
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/communication-studies/",
+   "why": "42643 Digital Public Relations, certificate: the department and the programs it names",
+   "capture_view": true,
+   "links": "/communication-studies/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/addendum/",
+   "why": "the catalog's addendum: programs added, changed or removed after the catalog",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 80
+  }
+ ]
+}

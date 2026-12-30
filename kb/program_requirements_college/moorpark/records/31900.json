@@ -1,0 +1,811 @@
+{
+ "college": "Moorpark College",
+ "control_number": "31900",
+ "shape": "adt",
+ "title": "Art History",
+ "award": "A.A- T Degree",
+ "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/art-history/art-history-aat/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 32,
+   "listed": 109,
+   "share": 0.294,
+   "missing": [
+    "DANCM31",
+    "DESM100",
+    "DESM133",
+    "FRENM100",
+    "FRENM110",
+    "FTMAM101",
+    "FTMAM102",
+    "FTMAM103",
+    "FTMAM104",
+    "FTMAM105",
+    "FTMAM106",
+    "FTMAM107",
+    "FTMAM108",
+    "FTMAM109",
+    "FTMAM110",
+    "GERMM100",
+    "GERMM110",
+    "HISTC1001",
+    "HISTC1002",
+    "HISTM131",
+    "HISTM133",
+    "HISTM135",
+    "HISTM137",
+    "HISTM137H",
+    "HISTM141",
+    "HISTM143",
+    "HISTM145",
+    "HISTM150",
+    "HISTM152",
+    "HISTM160",
+    "HISTM162",
+    "HISTM164",
+    "HISTM170",
+    "HISTM180",
+    "HISTM25",
+    "HISTM25H",
+    "HUMM10A",
+    "HUMM10B",
+    "HUMM11",
+    "HUMM14",
+    "HUMM7",
+    "ITALM100",
+    "ITALM110",
+    "JAPNM100",
+    "JAPNM110",
+    "JOURM5",
+    "LATM100",
+    "MUSM1",
+    "MUSM4",
+    "MUSM4H",
+    "MUSM8",
+    "MUSM9A",
+    "MUSM9AH",
+    "MUSM9B",
+    "MUSM9BH",
+    "PHILM1",
+    "PHILM11",
+    "PHILM12",
+    "PHILM13",
+    "PHILM14",
+    "PHILM1H",
+    "PHILM2",
+    "PHILM21",
+    "PHILM22",
+    "PHILM2H",
+    "PHILM3",
+    "PHILM8",
+    "PSYM14",
+    "SPANM100",
+    "SPANM110",
+    "SPANM200",
+    "SPANM210",
+    "THAM1",
+    "THAM1H",
+    "THAM2A",
+    "THAM4",
+    "THAM4H"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    20.0
+   ],
+   "stated": [
+    18.0,
+    20.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     61.0,
+     68.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": [],
+    "overlap": true
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Art History, Associate in Arts for Transfer",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 20
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": 9,
+    "max": 14
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "examine and assess visual art expressions across time and throughout the world.",
+    "discuss the different mediums and techniques used to create art traditionally and with modern means.",
+    "compare and contrast different cultures, civilizations and artistic expressions based on the knowledge they have acquired, and critically analyze their own cultural assumptions against those of other cultures across time and throughout the world."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED CORE: Complete the following three courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "ART M30",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST A: Select one of the following (3 units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ARTH M100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH M100H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH M130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH M150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST B: Select one",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ART M20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M23",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M31",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M32",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M33",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M40A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M43",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M44",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M49",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M50",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M70",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M71",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M77A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M79A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART M90",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DES M121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DES M130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DES M131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DES M143",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DES M150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M126A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M138",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOT M10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOT M20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST C: Select one",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 5
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "HUM M07",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HUM M10A",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HUM M10B",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HUM M11",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HUM M14",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "MUS M01",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "MUS M04",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "MUS M04H",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "MUS M09A",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "MUS M09AH",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "MUS M09B",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "MUS M09BH",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "THA M01",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "THA M01H",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "THA M04",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "THA M04H",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FREN M100",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FREN M110",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "GERM M100",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "GERM M110",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M150",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M152",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M160",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M162",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M170",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M180",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "ITAL M100",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "ITAL M110",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "JAPN M100",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "JAPN M110",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "JOUR M05",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M01",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M01H",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M11",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M12",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "SPAN M100",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "SPAN M110",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "SPAN M200",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "SPAN M210",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PSY M14",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST C1001",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M131",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M133",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M135",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M137",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M137H",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST C1002",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M141",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M143",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M145",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M164",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M25",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "HIST M25H",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "THA M02A",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M02",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M02H",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M03",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M08",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M13",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M14",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M21",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "PHIL M22",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "LAT M100",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "MUS M08",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "DES M133",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "DANC M31",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FTMA M101",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FTMA M102",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FTMA M103",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FTMA M104",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FTMA M105",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FTMA M106",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FTMA M107",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FTMA M108",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FTMA M109",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "FTMA M110",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   },
+   {
+    "code": "DES M100",
+    "why": "a course of a group that List C names without its courses, or one the page does not print"
+   }
+  ],
+  "notes": [
+   "List C names no course. It asks for one course of 3 to 5 units from five groups: 'Any LIST A or LIST B course not already used'; 'Any CSU transferable Art History course (except ARTH 100 Art Appreciation)'; 'Any Art or Humanities course articulated as Cal-GETC Area 3A'; 'Any course articulated as Cal-GETC Area 3B in: A language other than English (except ASL); Art, History, Humanities; Philosophy; Religion/Religious Studies; or The History of Costume'; 'Any course in Anthropology,  Archaeology, Ethnic Studies, Gender Studies, or History course articulated as Cal-GETC Area 4'. The record holds the list with its units and no course.",
+   "The page's own sum: the major 18 to 20 units, Cal-GETC 34, double-counted 3 to 6, electives 9 to 14, the degree 60.",
+   "The state's list for this degree also holds the courses of List C's groups, so this record places a part of it."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_22",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/art-history/art-history-aat/",
+  "retrieved": "2026-12-30 12:20 to 12:28 UTC",
+  "match_confidence": 95,
+  "match_why": "the page's heading is the state's title and award; 32 of the 118 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-22-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52748676871, 52751156582, 52752921092, 52753285041, 52754056426, 52754379047",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "68483d2bf9668f2b30f0c7c749ccca51b68be833c6dc06b47ac048fc28d5ad6c",
+  "parser_notes": [
+   "4 lists, 32 course rows, 3 outcomes"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (118 listed)"
+ }
+}

@@ -1,0 +1,1154 @@
+{
+ "college": "Los Angeles City College",
+ "control_number": "37221",
+ "shape": "adt",
+ "title": "FILM, TELEVISION, AND ELECTRONIC MEDIA",
+ "award": "A.S. T Degree",
+ "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=184",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 36,
+   "listed": 156,
+   "share": 0.231,
+   "missing": [
+    "AFROAM20",
+    "ARMEN1",
+    "ARMEN11",
+    "ARMEN12",
+    "ARMEN2",
+    "ARMEN35",
+    "ARMEN36",
+    "ART201",
+    "ART209",
+    "ART501",
+    "ARTHC1100",
+    "ARTHC1200",
+    "ARTHIST103",
+    "ARTHIST130",
+    "ARTHIST139",
+    "ARTHIST140",
+    "ARTHIST151",
+    "ARTHIST171",
+    "ASIAN1",
+    "ASL1",
+    "ASL2",
+    "ASL3",
+    "CHICANO4",
+    "CHICANO44",
+    "CHICANO47",
+    "CHICANO7",
+    "CHICANO8",
+    "CHINESE1",
+    "CHINESE10",
+    "CHINESE2",
+    "CHINESE3",
+    "CHINESE4",
+    "COMM130",
+    "DANCEST805",
+    "ENGLISH102",
+    "ENGLISH203",
+    "ENGLISH204",
+    "ENGLISH205",
+    "ENGLISH206",
+    "ENGLISH207",
+    "ENGLISH208",
+    "ENGLISH211",
+    "ENGLISH212",
+    "ENGLISH214",
+    "ENGLISH215",
+    "ENGLISH216",
+    "ENGLISH218",
+    "ENGLISH219",
+    "ENGLISH239",
+    "ENGLISH240",
+    "ENGLISH252",
+    "ENGLISH255",
+    "ENGLISH270",
+    "FRENCH1",
+    "FRENCH10",
+    "FRENCH2",
+    "FRENCH3",
+    "FRENCH4",
+    "HISTC1001",
+    "HISTC1002",
+    "HISTORY6",
+    "HISTORY7",
+    "HISTORY86",
+    "HISTORY87",
+    "HUMAN30",
+    "HUMAN31",
+    "HUMAN6",
+    "HUMAN61",
+    "HUMAN8",
+    "JAPAN1",
+    "JAPAN2",
+    "JAPAN3",
+    "JAPAN4",
+    "JAPAN9",
+    "KOREAN1",
+    "KOREAN10",
+    "KOREAN13",
+    "KOREAN2",
+    "KOREAN21",
+    "KOREAN22",
+    "KOREAN26",
+    "KOREAN3",
+    "KOREAN4",
+    "LING1",
+    "MUSIC101",
+    "MUSIC111",
+    "MUSIC121",
+    "MUSIC122",
+    "MUSIC135",
+    "MUSIC136",
+    "MUSIC141",
+    "MUSIC200",
+    "PHILOS1",
+    "PHILOS14",
+    "PHILOS20",
+    "PHILOS30",
+    "PHILOS32",
+    "PHILOS40",
+    "POLSCI5",
+    "RUSSIAN1",
+    "RUSSIAN10",
+    "RUSSIAN2",
+    "RUSSIAN3",
+    "RUSSIAN4",
+    "SPANISH1",
+    "SPANISH10",
+    "SPANISH11",
+    "SPANISH15",
+    "SPANISH2",
+    "SPANISH21",
+    "SPANISH22",
+    "SPANISH3",
+    "SPANISH35",
+    "SPANISH36",
+    "SPANISH4",
+    "SPANISH6",
+    "SPANISH9",
+    "THEATER100",
+    "THEATER110",
+    "THEATER338"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 9,
+   "codes": [
+    "CINEMA1",
+    "CINEMA2",
+    "CINEMA3",
+    "CINEMA331",
+    "CINEMA332",
+    "CINEMA501",
+    "JOURNAL105",
+    "TV4",
+    "TV9"
+   ],
+   "flagged": [
+    "CINEMA1",
+    "CINEMA2",
+    "CINEMA3",
+    "CINEMA331",
+    "CINEMA332",
+    "CINEMA501",
+    "JOURNAL105",
+    "TV4",
+    "TV9"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    19.0
+   ],
+   "stated": [
+    18.0,
+    20.0
+   ],
+   "against": "program",
+   "why": [],
+   "short_high": true,
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     52.0,
+     53.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": [],
+    "transfer": true,
+    "fill": [
+     7.0,
+     8.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Film, Television, and Electronic Media Associate in Science (AS-T) Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 20
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "CalGETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students demonstrate knowledge of the historical, cultural, and economic influences on the content of motion pictures and television, both narrative and non-narrative (documentary) film-making and non-scripted (“reality”) television programs.",
+    "Students demonstrate knowledge and command of the processes of writing, direction, production, post-production, and distribution of cinema (single–camera) and television (multi-camera) productions.",
+    "Students demonstrate knowledge of the job market pathways into the motion picture and television industries."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "MAJOR CORE COURSES (SELECT 6 UNITS)",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "T V 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "JOURNAL 105",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "T V 025-1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CINEMA 005",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CINEMA 004",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "CINEMA 018",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "CINEMA 501",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "PHOTO 501",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "LIST A, AREA A1: AUDIO",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CINEMA 009-1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST A, AREA A2: VIDEO OR FILM PRODUCTION",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CINEMA 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CINEMA 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "T V 009",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "LIST B: SELECT ONE COURSE (3 UNITS)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "CINEMA 006",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 007",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "T V 046",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST C: SELECT ONE COURSE (3 UNITS)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ANIMATN 218",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANIMATN 225",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GAD 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GAD 102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GAD 103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 911",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 921",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 931",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 941",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 009-2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 010",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 017",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 020",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 025",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 032-1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 032-2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 033-1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CINEMA 033-2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CINEMA 038-1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 038-2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 060",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "T V 004",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "T V 006",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "T V 007",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "T V 025-2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "T V 048",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "T V 049",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "T V 055",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "PHILOS 30",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PHILOS 32",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PHILOS 40",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "POL SCI 5",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "RUSSIAN 1",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "RUSSIAN 2",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "RUSSIAN 3",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "RUSSIAN 4",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "RUSSIAN 10",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 1",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 2",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 3",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 4",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 6",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 9",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 10",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 11",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 15",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 21",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 22",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 35",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPANISH 36",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARTHIST 103",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARTHC1100",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARTHC1200",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARTHIST 130",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARTHIST 139",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARTHIST 140",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARTHIST 151",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARTHIST 171",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCEST 805",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "MUSIC 101",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "MUSIC 111",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "MUSIC 121",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "MUSIC 122",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "MUSIC 135",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "MUSIC 136",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "MUSIC 141",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "MUSIC 200",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "THEATER 100",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "THEATER 110",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "THEATER 338",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ASL001",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ASL002",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ASL003",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "AFRO AM 20",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARMEN 1",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARMEN 2",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARMEN 11",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARMEN 12",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARMEN 35",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ARMEN 36",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ASIAN 1",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "CHICANO 4",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "CHICANO 7",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "CHICANO 8",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "CHICANO 44",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "CHICANO 47",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "CHINESE 1",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "CHINESE 2",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "CHINESE 3",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "CHINESE 4",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "CHINESE 10",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "COMM 130",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 102",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 203",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 204",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 205",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 206",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 207",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 208",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 211",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 212",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 214",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 215",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 216",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 218",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 219",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 239",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 240",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 252",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 255",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGLISH 270",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FRENCH 1",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FRENCH 2",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FRENCH 3",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FRENCH 4",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ART 201",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ART 209",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ART 501",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FRENCH 10",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HISTORY 6",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HISTORY 7",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HISTC1001",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HISTC1002",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HISTORY 86",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HISTORY 87",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HUMAN 6",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HUMAN 8",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HUMAN 30",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HUMAN 31",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HUMAN 61",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "JAPAN 1",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "JAPAN 2",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "JAPAN 3",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "JAPAN 4",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "JAPAN 9",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "KOREAN 1",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "KOREAN 2",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "KOREAN 3",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "KOREAN 4",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "KOREAN 10",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "KOREAN 13",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "KOREAN 21",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "KOREAN 22",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "KOREAN 26",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "LING 1",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PHILOS 1",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PHILOS 14",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PHILOS 20",
+    "why": "not printed in the program's section"
+   }
+  ],
+  "notes": [
+   "The core prints three choices of 3 units each and asks for 6 units of them. List A asks for one course from each of its two areas and prints 6 units for the two together, so neither area states a figure of its own.",
+   "List B also takes, as printed, 'ANY “LIST A” OR CORE COURSE NOT ALREADY USED'. List C also takes 'ANY COURSE NOT LISTED THAT IS APPROVED FOR CAL-GETC AREA 3A OR 3B, OR ANY COURSE FROM THE MAJOR CORE, “LIST A” OR “LIST B” NOT ALREADY USED'. Those courses stand once, in their own lists.",
+   "List C prints 3 units for one course; its four cooperative education courses print 1, 2, 3 and 4.",
+   "The section's header prints 'Major Units: 18-20 Total Units: Minimum of 60'."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_22",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=184",
+  "retrieved": "2026-12-30 12:20 to 12:28 UTC",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.S.-T), and the section prints the state's own number, 37221; 45 of the 178 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-22-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52748676871, 52751156582, 52752921092, 52753285041, 52754056426, 52754379047",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "05477c6b509aa77e0646aa54107527bf3e89b4064c89d3e06165239a07533c51",
+  "parser_notes": [
+   "5 lists, 45 course rows, 3 outcomes, catalog PDF pages 184 and 185"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (178 listed)"
+ }
+}

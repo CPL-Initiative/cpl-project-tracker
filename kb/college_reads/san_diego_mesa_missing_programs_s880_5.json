@@ -1,0 +1,26 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): San Diego Mesa College's Cal-GETC certificate (44739, no catalog record, live list 2026-12-30 03:32 UTC), the fifth read of its 2026-2027 curriQunet catalog (catalog 70). The fourth read (run 52753285041) opened the pattern: Areas 2 and 4 print their courses there, Areas 1 and 3 their opening lines alone, and the list that holds the areas is 19724. This read asks for the areas' numbers. The next plan opens the areas that stand on their own pages. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego Mesa College",
+ "questions": {
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "San Diego Mesa College (sdccd.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=19724",
+   "why": "the areas of the Cal-GETC pattern, by name and number",
+   "capture_view": true
+  }
+ ]
+}

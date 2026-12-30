@@ -1,0 +1,161 @@
+{
+ "college": "Moorpark College",
+ "control_number": "40636",
+ "shape": "noncredit",
+ "title": "Solar Tech",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/solartech-cocn/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    49.5,
+    49.5
+   ],
+   "stated": [
+    49.5,
+    49.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "SolarTech, Certificate of Completion",
+   "measure": "hours",
+   "total_units": {
+    "min": 49.5,
+    "max": 49.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "use construction tools safely and efficiently.",
+    "demonstrate knowledge of PV System components and PV systems.",
+    "design a grid-tied PV system that offsets 75% of a customer's residential energy bill.",
+    "describe the steps of installing a residential grid-tied PV  system.",
+    "calculate a cash flow analysis, including tax credits and other incentives, that projects payback on a PV system investment.",
+    "demonstrate understanding of the impact on the environment of gird-tied photovoltaic systems."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Course List",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 49.5,
+     "max": 49.5
+    },
+    "courses": [
+     {
+      "code": "ENSC M901",
+      "units": 32,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENSC M903",
+      "units": 17.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page writes the title as one word, 'SolarTech', and the state as two, 'Solar Tech'.",
+   "The figures are hours of noncredit instruction, as the page's last line says: 'Total Hours'.",
+   "The page's overview says the two courses 'are designed to fit into a 18-week, 50-hour period', and names solar panel installer as the first job."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_22",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/solartech-cocn/",
+  "retrieved": "2026-12-30 12:20 to 12:28 UTC",
+  "match_confidence": 95,
+  "match_why": "the page's heading is the state's title, written as one word, and its award; both courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-22-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52748676871, 52751156582, 52752921092, 52753285041, 52754056426, 52754379047",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "37d26d81ceb11defebaff5126239791649424c3c94eb76eb252093385d5edd99",
+  "parser_notes": [
+   "1 list, 2 course rows, 6 outcomes"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}

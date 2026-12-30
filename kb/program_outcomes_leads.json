@@ -1172,7 +1172,7 @@
  ],
  "rechecks_by_reason": {
   "college_prints_none": 156,
-  "catalog_prints_none": 80,
+  "catalog_prints_none": 82,
   "only_another_programs_set_is_printed": 7,
   "department_not_known": 4,
   "only_an_assessment_plan_prints_them": 1
@@ -3868,6 +3868,28 @@
    "control_number": "36387",
    "title": "Basic Vocabulary and Reading",
    "award": "Noncredit program",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Taft College",
+   "slug": "taft",
+   "control_number": "30011",
+   "title": "Liberal Arts: Business and Technology",
+   "award": "A.A. Degree",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Taft College",
+   "slug": "taft",
+   "control_number": "30013",
+   "title": "Liberal Arts Health and Physical Education",
+   "award": "A.A. Degree",
    "reason": "catalog_prints_none",
    "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
    "looked": "2026-12-30",
