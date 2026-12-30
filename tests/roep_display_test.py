@@ -145,6 +145,11 @@ check(b.within_total(23, {"min": 20, "max": None}) == 20, "within_total: a least
 check(b.within_total(23, {"min": None, "max": None}) == 23 and b.within_total(23, None) == 23,
       "within_total: a program that prints no total keeps the sum")
 check(b.within_total(None, {"min": 18, "max": 20}) is None, "within_total: no map read stays no figure")
+_src = open(b.__file__, encoding="utf-8").read()
+_figure = _src[_src.index('display["figure"] = {'):][:420]
+check('up_to = within_total(pl["cpl"], total)' in _src and '"up_to": up_to' in _figure
+      and '"path": within_total(along["cpl"], total)' in _figure and '"up_to": equivalent_units(up_to)' in _src,
+      "within_total: the figure, the map's figure and the hours' equivalent all pass through it")
 check(b.map_hints({"status": "refused"}) == {"named": set(), "choices": []}, "map_hints: an unread map adds nothing")
 pick = [{"rule": "choose_courses", "minimum": 1, "courses": [{"code": "C2", "units": 3}, {"code": "N4", "units": 3}]},
         {"rule": "all", "courses": [{"code": "N5", "units": 3, "alternatives": [{"code": "C3", "units": 3}]}]}]
