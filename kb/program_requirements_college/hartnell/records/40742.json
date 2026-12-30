@@ -1,0 +1,224 @@
+{
+ "college": "Hartnell College",
+ "control_number": "40742",
+ "shape": "noncredit",
+ "title": "High School Equivalency Preparation",
+ "award": "Noncredit program",
+ "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.HSE/requirements-ipyf8",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 5,
+   "listed": 6,
+   "share": 0.833,
+   "missing": [
+    "HSE640S"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    0.0,
+    0.0
+   ],
+   "stated": [
+    162.0,
+    162.0
+   ],
+   "against": "program",
+   "why": [
+    "a required course in 'Required Course: Complete ALL of the following Courses' has no units",
+    "a required course in 'Required Course: Complete ALL of the following Courses' has no units",
+    "a required course in 'Required Course: Complete ALL of the following Courses' has no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "High School Equivalency - NCCT.HSE",
+   "measure": "hours",
+   "total_units": {
+    "min": 162,
+    "max": 162
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "This noncredit program will provide students without a High School Diploma or its equivalent, the necessary skills to prepare for taking and passing the GED or HiSET equivalency exams and earning a California Certificate of High School Equivalency. Students will gain academic skills including: reading comprehension, critical thinking, basic composition including writing and editing a coherent text, inferences and interpretation, arithmetic, prealgebra, algebra and basic trigonometry skills. Students will also be able to apply those skills to the subject area tests for the GED or HiSET examinations. The program-level learning outcome for these courses is the preparation and successful completion of a high school equivalency by taking the GED/HiSET examinations, and acquiring skills necessary for continuing a student’s career or academic goals. These are no-cost courses, however, students will pay for High School Equivalency (GED or HiSET) examinations. This certificate is a zero-cost textbook program. Program Objective: Upon successful completion of this program a student will be able to: Apply the academic skills necessary for continuing career or academic goals by preparing for and successfully completing a high school equivalency examination"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Course: Complete ALL of the following Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "HSE640",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HSE650",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required Course: Complete ALL of the following Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "HSE650",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HSE650S",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required Course: Complete ALL of the following Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "HSE660",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HSE660S",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "HSE 640S",
+    "why": "named in the page's description and not in its lists"
+   }
+  ],
+  "notes": [
+   "The page is headed 'High School Equivalency', and its first words name the award: 'The Certificate of Competency in High School Equivalency Preparation'.",
+   "The first of the three lists prints HSE640 or HSE650. The page's own description has HSE 640S, the Spanish section, in that place, and the state lists it too, so the page's HSE650 looks like a slip. It stands here as printed.",
+   "The program is counted in hours: the page prints 'Non Credit - Total hours 162' and 'Total Required Credits 0'. It prints no hours beside a course, so each course's units are empty.",
+   "The page's note on a student activities fee, which stands under its outcomes, is left out."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_14",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.HSE/requirements-ipyf8",
+  "retrieved": "2026-12-29 15:04-15:11 PT",
+  "match_confidence": 95,
+  "match_why": "the page names the certificate by the state's title, under the heading 'High School Equivalency'; 5 of the 6 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-14-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52625305496, 52625394116, 52629349792, 52633155308, 52634605496, 52635061851, 52635607540, 52635812006",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "506d8dbb59494ec54e359dbc64098233f114ddee7ac7eccf3205f5fff6592f14",
+  "parser_notes": [
+   "3 lists, 3 course rows, the program page's Requirements and General tabs"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
+ }
+}

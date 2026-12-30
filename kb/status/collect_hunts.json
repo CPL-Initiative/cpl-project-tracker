@@ -2,16 +2,16 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 331,
-    "frees": 18610,
+    "rows": 333,
+    "frees": 18606,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 18610,
+      "courses": 18606,
       "credentials": 847,
       "other": 5003,
-      "programs": 2537
+      "programs": 2539
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -24,7 +24,7 @@
       },
       "outline_source": {
         "rows": 12,
-        "frees": 9273
+        "frees": 9269
       },
       "programs_tool_gap": {
         "rows": 6,
@@ -358,6 +358,10 @@
         "rows": 1,
         "frees": 1
       },
+      "programs_record_missing": {
+        "rows": 1,
+        "frees": 1
+      },
       "programs_read_refused": {
         "rows": 1,
         "frees": 1
@@ -371,6 +375,10 @@
         "frees": 1
       },
       "run_left_no_record": {
+        "rows": 1,
+        "frees": 1
+      },
+      "programs_page_unread": {
         "rows": 1,
         "frees": 1
       },
@@ -877,7 +885,7 @@
       "found_on": "2026-12-16",
       "path_state": "sam_hunting",
       "frees": {
-        "n": 472,
+        "n": 468,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -2456,7 +2464,7 @@
       "kind": "outline_read_fault",
       "college": "Golden West College",
       "source": "Course outlines, read run 52527816898",
-      "reason": "a new-only reread asks for 65 courses (the records name 664 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 599); its newest read (run 52527816898) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 49 courses (the records name 638 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 589); its newest read (run 52527816898) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-29",
       "frees": {
         "n": 75,
@@ -3059,7 +3067,7 @@
       "leaves_when": "each of the 45 has a record read from its own page and loaded, or a recorded reason",
       "pillar": "Build",
       "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)",
-      "recheck_note": "S880, 2026-12-29: Gavilan 21290's filed read was of another program's page (4148/4045, Spanish Non-Native Speakers Option 2). A record from its own page (4148/4043) takes its place in batch hand_filed_20261229_missing_8, ready to load. The other 44 were not looked at in this round. S880n, 2026-12-27 (the 12:12Z firing), one live read at database time 12:14Z: 0 of the 45 held a record then."
+      "recheck_note": "S880, 2026-12-29: Allan Hancock 42208 and 42210 were filed from other programs' entries (28876/30924, Viticulture Level 1, and 28876/31644, Winemaking). A record of each one's own entry (28876/30923 and 28876/30922) takes its place in batch hand_filed_20261229_missing_15, ready to load. S880, 2026-12-29: Gavilan 21290's filed read was of another program's page (4148/4045, Spanish Non-Native Speakers Option 2). A record from its own page (4148/4043) takes its place in batch hand_filed_20261229_missing_8, ready to load. The other 44 were not looked at in this round. S880n, 2026-12-27 (the 12:12Z firing), one live read at database time 12:14Z: 0 of the 45 held a record then."
     },
     {
       "area": "courses",
@@ -3908,7 +3916,7 @@
       "kind": "outline_read_fault",
       "college": "Coastline Community College",
       "source": "Course outlines, read run 52540760915",
-      "reason": "a new-only reread asks for 19 courses (the records name 571 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 552); its newest read (run 52540760915) shows a read fault, 16 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 18 courses (the records name 570 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 552); its newest read (run 52540760915) shows a read fault, 16 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-29",
       "frees": {
         "n": 24,
@@ -4709,7 +4717,7 @@
       "kind": "outline_reread",
       "college": "Lemoore College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 312 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 311 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
       "found_on": "2026-12-27",
       "frees": {
         "n": 14,
@@ -7521,7 +7529,7 @@
       ],
       "pillar": "Collect",
       "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. 42208 and 42210 hold no record."
+      "recheck_note": "S880, 2026-12-29: the catalog's entry for each program was read on its own (college-page-read run 52621629279). A record of it takes the earlier file's place in batch hand_filed_20261229_missing_15, ready to load; the row can close once both are live. S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. 42208 and 42210 hold no record."
     },
     {
       "id": "hunt-programs-hancock-12129-30363-rereads-held-s803n",
@@ -8965,7 +8973,7 @@
       ],
       "pillar": "Collect",
       "from": "S808n night run, the 08:12Z firing of 2026-12-14",
-      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. The live row is run 38979392604, loaded Oct 16, read from the networking-fundamentals page. The read of 43533 alone was not sent."
+      "recheck_note": "S880, 2026-12-29: the program's own page was read (run 52632011143) and its record holds its six courses (kb/program_requirements_college/reread_20261229_wrong_page_1.json). It leaves when that run's re-read is live."
     },
     {
       "area": "programs",
@@ -9186,6 +9194,34 @@
         "No source"
       ],
       "key": "outline_by_hand|Riverside City College",
+      "examples_note": "one item"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-san-diego-mesa-mathematics-2-no-record-s880",
+      "key": "hunt-programs-san-diego-mesa-mathematics-2-no-record-s880",
+      "kind": "programs_record_missing",
+      "college": "San Diego Mesa College",
+      "pillar": "Collect",
+      "source": "Page read 52506163109 of 2026-12-29 (kb/college_reads/san_diego_mesa_empty_records_5_s880.json)",
+      "reason": "San Diego Mesa's 2026-27 catalog prints Mathematics 2.0, Associate in Science for Transfer, and its page lists the nine courses the state lists for 46664. That program has no catalog record here. The page was read on December 29, 2026 for another program, the older Mathematics degree (31695), which the catalog no longer prints.",
+      "examples": [
+        "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs/math2-adt/22339 (nine courses; run 52506163109)"
+      ],
+      "found_on": "2026-12-29",
+      "recheck_on": "2027-01-05",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "programs"
+      },
+      "leaves_when": "A record of 46664 with its nine courses is on file and live.",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "from": "kb/reference/area_hunt_seeds.json",
       "examples_note": "one item"
     },
     {
@@ -9660,6 +9696,34 @@
     },
     {
       "area": "programs",
+      "id": "hunt-programs-taft-catalog-addendum-no-address-s880",
+      "key": "hunt-programs-taft-catalog-addendum-no-address-s880",
+      "kind": "programs_page_unread",
+      "college": "Taft College",
+      "pillar": "Collect",
+      "source": "Page reads 52632011143 and 52632666572 of 2026-12-29 (kb/college_reads/taft_wrong_page_s880_2.json and taft_wrong_page_s880_3.json)",
+      "reason": "The front page of Taft's 2026-2027 catalog names a 2026-2027 Catalog Addendum and gives no address for it. The catalog's list of 52 degrees and certificates does not name Associate of Science in Modern Policing (46515), and the addendum is the one part of the catalog that was not read. The program is filed as not in the catalog, to verify (letter C), so it stays in the count.",
+      "examples": [
+        "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog (names the addendum; run 52632666572)"
+      ],
+      "found_on": "2026-12-29",
+      "recheck_on": "2027-01-12",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "programs"
+      },
+      "leaves_when": "A read of the addendum says whether it prints Modern Policing, or a person at the college says whether the degree is offered.",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "from": "kb/reference/area_hunt_seeds.json",
+      "examples_note": "one item"
+    },
+    {
+      "area": "programs",
       "id": "hunt-programs-west-valley-held-below-80-s819",
       "key": "hunt-programs-west-valley-held-below-80-s819",
       "kind": "programs_held_for_person",
@@ -10013,7 +10077,7 @@
       ],
       "pillar": "Collect",
       "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-      "recheck_note": "S880, 2026-12-29 (round s880j): Victor Valley's three are answered from its 2026-27 catalog. The college deactivated 04942 in 2023-2024 (its Teach Out page), and the catalog prints neither 07532 nor 10798 as a program it offers. S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): Allan Hancock 14 of 20 live (none for 07181, 09515, 10151, 15599, 15600, 45033); Bakersfield 9 of 9; Victor Valley 14 of 17; Napa Valley 2 of 7 (none for 03686, 03698, 19943, 19947, 35806)."
+      "recheck_note": "S880, 2026-12-29 (round s880q): Allan Hancock's six are answered from its 2026-27 catalog. The catalog prints 07181, 10151 and 45033, and each has a record (batch hand_filed_20261229_missing_15, ready to load); it prints none of 09515, 15599 and 15600. S880, 2026-12-29 (round s880j): Victor Valley's three are answered from its 2026-27 catalog. The college deactivated 04942 in 2023-2024 (its Teach Out page), and the catalog prints neither 07532 nor 10798 as a program it offers. S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): Allan Hancock 14 of 20 live (none for 07181, 09515, 10151, 15599, 15600, 45033); Bakersfield 9 of 9; Victor Valley 14 of 17; Napa Valley 2 of 7 (none for 03686, 03698, 19943, 19947, 35806)."
     },
     {
       "area": "programs",

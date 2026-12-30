@@ -767,3 +767,7 @@ From the catalog records of rounds one and two (San Francisco, Skyline, Mt. San 
 ## Moved from INDEX.md, *Update history* (S880, sixteenth checkpoint)
 
 - **2026-12-29 (Sky 880, an eighth checkpoint, light, that saves):** COBI's new front page is on for everyone, and the old one stays at `?front=old` until January 4, 2027 at least; CPL Pathways names the certifications that earn credit in a program, those a college could adopt and those it could be asked to evaluate; 278 courses left cards that held two courses, on Sam's three answers, with an undo beside the write; eight more catalog records are live at Mt. San Antonio and Ohlone; and the accessibility check measures every word where it stands ([handoff](session_881_handoff.md)).
+
+## Moved from INDEX.md, *Update history* (S880, seventeenth checkpoint)
+
+- **2026-12-29 (Sky 880, a ninth checkpoint, full, that saves):** 44 catalog records are live at Golden West and Los Angeles Southwest, and Glendale and San Diego College of Continuing Education are read; a certification that needs a graduate degree first is off *Request* in CPL Pathways and says so in the Credential Catalog; SkyView's map holds the 278 moved courses, and the 291 surest groups left are read by hand, 277 of them ready for Sam's yes; closing a course's details keeps the reader's place; and two checks run on every pull request where the short run had skipped them ([handoff](session_881_handoff.md)).

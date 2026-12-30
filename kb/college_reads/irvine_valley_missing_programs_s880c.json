@@ -1,0 +1,97 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): the entries Irvine Valley College's list names for its programs with no catalog record (run 52625900573), its graduation requirements with the pages under them, and its page of additions, revisions and deletions. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Irvine Valley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's number.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51395",
+   "why": "Humanities A.A. (04149)",
+   "cq_view": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51347",
+   "why": "Sociology A.A. (04177)",
+   "cq_view": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51467",
+   "why": "Child Development - Infant/Toddler, the certificate of achievement (20847)",
+   "cq_view": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51468",
+   "why": "the same title, the A.S. degree (10280)",
+   "cq_view": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51465",
+   "why": "Child Development - School-Age Child, the certificate of achievement (20845)",
+   "cq_view": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51466",
+   "why": "the same title, the A.S. degree (10281)",
+   "cq_view": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49077",
+   "why": "the eight pages under Graduation Requirements",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+   "why": "Graduation Requirements, with the pages under it (44990, 18029, 18030)",
+   "cq_view": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/51541/51541/51541",
+   "why": "Additions, Revisions, and Deletions: whether it names a program of the fifteen",
+   "cq_view": true,
+   "cq_catalog": 4690
+  }
+ ]
+}

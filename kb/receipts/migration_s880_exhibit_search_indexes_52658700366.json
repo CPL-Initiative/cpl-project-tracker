@@ -1,0 +1,42 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-30_s880_exhibit_search_indexes.sql",
+ "name": "s880_exhibit_search_indexes",
+ "version": "20261230015845",
+ "sha256": "d0a2ae59076c298b0e3f85f822d0f27126e13cf664715e7f1523fb8f1f28b034",
+ "run": "52658700366",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {},
+  "rewrites": [],
+  "backup_tables": {},
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]",
+ "live_read": {
+  "at": "2026-12-30T02:02:48Z",
+  "indexes": {
+   "chatbox_exhibits_word_count_fts": "CREATE INDEX chatbox_exhibits_word_count_fts ON public.chatbox_exhibits USING gin (((to_tsvector('english'::regconfig, ((cx_search_norm(exhibit_title) || ' '::text) || cx_search_norm(discipline))) || to_tsvector('simple'::regconfig, ((cx_search_norm(exhibit_title) || ' '::text) || cx_search_norm(discipline))))))",
+   "chatbox_exhibits_topic_english_fts": "CREATE INDEX chatbox_exhibits_topic_english_fts ON public.chatbox_exhibits USING gin (((setweight(to_tsvector('english'::regconfig, cx_search_norm(exhibit_title)), 'A'::\"char\") || setweight(to_tsvector('english'::regconfig, cx_search_norm(discipline)), 'B'::\"char\"))))",
+   "chatbox_exhibits_topic_simple_fts": "CREATE INDEX chatbox_exhibits_topic_simple_fts ON public.chatbox_exhibits USING gin (((setweight(to_tsvector('simple'::regconfig, cx_search_norm(exhibit_title)), 'A'::\"char\") || setweight(to_tsvector('simple'::regconfig, cx_search_norm(discipline)), 'B'::\"char\"))))"
+  },
+  "all_valid": true,
+  "size": "1,696 kB for the three",
+  "timing": {
+   "call": "search_exhibits_by_topic_v2(array['paramedic','emergency','medical','services','moreno','valley'], null, 60, 0.05, 0.6)",
+   "before_ms": 2500,
+   "before_at": "2026-12-30T01:04Z",
+   "after_ms": 76,
+   "after_at": "2026-12-30T01:59Z",
+   "after_rows": 60,
+   "inside_a_live_answer_ms": 653,
+   "inside_a_live_answer_at": "2026-12-30T02:00:47Z",
+   "inside_note": "about 40 reads of one answer run at the same time; the same read took 1,232 to 3,419 ms in four live answers of 01:15Z to 01:16Z"
+  }
+ }
+}

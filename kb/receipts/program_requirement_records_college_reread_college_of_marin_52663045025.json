@@ -1,0 +1,193 @@
+{
+ "college": "College of Marin",
+ "reread_run": "52663045025",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52629540480",
+ "at": "2026-12-30T02:29:16Z",
+ "posted": 1,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 1,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "40777"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 1,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'College of Marin' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52629540480;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "checks": {
+    "listed": 12,
+    "placed": 12,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "COA in MMST, Graphic Design",
+      "rule": "all",
+      "stated": {
+       "max": 24.5,
+       "min": 24.5
+      },
+      "courses": [
+       {
+        "code": "MMST101",
+        "units": 0.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "MMST110",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "MMST111",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "MMST112",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "GDES112",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "GDES115",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "MMST115",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "GDES120",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "MMST120",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "GDES122",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "MMST122",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "GDES132",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "MMST132",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "GDES200",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "MMST200",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [
+      "entry level occupations in the Multimedia Industry"
+     ],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Develop and update traditional and digital graphic design knowledge and skills.",
+      "Demonstrate understanding of graphic design terminology and comprehension during discussions, presentations, and critiques.",
+      "Written communication of concepts with visual examples as necessitated (e.g. photographs, sketches, and/or storyboards) applied in all graphic design assignments.",
+      "Demonstrated research, analysis, and development applied to solve visual and/or technical problems and to communicate ideas in all assignments.",
+      "Submit accurate, finished assignments and projects that are of suitable for inclusion within a personal portfolio of graphic design work."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 24.5,
+      "min": 24.5
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "COA in MMST, Graphic Design",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 24.5,
+   "total_min": 24.5,
+   "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-multimedia-studies-graphic-design-fall-2020-credit-noncredit",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38984695817,
+   "program_title": "Graphic Design",
+   "control_number": "40777"
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "college": "Cerro Coso Community College",
+ "control_number": "32777",
+ "shape": "adt",
+ "title": "English",
+ "award": "A.A- T Degree",
+ "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=91",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 2,
+   "share": 0.0,
+   "missing": [
+    "ENGLC102",
+    "ENGLC102H"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 16,
+   "codes": [
+    "ENGLC1003",
+    "ENGLC1003H",
+    "ENGLC141",
+    "ENGLC221",
+    "ENGLC221H",
+    "ENGLC222",
+    "ENGLC222H",
+    "ENGLC231",
+    "ENGLC232",
+    "ENGLC235",
+    "ENGLC235H",
+    "ENGLC241",
+    "ENGLC242",
+    "ENGLC245",
+    "ENGLC245H",
+    "ENGLC249"
+   ],
+   "flagged": [
+    "ENGLC1003",
+    "ENGLC1003H",
+    "ENGLC141",
+    "ENGLC221",
+    "ENGLC221H",
+    "ENGLC222",
+    "ENGLC222H",
+    "ENGLC231",
+    "ENGLC232",
+    "ENGLC235",
+    "ENGLC235H",
+    "ENGLC241",
+    "ENGLC242",
+    "ENGLC245",
+    "ENGLC245H",
+    "ENGLC249"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    19.0,
+    24.0
+   ],
+   "stated": [
+    19.0,
+    19.0
+   ],
+   "against": "program",
+   "why": [],
+   "meets": true,
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     54.0,
+     59.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     35.0,
+     35.0
+    ],
+    "why": [],
+    "transfer": true,
+    "fill": [
+     1.0,
+     6.0
+    ]
+   },
+   "also_from": [
+    {
+     "block": "List C - Select any course not already used from List A or B",
+     "from": [
+      "List A - Select two of the following courses",
+      "List B - Select one course not already used from List A and one of the following courses; or two of the following courses"
+     ]
+    }
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 9,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "English Associate in Arts Degree for Transfer (AA-T)",
+   "measure": "units",
+   "total_units": {
+    "min": 19,
+    "max": 19
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 35,
+    "max": 35
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Read critically a variety of literary works in English, including diverse voices and cultures.",
+    "Identify key elements of literary genres in order to analyze and interpret texts.",
+    "Relate literary works to their historical, cultural, and aesthetic contexts.",
+    "Define, identify, and analyze literary and dramatic techniques in a variety of works.",
+    "Compose formal written analyses of texts that demonstrate appropriate academic discourse and the conventions of literary analysis."
+   ],
+   "careers": [
+    "teaching",
+    "journalism",
+    "publishing and editing",
+    "technical writing",
+    "public relations",
+    "advertising",
+    "law",
+    "communications",
+    "government"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Select one of the following two courses",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ENGL C1003",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL C1003H",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "List A - Select two of the following courses",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ENGL C221",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL C221H",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C222",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL C222H",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C231",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C232",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C241",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C242",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "List B - Select one course not already used from List A and one of the following courses; or two of the following courses",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ENGL C141",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C235",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL C235H",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C245",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL C245H",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C249",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "List C - Select any course not already used from List A or B",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ENGL C102",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ENGL C102H",
+    "why": "not printed in the program's section"
+   }
+  ],
+  "notes": [
+   "List B takes two of its own courses, or one of them with one course List A has left; its own courses stand here.",
+   "List C names no course of its own: it takes any course of List A or List B not already used.",
+   "The state lists ENGL C102 and ENGL C102H, Critical Thinking Through Literature. The catalog's course descriptions give that name as the earlier title of ENGL C1003 (PDF p.157)."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_14",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=91",
+  "retrieved": "2026-12-29 14:14-14:24 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.A.-T); 0 of the 2 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "places_none_of_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-14-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52625305496, 52625394116, 52629349792, 52633155308, 52634605496, 52635061851, 52635607540, 52635812006",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "3a2b55c42d9ed055adc0b95c88021cafd681da38aff01776389ba13f54785fd9",
+  "parser_notes": [
+   "4 lists, 11 course rows, catalog PDF page 65 and 91 and 92"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}

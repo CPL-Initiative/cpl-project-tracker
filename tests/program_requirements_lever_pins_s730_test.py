@@ -15,9 +15,9 @@ heading). The pages are the hand-filed 2026-27 catalog as S714's page read print
      word and at least the accept share of the listed courses, and moves off the filed p.177.
   2. The pin moves no other program: Folsom Lake's three S714 pins are as they were.
   3. Allan Hancock: Agricultural Science A.S. 43770 is pinned to its own curriQunet entry (28876/31144), whose title
-     rule A binds and the Agricultural Business A.S.-T entry the filed capture handed it does not; Viticulture
-     Levels 2 and 3 (42208, 42210) and East Los Angeles's Cal-GETC certificate 45028 are named gaps, each once, with
-     a defined reason and a note, and none is also pinned.
+     rule A binds and the Agricultural Business A.S.-T entry the filed capture handed it does not; East Los Angeles's
+     Cal-GETC certificate 45028 is a named gap, once, with a defined reason and a note, and is not also pinned.
+     Viticulture Levels 2 and 3 (42208, 42210) were two until S880 filed a record of each one's own entry.
 Pure stdlib.
 """
 import json
@@ -80,7 +80,7 @@ check(sorted(pins) == ["21193", "38736", "38898", "45568"]
       and [pins[cn]["page"] for cn in ("21193", "38898", "45568")] == [184, 382, 395],
       "Folsom Lake's S714 pins (21193, 38898, 45568) are as they were")
 
-# ── 3. Allan Hancock: 43770's pin names its own entry; Levels 2 and 3 are named gaps ─────────────────────────────
+# ── 3. Allan Hancock: 43770's pin names its own entry; its file of named gaps names none now ─────────────────────────────
 AHC = "Allan Hancock College"
 hpins = C.site_pin_entries(AHC, item1=False)
 check(sorted(hpins) == ["43770"] and hpins["43770"]["url"].endswith("/28545/28876/31144"),
@@ -93,7 +93,7 @@ other = dict(own, title="Agricultural Business - Associate in Science for Transf
 refused, _ = C.site_heading_names(other, {"title": "Agricultural Science", "award": "A.S. Degree"})
 check(named and not refused, "rule A binds 43770 on its own entry's heading and refuses the Agricultural Business "
                              "A.S.-T entry the filed capture handed it")
-for slug, want in (("allan_hancock", {"42208", "42210"}), ("east_los_angeles", {"45028"})):
+for slug, want in (("allan_hancock", set()), ("east_los_angeles", {"45028"})):     # Hancock's two have records since S880 (hand_filed_20261229_missing_15.json)
     with open(os.path.join(ROOT, "kb", "program_requirements_college", slug, "named_gaps_s730.json")) as fh:
         ng = json.load(fh)
     got_cns = [g["control_number"] for g in ng["programs"]]

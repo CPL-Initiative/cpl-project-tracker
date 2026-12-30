@@ -1,17 +1,10 @@
-{"schema":1,"college":"Cerritos College","slug":"cerritos","basis":"live","census_at":"2026-12-30 00:43Z","correction_rules":true,"programs":[
-{"cn":"24018","title":"Courses in High School Equivalency","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"02242","title":"Dental Assisting","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19176","title":"Liberal Arts & Sciences: Self-Development and  Social Behavior","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19162","title":"Liberal Arts and Sciences: Art and Culture","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19163","title":"Liberal Arts and Sciences: Communication","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19166","title":"Liberal Arts and Sciences: Culture and Society","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19168","title":"Liberal Arts and Sciences: Earth and Space Sciences","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19170","title":"Liberal Arts and Sciences: Historical Perspectives","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19172","title":"Liberal Arts and Sciences: Literature and Languages","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19174","title":"Liberal Arts and Sciences: Media Studies","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19178","title":"Liberal Arts and Sciences: Social & Behavioral Science","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19180","title":"Liberal Arts and Sciences: Visual Communication","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"02241","title":"Medical Assistant","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"09930","title":"Welding Technology : Gas Tungsten Arc Welding","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"02229","title":"Welding Technology: Arc Welding","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
+{"schema":1,"college":"Cerritos College","slug":"cerritos","basis":"live","census_at":"2026-12-30 02:44Z","correction_rules":true,"programs":[
+{"cn":"45455","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"not_loaded","lever":"reconcile_then_load","url":"https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/cal-getc-cert/"},
+{"cn":"24018","title":"Courses in High School Equivalency","award":"Noncredit program","cause":"not_loaded","lever":"load","url":"https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/courses-in-ged-test-prep-english/"},
+{"cn":"02242","title":"Dental Assisting","award":"A.A. Degree","cause":"not_loaded","lever":"load","url":"https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/dental-assisting-certificate-achievement/"},
+{"cn":"19176","title":"Liberal Arts & Sciences: Self-Development and  Social Behavior","award":"A.A. Degree","cause":"not_loaded","lever":"load","url":"https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/"},
+{"cn":"19178","title":"Liberal Arts and Sciences: Social & Behavioral Science","award":"A.A. Degree","cause":"not_loaded","lever":"load","url":"https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/"},
+{"cn":"02241","title":"Medical Assistant","award":"A.S. Degree","cause":"not_loaded","lever":"load","url":"https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/medical-assistant-certifciate-achievement/"},
+{"cn":"09930","title":"Welding Technology : Gas Tungsten Arc Welding","award":"A.A. Degree","cause":"not_loaded","lever":"load","url":"https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/gas-tungsten-arc-welding-as/","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
+{"cn":"02229","title":"Welding Technology: Arc Welding","award":"A.A. Degree","cause":"not_loaded","lever":"load","url":"https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/arc-welding-as/","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]}
 ]}

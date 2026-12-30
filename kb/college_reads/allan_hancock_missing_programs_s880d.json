@@ -1,0 +1,54 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Allan Hancock College's pages on transfer to the University of California and to the California State University and on the associate degree for transfer, which its sections' views stopped before (runs 52625900573 and 52627643162), for the courses of the Cal-GETC pattern (45033). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Allan Hancock College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's number.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28550/28847/31389",
+   "why": "Transfer to the University of California (45033)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28550/28847/31390",
+   "why": "Transfer to the California State University (45033)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28549/28851/31370",
+   "why": "Graduation Requirements for an Associate Degree for Transfer (45033)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/Catalog/iq/28550/28847/31390",
+   "why": "the page on transfer to the California State University as a reader sees it, for the address of a chart",
+   "capture_view": true,
+   "links": "(?i)getc|pdf|general education|advising",
+   "links_cap": 60
+  }
+ ]
+}

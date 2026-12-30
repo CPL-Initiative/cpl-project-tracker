@@ -1,0 +1,288 @@
+{
+ "college": "Irvine Valley College",
+ "control_number": "10281",
+ "shape": "degree",
+ "title": "School-Age Child",
+ "award": "A.S. Degree",
+ "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51466",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 14,
+   "codes": [
+    "HD120",
+    "HD131",
+    "HD145",
+    "HD15",
+    "HD150",
+    "HD168C",
+    "HD170",
+    "HD266",
+    "HD267",
+    "HD268",
+    "HD271",
+    "HD7",
+    "PSYC7",
+    "SOCI15"
+   ],
+   "flagged": [
+    "HD120",
+    "HD131",
+    "HD145",
+    "HD15",
+    "HD150",
+    "HD168C",
+    "HD170",
+    "HD266",
+    "HD267",
+    "HD268",
+    "HD271",
+    "HD7",
+    "PSYC7",
+    "SOCI15"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    30.0,
+    30.0
+   ],
+   "stated": [
+    30.0,
+    30.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 7,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Child Development - School-Age Child - A.S. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 30,
+    "max": 30
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "IVC AS general education or Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": [
+    "teachers",
+    "aides",
+    "preschool directors",
+    "elementary school teachers",
+    "resource specialists",
+    "consultants",
+    "related human service fields"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Complete the following courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 30,
+     "max": 30
+    },
+    "courses": [
+     {
+      "code": "HD 7",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PSYC 7",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 15",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "SOCI 15",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 145",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 266",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 267",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 268",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 170",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 271",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 168C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog prints the program as a branch of Child Development: 'Child Development - School-Age Child - A.S. Degree'.",
+   "A course printed 'same as' another stands as one row, the other code beside it.",
+   "The entry prints no outcomes.",
+   "The catalog marks HD 120, HD 150, HD 267, HD 268 and HD 271 'Archive' and prints them among the required courses.",
+   "The catalog's page of graduation requirements asks for 60 semester units in all ('Complete a minimum of 12 semester units, out of the required 60 total semester units, at South Orange County Community College District.') and says of general education: 'Students who are new or who have lost catalog rights may complete either the AA or AS general education pattern (based on their major) or the Cal‑GETC.' It sends the student to a chart for the college's own pattern and prints no units for it, so the record holds the major and names the patterns."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_15",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51466",
+  "retrieved": "2026-12-29 14:29-14:34 PT",
+  "match_confidence": 95,
+  "match_why": "the catalog prints the state's title as a branch of Child Development, 'Child Development - School-Age Child - A.S. Degree'; same award (A.S.); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-15-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563, 52637631337",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "955a76c5d226084bd9ab9238e8b47b5ae5c4a4bfe79c57c4fb953c29cc377eaa",
+  "parser_notes": [
+   "1 list, 12 course rows, pages 51466 and 48963"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

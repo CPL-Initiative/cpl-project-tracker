@@ -97,6 +97,15 @@ THE BATCH MISSING_13 (S880, the same ask at four more colleges). It holds the pr
 Angeles (17), Los Angeles Harbor (14) and Imperial Valley (18) that had no record and that their 2026-27 catalogs print. All 70
 carry their verdict in kb/reference/programs/catalog_check_round_s880m_2026-12-29.json, and tests/missing_records_s880m_test.py
 reads the records again, word for word.
+THE BATCH MISSING_15 (S880, the same ask at four more colleges). It holds the programs of Cerritos and Allan Hancock (16 each),
+Riverside City and Irvine Valley (15 each) that had no record and that their 2026-27 catalogs print, and two of Allan Hancock's
+whose earlier file named no course. All 62 carry their verdict in kb/reference/programs/catalog_check_round_s880q_2026-12-29.json,
+and tests/missing_records_s880q_test.py reads the records again, word for word.
+
+THE BATCH MISSING_14 (S880, the same ask at four more colleges). It holds the programs of Cerro Coso (18), Santa Ana and Laney
+(17 each) and Hartnell (16) that had no record and that their 2026-27 catalogs print. All 68 carry their verdict in
+kb/reference/programs/catalog_check_round_s880p_2026-12-29.json, and tests/missing_records_s880p_test.py reads the records
+again, word for word.
 
 THE BATCH MISSING_16 (S880, the same ask at four more colleges). It holds the programs of San Diego City and College of Alameda (14
 each), and of Palomar (11), that had no record and that their 2026-27 catalogs print. Los Angeles Trade-Technical's catalog prints none
@@ -184,6 +193,11 @@ MISSING_12 = "hand_filed_20261229_missing_12"
 # The ones of Los Angeles Pierce's 21, West Los Angeles's 17, Los Angeles Harbor's 14 and Imperial Valley's 18 missing programs whose
 # current catalog prints them (S880).
 MISSING_13 = "hand_filed_20261229_missing_13"
+# The ones of Cerritos's and Allan Hancock's 16 missing programs each, and Riverside City's and Irvine Valley's 15 each, whose current
+# catalog prints them (S880).
+MISSING_15 = "hand_filed_20261229_missing_15"
+# The ones of Cerro Coso's 18 missing programs, Santa Ana's and Laney's 17 each, and Hartnell's 16, whose current catalog prints them (S880).
+MISSING_14 = "hand_filed_20261229_missing_14"
 # The ones of San Diego City's and College of Alameda's 14 missing programs each, and Palomar's 11, whose current catalog prints them;
 # Los Angeles Trade-Technical's prints none of its 12 (S880).
 MISSING_16 = "hand_filed_20261229_missing_16"

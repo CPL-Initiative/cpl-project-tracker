@@ -215,6 +215,8 @@ INVENTORY_ONLY_ROUND = os.path.join(HERE, "reference", "programs", "inventory_on
 #   s880k  Sierra (23), Sacramento City and San Joaquin Delta (22 each)
 #   s880l  Santa Rosa Junior College (25), Napa Valley and Diablo Valley (19 each), and Cuesta (18)
 #   s880m  Los Angeles Pierce (21), West Los Angeles (17), Los Angeles Harbor (14) and Imperial Valley (18)
+#   s880q  Cerritos and Allan Hancock (16 each), Riverside City and Irvine Valley (15 each)
+#   s880p  Cerro Coso (18), Santa Ana and Laney (17 each), and Hartnell (16)
 #   s880r  San Diego City and College of Alameda (14 each), Los Angeles Trade-Technical (12) and Palomar (11)
 ROUND_NAME = re.compile(r"^catalog_check_round_(s\d+[a-z]?)_(20\d\d-\d\d-\d\d)\.json$")
 

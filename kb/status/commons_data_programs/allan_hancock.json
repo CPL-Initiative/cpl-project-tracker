@@ -1,8 +1,0 @@
-{"schema":1,"college":"Allan Hancock College","slug":"allan_hancock","basis":"live","census_at":"2026-12-30 00:43Z","correction_rules":true,"programs":[
-{"cn":"09515","title":"Applied Design/Media: Animation: Traditional Drawing","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"45033","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"07181","title":"Graphic Communication","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"18575","title":"Liberal Arts- Mathematics & Science","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"18576","title":"Liberal Arts: Social & Behavioral Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"45970","title":"Barbering","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]}
-]}
