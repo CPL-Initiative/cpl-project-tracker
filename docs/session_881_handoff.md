@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 733 (Dec 30, 07:26Z)
+
+- **#5843 (round 17) merged about 07:25Z;** `$S/door/after17.sh` (job `be735k27p`) loads its 37 records once the wrong-page updates have ended, then runs a display step.
+- **#5846 (the page reader's one-part read) is ready,** low risk, merges when its tests are green.
+- **Sierra's count of colleges (task 65) has a helper:** `a6b72e3fd9ff0b526`, worktree `synth`, branch `claude/sierra-program-count-s880`, brief `$S/briefs/sierra_count.md`; live rows of four questions in `$S/sierra_count/live_rows.json` (LVN 117 rows, whole; welding 150, cut by the limit). High risk: COBIx, then the deploy with the exact command from `/home/user`, then one live LVN question, its answer read whole.
+- **Four helpers run:** 18, 19, 20 and Sierra's count; start no fifth on this computer.
+- The next check-in stands at 08:12Z (`trig_01NGbrgFymF6C6Vt3NbivSb7`).
+
 ## NEWEST STATE, 732 (Dec 30, 07:12Z)
 
 - **#5843 (round 17) is cleared by COBIx** (07:11Z: *No blockers on 351330ab820e55ca1bf2efa1d234e9c60bedd4d9*); it merges when its tests are green, and `$S/door/after17.sh` (job `be735k27p`) loads it. COBIx's idea, not blocking: pin `by_hand == ["30827"]` in `tests/program_reconcile_s741_copper_mountain_test.py:239`, or drop the separate count.
