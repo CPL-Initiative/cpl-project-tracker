@@ -111,8 +111,10 @@ row = lambda n, k: {"c": 0, "n": n, "cn": k}   # noqa: E731
 half = b.Identity({"colleges": ["A College", "B College"], "members": {
     "COMM C1000": [row("COMM C1000", "CCC6"), row("SPCH 1", "CCC7")],
     "COMM 110": [row("SPCH 1", "CCC7")],
-    "ARTH C1100": [row("ARTH C1100", "CCC2%d" % i) for i in range(6)],
+    "ARTH C1100": [row("ARTH C1100", "CCC2%d" % i) for i in range(6)] + [{"c": 1, "n": "ART 1", "cn": "CCC27"},
+                                                                         {"c": 1, "n": "ART 2", "cn": "CCC28"}],
     "ARTH 110": [row("ARTH C1100", "CCC20"), row("ARTH C1100", "CCC21")],
+    "HIST 110": [{"c": 1, "n": "ART 2", "cn": "CCC28"}],
     "ENGL C1003": [row("ENGL C1003", "CCC3%d" % i) for i in range(5)],
     "ENGL 110": [row("ENGL C1003", "CCC30"), row("ENGL C1003", "CCC31")],
     "ENGL 120": [row("ENGL C1003", "CCC32"), row("ENGL C1003", "CCC33")],
@@ -121,11 +123,21 @@ half = b.Identity({"colleges": ["A College", "B College"], "members": {
      ["ARTH C1100", "Survey of Art", "ARTH", "CCN-ID", None], ["ENGL C1003", "Literature", "ENGL", "CCN-ID", None],
      ["COMM 110", "Public Speaking", "COMM", "C-ID", 3], ["ARTH 110", "Survey of Art", "ARTH", "C-ID", 3],
      ["ENGL 110", "Argument", "ENGL", "C-ID", 3], ["ENGL 120", "Literature", "ENGL", "C-ID", 3],
+     ["HIST 110", "Art and Society", "HIST", "C-ID", 3],
      ["SPCH M1001", "Voice", "SPCH", "Course", 3],
      ["STAT C1000", "Introduction to Statistics", "STAT", "CCN-ID", None]], minted={})
 check(half.ids("C College", "COMM C1000") == ["COMM C1000"], "identity: one member's C-ID alone is not read as the number's own")
 check(half.ids("C College", "ARTH C1100") == ["ARTH C1100", "ARTH 110"],
       "identity: two members of six hold a C-ID and agree, so the number carries it")
+# The number carries it whichever way the card was found. With the C-ID on the last step alone, a course that joined the
+# list found its card by its own control number and left the C-ID behind: 148 programs would have lost a chip (S880).
+check(half.ids("A College", "ARTH C1100", "CCC25") == ["ARTH C1100", "ARTH 110"],
+      "identity: a member with a blank C-ID, found by its own control number, carries the number's C-ID")
+check(half.ids("B College", "ART 1") == ["ARTH C1100", "ARTH 110"], "identity: found by the college's own code, it carries it too")
+check(half.ids("B College", "ART 2", "CCC28") == ["ARTH C1100", "HIST 110"],
+      "identity: a course that claims a C-ID of its own keeps that one alone")
+check(half.ids("A College", "SPCH 1", "CCC7") == ["COMM C1000", "COMM 110"] and half.ids("A College", "COMM C1000") == ["COMM C1000"],
+      "identity: where the number carries none, a course still has what it claims and no more")
 check(half.ids("C College", "ENGL C1003") == ["ENGL C1003"], "identity: where the members that hold a C-ID are split evenly, none is")
 check(half.ids("A College", "STAT C1000") == ["SPCH M1001"], "identity: the college's own row still comes first")
 r = fx.ref("STAT C1000", fx.ids("Cerritos College", "STAT C1000", "CCC2"))

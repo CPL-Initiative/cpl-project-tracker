@@ -1,0 +1,221 @@
+{
+ "college": "San Diego Mesa College",
+ "control_number": "18283",
+ "shape": "degree",
+ "title": "Liberal Arts & Sciences: Soc & Beh Sciences-Political Scienc",
+ "award": "A.A. Degree",
+ "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17667",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 6,
+   "codes": [
+    "POLI101",
+    "POLI103",
+    "POLI140",
+    "POLSC1000",
+    "PSYC258",
+    "STATC1000"
+   ],
+   "flagged": [
+    "POLI101",
+    "POLI103",
+    "POLI140",
+    "POLSC1000",
+    "PSYC258",
+    "STATC1000"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Liberal Arts and Sciences: Social and Behavioral Sciences-Political Science - Associate of Arts Degree: Mesa",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Develop critical thinking skills in writing including the ability to frame questions, collect and weigh evidence, develop hypotheses, and derive conclusions.",
+    "Develop critical thinking skills in other modes of communication (spoken and unspoken) including the ability to frame questions, collect and weigh evidence, develop hypotheses and derive conclusions.",
+    "Compare and contrast the different research methods and/or critical assessments methods within the Social and Behavioral Sciences.",
+    "Develop an awareness of civic responsibilities and knowledge of global issues."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "COURSES REQUIRED FOR THE MAJOR",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "POLS C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLI 103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select a minimum of 12 units",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "POLI 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLI 140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PSYC 258",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The second list ends with 'or any Foreign Language course, including AMSL.' No such course is named, so none stands in the list.",
+   "The entry's award note: 'The Associate Degree requires a minimum of 60 degree applicable semester units.' The record holds the major's total alone, as the college's other degrees do."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_22",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17667",
+  "retrieved": "2026-12-30 12:36 to 12:44 UTC",
+  "match_confidence": 95,
+  "match_why": "the entry's heading is the state's title, spelled out, and its award; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-22-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52748676871, 52751156582, 52752921092, 52753285041, 52754056426, 52754379047",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "a6b900c4b6c56fdbe27ae9f8c4e7ffb9c95467a9efbff938152703c898af6fbe",
+  "parser_notes": [
+   "2 lists, 6 course rows, 4 outcomes, entry 17667"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

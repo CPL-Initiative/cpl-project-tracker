@@ -9635,32 +9635,26 @@ def state_list_course_fields(xlsx_path, wanted):
     kb_dir = os.path.join(SCRIPT_DIR, "kb")
     if kb_dir not in sys.path:
         sys.path.insert(0, kb_dir)
+    import course_list
     from _build_coci_lookup import credit_char
-    from openpyxl import load_workbook
-    wb = load_workbook(xlsx_path, read_only=True)
-    try:
-        rit = wb[wb.sheetnames[0]].iter_rows(values_only=True)
-        next(rit, None)  # header
-        for row in rit:
-            if not row or not row[0]:
-                continue
-            ctrl = " ".join(str(row[1]).split()).upper() if row[1] is not None else ""
-            if ctrl not in wanted or ctrl in out:
-                continue
-            units = row[5] if isinstance(row[5], (int, float)) else None
-            out[ctrl] = {
-                "college": str(row[0]).strip(), "control_number": ctrl,
-                "subject": str(row[2]).strip() if row[2] is not None else "",
-                "course_number": str(row[3]).strip() if row[3] is not None else "",
-                "title": str(row[4]).strip() if row[4] is not None else "",
-                "units": units,
-                "credit_status": _STATE_CREDIT.get(credit_char(row[6], row[5])),
-                "top_code": str(row[8] or "").partition(":")[0].strip() or None,
-            }
-            if len(out) == len(wanted):
-                break
-    finally:
-        wb.close()
+    for row, _added in course_list.rows(xlsx_path, os.environ.get("UC_ADDITIONS") or course_list.ADDITIONS):
+        if not row or not row[0]:
+            continue
+        ctrl = " ".join(str(row[1]).split()).upper() if row[1] is not None else ""
+        if ctrl not in wanted or ctrl in out:
+            continue
+        units = row[5] if isinstance(row[5], (int, float)) else None
+        out[ctrl] = {
+            "college": str(row[0]).strip(), "control_number": ctrl,
+            "subject": str(row[2]).strip() if row[2] is not None else "",
+            "course_number": str(row[3]).strip() if row[3] is not None else "",
+            "title": str(row[4]).strip() if row[4] is not None else "",
+            "units": units,
+            "credit_status": _STATE_CREDIT.get(credit_char(row[6], row[5])),
+            "top_code": str(row[8] or "").partition(":")[0].strip() or None,
+        }
+        if len(out) == len(wanted):
+            break
     return out
 
 
@@ -10418,6 +10412,9 @@ def export_unified_courses():
     # memory only; stripped from the members file output). One ent object is
     # shared across the pair/cid/ccn indexes it belongs to.
     cid_rows, ccn_rows, cn_rows = {}, {}, {}
+    # control number -> the later codes of that course (course_list.py, `beside`). Apart from cn_rows, whose rows
+    # under one number are that number's own (the duplicate-number queue below reads them).
+    _later = {}
     top_titles = {}  # TOP code -> program title, deduped (raw TopCode is "code: title")
     # CIDNumber / CommonCourseNumber cells sometimes carry a literal sentinel
     # instead of being blank — treat these as "no official id".
@@ -10468,7 +10465,7 @@ def export_unified_courses():
     if _have_raw:
         # The export's rows, then the courses programs name that the export lacks (kb/reference/course_list_additions.csv).
         import course_list as _course_list
-        for row, _added in _course_list.rows(raw_xlsx):
+        for row, _added in _course_list.rows(raw_xlsx, os.environ.get("UC_ADDITIONS") or _course_list.ADDITIONS):
             college, subj, num, title = row[0], row[2], row[3], row[4]
             units, cid, ccn, desc, topc = row[5], row[9], row[11], row[10], row[8]
             ctrl = _nrm(row[1])  # CourseControlNumber — exact member-join key (re-mint)
@@ -10519,6 +10516,21 @@ def export_unified_courses():
                 cid_rows.setdefault(cidn, []).append(ent)
             if ccnn:
                 ccn_rows.setdefault(ccnn, []).append(ent)
+            if _added and _added["beside"]:
+                # A later code of a course the export holds: it stands wherever that course stands (_cn_match, and the
+                # official number that course claims), so it follows a Move or a re-mint of it. A person's own Move of
+                # the later number wins: it then stands where they put it.
+                _by = _nrm(_added["beside"])
+                if _by not in cn_rows:
+                    raise ValueError("course_list_additions.csv: %s stands beside %s, which the list does not hold"
+                                     % (ctrl, _by))
+                if ctrl not in member_extract:
+                    _later.setdefault(_by, []).append(ent)
+                    _first = cn_rows[_by][0]
+                    if _first["cid"]:
+                        cid_rows.setdefault(_first["cid"], []).append(ent)
+                    if _first["ccn"]:
+                        ccn_rows.setdefault(_first["ccn"], []).append(ent)
         _fc = drop_false_college_rows(cn_rows, cid_rows, ccn_rows, mcolleges,
                                       load_false_college_list(SCRIPT_DIR))
         write_false_college_queue(SCRIPT_DIR, _fc)
@@ -10655,12 +10667,13 @@ def export_unified_courses():
     # COCI/college error) makes the exact control-number join ambiguous: cn_rows[cn]
     # then holds >1 raw course. Disambiguate by the member's subject+number code;
     # fall back to ALL ents if none match (never hide a member on a formatting quirk).
+    # The later codes of the course that stand beside it come along (course_list.py, `beside`).
     def _cn_match(cn, code):
-        ents = cn_rows.get(cn, [])
+        ents, later = cn_rows.get(cn, []), _later.get(cn, [])
         if len(ents) <= 1 or not code:
-            return ents
+            return ents + later
         kept = [e for e in ents if _nrm(e.get("n", "")) == code]
-        return kept or ents
+        return (kept or ents) + later
 
     # Candidate college-course ents for a displayed row — exact control-number join.
     def _row_candidates(r):
@@ -11139,7 +11152,7 @@ def export_unified_courses():
         if r.get("id_system") in ("C-ID", "CCN-ID"):
             continue  # official rows: stats come from displayed members (below)
         mus = []
-        _n_routed_here = _n_kept_here = 0
+        _n_routed_here = _n_kept_here = _n_later_here = 0
         # Same union as the eu/st rollup: curator merge targets inherit their
         # members' membership units (a UC-CUR id has no memberships of its own).
         # Members routed to a descriptor row by the articulation authority no
@@ -11148,6 +11161,7 @@ def export_unified_courses():
         # arithmetic on the seed member_count (which can drift).
         for c in [r["id"]] + list(r.get("consolidated_from") or []) + merge_members.get(r["id"], []):
             for m in memships.get(c, []):
+                _n_later_here += len(_later.get(_nrm(m.get("control_number") or ""), ()))
                 if _nrm(m.get("control_number") or "") in _routed_live:
                     _n_routed_here += 1
                     continue
@@ -11161,6 +11175,7 @@ def export_unified_courses():
         # its count grows by each one the state list holds: the count and the
         # member table say the same thing (second read of #3618).
         _joined_here = sum(1 for k in joined_courses.get(r["id"], ()) if _leaf_cns(k))
+        _joined_here += _n_later_here + sum(len(_later.get(_nrm(str(k)[3:]), ())) for k in joined_courses.get(r["id"], ()))
         if _joined_here and isinstance(r.get("members"), int):
             r["members"] += _joined_here
         shown = [e["u"] for e in _row_ents(r) if isinstance(e.get("u"), (int, float))]

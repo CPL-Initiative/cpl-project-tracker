@@ -89,6 +89,8 @@ UNRUN = {
         "run by tests/taft_plo_handover_s819_test.py",
     "program_records_wrong_page_2_test.py":
         "run by tests/taft_plo_handover_s819_test.py",
+    "program_renumbered_courses_test.py":
+        "run by tests/program_confidence_bar_s752_test.py",
     "harvest_gap_census_keyset_test.py":
         "run by tests/harvest_gap_census_test.py",
     "sister_outcomes_test.py":
@@ -126,6 +128,8 @@ UNRUN = {
     "missing_records_s880v_test.py":
         "run by tests/catalog_check_round_test.py",
     "missing_records_s880w_test.py":
+        "run by tests/catalog_check_round_test.py",
+    "missing_records_s880x_test.py":
         "run by tests/catalog_check_round_test.py",
     "missing_records_common.py":
         "a helper, not a test: the guards the words test of each missing-records round calls (tests/missing_records_s880f_test.py runs it)",

@@ -1,0 +1,7 @@
+{"schema":1,"college":"Ventura College","slug":"ventura","basis":"live","census_at":"2026-12-30 15:37Z","correction_rules":true,"programs":[
+{"cn":"45355","title":"California General Education Transfer Curriculum (Cal-GETC)","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"not_loaded","lever":"reconcile_then_load","url":"https://catalog.vcccd.edu/ventura/programs-courses/general-studies-options/calgetc-coa/"},
+{"cn":"45741","title":"Chicana/o Studies","award":"A.A- T Degree","cause":"not_loaded","lever":"load","url":"https://catalog.vcccd.edu/ventura/programs-courses/chicano-studies/chicano-studies-aa-t/","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
+{"cn":"41990","title":"English as a Second Language - Level 1: Beginning","award":"Noncredit program","cause":"not_loaded","lever":"load","url":"https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-beginning-cocy-noncredit/"},
+{"cn":"41927","title":"English as a Second Language - Level 2: Intermediate","award":"Noncredit program","cause":"not_loaded","lever":"load","url":"https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-intermediate-cocy-noncredit/"},
+{"cn":"37831","title":"Innovative Cognitive Achievement Network/Journey Overcoming Barriers (ICAN-JOB)","award":"Noncredit program","cause":"not_loaded","lever":"load","url":"https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/ican-job-cocn/"}
+]}

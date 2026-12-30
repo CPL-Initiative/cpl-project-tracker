@@ -263,11 +263,12 @@ def hold_honors_pairs(curations, rows, live=None, maps=None):
 # (kb/_row_audit.py BULK_CONFIRMS_KEY): {card id: {discipline, at}}, from a person's rows and from the batches below.
 BULK_CONFIRM_FIELD = "discipline_bulk_confirm"
 # The batches a session filed to carry a person's own all-cards answers, each named with the file that holds them: the
-# curator answered *all cards* by common subject on December 26 and 27, 2026 (S880; a batch the curator reviewed is
+# curator answered *all cards* by common subject on December 26, 27 and 29, 2026 (S880; a batch the curator reviewed is
 # curated, r-curated-means-reviewed-batch-sam-2026-12-19). Any other batch account decides nothing here.
 RULED_BATCHES = {
     "cc-subjects-s879" + BOT_SUFFIX: "kb/migrations/2026-12-26_s879_courses_rulings.sql",
     "cc-subjects-s880" + BOT_SUFFIX: "kb/migrations/2026-12-27_s880_courses_rulings.sql",
+    "cc-subjects-s880c" + BOT_SUFFIX: "kb/migrations/2026-12-29_s880_disciplines_to_confirm.sql",
 }
 
 

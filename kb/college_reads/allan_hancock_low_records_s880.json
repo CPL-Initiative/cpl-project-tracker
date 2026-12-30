@@ -1,0 +1,36 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), records that place none of the courses the state lists: Personal Care Attendant (43479), whose entry names two courses the state does not list, and the entry of the central service technician certificate those courses belong to. The read prints each course's code, title and units, so the codes can be matched with the state's by title. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Allan Hancock College",
+ "questions": {
+  "own_page": "The program's heading, its award, and each course of its requirement list with its code, title and units or hours, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "curriqunet.com": "Allan Hancock College (hancockcollege.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31784",
+   "why": "43479",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31720",
+   "why": "43479: the entry whose courses it may hold",
+   "cq_view": true,
+   "cq_catalog": 9
+  }
+ ]
+}

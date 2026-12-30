@@ -1,8 +1,8 @@
-{"schema":1,"college":"Los Angeles City College","slug":"los_angeles_city","basis":"live","census_at":"2026-12-30 13:46Z","correction_rules":true,"programs":[
-{"cn":"38651","title":"DIGITAL PROSTHETIC DENTISTRY","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"41271","title":"LAW AND ETHICS IN BUSINESS","award":"Noncredit program","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"44630","title":"Community Health Worker","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"40566","title":"Economics","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"45008","title":"Essential Skills","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"37221","title":"FILM, TELEVISION, AND ELECTRONIC MEDIA","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
+{"schema":1,"college":"Los Angeles City College","slug":"los_angeles_city","basis":"live","census_at":"2026-12-30 15:37Z","correction_rules":true,"programs":[
+{"cn":"44630","title":"Community Health Worker","award":"Noncredit program","cause":"not_loaded","lever":"load","url":"https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=220"},
+{"cn":"38651","title":"DIGITAL PROSTHETIC DENTISTRY","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"not_loaded","lever":"load","url":"https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=96"},
+{"cn":"40566","title":"Economics","award":"A.A- T Degree","cause":"not_loaded","lever":"load","url":"https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=77"},
+{"cn":"45008","title":"Essential Skills","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"not_loaded","lever":"reconcile_then_load","url":"https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=215"},
+{"cn":"37221","title":"FILM, TELEVISION, AND ELECTRONIC MEDIA","award":"A.S. T Degree","cause":"not_loaded","lever":"load","url":"https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=184"},
+{"cn":"41271","title":"LAW AND ETHICS IN BUSINESS","award":"Noncredit program","cause":"not_loaded","lever":"load","url":"https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=227"}
 ]}

@@ -27,8 +27,8 @@ S652's review rule: a new rule runs first against records whose answer is alread
   * a later plan's record is right in either state (p-test-asserts-other-pr-absent-s721): Long Beach City 41220 sat
     off the gap's shape as S703 read it, and S731's plan s731c rescored it and collected it with this gap, which adds
     one to stands and one to the recall's gap count; each state is pinned whole, and any other move fails;
-  * a record filed since that holds the gap is named here with its figures (S880: San Francisco's Cal-GETC 45768), and so
-    is one emptied since that held it (S880: College of the Redwoods 31005);
+  * a record filed since that holds the gap is named here with its figures (S880: San Francisco's Cal-GETC 45768 and
+    Ventura's 45355), and so is one emptied since that held it (S880: College of the Redwoods 31005);
   * the s703w plan names only programs the committed census lists as units_unequal, none held out, and its
     pre-read, guarded UPDATE and rollback name exactly the plan's rows;
   * the colleges held from tonight's plan (lane 1's six, worker levers' five, worker peralta's four) and the parked
@@ -232,6 +232,14 @@ with open(os.path.join(ROOT, "kb", "program_requirements_college", "city_of_san_
 check(NG.held_answer(calgetc) == GAP and NG.lists_claim(calgetc) == "stands"
       and NG._lists_shape(calgetc) == ((35.0, 51.0), (34.0, 34.0), ["Area 1A: English Composition"]),
       "San Francisco's Cal-GETC 45768 holds the gap: %s" % (NG._lists_shape(calgetc),))
+# S880 filed Ventura College's too, 45355 (the batch hand_filed_20261230_missing_22). Its areas print least figures that add
+# to its printed 34 units, and both courses of area 1A carry 4 units where the area prints 3.
+with open(os.path.join(ROOT, "kb", "program_requirements_college", "ventura", "records", "45355.json"),
+          encoding="utf-8") as fh:
+    calgetc = json.load(fh)
+check(NG.held_answer(calgetc) == GAP and NG.lists_claim(calgetc) == "stands"
+      and NG._lists_shape(calgetc) == ((35.0, 48.0), (34.0, 34.0), ["1A: English Composition"]),
+      "Ventura's Cal-GETC 45355 holds the gap: %s" % (NG._lists_shape(calgetc),))
 # S880 emptied College of the Redwoods 31005, Mathematics (the batch reread_20261230_wrong_page_2): it held the page of
 # Mathematics 2.0, which the catalog prints in its place, and the gap was that page's. One record fewer in the recall.
 with open(os.path.join(ROOT, "kb", "program_requirements_college", "college_of_the_redwoods", "records", "31005.json"),
@@ -239,7 +247,7 @@ with open(os.path.join(ROOT, "kb", "program_requirements_college", "college_of_t
     emptied = json.load(fh)
 check(emptied["record"]["blocks"] == [] and NG.held_answer(emptied) is None and NG._lists_shape(emptied) is None,
       "College of the Redwoods 31005 holds no list, so it holds the gap no more")
-filed_since, emptied_since = 1, 1
+filed_since, emptied_since = 2, 1
 now = 21 + plus + filed_since - emptied_since
 rc = res["recall"]
 check(rc["wrong"] == 0 and rc["by_answer"].get(GAP, 0) == now,

@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), records that place none of the courses the state lists: Nursing: ADN Program (06678), whose earlier read stopped before the nursing courses. The read prints each course's code, title and units, so the codes can be matched with the state's by title. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Modesto Junior College",
+ "questions": {
+  "own_page": "The program's heading, its award, and each course of its requirement list with its code, title and units or hours, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "elumenapp.com": "Modesto Junior College's own 2026-2027 catalog (mjc.elumenapp.com), served by its catalog vendor's API (api-prod.elumenapp.com)"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,nursing-adn-program-rn-mjc-spring-2026?tenant=mjc.elumenapp.com",
+   "why": "06678",
+   "capture_view": true
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): San Diego Mesa College's 6 active programs with no catalog record (live list 2026-12-30 03:32 UTC), the second read of its 2026-2027 curriQunet catalog (catalog 70). The first read (run 52748676871) printed the list of programs with their numbers and the addendum. This read opens the six entries, two entries whose records hold no outcomes, the parts of the transfer guide and of the academic requirements (where the Cal-GETC pattern of 44739 stands), and the page of catalog downloads. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego Mesa College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "San Diego Mesa College (sdccd.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17555",
+   "why": "11726 Architecture: University Track A.S.",
+   "cq_view": true,
+   "cq_catalog": 70
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17666",
+   "why": "18281 Liberal Arts and Sciences: Social and Behavioral Sciences, Human Development A.A.",
+   "cq_view": true,
+   "cq_catalog": 70
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17667",
+   "why": "18283 Liberal Arts and Sciences: Social and Behavioral Sciences, Political Science A.A.",
+   "cq_view": true,
+   "cq_catalog": 70
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17668",
+   "why": "18285 Liberal Arts and Sciences: Social and Behavioral Sciences, Social Sciences A.A.",
+   "cq_view": true,
+   "cq_catalog": 70
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/19639",
+   "why": "44739 Cal-GETC, certificate",
+   "cq_view": true,
+   "cq_catalog": 70
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17595",
+   "why": "45826 Elementary Teacher Education: Integrated Programs A.A.-T",
+   "cq_view": true,
+   "cq_catalog": 70
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17626",
+   "why": "Health Information Technology A.S. (05348), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 70
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17621",
+   "why": "Geography (09423), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 70
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=18510",
+   "why": "the parts of the transfer guide, by name and number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=18509",
+   "why": "the parts of the academic requirements, by name and number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=70&id=17458",
+   "why": "General Catalog Downloads: whether the college also offers this catalog as one file",
+   "capture_view": true
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "batch": "hand_filed_20261230_missing_22",
+ "extracted_run": "20261230",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-22-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52748676871, 52751156582, 52752921092, 52753285041, 52754056426, 52754379047",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 23,
+ "public": 20,
+ "not_public": 3,
+ "refused": [],
+ "with_outcomes": 21,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_22';",
+ "colleges": {
+  "chabot": {
+   "college": "Chabot College",
+   "records": [
+    {
+     "control_number": "40798",
+     "title": "Technical Theater",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6544",
+     "outcomes": 3,
+     "sha256": "0317964d213c4b609157d2471d66ba8963a1e4fa1bfbf44bed8851f0d9622516"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Chabot College\" -f only=40798"
+  },
+  "los_angeles_city": {
+   "college": "Los Angeles City College",
+   "records": [
+    {
+     "control_number": "37221",
+     "title": "FILM, TELEVISION, AND ELECTRONIC MEDIA",
+     "award": "A.S. T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=184",
+     "outcomes": 3,
+     "sha256": "6388c050e8290ff167a8f50a801e6c4941043a193f119be8492976a51713b4b4"
+    },
+    {
+     "control_number": "38651",
+     "title": "DIGITAL PROSTHETIC DENTISTRY",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=96",
+     "outcomes": 9,
+     "sha256": "edf146bd20971a77504bcd44aa7cce9f2b95f9168d5f04af5889af8ef21f67ab"
+    },
+    {
+     "control_number": "40566",
+     "title": "Economics",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=77",
+     "outcomes": 7,
+     "sha256": "29ce5962679866daf62e1e2c4de2e97158e6c05d5f28b72ab49c2d21bbdbe7d7"
+    },
+    {
+     "control_number": "41271",
+     "title": "LAW AND ETHICS IN BUSINESS",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=227",
+     "outcomes": 2,
+     "sha256": "9f358da40221ad8332ee1037e7c69ce5651d7b8123116b557974c1cb64e7ce18"
+    },
+    {
+     "control_number": "44630",
+     "title": "Community Health Worker",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=220",
+     "outcomes": 3,
+     "sha256": "ae335757515117781702d96211a99859e548760567b40550578b18bca810c8c7"
+    },
+    {
+     "control_number": "45008",
+     "title": "Essential Skills",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=215",
+     "outcomes": 10,
+     "sha256": "3ee4cedda2e576716f0a5ba3850beb2e3eea2824d3aa30815056bd4cbcd38204"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Los Angeles City College\" -f only=37221,38651,40566,41271,44630,45008"
+  },
+  "moorpark": {
+   "college": "Moorpark College",
+   "records": [
+    {
+     "control_number": "31900",
+     "title": "Art History",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/art-history/art-history-aat/",
+     "outcomes": 3,
+     "sha256": "9050b5e47d3eb54b78d4b2e6c2239c32698b1107ad21b6253a281e07521a02d0"
+    },
+    {
+     "control_number": "39413",
+     "title": "UCTP Chemistry",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added"
+     ],
+     "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/chemistry/chemistry-uctp/",
+     "outcomes": 2,
+     "sha256": "be11685437d45d60f47acfcca641452657ae935dc1590ebe2963ef67bd4bd28b"
+    },
+    {
+     "control_number": "40636",
+     "title": "Solar Tech",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/solartech-cocn/",
+     "outcomes": 6,
+     "sha256": "3e222f700a2f86a89a199b0ddfa70ebe02a21dc389e4cced49b439ea172d208d"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Moorpark College\" -f only=31900,39413,40636"
+  },
+  "san_diego_mesa": {
+   "college": "San Diego Mesa College",
+   "records": [
+    {
+     "control_number": "11726",
+     "title": "Architecture: University Track",
+     "award": "A.S. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17555",
+     "outcomes": 11,
+     "sha256": "acc65a2d75a5a58325e8d6ddc27e0ff00c2eefcc11d963f19365de6f7a65b4b0"
+    },
+    {
+     "control_number": "18281",
+     "title": "Liberal Arts & Sciences: Soc & Beh Sciences-Human Developmen",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17666",
+     "outcomes": 4,
+     "sha256": "319f00dce0b6199d5379b9a10991df244d63caf1a1cf430d7749f642f42173fe"
+    },
+    {
+     "control_number": "18283",
+     "title": "Liberal Arts & Sciences: Soc & Beh Sciences-Political Scienc",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17667",
+     "outcomes": 4,
+     "sha256": "958dc46f4ee9913c385719d6f8fb3106e948e87e9cd01b9ae8d09df446d6e8a2"
+    },
+    {
+     "control_number": "18285",
+     "title": "Liberal Arts & Sciences: Soc & Beh Sciences-Social Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17668",
+     "outcomes": 4,
+     "sha256": "2269ae0df545fbb96c1d0d505b39eb5ad18b814d6c4c00ef31e8beeb7f3613c9"
+    },
+    {
+     "control_number": "44739",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/19639",
+     "outcomes": 7,
+     "sha256": "c77e571c17fd6db8e351c3991af6c5faad058276fcf729641f73841d47ee55e9"
+    },
+    {
+     "control_number": "45826",
+     "title": "Elementary Teacher Education: Integrated Programs",
+     "award": "A.A- T Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "places_none_of_list",
+      "courses_not_read"
+     ],
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17595",
+     "outcomes": 4,
+     "sha256": "c85a2cbcd113cc8542258207775eb2f7ad0ff236971a95995cbdea1a3e4dc1b8"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"San Diego Mesa College\" -f only=11726,18281,18283,18285,44739,45826"
+  },
+  "taft": {
+   "college": "Taft College",
+   "records": [
+    {
+     "control_number": "30011",
+     "title": "Liberal Arts: Business and Technology",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-business-and-technology-associate-in-arts",
+     "outcomes": 0,
+     "sha256": "5e3e33b649e04a2c3cec6318179f71048d36cb70220d11bf4a9839fa33457e34"
+    },
+    {
+     "control_number": "30013",
+     "title": "Liberal Arts Health and Physical Education",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-health-and-physical-education-associate-in-arts",
+     "outcomes": 0,
+     "sha256": "af6196b75eeff894abed9eedc0d52f5c89d46d076df2cf7accbf795405e26086"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Taft College\" -f only=30011,30013"
+  },
+  "ventura": {
+   "college": "Ventura College",
+   "records": [
+    {
+     "control_number": "37831",
+     "title": "Innovative Cognitive Achievement Network/Journey Overcoming Barriers (ICAN-JOB)",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/ican-job-cocn/",
+     "outcomes": 3,
+     "sha256": "a083d1ec04459b4db02df3d00e0eabb93c70687a611643e4988a5f9df470ac33"
+    },
+    {
+     "control_number": "41927",
+     "title": "English as a Second Language - Level 2: Intermediate",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-intermediate-cocy-noncredit/",
+     "outcomes": 3,
+     "sha256": "3af51f51c772771b1a61f36fe3128f5e56674c11cd536d99de2436c21f76d5d7"
+    },
+    {
+     "control_number": "41990",
+     "title": "English as a Second Language - Level 1: Beginning",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-beginning-cocy-noncredit/",
+     "outcomes": 3,
+     "sha256": "c9a31c43add3b82e568ffbdb57d04e0c26e128da3596527219eea11a4ef1f1bc"
+    },
+    {
+     "control_number": "45355",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/general-studies-options/calgetc-coa/",
+     "outcomes": 35,
+     "sha256": "8797453f1f4e6f7a30115549bcfcf9c19941dfbe8d56ea437131ed35c77916b3"
+    },
+    {
+     "control_number": "45741",
+     "title": "Chicana/o Studies",
+     "award": "A.A- T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/chicano-studies/chicano-studies-aa-t/",
+     "outcomes": 5,
+     "sha256": "b4f5d94e3609473b16b2ebf44a075e49906137d0267a38e79e3ffb855cbceec3"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Ventura College\" -f only=37831,41927,41990,45355,45741"
+  }
+ },
+ "at_or_over_public_line": 20,
+ "held_from_public_by_flag": 0
+}

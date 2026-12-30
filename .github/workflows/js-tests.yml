@@ -2459,9 +2459,13 @@ jobs:
       # The course list is read in one place: MAP's export as it stands, then the courses programs name and the export
       # lacks (docs/plans/missing_courses_plan.md, S880). It refuses a bad line and names each reader still on the
       # spreadsheet alone.
-      - name: Course list, one reader
+      - name: Course list, one reader, and the courses added to it
         if: matrix.shard == 6
-        run: python3 tests/course_list_test.py
+        run: |
+          source scripts/test_group.sh
+          python3 tests/course_list_test.py
+          python3 tests/course_list_additions_test.py
+          test_group_end
       # Another look (Sam, 2026-10-31): each rule's proposal on a fixture, what a person kept never comes
       # back, a held title is left to Review, an exam's or an industry credential's name is never read
       # as a course number.

@@ -1,0 +1,36 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Los Angeles City College's 6 active programs with no catalog record (live list 2026-12-30 03:32 UTC). Its 2026-2027 catalog is one PDF of 367 pages. This read prints it line for line, so each program is judged against the whole text and against a program printed under a new title; each program heading there carries its state number. A page that holds an address or a list of staff is left out. Then the college's opening page, for the catalogs it links: a later edition of this year's catalog, or an addendum to it. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles City College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  1,
+  500
+ ],
+ "pdf_page_cap": 500,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf",
+   "why": "the catalog, whole"
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://www.lacc.edu/",
+   "why": "the college's opening page: the catalogs it links",
+   "links": "catalog|addend|errat|supplement",
+   "links_cap": 60
+  }
+ ]
+}

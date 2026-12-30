@@ -1,0 +1,85 @@
+{
+ "about": "The six Another look cards Sam accepted on 2026-12-26, whose proposal drops '(Industry Certification)' from a course's title. Each local title carries a machine draft of 2026-05-20 with only the AI-checked stamp of 2026-12-27, and no person placed it, so each row is insert-only and holds unless kb/unified_titles.json still carries that draft. The nightly fold then moves the title. The local exhibit titles stay as the colleges wrote them.",
+ "ruling": "Sam, 2026-12-26, 9:05 AM PT, in chat with COBIx (issue #3358, comment 8098536281): \"1. y to all your recs 2. y all\", where 2 is these six proposed titles. Sent again in session 2026-12-30 (Sky 880): \"The six Another look exhibit titles Sam accepted on Dec 26 (https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358#issuecomment-8098536281) are still unchanged and still show as an open batch. Please prepare that change with an undo, without asking him again.\"",
+ "cohort": "exhibits-another-look-s880@bot",
+ "rows": [
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 308\tFire Service Career Development/Promotions - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Fire Science Career Development Promotions",
+   "over_machine_draft": "Fire Science Career Development Promotions (Industry Certification)",
+   "card": "b8f322552fff"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 308\tFire Service Career Development/Promotions - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "b8f322552fff"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::EHS 281\tAdvanced Floral Design - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Floral Design Advanced",
+   "over_machine_draft": "Floral Design Advanced (Industry Certification)",
+   "card": "7d5f4cb1d743"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::EHS 281\tAdvanced Floral Design - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "7d5f4cb1d743"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School",
+   "field": "unified_title_assignment",
+   "value": "Garde Manger: Intermediate Professional Culinary Cookery",
+   "over_machine_draft": "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)",
+   "card": "179f42abf3d4"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "179f42abf3d4"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 262\tHydraulics/Pneumatics - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Hydraulics and Pneumatics",
+   "over_machine_draft": "Hydraulics and Pneumatics (Industry Certification)",
+   "card": "957f6e933ea1"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 262\tHydraulics/Pneumatics - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "957f6e933ea1"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 221\tInstrumentation Devices and Systems - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Instrumentation Devices and Systems",
+   "over_machine_draft": "Instrumentation Devices and Systems (Industry Certification)",
+   "card": "39fe3ccb7a10"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 221\tInstrumentation Devices and Systems - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "39fe3ccb7a10"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AG 120\tIntroduction to Agriculture Education - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Agriculture Education",
+   "over_machine_draft": "Introduction to Agriculture Education (Industry Certification)",
+   "card": "9beddd14243a"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AG 120\tIntroduction to Agriculture Education - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "9beddd14243a"
+  }
+ ]
+}

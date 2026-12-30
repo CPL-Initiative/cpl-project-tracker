@@ -19,6 +19,9 @@ B. The export, run twice through its UC_KB_DIR / UC_OUT_DIR seam (today's overla
      4. nothing outside the targets moves;
      5. a C-ID that M-IDs fold into keeps one row, and its subject, when a card is merged into it (it was listed
         twice: once with the folded M-IDs, once as the merge target; ENGL 100 and ITIS 160 until December 28, 2026).
+     6. a later code of a course the list holds (kb/reference/course_list_additions.csv, `beside`) stands where that
+        course stands, follows its Move, raises its M-ID's course count by one, and stands where a person put it when
+        they moved it by itself.
 C. No course the identity file holds is hidden behind a twin: a second state-list record with the same college,
    code and title and its own control number lists under its M-ID (15 did not, and counted as needing an M-ID).
 
@@ -95,6 +98,27 @@ with tempfile.TemporaryDirectory() as td:
           got["CCC000000005"]["course_number"], "009B")
     check("a control number the state list does not hold is left out", "CCC999999999" in got, False)
     check("an empty ask reads nothing", gen.state_list_course_fields(os.path.join(td, "no_such.xlsx"), []), {})
+    # A course the list lacks (kb/reference/course_list_additions.csv) speaks for itself the same way.
+    import course_list
+    import csv
+
+    def additions_file(where, lines):
+        """An additions file of this test's own, which the export then reads (UC_ADDITIONS)."""
+        os.environ["UC_ADDITIONS"] = os.path.join(where, "additions.csv")
+        with open(os.environ["UC_ADDITIONS"], "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=course_list.COLUMNS + course_list.EXTRA, restval="")
+            w.writeheader()
+            w.writerows(dict({"CourseTitle": "A later code", "evidence": "same course under a new code", "confidence": "90",
+                              "source": "this test"}, **line) for line in lines)
+
+    additions_file(td, [{"College": "Alpha College", "CourseControlNumber": "CCC000000009", "Subject": "ATEC",
+                         "Course_Number": "60", "CreditType": "Credit Course", "TopCode": "0948.00: Automotive Technology",
+                         "beside": "CCC000000001"}])
+    added = gen.state_list_course_fields(path, ["CCC000000009"]).get("CCC000000009") or {}
+    check("a course the list lacks gives its own subject, credit status and TOP",
+          (added.get("subject"), added.get("credit_status"), added.get("top_code"), added.get("units")),
+          ("ATEC", "Credit", "0948.00", None))
+    del os.environ["UC_ADDITIONS"]
     check("a missing state list returns nothing", gen.state_list_course_fields(os.path.join(td, "no_such.xlsx"), ["X"]), {})
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -157,20 +181,48 @@ gathered = next(i for i, r in sorted(shown.items()) if r.get("id_system") == "C-
 moved_card = next(m for m in free if m in shown and shown[m].get("id_system") == "M-ID" and not shown[m].get("mt")
                   and m not in plain_targets and m != anchor_target and shown[m].get("disc") not in (None, shown[gathered]["disc"]))
 
+# Later codes of courses the list holds (S880), on M-IDs nothing else here touches: one beside a member of QUIET, one
+# beside a course the rehearsal moves to FOLLOW, and one beside that same member of QUIET that a person moved to PERSON.
+QUIET, FOLLOW, PERSON = [m for m in free if m in shown and m not in set(plain_targets) | {folded_target, anchor_target, moved_card}
+                         and shown[m].get("id_system") == "M-ID" and not shown[m].get("mt")
+                         and nrm(memberships[m][0]["control_number"]) not in routed
+                         and len(sl.get(nrm(memberships[m][0]["control_number"]), [])) == 1][:3]
+older = nrm(memberships[QUIET][0]["control_number"])
+c = take()
+existing.append({"cn": c["cn"], "target": FOLLOW, "course": c})
+LATER = {"CCC999999901": older, "CCC999999902": c["cn"], "CCC999999903": older}
+
 with tempfile.TemporaryDirectory() as td:
+    additions_file(td, [{"College": sl[by][0]["college"], "CourseControlNumber": n, "Subject": "LATER", "Course_Number": n[-3:],
+                         "beside": by} for n, by in LATER.items()])
     doc = dry.overlay_with(existing, mint)
+    doc["curations"]["CN:CCC999999903"] = {"merge_into": PERSON, "reviewed_by": dry.REVIEWER, "reviewed_at": dry.STAMP}
     doc["curations"][moved_card] = {"merge_into": gathered, "reviewed_by": dry.REVIEWER, "reviewed_at": dry.STAMP}
     before, after = dry.run_exports(td, doc)
     rb, ra = dry.rows_of(before), dry.rows_of(after)
     mb, ma = dry.members_of(before), dry.members_of(after)
     members_before = dry.js_payload(os.path.join(before, "unified_courses_members.js"))
     listed = [r for r in dry.js_payload(os.path.join(after, "unified_courses_data.js"))["rows"] if r.get("id") == gathered]
+    with open(os.path.join(KB, "coci_duplicate_control_numbers.json"), encoding="utf-8") as fh:
+        shared_numbers = {d["control_number"] for d in json.load(fh)["duplicates"]}
 
 home = {}
 for mid, rows in ma.items():
     for r in rows:
         if r.get("cn"):
             home.setdefault(r["cn"], []).append(mid)
+
+# 6. A later code stands where the course it continues stands. Before the assignments QUIET holds two of them.
+check("a later code stands on the M-ID of the course it continues", home.get("CCC999999901"), [QUIET])
+check("beside a moved course it follows the Move", home.get("CCC999999902"), [FOLLOW])
+check("a person's own Move of a later code wins", home.get("CCC999999903"), [PERSON])
+check("the course it continues stays where it was", QUIET in home.get(older, []), True)
+check("neither course joins the queue of control numbers a college gave to two courses",
+      sorted(shared_numbers & (set(LATER) | set(LATER.values()))), [])
+check("%s: its member list and its course count both fall by the one a person moved away" % QUIET,
+      (len(mb[QUIET]) - len(ma[QUIET]), rb[QUIET]["members"] - ra[QUIET]["members"]), (1, 1))
+check("%s: its list and its count both grew by the moved course and its later code" % FOLLOW,
+      (len(ma[FOLLOW]) - len(mb[FOLLOW]), ra[FOLLOW]["members"] - rb[FOLLOW]["members"]), (2, 2))
 
 # 1. Catalog M-IDs that stood as their own row before the assignment (an official id may have taken one in).
 # The figures that follow the members a row displays, the joined course included: its units and its course count.
@@ -228,9 +280,9 @@ check("the minted course carries its course's subject, credit status and TOP",
       (row.get("subj"), row.get("credit"), row.get("top")), ([m["course"]["subj"]], credit, m["course"]["top"]))
 
 # 4. Nothing outside the targets moves.
-targets = {a["target"] for a in existing} | {MINT} | set(carriers.values()) | {gathered, moved_card}
+targets = {a["target"] for a in existing} | {QUIET, PERSON, MINT} | set(carriers.values()) | {gathered, moved_card}
 check("no row outside the targets changed", [i for i in sorted(set(rb) | set(ra)) if i not in targets and rb.get(i) != ra.get(i)], [])
-mine = {a["cn"] for a in existing + mint} | {r["cn"] for r in mb[moved_card] if r.get("cn")}
+mine = {a["cn"] for a in existing + mint} | set(LATER) | {r["cn"] for r in mb[moved_card] if r.get("cn")}
 home_b = {}
 for mid, rows in mb.items():
     for r in rows:

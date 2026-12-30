@@ -1,7 +1,7 @@
 window.CPL_PATHWAYS_ROEP = {
  "_generated_by": "kb/_build_roep_display.py",
  "_note": "Each harvested program's catalog record and its display facts: CPL in three kinds per course, the up-to figure, the gaps and the map's status. The same facts sit in program_requirement_records.display, where Sierra reads them; both carry this build stamp. Do not edit; rerun the builder.",
- "build": "2a4760c12b51",
+ "build": "450160fd4ccc",
  "built": "2026-11-13",
  "inputs": {
   "records": 20686,
@@ -287,7 +287,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -877,7 +877,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -2395,7 +2395,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -3311,7 +3311,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -4406,7 +4406,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -5367,7 +5367,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -6328,7 +6328,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -7944,7 +7944,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -8661,7 +8661,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -10106,7 +10106,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -11381,7 +11381,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -12119,7 +12119,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -12489,7 +12489,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -12829,7 +12829,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -13101,7 +13101,7 @@ window.CPL_PATHWAYS_ROEP = {
     "counts": {
      "courses": 27,
      "here": 10,
-     "adopt": 19,
+     "adopt": 21,
      "consider": 3
     },
     "courses": {
@@ -14275,6 +14275,11 @@ window.CPL_PATHWAYS_ROEP = {
         "kind": "CCN",
         "id": "PSYC C1000",
         "title": "Introduction to Psychology"
+       },
+       {
+        "kind": "C-ID",
+        "id": "PSY 110",
+        "title": "Introductory Psychology"
        }
       ],
       "adopt": {
@@ -14330,8 +14335,53 @@ window.CPL_PATHWAYS_ROEP = {
         "kind": "CCN",
         "id": "PSYC C1000H",
         "title": "Introduction to Psychology - Honors"
+       },
+       {
+        "kind": "C-ID",
+        "id": "PSY 110",
+        "title": "Introductory Psychology"
        }
-      ]
+      ],
+      "adopt": {
+       "credentials_n": 4,
+       "colleges_n": 11,
+       "credentials": [
+        {
+         "credential": "AP Psychology",
+         "colleges": [
+          "Chaffey College",
+          "Coastline Community College",
+          "Cuesta College",
+          "Evergreen Valley College",
+          "Glendale Community College",
+          "Modesto Junior College",
+          "Mt. San Jacinto College",
+          "Santa Ana College",
+          "Woodland Community College"
+         ]
+        },
+        {
+         "credential": "General Psychology",
+         "colleges": [
+          "Lemoore College",
+          "Modesto Junior College"
+         ]
+        },
+        {
+         "credential": "Introduction to Psychology",
+         "colleges": [
+          "Chaffey College",
+          "Copper Mountain College"
+         ]
+        },
+        {
+         "credential": "CLEP Introductory Psychology",
+         "colleges": [
+          "Coastline Community College"
+         ]
+        }
+       ]
+      }
      },
      "SOC-1": {
       "title": "Introduction to Sociology",
@@ -14366,6 +14416,18 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         }
        ]
+      },
+      "adopt": {
+       "credentials_n": 1,
+       "colleges_n": 1,
+       "credentials": [
+        {
+         "credential": "Introduction to Sociology",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        }
+       ]
       }
      },
      "SOC-1H": {
@@ -14383,8 +14445,8 @@ window.CPL_PATHWAYS_ROEP = {
        }
       ],
       "adopt": {
-       "credentials_n": 1,
-       "colleges_n": 3,
+       "credentials_n": 2,
+       "colleges_n": 4,
        "credentials": [
         {
          "credential": "CLEP Introductory Sociology",
@@ -14392,6 +14454,12 @@ window.CPL_PATHWAYS_ROEP = {
           "Coastline Community College",
           "Moreno Valley College",
           "Norco College"
+         ]
+        },
+        {
+         "credential": "Introduction to Sociology",
+         "colleges": [
+          "Modesto Junior College"
          ]
         }
        ]
@@ -14769,7 +14837,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -15137,7 +15205,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -15932,7 +16000,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -17752,7 +17820,7 @@ window.CPL_PATHWAYS_ROEP = {
       }
      ]
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -18603,7 +18671,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -19677,7 +19745,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -20544,7 +20612,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   },
@@ -20729,7 +20797,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "2a4760c12b51",
+    "build": "450160fd4ccc",
     "built": "2026-11-13"
    }
   }
