@@ -148,7 +148,8 @@
    "run": "45602612349",
    "plan": "kb/program_requirements_college/west_valley/capture.json",
    "college": "West Valley College",
-   "url": "https://www.westvalley.edu/catalog/",
+   "url": "https://www.westvalley.edu/catalog/programs/theater-arts-associate-in-arts-degree.html",
+   "sha256": "4ba084e945b30567",
    "pages": 147,
    "how": "147 pages, read on November 25, 2026 by the program harvest: every program page of the 2026-2027 online catalog. Its file on hand names each program it found and each it did not."
   },
@@ -156,7 +157,8 @@
    "run": "46234851409",
    "plan": "kb/program_requirements_college/west_valley/capture_preview.json",
    "college": "West Valley College",
-   "url": "https://www.westvalley.edu/catalog/",
+   "url": "https://www.westvalley.edu/catalog/programs/theater-arts-associate-in-arts-degree.html",
+   "sha256": "4ba084e945b30567",
    "pages": 147,
    "how": "147 pages, read on November 29, 2026 by the program harvest: every program page of the 2026-2027 online catalog. Its file on hand names each program it found and each it did not."
   },

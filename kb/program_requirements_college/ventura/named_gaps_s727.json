@@ -1,5 +1,5 @@
 {
- "_readme": "S727 (plan s727f, lane 2): 1 program(s) of Ventura College held for a person, collected as named gaps with no record (COBIx's brief of 2026-11-25 on Sam's collect-with-gaps ruling). Each has no live row and a record that places none of its courses, or no record at all, so no load posts it; the reason names what the page leaves open. No model call, no Supabase write. Built by kb/_program_piles_s727_persons.py.",
+ "_readme": "S727 (plan s727f, lane 2): 1 program(s) of Ventura College held for a person, collected as named gaps with no record (COBIx's brief of 2026-11-25 on Sam's collect-with-gaps ruling). Each has no live row and a record that places none of its courses, or no record at all, so no load posts it; the reason names what the page leaves open. No model call, no Supabase write. Built by kb/_program_piles_s727_persons.py. S880 (2026-12-30): 45355 left this file, which names no program now. The 2026-27 catalog prints the certificate on a page of its own (programs-courses/general-studies-options/calgetc-coa/), with its 34 units and eleven lists that hold all 240 of the state's courses (college-page-read run 52751156582), and it has a record of that page (kb/program_requirements_college/hand_filed_20261230_missing_22.json). The re-read of November took the C-ID page and placed none of those courses, so the read held for a person is retired; git keeps it.",
  "college": "Ventura College",
  "written": "2026-11-25T08:27:36Z",
  "capture": "44514835321",
@@ -7,13 +7,5 @@
  "reasons": {
   "no_own_page_found": "The capture found no page that prints the program's own section: the page it read prints a generic or another program's heading, and its read places none of the state's listed courses. Which page holds the program, or whether the catalog prints it, is the college's to say."
  },
- "programs": [
-  {
-   "control_number": "45355",
-   "title": "California General Education Transfer Curriculum (Cal-GETC)",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "reason": "no_own_page_found",
-   "note": "The re-read 44514835321 took the catalog's C-ID page (transfer-information/c-id/), and placed 0 of the 240 listed courses. S456's older_build_removed plan deleted the live row the load 38842159685 had inserted at run 38756014587, so no live row holds it."
-  }
- ]
+ "programs": []
 }
