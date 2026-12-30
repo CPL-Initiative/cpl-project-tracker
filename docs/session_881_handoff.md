@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 666 (Dec 30, 01:59Z; the 75th compact is behind me, the #3358 line is owed)
+
+- **The exhibit search's three indexes are live** (#5825 merged 01:56:54Z, run 52658700366 green at 01:58:55Z, receipt `kb/receipts/migration_s880_exhibit_search_indexes_52658700366.json`). **The same six-word search now takes 76 ms (01:59Z); it took 2.5 s at 01:04Z.** Definitions by md5: `…_topic_english_fts` c8ad5580, `…_topic_simple_fts` 44bc44d1, `…_word_count_fts` 89fbcd4d. Still to do: the three definitions and the timing on the plan's receipt, one live question to Sierra, one line to Sam.
+- **#5821 (the refresh) merged 01:57Z.** Next, in order: its `.apply` pull request (`kb/migrations/2026-12-29_s880_program_display_facts_md5.sql`), then `step=display` with `display_college=Diablo Valley College`, then the loads one college at a time (rounds 13, 15, 14, the 25 reread lines), then one `step=display` with no college, then the recount.
+
 ## NEWEST STATE, 665 (Dec 30, 01:53Z)
 
 - **Checkpoint 17 merged** (#5824, 01:49:54Z). Rule 9's count starts again.
