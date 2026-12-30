@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 866 (Dec 30, 18:26Z): SAM'S GO FOR THE NESTED BARS, PLUS AVERAGES PER STUDENT
+
+- **Sam, about 10:26 AM PT:** *"Put the nested bars live and show the average per student applied and transcribed units under the headline number along with what's there now"*. The go for `claude/front-bars-nested-s880`; the averages (units over students served, one decimal, computed on the page: about 4.9 and 2.4) join the same branch. Helper 1 (`a908d5a8df23a6e1a`) told. **Still to do: a `cpl_memory` row for these words** (`r-front-page-averages-per-student-sam-2026-12-30`).
+- **#5883 merged 18:24:13Z** (the wall, the Admin card). Background job `$S/front_check/live_wall.sh` waits for the live site and reads the wall as a visitor (picture `$S/stud/live_wall.jpg`); then one line to Sam.
+- **Next:** helper 1's report → look at its pictures → pull request (low risk) → live look → one line → `python3 cp21_fill_front.py 5883 …` (add the nested bars' number and the averages to its text) → the close.
+
 ## NEWEST STATE, 865 (Dec 30, 18:16Z): NAMES AND BARS LIVE; THE NESTED PICTURE WENT TO SAM
 
 - **Names and bars live 18:12:20Z** (10:12 AM PT), walked at three sizes on the live page, told to Sam.
