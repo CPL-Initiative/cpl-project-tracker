@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 856 (Dec 30, 16:39Z): THE CHECKPOINT NOW HOLDS THE FRONT PAGE AND THE OUTCOMES
+
+- **`cp21_edit4.py` is applied** to `$S/cp21.py` and `$S/cp21_handoff.py` (do not run it again; copies in `docs/session_881_files/tools/`): Sam's front page words as a `sam_rulings.md` row, a new section at the end of `docs/plans/cobi_front_end_live_build.md`, two new lines under *What shipped*. **Blanks to fill in `cp21_args.json`:** `order`, `sierra`, `display`, `asks`, `flight`, `smoke`, `letgo`, `front`, `front_plan`, `plo6`.
+- **Helper 2 was asked (16:38Z) for a second picture for the large window:** a program page with its course cards and chips in place of the search form, both hung and compared.
+- **After #5880's write:** `LIVE_RESULT.update` for the 16 colleges in `kb/_program_outcomes_add.py` (rows, outcomes, read_at, apply_run), `python3 kb/_program_outcomes_add.py --round 6` rebuilds the 16 receipts; low risk, may ride in the closing checkpoint.
+- **The two out-of-date answer checks** are 7q and 7t in `chatbox/smoke_test.sh` (lines 947 to 950 and 986; low risk, no deploy needed). 7q wants: a total only when the program's own record passes and states it. Left for Sky 881.
+
 ## NEWEST STATE, 855 (Dec 30, 16:37Z): AFTER THE 91ST COMPACT; THE OUTCOMES' WRITE IS WITH COBIx
 
 - **Re-grounded after the 91st compact:** the project rules, the shared page, Sam's memory notes, the rulings of Dec 28 to 30, COBIx's newest comments (no blockers anywhere).

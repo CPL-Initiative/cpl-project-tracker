@@ -5,7 +5,7 @@ def text(A, pr, n_):
 
 Spend: not available; 2026-12-27T12:54Z to 2026-12-30T{A['hh']}Z.
 
-You are Sky 881. **Sky 880 has closed** (about {A['pt']} PT, December 30). This is its twenty-first checkpoint and the closing one. In its last stretch two of its own fixes needed a second fix, and Rule 9a closes a session on two: Sierra's nursing assistant answer ({pr(5866)}, then {pr(5867)}) and the card of a printed common course number ({pr(5861)}, then {pr(5870)}). Its own checks found both, and nothing was harmed. Four asks Sam sent at 7:04 and 7:06 AM PT kept it open until they were done. Nothing of Sky 880's still runs. What it left open comes first below, under *In flight*.
+You are Sky 881. **Sky 880 has closed** (about {A['pt']} PT, December 30). This is its twenty-first checkpoint and the closing one. In its last stretch two of its own fixes needed a second fix, and Rule 9a closes a session on two: Sierra's nursing assistant answer ({pr(5866)}, then {pr(5867)}) and the card of a printed common course number ({pr(5861)}, then {pr(5870)}). Its own checks found both, and nothing was harmed. Four asks Sam sent at 7:04 and 7:06 AM PT, and the front page changes of 8:00, kept it open until they were done. Nothing of Sky 880's still runs. What it left open comes first below, under *In flight*.
 
 **Read in order:** this file · [the missing courses plan](plans/missing_courses_plan.md) · [`program-requirements-harvest`]({L}program-requirements-harvest.md) and [the missing pieces plan](plans/missing_pieces_run_plan.md) · [`sierra-false-absences`]({L}sierra-false-absences.md) · [`my-college-action-page`]({L}my-college-action-page.md) (CPL Pathways) · [`common-subjects-reference`]({L}common-subjects-reference.md) (the moves, titles and M-ID cards) · [`eacr-exhibit-cr-adoption`]({L}eacr-exhibit-cr-adoption.md) (the Exhibits tab) · the December 27 to 30 rows of [`sam_rulings`](reference/sam_rulings.md), which hold every word Sam typed to Sky 880 · COBIx's newest comments on the open pull requests and [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358).
 
@@ -28,6 +28,8 @@ You are Sky 881. **Sky 880 has closed** (about {A['pt']} PT, December 30). This 
 - **The missing courses, step 1 of 3:** a plan COBIx cleared ({pr(5856)}), one reader for the course list ({pr(5862)}), ENGL C1000E as a common course of its own ({pr(5863)}, {pr(5865)}), and step 2, 507 courses that catalogs print and the state's file lacks ({pr(5869)}). Both show after the next site build.
 - **The rate limit check** measures a fault as five fresh tries let through, in two rounds ({pr(5864)}).
 - **17 confidence scores that read low for a reason since mended** are scored again ({pr(5868)}).
+- **COBI's front page (Sam, 8:00 AM PT):** {A['front']}
+- **Program outcomes, round 6:** {A['plo6']}
 - **Sam's four asks of 7:04 and 7:06 AM PT:** {A['asks']}
 
 ## Next, in order
