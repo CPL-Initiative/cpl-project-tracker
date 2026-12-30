@@ -135,6 +135,16 @@ check(h["named"] == {b.ck("C1")} and h["choices"][0]["least"] == 1.0,
       "map_hints: a course on its own line is a pick, and a choice printed whole carries its least (got %s)" % h)
 check(b.plan(salon, has, None, h)["cpl"] == 3, "plan: the choice takes the map's least, 1 unit, through a CPL course")
 check(b.plan(salon, has, None, h, path=True)["cpl"] == 3, "plan: along the map, an open choice counts as up-to does")
+
+# A program never shows more credit than it holds (S880). Hartnell's Cal-GETC pattern prints 34 units, the least its
+# areas ask for, and courses with CPL there add to 37; Napa Valley's Paramedic adds a prerequisite list to its 40.
+check(b.within_total(37, {"min": 34, "max": 34}) == 34, "within_total: a sum above the total stops at the total")
+check(b.within_total(12, {"min": 34, "max": 34}) == 12, "within_total: a sum below the total stands")
+check(b.within_total(19, {"min": 18, "max": 20}) == 19, "within_total: a printed range stops the sum at its top")
+check(b.within_total(23, {"min": 20, "max": None}) == 20, "within_total: a least with no most is the total")
+check(b.within_total(23, {"min": None, "max": None}) == 23 and b.within_total(23, None) == 23,
+      "within_total: a program that prints no total keeps the sum")
+check(b.within_total(None, {"min": 18, "max": 20}) is None, "within_total: no map read stays no figure")
 check(b.map_hints({"status": "refused"}) == {"named": set(), "choices": []}, "map_hints: an unread map adds nothing")
 pick = [{"rule": "choose_courses", "minimum": 1, "courses": [{"code": "C2", "units": 3}, {"code": "N4", "units": 3}]},
         {"rule": "all", "courses": [{"code": "N5", "units": 3, "alternatives": [{"code": "C3", "units": 3}]}]}]
