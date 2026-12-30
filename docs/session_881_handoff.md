@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 820 (Dec 30, 14:07Z)
+
+- **#5861 is pushed once, head `a036a16615`** (every reader's test and `check_generated.sh` passed here); new text and the answer to COBIx's blocker are up (comment 8223431144, 14:07:12Z), and the change of rule is named in both. `ready2.sh` waits for `test`. After the merge: `bash $S/door/display_after.sh 5861`, a live look at San Diego Mesa 05304, word to round 22's helper that it may join `main` and build the page file, one line to Sam.
+- **The rate limit check is sound:** run alone after the merge (52765843313, 14:04Z), one round, 5 of 5 fresh tries refused. Tell Sam in one line: the red ending was a false alarm.
+- **Running:** `$S/engl/gain3.log` (the 507 courses' gain on the mended rule, job `btvymc1kl`), `$S/engl/step2_gen.log` (generated files on step 2). Then step 2's pull request with `$S/posts/pr_step2_draft.md`.
+
 ## NEWEST STATE, 819 (Dec 30, 14:04Z)
 
 - **#5864 (the rate limit check) is merged;** mode 16x runs alone once more (`cpl-chat-smoke.yml`, started about 14:04Z): read its log, then one line to Sam that the red ending was a false alarm.
