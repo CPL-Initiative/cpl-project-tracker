@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 730 (Dec 30, 07:08Z)
+
+- **Round 20 has started** (worktree `plan`, branch `claude/missing-records-20-s880`, brief `$S/briefs/missing_records_20.md` made by `make20.py`, round mark `s880v`, batch ending `_missing_20`): 48 programs at Chaffey 10, Coastline 8, Lake Tahoe 8, Lassen 8, Bakersfield 7, Berkeley City 7, and Grossmont's three older records (21389, 21390, 43515). Three helpers run: 18, 19, 20.
+- **Still without an answer after rounds 17 to 20: 287 of the 483**, of them 125 at the held colleges (Southwestern 32, NOCE 28, Santa Monica 25, Clovis 19, Citrus 10, Cañada 8, Fullerton 3). Round 21 next: Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced, Porterville (7 each), then Los Angeles City, San Diego Mesa, West Valley (6 each).
+
 ## NEWEST STATE, 729 (Dec 30, 07:07Z)
 
 - **Round 17 (#5843) is ready,** head `351330ab820e55ca1bf2efa1d234e9c60bedd4d9`, its helper has reported and is done. Two background jobs: `$S/ready2.sh 5843 …` posts the Ready line when its newest `test` is green (stop it once COBIx has answered); `$S/door/after17.sh` waits for the merge **and** for the end of the wrong-page updates, then runs the five loads (Copper Mountain 3, Grossmont 6, Mendocino 10, Solano 8, Yuba 10) and one display step. **Push nothing to that branch; merge nothing of mine that builds the page file before it.**
