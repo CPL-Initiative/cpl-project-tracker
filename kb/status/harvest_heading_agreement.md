@@ -1,10 +1,10 @@
 # Harvest heading agreement
 
-A dated snapshot of main at commit 84a58a92ed40 (2026-12-30; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
+A dated snapshot of main at commit a131fdaaade2 (2026-12-30; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
 
-All colleges: 20597 records, 16973 agree, 183 disagree (128 of them pass on the committed files), 3441 cannot tell (235 say the heading is not in their text; 73 name an award and none of the program's title words, 70 of them passing, set aside).
+All colleges: 20597 records, 16938 agree, 168 disagree (121 of them pass on the committed files), 3491 cannot tell (233 say the heading is not in their text; 73 name an award and none of the program's title words, 70 of them passing, set aside).
 
-The heading check (a heading that names another award type and some of the program's title) would fail 98 records that pass on the committed files (passes_live), 31 of them a transfer degree and a local degree crossed. It is in no pass rule.
+The heading check (a heading that names another award type and some of the program's title) would fail 93 records that pass on the committed files (passes_live), 26 of them a transfer degree and a local degree crossed. It is in no pass rule.
 
 A window bound to the next program (`after`) opens on the program's own control-number line and then names another program's title and award: the catalog prints the number after its program, and the reader cut the page from it. Seen only where the capture kept each pick's opening.
 
@@ -14,15 +14,15 @@ A suspect record has a heading that disagrees with its program, or was read from
 
 | College | Read from | PDF records | Agree | Disagree | Disagree, passing | Cannot tell | Window bound to the next program (passing) | Suspect (passing) | Control-number lines in openings | Prints |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| College of the Desert | main | 358 | 209 | 10 | 5 | 139 | 0 (0) | 10 (5) | none seen | no number line |
 | Santa Rosa Junior College | main | 259 | 141 | 9 | 9 | 109 | 0 (0) | 9 (9) | none seen | no number line |
+| College of the Desert | main | 358 | 209 | 7 | 3 | 142 | 0 (0) | 7 (3) | none seen | no number line |
 | Los Angeles Harbor College | main | 111 | 108 | 0 | 0 | 3 | 6 (5) | 6 (5) | Academic Plan 107 | under_heading |
 | Shasta College | main | 115 | 71 | 5 | 4 | 39 | 0 (0) | 5 (4) | none seen | no number line |
 | West Los Angeles College | main | 204 | 100 | 5 | 4 | 99 | 0 (0) | 5 (4) | none seen | no number line |
-| East Los Angeles College | main | 136 | 36 | 3 | 2 | 97 | 0 (0) | 3 (2) | Academic Plan 104 | under_heading |
 | Lassen College | main | 64 | 57 | 3 | 1 | 4 | 0 (0) | 3 (1) | none seen | no number line |
-| City College of San Francisco | main | 317 | 267 | 2 | 2 | 48 | 0 (0) | 2 (2) | none seen | no number line |
+| City College of San Francisco | main | 317 | 266 | 2 | 2 | 49 | 0 (0) | 2 (2) | none seen | no number line |
 | Clovis Community College | main | 109 | 95 | 2 | 1 | 12 | 0 (0) | 2 (1) | none seen | no number line |
+| East Los Angeles College | main | 136 | 36 | 2 | 1 | 98 | 0 (0) | 2 (1) | Academic Plan 104 | under_heading |
 | Los Angeles Pierce College | main | 187 | 112 | 0 | 0 | 75 | 2 (2) | 2 (2) | State Code 129 | unclear |
 | Los Angeles Trade Technical College | main | 168 | 134 | 2 | 1 | 32 | 0 (0) | 2 (1) | none seen | no number line |
 | Ohlone College | main | 145 | 122 | 2 | 2 | 21 | 0 (0) | 2 (2) | none seen | no number line |
@@ -33,7 +33,7 @@ A suspect record has a heading that disagrees with its program, or was read from
 | Calbright College Credit | main | 13 | 0 | 1 | 0 | 12 | 0 (0) | 1 (0) | none seen | no openings kept |
 | Cosumnes River College | main | 217 | 200 | 1 | 0 | 16 | 0 (0) | 1 (0) | none seen | no number line |
 | Los Angeles Valley College | main | 223 | 113 | 1 | 0 | 109 | 0 (0) | 1 (0) | State Code 130 | under_heading |
-| Solano Community College | main | 156 | 137 | 1 | 1 | 18 | 0 (0) | 1 (1) | none seen | no number line |
+| Solano Community College | main | 156 | 136 | 1 | 1 | 19 | 0 (0) | 1 (1) | none seen | no number line |
 | Barstow Community College | main | 68 | 63 | 0 | 0 | 5 | 0 (0) | 0 (0) | none seen | no number line |
 | Cañada College | main | 70 | 65 | 0 | 0 | 5 | 0 (0) | 0 (0) | none seen | no number line |
 | Cerro Coso Community College | main | 62 | 61 | 0 | 0 | 1 | 0 (0) | 0 (0) | none seen | no number line |
@@ -58,17 +58,16 @@ A suspect record has a heading that disagrees with its program, or was read from
 | Fresno City College | 17 | 0 | 0 |
 | Santa Rosa Junior College | 9 | 0 | 0 |
 | San Bernardino Valley College | 7 | 0 | 0 |
-| College of the Desert | 5 | 5 | 0 |
 | El Camino College | 5 | 0 | 0 |
 | Coalinga College | 4 | 0 | 0 |
 | San Diego Mesa College | 4 | 4 | 0 |
+| College of the Desert | 3 | 3 | 0 |
 | Glendale Community College | 3 | 2 | 0 |
 | College of Marin | 2 | 2 | 0 |
 | Diablo Valley College | 2 | 2 | 0 |
 | Mission College | 2 | 0 | 0 |
 | Ohlone College | 2 | 2 | 0 |
 | Sacramento City College | 2 | 1 | 1 |
-| Santa Ana College | 2 | 2 | 0 |
 | Antelope Valley College | 1 | 0 | 0 |
 | Cabrillo College | 1 | 1 | 0 |
 | City College of San Francisco | 1 | 1 | 0 |
@@ -80,7 +79,6 @@ A suspect record has a heading that disagrees with its program, or was read from
 | Monterey Peninsula College | 1 | 1 | 1 |
 | Moreno Valley College | 1 | 1 | 0 |
 | Palomar College | 1 | 0 | 0 |
-| San Diego City College | 1 | 1 | 0 |
 | Shasta College | 1 | 1 | 0 |
 | American River College | 0 | 0 | 1 |
 | Cuyamaca College | 0 | 0 | 1 |

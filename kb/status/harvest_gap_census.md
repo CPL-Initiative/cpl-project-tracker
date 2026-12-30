@@ -1,16 +1,16 @@
 # Harvest gap census
 
-Written by `kb/_harvest_gap_census.py` (2026-12-30 06:15Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
+Written by `kb/_harvest_gap_census.py` (2026-12-30 06:49Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
 
-Universe 20282 · passing 16094 · without a passing record 310.
+Universe 20282 · passing 16092 · without a passing record 310.
 
 Of the passing, 55 counts as passing on the tab; the scorer's own test fails (listed in the JSON, not counted as gaps).
 
-Out of the gap, 868 set aside, college to confirm (Sam, 2026-12-09: the not-in-catalog rounds' letters A and D and E; listed in the JSON).
+Out of the gap, 874 set aside, college to confirm (Sam, 2026-12-09: the not-in-catalog rounds' letters A and D and E; listed in the JSON).
 
-Collected with a named gap, out of the gap: 3010 (catalog_figures_differ 22, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, ge_figures_other_pattern 1, ge_units_not_read 137, heading_not_in_text 5, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, lists_not_closed 46, lists_past_their_figure 19, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, section_cut_off 19, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_within_printed_range 14, waived_course_counted 8).
+Collected with a named gap, out of the gap: 3006 (catalog_figures_differ 22, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, ge_figures_other_pattern 1, ge_units_not_read 137, heading_not_in_text 5, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, lists_not_closed 46, lists_past_their_figure 19, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, section_cut_off 19, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_within_printed_range 14, waived_course_counted 8).
 
-Their public flags (ruling, 2026-11-28: no hard gates; one record may carry several): catalog_figures_differ 22, close_match_verify 68, coci_only_not_in_catalog 9, college_named 23, course_added 600, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, found_page 407, ge_figures_other_pattern 1, ge_pattern_certificate 68, ge_units_not_read 137, heading_not_in_text 5, heading_not_title 7, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, item1_candidate_uncertain 94, label_not_title_award 63, list_incomplete 163, listed_twice 10, lists_not_closed 46, lists_past_their_figure 19, lookup_below_floor 161, low_page_coverage 24, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_state_course_list 1098, no_state_course_list_page_found 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, places_none_of_list 83, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, retired_replaced_by_cal_getc 54, section_cut_off 19, small_sample 14, text_truncated 165, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_dont_add_up 1050, units_within_printed_range 14, waived_course_counted 8.
+Their public flags (ruling, 2026-11-28: no hard gates; one record may carry several): catalog_figures_differ 22, close_match_verify 68, coci_only_not_in_catalog 10, college_named 23, course_added 600, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, found_page 407, ge_figures_other_pattern 1, ge_pattern_certificate 68, ge_units_not_read 137, heading_not_in_text 5, heading_not_title 7, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, item1_candidate_uncertain 94, label_not_title_award 57, list_incomplete 162, listed_twice 10, lists_not_closed 46, lists_past_their_figure 19, lookup_below_floor 161, low_page_coverage 24, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_state_course_list 1098, no_state_course_list_page_found 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, places_none_of_list 82, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, retired_replaced_by_cal_getc 54, section_cut_off 19, small_sample 14, text_truncated 164, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_dont_add_up 1046, units_within_printed_range 14, waived_course_counted 8.
 
 Read by the harvest but outside the universe: Active - Teachout Only 630, Approved 1423.
 
@@ -28,7 +28,8 @@ Of those without a passing record, 23 are named as a gap in their college's own 
 |---|---:|
 | no closed list in the Program Course File | 142 |
 | page not found | 163 |
-| extracted, places none of its courses | 4 |
+| extracted, places none of its courses | 3 |
+| extracted, not loaded | 1 |
 | live, coverage fails | 1 |
 
 ## Top levers
@@ -97,4 +98,3 @@ Of those without a passing record, 23 are named as a gap in their college's own 
 |---|---|---:|---:|---|
 | Monterey Peninsula College | catalog.mpc.edu | 2 | $0.13 | yes |
 | Fullerton College | catalog.nocccd.edu | 1 | $0.07 | yes |
-| Long Beach City College | lbcc-public.courseleaf.com | 1 | $0.05 | yes |
