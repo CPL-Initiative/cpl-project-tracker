@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 720 (Dec 30, 05:47Z)
+
+- **The cap is live and checked** (display run 52688779290: 11 of 11 written, errors 0; read at 05:47:13Z: 0 of 20,553 records above their total). The 11: El Camino 32165, 02538; Foothill 06103; Glendale 36714, 36727, 32394; Hartnell 45096; Los Angeles Trade-Technical 21842, 02904; Napa Valley 18048; Santa Ana 44846. Told to Sam.
+- **Correction: Los Angeles Trade-Technical 21842 is read right.** Both option lists carry one `option_group`; the evening way adds to 49 (43 and 6) of the 48 units the catalog states. Sam was told at 05:00Z that it was misread and is told the truth now; round 18's helper was told to leave it. **Only Foothill 06103 needs a new page read.**
+- **Sierra answered the LVN question** (asked 05:45:45Z, run 52689222847): 15.9 s in all, her program search 456 ms with the network (2,260 ms on average before). Told to Sam. Left: the receipt's lines.
+
 ## NEWEST STATE, 719 (Dec 30, 05:45Z)
 
 - **Sierra's program search is live** (#5841 merged 05:43:18Z, run 52688907235 passed). Read at 05:45:27Z: four indexes, all valid; the function reads `a28738ab0bc7787c9ee7f759ecbe8696`; the three roles may run it; LVN gives 117 rows, as expected. **Live times, before and after:** LVN 436 → 16 ms, the EMT words 138 → 22 ms. One question asked of her at 05:46Z (`sierra-ask.yml`, *Which California community colleges offer an LVN program?*): read the job's log after `=== SIERRA ===`, then one line to Sam.
