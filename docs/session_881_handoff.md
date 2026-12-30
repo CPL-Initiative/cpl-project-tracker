@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 742 (Dec 30, 08:13Z)
+
+- **After the 80th compact:** re-grounded; the line on #3358 is posted; the 08:12Z check-in fired and holds nothing new (rounds 17 and the wrong pages are done, blocks 736 to 739).
+- **#5848** has its Ready line and waits for COBIx; `$S/door/after18.sh` (job `bb9qogtxa`) waits for its merge. **#5849** (checkpoint 19) waits for `test`.
+- Helpers: `aa15f452f83d38be2` (19, worktree `front`), `ac3919fdb889b7170` (20, `plan`), `aa125924dbdfed25d` (21, `ladders`), `a6b72e3fd9ff0b526` (Sierra's count, `synth`).
+
 ## NEWEST STATE, 741 (Dec 30, 08:12Z)
 
 - **Round 21 has started:** helper `aa125924dbdfed25d`, worktree `ladders`, branch `claude/missing-records-21-s880`, brief `$S/briefs/missing_records_21.md`, round mark `s880w`, batch ending `_missing_21`: 42 programs at Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced and Porterville. Four helpers run (19, 20, 21, Sierra's count); no fifth.
