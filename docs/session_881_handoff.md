@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 702 (Dec 30, 05:01Z)
+
+- **The cap is #5839** (draft, head `a822612bcb28fce37dceda2436f8e96dd40f8ec7`, three files, label `cobix-review`, for COBIx once called that builder high-risk). 11 Python and 26 browser test files pass; in the whole build 19,081 programs hold a figure and a total, 0 above it. `check_generated.sh` runs (`brsp4p0s4`, log `$S/check/cap_gen.log`). **Then:** mark it ready, `bash $S/ready_when_green.sh 5839 a822612bcb28fce37dceda2436f8e96dd40f8ec7` in the background, COBIx, merge, one display step for every college, the live count of rows above their total (0 expected).
+- **Next, mine:** the noncredit hours' rule at its source (block 700), then Foothill 06103 and Los Angeles Trade-Technical 21842.
+
 ## NEWEST STATE, 701 (Dec 30, 05:00Z)
 
 - **Sierra's program search is #5838** (draft, head `ed87c7c4afe6c366f8a30a224dce1c028c8db78a`, nine files): four indexes and a function that reads them; 1,116 calls compared, 0 different; 153 ms to 27 ms on average on a private copy. **I read its function: sound.** Its helper `a7f4968d301deac6e` has not reported yet. Then: ready, `bash $S/ready_when_green.sh 5838 <sha>`, COBIx, merge, the `.apply` pull request (`file=kb/migrations/2026-12-29_s880_program_search_indexes.sql`), a live timing against 2,260 ms, the receipt.
