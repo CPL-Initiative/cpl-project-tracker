@@ -1,0 +1,494 @@
+{
+ "college": "Coalinga College",
+ "control_number": "19021",
+ "shape": "degree",
+ "title": "Liberal Arts: Arts & Humanities",
+ "award": "A.A. Degree",
+ "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/liberal-arts-area-of-emphasis-for-arts-and-humanities.php",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 36,
+   "codes": [
+    "ART13A",
+    "ART13B",
+    "ART13C",
+    "ART15A",
+    "ART15B",
+    "ART15C",
+    "ART2",
+    "ART3",
+    "ART42",
+    "ART5A",
+    "ART5B",
+    "ARTHC1100",
+    "ARTHC1200",
+    "COM2",
+    "FLSPN11",
+    "FLSPN12",
+    "FLSPN51",
+    "FLSPN52",
+    "FLSPN54",
+    "GEOG3",
+    "HIST20",
+    "HIST4A",
+    "HIST4B",
+    "HUM1",
+    "HUM22",
+    "LING11",
+    "MUS42",
+    "PA3",
+    "PHIL1",
+    "PHIL2",
+    "PHIL3",
+    "POLSCI5",
+    "SPAN1",
+    "SPAN2",
+    "SPAN3",
+    "SPAN4"
+   ],
+   "flagged": [
+    "ART13A",
+    "ART13B",
+    "ART13C",
+    "ART15A",
+    "ART15B",
+    "ART15C",
+    "ART2",
+    "ART3",
+    "ART42",
+    "ART5A",
+    "ART5B",
+    "ARTHC1100",
+    "ARTHC1200",
+    "COM2",
+    "FLSPN11",
+    "FLSPN12",
+    "FLSPN51",
+    "FLSPN52",
+    "FLSPN54",
+    "GEOG3",
+    "HIST20",
+    "HIST4A",
+    "HIST4B",
+    "HUM1",
+    "HUM22",
+    "LING11",
+    "MUS42",
+    "PA3",
+    "PHIL1",
+    "PHIL2",
+    "PHIL3",
+    "POLSCI5",
+    "SPAN1",
+    "SPAN2",
+    "SPAN3",
+    "SPAN4"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     62.0,
+     76.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     21.0,
+     28.0
+    ],
+    "why": [],
+    "overlap": true
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Liberal Arts - Area of Emphasis for Arts and Humanities AA Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": 23,
+    "max": 30
+   },
+   "ge_pattern": "Local General Education or the California General Education Transfer Curriculum (Cal-GETC)",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 21,
+    "max": 28
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students will be able to evaluate the soundness of an argument.",
+    "Students will be able to compare and contrast two or more philosophical or religious views.",
+    "Students will be able to articulate several broad historical, religious, artistic, literary and philosophical movements within Eastern and Western culture."
+   ],
+   "careers": [],
+   "ge_overlap": true
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses (18 Units). Courses must be selected from two or more disciplines.",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "ART 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 005A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 005B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 013A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 013B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 013C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 015A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 015B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 015C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTH C1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTH C1200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 042",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COM 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 002",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 003",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 004",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FLSPN 011",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FLSPN 012",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FLSPN 051",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FLSPN 052",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FLSPN 054",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 004A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 004B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 020",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUM 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUM 022",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LING 011",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 042",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PA 003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLSCI 005",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints 'Total Units that may be double-counted towards GE Units 9' and 'Elective Units (As needed to reach 60 units) 30-23'."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_23",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/liberal-arts-area-of-emphasis-for-arts-and-humanities.php",
+  "retrieved": "2026-12-30 13:12 to 13:19 UTC",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is 'Liberal Arts - Area of Emphasis for Arts and Humanities AA Degree', the state's title and award; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-23-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "24e69b55cc77ab19b9016241aad9068aef24b22083eeeb9d5a83cf601e09c3af",
+  "parser_notes": [
+   "the program's own page: 1 list, 36 course rows, 3 outcomes"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

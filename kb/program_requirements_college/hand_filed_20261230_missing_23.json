@@ -1,0 +1,87 @@
+{
+ "batch": "hand_filed_20261230_missing_23",
+ "extracted_run": "20261230",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-23-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 5,
+ "public": 5,
+ "not_public": 0,
+ "refused": [],
+ "with_outcomes": 5,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_23';",
+ "colleges": {
+  "coalinga": {
+   "college": "Coalinga College",
+   "records": [
+    {
+     "control_number": "19021",
+     "title": "Liberal Arts: Arts & Humanities",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/liberal-arts-area-of-emphasis-for-arts-and-humanities.php",
+     "outcomes": 3,
+     "sha256": "82f8630e3b8e388d9f2efebe094e36276d1a59f66fd85c3cc57e00ff2b9d8a2e"
+    },
+    {
+     "control_number": "20332",
+     "title": "Business: Bookkeeping",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-bookkeeping-cert.php",
+     "outcomes": 4,
+     "sha256": "b19b46323940eea3c164513b715e7d68af67f872f0894f281396d9088686d019"
+    },
+    {
+     "control_number": "20333",
+     "title": "Business: Business Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-management-cert.php",
+     "outcomes": 5,
+     "sha256": "75807152d9b117f1ded1d20c248d8eb73d94fe63cda444b3a5e2681c7001002b"
+    },
+    {
+     "control_number": "20334",
+     "title": "Business: Retail Business Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-retail-business-management-cert.php",
+     "outcomes": 4,
+     "sha256": "9196541271291f6a00dfb65e4a978a5bf7b1a6330c8d288aeadd23b9756a0aa7"
+    },
+    {
+     "control_number": "45288",
+     "title": "Transfer Studies: Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up"
+     ],
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/transfer-studies-cal-getc.php",
+     "outcomes": 6,
+     "sha256": "cbe8b0886d0b64e13311e22ce6161cf2d93009724ba8b68674c1f02048ca7c4c"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Coalinga College\" -f only=19021,20332,20333,20334,45288"
+  }
+ },
+ "at_or_over_public_line": 5,
+ "held_from_public_by_flag": 0
+}

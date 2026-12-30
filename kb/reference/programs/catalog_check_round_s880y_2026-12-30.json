@@ -1,0 +1,377 @@
+{
+ "round": "catalog-check-s880y-2026-12-30",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Coalinga College (5) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units.",
+ "colleges": {
+  "Coalinga College": {
+   "slug": "coalinga",
+   "programs": 5,
+   "catalog": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+   "index_read": "the 2026-2027 online catalog: its opening page, its list of programs, the pages of the five programs and of two beside them, its transfer and graduation requirements, and the whole catalog in one PDF. No addendum is named there"
+  }
+ },
+ "reads": [
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/catalog/2026-2027/",
+   "sha256": "7ee266423ce0a2f9",
+   "pages": 1,
+   "how": "the catalog's opening page."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+   "sha256": "d3c4882574d15b2c",
+   "pages": 1,
+   "how": "the list of programs, each with its award."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-bookkeeping-cert.php",
+   "sha256": "052981ca9150193b",
+   "pages": 1,
+   "how": "Business Bookkeeping Certificate of Achievement: its own page."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-management-cert.php",
+   "sha256": "4a8b63326872d702",
+   "pages": 1,
+   "how": "Business - Management Option Certificate of Achievement: its own page."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-management.php",
+   "sha256": "4cd87446d4bd737a",
+   "pages": 1,
+   "how": "the degree beside the certificate in management."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-retail-business-management-cert.php",
+   "sha256": "2bb19a4e2e4e19da",
+   "pages": 1,
+   "how": "Business - Retail Business Management Certificate of Achievement: its own page."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/transfer-studies-cal-getc.php",
+   "sha256": "b42d0a6c07c42713",
+   "pages": 1,
+   "how": "Transfer Studies: Cal-GETC: its own page."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/liberal-arts-area-of-emphasis-for-arts-and-humanities.php",
+   "sha256": "ad8983a707059dc0",
+   "pages": 1,
+   "how": "Liberal Arts - Area of Emphasis for Arts and Humanities AA Degree: its own page."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/liberal-arts-for-social-and-behavioral-science.php",
+   "sha256": "e68c5962d86aec6c",
+   "pages": 1,
+   "how": "the sister emphasis, whose record is filed."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880_2.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/coalinga/catalog/2026-2027/transfer-information/index.php",
+   "sha256": "36312270d2e67ec0",
+   "pages": 1,
+   "how": "the transfer requirements, with the courses of the Cal-GETC pattern."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880_2.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/coalinga/catalog/2026-2027/graduation-requirements/index.php",
+   "sha256": "c3e48ed13a4845af",
+   "pages": 1,
+   "how": "the graduation requirements."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/coalinga_missing_programs_s880_2.json",
+   "college": "Coalinga College",
+   "url": "https://coalingacollege.edu/coalinga/catalog/2026-2027/catalog.pdf",
+   "sha256": "586ce331ea841a18",
+   "pages": 237,
+   "how": "the whole catalog in one PDF: its list of courses, with each course's code and units."
+  }
+ ],
+ "totals": {
+  "programs": 5,
+  "answers": {
+   "a": 5
+  },
+  "verdicts": {
+   "EXACT": 5
+  },
+  "letters": {
+   "none": 5
+  },
+  "records_filed": 5,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Coalinga College": {
+    "programs": 5,
+    "answers": {
+     "a": 5
+    },
+    "verdicts": {
+     "EXACT": 5
+    },
+    "letters": {
+     "none": 5
+    },
+    "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Coalinga College",
+   "slug": "coalinga",
+   "cn": "19021",
+   "title": "Liberal Arts: Arts & Humanities",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+     "status": 200,
+     "sha256": "d3c4882574d15b2c"
+    },
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/liberal-arts-area-of-emphasis-for-arts-and-humanities.php",
+     "status": 200,
+     "sha256": "ad8983a707059dc0"
+    }
+   ],
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/liberal-arts-area-of-emphasis-for-arts-and-humanities.php",
+   "evidence": "The catalog's list of programs names 'Liberal Arts - Area of Emphasis for Arts and Humanities' with the award 'AA Degree', and its own page prints it as 'Liberal Arts - Area of Emphasis for Arts and Humanities AA Degree': 'Total Major Units 18', from 36 courses of two or more disciplines. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757046079",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/coalinga/records/19021.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Coalinga College",
+   "slug": "coalinga",
+   "cn": "20332",
+   "title": "Business: Bookkeeping",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+     "status": 200,
+     "sha256": "d3c4882574d15b2c"
+    },
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-bookkeeping-cert.php",
+     "status": 200,
+     "sha256": "052981ca9150193b"
+    }
+   ],
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-bookkeeping-cert.php",
+   "evidence": "The catalog's list of programs names 'Business - Bookkeeping' with the award 'Certificate of Achievement', and its own page prints it as 'Business Bookkeeping Certificate of Achievement': 24 units, and all 9 courses the state lists.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757046079",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/coalinga/records/20332.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Coalinga College",
+   "slug": "coalinga",
+   "cn": "20333",
+   "title": "Business: Business Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+     "status": 200,
+     "sha256": "d3c4882574d15b2c"
+    },
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-management-cert.php",
+     "status": 200,
+     "sha256": "4a8b63326872d702"
+    }
+   ],
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-management-cert.php",
+   "evidence": "The catalog's list of programs names 'Business - Management' with the award 'Certificate of Achievement', and its own page prints it as 'Business - Management Option Certificate of Achievement': a core of 15-16 units and one of two options, Management or Bookkeeping, 24-26 units in all, and all 13 courses the state lists.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757046079",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/coalinga/records/20333.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Coalinga College",
+   "slug": "coalinga",
+   "cn": "20334",
+   "title": "Business: Retail Business Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+     "status": 200,
+     "sha256": "d3c4882574d15b2c"
+    },
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-retail-business-management-cert.php",
+     "status": 200,
+     "sha256": "2bb19a4e2e4e19da"
+    }
+   ],
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-retail-business-management-cert.php",
+   "evidence": "The catalog's list of programs names 'Business - Retail Business Management' with the award 'Certificate of Achievement', and its own page prints it as 'Business - Retail Business Management Certificate of Achievement': 22-23 units, and all 8 courses the state lists.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757046079",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/coalinga/records/20334.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Coalinga College",
+   "slug": "coalinga",
+   "cn": "45288",
+   "title": "Transfer Studies: Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+     "status": 200,
+     "sha256": "d3c4882574d15b2c"
+    },
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/transfer-studies-cal-getc.php",
+     "status": 200,
+     "sha256": "b42d0a6c07c42713"
+    },
+    {
+     "url": "https://coalingacollege.edu/coalinga/catalog/2026-2027/transfer-information/index.php",
+     "status": 200,
+     "sha256": "36312270d2e67ec0"
+    },
+    {
+     "url": "https://coalingacollege.edu/coalinga/catalog/2026-2027/catalog.pdf",
+     "status": 200,
+     "sha256": "586ce331ea841a18"
+    }
+   ],
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/transfer-studies-cal-getc.php",
+   "evidence": "The catalog's list of programs names 'Transfer Studies: Cal-GETC' with the award 'Certificate of Achievement', and its own page prints it as 'Transfer Studies: Cal-GETC': eleven areas and 33-41 units. The page names no course: the catalog's page Transfer Information prints them, area by area, and they are all 90 courses the state lists.",
+   "state_courses": {
+    "listed": 90,
+    "active": 90
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757046079, 52758757195",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/coalinga/records/45288.json",
+    "confidence": 80
+   }
+  }
+ ]
+}
