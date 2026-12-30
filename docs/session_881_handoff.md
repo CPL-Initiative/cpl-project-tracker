@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 698 (Dec 30, 04:57Z)
+
+- **Eight of #5835's emptied programs read by hand: all sound** (the evidence names the catalog's own list, the nearest printed program and its record). Left of the sample: 4 or 5 of the 11 mended.
+- **#5827's helper pushed** (head `cc7132cf38`, draft): its report is awaited.
+- **Fault 1, the figure above the total:** worktree `links`, branch `claude/credit-never-above-total-s880`: `within_total(value, total)` in `kb/_build_roep_display.py` caps `figure.up_to` and `figure.path`, and `figure.lists_add_to` keeps the sum where it was higher. **Left:** a test (a pattern printing 34 with courses adding to 37; no total; a map's path), the 12 test files that read the builder, the page file rebuilt (`python3 kb/_build_roep_display.py`, commit `cpl_pathways_roep_data.js` if it moves), the pull request (COBIx reads that file as high-risk), a display step. **Two of the eleven are record faults too:** Foothill 06103 (six area lists read as *all required*, no units on its courses) and Los Angeles Trade-Technical 21842 (day option and evening option both read as required): mend the records from their catalog pages.
+- **Fault 2** (three noncredit programs with hours as units: City College of San Francisco 36979 and 36399, MiraCosta 41611) is not started.
+
 ## NEWEST STATE, 697 (Dec 30, 04:56Z)
 
 - **Checkpoint 18 is #5836** (head `ac8a0e181f`, not a draft, low risk: it merges by itself once `test` is green). 58 test files and `check_generated.sh` passed.
