@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 638,
+   "count": 639,
    "docs": [
     {
      "created": "2026-08-14",
@@ -7947,6 +7947,24 @@
      "title": "Methodology \u2014 a hybrid live-vs-manual value column (single source by construction)",
      "type": "methodology",
      "updated": ""
+    },
+    {
+     "created": "2026-12-30",
+     "governs": [
+      "kb/_commons_data_live.py",
+      "tests/commons_data_live_test.py"
+     ],
+     "path": "docs/kb-notes/methodology-a-paged-read-pays-its-count-on-every-page.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "database",
+      "performance",
+      "supabase"
+     ],
+     "title": "Methodology \u2014 a paged read pays its exact count on every page",
+     "type": "methodology",
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-10-09",
@@ -18679,7 +18697,7 @@
      ],
      "title": "Session 881 handoff (from Sky 880)",
      "type": null,
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-12-25",
@@ -31969,5 +31987,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1785
+ "total": 1786
 }
