@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Copper Mountain College's own *List of Degrees and Certificates 2026-2027*, a PDF its page of catalogs links beside the catalog. It is a second list to read against the catalog's, for the programs of the live list (live list 2026-12-30 03:32 UTC) that the catalog's list does not name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Copper Mountain College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|\\bPh\\. ?D|Emerit))"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  1,
+  40
+ ],
+ "pdf_page_cap": 40,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/06/List-of-Degrees-and-Certificates-2026-2027.pdf",
+   "why": "the college's own list of its 2026-2027 degrees and certificates"
+  }
+ ]
+}

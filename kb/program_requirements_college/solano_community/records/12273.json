@@ -1,0 +1,256 @@
+{
+ "college": "Solano Community College",
+ "control_number": "12273",
+ "shape": "degree",
+ "title": "Retail Management",
+ "award": "A.S. Degree",
+ "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=177",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 9,
+   "codes": [
+    "ACCT1",
+    "BUS92",
+    "CIS50",
+    "MGMT191",
+    "MGMT193",
+    "MGMT50",
+    "MGMT55",
+    "MKT171",
+    "MKT174"
+   ],
+   "flagged": [
+    "ACCT1",
+    "BUS92",
+    "CIS50",
+    "MGMT191",
+    "MGMT193",
+    "MGMT50",
+    "MGMT55",
+    "MKT171",
+    "MKT174"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    25.0,
+    25.0
+   ],
+   "stated": [
+    25.0,
+    25.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     25.0,
+     25.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": null,
+    "why": [],
+    "fill": [
+     35.0,
+     35.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Management: Retail Management Certificate of Achievement and Associate in Science",
+   "measure": "units",
+   "total_units": {
+    "min": 25,
+    "max": 25
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Demonstrate oral and written skills unique in the business community.",
+    "Apply leadership, ethical standards, and team building skills necessary for managerial positions in the 21st century.",
+    "Conduct a personal SWOT analysis for a future small business venture.",
+    "Design a comprehensive business plan for a future small business venture.",
+    "Demonstrate the ability to use technology in analyzing and solving business problems.",
+    "Use basic computation skills to analyze and solve business problems requiring the use of mathematics."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 25,
+     "max": 25
+    },
+    "courses": [
+     {
+      "code": "BUS 092",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 050",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACCT 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MKT 171",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MKT 174",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 191",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 193",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 050",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MGMT 055",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "One page prints the certificate and this degree: the same courses, the same total and one list of outcomes. The certificate is 20958 and holds its own record.",
+   "The page notes that 'This program is approved by the Western Association of food chains for awarding of the industry WAFC Certificate.'",
+   "The page names no career.",
+   "The PDF's text holds a stand-in letter for the joined pairs ti, tt, ft, fi, fl and ff ('CerƟ ﬁ cate'); the words here hold the letters."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_17",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=177",
+  "retrieved": "2026-12-29 19:40-19:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.S.); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-17-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52672750487, 52675069291",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "f75f87f9a9c0fd52b725b618d9828aa9d20f9269ebbb5c57ad9d6f26a11a7b19",
+  "parser_notes": [
+   "one list of courses"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

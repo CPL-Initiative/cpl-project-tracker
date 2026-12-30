@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 239,
+  "rows": 240,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
    "courses": 68,
-   "programs": 116,
+   "programs": 117,
    "skyview": 4,
    "library": 4,
    "credentials": 10,
@@ -7510,6 +7510,32 @@
     "No source"
    ],
    "from": "S880, 2026-12-30 (the second round of records that hold another program's page)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-yuba-cal-getc-pattern-picture-s880",
+   "key": "hunt-programs-yuba-cal-getc-pattern-picture-s880",
+   "kind": "programs_page_unread",
+   "college": "Yuba College",
+   "pillar": "Collect",
+   "source": "Page read 52672750487 of 2026-12-29 (kb/college_reads/yuba_missing_programs_s880.json), the 2026-27 catalog PDF",
+   "reason": "Yuba's 2026-27 catalog prints its Cal-GETC pattern as a picture: Appendix E, the Cal-GETC advising sheet (PDF pp.194-195). The page reader printed the heading of those two pages and no course. Record 40743 (Cal-GETC) holds the areas, their units and five outcomes, and no course; it stands at confidence 65 with the flag courses_not_read, so it is not public. The catalog says an updated requirement sheet may be had from the Counseling Office, the Transfer Center webpage or assist.org (PDF p.42).",
+   "examples": [
+    "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=194 (Appendix E; run 52672750487)"
+   ],
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-12",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 1,
+    "what": "programs"
+   },
+   "leaves_when": "Record 40743 holds the courses of the college's 2026-2027 Cal-GETC pattern, read from a page that prints them as text.",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ]
   },
   {
    "area": "programs",

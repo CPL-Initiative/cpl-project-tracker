@@ -31,6 +31,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       (16); the words of its records: tests/missing_records_s880p_test.py
   kb/reference/programs/catalog_check_round_s880r_2026-12-29.json   San Diego City and College of Alameda (14 each), Los Angeles
       Trade-Technical (12) and Palomar (11); the words of its records: tests/missing_records_s880r_test.py
+  kb/reference/programs/catalog_check_round_s880s_2026-12-30.json   Copper Mountain, Grossmont and Mendocino (11 each), Solano and
+      Yuba (10 each); the words of its records: tests/missing_records_s880s_test.py
   kb/reference/programs/catalog_check_round_s880t_2026-12-30.json   MiraCosta, Feather River, East Los Angeles, Crafton Hills and
       College of the Sequoias (10 each); the words of its records: tests/missing_records_s880t_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
@@ -136,6 +138,11 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "college_of_alameda": re.compile(r"lists of \d+ programs|department's list names|list of departments"),
     "los_angeles_trade_technical": re.compile(r"table of programs"),
     "palomar": re.compile(r"list of \d+ credit programs"),
+    "copper_mountain": re.compile(r"PDF pp?\.\d"),
+    "grossmont": re.compile(r"list of \d+ programs"),
+    "mendocino": re.compile(r"PDF pp?\.\d"),
+    "solano_community": re.compile(r"PDF pp?\.\d"),
+    "yuba": re.compile(r"PDF pp?\.\d"),
     "miracosta": re.compile(r"list of \d+ (?:credit|noncredit) programs"),
     "feather_river": re.compile(r"list of \d+ programs"),
     "east_los_angeles": re.compile(r"table of its state-approved programs \(PDF pp\.18-27, \d+ rows\)"),
@@ -339,6 +346,12 @@ PINS = {
         "colleges": {"San Diego City College": 14, "College of Alameda": 14, "Los Angeles Trade Technical College": 12, "Palomar College": 11},
         "answers": {"a": 20, "b": 3, "c": 28}, "freed": [], "own_gap": [], "retired_c": ["36134"], "renames": [], "batch": HF.MISSING_16,
         "records": 20, "public": 11, "replaced": []},
+    "catalog_check_round_s880s_2026-12-30.json": {
+        "colleges": {"Copper Mountain College": 11, "Grossmont College": 11, "Mendocino College": 11, "Solano Community College": 10,
+                     "Yuba College": 10},
+        "answers": {"a": 37, "b": 7, "c": 9}, "freed": ["08772", "08774", "08786", "14778", "21403", "10592", "18535"],
+        "own_gap": [("copper_mountain", "33162")], "renames": ["12336", "21391"], "batch": HF.MISSING_17, "records": 37, "public": 26,
+        "replaced": []},
     "catalog_check_round_s880t_2026-12-30.json": {
         "colleges": {"MiraCosta College": 10, "Feather River College": 10, "East Los Angeles College": 10, "Crafton Hills College": 10,
                      "College of the Sequoias": 10},

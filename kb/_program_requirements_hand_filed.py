@@ -112,6 +112,11 @@ each), and of Palomar (11), that had no record and that their 2026-27 catalogs p
 of its 12. All 51 carry their verdict in kb/reference/programs/catalog_check_round_s880r_2026-12-29.json, and
 tests/missing_records_s880r_test.py reads the records again, word for word.
 
+THE BATCH MISSING_17 (S880, the same ask at five more colleges). It holds the programs of Copper Mountain, Grossmont and Mendocino
+(11 each), and of Solano and Yuba (10 each), that had no record and that their 2026-27 catalogs print. All 53 carry their verdict in
+kb/reference/programs/catalog_check_round_s880s_2026-12-30.json, and tests/missing_records_s880s_test.py reads the records
+again, word for word.
+
 THE BATCH MISSING_18 (S880, the same ask at five more colleges, ten programs each). It holds the programs of MiraCosta, Feather
 River and College of the Sequoias that had no record and that their 2026-27 catalogs print. The catalogs of East Los Angeles and
 Crafton Hills print none of their ten. Two programs that MiraCosta's catalog prints stand beside the batch, since the loader leaves
@@ -207,6 +212,9 @@ MISSING_14 = "hand_filed_20261229_missing_14"
 # The ones of San Diego City's and College of Alameda's 14 missing programs each, and Palomar's 11, whose current catalog prints them;
 # Los Angeles Trade-Technical's prints none of its 12 (S880).
 MISSING_16 = "hand_filed_20261229_missing_16"
+# The ones of Copper Mountain's, Grossmont's and Mendocino's 11 missing programs each, and Solano's and Yuba's 10 each, whose current
+# catalog prints them (S880).
+MISSING_17 = "hand_filed_20261230_missing_17"
 # The ones of MiraCosta's, Feather River's and College of the Sequoias's 10 missing programs each whose current catalog prints them; the
 # catalogs of East Los Angeles and Crafton Hills print none of their 10 (S880).
 MISSING_18 = "hand_filed_20261230_missing_18"
