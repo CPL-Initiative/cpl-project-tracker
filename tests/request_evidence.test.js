@@ -1,4 +1,4 @@
-// A request that carries its evidence (library/adopt/evidence/, evidence.js, and What the college will see in the
+// A request that carries its evidence (library/adopt/evidence/, evidence.js, and Evidence for the college in the
 // Catalog's request form). Sam, 2026-12-28: "the request would be strong if it came to the college showing the skill and
 // slo/objective alignment and confidence score".
 //
@@ -86,7 +86,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("⭐ A the count is of the course's skill areas", txt(d.querySelector(".ev-says")) === "CPL-AI found all " + pair.domains.length + " of the course’s skill areas in the certification.", txt(d.querySelector(".ev-says")));
   const scores = rows.map((r) => Number(txt(r.querySelector(".ev-c > b"))));
   check("⭐ A the overall confidence is the average of the rows, and the page says so", rows.length === pair.domains.length && scores.every((n) => n >= 0 && n <= 100)
-    && txt(d.querySelector(".ev-meter-h")) === "Overall confidence " + mean(scores) + " of 100" && /This is the average of the 10 rows below\. A certification that goes deeper than the course covers it in full\. AI rated each row by reading its quotes; no person has checked the ratings yet\./.test(txt(d.querySelector(".ev-meter"))), scores.join() + " " + txt(d.querySelector(".ev-meter-h")));
+    && txt(d.querySelector(".ev-meter-h")) === "Overall confidence " + mean(scores) + " of 100" && /The average of the 10 rows below\. AI rated each row from its quotes\. Faculty decide\./.test(txt(d.querySelector(".ev-meter"))), scores.join() + " " + txt(d.querySelector(".ev-meter-h")));
   check("A each bar is as long as its number", rows.every((r, i) => r.querySelector(".ev-bar i").style.width === scores[i] + "%"));
   const course = shard("comptia2").courses[pair.course];
   function verbatim(rs, pr) {
@@ -108,7 +108,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   }));
   const marks = [...d.querySelectorAll(".ev-tbl mark")];
   check("A the shaded words are the ratings file's own", marks.length >= rows.length && rows.every((r) => [...r.querySelectorAll("mark")].every((k) => rated[txt(r.querySelector("th"))].shade.includes(k.textContent))), String(marks.length));
-  check("A what no row quotes is listed for faculty to read", /The course also asks for these/.test(txt(p.body)) && [...d.querySelectorAll(".ev-rest li")].every((li) => OBJ.concat(SLO).map(bare).includes(txt(li)) && !txt(d.querySelector(".ev-tbl")).includes(txt(li))));
+  check("A what no row quotes is listed for faculty to read", /Other outcomes and objectives/.test(txt(p.body)) && [...d.querySelectorAll(".ev-rest li")].every((li) => OBJ.concat(SLO).map(bare).includes(txt(li)) && !txt(d.querySelector(".ev-tbl")).includes(txt(li))));
   check("A the outcomes are the college's own words, with the day they were read", /The outcomes and objectives are the college’s own words, read November 18, 2026\./.test(txt(d.querySelector(".ev-rows"))), txt(d.querySelector(".ev-rows > .ev-note")));
   check("⭐ A a certification no college credits says so, in the Catalog's own sense of it", /No college credits it yet Allan Hancock College would be the first on record in the Mapping Articulated Pathways \(MAP\) platform\./.test(txt(d.querySelector(".ev-who"))
     .replace("yetAllan", "yet Allan")), txt(d.querySelector(".ev-who")));
@@ -226,7 +226,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   }
   let f = await form(q("CompTIA SecurityX", "CompTIA"));
   const mini = f.see && f.see.querySelector(".ev-mini"), options = f.see ? [...f.see.querySelectorAll("option")] : [];
-  check("⭐ G the form shows what the college will see, for the course the request names", !!mini && txt(f.see).startsWith("What the college will see.") && txt(mini.querySelector(".ev-mini-t")) === "Credit for CompTIA SecurityX in AJ 162, Ethical Hacking" && /Overall confidence \d+ of 100/.test(txt(mini)) && mini.querySelectorAll("tbody tr").length === 3, txt(f.see).slice(0, 300));
+  check("⭐ G the form shows what the college will see, for the course the request names", !!mini && txt(f.see).startsWith("Evidence for the college.") && txt(mini.querySelector(".ev-mini-t")) === "Credit for CompTIA SecurityX in AJ 162, Ethical Hacking" && /Overall confidence \d+ of 100/.test(txt(mini)) && mini.querySelectorAll("tbody tr").length === 3, txt(f.see).slice(0, 300));
   check("G it says how many rows wait on the whole page", /And 7 more rows/.test(txt(mini)), txt(mini).slice(-120));
   check("G the course named is the one picked among the college's", options.length > 1 && options.filter((o) => o.selected).map(txt).join() === "AJ 162, Ethical Hacking", options.map(txt).join(" | "));
   const other = options.findIndex((o) => !o.selected), pickIt = f.see.querySelector("select");
@@ -236,7 +236,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   f.d.getElementById("pn-see-open").click();
   await new Promise((r) => setTimeout(r, 30));
   const bar = f.d.getElementById("sk-bar"), frame = bar && bar.querySelector("iframe");
-  check("⭐ G the whole page opens in the bar below, named, with its own address", !!frame && txt(bar.querySelector(".sk-bar-title")) === "What the college will see" && frame.src.startsWith(BASE + "evidence/?credential=CompTIA%20SecurityX&issuer=CompTIA&college=Allan%20Hancock%20College&course=") && !/Source/.test(txt(bar)), frame && frame.src);
+  check("⭐ G the whole page opens in the bar below, named, with its own address", !!frame && txt(bar.querySelector(".sk-bar-title")) === "Evidence for the college" && frame.src.startsWith(BASE + "evidence/?credential=CompTIA%20SecurityX&issuer=CompTIA&college=Allan%20Hancock%20College&course=") && !/Source/.test(txt(bar)), frame && frame.src);
   // Copying. jsdom has no clipboard, which is a browser that refuses: neither place shows the address, so each gives the link itself.
   const link = frame ? frame.src : "", notes = ["pn-see-copied", "sk-copied"].map((id) => f.d.getElementById(id)), copied = [];
   async function pressBoth() { for (const id of ["pn-see-copy", "sk-copy"]) { f.d.getElementById(id).click(); await new Promise((r) => setTimeout(r, 30)); } }
@@ -244,7 +244,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("⭐ G where the browser refuses to copy, the form and the bar show the link itself", !!link && notes.every((n) => n && n.querySelector("a") && n.querySelector("a").href === link && txt(n).includes(link)), notes.map((n) => txt(n)).join(" | "));
   f.w.navigator.clipboard = { writeText: (t) => { copied.push(t); return Promise.resolve(); } };
   await pressBoth();
-  check("⭐ G Copy the link copies the whole address of the page, for the course picked", copied.length === 2 && copied.every((t) => t === link) && notes.every((n) => txt(n) === "Link copied") && link.endsWith("&course=" + encodeURIComponent(txt(options[other]).split(",")[0])), copied.join(" | ") + " · " + notes.map((n) => txt(n)).join(" | "));
+  check("⭐ G Copy link copies the whole address of the page, for the course picked", copied.length === 2 && copied.every((t) => t === link) && notes.every((n) => txt(n) === "Link copied") && link.endsWith("&course=" + encodeURIComponent(txt(options[other]).split(",")[0])), copied.join(" | ") + " · " + notes.map((n) => txt(n)).join(" | "));
   // The Catalog's own start reads one list with a POST and an empty body; its two public writes are the ones never pressed.
   check("⭐ G nothing is sent by looking", !f.asked.some((u) => /credential_priority_request|credential_submission_add/.test(u)) && f.asked.filter((u, i) => f.asked[i - 1] === "POST" && !/verified/.test(u)).length === 0, f.asked.filter((u, i) => f.asked[i - 1] === "POST").join(" "));
   f = await form(q("CompTIA SecurityX", "CompTIA", "AJ-0162"));

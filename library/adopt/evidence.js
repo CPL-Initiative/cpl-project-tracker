@@ -127,11 +127,11 @@
       + (m.overall == null ? "" : '<div class="ev-meter"><p class="ev-meter-h">Overall confidence <b>' + m.overall + "</b> of 100</p>"
         + '<div class="ev-scale" aria-hidden="true"><i style="width:' + m.overall + '%"></i></div>'
         + (m.marks ? '<ul class="ev-marks">' + ["0", "50", "100"].map(function (k) { return "<li><b>" + k + "</b> " + esc(m.marks[k]) + "</li>"; }).join("") + "</ul>" : "")
-        + '<p class="ev-note">This is the average of the ' + m.total + " rows below. A certification that goes deeper than the course covers it in full. AI rated each row by reading its quotes; no person has checked the ratings yet.</p></div>") + "</div>";
+        + '<p class="ev-note">The average of the ' + m.total + " rows below. AI rated each row from its quotes. Faculty decide.</p></div>") + "</div>";
   }
   function table(m) {
     var rated = m.overall != null, cols = ["Skill area", "In the certification", "In the course outline"].concat(rated ? ["Confidence, 0 to 100"] : []);
-    return '<section class="ev-rows' + (rated ? "" : " plain") + '" aria-labelledby="ev-rows-h"><h2 id="ev-rows-h">The evidence, skill area by skill area</h2>'
+    return '<section class="ev-rows' + (rated ? "" : " plain") + '" aria-labelledby="ev-rows-h"><h2 id="ev-rows-h">Evidence by skill area</h2>'
       + '<div class="ev-tbl-wrap"><table class="ev-tbl" role="table"><thead role="rowgroup"><tr role="row">' + cols.map(function (c) { return '<th scope="col" role="columnheader">' + c + "</th>"; }).join("") + '</tr></thead><tbody role="rowgroup">'
       + m.rows.map(function (r) {
         return '<tr role="row"><th scope="row" role="rowheader">' + esc(r.name) + '</th><td role="cell" data-l="' + cols[1] + '">'
@@ -139,7 +139,7 @@
           + '</td><td role="cell" data-l="' + cols[2] + '">' + (r.outline.length ? r.outline.map(function (q) { return said(q, r); }).join("") : '<span class="ev-none">Not found in the outline</span>') + "</td>"
           + (rated ? '<td role="cell" class="ev-c" data-l="Confidence">' + bar(r.score) + "<b>" + r.score + '</b><span class="ev-why">' + esc(r.why) + "</span></td>" : "") + "</tr>";
       }).join("") + "</tbody></table></div>"
-      + '<p class="ev-note">CPL-AI drew the skill areas from the course outline and chose the quotes.' + (m.rows.some(function (r) { return r.adds; }) ? " Where it quoted another part of the outline, this page adds the outcome or objective that asks for the same skill and puts it first." : "") + (rated ? " The shaded words are the ones each rating compares." : "")
+      + '<p class="ev-note">CPL-AI drew the skill areas from the course outline and chose the quotes.' + (m.rows.some(function (r) { return r.adds; }) ? " This page adds the outcome or objective that asks for the same skill." : "") + (rated ? " Shaded words are the ones each rating compares." : "")
       + (m.read ? " The outcomes and objectives are the college’s own words, read " + day(m.read) + "." : "") + "</p>"
       + (m.moved && (m.areas || []).length ? '<p class="ev-exam"><b>The exam has changed since.</b> CPL-AI read the outline of exam ' + esc(m.exam) + "; the issuer’s page now lists " + esc(list(m.areas.map(function (a) { return a[0].charAt(0).toLowerCase() + a[0].slice(1) + (a[1] ? " (" + a[1] + ")" : ""); }))) + ".</p>" : "")
       + "</section>";
@@ -157,7 +157,7 @@
     var n = m.awards.length, here = m.awards.some(function (a) { return same(a.college, m.college); }), held = m.status === "held";
     var html = '<section class="ev-who" id="ev-who"><h2>' + (n ? already(m) : held ? "A college may credit it already" : "No college credits it yet") + "</h2>";
     html += n ? "<ul>" + m.awards.map(function (a) { return "<li><b>" + esc(a.college) + "</b>, " + esc(a.course) + ", " + esc(unitWords(a.units)) + "</li>"; }).join("") + "</ul>"
-      : "<p>" + (held ? "A college awards credit for a credential by this name; the Credit for Prior Learning Initiative is confirming it is the same one."
+      : "<p>" + (held ? "A college awards credit for a credential by this name. It may be the same one."
         : m.status === "inmap" ? "A college has it on file and has not set credit for it yet." : esc(m.college) + " would be the first on record in the Mapping Articulated Pathways (MAP) platform.") + "</p>";
     if (m.statewide.length) html += "<p>MAP also holds a statewide recommendation for it: " + m.statewide.map(function (s) {
       var t = esc(s.t) + ", " + esc(unitWords(s.u)); return s.id ? out(MAP_PAGE + "?Exhibit=" + encodeURIComponent(s.id) + "&View=Non-Military", t) : t; }).join("; ") + ".</p>";
@@ -165,7 +165,7 @@
   }
   function after(m) {
     var rest = items("Outcomes", m.rest.slo) + items("Objectives", m.rest.objective);
-    return '<div class="ev-two">' + (rest ? '<section class="ev-rest"><h2>The course also asks for these</h2><p>No row above quotes them, so faculty read them against the certification.</p>' + rest + "</section>" : "") + colleges(m) + "</div>";
+    return '<div class="ev-two">' + (rest ? '<section class="ev-rest"><h2>Other outcomes and objectives</h2><p>No row above quotes them.</p>' + rest + "</section>" : "") + colleges(m) + "</div>";
   }
   function decide(m) {
     return '<section class="ev-decide"><h2>Faculty decide</h2><p>' + esc(m.college) + "’s faculty decide whether " + (m.code ? esc(m.code) : "one of its courses") + " carries this credit, through the college’s own review. To start one, take this page to the college’s credit for prior learning contact, listed at "

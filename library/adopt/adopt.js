@@ -845,7 +845,7 @@
       + "</div>";
   }
 
-  /* What the college will see (Sam, 2026-12-28: "the request would be strong if it came to the college showing the skill and
+  /* Evidence for the college (Sam, 2026-12-28: "the request would be strong if it came to the college showing the skill and
      slo/objective alignment and confidence score"): the evidence page (evidence/, evidence.js) small, for one of the picked
      college's courses, with the link the person puts in their own message. It stands in both requests, Ask us to
      prioritize and Ask a college to add it. Nothing is sent from here. evidence.js is read once, the first time a request
@@ -873,11 +873,11 @@
     box._for = c;
     at = link && link.on === c ? link.c : "";  // the course named in the address, else the strongest
     at = Math.max(0, courses.map(function (x) { return x[1][0]; }).indexOf(at), courses.map(function (x) { return codeText(x[1][0]); }).indexOf(codeText(at)));
-    box.innerHTML = '<p><b>What the college will see.</b> One page sets the certification beside the course, skill area by skill area. Put its link in your message to ' + esc(D.colleges[k][0]) + '.</p>'
+    box.innerHTML = '<p><b>Evidence for the college.</b> The certification beside the course, skill by skill. Put its link in your message to ' + esc(D.colleges[k][0]) + '.</p>'
       + (courses.length > 1 ? '<p class="see-pick"><label for="pn-see-course">Course</label> <select id="pn-see-course">' + courses.map(function (x, i) {
         return '<option value="' + i + '"' + (i === at ? " selected" : "") + ">" + esc(x[1][0] + ", " + x[1][1]) + "</option>"; }).join("") + "</select></p>" : "")
       + '<div id="pn-see-mini" aria-live="polite"><p class="lines">Reading the comparison…</p></div>'
-      + '<p class="see-acts"><button type="button" class="word" id="pn-see-open">Open the whole page</button><span><button type="button" class="word" id="pn-see-copy">Copy the link</button> <span id="pn-see-copied" role="status" aria-live="polite"></span></span></p>';
+      + '<p class="see-acts"><button type="button" class="word" id="pn-see-open" aria-label="Open page: evidence for the college">Open page</button><span><button type="button" class="word" id="pn-see-copy" aria-label="Copy link to the evidence">Copy link</button> <span id="pn-see-copied" role="status" aria-live="polite"></span></span></p>';
     function ask() { return { credential: c.t, issuer: c.i || "", college: D.colleges[k][0], course: courses[at][1][0] }; }
     function draw(E) {
       var q = ask();
@@ -891,7 +891,7 @@
     }
     function show() { loadEvidence().then(draw).catch(function () { $("pn-see-mini").innerHTML = '<p class="lines">The comparison could not be read just now.</p>'; }); }
     if ($("pn-see-course")) $("pn-see-course").onchange = function () { at = Number(this.value); $("pn-see-copied").textContent = ""; show(); };
-    $("pn-see-open").onclick = function () { var b = this; loadEvidence().then(function (E) { openSourceBar(E.address(ask()), b, "What the college will see"); }); };
+    $("pn-see-open").onclick = function () { var b = this; loadEvidence().then(function (E) { openSourceBar(E.address(ask()), b, "Evidence for the college"); }); };
     $("pn-see-copy").onclick = function () { loadEvidence().then(function (E) { E.copy(E.address(ask()), $("pn-see-copied")); }); };
     show();
   }
