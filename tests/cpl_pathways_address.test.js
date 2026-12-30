@@ -95,7 +95,7 @@ function visit(p, hash) {
     ["credential/OSHA%2030", CREDENTIAL], ["college/Cerritos%20College/credential/OSHA%2030", CREDENTIAL]].forEach(([v, opens]) => {
     const l = page("#cpl-pathways/" + v), on = [LIST, CREDENTIAL, SEARCH, COLLEGE].filter((x) => l.root.querySelector(x) && !(x === SEARCH && opens === CREDENTIAL));
     check("(3) ⭐ /" + v + " opens " + (opens === LIST ? "its list" : opens === SEARCH ? "the search" : opens === CREDENTIAL ? "the credential" : "the college’s page") + ", it alone, and reports itself", ask(l) === "cpl-pathways/" + v && on.join() === opens && l.w.location.hash === "#cpl-pathways/" + v, [ask(l), on, l.w.location.hash]);
-    l.w.close();
+    setTimeout(() => l.w.close(), 0);   // a credential draws again once its files have answered
   });
   const open = page("#cpl-pathways/programs/conf");
   check("(3) a reviewer's filter in the address opens every program for anyone else", ask(open) === "cpl-pathways/programs", ask(open));
