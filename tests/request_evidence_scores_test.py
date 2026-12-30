@@ -237,6 +237,11 @@ before = state(d)["usd"]
 run(d, "--full")
 check("a try that was sent and not answered counts as the most it could have cost", abs(state(d)["usd"] - before - 6 * usual - 3 * most) < 1e-9)
 d = world(MANY)
+replies[:] = [None, KeyboardInterrupt()]
+with contextlib.suppress(KeyboardInterrupt):
+    run(d, "--pilot")
+check("⭐ a run told to stop in the middle keeps the answers it has, and what they cost", len(state(d)["answers"]) == 1 and abs(state(d)["usd"] - usual) < 1e-12)
+d = world(MANY)
 replies[:] = [down(401)] * 9
 code, said, calls = run(d, "--pilot")
 check("a refused key stops at the first call", (code, calls) == (1, 1), said)
@@ -333,6 +338,9 @@ check("it commits the rating files and nothing else", [x.strip() for x in json.d
 check("the inputs are the script's own two runs", wf[True]["workflow_dispatch"]["inputs"]["evidence"]["options"] == ["", "pilot", "full"] and '"--$EVIDENCE"' in keyed[0]["run"])
 check("⭐ a stopped run still hands on its answers and its spend", job["steps"][-1].get("if") == "always()" and job["steps"][-1]["with"]["name"] == "request-evidence" and
       any(s.get("with", {}).get("name") == "request-evidence" and "run-id" in s["with"] for s in job["steps"][:-1]))
+check("a slow run is stopped with time left to keep its answers, and Python hears it", keyed[0].get("timeout-minutes", 999) < job["timeout-minutes"] and
+      keyed[0]["run"].startswith("exec python3 "))
+check("two runs never go at once, so the spend is always the whole of it", wf["concurrency"]["group"] == "typesafe-smoke" and wf["concurrency"]["cancel-in-progress"] is False)
 
 print("\nrequest_evidence_scores: %d/%d checks passed" % (sum(done), len(done)))
 sys.exit(0 if all(done) else 1)

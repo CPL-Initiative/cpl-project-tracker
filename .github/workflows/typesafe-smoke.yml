@@ -330,12 +330,15 @@ jobs:
           path: kb/jev_out/request_evidence/
           run-id: ${{ steps.earlier.outputs.run }}
           github-token: ${{ github.token }}
+      # Its time is up before the job's, and exec hands the stop signal to Python, so a slow run still saves its answers and
+      # its spend, and the next step keeps them for the next run.
       - name: Jev scores the rows (the pilot prints its reading sheet)
+        timeout-minutes: 105
         env:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           EVIDENCE: ${{ inputs.evidence }}
           PYTHONUNBUFFERED: '1'
-        run: python3 kb/_request_evidence_scores.py "--$EVIDENCE"
+        run: exec python3 kb/_request_evidence_scores.py "--$EVIDENCE"
       - name: Keep the answers, the spend and the sheet
         if: always()
         uses: actions/upload-artifact@v7
