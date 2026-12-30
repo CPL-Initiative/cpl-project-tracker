@@ -96,6 +96,12 @@ function mount(mode) {
   b.focus(); b.dispatchEvent(new m.w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   check("(N) Escape puts them away", !tip());
 
+  /* The first row's names land late and redraw the page: a reader on a count stays on it, and a pointer's names do not stay behind. */
+  const late = mount(); await late.go("slos"); late.count("Arc weld a joint.").focus(); late.$(".ccol-note button").click(); await late.settle(2);
+  check("(N) a redraw keeps the focus on the count, with its names", late.w.document.activeElement === late.count("Arc weld a joint.") && /3 courses/.test(txt(late.$("#ccol-tip"))), late.w.document.activeElement.outerHTML.slice(0, 80));
+  late.count("Arc weld a joint.").blur(); late.count("Arc weld a joint.").dispatchEvent(new late.w.MouseEvent("mouseenter")); late.$(".ccol-note button").click(); await late.settle(2);
+  check("(N) ⭐ and no names stay behind when a redraw takes the number from under the pointer", !late.$("#ccol-tip"), txt(late.$("#ccol-tip")));
+
   b.focus(); b.click(); await m.settle(20);
   check("(P) a press opens the sidebar on that statement, the names put away and the focus on what it opened", /Weld to the code\./.test(txt(m.$(".ccol-side-h"))) && !tip() && m.w.document.activeElement.id === "ccol-used-h", [m.side().slice(0, 200), m.w.document.activeElement.outerHTML.slice(0, 80)]);
   check("(P) it says how many, at how many colleges", /230 courses at 7 colleges/.test(m.side()), m.side().slice(0, 200));

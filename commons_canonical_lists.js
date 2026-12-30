@@ -2073,10 +2073,10 @@
   }
   /* The count of a statement's courses or programs: its first names on hover and on focus, all of them in the sidebar on a press. */
   function countBtn(row) {
-    var b = wordBtn(fmt(row.n), function (e) { e.stopPropagation(); hideTip(); state.land = "ccol-used-h"; pick(row); }, { "aria-label": usedWords(row, row.n), "data-count": row.uid });
+    var b = wordBtn(fmt(row.n), function (e) { e.stopPropagation(); hideTip(); state.land = "ccol-used-h"; pick(row); }, { "aria-label": usedWords(row, row.n), "data-count": row.uid, id: "ccol-n-" + row.uid });
     function show() {
       var at = b.getBoundingClientRect(), rest = row.n - row.first.length;
-      state.tip = { label: usedWords(row, row.n), lines: row.first.concat(rest > 0 ? ["and " + fmt(rest) + " more"] : []), x: at.left, y: at.bottom + 6, top: at.top };
+      state.tip = { label: usedWords(row, row.n), lines: row.first.concat(rest > 0 ? ["and " + fmt(rest) + " more"] : []), x: at.left, y: at.bottom + 6, top: at.top, of: b };
       b.setAttribute("aria-describedby", "ccol-tip");
       paintTip();
     }
@@ -2607,6 +2607,7 @@
   function paintTip() {
     var old = document.getElementById("ccol-tip");
     if (old) old.parentNode.removeChild(old);
+    if (state.tip && state.tip.of && !state.tip.of.isConnected) state.tip = null;   /* a repaint took its number away */
     if (!state.tip) return;
     var tip = el("div", { id: "ccol-tip", class: "ccol-tip", role: "tooltip" });
     tip.style.left = state.tip.x + "px";
