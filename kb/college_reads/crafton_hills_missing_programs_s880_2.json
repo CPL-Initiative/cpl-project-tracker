@@ -1,0 +1,48 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Crafton Hills College's 10 active programs with no catalog record (live list 2026-12-30 03:32 UTC), second read. Each department page of the first read lists its programs, and none lists these eight under its own department. This read prints the catalog's site map, for a program that stands under another department or a new title, its page of amended items, and its section on degrees and certificates. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Crafton Hills College",
+ "outside_hosts": {
+  "smartcatalogiq.com": "Crafton Hills College's own 2026-2027 catalog (craftonhills.smartcatalogiq.com), served on its catalog vendor's domain"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "why": "the catalog's own map of its pages, every program among them",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/amended-items",
+   "why": "what the catalog changed after it was published",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/section-v-what-are-your-options",
+   "why": "the section on degrees and certificates",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/",
+   "links_cap": 400
+  }
+ ]
+}

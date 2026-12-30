@@ -1,0 +1,259 @@
+{
+ "college": "College of the Sequoias",
+ "control_number": "42925",
+ "shape": "certificate",
+ "title": "Multimedia Design",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-multimedia-production/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog page, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 2,
+   "listed": 7,
+   "share": 0.286,
+   "missing": [
+    "GD100",
+    "GD102",
+    "GD106",
+    "GD107",
+    "GD164"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 6,
+   "codes": [
+    "GD110",
+    "GD112",
+    "GD124",
+    "GD126",
+    "GD127",
+    "GD140"
+   ],
+   "flagged": [
+    "GD110",
+    "GD112",
+    "GD124",
+    "GD126",
+    "GD127",
+    "GD140"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    23.0,
+    23.0
+   ],
+   "stated": [
+    23.0,
+    23.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 13,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Multimedia Production",
+   "measure": "units",
+   "total_units": {
+    "min": 23,
+    "max": 23
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Create multimedia content by applying visual language principles and utilizing industry standard tools and techniques.",
+    "Critique and communicate design decisions for various multimedia formats using proper terminology and professional language.",
+    "Apply design thinking and problem solving skills to create innovative solutions for design challenges by incorporating critical feedback.",
+    "Develop a portfolio and/or professional reel that highlights proficiency in multimedia creation for various audiences."
+   ],
+   "careers": [
+    "Multimedia Specialist",
+    "Social Media Content Creator",
+    "Junior Motion Graphics Designer",
+    "Audio/Visual Technician",
+    "Video Editor",
+    "Production Assistant",
+    "Visual Effects Assistant",
+    "Animator",
+    "Photography Assistant",
+    "Post-Production Assistant",
+    "Web Designer",
+    "UX/UI Design Assistant",
+    "Digital Marketing Designer"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED CERTIFICATE COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ART 006",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 080",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GD 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 112",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 124",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 126",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 127",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 140",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "GD 100",
+    "why": "an older course number; the page prints the new list, GD 110 to 140"
+   },
+   {
+    "code": "GD 102",
+    "why": "an older course number; the page prints the new list, GD 110 to 140"
+   },
+   {
+    "code": "GD 106",
+    "why": "the catalog's course list calls it equivalent to GD 126, which the page prints"
+   },
+   {
+    "code": "GD 107",
+    "why": "the catalog's course list calls it equivalent to GD 127, which the page prints"
+   },
+   {
+    "code": "GD 164",
+    "why": "the catalog's course list calls it equivalent to GD 124, which the page prints"
+   }
+  ],
+  "notes": [
+   "The page is headed 'Certificate of Achievement in Multimedia Production' and opens 'With this certificate in Multimedia Design'. The state's title is 'Multimedia Design'.",
+   "The state's list names GD 106, GD 107 and GD 164. The catalog's list of Graphic Design courses calls each equivalent to a course this page prints: GD 126, GD 127 and GD 124. The state gives the certificate 25 units; the page totals 23."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_18",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-multimedia-production/",
+  "retrieved": "2026-12-29 21:19-21:28 PT",
+  "match_confidence": 85,
+  "match_why": "a close title, 'Multimedia Production', on the page that calls itself 'this certificate in Multimedia Design'; 2 of the 7 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-18-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52685684387, 52688041637, 52688841611, 52689712853",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "ddeca74149b2e1b8d1ec8a4ad0409b3718c6e1ddde8229fe749198d2ca564469",
+  "parser_notes": [
+   "one list of courses"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (7 listed)"
+ }
+}

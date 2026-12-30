@@ -1,0 +1,167 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): MiraCosta College's 10 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is a CourseLeaf site whose discipline pages print their programs under two tabs, Degrees and Certificates. This read prints the catalog's own list of its pages, its lists of disciplines, of degrees and of noncredit programs with every address, its general education plans, and the discipline pages nearest to these programs. The next plan reads the pages the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "MiraCosta College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.miracosta.edu/sitemap.xml",
+   "why": "the catalog's own list of its pages, an addendum's among them",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.miracosta.edu/",
+   "why": "the catalog's opening page: its year and its sections",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/",
+   "why": "the section on degrees, certificates and transfer",
+   "capture_view": true,
+   "links": "degree|certificat|transfer|generaleducation|noncredit|addend",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/generaleducationplans/",
+   "why": "the general education plans",
+   "capture_view": true,
+   "links": "generaleducation|getc|igetc|csu|plan",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/generaleducationplans/planb/",
+   "why": "general education plan B, for CSU General Education (30273)",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/generaleducationplans/planc/",
+   "why": "general education plan C, for IGETC (30274); its Cal-GETC certificate (45045) holds no outcomes",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/",
+   "why": "the list of disciplines",
+   "capture_view": true,
+   "links": "/disciplines/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
+   "why": "Child Development: Child Development Teacher, A.A. and certificate (15183, 22006)",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/computerstudiesandinformationtechnology/",
+   "why": "Computer Studies and Information Technology: Tech Support, A.S. and certificate (36144, 36171)",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/kinesiology/",
+   "why": "Kinesiology: Personal Fitness Trainer (17363)",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/liberalarts/",
+   "why": "Liberal Arts: Elementary Subject Matter Education (40264)",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/liberalartsmathematicsandsciences/",
+   "why": "Liberal Arts: Mathematics and Sciences, a second page of liberal arts degrees (40264)",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/horticulture/",
+   "why": "Horticulture, for Horticulture Basics (41617)",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.miracosta.edu/continuingeducation/",
+   "why": "the noncredit section and its pages",
+   "capture_view": true,
+   "links": "continuingeducation|noncredit|certificat",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "why": "short-term vocational noncredit programs: Basic Computer Skills and Horticulture Basics (38963, 41617); five programs of the page hold no outcomes in their records",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.miracosta.edu/continuingeducation/noncreditcourses/",
+   "why": "noncredit courses and the certificates they lead to (38963, 41617)",
+   "capture_view": true,
+   "rows": "."
+  }
+ ]
+}
