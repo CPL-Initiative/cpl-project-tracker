@@ -1,0 +1,248 @@
+{
+ "college": "Las Positas College",
+ "reread_run": "52762464104",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52715673163",
+ "at": "2026-12-30T13:44:50Z",
+ "posted": 2,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 2,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "39074",
+  "45735"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 2,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Las Positas College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52715673163;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "checks": {
+    "listed": 3,
+    "placed": 3,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required Core",
+      "rule": "all",
+      "stated": {
+       "max": 9,
+       "min": 9
+      },
+      "courses": [
+       {
+        "code": "OSH 50",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "OSH 62",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "OSH 67",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [
+      "occupational safety and health specialists",
+      "Safety Technician",
+      "Safety Specialist",
+      "Safety Officer",
+      "Industrial Hygienist",
+      "Safety Professional – Construction",
+      "Safety Professional – Manufacturing",
+      "Safety Professional – Metals",
+      "Field Safety and OSHA Specialist"
+     ],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Design programs to control, eliminate, and prevent disease or injury caused by chemical, physical, radiological, and biological agents or ergonomic factors.",
+      "Perform basic duties of a safety specialist.",
+      "Prepare an emergency response plan meeting regulatory requirements"
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 9,
+      "min": 9
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Occupational Safety and Health (CA): Program Requirements",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 9,
+   "total_min": 9,
+   "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38984747530,
+   "program_title": "Occupational Safety",
+   "control_number": "39074"
+  },
+  {
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "checks": {
+    "listed": 9,
+    "placed": 9,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required Core",
+      "rule": "all",
+      "stated": {
+       "max": 38,
+       "min": 38
+      },
+      "courses": [
+       {
+        "code": "APAG 1",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "APAG 1L",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "APAG 2",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "APAG 2L",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "APAG 3",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "APAG 3L",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "APAG 4",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "APAG 4L",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "APWX 94",
+        "units": 14,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [
+      "Automotive Technician"
+     ],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Repair a check engine light on a current model year vehicle."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 38,
+      "min": 38
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "AAG Automotive Electrical Technician, Certificate of Achievement (CA)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 38,
+   "total_min": 38,
+   "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2173",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38984747530,
+   "program_title": "AAG Automotive Technician",
+   "control_number": "45735"
+  }
+ ]
+}
