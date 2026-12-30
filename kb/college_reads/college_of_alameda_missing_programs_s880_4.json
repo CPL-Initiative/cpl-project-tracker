@@ -1,0 +1,23 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): College of Alameda's 14 active programs with no catalog record, the fourth read of its 2026-2027 curriQunet catalog (catalog 10507). The second read (run 52642965300) opened the list of programs of every department but one, Violence Prevention, which the first read had not named. This read asks for the number of that department's list; the next plan opens the list, so that all of them stand behind the verdicts on the two programs no list names (37799, 41837). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "College of Alameda",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47596",
+   "why": "the one tab of the Violence Prevention department, with its number",
+   "capture_view": true
+  }
+ ]
+}

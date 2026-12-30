@@ -35,7 +35,9 @@ guards, each a way the export could break them:
 
 Run from the repo root: python3 tests/commons_data_live_test.py
 """
+import contextlib
 import importlib.util
+import io
 import itertools
 import json
 import os
@@ -181,6 +183,31 @@ check("(2c) ⭐ the keyset read returns every row exactly once, in id order", [r
       [r["id"] for r in ks])
 check("(2c) the course_outcomes read orders by its primary key alone, so each page is one index range",
       re.search(r"(?:^|&)order=([^&]+)", L.OUTCOMES_QS).group(1) == "id")
+
+# (2d) the course lists are read one college at a time (S880): over the whole table each page counted every row again
+two = L.Fixture({"coci_program_courses": [{"college": c, "program_control_number": "%02d" % (i // 3), "course_code": "C %d" % i,
+                                           "course_control_number": "CCC%03d" % i} for c in ("A College", "B & C College", "Outside") for i in range(7)]})
+DR.PAGE = 3
+try:
+    said = io.StringIO()
+    with contextlib.redirect_stdout(said):
+        rows = list(L.by_college(two, "coci_program_courses", L.COURSES_QS, ["A College", "B & C College"]))
+finally:
+    DR.PAGE = DR_PAGE
+check("(2d) ⭐ every row of each named college is read once, and no other college's",
+      sorted((r["college"], r["course_code"]) for r in rows) == sorted((c, "C %d" % i) for c in ("A College", "B & C College") for i in range(7)), len(rows))
+check("(2d) ⭐ no page of the course lists reaches past one college", all("college=eq." in qs for kind, t, qs in two.log if kind == "page"),
+      [x for x in two.log if x[0] == "page"][:2])
+check("(2d) the rows under a name outside the list are counted in words", "7 of 21 rows" in said.getvalue(), said.getvalue())
+moved = L.Fixture({"coci_program_courses": [{"college": "A College", "program_control_number": "1", "course_code": "C 1", "course_control_number": "CCC1"}]})
+counts = iter((1, 2))
+moved.count = lambda t, qs: next(counts)
+try:
+    list(L.by_college(moved, "coci_program_courses", L.COURSES_QS, ["A College"]))
+    stopped = False
+except SystemExit:
+    stopped = True
+check("(2d) a table that changed while it was read stops the run", stopped)
 
 # (3) the passing filter is the census's rule
 agree = True

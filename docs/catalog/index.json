@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 637,
+   "count": 638,
    "docs": [
     {
      "created": "2026-08-14",
@@ -4076,7 +4076,7 @@
      ],
      "title": "A refresh writes only what changed",
      "type": "methodology",
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-10-18",
@@ -6252,7 +6252,7 @@
      ],
      "title": "An index is a write-path cost until a measurement says otherwise",
      "type": "methodology",
-     "updated": "2026-10-02"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-08-21",
@@ -7597,6 +7597,24 @@
      "title": "Index the doctrine to the file, because recall does not scale",
      "type": "methodology",
      "updated": "2026-08-21"
+    },
+    {
+     "created": "2026-12-30",
+     "governs": [
+      "kb/migrations/2026-12-30_s880_exhibit_search_indexes.sql"
+     ],
+     "path": "docs/kb-notes/methodology-index-the-text-a-search-works-out.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "supabase",
+      "postgres",
+      "performance",
+      "search"
+     ],
+     "title": "Index the text a search works out, not the column it starts from",
+     "type": "methodology",
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-07-16",
@@ -31951,5 +31969,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1784
+ "total": 1785
 }

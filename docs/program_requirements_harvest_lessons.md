@@ -646,3 +646,10 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
 - **The display step rewrote every row to stamp a new build mark.** 20,433 rows of about 60 KB each, written by eight workers beside three loads, a recount and a site build, on Supabase's smallest size. The database answered nothing from 3:26 to 4:24 PM PT. Sam: *"no need to overwrite all with same data"*. The mend compares each row's facts, without its build mark, and writes the ones that differ ([note](kb-notes/methodology-a-refresh-writes-only-what-changed.md)).
 - **A canceled run can still leave its mark on `main`.** Its 40,890-line record was committed because the bucket refused it, and the receipt gate then turned every open pull request red.
 - **A record's own heading finds a neighbor's page.** A heading that is the exact title of another program on the state's list names 65 more records, 28 of them older transfer degrees whose page now prints the newer version.
+
+## S880, December 29 (2026), before 8:41 PM PT: the refresh proven, and what small runs do to a long one
+
+- **The refresh that writes only what changed holds at full size.** 20,511 rows: 20,253 fingerprints filled 50 at a time, 185 rows written, 20,310 left alone, no error, and one active session at each look.
+- **Many small runs starve a longer job's push.** 25 rereads in a row each committed a receipt, and the 26-minute *Commons data on main* lost its push five times. The next run was green. Small loads go in one stretch, then a pause.
+- **A test that reads the first college of a list changes its subject when the data moves.** *bases 5* read Allan Hancock on the day its last program passed, and `main` turned red. It reads one college of each kind now (#5833).
+- **Three checks find a record that shows another program:** the page's heading is the program's name, the courses stand under it, and the state's course list shares most of them. 59 records failed; 65 more carry a heading that is another program's exact title.
