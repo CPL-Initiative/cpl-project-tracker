@@ -733,6 +733,23 @@ def _():
         assert flags == [{"home": "coci_control_elsewhere", "there": "tenant_college_differs"}[want]], (code, flags)
 
 
+@check("the move of 2026-12-31: each row's before and after stand in the receipt, the file and its undo alike, and the after is "
+       "the reader's own flags and score (S881)")
+def _():
+    base = os.path.join(ROOT, "kb", "migrations", "2026-12-31_s881_outlines_home")
+    rec = json.load(open(base + "_receipt.json", encoding="utf-8"))
+    there, undo = (open(base + end, encoding="utf-8").read() for end in (".sql", "_rollback.sql"))
+
+    def held(v):
+        return "'%s', '%s', %d, array[%s]::text[]" % (v["college"], v["course_code"], v["confidence"], ",".join("'%s'" % f for f in v["flags"]))
+    assert len(rec["moved"]) == 12 and len(rec["outlines"]) == 6, rec["moved"]
+    for r in rec["moved"]:
+        b, a = held(r["before"]), held(r["after"])
+        assert "(%d, '%s', %s, %s)" % (r["id"], r["md5"], b, a) in there and "(%d, '%s', %s, %s)" % (r["id"], r["md5"], a, b) in undo, r
+        assert "tenant_college_differs" in r["before"]["flags"] and "tenant_college_differs" not in r["after"]["flags"], r
+        assert r["after"]["confidence"] == R.CONF_NO_CONTROL and r["after"]["flags"][0] == "coci_control_elsewhere", r
+
+
 @check("SETTLE scores filed rows again in place: its words and its own flags stay, and a second pass moves nothing")
 def _():
     info, ref, act = _two_colleges()
