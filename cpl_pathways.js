@@ -4962,6 +4962,7 @@
   }
   /* One credential's page (cpl_pathways_credential.js; Sam, 2026-12-30: "one pathway looks like the right idea"), from what
      the lists read: the Credential Catalog's file, the Adult Ed page's, and the issuers' skills. Its bars open below it. */
+  var placesAsked = false;
   function credentialCtx(ctx, name, school) {
     var D = adoptState.data, T = taught();
     // The Catalog's own full name: the list can still hold a short one while its programs are read.
@@ -4970,7 +4971,10 @@
     if (!D && !adoptState.error || !taughtState.read) Promise.all([loadAdopt(), loadTaught()]).then(land, ctx.again);
     else if (groupPage(name)) setTimeout(land, 0);
     function land() { if (!landGroup()) ctx.again(); }
-    return Object.assign(ctx, { name: name, school: school || "", collegeName: college, same: function (a, b) { return choiceKey(a) === choiceKey(b); }, region: function (c) { return T ? T.region(c) : ""; },
+    // From a school, the colleges stand by their distance from it once the classes' file is in: asked for once a visit.
+    var S = window.CPL_PATHWAYS_SCHOOL, placed = !!school && !!S && S.placed();
+    if (school && !placed && !placesAsked) { placesAsked = true; askClasses().then(ctx.again); }
+    return Object.assign(ctx, { name: name, school: school || "", far: placed ? function (c) { return S.apart(school, c); } : null, collegeName: college, same: function (a, b) { return choiceKey(a) === choiceKey(b); }, region: function (c) { return T ? T.region(c) : ""; },
       credential: function (t) {
         function named(list) { return (list || []).filter(function (c) { return c.t === t; })[0]; }
         return D && named(D.credentials) || T && named(T.asks) || ((D && taughtState.read || adoptState.error) && !groupPage(t) ? null : undefined);

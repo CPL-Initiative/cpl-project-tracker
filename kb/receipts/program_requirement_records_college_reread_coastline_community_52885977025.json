@@ -1,0 +1,332 @@
+{
+ "college": "Coastline Community College",
+ "reread_run": "52885977025",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52701726448",
+ "at": "2026-12-31T02:24:55Z",
+ "posted": 5,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 5,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "19516",
+  "35740",
+  "42005",
+  "42525",
+  "42526"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 0,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Coastline Community College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52701726448;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     }
+    ],
+    "listed": 12,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "incomplete",
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 100,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Emergency Management",
+     "open_elective_units": null
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://catalog.cccd.edu/coastline/pathways/law-safety/emergency-management/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38445051060,
+   "program_title": "Emergency Management-Homeland Security",
+   "control_number": "19516"
+  },
+  {
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     }
+    ],
+    "listed": 3,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "incomplete",
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 100,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Business Computing",
+     "open_elective_units": null
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/business-computing/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38445051060,
+   "program_title": "Business Information Worker",
+   "control_number": "35740"
+  },
+  {
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     }
+    ],
+    "listed": 6,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "incomplete",
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 100,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Cybersecurity Fundamentals, Certificate of Specialization",
+     "open_elective_units": null
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-fundamentals-cos/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38445051060,
+   "program_title": "Cloud Computing",
+   "control_number": "42005"
+  },
+  {
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     }
+    ],
+    "listed": 4,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "incomplete",
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 100,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Information Technology (IT)",
+     "open_elective_units": null
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38412902035,
+   "program_title": "Cisco Certified Networking Administrator (CCNA)",
+   "control_number": "42525"
+  },
+  {
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     },
+     {
+      "code": "text_truncated",
+      "words": "The page's text ran past the reader's limit, so the end of the program's section may be missing from the record."
+     }
+    ],
+    "listed": 7,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "incomplete",
+    "confidence_bar": {
+     "value": 9,
+     "factors": {
+      "source": 100,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {
+      "text_truncated": 0.9
+     }
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Credit Courses",
+     "open_elective_units": null
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38445051060,
+   "program_title": "Offensive Security",
+   "control_number": "42526"
+  }
+ ]
+}

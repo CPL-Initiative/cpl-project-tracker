@@ -1,0 +1,26 @@
+{
+ "_readme": "S881, 2026-12-30, program records that hold no course (Sam opened one on CPL Pathways that day): 32693, 36634 and 31744. One page first: an earlier round wrote this catalog down as closed. If it opens, a second plan reads the programs. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Southwestern College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program, and at what address.",
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the page prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/",
+   "why": "the list of programs, every link",
+   "capture_view": true,
+   "links": "/associate-degree-certificate-programs/",
+   "links_cap": 400
+  }
+ ]
+}

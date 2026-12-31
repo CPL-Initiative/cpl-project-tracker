@@ -4,44 +4,9 @@
  "shape": "degree",
  "title": "Biology: Biological Sciences, Biology Concentration Option",
  "award": "A.S. Degree",
- "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=469",
+ "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=104",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7464,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7464,
-    "output_tokens": 1163,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1163,
-  "output_tokens_details": {
-   "thinking_tokens": 236
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.05312,
- "ms": 10754,
- "seconds": 11.1,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -65,7 +30,22 @@
     "PHYS421",
     "PHYS431"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "BIOL400",
+    "BIOL410",
+    "BIOL420",
+    "CHEM400",
+    "CHEM401",
+    "MATH400",
+    "MATH401",
+    "PHYS350",
+    "PHYS360",
+    "PHYS370",
+    "PHYS380",
+    "PHYS411",
+    "PHYS421",
+    "PHYS431"
+   ],
    "none_placed": true,
    "pass": false
   },
@@ -117,7 +97,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Programs of Study – Liberal Arts",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
@@ -143,69 +123,32 @@
   },
   "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "BIOL 400",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "BIOL 410",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "BIOL 420",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "CHEM 400",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "CHEM 401",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "MATH 400",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "MATH 401",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "PHYS 350",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "PHYS 360",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "PHYS 370",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "PHYS 380",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "PHYS 411",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "PHYS 421",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   },
-   {
-    "code": "PHYS 431",
-    "why": "text holds only a Liberal Arts course list; no Biology A.S. section"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The supplied text (catalog page 469) is the continuation of a Liberal Arts program's course list (footer 'Programs of Study – Liberal Arts'), likely a natural sciences area list, not the Biology: Biological Sciences, Biology Concentration Option A.S. section. No blocks, totals, outcomes or careers were recorded for the named award.",
-   "Although every closed-list course appears in this Liberal Arts list, placing them would describe a different program; the Biology A.S. section (likely on a different page of the compiled catalog) should be fetched and reviewed.",
-   "section_heading records the page footer because the text prints no heading for the named award."
+   "The 2026-27 catalog does not print this program, so the record holds no course.",
+   "The catalog's list of 217 degrees and certificates prints three degrees in biology, 'AS in Biology', 'AS-T in Biology' and 'AS in Biology: Pre-Nursing Option' (PDF p.104), and no Biology Concentration Option. The first is 12742, holds its own record and prints 7 of the 16 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "39047009824"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52696876345",
+ "hand_filed": {
+  "batch": "reread_20261230_no_course",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=104",
+  "retrieved": "2026-12-29 22:42-22:55 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/no-course-records-s881",
+   "by": "S881, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S881, 2026-12-30"
+  },
+  "staged_sha256": "aff2a786a04399dfc7e252a4983f685db222471b4e7c41efdb22679b3c71148d",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (16 listed)"
+ }
 }

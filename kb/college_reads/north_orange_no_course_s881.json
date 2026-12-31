@@ -1,0 +1,69 @@
+{
+ "_readme": "S881, 2026-12-30, program records that hold no course (Sam opened one on CPL Pathways that day): 38320 Business Information Worker I, 39325 ESL Specialty Courses, 39625 GED/HiSET Test Preparation and 46253 ESL for Personal Care Aides. An earlier round wrote this catalog down as closed without asking it; Cypress College's pages on the same host opened today (run 52842792615). One page first, the list of programs; then the three departments, with every program each links, and the program's own page. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "North Orange Continuing Education",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program, and at what address.",
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the page prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/",
+   "why": "the list of programs",
+   "capture_view": true,
+   "links": "certificate-programs/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/business/",
+   "why": "38320",
+   "capture_view": true,
+   "links": "certificate-programs/business/",
+   "links_cap": 400,
+   "follow": "/business/.*(?:information-worker|biw)"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/",
+   "why": "39325, 46253",
+   "capture_view": true,
+   "links": "certificate-programs/english-second-language/",
+   "links_cap": 400,
+   "follow": "/english-second-language/esl-(?:specialty-courses/|for-personal)"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/basic-skills/",
+   "why": "39625",
+   "capture_view": true,
+   "links": "certificate-programs/basic-skills/",
+   "links_cap": 400,
+   "follow": "/basic-skills/.*(?:ged|hiset|test)"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.nocccd.edu/noce/",
+   "why": "an addendum",
+   "capture_view": true,
+   "links": "addend|errat|supplement|revis|\\.pdf",
+   "links_cap": 400
+  }
+ ]
+}
