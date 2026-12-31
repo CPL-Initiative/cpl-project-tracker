@@ -84,8 +84,10 @@ def _beside(name: str, file: str):
     return module
 
 
-# The words each report prints over its objectives: kb/_objectives_by_system.py holds them, never a copy here.
-own_heading = _beside("objectives_by_system", "_objectives_by_system.py").own_heading
+# The words each report prints over its objectives, and right after them: kb/_objectives_by_system.py holds them, never a
+# copy here.
+_RECORD = _beside("objectives_by_system", "_objectives_by_system.py")
+own_heading, end_heading = _RECORD.own_heading, _RECORD.end_heading
 
 # The whole line, and nothing beside it: "Course Outcomes", "Student Learning Objectives (SLO's):", "Course Objectives
 # Continued". A heading that groups the lines under it ("LAB OBJECTIVES", "Part 2: Local Course Objectives",
@@ -173,6 +175,7 @@ BUTTON, SECTION, EMPTY, LABEL = "button", "section", "empty", "label"
 APPROVALS, EDITOR = "approvals", "editor"
 HELP, LEAD, PART, BASE, TERM, HALF, RUBRIC = "help", "lead_in", "part", "base_course", "term", "lecture_lab", "rubric"
 TOPIC = "content_topic"
+SHORT = "cut_short"
 PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's next section",
                   EMPTY: "the mark of an empty field", LABEL: "the label of an empty field",
                   APPROVALS: "the course's approvals (general education areas, C-ID descriptors and their status)",
@@ -181,7 +184,8 @@ PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's
                   PART: "the number of a part of the form", BASE: "the form's mark of a base course",
                   TERM: "the term the outcomes under it took effect", HALF: "\"Lecture\" or \"Lab\" alone on a line",
                   RUBRIC: "a scoring rubric",
-                  TOPIC: "a topic of the course content, under a heading like the objectives' own"}
+                  TOPIC: "a topic of the course content, under a heading like the objectives' own",
+                  SHORT: "a list that stops before the outline's next section, so a part of it is missing"}
 # The keys a settled row keeps its record under; a row parsed again drops them first.
 RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off", "other_course_labels", "letters_mended")
 # The label before an outcome: the course's code or a cross-listed pair of codes, when printed, the name, and the number.
@@ -653,11 +657,23 @@ def _topics_out(row: dict) -> dict:
     return topic_out(row) if own and printed and printed != own and row.get("objectives") else row
 
 
+def _ended(row: dict) -> dict:
+    """The row whose objective list ends where its report's next section begins (OBJECTIVES_END_HEADING): that heading
+    and the lines after it leave. A list that never reaches the heading was not read whole and leaves whole. The row
+    itself for every other report, and for a list that was ended before."""
+    end, lines = end_heading(row.get("report")), _said(row.get("objectives") or [])
+    ended = ((row.get("page_words") or {}).get("objective") or {}).get(SECTION) or []
+    if not end or not lines or end in _said(ended):
+        return row
+    at, why = (lines.index(end), SECTION) if end in lines else (0, SHORT)
+    return _words_out(row, lambda said, url, kind: dict.fromkeys(range(at, len(said)), why) if kind == "objective" else {})
+
+
 def settle_lists(row: dict, slos_read: bool = True) -> dict:
     """The read row as its lists are filed, and the row itself when every line stays. A topic of the course content that
-    was read as the objectives leaves whole (_topics_out). The lines from outside each list leave next (foreign_lines),
-    then every heading (settle_headings, which looks for the button), then the button; the ends of broken sentences are
-    joined when nothing stands between a line and its end, the labels leave, and the letters a page broke are made whole
-    last."""
+    was read as the objectives leaves whole (_topics_out), and a list ends at its report's next section (_ended). The
+    lines from outside each list leave next (foreign_lines), then every heading (settle_headings, which looks for the
+    button), then the button; the ends of broken sentences are joined when nothing stands between a line and its end, the
+    labels leave, and the letters a page broke are made whole last."""
     return _letters_mended(_labels_off(_ends_joined(_form_out(
-        _words_out(settle_headings(_words_out(_topics_out(row), foreign_lines), slos_read), buttons)))))
+        _words_out(settle_headings(_words_out(_ended(_topics_out(row)), foreign_lines), slos_read), buttons)))))

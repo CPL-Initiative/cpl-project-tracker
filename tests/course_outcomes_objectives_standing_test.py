@@ -105,7 +105,7 @@ def _():
     pages = trial_pages("curriqunet")
     assert len(pages) >= 60, len(pages)
     # A report whose template prints no objectives section is the record's to name (Feather River's 485, S689).
-    miss = [(t, c) for t, c, g in pages if has_slos(g) and not g["objectives"] and read.prints_objectives(g["report"])]
+    miss = [(t, c) for t, c, g in pages if has_slos(g) and not g["objectives"] and read._OBJ_RECORD.prints_on_each(g["report"])]
     assert not miss, miss[:6]
     assert read.OBJECTIVES_BY_SYSTEM["curriqunet"]["printed"] is True
 
@@ -306,8 +306,9 @@ def _():
         if not slo and host in load.OBJECTIVES_AS_SLOS:
             slo = [r for r in rows if r.get("status") == 200]
         assert slo, (host, slug, "no SLO pages")
-        # A page from a report whose template prints no objectives section is not counted (Feather River's 485, S689).
-        slo = [r for r in slo if read.prints_objectives(r.get("report"))]
+        # A page from a report whose template prints no objectives section is not counted (Feather River's 485, S689), nor
+        # one from a report that prints them on some outlines only (San Jose City's 352, S881).
+        slo = [r for r in slo if read._OBJ_RECORD.prints_on_each(r.get("report"))]
         if not slo:
             continue
         obj = [r for r in slo if r.get("objectives")]
