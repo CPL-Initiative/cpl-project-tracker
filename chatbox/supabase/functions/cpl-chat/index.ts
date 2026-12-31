@@ -3877,7 +3877,7 @@ function buildProgramCoursesContext(college: string, rows: any[], terms: string[
       if (shown.some((g: any) => checked(g) && recs && (((recs.get(String(g.control)) || {}).display || {}).map || {}).status === "read")) {
         ctx += `- Where the map is read, a course's line names the term the college's map gives it, in braces ({the college's map: Semester 1}). Give that term as the map prints it and say it comes from the college's map. A course whose line names no term is not on the map; never give it one.\n`;
       }
-      ctx += `- Where the catalog and the state's Program Course File differ, the catalog's version stands, and ${college} reconciles the two. Mention a difference when the visitor asks about a course it touches.\n`;
+      ctx += `- Where the catalog and the state's Program Course File differ, the catalog's version stands, and ${college} reconciles the two. Mention a difference only to a visitor who says they work at a college. For anyone else, answer from the catalog's version and leave the difference out.\n`;
       ctx += `- These requirement records and CPL marks are a beta draft read from public catalogs and MAP. Suggest the visitor confirm a plan with a ${college} counselor.\n`;
     }
   } else {
