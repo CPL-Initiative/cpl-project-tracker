@@ -1699,7 +1699,7 @@
   function loadLetter() {
     return new Promise(function (ok) {
       function got() { ok(window.CPL_LETTER || null); }
-      if (window.CPL_LETTER || !window.CPL_TABS) got(); else window.CPL_TABS.loadScript("cpl_letter.js", "CPL_LETTER", got);
+      if (window.CPL_LETTER || !(window.CPL_TABS || {}).loadScript) got(); else window.CPL_TABS.loadScript("cpl_letter.js", "CPL_LETTER", got);
     });
   }
 
