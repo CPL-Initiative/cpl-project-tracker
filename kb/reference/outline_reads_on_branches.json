@@ -165,6 +165,15 @@
    "slugs": "imperial_valley"
   },
   {
+   "path": "kb/course_outcomes/elumen_ltcc/read_53005499503_p1of1.json",
+   "at": "2026-12-31T18:45:58Z",
+   "wanted": 940,
+   "slice": 938,
+   "trial": false,
+   "branch": "claude/objectives-push-s881",
+   "slugs": "lake_tahoe_community"
+  },
+  {
    "path": "kb/course_outcomes/elumen_trial_ltcc_53002974932/read.json",
    "at": "2026-12-31T16:59:40Z",
    "wanted": 4,
