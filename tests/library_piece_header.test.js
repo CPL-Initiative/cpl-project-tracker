@@ -1,11 +1,14 @@
-// The header row of a Library piece page (Sam, 2026-12-12: "all team library materials should have a back to team
-// library button and the cccco logo should be left aligned"). library/piece_header.js, loaded on a piece by
-// sierra/sidebar.js.
+// The header row of a Library piece page: COBI's blue masthead with plain words in place of the logo (Sam, 2026-12-31: "I prefer
+// the blue masthead background we are using for cobi front page rather than the white masthead with the CPL Initiative
+// logo...just looks simpler and less distracting"; it replaces his 2026-10-21 ruling for the logo here), and Back to Team Library
+// (Sam, 2026-12-12: "all team library materials should have a back to team library button"). library/piece_header.js, loaded on a
+// piece by sierra/sidebar.js.
 //
-// Guards: the team sees Back to Team Library, an underlined word (no glyph) to the Library tab's address; the public
-// copy shows none and keeps its public header; the header row takes the page's content gutter, so the logo sits on
-// the content's outer edge; a page with no gutter of its own is left as it was; and sidebar.js loads the script on a
-// piece page only.
+// Guards: every piece that carries the public header shows the words, linked where the logo was, and no picture; the
+// piece's own header joins the masthead only where it touches it edge to edge; the team sees Back to Team Library, a word
+// (no glyph) to the Library tab's address; the public copy shows none and keeps its public header; the header row takes the
+// page's content gutter, so its words sit on the content's outer edge; a page with no gutter of its own is left as it was;
+// and sidebar.js loads the script on a piece page only.
 //
 // Run from repo root: `npm test` (or `node tests/library_piece_header.test.js`).
 const fs = require("fs");
@@ -21,9 +24,14 @@ const URL_ = "https://cpl-initiative.github.io/cpl-project-tracker/library/the-n
 
 // A page parsed here may still read "loading"; the script then waits for DOMContentLoaded, as in a browser.
 const settle = () => new Promise((r) => setTimeout(r, 0)).then(() => new Promise((r) => setTimeout(r, 0)));
-async function open(html, team) {
+// `place` says where the page draws its two headers, since jsdom draws nothing: { header: [top, bottom, left, right], head: [the same] }, 0 to 1280 when it does not say.
+async function open(html, team, place) {
   const dom = new JSDOM(html, { url: URL_, runScripts: "outside-only" });
   const w = dom.window;
+  if (place) {
+    const box = (sel, [top, bottom, left, right]) => { const e = w.document.querySelector(sel); if (e) e.getBoundingClientRect = () => ({ top, bottom, left: left || 0, right: right || 1280 }); };
+    box("header.cplh", place.header); box(".hero, main > header.top", place.head);
+  }
   if (team) w.localStorage.setItem("cpl_team_pass", "phrase");
   Object.defineProperty(w.document, "currentScript", { value: { src: "https://cpl-initiative.github.io/cpl-project-tracker/library/piece_header.js" } });
   w.eval(SRC);
@@ -45,7 +53,7 @@ async function open(html, team) {
   check("it is a blue word with no line at rest, 25px tall, with a focus ring; the line returns under the pointer and at keyboard focus",
     /\.cplh-back\{[^}]*min-height:25px[^}]*color:var\(--cplh-link\);text-decoration:none/.test(css) && /\.cplh-back:is\(:hover,:focus-visible\)\{text-decoration-line:underline\}/.test(css) &&
     /\.cplh-back:focus-visible\{outline:2px solid var\(--cplh-link\)/.test(css), css.slice(0, 400));
-  check("⭐ the header row takes the page's gutter, so the logo sits on the content's outer edge",
+  check("⭐ the header row takes the page's gutter, so its words sit on the content's outer edge",
     d.querySelector(".cplh-in").classList.contains("cplh-flush") && /\.cplh-in\.cplh-flush\{max-width:none;padding-left:var\(--gutter-l\);padding-right:var\(--gutter-r\)\}/.test(css));
   check("the new CSS uses tokens, no raw hex", !/#[0-9a-fA-F]{3,6}\b/.test(css));
   w.eval(SRC); await settle();
@@ -55,7 +63,7 @@ async function open(html, team) {
   const w = await open(PIECE, false), d = w.document;
   check("⭐ the public copy shows no Back to Team Library and keeps its public header", !d.querySelector(".cplh-back") && d.querySelector("[data-cplh-links]") &&
     d.querySelector("[data-cplh-theme='dark']"));
-  check("the public copy's logo still takes the page's gutter", d.querySelector(".cplh-in").classList.contains("cplh-flush"));
+  check("the public copy's words still take the page's gutter", d.querySelector(".cplh-in").classList.contains("cplh-flush"));
 }
 {
   const plain = PIECE.replace(/--gutter-l\s*:/g, "--x-l:");
@@ -74,7 +82,9 @@ async function open(html, team) {
   check("⭐ the header stays as it was until the stylesheet is in", hero && !hero.classList.contains("cpl-band"));
   links()[0].dispatchEvent(new w.Event("load"));
   check("⭐ then it takes the blue, and the shade where its words cross the light", hero.classList.contains("cpl-band") && hero.classList.contains("cpl-band-words"), hero.className);
-  check("no word of the piece changed", d.querySelector("main") && d.body.textContent === new JSDOM(PIECE).window.document.body.textContent);
+  const was = new JSDOM(PIECE).window.document, words = (doc, sel) => doc.querySelector(sel).textContent.replace(/\s+/g, " ").trim();
+  check("no word of the piece changed", words(d, "main") && d.querySelector("main").textContent === was.querySelector("main").textContent);
+  check("⭐ and its public header gained the words that stand for the logo, and no other", words(d, "header.cplh") === "Credit for Prior Learning Initiative " + words(was, "header.cplh"), words(d, "header.cplh").slice(0, 80));
   const css = d.querySelector("style[data-piece-header]").textContent, screen = css.slice(css.indexOf("@media screen"));
   check("the words on it are white, the short line gold, on screen only", /\.cpl-band\[data-piece-band\] :is\(h1,p,label,\.eyebrow,\.note\)\{color:var\(--on-band\)\}/.test(screen) && /:is\(\.title-accent,\.rule\)\{background:var\(--band-gold\)\}/.test(screen) &&
     !/cpl-band/.test(css.slice(0, css.indexOf("@media screen"))));
@@ -102,21 +112,54 @@ async function open(html, team) {
   check("paper keeps its lines", !/data-piece-links/.test(css.slice(0, css.indexOf("@media screen"))));
   // The Credential Catalog and My CPL Story carry the class in their own markup and color their own words: "Counted for the filters below." sits on a white
   // chip there, and read white on white while these rules reached every band.
-  check("⭐ the white words reach only a header this script dressed", hero.hasAttribute("data-piece-band") && !/\.cpl-band(?!\[data-piece-band\])/.test(css) && !/\.top\.cpl-band|\.hero\.cpl-band/.test(css), css.match(/[^{}]*cpl-band[^{}]*/g));
+  check("⭐ the white words reach only a header this script dressed", hero.hasAttribute("data-piece-band") && !/\.cpl-band(?!\[data-piece-band\]|-below\{)/.test(css) && !/\.top\.cpl-band|\.hero\.cpl-band/.test(css), css.match(/[^{}]*cpl-band[^{}]*/g));
 }
 {
   const w = await open(PIECE.replace(/class="hero"/, 'class="opening"'), false);
-  check("a piece with no header of its own gets no blue", !w.document.querySelector(".cpl-band") && !w.document.querySelector('link[href$="/public_band.css"]'));
+  w.document.querySelector('link[href$="/public_band.css"]').dispatchEvent(new w.Event("load"));
+  check("a piece with no header of its own takes the blue masthead alone", !w.document.querySelector(".cpl-band,.cpl-band-below,[data-piece-band]") && w.document.querySelector("header.cplh").classList.contains("cpl-band-mast"));
   check("⭐ and its links rest with no line all the same", w.document.documentElement.hasAttribute("data-piece-links"));
 }
 {
   const w = await open(PIECE.replace(/class="hero"/, 'class="hero cpl-band"'), false);
   check("a page whose markup carries the class keeps its own rule for its links", !w.document.documentElement.hasAttribute("data-piece-links") && !w.document.querySelector("[data-piece-band]"));
 }
+// COBI's blue masthead (Sam, 2026-12-31), on every page under library/ that carries the public header. It is red when a logo comes back, when the words or their
+// link are lost, when a piece stops loading the script that draws it, or when a new piece joins without it.
+const NAME = "Credit for Prior Learning Initiative", CO = "https://www.cccco.edu/about-us/chancellors-office/divisions/educational-services-and-support/credit-for-prior-learning/";
+const TOUCHING = { header: [0, 60], head: [60, 500, 0, 1280] }, load = (w) => { const l = w.document.querySelector('link[rel="stylesheet"][href$="public_band.css"]'); if (l) l.dispatchEvent(new w.Event("load")); };
+{
+  const pieces = fs.readdirSync("library").filter((d) => fs.existsSync("library/" + d + "/index.html")).map((d) => [d, fs.readFileSync("library/" + d + "/index.html", "utf8")]).filter(([, h]) => /<header class="cplh[ "]/.test(h));
+  check("the pieces that carry the public header are found", pieces.length >= 10, pieces.length);
+  for (const [slug, html] of pieces) {
+    const w = await open(html.replace(/<script\b[\s\S]*?<\/script>/gi, ""), false, TOUCHING), d = w.document, before = d.querySelectorAll("header.cplh .cplh-logo, header.cplh .cplh-name");
+    const waits = d.querySelector("header.cplh").classList.contains("cpl-band-mast") || !!d.querySelector("header.cplh .cplh-logo"); load(w);
+    const header = d.querySelector("header.cplh"), name = header.querySelector(".cplh-in > a");
+    check(`⭐ ${slug}: COBI's blue masthead, with the words where the logo was`, header.classList.contains("cpl-band-mast") && !header.querySelector("img,svg,picture,.cplh-logo") && name && name.className === "cplh-name" && name.textContent === NAME && before.length === 1 && name === before[0],
+      header.outerHTML.slice(0, 200));
+    check(`⭐ ${slug}: the words open the Chancellor's Office CPL page, as the logo did`, name && name.href === CO && name.target === "_blank" && name.rel === "noopener", name && name.outerHTML.slice(0, 240));
+    check(`${slug}: loads sierra/sidebar.js, which brings the masthead, and waits for its stylesheet`, waits && /<script src="\.\.\/\.\.\/sierra\/sidebar\.js" defer><\/script>/.test(html));
+  }
+}
+{
+  const at = async (head, html, header) => { const w = await open(html || PIECE, false, { header: header || [0, 60], head }); load(w); const h = w.document.querySelector(".hero"); return [h.classList.contains("cpl-band"), h.classList.contains("cpl-band-below")].join(); };
+  check("⭐ a header that touches the masthead edge to edge runs up under it, one blue", (await at([60, 500, 0, 1280])) === "true,true" && (await at([60.4, 500, 0, 1280])) === "true,true");
+  check("⭐ and so it does in a page that opens beside Ask Sierra's bar, where both are narrower than the window", (await at([60, 500, 0, 860], "", [0, 60, 0, 860])) === "true,true");
+  check("⭐ one that leaves room, is drawn as a card, or stands above it keeps its place", (await at([84, 463, 36, 1244])) === "true,false" && (await at([60, 463, 36, 1280])) === "true,false" && (await at([60, 463, 0, 1244])) === "true,false" && (await at([118, 283, 0, 1280])) === "true,false" && (await at([-440, 0, 0, 1280])) === "true,false");
+  const mast = PIECE.replace('<header class="cplh"', '<header class="cplh cpl-band-mast"').replace(/<a class="cplh-logo"([^>]*)>[\s\S]*?<\/a>/, '<a class="cplh-name"$1>' + NAME + "</a>");
+  check("a piece whose markup carries the masthead already has its own header joined to it all the same", mast !== PIECE && (await at([60, 500, 0, 1280], mast)) === "true,true");
+  const w = await open(PIECE.replace("</head>", '<link rel="stylesheet" href="../public_band.css"></head>'), false, TOUCHING), l = () => w.document.querySelectorAll('link[href$="public_band.css"]');
+  check("a page that asks for the stylesheet itself, as sidebar.js does for every piece, is not given a second one", l().length === 1); load(w);
+  check("and is dressed when that one is in", w.document.querySelector("header.cplh").classList.contains("cpl-band-mast"));
+  const css = w.document.querySelector("style[data-piece-header]").textContent;
+  check("⭐ the Skip link opens over the masthead's words, which stand at 50", /:root :is\(\.skip,\.skip-link\):focus\{z-index:60\}/.test(css));
+  check("the summit address's header, which starts below the page's own margin, runs up by that margin too", /main > header\.top\[data-piece-band\]\.cpl-band-below\{margin-top:calc\(-1\*var\(--pad\) - var\(--band-mast\)\)\}/.test(css));
+}
 // sidebar.js loads it on a piece page and nowhere else.
 const rx = (BAR.match(/if \((\/\\\/library[^\n]*?\$\/)\.test\(location\.pathname\)/) || [])[1];
 const RE = rx ? eval(rx) : null;
 check("⭐ sidebar.js loads library/piece_header.js", /new URL\('\.\.\/library\/piece_header\.js', SIERRA_URL\)/.test(BAR) && !!RE);
+check("⭐ and asks for the blue's stylesheet beside it, unless the page links it", /querySelector\('link\[rel="stylesheet"\]\[href\$="public_band\.css"\]'\)/.test(BAR) && /new URL\('\.\.\/library\/public_band\.css', SIERRA_URL\)/.test(BAR));
 check("on a piece page", RE && RE.test("/cpl-project-tracker/library/the-new-exhibit-module-training-guide-mxhsklz6/") && RE.test("/cpl-project-tracker/library/adopt/index.html"));
 check("never on the public Library, Sierra, the Fact Sheet or COBI", RE && !RE.test("/cpl-project-tracker/library/") && !RE.test("/cpl-project-tracker/sierra/") &&
   !RE.test("/cpl-project-tracker/fact-sheet/") && !RE.test("/cpl-project-tracker/") && !RE.test("/cpl-project-tracker/library/my-cpl-story/assets/x/"));
