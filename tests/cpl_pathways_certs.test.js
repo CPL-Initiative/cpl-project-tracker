@@ -106,7 +106,7 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
     chip(h, "CCMA").getAttribute("aria-label") === "Certified Clinical Medical Assistant (CCMA), National Healthcareer Association (NHA). Could be requested" && chip(h, "CCMA").title === "Certified Clinical Medical Assistant (CCMA), National Healthcareer Association (NHA)"
     && chip(h, "RMA").getAttribute("aria-label") === "RMA: Registered Medical Assistant, American Medical Technologists. Could be requested", [chip(h, "CCMA").getAttribute("aria-label"), chip(h, "RMA").getAttribute("aria-label")]);
   check("(a) and says what is so of each", /^Medical Administrative Assistant, National Healthcareer Association\. Approved at El Camino College for MA 10$/.test(chip(h, "Medical Administrative Assistant").getAttribute("aria-label"))
-    && /Could be adopted, 2 colleges credit it$/.test(chip(h, "Certified Medical Scribe").getAttribute("aria-label")), [chip(h, "Medical Administrative Assistant").getAttribute("aria-label"), chip(h, "Certified Medical Scribe").getAttribute("aria-label")]);
+    && /Could be adopted, 2 colleges give CPL for it$/.test(chip(h, "Certified Medical Scribe").getAttribute("aria-label")), [chip(h, "Medical Administrative Assistant").getAttribute("aria-label"), chip(h, "Certified Medical Scribe").getAttribute("aria-label")]);
   check("⭐ (a) a class another college credits and a portfolio are no certifications", !/Introduction to Health Careers|Basic Skills|Portfolio/.test(txt(h) + txt(list(p))), txt(h));
   check("⭐ (a) an approved one starts with a check that a reader's software passes over, and says where in its name and to a pointer; no other has one",
     [...p.root.querySelectorAll(".cplpyq-chip")].every((b) => { const s = b.querySelector("svg"); return b.classList.contains("approved") ? s && s === b.firstChild && s.getAttribute("aria-hidden") === "true" && /\. Approved at El Camino College$/.test(b.title) && /Approved at El Camino College/.test(b.getAttribute("aria-label")) : !s && !/Approved/.test(b.title); })
@@ -123,7 +123,7 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   check("⭐ (a) a weak fit is in the list alone, never a chip", !chip(h, "Medical Billing and Coding") && !/Laboratory|Billing/.test(txt(h)));
   check("another field of the same file stays out", !/Emergency/.test(txt(L)));
   check("the issuer's page is a link where the file holds one, and a name where it does not", word(rows(p)[0], /^National Healthcareer/).getAttribute("href") === "https://www.nhanow.com/ccma" && !rows(p)[3].querySelector("a") && /American Society of Phlebotomy Technicians/.test(txt(rows(p)[3])), txt(rows(p)[3]));
-  const bars = [...L.querySelectorAll("[title]")].filter((x) => /^Of 100 matches like this one, this many were right for certifications colleges already credit$/.test(x.title));
+  const bars = [...L.querySelectorAll("[title]")].filter((x) => /^Of 100 matches like this one, this many were right for certifications colleges already give CPL for$/.test(x.title));
   check("⭐ it says who decides, once, and each bar's hover says what it measures", (txt(L).match(/Faculty decide\./g) || []).length === 1 && bars.length === rows(p).length && bars.length > 0 && !/\b(not|never|no college)\b/i.test(txt(L)), [bars.length, txt(L).slice(0, 400)]);
 
   // ── (b) never one the page shows already ──
@@ -142,7 +142,7 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   await click(p, chip(h, "Medical Administrative Assistant"));
   check("⭐ an approved one opens beside the page: what it earns, and Get credit", !!panel(p) && txt(panel(p).querySelector("h3")) === "Medical Administrative Assistant" && /Approved at El Camino College\./.test(txt(panel(p))) && /MA 10/.test(txt(panel(p))) && !!word(panel(p), "Get credit"), panel(p) && txt(panel(p)));
   await click(p, chip(h, "Certified Medical Scribe"));
-  check("⭐ an adoptable one opens who credits it, and Request Adopt for the course", /Norco College and Santa Ana College credit it\./.test(txt(panel(p))) && !!word(panel(p), "Request Adopt"), panel(p) && txt(panel(p)));
+  check("⭐ an adoptable one opens who credits it, and Request Adopt for the course", /Norco College and Santa Ana College give CPL for it\./.test(txt(panel(p))) && !!word(panel(p), "Request Adopt"), panel(p) && txt(panel(p)));
   await click(p, word(panel(p), "Close"));
   check("and Close gives the keyboard back to the chip", !panel(p) && p.w.document.activeElement === chip(head(p), "Certified Medical Scribe"), txt(p.w.document.activeElement));
 
@@ -200,7 +200,7 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   check("⭐ (h) and nothing on the page offers it as one to request", !/Security\+|Server\+|Dental|Scribe/.test(wanted()) && /SecurityX/.test(wanted()), wanted());
   check("(h) the list names it under Adopt", [...list(p).querySelectorAll(".cplpyq-names .cplpyq-chip.adopt")].map(txt).join() === "Certified Medical Scribe,CompTIA Security+", txt(list(p)).slice(0, 300));
   await click(p, chip(h, "CompTIA Security+"));
-  check("⭐ (h) its panel says who credits it, what CPL-AI matched on each course, and who decides", !!panel(p) && txt(panel(p)).includes("Cerritos College, Cypress College, Norco College and 2 more colleges credit it.")
+  check("⭐ (h) its panel says who credits it, what CPL-AI matched on each course, and who decides", !!panel(p) && txt(panel(p)).includes("Cerritos College, Cypress College, Norco College and 2 more colleges give CPL for it.")
     && txt(panel(p)).includes("CPL-AI rated it by the skill areas it shares with these courses. Faculty decide.")
     && [...panel(p).querySelectorAll("li")].map(txt).join(" | ") === "MA 12, Medical TerminologyStrong evidence: 6 of the course’s 8 skill areas matchedRequest Adopt | MA 13, Writing for WorkStrong evidence: 9 of the course’s 10 skill areas matchedRequest Adopt", panel(p) && txt(panel(p)));
   await click(p, word(panel(p), "Request Adopt"));

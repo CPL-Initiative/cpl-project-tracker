@@ -294,7 +294,7 @@
   function said(t, it) {
     var f = full(it), l = label(it), of = it.colleges || [];
     return (f.indexOf(l) < 0 ? l + ": " : "") + f + ". " + (it.kind === "approved" ? "Approved at " + t.rec.college + " for " + (it.codes.length === 1 ? it.codes[0] : several(it.codes.length, "course"))
-      : it.kind === "adopt" ? "Could be adopted" + (of.length ? ", " + (of.length === 1 ? of[0] + " credits" : several(of.length, "college") + " credit") + " it" : ", a statewide recommendation names it") : "Could be requested");
+      : it.kind === "adopt" ? "Could be adopted" + (of.length ? ", " + (of.length === 1 ? of[0] + " gives" : several(of.length, "college") + " give") + " CPL for it" : ", a statewide recommendation names it") : "Could be requested");
   }
   // Drawn, and unseen by a reader's software, which hears "Approved at" in the chip's name.
   function check() {
@@ -406,7 +406,7 @@
   function row(t, it) {
     var bar = t.P.confidence(it.bar), go = t.opens(t.F.word("Request", function () { ask(t, it, go); }), true), by = it.link ? t.out(it.link, it.issuer || "The issuer’s page") : it.issuer;
     go.className += " go";
-    if (bar) bar.title = "Of 100 matches like this one, this many were right for certifications colleges already credit";
+    if (bar) bar.title = "Of 100 matches like this one, this many were right for certifications colleges already give CPL for";
     t.named(go, "Request: " + it.name + ", in the bar below");
     return t.el("li", null, [t.el("div", "n", [t.el("b", null, t.F.slashed(it.name)), by ? t.el("span", "by", by) : null]), bar, go]);
   }
@@ -455,7 +455,7 @@
       if (x.kind === "approved") { one.appendChild(t.quiet("Approved at " + at + ".")); one.appendChild(t.credentials(x.of)); }
       else {
         var ai = x.codes.filter(function (code) { return (x.rated || {})[code]; });
-        one.appendChild(t.quiet((of.length ? t.plain.said(of.slice(0, 3).concat(of.length > 3 ? [t.plain.many(of.length - 3, "more college")] : [])) + (of.length === 1 ? " credits it." : " credit it.") : "A statewide recommendation names it.")));
+        one.appendChild(t.quiet((of.length ? t.plain.said(of.slice(0, 3).concat(of.length > 3 ? [t.plain.many(of.length - 3, "more college")] : [])) + (of.length === 1 ? " gives CPL for it." : " give CPL for it.") : "A statewide recommendation names it.")));
         if (ai.length) one.appendChild(t.quiet("CPL-AI rated it by the skill areas it shares with " + (ai.length < x.codes.length ? t.plain.said(ai) : ai.length > 1 ? "these courses" : "this course") + ". Faculty decide."));
         one.appendChild(t.el("ul", null, x.codes.map(function (code) {
           var r = (x.rated || {})[code], go = r ? asks(t, r) : t.opens(t.F.word("Request Adopt", function () { t.k.openPart({ course: code, adopt: true, card: true }, go); }));

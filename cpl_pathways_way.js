@@ -158,8 +158,8 @@
   // What credit does for a program, in a stop's one line. Nothing is said of a program with none.
   function creditWords(p) {
     if (!p.counted) return "";
-    if (p.here && p.here >= p.courses) return p.courses === 1 ? "Its one course earns credit" : "All " + p.courses + (p.level === "associate" ? " major" : "") + " courses earn credit";
-    return p.up > 0 ? "Up to " + amount(p.up, null, p.unit) + " of credit" : p.here ? p.here + " of " + p.courses + " courses earn credit" : "";
+    if (p.here && p.here >= p.courses) return p.courses === 1 ? "Its one course has CPL" : "All " + p.courses + (p.level === "associate" ? " major" : "") + " courses have CPL";
+    return p.up > 0 ? "Up to " + amount(p.up, null, p.unit) + " of credit" : p.here ? p.here + " of " + p.courses + " courses have CPL" : "";
   }
   // What the certificates bring into the degree: proven on every one, short of it on a lone one, or listed alone.
   function carryWords(certs) {
@@ -268,14 +268,14 @@
         if (!h && !ps.length && !school.length && !certs.length) return;
         if (!h && ps.length) o = { strong: ps.length > 1 ? ps.length + " noncredit programs" : amount(p.min, p.max, p.unit) || "Noncredit program", text: ps.length > 1 ? "" : p.title, credit: ps.length > 1 ? "" : creditWords(p) };
         else if (!h) o = { strong: school.length ? "High school and adult school" : "Adult school and noncredit", text: school.length || !certs.length ? "" : firstOf(certs.reduce(function (all, g) { return all.concat(g.certs); }, [])),
-          credit: "Credit for " + many(count(school.concat(certs)), "course"), school: school };
+          credit: "CPL for " + many(count(school.concat(certs)), "course"), school: school };
         o.to = !h && ps.length ? p.to : { stop: "before" };
         return put(l, o);
       }
       if (l === "apprenticeship") {
         var t = h ? [] : k.trained || [];
         if (!h && !t.length) return;
-        if (!h) o = { strong: said(t.slice(0, 2).map(function (x) { return x.s || x.a; })), text: "Paid work and classes", credit: "Credit for " + many(count(t.map(function (x) { return { codes: x.courses || [] }; })), "course"), trained: t };
+        if (!h) o = { strong: said(t.slice(0, 2).map(function (x) { return x.s || x.a; })), text: "Paid work and classes", credit: "CPL for " + many(count(t.map(function (x) { return { codes: x.courses || [] }; })), "course"), trained: t };
         o.to = { stop: "apprenticeship" };
         return put(l, o);
       }
@@ -341,7 +341,7 @@
     var h = ownHead(k), part = k.part || {}, sent = part.sent && k.rec, parts = (part.course ? [part.course] : []).concat(part.credit ? ["Get credit"] : part.list ? ["List to take along"] : part.adopt ? ["Request Adopt"] : sent ? ["Request recorded"] : []);
     h.name = h.title; h.parts = parts;
     if (sent) { h.title = "Request recorded"; h.lead = window.CPL_PATHWAYS_SENT.lead(k); }
-    if (part.list) { h.title = "Credit to ask for"; h.lead = h.name + ", " + ((k.rec && k.rec.college) || k.college || "") + "."; }
+    if (part.list) { h.title = "CPL to ask for"; h.lead = h.name + ", " + ((k.rec && k.rec.college) || k.college || "") + "."; }
     return h;
   }
   function ownHead(k) {
@@ -364,11 +364,11 @@
     var p = facts(rec), all = p.courses === 1 ? "its one course" : "all " + p.courses + " courses";
     var major = (p.level === "associate" || (p.level === "bachelor" && has(p.degMin))) && !(has(p.degMin) && Number(p.degMin) <= Number(p.min)) ? " in the major" : "", size = amount(p.min, p.max, p.unit), total = amount(p.degMin, p.degMax, p.unit);
     var lead = size ? size + major + ". " : total ? total + " with general education. " : "";
-    if (!p.counted) return lead + "Credit not counted yet.";
+    if (!p.counted) return lead + "CPL not counted yet.";
     if (p.here >= p.courses) return lead + upper((hand && hand.earns) || "credit for prior learning") + " can earn " + all + ".";
     if (p.up > 0) return size ? "Credit for prior learning can earn up to " + num(p.up) + " of its " + size + major + "." : lead + "Credit for prior learning can earn up to " + amount(p.up, null, p.unit) + ".";
     if (p.here) return lead + "Credit for prior learning can earn " + p.here + " of its " + p.courses + " courses.";
-    return lead + "No course here earns credit yet.";
+    return lead + "No course here has CPL yet.";
   }
   function stopTitle(p, title) {
     if (p.level === "certificate" || p.level === "before" || p.level === "other") return sameTitle(p.title, title) ? upper(awardWords(p)) : p.title;
@@ -801,12 +801,12 @@
       now.count.appendChild(document.createTextNode(l.n === 1 ? "course left" : "courses left"));
       // The count takes for granted that the college credits what is ticked. A course finished there needs no such word.
       // It opens on a capital: with the list closed, "Add what you have" stands between the count and this line.
-      if (t.groups.length) now.rest.appendChild(document.createTextNode("Once your credit is approved"));
+      if (t.groups.length) now.rest.appendChild(document.createTextNode("Once your CPL is approved"));
       if (l.rest) now.rest.appendChild(el("span", "more", (t.groups.length ? ": " : "") + l.rest));
     }
     now.rest.hidden = !now.rest.firstChild;
     if (now.adding) now.box.style.setProperty("--cplpy-top", now.have.offsetHeight + "px");
-    if (tell) now.live.textContent = many(l.n, "course") + " left " + l.goal + (t.groups.length ? " once your credit is approved" : "") + ".";
+    if (tell) now.live.textContent = many(l.n, "course") + " left " + l.goal + (t.groups.length ? " once your CPL is approved" : "") + ".";
     if (now.drawn && k.said) k.said();
     Array.prototype.forEach.call(now.main.querySelectorAll("[data-code]"), function (li) {
       var c = li._row || { code: li.getAttribute("data-code") }, yes = !!met(c, g), chips = li.querySelector(".cplpw-rchips"), mark = li.querySelector(".cplpw-rgot");
@@ -924,8 +924,8 @@
   function fewCodes(list) { return list.length > 4 ? list.slice(0, 3).concat(num(list.length - 3) + " more") : list; }
   function before(add, k, h, s) {
     var school = h ? [] : s.school || schoolCredit(k.rec), certs = classCredit(k), cards = h ? ways(h.ways) : school.length ? schoolCards(k, school) : null;
-    add(h2("Before college"), big(h ? h.lead : !school.length ? "A certification from these classes earns credit at " + k.rec.college + "." : k.student ? "Tick the class you took. It can earn credit at " + k.rec.college + "."
-      : "High school and adult school classes that earn credit here."));
+    add(h2("Before college"), big(h ? h.lead : !school.length ? "A certification from these classes earns CPL at " + k.rec.college + "." : k.student ? "Tick the class you took. It can earn CPL at " + k.rec.college + "."
+      : "High school and adult school classes that earn CPL here."));
     if (cards) add(cards);
     add(opening(k, h && h.opening));
     if (certs.length) add(cards ? h3("Classes that lead to a certification") : null, classCards(k, certs));
@@ -933,8 +933,8 @@
   function apprenticeship(add, k, h) {
     // A person's own cards already say it. Elsewhere the committee's courses are named while they are few: the word
     // Trained by, beside the page, lists every one.
-    var by = h ? [] : (k.trained || []).map(function (t) { var c = t.courses || []; return [t.a || t.s, "Credit for " + many(c.length, "course") + (c.length > FEW ? "" : ": " + said(c)) + "."]; });
-    add(h2("Apprenticeship"), big(h ? h.lead : "Paid work and classes. The training earns credit at " + k.rec.college + "."));
+    var by = h ? [] : (k.trained || []).map(function (t) { var c = t.courses || []; return [t.a || t.s, "CPL for " + many(c.length, "course") + (c.length > FEW ? "" : ": " + said(c)) + "."]; });
+    add(h2("Apprenticeship"), big(h ? h.lead : "Paid work and classes. The training earns CPL at " + k.rec.college + "."));
     add(ways((h ? h.ways : []).concat(by)), opening(k, h && h.opening));
   }
   function career(add, k, h, s) {
@@ -1001,7 +1001,7 @@
     if (!blocks.length) add(quiet("No courses on record yet."));
     generalEd(add, k);
     var field = p.level === "bachelor" && k.field ? k.field(p.control) : null;
-    if (field) add(el("p", null, [field.map ? mapped(k, field.id) : named(F.word("See related credit", function () { k.open({ id: field.id }); }), "See related credit, in this degree’s field")]));
+    if (field) add(el("p", null, [field.map ? mapped(k, field.id) : named(F.word("See related CPL", function () { k.open({ id: field.id }); }), "See related CPL, in this degree’s field")]));
     add(now.certList, lowLine(k), source(k));
     folds(k).forEach(function (f) { add(f); });
     paintCerts();
@@ -1156,7 +1156,7 @@
     if (any) {
       go = getCredit(k);
       add(go);
-    } else add(h3("Credit for what you know"), quiet(p.counted ? "No course here earns credit yet." : "Ask the college what your training and work can earn here."),
+    } else add(h3("Credit for what you know"), quiet(p.counted ? "No course here has CPL yet." : "Ask the college what your training and work can earn here."),
       words([k.others ? F.word("See programs with CPL", k.others) : null]));
     credit(add, k);
     var online, ask, to = out("https://assist.org/", "Transfer to CSU or UC");
@@ -1176,8 +1176,8 @@
     } else add(h3("Credentials to adopt"), quiet("None match a course here yet."));
     credit(add, k);
     who = opens(F.word("CPL coordinator", function () { contact(k, who, "coordinator"); }));
-    add(h3("The record"), quiet(!p.counted ? "Credit not counted yet." : (p.here >= p.courses ? (p.courses === 1 ? "The one course" : "All " + p.courses + (p.level === "associate" ? " major" : "") + " courses") : p.here ? p.here + " of " + p.courses + " courses" : "None of the " + p.courses + " courses")
-      + (p.here === 1 || p.courses === 1 ? " has" : " have") + " credit in MAP."),
+    add(h3("The record"), quiet(!p.counted ? "CPL not counted yet." : (p.here >= p.courses ? (p.courses === 1 ? "The one course" : "All " + p.courses + (p.level === "associate" ? " major" : "") + " courses") : p.here ? p.here + " of " + p.courses + " courses" : "None of the " + p.courses + " courses")
+      + (p.here === 1 || p.courses === 1 ? " has" : " have") + " CPL in MAP."),
       words([checkWord(), mapWord(rec), who, k.ask ? k.ask() : null, printWord()]));
   }
   function mapWord(rec) {

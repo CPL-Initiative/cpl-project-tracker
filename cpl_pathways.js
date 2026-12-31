@@ -2238,7 +2238,7 @@
         withCcrCpl().then(function (d) {
           var n = d ? creditElsewhere(d, x.id, rec.college) : 0;
           if (!n) return;
-          line.textContent = "M-ID " + name + ". " + (n === 1 ? "One other college awards" : statNum(n) + " other colleges award") + " credit for it. No transfer guarantee.";
+          line.textContent = "M-ID " + name + ". " + (n === 1 ? "One other college gives" : statNum(n) + " other colleges give") + " CPL for it. No transfer guarantee.";
           line.hidden = false;
         });
       }
@@ -2385,12 +2385,12 @@
     var sec = el("section", "trained");
     var n = (t.courses || []).length;
     sec.appendChild(el("h4", null, t.a || t.s || ""));
-    sec.appendChild(el("p", "lede", "Credit for " + n + " course" + (n === 1 ? "" : "s") + ": " + (t.courses || []).join(", ") + "."));
+    sec.appendChild(el("p", "lede", "CPL for " + n + " course" + (n === 1 ? "" : "s") + ": " + (t.courses || []).join(", ") + "."));
     var ul = el("ul");
     (t.creds || []).forEach(function (c) {
       var li = el("li");
       li.appendChild(el("span", "t", c.t || ""));
-      li.appendChild(el("span", "k", "Credit for " + (c.courses || []).join(", ")));
+      li.appendChild(el("span", "k", "CPL for " + (c.courses || []).join(", ")));
       ul.appendChild(li);
     });
     sec.appendChild(ul);
@@ -2427,7 +2427,7 @@
     var li = el("li");
     li.appendChild(el("span", "t", e.t || ""));
     if (e.i) li.appendChild(el("span", "k", "Issued by " + e.i));
-    li.appendChild(el("span", "k", "Credit for " + (e.courses || []).join(", ")));
+    li.appendChild(el("span", "k", "CPL for " + (e.courses || []).join(", ")));
     if (e.both) li.appendChild(el("span", "both", "The catalog names it too"));
     var ex = (e.exhibits || []).map(function (x) { return { exhibit: x, credential: e.t, type: "Industry certification" }; });
     var go = el("button", "cplpw-rgo", "Get credit");
@@ -4365,7 +4365,7 @@
 
     // Directory tag (this is a field-level view — not a course-by-course map)
     var tag = el("div", "cplpw-dirtag");
-    tag.appendChild(el("b", null, "Credit in this degree’s field"));
+    tag.appendChild(el("b", null, "CPL in this degree’s field"));
     frag.appendChild(tag);
 
     // Hero
@@ -4430,7 +4430,7 @@
     // membership view or CCR two-view has content to show).
     if (!mem && !ccr && m.mineCreds === 0 && m.poolCreds === 0) {
       frag.appendChild(el("div", "cplpw-frontier",
-        [el("b", null, "No college awards credit in this field yet.")]));
+        [el("b", null, "No college gives CPL in this field yet.")]));
     }
 
     // Master-file membership view (BS courses + qualifying credentials) when the
@@ -5404,7 +5404,7 @@
       sierraBeside();
     }
     var named = (college && rowsKnown && rowsKnown.programs(college) || []).filter(carries(a.want || words, true)).map(function (r) { return { control: String(r.ctl || ""), title: r.t, codes: [], of: r.n || 0 }; });
-    var programs = !college || !words ? Promise.resolve([]) : !c ? Promise.resolve(named) : c.st === "Earns credit here" ? programsCounting(college, c.t) : programsListing(college, courseCodes(c));
+    var programs = !college || !words ? Promise.resolve([]) : !c ? Promise.resolve(named) : c.st === "Earns CPL here" ? programsCounting(college, c.t) : programsListing(college, courseCodes(c));
     Promise.all([programs, college ? waysAt(college) : null]).then(function (got) {
       var fit = fittest(got[0], (got[1] || {}).pathways, a.have && a.want ? carries(a.want) : null);
       land(fit ? { college: college, control: fit } : own);
@@ -5834,7 +5834,7 @@
       /* The exhibits this college built for it (the Catalog's m: [exhibit id, building college index, ...]), so the
          bottom bar opens the college's landing page on them (Sam, 2026-11-27: open "to a bottom bar rather than a new tab"). */
       row.ex = (c.m || []).filter(function (x) { return x[1] === at; }).map(function (x) { return { exhibit: x[0], credential: c.t }; });
-      if (mine) { row.st = "Earns credit here"; row.u = mine[1] != null ? Number(mine[1]) : row.u; row.course = mine[2] || ""; here.push(row); return; }
+      if (mine) { row.st = "Earns CPL here"; row.u = mine[1] != null ? Number(mine[1]) : row.u; row.course = mine[2] || ""; here.push(row); return; }
       var cc = (c.c || []).filter(function (x) { return x[0] === at; })[0];
       if (!cc) return;
       row.st = "Adopt"; row.adopt = true; row.course = cc[1] || "";   // the flag is for rules, the status for readers
@@ -5846,7 +5846,7 @@
     return adoptState.sets[k];
   }
   /* The Credentials list. rows() hands every row; redraw draws the table again where it stands. */
-  var CRED_RANK = { "Earns credit here": 3, Adopt: 2 };
+  var CRED_RANK = { "Earns CPL here": 3, Adopt: 2 };
   function credSpec(college, rows, state, repaint, redraw, hay) {
     var bar = { college: college, bar: openGetCreditBar }, off = taughtState.read && !taught();
     var units = function (u) { return u == null ? null : Math.round(u * 10) / 10; };   // unknown is blank, never 0
@@ -5882,7 +5882,7 @@
           { h: "Issuer", w: off ? 16 : 11, v: function (r) { return r.i; } },
           { h: "Field", w: off ? 14 : college ? 7.7 : 9, v: function (r) { return r.f; } },
           { h: "Recommended", w: off ? 13 : college ? 8 : 9, v: function (r) { return r.rw; } }];
-        c = c.concat(college ? [{ h: "Credit status", w: 7.5, v: function (r) { return r.st; }, sortBy: function (r) { return CRED_RANK[r.st] || 1; }, firstDir: -1, cell: act },
+        c = c.concat(college ? [{ h: "CPL status", w: 7.5, v: function (r) { return r.st; }, sortBy: function (r) { return CRED_RANK[r.st] || 1; }, firstDir: -1, cell: act },
           { h: "Course", w: 6.6, v: function (r) { return r.course || ""; } },
           { h: "Units", w: 4.6, n: true, v: function (r) { return units(r.u); } }]
         : [{ h: "Colleges", w: 5.2, n: true, v: function (r) { return r.n; } },
@@ -5907,7 +5907,7 @@
         if (!by && r && viewOf("credential")) { goTo({ college: college, cred: r.t }); return; }
         var opener = by || document.activeElement;
         if (r && r.ask) { taught().request(r, bar, opener); return; }
-        if (college && getBar.host && r && r.st === "Earns credit here") {
+        if (college && getBar.host && r && r.st === "Earns CPL here") {
           openGetCreditBar({ college: college, what: r.t, exhibits: r.ex || [], opener: opener, listTitle: "Exhibits for this credential" });
           return;
         }
@@ -5961,7 +5961,7 @@
       if (r.ai) b.appendChild(el("span", "cplpw-badge ai", "CPL-AI course match"));
       li.appendChild(b);
       li.appendChild(el("p", null, college + " teaches " + (r.course || "a matching course") + ". " + statNum(r.n) +
-        (r.n === 1 ? " college awards" : " colleges award") + " credit for it" + (r.u != null ? ", median " + (Math.round(r.u * 10) / 10) + " units." : ".")));
+        (r.n === 1 ? " college gives" : " colleges give") + " CPL for it" + (r.u != null ? ", median " + (Math.round(r.u * 10) / 10) + " units." : ".")));
       var links = mapLinksNode(r.t, college);
       if (links) li.appendChild(links);
       grid.appendChild(li);
@@ -6204,7 +6204,7 @@
       words.appendChild(el("h2", "cplpw-h", state ? "Every college, every program" : college));
       words.appendChild(el("p", "cplpw-lede", state
         ? "Pick a college to see its programs."
-        : "Its programs, and the credentials that earn credit there."));
+        : "Its programs, and the credentials that earn CPL there."));
       if (!bare) {
         if (state) heroInto(head);
         host.appendChild(head);
@@ -6299,7 +6299,7 @@
       function credsFound(none, at) {
         var rs = matching(credRows()), n = rs.length, asks = rs.filter(function (r) { return r.ask; }).length;
         return statNum(n) + (n === 1 ? " credential" : " credentials") + (none ? (n === 1 ? " is." : " are.") : at + ".") +
-          (asks ? " No college credits " + (asks === n ? (n === 1 ? "it" : "them") : statNum(asks) + " of them") + " yet." : "");
+          (asks ? " No college gives CPL for " + (asks === n ? (n === 1 ? "it" : "them") : statNum(asks) + " of them") + " yet." : "");
       }
       /* The search's own title, and its lead counted from the rows it keeps. */
       function paintFound() {
@@ -6310,7 +6310,7 @@
         header(typed() ? sentence(typed()) : listTitle(L), reading ? readingLine
           : L.lens === "creds" ? (none ? "No program" + at + " is named \u201c" + typed() + "\u201d. " : "") + credsFound(none, at)
           : !rs.length ? "" : statNum(rs.length) + (rs.length === 1 ? " program" : " programs") + (college ? at : " at " + statNum(n) + (n === 1 ? " college" : " colleges")) + "." +
-            (here ? " CPL counts in " + (here === rs.length ? (here === 1 ? "it." : "all of them.") : statNum(here) + " of them.") : " None counts credit yet."));
+            (here ? " CPL counts in " + (here === rs.length ? (here === 1 ? "it." : "all of them.") : statNum(here) + " of them.") : " None counts CPL yet."));
       }
       /* The List's own lead, counted from the rows it shows: "16 of 305 programs at Cerritos College." */
       function listLead() {
@@ -6322,10 +6322,10 @@
           if (f) {
             if (f === "no-credit") at = " at a California community college";
             rs = credRows().filter(function (r) { return T.passes(r, f); });
-            here = rs.filter(function (r) { return college ? r.st === "Earns credit here" : !r.ask; }).length;
-            return statNum(rs.length) + " of " + many(credRows().length, "credential") + ". " + (here ? statNum(here) + " of them " + (here === 1 ? "earns" : "earn") + " credit" + at + "." : "None of them earns credit" + at + " yet.");
+            here = rs.filter(function (r) { return college ? r.st === "Earns CPL here" : !r.ask; }).length;
+            return statNum(rs.length) + " of " + many(credRows().length, "credential") + ". " + (here ? statNum(here) + " of them " + (here === 1 ? "earns" : "earn") + " CPL" + at + "." : "None of them earns CPL" + at + " yet.");
           }
-          here = [many(c.here.length, "credential") + (c.here.length === 1 ? " earns" : " earn") + " credit" + at].concat(college ? statNum(c.could.length) + " more to adopt" : [],
+          here = [many(c.here.length, "credential") + (c.here.length === 1 ? " earns" : " earn") + " CPL" + at].concat(college ? statNum(c.could.length) + " more to adopt" : [],
             T && T.asks.length ? "adult schools and noncredit programs teach toward " + statNum(T.asks.length) + " more" : []);
           return here.slice(0, -1).join(", ") + (here.length > 1 ? ", and " : "") + here[here.length - 1] + ".";
         }
@@ -6335,7 +6335,7 @@
         if (L.lens === "colleges") return many(n, "college") + ", with " + many(rs.length, "program") + ".";
         if (state) of = " at " + many(n, "college");
         if (LISTS[L.f]) {
-          if (roepTable.index && !roepTable.counted && /^(here|adopt|consider)$/.test(L.f)) return "Reading the credit…";
+          if (roepTable.index && !roepTable.counted && /^(here|adopt|consider)$/.test(L.f)) return "Counting CPL…";
           if (L.f === "fail" && college && !recs && !recsErr) return "Reading the record checks…";
           n = rows().filter(function (r) { return passes(r, L); }).length;
           return L.f === "map" ? many(n, "course map") + " or " + (n === 1 ? "degree" : "degrees") + " with no catalog record" + of + "." : statNum(n) + " of " + many(rs.length, "program") + of + ".";
@@ -6498,8 +6498,8 @@
         else card(statNum(rs.length), "Pathways", parts.join(" and "), "");
         var cs = credSet(college);
         card(cs ? statNum(cs.here.length) : adoptState.error ? "TBA" : "Reading", "Credentials", state
-          ? "Earn credit"
-          : "Earn credit here" + (cs ? "; " + statNum(cs.could.length) + " more to adopt" : ""), "creds");
+          ? "Earn CPL"
+          : "Earn CPL here" + (cs ? "; " + statNum(cs.could.length) + " more to adopt" : ""), "creds");
         card(fig(count(function (r) { return r.h > 0; })), "CPL here", "Programs where CPL counts", "here", notYet);
         card(fig(count(function (r) { return r.ad > 0; })), "Could adopt", "Programs with CPL to adopt", "adopt", notYet);
         // The fourth card counts programs too (Sam, 2026-11-06, call 1: "Yes to all"), so every card opens the List.

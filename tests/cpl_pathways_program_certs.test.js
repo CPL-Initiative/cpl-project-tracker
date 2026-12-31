@@ -114,7 +114,7 @@ const click = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }))
   const earns = side ? [...side.querySelectorAll("section.earns li")] : [];
   check("(c) each earned certification: its title, issuer and the program's courses",
     earns.length === 2 && /OSHA 30-Hour Construction/.test(earns[0].textContent) && /Issued by U\.S\. Occupational/.test(earns[0].textContent)
-      && /Credit for IWAP 40\.50, IWAP 41\.09/.test(earns[1].textContent), earns.map((e) => e.textContent));
+      && /CPL for IWAP 40\.50, IWAP 41\.09/.test(earns[1].textContent), earns.map((e) => e.textContent));
   const prep = side ? [...side.querySelectorAll("section.prep li")] : [];
   check("(c) the catalog's line is quoted", prep.length === 2 && prep[0].querySelector("blockquote").textContent === "Earn the OSHA 30 card before the field placement."
     && /careers/.test(prep[1].textContent));

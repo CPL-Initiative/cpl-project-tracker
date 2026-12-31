@@ -155,17 +155,17 @@
     other.sort(function (a, b) { return a.localeCompare(b); });
     if (!V.share) V.share = K.share(V.at);
     R().fill(V.top, [V.share]);
-    R().fill(V.credit, credit.length ? [R().heading("Classes that lead to credit")].concat(K.table("Classes that lead to credit at " + s.school, ["Class", "Certification", "Closest credit"], credit, FEW, function (r) {
+    R().fill(V.credit, credit.length ? [R().heading("Classes that lead to CPL")].concat(K.table("Classes that lead to CPL at " + s.school, ["Class", "Certification", "Closest CPL"], credit, FEW, function (r) {
       var a = r.at, says = (a.units ? "Up to " + w.many(a.units, "unit") + " at " : "") + a.college, b = F().word(says, function () { now.go({ college: a.college, cred: a.cred.t }); });
       b.setAttribute("aria-label", says + ": " + a.cred.t);
-      return [K.th(r.x.name), K.td([leadsTo(s, r.x.leads)], "Certification"), K.td([b, el("span", "cplpcr-c", place(s, a.near, a.college))], "Closest credit")];
+      return [K.th(r.x.name), K.td([leadsTo(s, r.x.leads)], "Certification"), K.td([b, el("span", "cplpcr-c", place(s, a.near, a.college))], "Closest CPL")];
     })) : []);
-    R().fill(V.near, near.length ? [R().heading("Colleges nearby")].concat(K.table("Colleges near " + s.school + " that give credit", ["College", "Certifications it credits", "Place"], near, 6, function (r) {
-      return [K.th([F().word(r.college, function () { now.go({ college: r.college }); })]), K.td(R().num(r.n), "Certifications it credits"), K.td(place(s, r.near, r.college) || "This college", "Place")];
+    R().fill(V.near, near.length ? [R().heading("Colleges nearby")].concat(K.table("Colleges near " + s.school + " that give CPL", ["College", "Certifications that earn CPL", "Place"], near, 6, function (r) {
+      return [K.th([F().word(r.college, function () { now.go({ college: r.college }); })]), K.td(R().num(r.n), "Certifications that earn CPL"), K.td(place(s, r.near, r.college) || "This college", "Place")];
     })) : []);
     asks.forEach(function (r) { r.at = (teaches(r.c.t, s.school) || [])[0] || null; });
     var taught = asks.some(function (r) { return r.at; });
-    R().fill(V.asks, asks.length ? [R().heading("No CPL yet")].concat(K.table("Certifications no college gives credit for yet", ["Certification", "Class"].concat(taught ? ["Taught at"] : [], ["Request"]), asks, FEW, function (r) {
+    R().fill(V.asks, asks.length ? [R().heading("No CPL yet")].concat(K.table("Certifications with no CPL yet", ["Certification", "Class"].concat(taught ? ["Taught at"] : [], ["Request"]), asks, FEW, function (r) {
       var b = r.c.ask ? F().word(r.c.ask.review ? "See its review" : "Request", function () { now.request(r.c, b, r.at && !r.c.ask.review ? r.at.college : ""); }) : null;
       if (b) b.setAttribute("aria-label", b.textContent + ": " + r.c.t + (r.at && !r.c.ask.review ? " at " + r.at.college : ""));
       return [K.th([F().word(r.c.t, function () { now.go({ college: "", cred: r.c.t, school: s.school }); })]), K.td(r.names[0] + (r.names.length > 1 ? " and " + w.many(r.names.length - 1, "more class", "more classes") : ""), "Class")]
@@ -175,7 +175,7 @@
   }
   function lead(s) {
     var n = s.classes.length, c = s.classes.filter(function (x) { return x.leads.length; }).length, w = W();
-    return kind(s) + (s.county ? ", " + s.county + " County" : "") + ". " + (c ? (c === n ? (n === 1 ? "Its class leads" : "Its " + R().num(n) + " classes lead") : R().num(c) + " of " + w.many(n, "class", "classes") + (c === 1 ? " leads" : " lead")) + " to college credit." : w.many(n, "class", "classes") + ", none with college credit yet.") + (s.joint ? " " + s.joint + "." : "");
+    return kind(s) + (s.county ? ", " + s.county + " County" : "") + ". " + (c ? (c === n ? (n === 1 ? "Its class leads" : "Its " + R().num(n) + " classes lead") : R().num(c) + " of " + w.many(n, "class", "classes") + (c === 1 ? " leads" : " lead")) + " to CPL." : w.many(n, "class", "classes") + ", none with CPL yet.") + (s.joint ? " " + s.joint + "." : "");
   }
   // Every school by region, and a search on their names, counties and consortiums.
   function paintList(S) {

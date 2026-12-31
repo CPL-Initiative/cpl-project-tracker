@@ -73,7 +73,7 @@
   function page(t) {
     ensureCss();
     var el = t.el, C = window.CPL_PATHWAYS_COURSE, short = t.plain.short, box = el("section", "cplpw-rmain cplpyl"), top = el("div"), student = t.k.student, seq = 0;
-    box.setAttribute("aria-label", "Credit to ask for");
+    box.setAttribute("aria-label", "CPL to ask for");
     function course(code) { return code + (t.title(code) ? ", " + t.title(code) : ""); }
     function cell(tag, label, kids) {
       var c = el(tag, null, tag === "td" ? [el("div", null, kids)] : kids);
@@ -90,19 +90,19 @@
         word.setAttribute("aria-expanded", "false"); word.setAttribute("aria-controls", list.id);
         kids = [t.plain.many(codes.length, "course"), sum.units ? el("small", null, sum.units) : null, word, list];
       }
-      tr = el("tr", null, [cell("th", "", [el("b", null, name), el("small", null, note)]), cell("td", "Possible credit", kids.filter(Boolean)), cell("td", "Ask at", [at])]);
+      tr = el("tr", null, [cell("th", "", [el("b", null, name), el("small", null, note)]), cell("td", "Possible CPL", kids.filter(Boolean)), cell("td", "Ask at", [at])]);
       tr.setAttribute("role", "row");
       return tr;
     }
     // The college's own page comes first; Credit for Being You serves a student still choosing (Sam, 2026-12-29).
     function creditPage(words) {
       var w = t.opens(t.F.word(words, function () {
-        t.P.bar({ college: t.rec.college, what: "", exhibits: [], opener: w, via: t.plain.of(t.rec.college) + " credit page, all courses" });
+        t.P.bar({ college: t.rec.college, what: "", exhibits: [], opener: w, via: t.plain.of(t.rec.college) + " CPL page, all courses" });
       }), true);
       return w;
     }
     function door(name) {
-      var w = creditPage(t.plain.of(short) + " credit page");
+      var w = creditPage(t.plain.of(short) + " CPL page");
       w.setAttribute("aria-label", w.textContent + ", for " + name);
       return w;
     }
@@ -113,9 +113,9 @@
         .concat(have.codes.map(function (c) { every.push(c); return row(t.title(c) ? t.title(c) + ", " + c : c, "Finished at " + t.rec.college + ".", [c], "Already on your record"); }));
       if (!any) top.appendChild(el("p", "none", rows.length ? (student ? "Your list is empty. " : "") + "These count for the most courses here." : "Ask the college what your training and work can earn here."));
       if (rows.length) {
-        var heads = ["Training or course", "Possible credit", "Ask at"].map(function (w) { var h = el("th", null, w); h.setAttribute("scope", "col"); h.setAttribute("role", "columnheader"); return h; });
+        var heads = ["Training or course", "Possible CPL", "Ask at"].map(function (w) { var h = el("th", null, w); h.setAttribute("scope", "col"); h.setAttribute("role", "columnheader"); return h; });
         var tr = el("tr", null, heads), tb = el("table", null, [el("colgroup", null, [el("col", "a"), el("col", "b"), el("col", "c")]), el("thead", null, [tr]), el("tbody", null, rows)]);
-        tr.setAttribute("role", "row"); tb.setAttribute("role", "table"); tb.setAttribute("aria-label", "Credit to ask for");
+        tr.setAttribute("role", "row"); tb.setAttribute("role", "table"); tb.setAttribute("aria-label", "CPL to ask for");
         top.appendChild(tb);
       }
       if (any) {
@@ -128,7 +128,7 @@
     paint();
     box.appendChild(top);
     var add = student ? t.opens(t.F.word("Add what you have", function () { t.add(add); })) : null;
-    var open = creditPage("Open " + t.plain.of(short) + " credit page");
+    var open = creditPage("Open " + t.plain.of(short) + " CPL page");
     var find = t.listed.length ? t.opens(t.F.word("Find an online class", function () { t.find(find); })) : null;
     var talk = t.opens(t.F.word("Ask a counselor", function () { t.contact(talk, "counselor"); }));
     box.appendChild(el("div", "steps", [add ? t.words([add]) : null, el("h3", null, "Next steps"),

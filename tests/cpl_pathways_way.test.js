@@ -158,14 +158,14 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
     p.w.close(); return { cards, beside, open };
   };
   const six = ["WEL 10", "WEL 11", "WEL 12", "WEL 13", "WEL 14", "WEL 15"], few = await committee(NORCO, "norco", "50001", six.slice(0, 2)), lots = await committee(NORCO, "norco", "50001", six), own = await committee(CERR, "cerritos", "42158", six);
-  check("⭐ (a) the Apprenticeship stop names the committee and its courses", few.cards.join() === "Ironworker Joint Apprenticeship Training CommitteeCredit for 2 courses: WEL 10 and WEL 11." && few.beside, few);
-  check("(a) counts them past five", lots.cards.length === 1 && /Credit for 6 courses\.$/.test(lots.cards[0]) && lots.beside, lots);
+  check("⭐ (a) the Apprenticeship stop names the committee and its courses", few.cards.join() === "Ironworker Joint Apprenticeship Training CommitteeCPL for 2 courses: WEL 10 and WEL 11." && few.beside, few);
+  check("(a) counts them past five", lots.cards.length === 1 && /CPL for 6 courses\.$/.test(lots.cards[0]) && lots.beside, lots);
   check("⭐ (a) and leaves it to the word beside the page where a person wrote the cards", own.cards.length > 2 && !own.cards.some((t) => /Training Committee/.test(t)) && own.beside && /^Apprenticeship/.test(own.open), own);
 
   // A bachelor's degree and the page that follows its credit: the state's list has a card for each, by control number.
   const auto = (more) => ({ "santa_ana.json": { programs: { "04207": {}, "46284": {} }, pathways: [{ id: "04207", title: "Automotive Technology", stops: [stop("associate", "04207", "Automotive Technology"), Object.assign(stop("bachelor", "46284", "Automotive Technology"), more)] }] } });
   p = await V.open({ hash: at(SANTA, "46284"), records: RECORDS, ladders: auto(), rows: [[2, "46284", "Automotive Technology", 4, 0, 0, 0, 0, 2]] });
-  const degree = word(p, "See related credit");
+  const degree = word(p, "See related CPL");
   check("⭐ (a) a bachelor's own page leads to the credit in its field", !!degree && /^Bachelor’s degree/.test(parts(p).stop) && parts(p).tiles.length === 2, [parts(p).stop, parts(p).heading]);
   if (degree) await click(p, degree);
   check("⭐ (a) one step on, with Back to the degree", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/pathway/t-auto", p.at());
@@ -211,7 +211,7 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
     p = await V.open({ hash: at(CERR, "41002", who), records: RECORDS, ladders: { "cerritos.json": { programs: {}, pathways: [] } } });
     page = txt(p.root.querySelector(".cplpy"));
     check("⭐ (b) a program nobody has counted never reads zero, " + (who ? "student" : "college"), !/\b0\b|\bzero\b|None of|No course here earns/i.test(page.replace(/20 hours|2026–2027|41002/g, "")), page.slice(0, 600));
-    if (!who) check("⭐ (b) and says it has not been counted", /The record ?Credit not counted yet\./.test(page), page.slice(-500));
+    if (!who) check("⭐ (b) and says it has not been counted", /The record ?CPL not counted yet\./.test(page), page.slice(-500));
     p.w.close();
   }
 
@@ -223,14 +223,14 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   keys.forEach((k) => { p.w.CPL_CB05_TRANSFER_STATUS.status[k] = { A: "WEL 10|WEL10", B: "WEL 20|WEL20", C: "WEL 30|WEL30" }; });
   const openCourse = async (code) => { await click(p, DRIVE.cardOf(p.w, p.root, code).querySelector("button.cplpw-rcode")); return txt(side(p)); };
   const one = await openCourse("WEL 10");
-  check("⭐ (d) an M-ID names the other colleges with approved credit, never counting this one", /M-ID WELD M1001, Welding One\. 2 other colleges award credit for it\. No transfer guarantee\./.test(one), one);
+  check("⭐ (d) an M-ID names the other colleges with approved credit, never counting this one", /M-ID WELD M1001, Welding One\. 2 other colleges give CPL for it\. No transfer guarantee\./.test(one), one);
   check("⭐ (d) a course both systems take says CSU and UC, the two words", same([...side(p).querySelectorAll(".cplpw-rto b")].map(txt), ["CSU", "UC"]), side(p).innerHTML.slice(0, 1500));
   check("⭐ (d) the sidebar stands beside the page, not over it: inside the same row", side(p).parentNode === p.root.querySelector(".cplpy-stop") && side(p).parentNode.classList.contains("open"));
   const two = await openCourse("WEL 20");
   check("⭐ (d) a C-ID is approved statewide", /C-ID WELD 120, Welding Two\. Approved statewide\./.test(two), two);
   check("(d) a course CSU alone takes says CSU alone", same([...side(p).querySelectorAll(".cplpw-rto b")].map(txt), ["CSU"]));
   const three = await openCourse("WEL 30");
-  check("⭐ (d) an M-ID no other college credits says nothing of it", !/M-ID|award credit/.test([...side(p).querySelectorAll(".sid")].filter((x) => !x.hidden).map(txt).join(" ")) && /Welding Three/.test(three), three);
+  check("⭐ (d) an M-ID no other college credits says nothing of it", !/M-ID|give CPL/.test([...side(p).querySelectorAll(".sid")].filter((x) => !x.hidden).map(txt).join(" ")) && /Welding Three/.test(three), three);
   check("⭐ (d) and a course that transfers to neither shows neither", !side(p).querySelector(".cplpw-rto"));
   p.w.close();
 
@@ -254,9 +254,9 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   await (async () => { pick.value = "ENG 2"; await click(p, word(p, "Add", side(p))); })();
   check("⭐ (e) a second of the same choice takes no required course off the count", have() === "2courses left", have());
   check("⭐ (e) credit from another college is marked Planned, and sends the student to the college until then", /^Planned Ask your college to review it\.$/.test(txt(side(p).querySelector(".cplpy-far"))), txt(side(p).querySelector(".cplpy-far")));
-  check("(e) the list says who decides, and the count says what is left", /Your college decides each one\./.test(txt(side(p))) && /^Once your credit is approved: 2 required/.test(rest()), [txt(side(p)).slice(0, 200), rest()]);
+  check("(e) the list says who decides, and the count says what is left", /Your college decides each one\./.test(txt(side(p))) && /^Once your CPL is approved: 2 required/.test(rest()), [txt(side(p)).slice(0, 200), rest()]);
   await click(p, word(p, "Done", side(p)));
-  check("(e) closed, the word that opens the list stands between the count and that line, which reads on its own", /^2courses left ?Add what you have ?Once your credit is approved: 2 required/.test(txt(p.root.querySelector(".cplpy-have"))), txt(p.root.querySelector(".cplpy-have")));
+  check("(e) closed, the word that opens the list stands between the count and that line, which reads on its own", /^2courses left ?Add what you have ?Once your CPL is approved: 2 required/.test(txt(p.root.querySelector(".cplpy-have"))), txt(p.root.querySelector(".cplpy-have")));
   check("(e) the list closes and the marks stay", !side(p) && /WEL 10,WEL 20/.test(marked()) && have() === "2courses left", [marked(), have()]);
   await click(p, parts(p).stops[1]);
   check("⭐ (e) what counts toward the degree counts toward its certificate", marked() === "WEL 10,WEL 20" && have() === "1course left", [marked(), have()]);

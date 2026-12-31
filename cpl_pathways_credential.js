@@ -110,9 +110,9 @@
     function open(control, at) { return function () { ctx.go({ college: ctx.college, control: control, at: at || "" }); }; }
     if (c) stop("Class", c.school, m.school || m.classes.length < 2 ? c.name : some(m.classes, "program"), function () { reveal(V.classes); });
     out.push({ name: "Certification", strong: m.title, text: m.issuer, at: true });
-    if (m.here) stop("Credit", m.here.units ? "Up to " + w.amount(m.here.units, null, "units") : "Credit", (m.here.codes.length ? w.said(few(m.here.codes, m.here.more)) + " at " : "At ") + w.short(ctx.college), function () { reveal(V.credit); });
-    else if (ctx.college) stop("Credit", "No CPL yet", m.could.length ? w.said(few(m.could)) + (m.could.length === 1 ? " fits it" : " fit it") : "", function () { reveal(V.credit); });
-    else stop("Credit", n ? w.many(n, "college") : "No college yet", n ? w.short(m.credit[0].college) + (n > 1 ? " " + some(m.credit, "college") : "") : "", n ? function () { reveal(V.credit); } : null);
+    if (m.here) stop("CPL", m.here.units ? "Up to " + w.amount(m.here.units, null, "units") : "CPL", (m.here.codes.length ? w.said(few(m.here.codes, m.here.more)) + " at " : "At ") + w.short(ctx.college), function () { reveal(V.credit); });
+    else if (ctx.college) stop("CPL", "No CPL yet", m.could.length ? w.said(few(m.could)) + (m.could.length === 1 ? " fits it" : " fit it") : "", function () { reveal(V.credit); });
+    else stop("CPL", n ? w.many(n, "college") : "No college yet", n ? w.short(m.credit[0].college) + (n > 1 ? " " + some(m.credit, "college") : "") : "", n ? function () { reveal(V.credit); } : null);
     if (!ctx.college) { if (n || m.fits.length) stop("Program", "Pick a college", "", ctx.pick); return out; }
     if (!p) return out;
     if (top || !/^(associate|bachelor)$/.test(to.level)) stop("Program", p.title, w.upper(awardOf(to.level)) + (then.length ? ", then the " + w.said(then.filter(function (x, i) { return then.indexOf(x) === i; })) : ""), open(p.control));
@@ -145,7 +145,7 @@
   }
   function lead(m) {
     var n = m.credit.length, f = m.fits.length, w = W();
-    var says = m.ask && m.ask.review ? "A college\u2019s record of it is being reviewed." : n ? w.many(n, "college") + (n === 1 ? " gives" : " give") + " credit for it" + (f ? ", and " + R().num(f) + " more could adopt it" : "") + "." : "No California community college gives credit for it yet.";
+    var says = m.ask && m.ask.review ? "A college\u2019s record of it is being reviewed." : n ? w.many(n, "college") + (n === 1 ? " gives" : " give") + " CPL for it" + (f ? ", and " + R().num(f) + " more could adopt it" : "") + "." : "No California community college gives CPL for it yet.";
     return (m.issuer ? m.issuer + ". " : "") + says;
   }
   // The first few rows, and the rest one press away in the same place.
@@ -187,31 +187,31 @@
     return host;
   }
   function paintCredit(m, ctx, c) {
-    var kids = [R().heading("Credit")], b, e, w = W();
+    var kids = [R().heading("CPL")], b, e, w = W();
     if (m.here) {
       b = F().next("Get credit", function () { ctx.credit(c, b); });
       b.setAttribute("aria-label", "Get credit: " + m.title + " at " + ctx.college);
-      kids.push(el("p", "cplpf-big", [el("b", null, (m.here.units ? "Up to " + w.amount(m.here.units, null, "units") : "Credit") + " at " + ctx.college), m.here.codes.length ? ": " + w.said(named(m.here.codes, m.here.more)) + "." : "."]), el("p", "cplps-acts", [b]));
+      kids.push(el("p", "cplpf-big", [el("b", null, (m.here.units ? "Up to " + w.amount(m.here.units, null, "units") : "CPL") + " at " + ctx.college), m.here.codes.length ? ": " + w.said(named(m.here.codes, m.here.more)) + "." : "."]), el("p", "cplps-acts", [b]));
     } else if (m.ask) {
       b = F().next(m.ask.review ? "See its review" : "Request", function () { ctx.request(c, b); });
       b.setAttribute("aria-label", b.textContent + ": " + m.title);
-      kids.push(el("p", "cplpf-big", m.ask.review ? "A college\u2019s record of it is being reviewed." : "No California community college gives credit for it yet."), el("p", "cplps-acts", [b]));
+      kids.push(el("p", "cplpf-big", m.ask.review ? "A college\u2019s record of it is being reviewed." : "No California community college gives CPL for it yet."), el("p", "cplps-acts", [b]));
     } else if (ctx.college && m.could.length) {
       b = F().next("Request Adopt", function () { ctx.adopt(c, b); });
       b.setAttribute("aria-label", "Request Adopt: " + m.title + " at " + ctx.college);
       if (F().say.view === "college") { e = F().word("Evidence", function () { ctx.evidence(c, m.could[0], e); }); e.setAttribute("aria-label", "Evidence: " + m.title + " beside " + m.could[0] + " at " + ctx.college); }
-      kids.push(el("p", "cplpf-big", [el("b", null, ctx.college + " gives no credit for it yet."), " It teaches " + w.said(m.could) + "."]), el("p", "cplps-acts", [b, e]));
-    } else if (ctx.college) kids.push(el("p", "cplpf-big", ctx.college + " gives no credit for it yet."));
+      kids.push(el("p", "cplpf-big", [el("b", null, ctx.college + " gives no CPL for it yet."), " It teaches " + w.said(m.could) + "."]), el("p", "cplps-acts", [b, e]));
+    } else if (ctx.college) kids.push(el("p", "cplpf-big", ctx.college + " gives no CPL for it yet."));
     function rows(cap, list, units) {
       return table(cap, ["College", "Courses"].concat(units ? ["Units"] : []), list, FEW, function (r) {
         return [th([F().word(r.college, function () { ctx.go({ college: r.college, cred: m.title }); })]), td(r.codes.length ? w.said(named(r.codes, r.more)) : "", "Courses")].concat(units ? [td(r.units ? w.amount(r.units, null, "units") : "TBA", "Units")] : []);
       });
     }
     if (!m.credit.length && ctx.teaches) kids.push(paintTeaches(m, ctx, c));
-    if (m.related.length) kids = kids.concat([el("h4", "cplpf-h3", "Related credit")], table("Credit related to " + m.title, ["College", "Courses", "Units"], m.related, FEW, function (r) {
+    if (m.related.length) kids = kids.concat([el("h4", "cplpf-h3", "Related CPL")], table("CPL related to " + m.title, ["College", "Courses", "Units"], m.related, FEW, function (r) {
       return [th(r.college), td(r.titles.map(function (t) { return el("div", null, [F().word(t, function () { ctx.go({ college: ctx.college, cred: t }); })]); }), "Courses"), td(r.units ? w.amount(r.units, null, "units") : "", "Units")];
     }));
-    if (m.credit.length) kids = kids.concat([el("h4", "cplpf-h3", "Colleges that give credit")], rows("Colleges that give credit for " + m.title, m.credit, true));
+    if (m.credit.length) kids = kids.concat([el("h4", "cplpf-h3", "Colleges that give CPL")], rows("Colleges that give CPL for " + m.title, m.credit, true));
     if (m.fits.length) kids.push(el("div", "cplpcr-could", [el("h4", "cplpf-h3", "Colleges that could adopt it")].concat(rows("Colleges that could adopt " + m.title, m.fits, false))));
     R().fill(V.credit, kids);
   }
@@ -244,8 +244,8 @@
   // Who teaches toward it, who gives credit and who could, by region: a workforce board's or an employer's own view of it.
   function paintRegions(m) {
     if (m.regions.length < 2) { R().fill(V.regions, []); return; }
-    R().fill(V.regions, [R().heading("Regions")].concat(table(m.title + " by region", ["Region", "Classes", "Give credit", "Could adopt"], m.regions, 12, function (r) {
-      return [th(r.region), td(R().num(r.classes), "Classes"), td(R().num(r.credit), "Give credit"), td(R().num(r.fits), "Could adopt")];
+    R().fill(V.regions, [R().heading("Regions")].concat(table(m.title + " by region", ["Region", "Classes", "Give CPL", "Could adopt"], m.regions, 12, function (r) {
+      return [th(r.region), td(R().num(r.classes), "Classes"), td(R().num(r.credit), "Give CPL"), td(R().num(r.fits), "Could adopt")];
     })));
   }
   function paintSkills(m, ctx, c) {
