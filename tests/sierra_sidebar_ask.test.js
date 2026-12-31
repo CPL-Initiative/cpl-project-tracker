@@ -41,7 +41,8 @@ check("(3) the send follows the prefill, never without a question", /if \(prefil
 
 // (4) The page open beside the bar goes to her apart from the question (Sam, 2026-12-31: "it added a whole sentence with
 // Murrietta that I never typed"): her panel's bubble and history hold the typed words alone.
-const apart = (PAGE.match(/function withPage\(query\) \{[\s\S]*?\n  \}/) || [""])[0];
+const fn = (name) => (PAGE.match(new RegExp("function " + name + "\\([a-z]*\\) \\{[\\s\\S]*?\\n  \\}")) || [""])[0];
+const apart = fn("pageBeside") + "\n" + fn("withPage");
 const told = (typed, page, host) => new Function("sendFromHost", "askFromUrl", "location", apart + "; return withPage(" + JSON.stringify(typed) + ");")(
   () => host, () => "I have a dental assisting license", { search: "?page=" + encodeURIComponent(page) });
 check("(4) ⭐ the first question carries the page as a note that says who wrote it", /^I have a dental assisting license\n\n\(Note from the page, not typed by the visitor\. .*Murrieta.*\)$/.test(told("I have a dental assisting license", "the classes of Murrieta", true)));
@@ -49,6 +50,19 @@ check("(4) a follow-up, a page with no host and an empty page add nothing", told
   && told("I have a dental assisting license", "Murrieta", false) === "I have a dental assisting license" && told("I have a dental assisting license", "", true) === "I have a dental assisting license");
 check("(4) ⭐ only the request carries the note: the bubble and the history take the question as typed", /query: withPage\(query\)/.test(PAGE) && (PAGE.match(/withPage\(/g) || []).length === 2
   && /convo\.push\(\{ role: 'user', content: query \}/.test(PAGE));
+
+// Under the words typed, one line names the page they came with (Sam, 2026-12-31: "if it just inserts the words and includes
+// a note where they come from, that would be great").
+const drawn = (typed, page) => {
+  const doc = new (require("jsdom").JSDOM)("<div id=log></div>").window.document, log = doc.getElementById("log");
+  new Function("document", "logEl", "showQuestion", "sendFromHost", "askFromUrl", "location", apart + "\n" + fn("addUserMsg") + "; addUserMsg(" + JSON.stringify(typed) + ");")(
+    doc, log, () => {}, () => true, () => "I have a dental assisting license", { search: "?page=" + encodeURIComponent(page) });
+  return { bubble: log.querySelector(".s-bubble").textContent, from: log.querySelector(".s-from") && log.querySelector(".s-from").textContent };
+};
+let one = drawn("I have a dental assisting license", "the classes of Murrieta");
+check("(5) \u2b50 the bubble holds the typed words alone, and the line under it names the page", one.bubble === "I have a dental assisting license" && one.from === "From the open page: the classes of Murrieta", JSON.stringify(one));
+one = drawn("And at Chaffey?", "the classes of Murrieta");
+check("(5) a follow-up carries no such line", one.from === null, JSON.stringify(one));
 
 let failed = 0;
 for (const [name, ok, why] of results) { console.log((ok ? "PASS " : "FAIL ") + name + (ok || !why ? "" : "\n     " + why)); if (!ok) failed++; }

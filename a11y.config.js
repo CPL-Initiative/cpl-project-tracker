@@ -203,7 +203,8 @@ async function seedSierraConversation(page, theme) {
       const you = document.createElement("div");
       you.className = "s-msg s-user";
       you.innerHTML = '<div class="s-bubble">Seeded question ' + (i + 1) +
-        ': I have a journey worker license as an Iron and Steel worker. What CPL can I get here?</div>';
+        ': I have a journey worker license as an Iron and Steel worker. What CPL can I get here?</div>' +
+        (i ? '' : '<p class="s-from">From the open page: Welding (Certificate) at Cerritos College</p>');
       log.appendChild(you);
       const her = document.createElement("div");
       her.className = "s-msg s-bot";

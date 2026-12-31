@@ -524,6 +524,9 @@
     bubble.className = 's-bubble';
     bubble.textContent = text;
     row.appendChild(bubble);
+    // The page she was told about, under the words typed and never among them (Sam, 2026-12-31: "includes a note where they come from").
+    var page = pageBeside(text), from;
+    if (page) { from = document.createElement('p'); from.className = 's-from'; from.textContent = 'From the open page: ' + page; row.appendChild(from); }
     logEl.appendChild(row);
     showQuestion(row);
   }
@@ -812,9 +815,12 @@
   // The page open beside the bar (?page=, from a host page on this origin only) goes to Sierra with the first question,
   // marked as the page's note. The bubble and the history keep the question as typed (Sam, 2026-12-31: "it added a whole
   // sentence with Murrietta that I never typed").
+  function pageBeside(query) {
+    if (!sendFromHost() || query !== askFromUrl()) return '';
+    return String(new URLSearchParams(location.search).get('page') || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300);
+  }
   function withPage(query) {
-    if (!sendFromHost() || query !== askFromUrl()) return query;
-    var page = String(new URLSearchParams(location.search).get('page') || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300);
+    var page = pageBeside(query);
     return page ? query + '\n\n(Note from the page, not typed by the visitor. The page open beside this question shows ' + page + '.)' : query;
   }
 
