@@ -263,9 +263,12 @@ bad, hosts = [], 0
 marks = {}
 paths = sorted(glob.glob(os.path.join(ROOT, "kb", "course_outline_index", "index_*.json")))
 docs = {p: json.load(open(p, encoding="utf-8")) for p in paths}
-for d in docs.values():   # the hosts' own words, read here apart from the rule's code
+for d in docs.values():   # the hosts' own words, read here apart from the rule's code: a list's first row, and each report's mark where filed
     for rep in (d.get("sample_row") or {}).get("MetaReports") or []:
         marks.setdefault((d["url"].rstrip("/"), rep["Id"]), set()).add(rep.get("IsPublicReport"))
+    for rep in d.get("report_titles") or []:
+        if "public" in rep:
+            marks.setdefault((d["url"].rstrip("/"), rep["id"]), set()).add(rep["public"])
 by_host = {}
 for d in docs.values():
     by_host.setdefault(PUB.host_of(d), []).append(d)
