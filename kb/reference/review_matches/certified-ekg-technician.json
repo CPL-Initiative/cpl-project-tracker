@@ -1,0 +1,156 @@
+{
+ "credential": "Certified EKG Technician (CET)",
+ "issuer": "National Healthcareer Association (NHA)",
+ "k": "ce-d105a2b4-7d55-4a06-b842-671beaeb8e6d",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "national healthcareer association nha|certified ekg technician cet", "commit": "367621fc2f82200cd0d1d9605844ac875a3aa104", "url": "https://credentialengineregistry.org/resources/ce-c522a418-dd8c-4c7e-ab28-68e0ead5ee2c"},
+ "skills": [
+  ["Adhere to HIPAA regulations.", ""],
+  ["Adhere to infection control practices (e.g., OSHA, universal precautions).", ""],
+  ["Adhere to scope of practice and comply with ethical standards.", ""],
+  ["Communicate appropriately with patients and members of the multidisciplinary health care team.", ""],
+  ["Obtain and interpret patient vital signs.", ""],
+  ["Instruct patients about preparation for and expectations during stress testing.", ""],
+  ["Instruct patients on use of ambulatory monitoring (e.g., Holter, event), and verify their understanding.", ""],
+  ["Utilize electronic medical records/electronic health records (EMR/EHR) to input patient information (e.g., patient history, medications, vitals, completed EKG).", ""],
+  ["Recognize signs and symptoms of cardiopulmonary compromise.", ""],
+  ["Maintain EKG equipment (e.g., load paper, replace clips, disinfect machines and leads).", ""],
+  ["Verify EKG machine settings (speed, gain).", ""],
+  ["Prepare skin for electrode placement.", ""],
+  ["Position patient for cardiac testing (e.g., 3-, 5-, 12-lead, stress test, telemetry).", ""],
+  ["Apply electrodes and attach leads for: Standard 12-lead EKG", ""],
+  ["Apply electrodes and attach leads for: Ambulatory (e.g., Holter, event) monitoring", ""],
+  ["Apply electrodes and attach leads for: Stress testing", ""],
+  ["Apply electrodes and attach leads for: Telemetry", ""],
+  ["Apply electrodes and attach leads for: Patients who have special considerations (e.g., right-sided heart, posterior chest, amputations, pediatric)", ""],
+  ["Verify that all leads were recorded.", ""],
+  ["Identify and resolve artifacts from the tracing (e.g., wandering baseline, somatic, electrical).", ""],
+  ["Mount a completed EKG tracing strip for patient's chart.", ""],
+  ["Assist in monitoring patient condition during stress testing.", ""],
+  ["Provide support in responding to complications during stress testing.", ""],
+  ["Calculate patient's heart rate from the EKG tracing.", ""],
+  ["Determine the regularity of the patient's heart rhythm from the EKG tracing.", ""],
+  ["Measure EKG intervals and waveforms (e.g., PR interval [PRI], QRS duration, QT interval).", ""],
+  ["Inspect the waveform characteristics (P waves, QRS complexes, ST segments, T waves) for symmetry, direction, and amplitude.", ""],
+  ["Identify arrhythmias (sinus, atrial, ventricular, junctional, heart blocks) from the EKG tracing.", ""],
+  ["Recognize pacemaker spikes on an EKG tracing.", ""],
+  ["Identify ischemia, injury, and infarction on the EKG tracing.", ""],
+  ["Take appropriate action when life-threatening arrhythmias are identified.", ""],
+  ["Domain 1: Safety, Compliance, and Coordinated Patient Care", ""],
+  ["Domain 2: EKG Acquisition", ""],
+  ["Domain 3: EKG Analysis and Interpretation", ""]
+ ],
+ "courses": [
+  {
+   "id": "EMST M1092",
+   "title": "Basic Electrocardiograph Interpretation",
+   "fits": "The introductory course in reading a heart rhythm strip.",
+   "on_file": ["Bakersfield College", "San Joaquin Delta College"],
+   "rows": [
+    {"says": "interpret basic cardiac dysrhythmias with various origination points on a rhythm strip.", "score": 100, "skills": ["Determine the regularity of the patient's heart rhythm from the EKG tracing.", "Identify arrhythmias (sinus, atrial, ventricular, junctional, heart blocks) from the EKG tracing."], "why": "Covers identifying sinus, atrial, junctional and ventricular arrhythmias.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "EMTC B62", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "interpret basic cardiac dysrhythmias with various origination points on a rhythm strip."},
+      {"college": "San Joaquin Delta College", "code": "H S 84", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Recognize common disorders of cardiac rhythms."}
+     ]},
+    {"says": "analyze various 3-lead and 12-lead rhythm strips with complexities such as heart blocks, pacemakers, or myocardial infarction.", "score": 100, "skills": ["Identify arrhythmias (sinus, atrial, ventricular, junctional, heart blocks) from the EKG tracing.", "Recognize pacemaker spikes on an EKG tracing.", "Identify ischemia, injury, and infarction on the EKG tracing."], "why": "Covers heart blocks, pacemaker spikes, ischemia and infarction on the tracing.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "EMTC B62", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "analyze various 3-lead and 12-lead rhythm strips with complexities such as heart blocks, pacemakers, or myocardial infarction."}
+     ]},
+    {"says": "Demonstrate the systematic method of evaluation of cardiac rhythm strips.", "score": 100, "skills": ["Calculate patient's heart rate from the EKG tracing.", "Determine the regularity of the patient's heart rhythm from the EKG tracing.", "Measure EKG intervals and waveforms (e.g., PR interval [PRI], QRS duration, QT interval).", "Inspect the waveform characteristics (P waves, QRS complexes, ST segments, T waves) for symmetry, direction, and amplitude."], "why": "Covers rate, regularity, intervals and waveforms, the steps of a systematic reading.",
+     "asked_by": [
+      {"college": "San Joaquin Delta College", "code": "H S 84", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Demonstrate the systematic method of evaluation of cardiac rhythm strips."},
+      {"college": "Bakersfield College", "code": "EMTC B62", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "After successfully completing the Basic ECG Interpretation course, the student will be able to list the steps of rhythm interpretation."}
+     ]},
+    {"says": "understand basic concepts of 12-Lead ECGs.", "score": 80, "skills": ["Apply electrodes and attach leads for: Standard 12-lead EKG", "Verify that all leads were recorded.", "Identify ischemia, injury, and infarction on the EKG tracing."], "why": "Covers placing the leads and finding an infarction on the tracing; what each lead views is not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "EMTC B62", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "understand basic concepts of 12-Lead ECGs."}
+     ]},
+    {"says": "understand the basic function of electrocardiogram paper.", "score": 70, "skills": ["Maintain EKG equipment (e.g., load paper, replace clips, disinfect machines and leads).", "Verify EKG machine settings (speed, gain).", "Calculate patient's heart rate from the EKG tracing."], "why": "Covers loading the paper, setting its speed and reading a heart rate from it; explaining the grid is left out.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "EMTC B62", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "understand the basic function of electrocardiogram paper."}
+     ]},
+    {"says": "apply cardiovascular anatomy, physiology, and pathophysiology concepts to rhythm interpretation.", "score": 40, "skills": ["Identify arrhythmias (sinus, atrial, ventricular, junctional, heart blocks) from the EKG tracing.", "Identify ischemia, injury, and infarction on the EKG tracing."], "why": "Covers reading arrhythmias, ischemia and infarction; the anatomy and physiology behind them are not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "EMTC B62", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "apply cardiovascular anatomy, physiology, and pathophysiology concepts to rhythm interpretation."},
+      {"college": "San Joaquin Delta College", "code": "H S 84", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Describe the sequence of normal electrical conduction of the heart."}
+     ]},
+    {"says": "Define the principal components of the cardiac conduction system.", "score": 20, "skills": ["Identify arrhythmias (sinus, atrial, ventricular, junctional, heart blocks) from the EKG tracing."], "why": "Covers naming arrhythmias by where they start; defining the parts of the conduction system is left out.",
+     "asked_by": [
+      {"college": "San Joaquin Delta College", "code": "H S 84", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Define the principal components of the cardiac conduction system."},
+      {"college": "Bakersfield College", "code": "EMTC B62", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "After successfully completing the Basic ECG Interpretation course, the student will be able to understand cardiac electrophysiology."}
+     ]}
+   ]},
+  {
+   "id": "HLTH M1194",
+   "title": "ECG/Telemetry Technician Career Preparation",
+   "fits": "The course that prepares ECG and telemetry technicians for national exams.",
+   "on_file": ["Grossmont College"],
+   "rows": [
+    {"says": "Analyze and identify the following cardiac from cardiac rhythm strips or a cardiac rhythm simulator", "score": 100, "skills": ["Determine the regularity of the patient's heart rhythm from the EKG tracing.", "Identify arrhythmias (sinus, atrial, ventricular, junctional, heart blocks) from the EKG tracing."], "why": "Covers identifying sinus, atrial, junctional and ventricular rhythms and heart blocks.",
+     "asked_by": [
+      {"college": "Grossmont College", "code": "CVTE 108", "kind": "objective", "read": "kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json", "says": "Analyze and identify the following cardiac from cardiac rhythm strips or a cardiac rhythm simulator"}
+     ]},
+    {"says": "List and identify all life-threatening dysrhythmias that would require immediate intervention to save the patient's life.", "score": 100, "skills": ["Identify arrhythmias (sinus, atrial, ventricular, junctional, heart blocks) from the EKG tracing.", "Take appropriate action when life-threatening arrhythmias are identified."], "why": "Covers identifying life-threatening arrhythmias and acting on them.",
+     "asked_by": [
+      {"college": "Grossmont College", "code": "CVTE 108", "kind": "objective", "read": "kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json", "says": "List and identify all life-threatening dysrhythmias that would require immediate intervention to save the patient's life."}
+     ]},
+    {"says": "Discuss confidentially protocols as it relates to HIPAA.", "score": 100, "skills": ["Adhere to HIPAA regulations."], "why": "Covers following HIPAA rules.",
+     "asked_by": [
+      {"college": "Grossmont College", "code": "CVTE 108", "kind": "objective", "read": "kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json", "says": "Discuss confidentially protocols as it relates to HIPAA."}
+     ]},
+    {"says": "Analyze and identify the cardiac cycle morphology components that indicates abnormal heart rhythms.", "score": 90, "skills": ["Measure EKG intervals and waveforms (e.g., PR interval [PRI], QRS duration, QT interval).", "Inspect the waveform characteristics (P waves, QRS complexes, ST segments, T waves) for symmetry, direction, and amplitude.", "Identify arrhythmias (sinus, atrial, ventricular, junctional, heart blocks) from the EKG tracing."], "why": "Covers measuring and inspecting waves, complexes and intervals; the cardiac cycle itself is not named.",
+     "asked_by": [
+      {"college": "Grossmont College", "code": "CVTE 108", "kind": "objective", "read": "kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json", "says": "Analyze and identify the cardiac cycle morphology components that indicates abnormal heart rhythms."}
+     ]},
+    {"says": "Recognize abnormal rhythms on a monitor and identify treatments.", "score": 60, "skills": ["Apply electrodes and attach leads for: Telemetry", "Identify arrhythmias (sinus, atrial, ventricular, junctional, heart blocks) from the EKG tracing.", "Take appropriate action when life-threatening arrhythmias are identified."], "why": "Covers recognizing abnormal rhythms and acting on the life-threatening ones; naming treatments is left out.",
+     "asked_by": [
+      {"college": "Grossmont College", "code": "CVTE 108", "kind": "outcome", "read": "kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json", "says": "Recognize abnormal rhythms on a monitor and identify treatments."}
+     ]},
+    {"says": "Identify and describe the pathophysiology of prescribed advanced cardiac arrhythmias and heart blocks.", "score": 45, "skills": ["Identify arrhythmias (sinus, atrial, ventricular, junctional, heart blocks) from the EKG tracing."], "why": "Covers identifying arrhythmias and heart blocks; the disease process behind them is left out.",
+     "asked_by": [
+      {"college": "Grossmont College", "code": "CVTE 108", "kind": "outcome", "read": "kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json", "says": "Identify and describe the pathophysiology of prescribed advanced cardiac arrhythmias and heart blocks."}
+     ]}
+   ]},
+  {
+   "id": "HLTH M9053",
+   "title": "EKG Technician",
+   "fits": "The EKG technician course, from preparing the patient to reading the strip.",
+   "on_file": ["Los Angeles Pierce College"],
+   "rows": [
+    {"says": "Students will analyze complex cardiac rhythms on a 12-lead EKG strip to differentiate between life-threatening and non-life-threatening arrhythmias, correctly categorizing them based on their origin (e.g., sinus, atrial, junctional, ventricular) and clinical significance.", "score": 100, "skills": ["Inspect the waveform characteristics (P waves, QRS complexes, ST segments, T waves) for symmetry, direction, and amplitude.", "Identify arrhythmias (sinus, atrial, ventricular, junctional, heart blocks) from the EKG tracing.", "Take appropriate action when life-threatening arrhythmias are identified."], "why": "Covers identifying arrhythmias by where they start and acting on the life-threatening ones.",
+     "asked_by": [
+      {"college": "Los Angeles Pierce College", "code": "VOC ED 384CE", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Students will analyze complex cardiac rhythms on a 12-lead EKG strip to differentiate between life-threatening and non-life-threatening arrhythmias, correctly categorizing them based on their origin (e.g., sinus, atrial, junctional, ventricular) and clinical significance."}
+     ]},
+    {"says": "Students will practice the standard operating procedure for EKG acquisition, correctly performing patient preparation, equipment setup, and electrode placement on both adult and pediatric manikins while adhering to universal infection control and safety standards.", "score": 100, "skills": ["Adhere to infection control practices (e.g., OSHA, universal precautions).", "Verify EKG machine settings (speed, gain).", "Prepare skin for electrode placement.", "Position patient for cardiac testing (e.g., 3-, 5-, 12-lead, stress test, telemetry).", "Apply electrodes and attach leads for: Standard 12-lead EKG", "Apply electrodes and attach leads for: Patients who have special considerations (e.g., right-sided heart, posterior chest, amputations, pediatric)"], "why": "Covers preparing the patient, the settings, lead placement for adults and children, and infection control.",
+     "asked_by": [
+      {"college": "Los Angeles Pierce College", "code": "VOC ED 384CE", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Students will practice the standard operating procedure for EKG acquisition, correctly performing patient preparation, equipment setup, and electrode placement on both adult and pediatric manikins while adhering to universal infection control and safety standards."}
+     ]},
+    {"says": "Describe the surface anatomy for and correctly practice the placement of electrodes on the limbs and thorax (including 3, 5, 7, 12, and 15 lead setups), recognize different types of artifacts, and practice correct and appropriate measures to resolve artifacts.", "score": 90, "skills": ["Position patient for cardiac testing (e.g., 3-, 5-, 12-lead, stress test, telemetry).", "Apply electrodes and attach leads for: Standard 12-lead EKG", "Apply electrodes and attach leads for: Patients who have special considerations (e.g., right-sided heart, posterior chest, amputations, pediatric)", "Identify and resolve artifacts from the tracing (e.g., wandering baseline, somatic, electrical)."], "why": "Covers placing electrodes and resolving artifacts; describing surface anatomy is left out.",
+     "asked_by": [
+      {"college": "Los Angeles Pierce College", "code": "VOC ED 384CE", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Describe the surface anatomy for and correctly practice the placement of electrodes on the limbs and thorax (including 3, 5, 7, 12, and 15 lead setups), recognize different types of artifacts, and practice correct and appropriate measures to resolve artifacts."}
+     ]},
+    {"says": "Students will explain and consistently respond to patient concerns regarding confidentiality and procedure anxiety by maintaining professional communication standards and applying HIPAA regulations to safeguard patient information in all clinical documentation.", "score": 85, "skills": ["Adhere to HIPAA regulations.", "Communicate appropriately with patients and members of the multidisciplinary health care team."], "why": "Covers HIPAA and professional communication; answering a patient's anxiety is not named.",
+     "asked_by": [
+      {"college": "Los Angeles Pierce College", "code": "VOC ED 384CE", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Students will explain and consistently respond to patient concerns regarding confidentiality and procedure anxiety by maintaining professional communication standards and applying HIPAA regulations to safeguard patient information in all clinical documentation."}
+     ]},
+    {"says": "Explain the proper assembly and required supplies for EKG equipment, practice methods for evaluating cable patency, identify and correct incorrect machine settings or warnings, and practice correct machine cleaning and decontamination.", "score": 85, "skills": ["Maintain EKG equipment (e.g., load paper, replace clips, disinfect machines and leads).", "Verify EKG machine settings (speed, gain)."], "why": "Covers supplies, cleaning and machine settings; testing the cables is not named.",
+     "asked_by": [
+      {"college": "Los Angeles Pierce College", "code": "VOC ED 384CE", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Explain the proper assembly and required supplies for EKG equipment, practice methods for evaluating cable patency, identify and correct incorrect machine settings or warnings, and practice correct machine cleaning and decontamination."}
+     ]},
+    {"says": "Distinguish between the terms electrocardiography, electrocardiograph, and electrocardiogram (EKG) and explain the fundamental concepts determining EKG leads, waves, complexes, segments, and intervals.", "score": 65, "skills": ["Measure EKG intervals and waveforms (e.g., PR interval [PRI], QRS duration, QT interval).", "Inspect the waveform characteristics (P waves, QRS complexes, ST segments, T waves) for symmetry, direction, and amplitude."], "why": "Covers measuring and inspecting waves, complexes, segments and intervals; explaining what produces them is left out.",
+     "asked_by": [
+      {"college": "Los Angeles Pierce College", "code": "VOC ED 384CE", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Distinguish between the terms electrocardiography, electrocardiograph, and electrocardiogram (EKG) and explain the fundamental concepts determining EKG leads, waves, complexes, segments, and intervals."}
+     ]},
+    {"says": "Describe requirements for EKG Technician education and certification, distinguish between medical negligence and malpractice, and discuss common ethical and legal issues in healthcare.", "score": 40, "skills": ["Adhere to HIPAA regulations.", "Adhere to scope of practice and comply with ethical standards."], "why": "Covers HIPAA, scope of practice and ethics; certification rules, negligence and malpractice are not named.",
+     "asked_by": [
+      {"college": "Los Angeles Pierce College", "code": "VOC ED 384CE", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Describe requirements for EKG Technician education and certification, distinguish between medical negligence and malpractice, and discuss common ethical and legal issues in healthcare."}
+     ]},
+    {"says": "Describe the circulation, chambers, and valves of the heart, and explain the anatomical and physiological components that determine the cardiac cycle, heart rate, stroke volume, and cardiac output.", "score": 10, "skills": ["Calculate patient's heart rate from the EKG tracing."], "why": "Covers the heart rate as read from the tracing; the heart's structure and output are not named.",
+     "asked_by": [
+      {"college": "Los Angeles Pierce College", "code": "VOC ED 384CE", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Describe the circulation, chambers, and valves of the heart, and explain the anatomical and physiological components that determine the cardiac cycle, heart rate, stroke volume, and cardiac output."}
+     ]}
+   ]}
+ ]
+}

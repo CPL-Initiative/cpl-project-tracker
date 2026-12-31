@@ -216,6 +216,50 @@
     out.sort(function (a, b) { return b.n - a.n || (a.last < b.last ? 1 : a.last > b.last ? -1 : 0); });
     return out;
   }
+  /* A faculty member's review of a credential no college credits yet, sent with the request (library/adopt/review.js, Sam
+     2026-12-31: "this process should queue up the data needed to port to map to create a new exhibit"). The request's note
+     carries it: its link, which opens the review and MAP's filled-in form, the course, the match, and the outcomes met.
+     MAP's daily report says when the exhibit stands: the Catalog's file then lists the college under the credential. */
+  function facultyReviews() {
+    return (state.pq.rows || []).filter(function (r) { return /^Faculty review\n/.test(r.note || ""); }).map(function (r) {
+      var l = r.note.split("\n"), at = function (re) { var hit = l.filter(function (x) { return re.test(x); })[0]; return hit ? hit.match(re)[1] : ""; };
+      var link = at(/^Link: (library\/adopt\/\?[^\s"<>]+)$/), facts = at(/^(\d+ of \d+ outcomes? met.*)$/);
+      return { credential: r.credential, issuer: r.issuer || "", college: r.college || "", link: link, course: at(/^Course: (.+)$/), facts: facts, match: Number(at(/^Match: (\d+)$/)) || 0, date: r.created_at };
+    });
+  }
+  function plainTitle(t) { return String(t || "").replace(/\s*\([^)]*\)\s*$/, "").toLowerCase().replace(/[^a-z0-9+#]+/g, ""); }
+  // null until the Catalog's file is read: a status nobody has checked is not shown.
+  function reviewInMap(v) {
+    var d = state.inMap;
+    if (!d || !d.credentials) return null;
+    var at = (d.colleges || []).map(function (c) { return c[0]; }).indexOf(v.college);
+    return d.credentials.some(function (c) {
+      return plainTitle(c.t) === plainTitle(v.credential) && (!v.college || (c.a || []).some(function (a) { return a[0] === at; }));
+    });
+  }
+  function readInMap() {
+    if (state.inMap || state.inMapReading) return;
+    state.inMapReading = fetch("library/adopt/adopt_data.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { state.inMap = d; }, function () { state.inMap = {}; }).then(function () { state.inMapReading = null; render(); });
+  }
+  function renderReviews() {
+    var rows = facultyReviews();
+    if (!rows.length) return null;
+    readInMap();
+    var tb = el("tbody");
+    rows.forEach(function (v) {
+      var there = reviewInMap(v), name = v.link ? el("a", { href: v.link, target: "_blank", rel: "noopener", text: v.credential }) : el("span", { text: v.credential });
+      tb.appendChild(el("tr", {}, [
+        el("th", { scope: "row" }, [name, v.issuer ? el("span", { cls: "exh-small exh-muted", text: " " + v.issuer }) : null]),
+        el("td", { text: v.college }), el("td", { text: v.course }), el("td", { text: v.facts }), el("td", { cls: "exh-num", text: String(v.match) }),
+        el("td", { text: stamp(v.date) }), el("td", { text: there == null ? "" : there ? "In MAP" : "Open" })]));
+    });
+    var heads = [["Credential", "24%"], ["College", "14%"], ["Course", "22%"], ["Review", "16%"], ["Match", "7%"], ["Sent", "9%"], ["Status", "8%"]];
+    var table = el("table", { cls: "exh-pq" }, [el("colgroup", {}, heads.map(function (h) { return el("col", { style: "width:" + h[1] }); })),
+      el("thead", {}, [el("tr", {}, heads.map(function (h) { return el("th", { scope: "col", cls: h[0] === "Match" ? "exh-num" : "", text: h[0] }); }))]), tb]);
+    return el("section", { cls: "exh-group", "aria-labelledby": "exh-rv-h" }, [el("h3", { cls: "exh-q", id: "exh-rv-h", text: "Faculty reviews (" + fmt(rows.length) + ")" }),
+      el("div", { cls: "exh-tblwrap", role: "region", "aria-label": "Faculty reviews", tabindex: "0" }, [table])]);
+  }
   /* kb_curation's reviewer emails answer a signed-in reviewer's token only (S614, Sam 2026-11-09: "go ahead and close
      the email exposure"). Signed out, a read asks for reviewer_label (a procedure's cohort id, or "a reviewer"),
      copied into reviewer_email so the code below reads one field. */
@@ -549,7 +593,8 @@
       + "Request review. A ruling of 2026-11-06 (Open Asks Sheet 162): a request helps the Initiative prioritize its work; "
       + "it promises no one an evaluation, which rests with each college's faculty, and no reply is owed. Route a credential to a college that "
       + "already teaches for it, or to the statewide list, and the count beside it is the order." }));
-    var groups = state.pq.rows ? requestGroups() : [];
+    var groups = state.pq.rows ? requestGroups() : [], reviews = renderReviews();
+    if (reviews) wrap.appendChild(reviews);
     var g = el("section", { cls: "exh-group", "aria-labelledby": "exh-pq-h" }, [el("h3", { cls: "exh-q", id: "exh-pq-h",
       text: "Requests by credential" + (state.pq.rows ? " (" + fmt(state.pq.rows.length) + " on " + fmt(groups.length) + (groups.length === 1 ? " credential" : " credentials") + ")" : "") })]);
     if (state.pq.rows == null) g.appendChild(el("p", { cls: "exh-empty", text: state.pq.error === "no session" ? "Requests read behind the team phrase or a reviewer sign-in."

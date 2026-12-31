@@ -1,0 +1,320 @@
+{
+ "credential": "Certified Clinical Medical Assistant (CCMA)",
+ "issuer": "National Healthcareer Association (NHA)",
+ "k": "ce-57f79c92-e3bf-4ad1-a5ad-1a8f1b156b47",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "national healthcareer association nha|certified clinical medical assistant ccma", "commit": "367621fc2f82200cd0d1d9605844ac875a3aa104", "url": "https://credentialengineregistry.org/resources/ce-1214d94f-2c1e-48f6-8d66-f252f5d014e8"},
+ "skills": [
+  ["Prepare examination/procedure room", ""],
+  ["Ensure patient safety within the clinical setting", ""],
+  ["Complete a comprehensive clinical intake process, including the purpose of the visit", ""],
+  ["Measure vital signs", ""],
+  ["Obtain anthropometric measurements", ""],
+  ["Identify/document/report abnormal signs and symptoms", ""],
+  ["Assist provider with general physical examination", ""],
+  ["Assist provider with specialty examinations", ""],
+  ["Prepare patient for procedures", ""],
+  ["Prepare and administer medications and/or injectables using nonparenteral and parenteral routes (excluding IV) (for example, oral, buccal, sublingual, intramuscular, intradermal, subcutaneous, topical, transdermal, and inhalation)", ""],
+  ["Perform staple and suture removal", ""],
+  ["Administer eye, ear, and topical medications", ""],
+  ["Perform ear and eye irrigation", ""],
+  ["Administer first aid and basic wound care", ""],
+  ["Identify and respond to emergency/priority situations", ""],
+  ["Perform CPR", ""],
+  ["Assist provider with patients presenting with minor and traumatic injury", ""],
+  ["Assist with surgical interventions (for example, sebaceous cyst removal, toe nail removal, colposcopy, cryosurgery)", ""],
+  ["Review provider's discharge instructions/plan of care with patients", ""],
+  ["Follow guidelines for sending orders for prescriptions and refills by telephone, fax, or email", ""],
+  ["Document relevant aspects of patient care in patient record", ""],
+  ["Enter orders into CPOE", ""],
+  ["Adhere to regulations and guidelines related to infection control", ""],
+  ["Adhere to guidelines regarding hand hygiene", ""],
+  ["Perform disinfection/sanitization", ""],
+  ["Perform sterilization of medical equipment", ""],
+  ["Perform appropriate aseptic techniques for various clinical situations", ""],
+  ["Dispose of biohazardous materials as dictated by OSHA (for example, sharps containers, red bags)", ""],
+  ["Collect non-blood specimens (for example, urine, stool, cultures, sputum)", ""],
+  ["Perform CLIA-waived testing (labs)", ""],
+  ["Perform vision and hearing tests", ""],
+  ["Perform allergy testing", ""],
+  ["Perform spirometry/pulmonary function tests (electronic or manual)", ""],
+  ["Recognize, document, and report normal and abnormal laboratory and test values", ""],
+  ["Match and label specimen to patient and completed requisition", ""],
+  ["Process, handle, and transport collected specimens", ""],
+  ["Verify order details", ""],
+  ["Select appropriate supplies for test(s) ordered", ""],
+  ["Determine venipuncture site accessibility based on patient age and condition", ""],
+  ["Prepare site for venipuncture", ""],
+  ["Perform venipuncture", ""],
+  ["Perform capillary puncture", ""],
+  ["Perform post-procedural care", ""],
+  ["Handle blood samples as required for diagnostic purposes", ""],
+  ["Process blood specimens for laboratory", ""],
+  ["Recognize and respond to abnormal test results", ""],
+  ["Prepare samples for transportation to a reference (outside) laboratory", ""],
+  ["Follow guidelines in distributing laboratory results to ordering providers after matching patient to provider", ""],
+  ["Prepare patients for procedure", ""],
+  ["Perform cardiac monitoring (EKG, ECG) tests", ""],
+  ["Ensure proper functioning of EKG equipment", ""],
+  ["Recognize abnormal or emergent EKG results (for example, dysrhythmia, arrhythmia, versus artifact)", ""],
+  ["Assist provider with non-invasive cardiovascular profiling (for example, stress test, Holter monitoring, event monitoring)", ""],
+  ["Transmit results or report to patient's EMR or paper chart, and provider", ""],
+  ["Review patient record prior to visit to ensure health care is comprehensively addressed", ""],
+  ["Collaborate with healthcare providers and community-based organizations", ""],
+  ["Assist providers in coordinating care with community agencies for clinical and non-clinical services", ""],
+  ["Facilitate patient compliance (for example, continuity of care, follow up, medication compliance) to optimize health outcomes", ""],
+  ["Participate in transition of care for patients", ""],
+  ["Participate in team-based patient care (for example, patientcentered medical home [PCMH], Accountable Care Organization [ACO])", ""],
+  ["Schedule and monitor patient appointments using electronic and paper-based systems", ""],
+  ["Verify insurance coverage/financial eligibility", ""],
+  ["Identify and check patients in/out", ""],
+  ["Verify diagnostic and procedural codes", ""],
+  ["Obtain and verify prior authorizations and pre-certifications", ""],
+  ["Prepare documentation and billing requests using current coding guidelines", ""],
+  ["Ensure that documentation complies with government and insurance requirements", ""],
+  ["Perform charge reconciliation (for example, correct use of EHR software, entering charges, making adjustments, accounts receivable procedures)", ""],
+  ["Bill patients, insurers, and third party payers for services performed", ""],
+  ["Resolve billing issues with insurers and third party payers, including appeals and denials", ""],
+  ["Manage electronic and paper medical records", ""],
+  ["Facilitate/generate referrals to other healthcare providers and allied healthcare professionals", ""],
+  ["Provide customer service and facilitate service recovery (for example, follow up patient calls, appointment confirmations, monitor patient flow sheets, collect on accounts, make up for poor customer service)", ""],
+  ["Enter information into databases or spreadsheets (for example, Excel, EHR & EMR, billing modules, scheduling systems)", ""],
+  ["Participate in safety evaluations and report safety concerns", ""],
+  ["Maintain inventory of clinical and administrative supplies", ""],
+  ["Modify verbal and non-verbal communication for diverse audiences (for example providers, coworkers, supervisors, patients and caregivers, external providers)", ""],
+  ["Modify verbal and non-verbal communications with patients and caregivers based on special considerations (for example pediatric, geriatric, hearing impaired, vision impaired, mentally handicapped or disabled)", ""],
+  ["Clarify and relay communications between patients and providers", ""],
+  ["Communicate on the telephone with patients and caregivers, providers, third party payers", ""],
+  ["Prepare written/electronic communications/business correspondence", ""],
+  ["Handle challenging/difficult customer service occurrences", ""],
+  ["Engage in crucial conversations (with patients and caregivers/health care surrogates, staff, and providers)", ""],
+  ["Facilitate and promote teamwork and team engagement", ""],
+  ["Comply with legal and regulatory requirements", ""],
+  ["Adhere to professional codes of ethics", ""],
+  ["Obtain, review, and comply with medical directives", ""],
+  ["Obtain and document healthcare proxies and agents", ""],
+  ["Provide, collect, and store MOLST forms (medical order for lifesustaining treatment)", ""],
+  ["Protect patient privacy and confidentiality, including medical records", ""],
+  ["Adhere to legal requirements regarding reportable violations or incidents", ""],
+  ["Identify personal or religious beliefs and values and provide unbiased care", ""],
+  ["Foundational Knowledge and Basic Science", ""],
+  ["Health care systems and settings", ""],
+  ["Medical Terminology", ""],
+  ["Basic Pharmacology", ""],
+  ["Nutrition", ""],
+  ["Psychology", ""],
+  ["Anatomy and Physiology", ""],
+  ["Body structures and organ systems", ""],
+  ["Pathophysiology and disease processes", ""],
+  ["Microbiology", ""],
+  ["Clinical Patient Care", ""],
+  ["General Patient Care", ""],
+  ["Infection control", ""],
+  ["Testing and Laboratory Procedures", ""],
+  ["Phlebotomy", ""],
+  ["EKG and Cardiovascular Testing", ""],
+  ["Patient Care Coordination and Education", ""],
+  ["Administrative Assisting", ""],
+  ["Communication and Customer Service", ""],
+  ["Medical Law and Ethics", ""]
+ ],
+ "courses": [
+  {
+   "id": "HTEC M1024",
+   "title": "Clinical Medical Assisting 2",
+   "fits": "The clinical medical assisting course where students take EKGs, run tests, give medication and assist with minor surgery.",
+   "on_file": ["Bakersfield College", "Cerro Coso Community College", "Glendale Community College", "Merritt College", "Moreno Valley College", "Shasta College"],
+   "rows": [
+    {"says": "Demonstrate the ability to perform diagnostic tests and clinical procedures.", "score": 100, "skills": ["Collect non-blood specimens (for example, urine, stool, cultures, sputum)", "Perform CLIA-waived testing (labs)", "Perform vision and hearing tests", "Perform allergy testing", "Perform spirometry/pulmonary function tests (electronic or manual)", "Perform capillary puncture", "Perform cardiac monitoring (EKG, ECG) tests"], "why": "Covers laboratory, vision, hearing, allergy, breathing and EKG tests, and the procedures around them.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "MDA 54B", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Demonstrate the ability to perform diagnostic tests and clinical procedures."},
+      {"college": "Bakersfield College", "code": "MEDS B57", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "The student will accurately execute diagnostic and lab test orders in collaboration with healthcare providers.", "printed_code": "MEDSB57"},
+      {"college": "Glendale Community College", "code": "STV 216", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Perform instrumental tests relating to various medical specialties.", "printed_code": "STV216"},
+      {"college": "Merritt College", "code": "MEDAS 102B", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Students will be able to demonstrate to understanding and competency in performing urinalysis, physically,chemically and microscopically."},
+      {"college": "Shasta College", "code": "ALH 104", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Identify components of a complete urinalysis."}
+     ]},
+    {"says": "Perform appropriate techniques for assisting with routine physical and specialty examinations, including patient preparation, equipment setup, and documentation.", "score": 100, "skills": ["Prepare examination/procedure room", "Assist provider with general physical examination", "Assist provider with specialty examinations", "Prepare patient for procedures", "Document relevant aspects of patient care in patient record"], "why": "Covers the room, the patient, general and specialty examinations, and the record.",
+     "asked_by": [
+      {"college": "Cerro Coso Community College", "code": "HCRS C137", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Perform appropriate techniques for assisting with routine physical and specialty examinations, including patient preparation, equipment setup, and documentation."},
+      {"college": "Bakersfield College", "code": "MEDS B57", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "The student will demonstrate proficiency in assisting healthcare providers with a general physical and specialty exams.", "printed_code": "MEDSB57"},
+      {"college": "Glendale Community College", "code": "STV 216", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Safely implement proper assistance in procedures for physicians' practices.", "printed_code": "STV216"},
+      {"college": "Moreno Valley College", "code": "MDA 54B", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Assist with medical examinations and procedures."}
+     ]},
+    {"says": "Students will be able to understand and demonstrate competency in performing 12 leads electrocardiography and recognizing basic dysrhythmia.", "score": 100, "skills": ["Perform cardiac monitoring (EKG, ECG) tests", "Ensure proper functioning of EKG equipment", "Recognize abnormal or emergent EKG results (for example, dysrhythmia, arrhythmia, versus artifact)"], "why": "Covers taking the EKG, keeping the equipment working and recognizing a dysrhythmia.",
+     "asked_by": [
+      {"college": "Merritt College", "code": "MEDAS 102B", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Students will be able to understand and demonstrate competency in performing 12 leads electrocardiography and recognizing basic dysrhythmia."},
+      {"college": "Glendale Community College", "code": "STV 216", "kind": "objective", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Perform an electrocardiogram.", "printed_code": "STV216"},
+      {"college": "Moreno Valley College", "code": "MDA 54B", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Obtain an accurate 12-lead EKG and identify common cardiac rhythm abnormalities."},
+      {"college": "Shasta College", "code": "ALH 104", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Evaluate an ECG for life threatening arrhythmias, quality, and artifact."}
+     ]},
+    {"says": "Measure and administer medication safely and properly.", "score": 100, "skills": ["Prepare and administer medications and/or injectables using nonparenteral and parenteral routes (excluding IV) (for example, oral, buccal, sublingual, intramuscular, intradermal, subcutaneous, topical, transdermal, and inhalation)", "Administer eye, ear, and topical medications", "Basic Pharmacology"], "why": "Covers preparing and giving medication by mouth, by injection, by inhalation and on the skin.",
+     "asked_by": [
+      {"college": "Glendale Community College", "code": "STV 216", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Measure and administer medication safely and properly.", "printed_code": "STV216"},
+      {"college": "Moreno Valley College", "code": "MDA 54B", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Accurately and safely administer parenteral medications (not IV)."},
+      {"college": "Shasta College", "code": "ALH 104", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Describe various methods of medication administration."}
+     ]},
+    {"says": "Apply mathematical principles in the calculation of drug dosage.", "score": 50, "skills": ["Prepare and administer medications and/or injectables using nonparenteral and parenteral routes (excluding IV) (for example, oral, buccal, sublingual, intramuscular, intradermal, subcutaneous, topical, transdermal, and inhalation)", "Basic Pharmacology"], "why": "Covers preparing the medication to be given; calculating the dose is not named.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "MDA 54B", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Apply mathematical principles in the calculation of drug dosage."},
+      {"college": "Glendale Community College", "code": "STV 216", "kind": "objective", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Calculate dosage and administer medication.", "printed_code": "STV216"},
+      {"college": "Shasta College", "code": "ALH 104", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Calculate ratios and proportions related to pharmacology."}
+     ]},
+    {"says": "Demonstrate professional behavior and communication in the clinical setting.", "score": 100, "skills": ["Modify verbal and non-verbal communication for diverse audiences (for example providers, coworkers, supervisors, patients and caregivers, external providers)", "Modify verbal and non-verbal communications with patients and caregivers based on special considerations (for example pediatric, geriatric, hearing impaired, vision impaired, mentally handicapped or disabled)", "Clarify and relay communications between patients and providers", "Engage in crucial conversations (with patients and caregivers/health care surrogates, staff, and providers)", "Adhere to professional codes of ethics"], "why": "Covers communication with patients, caregivers and providers, and professional ethics.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "MDA 54B", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Demonstrate professional behavior and communication in the clinical setting."},
+      {"college": "Bakersfield College", "code": "MEDS B57", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "The student will practice effective telephone etiquette and professional communication in various healthcare scenarios.", "printed_code": "MEDSB57"},
+      {"college": "Merritt College", "code": "MEDAS 102B", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Students will demonstrate importance good communication skills, cultural sensitivity, and empathy whilst performing many of the duties of Medical Assisting."}
+     ]},
+    {"says": "demonstrate effective patient teaching.", "score": 75, "skills": ["Review provider's discharge instructions/plan of care with patients", "Facilitate patient compliance (for example, continuity of care, follow up, medication compliance) to optimize health outcomes", "Patient Care Coordination and Education"], "why": "Covers going over discharge instructions and helping patients follow their care plan; teaching methods are not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "MEDS B57", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "demonstrate effective patient teaching.", "printed_code": "MEDSB57"},
+      {"college": "Glendale Community College", "code": "STV 216", "kind": "objective", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Assess and educate patients on nutritional and therapeutic diet.", "printed_code": "STV216"},
+      {"college": "Moreno Valley College", "code": "MDA 54B", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Explain the rationale for performance of procedures to patients."}
+     ]},
+    {"says": "examine legal and ethical principles related to patient confidentiality and malpractice", "score": 80, "skills": ["Comply with legal and regulatory requirements", "Adhere to professional codes of ethics", "Protect patient privacy and confidentiality, including medical records"], "why": "Covers legal requirements, ethics and patient confidentiality; malpractice is not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "MEDS B57", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "examine legal and ethical principles related to patient confidentiality and malpractice", "printed_code": "MEDSB57"},
+      {"college": "Moreno Valley College", "code": "MDA 54B", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Describe the principles of medical law and ethics as they apply to prevention of medical malpractice."}
+     ]},
+    {"says": "Student will be able to understand and perform the duties of assisting a physician for performing minor office surgeries.", "score": 100, "skills": ["Perform staple and suture removal", "Assist with surgical interventions (for example, sebaceous cyst removal, toe nail removal, colposcopy, cryosurgery)", "Perform sterilization of medical equipment", "Perform appropriate aseptic techniques for various clinical situations"], "why": "Covers assisting with minor surgery, sterile equipment, aseptic technique and suture removal.",
+     "asked_by": [
+      {"college": "Merritt College", "code": "MEDAS 102B", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Student will be able to understand and perform the duties of assisting a physician for performing minor office surgeries."},
+      {"college": "Cerro Coso Community College", "code": "HCRS C137", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Perform clinical medical assisting procedures, including patient interviews, medical history documentation, emergency response protocols, assistance with minor surgical procedures, and wound care techniques."},
+      {"college": "Cerro Coso Community College", "code": "HCRS C137", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Explain the medical assistant’s role in caring for minor wounds and supporting the application of wound dressings in an outpatient setting."}
+     ]},
+    {"says": "Analyze the stages of the infection cycle and apply appropriate infection control measures used in outpatient clinical settings.", "score": 85, "skills": ["Adhere to regulations and guidelines related to infection control", "Adhere to guidelines regarding hand hygiene", "Perform disinfection/sanitization", "Perform sterilization of medical equipment", "Perform appropriate aseptic techniques for various clinical situations", "Dispose of biohazardous materials as dictated by OSHA (for example, sharps containers, red bags)"], "why": "Covers applying infection control measures; the stages of the infection cycle are not named.",
+     "asked_by": [
+      {"college": "Cerro Coso Community College", "code": "HCRS C137", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Analyze the stages of the infection cycle and apply appropriate infection control measures used in outpatient clinical settings."},
+      {"college": "Moreno Valley College", "code": "MDA 54B", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Practice standard precautions."}
+     ]}
+   ]},
+  {
+   "id": "HTEC M1028",
+   "title": "Introduction to Medical Assisting",
+   "fits": "The first medical assisting course, with office and clinical work side by side. More colleges teach it than any other of the three.",
+   "on_file": ["Cerritos College", "Chabot College", "Cosumnes River College", "East Los Angeles College", "Long Beach City College", "Merritt College", "Modesto Junior College", "Saddleback College"],
+   "rows": [
+    {"says": "Demonstrate communication techniques.", "score": 100, "skills": ["Modify verbal and non-verbal communication for diverse audiences (for example providers, coworkers, supervisors, patients and caregivers, external providers)", "Modify verbal and non-verbal communications with patients and caregivers based on special considerations (for example pediatric, geriatric, hearing impaired, vision impaired, mentally handicapped or disabled)", "Communicate on the telephone with patients and caregivers, providers, third party payers"], "why": "Covers spoken and unspoken communication with patients, caregivers and providers, in person and by telephone.",
+     "asked_by": [
+      {"college": "Chabot College", "code": "MEDA 60", "kind": "outcome", "read": "kb/course_outcomes/chabot/read_44472580748_p1of3.json", "says": "Demonstrate communication techniques."},
+      {"college": "Cerritos College", "code": "MA 60", "kind": "outcome", "read": "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json", "says": "Students understand basic communication skills used in a medical office setting."},
+      {"college": "Cosumnes River College", "code": "MEDA 100", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "choose appropriate verbal and nonverbal communication behaviors in a medical environment."},
+      {"college": "East Los Angeles College", "code": "HLTHOCC 40", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "List key components related to interpersonal dynamics. Explain the process of communication via the sender–receiver process. Identify characteristics of verbal and nonverbal communication. List guidelines involved with active listening. Compare and contrast assertive, aggressive, and passive communication. Identify techniques to overcome communication barriers with patients. Explain the difference between adaptive and nonadaptive coping mechanisms. List examples of diversity regarding communication in health care. Explain the components of intraoffice communication. Describe communication as it relates to patient rights.", "printed_code": "HLTHOCC 040"},
+      {"college": "Long Beach City College", "code": "MA 270", "kind": "objective", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Differentiate between verbal and nonverbal communication by definition and example."},
+      {"college": "Merritt College", "code": "MEDAS 101A", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Describe the Medical Assistant's role in terms of applying principles of Professionalism Therapeutic Communication to practice."}
+     ]},
+    {"says": "differentiate between the duties of an administrative and clinical medical assistant.", "score": 75, "skills": ["Clinical Patient Care", "Administrative Assisting"], "why": "Covers doing both clinical and administrative work; setting the two roles side by side is left out.",
+     "asked_by": [
+      {"college": "Cosumnes River College", "code": "MEDA 100", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "differentiate between the duties of an administrative and clinical medical assistant."},
+      {"college": "Chabot College", "code": "MEDA 60", "kind": "outcome", "read": "kb/course_outcomes/chabot/read_44472580748_p1of3.json", "says": "Identify clinical, administrative and general medical assisting skills."},
+      {"college": "Long Beach City College", "code": "MA 270", "kind": "objective", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Differentiate between the duties of the administrative medical assistant and the clinical medical assistant."},
+      {"college": "Merritt College", "code": "MEDAS 101A", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Students will demonstrate competency in understanding the scope of practice and the role of the Medical Assistant whilst working under the licensure of the MD."},
+      {"college": "Saddleback College", "code": "MA 206", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Identify the roles and responsibilities of the healthcare team."}
+     ]},
+    {"says": "Discuss medical law and ethics.", "score": 100, "skills": ["Comply with legal and regulatory requirements", "Adhere to professional codes of ethics", "Medical Law and Ethics"], "why": "Covers medical law and ethics as an area of the exam.",
+     "asked_by": [
+      {"college": "Chabot College", "code": "MEDA 60", "kind": "outcome", "read": "kb/course_outcomes/chabot/read_44472580748_p1of3.json", "says": "Discuss medical law and ethics."},
+      {"college": "East Los Angeles College", "code": "HLTHOCC 40", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Explain differences between criminal and civil law specifically as they pertain to the medical assistant. Describe the four parts of a legal contract. Identify the four Ds of negligence. Describe the differences between the standards of care for a provider and a medical assistant. Explain the difference between the medical assistant’s scope of practice and standard of care. Describe the three classifications for malpractice claims. Explain the importance of insurance coverage for health care professionals. Identify the rights of both the physician and the patient in the physician–patient relationship. Summarize the Patient Care Partnership. Explain how a medical assistant may participate in litigation surrounding a medical malpractice case. Identify steps to compliance reporting regarding public health statutes. List areas that pertain to risk management in the medical office. Describe how an individual’s personal morals may affect professional performance. Describe components of the Health Insurance Portability and Accountability Act. (HIPAA).", "printed_code": "HLTHOCC 040"},
+      {"college": "Merritt College", "code": "MEDAS 101A", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Describe applications of Ethics and Law to today's Health Care System in Primary Care."},
+      {"college": "Modesto Junior College", "code": "MDAST 320", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p3of3.json", "says": "Differentiate between laws, ethics, morals, and protocols; and explain how each relates to the individual, the medical office, and society as a whole."},
+      {"college": "Saddleback College", "code": "MA 206", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Recognize ethical, legal, and cultural issues impacting the medical assistant and the medical office."}
+     ]},
+    {"says": "research the typical career paths of administrative and clinical medical assistants.", "score": 0, "skills": [], "why": "Careers are not among the tasks NHA lists.",
+     "asked_by": [
+      {"college": "Cosumnes River College", "code": "MEDA 100", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "research the typical career paths of administrative and clinical medical assistants."},
+      {"college": "East Los Angeles College", "code": "HLTHOCC 40", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Outline the history of the medical assisting profession. Identify educational opportunities available for medical assisting students. Explain the importance of accreditation for medical assisting programs. List responsibilities that may be included in the medical assistant’s scope of practice. Identify health care professionals who are able to delegate duties to a medical assistant. List professional qualities of a medical assistant. Identify the benefits of obtaining a medical assisting credential. List credentials available to medical assistants that are awarded by various national organizations. Explain the current employment outlook for medical assistants. Describe the role of a patient navigator.", "printed_code": "HLTHOCC 040"},
+      {"college": "Merritt College", "code": "MEDAS 101A", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Students will be able to create own portfolios which include cover letters, resume, interviewing skills and how to seek employment in the health care field."},
+      {"college": "Saddleback College", "code": "MA 206", "kind": "outcome", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Students completing MA 206 will be able to demonstrate skill to prepare for the professional interview."}
+     ]},
+    {"says": "Apply privacy laws and confidentiality to all forms of communication in the medical office.", "score": 100, "skills": ["Communicate on the telephone with patients and caregivers, providers, third party payers", "Prepare written/electronic communications/business correspondence", "Protect patient privacy and confidentiality, including medical records"], "why": "Covers protecting patient privacy, and communication by telephone, in writing and electronically.",
+     "asked_by": [
+      {"college": "Modesto Junior College", "code": "MDAST 320", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p3of3.json", "says": "Apply privacy laws and confidentiality to all forms of communication in the medical office."},
+      {"college": "Long Beach City College", "code": "MA 270", "kind": "objective", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Discuss the concept of the medical record as a legal record; as a confidential record."},
+      {"college": "Merritt College", "code": "MEDAS 101A", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Describe how laws such as the Health Insurance Portability and Accountability Act (HIPAA) guide our practice to protect patient rights."}
+     ]},
+    {"says": "Discuss the practice of Standard Precautions.", "score": 90, "skills": ["Adhere to regulations and guidelines related to infection control", "Adhere to guidelines regarding hand hygiene", "Dispose of biohazardous materials as dictated by OSHA (for example, sharps containers, red bags)"], "why": "Covers infection control rules, hand hygiene and biohazards; Standard Precautions are not named.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "MA 270", "kind": "objective", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Discuss the practice of Standard Precautions."},
+      {"college": "East Los Angeles College", "code": "HLTHOCC 40", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Describe Occupational Safety and Health Administration’s (OSHA) role in office safety. List steps for fire prevention and safety in the ambulatory health care setting. Outline the principles for evacuation of an ambulatory health care setting. Explain the importance of electrical safety in the ambulatory health care setting. Explain the purpose of a safety data sheet (SDS). List the steps for the disposal of biological and chemical materials. Identify the importance of various safety signs, symbols, and labels. Describe the four types of medical waste. List safety measures used when responding to an accidental exposure. Explain the principles of standard precautions. Identify how to select the proper personal protective equipment (PPE) based on expected exposure. Differentiate between ergonomics and proper body mechanics. Explain the medical assistant’s role in a quality assurance program.", "printed_code": "HLTHOCC 040"},
+      {"college": "Merritt College", "code": "MEDAS 101A", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Students will demonstrate understanding of required vaccinations for healthcare workers, safe practices and being aware of First Aid for commonly encountered conditions in primary care."}
+     ]},
+    {"says": "Students comprehend the basics of medical records implementation, organization, and storage.", "score": 100, "skills": ["Manage electronic and paper medical records"], "why": "Covers managing both electronic and paper medical records.",
+     "asked_by": [
+      {"college": "Cerritos College", "code": "MA 60", "kind": "outcome", "read": "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json", "says": "Students comprehend the basics of medical records implementation, organization, and storage."},
+      {"college": "Long Beach City College", "code": "MA 270", "kind": "objective", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "List the rules for filing."}
+     ]},
+    {"says": "Research and write about the historical development of concepts contributing to the quality and delivery of patient care.", "score": 0, "skills": [], "why": "The history of health care is not among the tasks NHA lists.",
+     "asked_by": [
+      {"college": "Saddleback College", "code": "MA 206", "kind": "outcome", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Research and write about the historical development of concepts contributing to the quality and delivery of patient care."},
+      {"college": "East Los Angeles College", "code": "HLTHOCC 40", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "List contributions to medicine by ancient civilizations that are still used today. Explain the impact Hippocrates had on health care and medicine. Identify advances made in health care before the eighteenth century. Outline the advances made in medicine between the eighteenth and twentieth centuries. Identify the important roles women had in the history of medicine. List recent advancements in modern medicine. Explain what the title of “doctor” means in various circumstances. Identify how medical practice acts impact a physician’s license. Differentiate between the various types of medical practice settings. Describe a variety of medical and surgical specialties. Identify the roles of various types of health care facilities. Compare the duties and licensure requirements of allied health providers. Explain how the medical assistant works alongside various types of allied health professionals.", "printed_code": "HLTHOCC 040"}
+     ]},
+    {"says": "Complete appointment scheduling utilizing electronic medical records.", "score": 100, "skills": ["Schedule and monitor patient appointments using electronic and paper-based systems", "Enter information into databases or spreadsheets (for example, Excel, EHR & EMR, billing modules, scheduling systems)"], "why": "Covers scheduling and tracking appointments in electronic systems.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "MA 270", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Complete appointment scheduling utilizing electronic medical records."}
+     ]},
+    {"says": "Accurately assess a patient's vital signs.", "score": 100, "skills": ["Measure vital signs", "Identify/document/report abnormal signs and symptoms"], "why": "Covers measuring vital signs and reporting abnormal ones.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "MA 270", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Accurately assess a patient's vital signs."}
+     ]}
+   ]},
+  {
+   "id": "HTEC M1022",
+   "title": "Clinical Medical Assisting 1",
+   "fits": "The first clinical medical assisting course: vital signs, examinations, infection control and the record.",
+   "on_file": ["Cerro Coso Community College", "Merritt College", "Shasta College"],
+   "rows": [
+    {"says": "Analyze the stages of the infection control cycle and correctly demonstrate standard and transmission-based infection control procedures in accordance with current guidelines.", "score": 85, "skills": ["Adhere to regulations and guidelines related to infection control", "Adhere to guidelines regarding hand hygiene", "Perform disinfection/sanitization", "Perform sterilization of medical equipment", "Perform appropriate aseptic techniques for various clinical situations", "Dispose of biohazardous materials as dictated by OSHA (for example, sharps containers, red bags)"], "why": "Covers infection control procedures; the stages of the infection cycle are not named.",
+     "asked_by": [
+      {"college": "Cerro Coso Community College", "code": "HCRS C136", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Analyze the stages of the infection control cycle and correctly demonstrate standard and transmission-based infection control procedures in accordance with current guidelines."},
+      {"college": "Merritt College", "code": "MEDAS 102A", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Explain and apply principles of medical aseptic techniques including universal body precautions."},
+      {"college": "Shasta College", "code": "ALH 103", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Define the methods of infection control and medical asepsis."}
+     ]},
+    {"says": "Analyze the components of accurate and complete medical record documentation and explain how HIPAA regulations ensure the confidentiality and security of patient information.", "score": 90, "skills": ["Document relevant aspects of patient care in patient record", "Ensure that documentation complies with government and insurance requirements", "Manage electronic and paper medical records", "Protect patient privacy and confidentiality, including medical records"], "why": "Covers documenting care, managing records and protecting their privacy; HIPAA is not named.",
+     "asked_by": [
+      {"college": "Cerro Coso Community College", "code": "HCRS C136", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Analyze the components of accurate and complete medical record documentation and explain how HIPAA regulations ensure the confidentiality and security of patient information."},
+      {"college": "Merritt College", "code": "MEDAS 102A", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Interview and room patients, including recording patient history, demographics, chief complaint, present and past history, family and social history, and review of body systems."},
+      {"college": "Shasta College", "code": "ALH 103", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Identify components of a patient history and document appropriately."}
+     ]},
+    {"says": "Students will demonstrate competency in performing Vital Signs and recognizing normal from abnormal.", "score": 100, "skills": ["Measure vital signs", "Obtain anthropometric measurements", "Identify/document/report abnormal signs and symptoms"], "why": "Covers measuring vital signs and reporting abnormal ones.",
+     "asked_by": [
+      {"college": "Merritt College", "code": "MEDAS 102A", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Students will demonstrate competency in performing Vital Signs and recognizing normal from abnormal."},
+      {"college": "Cerro Coso Community College", "code": "HCRS C136", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Perform core medical assisting procedures, including obtaining vital signs, applying infection control techniques, documenting patient care, and following standard protective practices."}
+     ]},
+    {"says": "Perform core medical assisting procedures, including obtaining vital signs, applying infection control techniques, documenting patient care, and following standard protective practices.", "score": 100, "skills": ["Measure vital signs", "Document relevant aspects of patient care in patient record", "Adhere to regulations and guidelines related to infection control", "Adhere to guidelines regarding hand hygiene", "Dispose of biohazardous materials as dictated by OSHA (for example, sharps containers, red bags)"], "why": "Covers vital signs, infection control, documentation and protective practices.",
+     "asked_by": [
+      {"college": "Cerro Coso Community College", "code": "HCRS C136", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Perform core medical assisting procedures, including obtaining vital signs, applying infection control techniques, documenting patient care, and following standard protective practices."},
+      {"college": "Merritt College", "code": "MEDAS 102A", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Students will be able to Perform duties expected of an entry level clinical medical assistant."}
+     ]},
+    {"says": "Students will demonstrate competency in information and skills related to exam procedures of the body systems while practicing methods of infection control and medical asepsis.", "score": 100, "skills": ["Assist provider with general physical examination", "Assist provider with specialty examinations", "Adhere to regulations and guidelines related to infection control", "Perform appropriate aseptic techniques for various clinical situations"], "why": "Covers general and specialty examinations with aseptic technique.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "ALH 103", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Students will demonstrate competency in information and skills related to exam procedures of the body systems while practicing methods of infection control and medical asepsis."},
+      {"college": "Merritt College", "code": "MEDAS 102A", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Assessing the Patient and Assisting the Physician for the Physical Examination."}
+     ]},
+    {"says": "Compare and contrast quality control practices used in medical settings to support health and safety policies that prevent workplace illness and injury.", "score": 55, "skills": ["Ensure patient safety within the clinical setting", "Dispose of biohazardous materials as dictated by OSHA (for example, sharps containers, red bags)", "Ensure proper functioning of EKG equipment", "Participate in safety evaluations and report safety concerns"], "why": "Covers safety evaluations, biohazards and keeping equipment in order; comparing quality control practices is left out.",
+     "asked_by": [
+      {"college": "Cerro Coso Community College", "code": "HCRS C136", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Compare and contrast quality control practices used in medical settings to support health and safety policies that prevent workplace illness and injury."},
+      {"college": "Shasta College", "code": "ALH 103", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Define regulatory guidelines for safety and quality in the medical laboratory."}
+     ]},
+    {"says": "Students will be able to calculate and record the patient's parity code, estimated due date (EDD), and all components of a prenatal laboratory work-up", "score": 15, "skills": ["Assist provider with specialty examinations"], "why": "Covers assisting with specialty examinations; due dates, parity and the prenatal work-up are not named.",
+     "asked_by": [
+      {"college": "Merritt College", "code": "MEDAS 102A", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Students will be able to calculate and record the patient's parity code, estimated due date (EDD), and all components of a prenatal laboratory work-up"},
+      {"college": "Shasta College", "code": "ALH 103", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Describe the obstetrical patient during stages of pregnancy."}
+     ]},
+    {"says": "Recognize various therapeutic modalities and the medical assistant's scope of practice.", "score": 0, "skills": [], "why": "Therapeutic modalities and scope of practice are not among the tasks NHA lists.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "ALH 103", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Recognize various therapeutic modalities and the medical assistant's scope of practice."},
+      {"college": "Merritt College", "code": "MEDAS 102A", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Apply physical agents to promote tissue healing."}
+     ]},
+    {"says": "Explain and evaluate the legal responsibilities and ethical principles guiding the practice of medical assistants, including confidentiality, professional boundaries, and scope of practice.", "score": 80, "skills": ["Comply with legal and regulatory requirements", "Adhere to professional codes of ethics", "Protect patient privacy and confidentiality, including medical records"], "why": "Covers legal requirements, ethics and confidentiality; professional boundaries and scope of practice are not named.",
+     "asked_by": [
+      {"college": "Cerro Coso Community College", "code": "HCRS C136", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Explain and evaluate the legal responsibilities and ethical principles guiding the practice of medical assistants, including confidentiality, professional boundaries, and scope of practice."}
+     ]},
+    {"says": "Describe sterile techniques related to minor office surgical procedures.", "score": 100, "skills": ["Assist with surgical interventions (for example, sebaceous cyst removal, toe nail removal, colposcopy, cryosurgery)", "Perform sterilization of medical equipment", "Perform appropriate aseptic techniques for various clinical situations"], "why": "Covers sterile equipment and aseptic technique in minor surgery.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "ALH 103", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Describe sterile techniques related to minor office surgical procedures."}
+     ]}
+   ]}
+ ]
+}

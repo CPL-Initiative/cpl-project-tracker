@@ -1,0 +1,237 @@
+{
+ "credential": "Certified Phlebotomy Technician (CPT)",
+ "issuer": "National Healthcareer Association (NHA)",
+ "k": "ce-f76db693-dc29-4614-8430-72ed6016d1bf",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "national healthcareer association nha|certified phlebotomy technician cpt", "commit": "367621fc2f82200cd0d1d9605844ac875a3aa104", "url": "https://credentialengineregistry.org/resources/ce-a5863fc4-f847-4aea-a9c5-d3a09cf14d68"},
+ "skills": [
+  ["Adhere to regulations regarding workplace safety (e.g., Occupational Safety and Health Administration, National Institute for Occupational Safety and Health).", ""],
+  ["Adhere to regulations regarding operational standards (e.g., The Joint Commission, Clinical and Laboratory Standards Institute, Center for Disease Control).", ""],
+  ["Adhere to HIPAA regulations regarding protected health information.", ""],
+  ["Adhere to scope of practice and comply with ethical standards applicable to the practice of phlebotomy.", ""],
+  ["Perform quality control for laboratory equipment (e.g., maintain logs for equipment inspection, reporting and troubleshooting equipment issues).", ""],
+  ["Perform quality control (e.g., machine calibration, test controls, storage controls) for CLIA-waived tests.", ""],
+  ["Identify and dispose of sharps and biohazards according to Bloodborne Pathogens Standard.", ""],
+  ["Follow exposure control plans in the event of occupational exposure.", ""],
+  ["Follow transmission based precautions (e.g., airborne, droplet, contact).", ""],
+  ["Follow standard precautions regarding personal protective equipment (e.g., gloves, gowns, masks, shoe covers, respirators).", ""],
+  ["Use aseptic and infection control techniques throughout the phlebotomy process.", ""],
+  ["Follow hand hygiene guidelines to prevent the spread of infections.", ""],
+  ["Initiate first aid and CPR when necessary (e.g., check for DNR bands).", ""],
+  ["Comply with documentation and reporting requirements.", ""],
+  ["Introduce yourself to the patient and provide information, such as name, title, and department.", ""],
+  ["Positively identify the patient based on specific identifiers while following HIPAA guidelines.", ""],
+  ["Receive implied, informed, or expressed consent from the patient.", ""],
+  ["Review and clarify the requisition form.", ""],
+  ["Verify patient compliance with testing requirements (e.g., fasting, medication, basal state) and proceed accordingly.", ""],
+  ["Interview patients to identify special considerations that may impact collections (e.g., allergies, medications, recent surgeries, history of fainting) and proceed accordingly.", ""],
+  ["Explain the phlebotomy procedure to be performed to the patient.", ""],
+  ["Position the patient to maximize comfort and safety, and optimize specimen collection.", ""],
+  ["Determine site for specimen collection, based on the Clinical and Laboratory Standards Institute standards, to minimize patient risk and optimize outcome.", ""],
+  ["Instruct patients on collection of non-blood specimens (e.g., stool, urine, semen, sputum).", ""],
+  ["Select and assemble equipment (e.g., evacuated tube system, syringe, winged collection set) needed for blood collection(s).", ""],
+  ["Verify quality of equipment (e.g., sterility, expiration date, manufacturer’s defects).", ""],
+  ["Follow standard tourniquet application and removal procedures.", ""],
+  ["Select final site through observation and palpation, for specimen collection.", ""],
+  ["Apply antiseptic agent to blood collection site.", ""],
+  ["Anchor below venipuncture site.", ""],
+  ["Insert venipuncture device.", ""],
+  ["Follow order of draw when performing venipuncture.", ""],
+  ["Ensure patient safety throughout the collection by identifying problematic patient signs and symptoms (e.g., syncope, diaphoresis, nausea, seizure).", ""],
+  ["Recognize and respond to potential complications resulting from procedure (e.g., lack of blood flow, hematoma, petechiae, nerve pain).", ""],
+  ["Remove venipuncture device.", ""],
+  ["Invert evacuated tubes with additives according to procedural guidelines.", ""],
+  ["Perform dermal puncture for capillary collection based on patient age and condition.", ""],
+  ["Follow order of draw when performing capillary collection.", ""],
+  ["Label all specimens.", ""],
+  ["Perform post-procedural patient care.", ""],
+  ["Prepare peripheral blood smears.", ""],
+  ["Perform blood culture collections.", ""],
+  ["Assist other health care professionals with specimen collection.", ""],
+  ["Collect blood samples for inborn errors of metabolism (e.g., PKU, galactosemia).", ""],
+  ["Perform phlebotomy for blood donations.", ""],
+  ["Calculate volume requirements in patients who are at higher risk (e.g., pediatric, geriatric) to avoid causing iatrogenic anemia.", ""],
+  ["Perform non-blood specimen collection (e.g., throat cultures, nasal swab, wound cultures).", ""],
+  ["Prepare specimens (e.g., centrifuging, aliquoting, freezing or refrigeration) for testing or transport.", ""],
+  ["Maintain integrity of specimens based on handling requirements (e.g., temperature, light, time).", ""],
+  ["Adhere to chain of custody guidelines when required (e.g., forensic studies, blood alcohol, drug screen).", ""],
+  ["Coordinate communication between non-laboratory personnel for processing and collection.", ""],
+  ["Input and retrieve specimen data using available laboratory information system.", ""],
+  ["Recognize and report critical values for point of care testing.", ""],
+  ["Distribute laboratory results to ordering providers.", ""],
+  ["1. Safety and Compliance", ""],
+  ["2. Patient Preparation", ""],
+  ["3. Routine Blood Collections", ""],
+  ["4. Special Collections", ""],
+  ["5. Processing", ""]
+ ],
+ "courses": [
+  {
+   "id": "HTEC M1086",
+   "title": "Phlebotomy",
+   "fits": "The phlebotomy course more colleges teach than any other.",
+   "on_file": ["Bakersfield College", "Cabrillo College", "College of the Canyons", "Cuesta College", "Saddleback College", "Santa Ana College"],
+   "rows": [
+    {"says": "Perform venipuncture and capillary puncture techniques to obtain blood specimens from a patient by using the accepted phlebotomy methods.", "score": 100, "skills": ["Select and assemble equipment (e.g., evacuated tube system, syringe, winged collection set) needed for blood collection(s).", "Follow standard tourniquet application and removal procedures.", "Apply antiseptic agent to blood collection site.", "Insert venipuncture device.", "Remove venipuncture device.", "Perform dermal puncture for capillary collection based on patient age and condition."], "why": "Covers venipuncture and capillary puncture from equipment to post-puncture care.",
+     "asked_by": [
+      {"college": "College of the Canyons", "code": "MLT 50", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Perform venipuncture and capillary puncture techniques to obtain blood specimens from a patient by using the accepted phlebotomy methods.", "printed_code": "MLT-050"},
+      {"college": "Bakersfield College", "code": "MEDS B55", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "perform a successful venipuncture using a syringe or multi-tube system."},
+      {"college": "Cabrillo College", "code": "MA 130A", "kind": "outcome", "read": "kb/course_outcomes/cabrillo/read_38507187621_p3of3.json", "says": "Perform venipuncture."},
+      {"college": "Cabrillo College", "code": "MA 130A", "kind": "outcome", "read": "kb/course_outcomes/cabrillo/read_38507187621_p3of3.json", "says": "Perform capillary puncture."},
+      {"college": "Cuesta College", "code": "PHLB 109A", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Demonstrate sample collection using capillary method, evacuated tube system, syringe, and butterfly set."},
+      {"college": "Saddleback College", "code": "PHLB 240", "kind": "outcome", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Demonstrate venipuncture skills by selecting the appropriate equipment and materials depending on the size and location of the vein."},
+      {"college": "Santa Ana College", "code": "MA 30", "kind": "objective", "read": "kb/course_outcomes/sac/read_43666467090_p2of4.json", "says": "Demonstrate the mechanics and implementation of safe venipuncture and capillary puncture for purposes of gathering blood specimens.", "printed_code": "MA 030"}
+     ]},
+    {"says": "Demonstrate venipuncture skills by selecting the appropriate equipment and materials depending on the size and location of the vein.", "score": 100, "skills": ["Determine site for specimen collection, based on the Clinical and Laboratory Standards Institute standards, to minimize patient risk and optimize outcome.", "Select and assemble equipment (e.g., evacuated tube system, syringe, winged collection set) needed for blood collection(s).", "Verify quality of equipment (e.g., sterility, expiration date, manufacturer’s defects).", "Select final site through observation and palpation, for specimen collection."], "why": "Covers choosing the site, the equipment and the final vein.",
+     "asked_by": [
+      {"college": "Saddleback College", "code": "PHLB 240", "kind": "outcome", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Demonstrate venipuncture skills by selecting the appropriate equipment and materials depending on the size and location of the vein."},
+      {"college": "Bakersfield College", "code": "MEDS B55", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "The student will be able to contrast proper blood collection equipment, differentiate types of tubes and organize proper order of draw when additives are required."},
+      {"college": "Cabrillo College", "code": "MA 130A", "kind": "outcome", "read": "kb/course_outcomes/cabrillo/read_38507187621_p3of3.json", "says": "Select appropriate venipuncture equipment."},
+      {"college": "College of the Canyons", "code": "MLT 50", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Compare and contrast the functions of various specimen collection devices and anticoagulant tube systems used in phlebotomy.", "printed_code": "MLT-050"},
+      {"college": "Cuesta College", "code": "PHLB 109A", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Demonstrate the appropriate selection and safe handling of capillary and venous blood collection equipment."},
+      {"college": "Santa Ana College", "code": "MA 30", "kind": "objective", "read": "kb/course_outcomes/sac/read_43666467090_p2of4.json", "says": "Apply knowledge of lab collection equipment, various types of additives used, special precautions necessary and substances that can interfere in clinical analysis of blood.", "printed_code": "MA 030"}
+     ]},
+    {"says": "Demonstrate accepted practices for infection control and safety.", "score": 100, "skills": ["Adhere to regulations regarding workplace safety (e.g., Occupational Safety and Health Administration, National Institute for Occupational Safety and Health).", "Identify and dispose of sharps and biohazards according to Bloodborne Pathogens Standard.", "Follow transmission based precautions (e.g., airborne, droplet, contact).", "Follow standard precautions regarding personal protective equipment (e.g., gloves, gowns, masks, shoe covers, respirators).", "Use aseptic and infection control techniques throughout the phlebotomy process.", "Follow hand hygiene guidelines to prevent the spread of infections."], "why": "Covers standard precautions, sharps, hand hygiene and workplace safety rules.",
+     "asked_by": [
+      {"college": "Saddleback College", "code": "PHLB 240", "kind": "outcome", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Demonstrate accepted practices for infection control and safety."},
+      {"college": "Bakersfield College", "code": "MEDS B55", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "The student will be able to distinguish basic infection control, standard precautions and needle safety."},
+      {"college": "Bakersfield College", "code": "MEDS B55", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "demonstrate proper disposal of sharps, needles and waste."},
+      {"college": "College of the Canyons", "code": "MLT 50", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Explain the components and functions of standard precautions and infection control programs.", "printed_code": "MLT-050"},
+      {"college": "Cuesta College", "code": "PHLB 109A", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Describe basic and advanced infection control principles as they apply to phlebotomy."},
+      {"college": "Santa Ana College", "code": "MA 30", "kind": "objective", "read": "kb/course_outcomes/sac/read_43666467090_p2of4.json", "says": "Implement universal precautions and identify methods of requisitioning, specimen transport and specimen processing.", "printed_code": "MA 030"}
+     ]},
+    {"says": "Demonstrate appropriate methods for collection and maintenance of laboratory specimens.", "score": 100, "skills": ["Invert evacuated tubes with additives according to procedural guidelines.", "Perform non-blood specimen collection (e.g., throat cultures, nasal swab, wound cultures).", "Prepare specimens (e.g., centrifuging, aliquoting, freezing or refrigeration) for testing or transport.", "Maintain integrity of specimens based on handling requirements (e.g., temperature, light, time)."], "why": "Covers blood and other specimens, and how each is handled, stored and prepared.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "PHLB 109A", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Demonstrate appropriate methods for collection and maintenance of laboratory specimens."},
+      {"college": "Bakersfield College", "code": "MEDS B55", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "The student will be able to differentiate pre-analytic sources of error in specimen collection, transport, and processing."},
+      {"college": "College of the Canyons", "code": "MLT 50", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lecture: Explain the proper procedures for obtaining and submitting blood samples.", "printed_code": "MLT-050"},
+      {"college": "Saddleback College", "code": "PHLB 240", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Describe the processes associated with test requisitioning, specimen transport, and specimen processing."},
+      {"college": "Santa Ana College", "code": "MA 30", "kind": "objective", "read": "kb/course_outcomes/sac/read_43666467090_p2of4.json", "says": "Implement universal precautions and identify methods of requisitioning, specimen transport and specimen processing.", "printed_code": "MA 030"}
+     ]},
+    {"says": "Describe phlebotomist's role in protecting patient privacy and confidentiality in the workplace to abide by federal, state, and institutional regulations.", "score": 90, "skills": ["Adhere to HIPAA regulations regarding protected health information.", "Adhere to scope of practice and comply with ethical standards applicable to the practice of phlebotomy.", "Positively identify the patient based on specific identifiers while following HIPAA guidelines."], "why": "Covers HIPAA, scope of practice and ethics; state rules are not named.",
+     "asked_by": [
+      {"college": "Saddleback College", "code": "PHLB 240", "kind": "outcome", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Describe phlebotomist's role in protecting patient privacy and confidentiality in the workplace to abide by federal, state, and institutional regulations."},
+      {"college": "Bakersfield College", "code": "MEDS B55", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "The student will be able to distinguish legal issues related to blood collection."},
+      {"college": "College of the Canyons", "code": "MLT 50", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Describe ethics as related to phlebotomy in maintaining patient confidentiality at all times.", "printed_code": "MLT-050"},
+      {"college": "Cuesta College", "code": "PHLB 109A", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Apply safe and ethical guidelines when performing phlebotomy procedures."},
+      {"college": "Santa Ana College", "code": "MA 30", "kind": "objective", "read": "kb/course_outcomes/sac/read_43666467090_p2of4.json", "says": "Focus on professional attributes for the phlebotomist, effective communication strategies, patient identification, Health Information Portability and Accountability Act considerations and safety in the work setting.", "printed_code": "MA 030"}
+     ]},
+    {"says": "Demonstrate patient identification and specimen labeling procedures at 100% accuracy.", "score": 100, "skills": ["Positively identify the patient based on specific identifiers while following HIPAA guidelines.", "Review and clarify the requisition form.", "Label all specimens."], "why": "Covers identifying the patient, checking the requisition and labeling every specimen.",
+     "asked_by": [
+      {"college": "College of the Canyons", "code": "MLT 50", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Demonstrate patient identification and specimen labeling procedures at 100% accuracy.", "printed_code": "MLT-050"},
+      {"college": "Bakersfield College", "code": "MEDS B55", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "interpret the steps to properly identify the patient and specimens."},
+      {"college": "Saddleback College", "code": "PHLB 240", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Outline the standard operating procedures to collect blood specimens, including patient identification, using appropriate equipment, preparation of the puncture site, and prevention of phlebotomy complications."},
+      {"college": "Santa Ana College", "code": "MA 30", "kind": "objective", "read": "kb/course_outcomes/sac/read_43666467090_p2of4.json", "says": "Focus on professional attributes for the phlebotomist, effective communication strategies, patient identification, Health Information Portability and Accountability Act considerations and safety in the work setting.", "printed_code": "MA 030"}
+     ]},
+    {"says": "Describe factors and appropriate responses to complications that may arise during blood collection.", "score": 100, "skills": ["Ensure patient safety throughout the collection by identifying problematic patient signs and symptoms (e.g., syncope, diaphoresis, nausea, seizure).", "Recognize and respond to potential complications resulting from procedure (e.g., lack of blood flow, hematoma, petechiae, nerve pain)."], "why": "Covers recognizing and responding to complications, such as fainting, hematoma and nerve pain.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "PHLB 109A", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Describe factors and appropriate responses to complications that may arise during blood collection."},
+      {"college": "Bakersfield College", "code": "MEDS B55", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "The student will be able to critique the risk factors and appropriate responses to complications that may arise from phlebotomy."},
+      {"college": "College of the Canyons", "code": "MLT 50", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Explain various risk factors that can introduce complications in phlebotomy procedures that include: anticoagulation therapy, treatment modalities, and advanced disease processes.", "printed_code": "MLT-050"},
+      {"college": "Saddleback College", "code": "PHLB 240", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Outline the standard operating procedures to collect blood specimens, including patient identification, using appropriate equipment, preparation of the puncture site, and prevention of phlebotomy complications."}
+     ]},
+    {"says": "correlate basic anatomy and physiology of the circulatory system.", "score": 20, "skills": ["Determine site for specimen collection, based on the Clinical and Laboratory Standards Institute standards, to minimize patient risk and optimize outcome.", "Select final site through observation and palpation, for specimen collection."], "why": "Covers finding a vein by sight and touch; how the circulatory system works is not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "MEDS B55", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "correlate basic anatomy and physiology of the circulatory system."},
+      {"college": "College of the Canyons", "code": "MLT 50", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Describe the structure and functions of the normal and diseased blood vessels by using the appropriate medical terminology relevant to phlebotomy.", "printed_code": "MLT-050"},
+      {"college": "Cuesta College", "code": "PHLB 109A", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Articulate basic and advanced anatomy as it relates to phlebotomy."},
+      {"college": "Saddleback College", "code": "PHLB 240", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Demonstrate basic understanding of the anatomy and physiology of body systems and anatomic terminology in order to relate major areas of the clinical laboratory to the general pathologic conditions associated with body systems."}
+     ]},
+    {"says": "Demonstrate use of appropriate verbal and non-verbal communication in the workplace, promoting respect for diversity, age-specific or psycho-social considerations involved in the performance of phlebotomy procedures.", "score": 60, "skills": ["Introduce yourself to the patient and provide information, such as name, title, and department.", "Receive implied, informed, or expressed consent from the patient.", "Interview patients to identify special considerations that may impact collections (e.g., allergies, medications, recent surgeries, history of fainting) and proceed accordingly.", "Explain the phlebotomy procedure to be performed to the patient."], "why": "Covers greeting, interviewing and informing the patient; respect for diversity and psychosocial needs is not named.",
+     "asked_by": [
+      {"college": "Saddleback College", "code": "PHLB 240", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Demonstrate use of appropriate verbal and non-verbal communication in the workplace, promoting respect for diversity, age-specific or psycho-social considerations involved in the performance of phlebotomy procedures."},
+      {"college": "Bakersfield College", "code": "MEDS B55", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "The student will be able to implement basic concepts of Interprofessional communication and professional behavior in the healthcare setting."},
+      {"college": "College of the Canyons", "code": "MLT 50", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Discuss the various communication skill sets required to communicate with patients of varied ages, patient’s family, colleagues, and other members of the healthcare team.", "printed_code": "MLT-050"},
+      {"college": "Santa Ana College", "code": "MA 30", "kind": "objective", "read": "kb/course_outcomes/sac/read_43666467090_p2of4.json", "says": "Focus on professional attributes for the phlebotomist, effective communication strategies, patient identification, Health Information Portability and Accountability Act considerations and safety in the work setting.", "printed_code": "MA 030"}
+     ]},
+    {"says": "Compare and contrast quality assurance and quality control in phlebotomy.", "score": 65, "skills": ["Adhere to regulations regarding operational standards (e.g., The Joint Commission, Clinical and Laboratory Standards Institute, Center for Disease Control).", "Perform quality control for laboratory equipment (e.g., maintain logs for equipment inspection, reporting and troubleshooting equipment issues).", "Perform quality control (e.g., machine calibration, test controls, storage controls) for CLIA-waived tests."], "why": "Covers performing quality control; comparing it with quality assurance is left out.",
+     "asked_by": [
+      {"college": "Saddleback College", "code": "PHLB 240", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p1of2.json", "says": "Compare and contrast quality assurance and quality control in phlebotomy."},
+      {"college": "Bakersfield College", "code": "MEDS B55", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "The student will be able to compare the quality assurance methods for accurate and reliable laboratory test results."},
+      {"college": "College of the Canyons", "code": "MLT 50", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Discuss the importance of documentation and troubleshooting procedures as components of quality assurance policies in phlebotomy.", "printed_code": "MLT-050"}
+     ]}
+   ]},
+  {
+   "id": "HTEC M1097",
+   "title": "Phlebotomy for Medical Laboratory Assistants and Technicians",
+   "fits": "The phlebotomy course for medical laboratory assistants and technicians.",
+   "on_file": ["Mt. San Jacinto College"],
+   "rows": [
+    {"says": "Students will select and utilize appropriate clinical supplies to successfully perform venipuncture and capillary puncture.", "score": 100, "skills": ["Select and assemble equipment (e.g., evacuated tube system, syringe, winged collection set) needed for blood collection(s).", "Verify quality of equipment (e.g., sterility, expiration date, manufacturer’s defects).", "Insert venipuncture device.", "Perform dermal puncture for capillary collection based on patient age and condition."], "why": "Covers choosing and checking supplies, venipuncture and capillary puncture.",
+     "asked_by": [
+      {"college": "Mt. San Jacinto College", "code": "MLT 701", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "Students will select and utilize appropriate clinical supplies to successfully perform venipuncture and capillary puncture."}
+     ]},
+    {"says": "Students will apply clinical knowledge in collecting, storing, aliquoting and distributing blood samples to various clinical laboratory departments.", "score": 100, "skills": ["Prepare specimens (e.g., centrifuging, aliquoting, freezing or refrigeration) for testing or transport.", "Maintain integrity of specimens based on handling requirements (e.g., temperature, light, time).", "Coordinate communication between non-laboratory personnel for processing and collection."], "why": "Covers preparing, storing and moving specimens, and coordinating with other departments.",
+     "asked_by": [
+      {"college": "Mt. San Jacinto College", "code": "MLT 701", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "Students will apply clinical knowledge in collecting, storing, aliquoting and distributing blood samples to various clinical laboratory departments."}
+     ]},
+    {"says": "Students will adhere to laboratory safety skills in handling and processing blood samples and other body fluids.", "score": 100, "skills": ["Adhere to regulations regarding workplace safety (e.g., Occupational Safety and Health Administration, National Institute for Occupational Safety and Health).", "Identify and dispose of sharps and biohazards according to Bloodborne Pathogens Standard.", "Follow exposure control plans in the event of occupational exposure.", "Follow standard precautions regarding personal protective equipment (e.g., gloves, gowns, masks, shoe covers, respirators)."], "why": "Covers workplace safety rules, sharps, exposure and protective equipment.",
+     "asked_by": [
+      {"college": "Mt. San Jacinto College", "code": "MLT 701", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "Students will adhere to laboratory safety skills in handling and processing blood samples and other body fluids."}
+     ]},
+    {"says": "Students will adhere to HIPAA confidentiality and accuracy of patient information.", "score": 100, "skills": ["Adhere to HIPAA regulations regarding protected health information.", "Positively identify the patient based on specific identifiers while following HIPAA guidelines."], "why": "Covers HIPAA and identifying the patient correctly.",
+     "asked_by": [
+      {"college": "Mt. San Jacinto College", "code": "MLT 701", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "Students will adhere to HIPAA confidentiality and accuracy of patient information."}
+     ]},
+    {"says": "Follow clinical laboratory instructions completely.", "score": 90, "skills": ["Adhere to regulations regarding operational standards (e.g., The Joint Commission, Clinical and Laboratory Standards Institute, Center for Disease Control).", "Review and clarify the requisition form."], "why": "Covers laboratory standards and the requisition form; following every instruction of one laboratory is left out.",
+     "asked_by": [
+      {"college": "Mt. San Jacinto College", "code": "MLT 701", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "Follow clinical laboratory instructions completely."}
+     ]},
+    {"says": "Students will utilize appropriate medical terminology in communicating with patients and medical staff.", "score": 40, "skills": ["Explain the phlebotomy procedure to be performed to the patient.", "Coordinate communication between non-laboratory personnel for processing and collection."], "why": "Covers explaining the draw and coordinating with staff; medical terminology is not named.",
+     "asked_by": [
+      {"college": "Mt. San Jacinto College", "code": "MLT 701", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "Students will utilize appropriate medical terminology in communicating with patients and medical staff."}
+     ]},
+    {"says": "Engage in inclusive, respectful conversation with others.", "score": 30, "skills": ["Introduce yourself to the patient and provide information, such as name, title, and department.", "Explain the phlebotomy procedure to be performed to the patient."], "why": "Covers greeting the patient and explaining the draw; inclusive conversation is not named.",
+     "asked_by": [
+      {"college": "Mt. San Jacinto College", "code": "MLT 701", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "Engage in inclusive, respectful conversation with others."}
+     ]}
+   ]},
+  {
+   "id": "HTEC M1009",
+   "title": "Advanced Phlebotomy",
+   "fits": "The second phlebotomy course, with difficult draws and complications.",
+   "on_file": ["Cabrillo College", "East Los Angeles College", "Folsom Lake College"],
+   "rows": [
+    {"says": "Recognize and address pre-analytical errors in venipuncture.", "score": 80, "skills": ["Verify patient compliance with testing requirements (e.g., fasting, medication, basal state) and proceed accordingly.", "Verify quality of equipment (e.g., sterility, expiration date, manufacturer’s defects).", "Follow order of draw when performing venipuncture.", "Invert evacuated tubes with additives according to procedural guidelines.", "Maintain integrity of specimens based on handling requirements (e.g., temperature, light, time)."], "why": "Covers the steps that prevent these errors, from fasting checks to order of draw; naming the errors is left out.",
+     "asked_by": [
+      {"college": "Cabrillo College", "code": "MA 130B", "kind": "outcome", "read": "kb/course_outcomes/cabrillo/read_38507187621_p2of3.json", "says": "Recognize and address pre-analytical errors in venipuncture."},
+      {"college": "East Los Angeles College", "code": "HLTHOCC 68", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p2of9.json", "says": "Discuss what might happen to a sample that is not properly handled and processed. State the acceptable time between specimen collection and separation of cells from plasma or serum List three analyses that are light sensitive and explain how to protect them Describe the safety equipment that must be used then processing samples. Explain why samples must be allowed to clot fully before processing. Identify at least five reasons for specimen rejection and how to correct it.", "printed_code": "HLTHOCC 068"},
+      {"college": "Folsom Lake College", "code": "MEDTEC 311", "kind": "outcome", "read": "kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json", "says": "list the pre-analytical sources of error in specimen collection, transport, processing and storage, and demonstrate correct procedures used to prevent such errors."}
+     ]},
+    {"says": "Describe equipment needed for arterial punctures.", "score": 0, "skills": [], "why": "Arterial punctures are not among the tasks NHA lists.",
+     "asked_by": [
+      {"college": "Cabrillo College", "code": "MA 130B", "kind": "outcome", "read": "kb/course_outcomes/cabrillo/read_38507187621_p2of3.json", "says": "Describe equipment needed for arterial punctures."},
+      {"college": "East Los Angeles College", "code": "HLTHOCC 68", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p2of9.json", "says": "Identify the information that must be verified for inpatient identification before the blood collection procedure. Explain how the identification of outpatients differs from that of inpatients. Describe patient preparation and positioning. Explain antiseptic preparation of the venipuncture and arterial blood gas collection site. Explain how to apply a tourniquet and the consequences of improper application for arterial and venous blood withdraws. Identify the veins that may be used for venipuncture, including advantages and disadvantages of each. Describe proper needle insertion and removal from a vein or artery. Identify the arteries that can be used for blood gas collection. Explain the principle and procedure for testing collateral circulation. Describe the steps in arterial blood gas collection. Describe capillary blood gas testing uses, limitations, and procedures. Identify the information that must be included on the label of each tube. Discuss complications that may occur with arterial puncture.", "printed_code": "HLTHOCC 068"}
+     ]},
+    {"says": "differentiate the various arm veins and the suitability of each for venipuncture.", "score": 60, "skills": ["Determine site for specimen collection, based on the Clinical and Laboratory Standards Institute standards, to minimize patient risk and optimize outcome.", "Select final site through observation and palpation, for specimen collection."], "why": "Covers choosing a site by sight and touch; telling the arm veins apart is not named.",
+     "asked_by": [
+      {"college": "Folsom Lake College", "code": "MEDTEC 311", "kind": "outcome", "read": "kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json", "says": "differentiate the various arm veins and the suitability of each for venipuncture."},
+      {"college": "East Los Angeles College", "code": "HLTHOCC 68", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p2of9.json", "says": "Identify at least four sites that must be avoided when collecting blood. Identify situations in which alcohol should not be used to clean the venipuncture site and state alternatives. Describe the potential problems associated with tourniquet application. Define syncope. Explain the steps to take when a patient experiences this condition during collection of blood. Describe the actions to be taken if a patient has seizures, nausea, or vomiting. Discuss reasons why blood may not enter a tube. Explain how to prevent or correct it. Explain what should be done in the following situations: An artery inadvertently punctured; no blood is collected on the first try; and prolonged bleeding from the puncture site. Discuss the causes of a hemolyzed sample. Describe long-term complications associated with venipuncture and assess how they can be avoided. State reasons for sample rejection by the laboratory.", "printed_code": "HLTHOCC 068"}
+     ]},
+    {"says": "describe the risk factors, list the complications, and evaluate the appropriate phlebotomist responses associated with venipuncture complications for a variety of patient age groups.", "score": 100, "skills": ["Interview patients to identify special considerations that may impact collections (e.g., allergies, medications, recent surgeries, history of fainting) and proceed accordingly.", "Ensure patient safety throughout the collection by identifying problematic patient signs and symptoms (e.g., syncope, diaphoresis, nausea, seizure).", "Recognize and respond to potential complications resulting from procedure (e.g., lack of blood flow, hematoma, petechiae, nerve pain).", "Calculate volume requirements in patients who are at higher risk (e.g., pediatric, geriatric) to avoid causing iatrogenic anemia."], "why": "Covers risks, complications and the response, with care for children and older patients.",
+     "asked_by": [
+      {"college": "Folsom Lake College", "code": "MEDTEC 311", "kind": "outcome", "read": "kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json", "says": "describe the risk factors, list the complications, and evaluate the appropriate phlebotomist responses associated with venipuncture complications for a variety of patient age groups."},
+      {"college": "East Los Angeles College", "code": "HLTHOCC 68", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p2of9.json", "says": "3 - Execute techniques to safely assist a syncope patient. Execute methods to safely assist in the prevention of patient hematoma. Execute appropriate disposal of sharps, needles and waste. Execute basic body mechanics. Execute recording observations in medical and laboratory records.", "printed_code": "HLTHOCC 068"}
+     ]},
+    {"says": "demonstrate at least 6 successful venipunctures on a variety of students using the 3 different methods and following appropriate safety and infection control procedures.", "score": 90, "skills": ["Follow standard precautions regarding personal protective equipment (e.g., gloves, gowns, masks, shoe covers, respirators).", "Use aseptic and infection control techniques throughout the phlebotomy process.", "Select and assemble equipment (e.g., evacuated tube system, syringe, winged collection set) needed for blood collection(s).", "Insert venipuncture device."], "why": "Covers draws by tube, syringe and winged set, with infection control; the number of draws is not named.",
+     "asked_by": [
+      {"college": "Folsom Lake College", "code": "MEDTEC 311", "kind": "outcome", "read": "kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json", "says": "demonstrate at least 6 successful venipunctures on a variety of students using the 3 different methods and following appropriate safety and infection control procedures."},
+      {"college": "East Los Angeles College", "code": "HLTHOCC 68", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p2of9.json", "says": "5 - Prepare and position patient for procedure. Execute proper venipuncture techniques on pediatric, geriatric and obese patients. Execute patient safety throughout procedure. Execute post-puncture care. Exhibit professional attitudes and behaviors that are necessary for phlebotomy technicians.", "printed_code": "HLTHOCC 068"}
+     ]},
+    {"says": "Distinguish between non-blood specimens and blood specimens, other than urine.", "score": 100, "skills": ["Instruct patients on collection of non-blood specimens (e.g., stool, urine, semen, sputum).", "Perform non-blood specimen collection (e.g., throat cultures, nasal swab, wound cultures)."], "why": "Covers collecting both blood and other specimens, such as throat, nasal and wound cultures.",
+     "asked_by": [
+      {"college": "Cabrillo College", "code": "MA 130B", "kind": "outcome", "read": "kb/course_outcomes/cabrillo/read_38507187621_p2of3.json", "says": "Distinguish between non-blood specimens and blood specimens, other than urine."}
+     ]},
+    {"says": "Assess various communication and behavioral techniques used by healthcare professionals while working in a clinical setting.", "score": 45, "skills": ["Introduce yourself to the patient and provide information, such as name, title, and department.", "Explain the phlebotomy procedure to be performed to the patient.", "Coordinate communication between non-laboratory personnel for processing and collection."], "why": "Covers introducing oneself and explaining the draw; weighing one technique against another is left out.",
+     "asked_by": [
+      {"college": "East Los Angeles College", "code": "HLTHOCC 68", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p2of9.json", "says": "Assess various communication and behavioral techniques used by healthcare professionals while working in a clinical setting.", "printed_code": "HLTHOCC 068"}
+     ]},
+    {"says": "Interpret possible legal implications observed in a clinical setting such as HIPAA guidelines, safety protocol, and quality assurance policies as they relate to specimen collection.", "score": 85, "skills": ["Adhere to regulations regarding workplace safety (e.g., Occupational Safety and Health Administration, National Institute for Occupational Safety and Health).", "Adhere to regulations regarding operational standards (e.g., The Joint Commission, Clinical and Laboratory Standards Institute, Center for Disease Control).", "Adhere to HIPAA regulations regarding protected health information.", "Perform quality control for laboratory equipment (e.g., maintain logs for equipment inspection, reporting and troubleshooting equipment issues)."], "why": "Covers HIPAA, safety rules and quality control; the legal consequences are not named.",
+     "asked_by": [
+      {"college": "East Los Angeles College", "code": "HLTHOCC 68", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p2of9.json", "says": "Interpret possible legal implications observed in a clinical setting such as HIPAA guidelines, safety protocol, and quality assurance policies as they relate to specimen collection.", "printed_code": "HLTHOCC 068"}
+     ]}
+   ]}
+ ]
+}

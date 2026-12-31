@@ -86,6 +86,8 @@ withhold kb/reference/deck_bridge_example.json
 withhold kb/reference/deck_pathway_example.json
 # The slide deck's target on record (S879): kb/_build_deck_numbers.py publishes its words, and the page reads the built file.
 withhold kb/reference/deck_targets.json
+# The issuers' skills as collected (S881): kb/_build_credential_skills_panel.py builds library/adopt/credential_skills.json from them, and the page reads the built file.
+withhold kb/reference/credential_skills_*.json
 withhold kb/reference/college_collection_paths
 withhold kb/program_outcomes_leads.json
 withhold kb/program_outcomes_places
@@ -97,6 +99,8 @@ withhold kb/reference/subject_filings_owed.json
 withhold kb/reference/remint_batch1_mids.json
 withhold kb/reference/project_note_history.json
 withhold kb/reference/cid_group_followers_read.json
+# COBI's reading of each credential worth a faculty review against the courses that fit (S881): kb/_build_review_matches.py builds library/adopt/review_matches.json from it, and the page reads the built file.
+withhold kb/reference/review_matches
 withhold kb/cdc_data_dictionary.json
 withhold kb/cdc_integrations.json
 withhold kb/cert_graduate_first.json

@@ -1,50 +1,127 @@
 #!/usr/bin/env python3
-"""Build library/adopt/credential_skills.json, the Credential Catalog side panel's skills section,
-from the Credentials team's sidebar dataset (credential_skills_sidebar.json, rebuilt 2026-12-15).
+"""Build library/adopt/credential_skills.json, the Credential Catalog side panel's skills section, from committed files.
 
-One entry per normalized issuer + credential name key. When the CPL-face and industry catalogs both
-hold the key, the entry with the better-sourced skills wins (can-do statements, then exam areas, then
-a framework link, then none), and the CPL-face row wins a tie. Only entries with issuer skill text or
-a framework link are written; a credential with no entry shows the plain "not found yet" line.
-Student counts, reference ids and check notes stay out of the public file.
+  kb/reference/credential_skills_base.json      round one: the Credentials team's sidebar dataset (rebuilt 2026-12-15), in
+                                                the built file's own shape. The dataset itself was never committed; this
+                                                base was read back out of the file it built (S881).
+  kb/reference/credential_skills_round_*.json   each collection round since, one file a round. A row is a credential: its
+                                                issuer and name as the Catalog prints them, its tier, the documents read,
+                                                and the lines, or the reason it has none.
+
+    python3 kb/_build_credential_skills_panel.py                 build from the base and the rounds
+    python3 kb/_build_credential_skills_panel.py --check         say whether the built file is current; write nothing
+    python3 kb/_build_credential_skills_panel.py SIDEBAR.json    take a new copy of the team's dataset as the base, then build
+
+One entry per normalized issuer + credential name key, the page's own key (skillsKey in library/adopt/adopt.js). Tiers: A = the
+issuer's can-do statements, B = the issuer's exam areas or topics, C = no issuer text, a framework link only, None = no entry.
+Only the issuer's own text is A or B: a third party's copy never is, whoever holds it. In the dataset, when the CPL-face and
+industry catalogs both hold a key, the better tier wins and the CPL-face row wins a tie. A round's row then takes the place of
+what stands when its tier is as good or better, and a later round that of an earlier one; a row with no lines never removes an
+entry. Student counts, reference ids, reasons and check notes stay out of the public file.
 """
-import json, sys, collections
-if len(sys.argv) < 2:
-    sys.exit("usage: python3 kb/_build_credential_skills_panel.py <credential_skills_sidebar.json> [library/adopt/credential_skills.json]")
-src = sys.argv[1]
-out = sys.argv[2] if len(sys.argv) > 2 else "library/adopt/credential_skills.json"
-S = json.load(open(src))["credentials"]
+import collections
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = "library/adopt/credential_skills.json"
+BASE = "kb/reference/credential_skills_base.json"
+ROUNDS = "kb/reference/credential_skills_round_*.json"
 ORDER = {"A": 0, "B": 1, "C": 2, "None": 3}
-groups = collections.defaultdict(list)
-for c in S:
-    groups[c["norm_issuer"] + "|" + c["norm_name"]].append(c)
-VERBATIM = "found word for word on the live source, 2026-12-15"
-entries = {}
-for key, rows in groups.items():
-    rows = sorted(rows, key=lambda c: (ORDER[c["tier"]], 0 if c["id"].startswith("cer|") else 1))
-    c = rows[0]
+FOUND = re.compile(r"found word for word on the live source, \d{4}-\d\d-\d\d")
+
+
+def norm(s):
+    """skillsKey's own folding: case, punctuation and the ® ™ © marks go, & reads as and, + and # stay."""
+    s = re.sub("[\u00ae\u2122\u00a9]", "", str(s or "").lower().replace("&", "and"))
+    return re.sub(r"[^a-z0-9+#]+", " ", s).strip()
+
+
+def key_of(row):
+    return row["norm_issuer"] + "|" + row["norm_name"] if "norm_name" in row else norm(row["issuer"]) + "|" + norm(row["name"])
+
+
+def entry(c):
+    """The public entry of one row, or None when it has no issuer line and no framework link."""
     if c["tier"] == "None":
-        continue
-    e = {"t": c["tier"]}
-    if c["skills"]:
+        return None
+    e, lines = {"t": c["tier"]}, c.get("skills") or []
+    if lines:
+        docs = c.get("documents") or []
         e["k"] = c["skills_kind"]
-        e["s"] = [[s["text"], s["level"], s["weight"] or ""] for s in c["skills"]]
-        e["u"] = c["skills"][0]["source_url"]
-        checks = collections.Counter(s.get("verbatim_check") for s in c["skills"])
-        e["v"] = "all" if checks.get(VERBATIM, 0) == len(c["skills"]) else ("unchecked" if any("403" in (k or "") for k in checks) else "some")
+        e["s"] = [[s["text"], s["level"], s.get("weight") or ""] for s in lines]
+        e["u"] = lines[0].get("source_url") or docs[lines[0].get("doc", 0)]["url"]
+        # v: "all" when every line was found word for word on the live source; "unchecked" when a refusal (HTTP 403) stopped the check
+        checks = [str(s.get("verbatim_check") or c.get("verbatim_check") or "") for s in lines]
+        e["v"] = "all" if all(FOUND.fullmatch(k) for k in checks) else ("unchecked" if any("403" in k for k in checks) else "some")
     fw = c.get("framework")
-    if c["tier"] == "C" and fw:
+    if c["tier"] == "C":
+        if not fw:
+            return None
         e["f"] = [fw["name"], fw["url"], "issuer" if "Published by" in (fw.get("note") or "") else "keyword"]
-    if c["tier"] == "C" and "f" not in e:
-        continue
-    entries[key] = e
-counts = collections.Counter(e["t"] for e in entries.values())
-doc = {
-    "schema": 1,
-    "_about": "Skills the issuer publishes, for the Credential Catalog's side panel (library/adopt/). Built by kb/_build_credential_skills_panel.py from the Credentials team's sidebar dataset (rebuilt 2026-12-15), keyed on normalized issuer + credential name. t: A = the issuer's can-do statements, B = the issuer's exam areas or topics, C = no issuer text, a framework link only. s: [text, statement or domain, weight]. v: whether every line was found word for word on the issuer's page.",
-    "source_built": "2026-12-15",
-    "counts": dict(counts),
-    "skills": dict(sorted(entries.items())),
-}
-json.dump(doc, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
-print(len(entries), dict(counts))
+    return e
+
+
+def dataset(rows):
+    """Round one's rule: of a key's rows, the best tier, and the CPL-face row on a tie."""
+    groups = collections.defaultdict(list)
+    for c in rows:
+        groups[key_of(c)].append(c)
+    best = {k: sorted(g, key=lambda c: (ORDER[c["tier"]], 0 if c["id"].startswith("cer|") else 1))[0] for k, g in groups.items()}
+    return {k: e for k, e in ((k, entry(c)) for k, c in best.items()) if e}
+
+
+def load(root, rel):
+    with open(os.path.join(root, rel), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def build(root=ROOT):
+    base = load(root, BASE)
+    entries, read = dict(base["skills"]), {}
+    rounds = [load(root, os.path.relpath(p, root)) for p in glob.glob(os.path.join(root, ROUNDS))]
+    for r in sorted(rounds, key=lambda r: (r["collected"], r["round"])):
+        read[r["round"]] = r["collected"]
+        for c in r["credentials"]:
+            e, k = entry(c), key_of(c)
+            if e and (k not in entries or ORDER[e["t"]] <= ORDER[entries[k]["t"]]):
+                entries[k] = e
+    return {
+        "schema": 1,
+        "_about": "Skills the issuer publishes, for the Credential Catalog's side panel (library/adopt/). Built by kb/_build_credential_skills_panel.py from the Credentials team's sidebar dataset (rebuilt 2026-12-15) and the rounds collected since (rounds: each round's name and day), keyed on normalized issuer + credential name. t: A = the issuer's can-do statements, B = the issuer's exam areas or topics, C = no issuer text, a framework link only. s: [text, statement or domain, weight]. v: whether every line was found word for word on the issuer's page.",
+        "source_built": base["source_built"],
+        "rounds": read,
+        "counts": {t: sum(e["t"] == t for e in entries.values()) for t in "ABC"},
+        "skills": dict(sorted(entries.items())),
+    }
+
+
+def write_base(root, skills, built):
+    """One entry a line, so a change to the base reads as the entries that changed."""
+    about = "Round one of the issuers' skills: the Credentials team's sidebar dataset, one entry a credential, in the shape of library/adopt/credential_skills.json. Read by kb/_build_credential_skills_panel.py; later rounds are kb/reference/credential_skills_round_*.json."
+    rows = ",\n".join(json.dumps(k, ensure_ascii=False) + ":" + json.dumps(skills[k], ensure_ascii=False, separators=(",", ":")) for k in sorted(skills))
+    with open(os.path.join(root, BASE), "w", encoding="utf-8") as f:
+        f.write('{"schema":1,\n"_about":%s,\n"source_built":%s,\n"skills":{\n%s\n}}\n' % (json.dumps(about), json.dumps(built), rows))
+
+
+def main(argv):
+    if argv and not argv[0].startswith("--"):
+        d = load(ROOT, os.path.abspath(argv[0]))
+        write_base(ROOT, dataset(d["credentials"]), str(d.get("built") or d.get("generated") or "2026-12-15")[:10])
+    doc = build()
+    text, out = json.dumps(doc, ensure_ascii=False, separators=(",", ":")), os.path.join(ROOT, OUT)
+    print(len(doc["skills"]), doc["counts"], doc["rounds"])
+    if "--check" in argv:
+        with open(out, encoding="utf-8") as f:
+            if f.read() != text:
+                sys.exit(OUT + " is not what the base and the rounds build: run python3 kb/_build_credential_skills_panel.py")
+        return
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
