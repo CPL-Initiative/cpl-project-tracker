@@ -83,7 +83,7 @@
   },
   {
    "name": "An adult school: Chino Valley Adult School",
-   "at": "#cpl-pathways/school/Chino Valley Adult School",
+   "at": "#cpl-pathways/schools/Chino Valley Adult School",
    "must": [
     "Chino Valley Adult School"
    ],
@@ -128,8 +128,7 @@
    ],
    "never": [
     "did not load"
-   ],
-   "quiet": true
+   ]
   },
   {
    "name": "Program Requirements",
