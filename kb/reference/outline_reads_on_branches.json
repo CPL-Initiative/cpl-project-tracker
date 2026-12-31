@@ -39,6 +39,15 @@
    "slugs": "cabrillo"
   },
   {
+   "path": "kb/course_outcomes/elumen_gocolumbia/read_53005499503_p1of1.json",
+   "at": "2026-12-31T19:29:34Z",
+   "wanted": 520,
+   "slice": 519,
+   "trial": false,
+   "branch": "claude/objectives-push-s881",
+   "slugs": "columbia"
+  },
+  {
    "path": "kb/course_outcomes/elumen_trial_gocolumbia_53002974932/read.json",
    "at": "2026-12-31T17:01:02Z",
    "wanted": 4,
@@ -90,6 +99,15 @@
    "slice": null,
    "trial": false,
    "branch": "claude/read-fresno-s881",
+   "slugs": "diablo_valley"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_trial_dvc_53007416852/read.json",
+   "at": "2026-12-31T19:33:05Z",
+   "wanted": 25,
+   "slice": null,
+   "trial": false,
+   "branch": "claude/objectives-push-s881",
    "slugs": "diablo_valley"
   },
   {
@@ -126,6 +144,15 @@
    "slice": 230,
    "trial": false,
    "branch": "claude/read-fresno-s881",
+   "slugs": "fresno_city"
+  },
+  {
+   "path": "kb/course_outcomes/fresno/read_53009817409_p1of1.json",
+   "at": "2026-12-31T17:56:00Z",
+   "wanted": 230,
+   "slice": 230,
+   "trial": false,
+   "branch": "claude/slo-fresno_city-s881",
    "slugs": "fresno_city"
   },
   {
@@ -225,6 +252,15 @@
    "slice": null,
    "trial": false,
    "branch": "claude/read-fresno-s881",
+   "slugs": "los_medanos"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_trial_lmc_53026821409/read.json",
+   "at": "2026-12-31T19:42:14Z",
+   "wanted": 25,
+   "slice": null,
+   "trial": false,
+   "branch": "claude/objectives-push-s881",
    "slugs": "los_medanos"
   },
   {
