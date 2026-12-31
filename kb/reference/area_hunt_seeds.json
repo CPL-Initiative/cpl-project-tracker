@@ -7641,6 +7641,9 @@
     "n": 2641,
     "what": "course objective lists"
    },
+   "actions": [
+    "No source"
+   ],
    "leaves_when": "A reviewed migration with its undo file takes the lines out, no list is emptied, and a live count of objectives that say only Final examination reads 0."
   }
  ],

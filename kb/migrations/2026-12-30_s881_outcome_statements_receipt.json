@@ -64,6 +64,6 @@
     "ids_short": 0
    }
   },
-  "nightly_refresh": "not scheduled when this was written: the connector waits for a person's approval of the schedule file"
+  "nightly_refresh": "2026-12-30_s881_outcome_statements_schedule.sql applied through the connector on 2026-12-30: cron.job holds outcome-statements-nightly, 47 3 * * *, active (read live)"
  }
 }
