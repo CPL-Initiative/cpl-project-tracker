@@ -168,7 +168,33 @@
    "lists_gone_with_none_of_its_own_beneath": []
   }
  },
- "applied": null,
+ "applied": {
+  "pull_request": 6019,
+  "run": 53038084153,
+  "at": "2026-12-31T21:06Z",
+  "updated": 678,
+  "backup_table": "public.course_outcomes_backup_m20261231210617",
+  "live_select": {
+   "sql": "select count(*), count(*) filter (where c.course_code <> b.course_code), count(*) filter (where c.outcomes::text = b.outcomes::text and c.college = b.college), count(distinct c.college || c.course_code) from public.course_outcomes_backup_m20261231210617 b join public.course_outcomes c using (id);",
+   "at": "2026-12-31T21:09Z",
+   "rows": 678,
+   "on_their_new_course": 678,
+   "same_college_and_text": 678,
+   "courses": 356
+  },
+  "left_bare": {
+   "at": "2026-12-31T21:13Z",
+   "courses_left": 95,
+   "neither_kind": [
+    "Los Angeles Harbor College, JOURNAL 218-1",
+    "Los Angeles Valley College, KIN 305-1"
+   ],
+   "no_slos": [
+    "Los Angeles Southwest College, KIN 229-1"
+   ],
+   "note": "The pull request counted 33 courses with neither kind. It counted the outlines that left and not the ones that arrived in the same move: 31 of the 33 got their own. KIN 229-1 at Los Angeles Southwest College has its own outline, which prints objectives and no SLOs. The district library lists the later levels of the other two (JOURNAL 218-2 to 218-4, KIN 305-2 to 305-4) and not the first."
+  }
+ },
  "columns": [
   "id",
   "kind",
