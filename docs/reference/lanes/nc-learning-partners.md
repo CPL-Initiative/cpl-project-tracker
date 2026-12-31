@@ -98,7 +98,7 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 
 ## Next
 
-- **The Adult Ed page in harmony** ([#6006](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6006), open;
+- **LIVE: the Adult Ed page in harmony** (#6006; its blue masthead and *gives CPL*: [#6037](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6037);
   `r-pathways-first-then-catalog-and-adult-ed-in-harmony-sam-2026-12-31`): the search level with the filters, *Ask Sierra* on a line that
   also filters the list, *Resource Links*, *CPL* in place of a vague *credit*, and links to CPL Pathways: 65 of its 68 credentials, all 175
   adult schools and 83 of its 106 noncredit colleges have a page there. Sources and dates stand in one closed fold.
