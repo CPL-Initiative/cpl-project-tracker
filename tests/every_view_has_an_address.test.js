@@ -28,7 +28,7 @@ const TABS = [
   ["letters", ["comms.js"]], ["implementation-funding", ["cpl_funding.js"]], ["csm-workspace", ["csm_workspace.js"]],
   ["tmc-builder", ["tmc_builder.js"]], ["exhibit-adoption", ["statewide_interactive.js"]], ["cip-crosswalk", ["cip_crosswalk.js"]],
   ["memory", ["cpl_memory.js"]], ["raci", ["raci.js"]], ["map-users", ["map_users.js"]], ["sierra-training", ["sierra_training.js"]],
-  ["college-briefing", ["college_briefing.js"]], ["cpl-pathways", ["cpl_pathways.js", "cpl_pathways_front.js", "cpl_pathways_guide.js", "cpl_pathways_search.js", "cpl_pathways_college.js", "cpl_pathways_way.js", "cpl_pathways_certs.js", "cpl_pathways_course.js", "cpl_pathways_list.js", "cpl_pathways_sent.js", "cpl_pathways_taught.js", "cpl_pathways_credential.js", "cpl_pathways_school.js"]], ["cpl-news", ["cpl_news.js"]],
+  ["college-briefing", ["college_briefing.js"]], ["cpl-pathways", ["cpl_pathways.js", "cpl_pathways_front.js", "cpl_pathways_guide.js", "cpl_pathways_search.js", "cpl_pathways_requests.js", "cpl_pathways_college.js", "cpl_pathways_way.js", "cpl_pathways_certs.js", "cpl_pathways_course.js", "cpl_pathways_list.js", "cpl_pathways_sent.js", "cpl_pathways_taught.js", "cpl_pathways_credential.js", "cpl_pathways_school.js"]], ["cpl-news", ["cpl_news.js"]],
   ["nc-learning-partners", ["nc_learning_partners.js"]], ["gr-priorities", ["gr_priorities.js"]], ["commons", ["commons.js"]],
   ["map-data-quality", ["map_data_quality.js", "map_cleanup_views.js"]], ["admin", ["admin.js"]],
   ["activities-projects", ["dashboard_filters.js"]], ["contracts", ["contracts.js"]], ["map-queue", ["map_team_queue.js"]],
@@ -66,7 +66,7 @@ const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "coci-lookup
   });
   // (E) CPL Pathways (Sam, 2026-12-27): the bare address is its front page, #cpl-pathways/guide is Sierra's guide, and each
   // list of the whole state has its own. A search is /search/<words> and a college's page /college/<name>, each with its
-  // List at /programs. A credential's page is at /credential/<title>, with its college before it. The schools are at /schools, and one school's classes at /schools/<School>. A program's page is at its control number, and each stop of its pathway without a record of its own
+  // List at /programs. A credential's page is at /credential/<title>, with its college before it. The schools are at /schools, and one school's classes at /schools/<School>. The team's requests are at /requests. A program's page is at its control number, and each stop of its pathway without a record of its own
   // adds its word (/before, /apprenticeship, /bachelor, /career). A course of it is /course/<code>, Get credit /credit after
   // either, the list to take along /list, and, after a course, Request Adopt /adopt and what follows it /sent. The round
   // trips are in tests/cpl_pathways_address.test.js, _front, _guide, _search, _college, _way and _sent; the views write no

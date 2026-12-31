@@ -234,7 +234,8 @@
       F.el("div", "cplpf-say", [F.el("label", null, [V.sayText = document.createTextNode(""), V.say]), V.sayGo]), V.sayNote,
       F.el("p", "cplpf-quiet", ["Leave out personal details. ",
         F.word("Guided choices", function () { now.go({ view: "guide" }); }), " \u00a0 ",
-        F.word("Adult schools", function () { now.go({ college: "", site: "*" }); })])]);
+        F.word("Adult schools", function () { now.go({ college: "", site: "*" }); }),
+        V.team = F.el("span", null, [" \u00a0 ", F.word("Requests", function () { now.go({ college: "", asked: true }); })])])]);
     V.sierra.setAttribute("aria-labelledby", "cplpf-guided");
     V.sierra.addEventListener("submit", function (e) { e.preventDefault(); askHer(); });
     V.searches = F.el("p", "cplpf-try", ["Popular searches"].concat(SEARCHES.map(function (w) {
@@ -365,6 +366,7 @@
     var F = window.CPL_PATHWAYS_FRAME, view = F.say.view, f = figures(ctx.rows);
     if (!V) make();
     now = ctx;
+    V.team.hidden = !(window.CPL_PATHWAYS_REQUESTS && window.CPL_PATHWAYS_REQUESTS.open());   // the CPL team's own way in
     paintColleges(ctx);
     paintAsk(view);
     paintWays(ctx, f);

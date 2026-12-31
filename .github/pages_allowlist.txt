@@ -443,6 +443,7 @@ publish cpl_pathways_front.js
 publish cpl_pathways_guide.js
 publish cpl_pathways_list.js
 publish cpl_pathways_membership_data.js
+publish cpl_pathways_requests.js
 publish cpl_pathways_roep_data.js
 publish cpl_pathways_say.js
 publish cpl_pathways_school.js

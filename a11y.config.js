@@ -465,6 +465,29 @@ async function seedRoepRecord(page, theme, side) {
 }
 // The page draws its courses once its college's pathways and certifications have been asked for.
 async function cplpwDrawn(page, sel) { await page.waitForSelector("#cpl-pathways-root " + sel, { state: "visible", timeout: 60000 }); }
+/* Credit requests (cpl_pathways_requests.js), closed as anyone meets it, or opened by the team phrase on three sample
+   requests with a letter under one. The database is stood in for, so no phrase and no person's name is real. */
+async function seedRequests(page, theme, open) {
+  await page.evaluate(() => {
+    try { localStorage.removeItem("cpl_team_pass"); } catch (e) { /* storage blocked */ }
+    const row = (id, college, code, title, credentials, name, note) => ({ id, created_at: "2026-12-2" + id + "T20:00:00Z", program_label: "", course_code: code, course_title: title, credentials, adopter_college: college, contact_name: name, contact_email: "name@example.org", note });
+    const rows = [row(3, "Allan Hancock College", "AJ 162", "Ethical Hacking", "CompTIA SecurityX | CompTIA PenTest+", "First Person", "Two sections run in the spring."), row(2, "Chaffey College", "EMT 405", "Emergency Medical Technician", "Emergency Medical Technician", "Second Person", null), row(1, "Cerritos College", "WELD 100", "Welding Fundamentals", "OSHA 10", "", null)];
+    const real = window.fetch.bind(window), say = (x) => Promise.resolve(new Response(JSON.stringify(x), { status: 200, headers: { "Content-Type": "application/json" } }));
+    window.fetch = (u, i) => (/rpc\/team_pass_ok/.test(u) ? say(true) : /cpl_adoption_interest/.test(u) ? say(rows) : real(u, i));
+  });
+  await cplpwAt(page, "cpl-pathways/requests");
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, ".cplprq form");
+  await closeGreeting(page);
+  if (open) {
+    await page.evaluate(() => { const f = document.querySelector(".cplprq form"); f.querySelector("input").value = "seed"; f.requestSubmit(); });
+    await cplpwDrawn(page, ".cplprq tbody tr");
+    await page.waitForFunction(() => /MAP|Open/.test((document.querySelector('.cplprq [data-l="Status"]') || {}).textContent || ""), null, { timeout: 60000 });
+    await page.evaluate(() => document.querySelector('.cplprq [data-l="Letter"] button').click());
+    await cplpwDrawn(page, ".cplprq-letter textarea");
+  }
+  await page.waitForTimeout(400);
+}
 /* The parts of a program's page a press opens. what: "list", what a student has, with its first credential ticked;
    "bachelor" or "career", a stop of the Cerritos pathway with no record of its own; on an ordinary program, "course", the
    sidebar of a course with credit, or "bar", the college's credit page in the bottom bar. */
@@ -5560,6 +5583,30 @@ module.exports = {
     routes: [{ hash: CPLPW_SCHOOLS, name: "schools" }],
     widths: [320, 390, 768, 1440],
     seed: (page) => seedSchool(page, "light", CPLPW_SCHOOLS),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-requests-closed": {
+    file: "index.html",
+    title: "CPL Pathways: Credit requests, closed",
+    routes: [{ hash: "cpl-pathways/requests", name: "requests" }],
+    widths: [390, 1440],
+    seed: (page) => seedRequests(page, "light", false),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-requests": {
+    file: "index.html",
+    title: "CPL Pathways: Credit requests, open with a letter",
+    routes: [{ hash: "cpl-pathways/requests", name: "requests" }],
+    widths: [390, 1440],
+    seed: (page) => seedRequests(page, "light", true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-requests-dark": {
+    file: "index.html",
+    title: "CPL Pathways: Credit requests, open with a letter, dark",
+    routes: [{ hash: "cpl-pathways/requests", name: "requests" }],
+    widths: [390, 1440],
+    seed: (page) => seedRequests(page, "dark", true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-school": {
