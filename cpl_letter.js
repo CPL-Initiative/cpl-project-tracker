@@ -12,8 +12,9 @@
 //   words(r)        { subject, body }
 //     r.college       the college asked
 //     r.code, r.title its course; both may be empty
-//     r.credentials   [{ name, at: [colleges that give the credit today] }], at least one
-//     r.evidence      { url, compared, confidence (0 to 100, or null), draft (true where the page drafts the exhibit) }, or null
+//     r.credentials   [{ name, at: [colleges that give the credit today], here: the college's own courses with it }], at least one
+//     r.evidence      { url, compared, confidence (0 to 100, or null), draft (true where the page drafts the exhibit), adopt (true
+//                     where MAP holds one already, which the page offers instead) }, or null
 //     r.page          the course's page, said only where there is no evidence page
 //   node(r, contact)  the letter as a reader sees it. contact: { email }, email "" where none is on file; null, not read.
 // Opened by cpl_pathways_sent.js and library/adopt/evidence.js. Guarded by tests/cpl_letter.test.js.
@@ -26,7 +27,9 @@
   function unique(names) { return names.filter(function (n, i) { return n && names.indexOf(n) === i; }); }
 
   /* ── The words ── */
-  function already(r) {
+  function already(r) { return ours(r) + others(r); }
+  function ours(r) { var h = r.credentials; return h.length === 1 && h[0].here ? " " + r.college + " gives credit for it today in " + h[0].here + "." : ""; }
+  function others(r) {
     var held = r.credentials, at = held.map(function (c) { return unique(c.at || []).filter(function (n) { return n !== r.college; }); });
     if (held.length > 1) return at.every(function (a) { return a.length; }) ? " Each already earns credit at another California community college." : "";
     if (!at[0].length) return "";
@@ -36,7 +39,7 @@
     var e = r.evidence;
     if (!e) return r.page ? "The course, its pathway and the credit it could give are on this page.\n" + r.page : "";
     return "The page below " + (e.compared ? "compares the two, skill area by skill area" + (e.confidence == null ? "" : ", with an overall confidence of " + e.confidence + " out of 100") : "sets the two side by side") +
-      (e.draft ? (e.compared ? "," : "") + " and drafts the exhibit for the MAP platform" : "") + ".\n" + e.url;
+      (e.draft ? (e.compared ? "," : "") + (e.adopt ? " and links the exhibit the MAP platform already holds" : " and drafts the exhibit for the MAP platform") : "") + ".\n" + e.url;
   }
   function words(r) {
     var held = r.credentials, one = held.length === 1, course = r.code ? " for " + r.code + (r.title ? ", " + r.title + "," : "") : "";

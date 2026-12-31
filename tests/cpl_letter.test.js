@@ -33,6 +33,8 @@ const at = (...names) => ({ credentials: [{ name: "EMT", at: names }] });
   const say = (o) => paras({ evidence: Object.assign({}, EV, o) })[2].split("\n")[0];
   check("⭐ (a) no confidence is claimed where the page gives none", say({ confidence: null }) === "The page below compares the two, skill area by skill area, and drafts the exhibit for the MAP platform.", say({ confidence: null }));
   check("(a) a confidence of zero is still a confidence", /confidence of 0 out of 100/.test(say({ confidence: 0 })), say({ confidence: 0 }));
+  check("⭐ (a) where MAP holds an exhibit already, the page links it, and no draft is promised", say({ adopt: true }) === "The page below compares the two, skill area by skill area, with an overall confidence of 82 out of 100, and links the exhibit the MAP platform already holds.", say({ adopt: true }));
+  check("⭐ (a) a college that gives the credit in another course is told so first", / at Moreno Valley College\. Moreno Valley College gives credit for it today in EMS 50\. It already earns credit at Chaffey College\.$/.test(paras({ credentials: [{ name: "EMT", at: ["Moreno Valley College", "Chaffey College"], here: "EMS 50" }] })[1]), paras({ credentials: [{ name: "EMT", at: ["Chaffey College"], here: "EMS 50" }] })[1]);
   check("⭐ (a) a pair nobody compared stands side by side, and no comparison is claimed", say({ compared: false, confidence: null }) === "The page below sets the two side by side and drafts the exhibit for the MAP platform." &&
     say({ compared: false, confidence: null, draft: false }) === "The page below sets the two side by side.", say({ compared: false, confidence: null }));
   check("(a) a page that drafts no exhibit is not said to", !/exhibit/.test(say({ draft: false })), say({ draft: false }));
