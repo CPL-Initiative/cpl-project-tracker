@@ -21,6 +21,19 @@ A kind= load also names, by college, each row it holds back for a course the tab
 2026 held back the only SLOs on file for 400 courses at four colleges (San Diego City, Mesa and Miramar, Las Positas),
 and their receipts gave one count that did not tell them from rows already live.
 
+--kind missing posts, of both kinds, only the rows of a course the table holds no row of that kind for (S881; the lead,
+2026-12-31: objectives and SLOs next, first at the 18 colleges that hold SLOs and no objectives of their own). An
+outline read prints both kinds for every course, and a block posted today ranks as the current one, so an ordinary
+load would put a second SLO block over each one the college already holds. This one adds what is missing and leaves
+the rest: the log and the receipt name every course it skips, by kind, with the reason (left_rows), and the queue never
+offers them again.
+
+A statewide substitute (STAND_IN_FLAGS, kb/loaded_outranks_notes.py) is the Chancellor's Office's own text for a common
+course, filed where a college had none. It is never the college's row: it holds no load back, and the college's own
+block, a row of its own with its own source, is the newer one, so every page and count shows it from then on. The log
+and the receipt name each course whose substitute gives way (statewide_gives_way_rows). The substitute stays in the
+table beneath, so the undo line brings it back to the page (S881).
+
 Before it posts, the load reads the table for the read runs it carries and holds a re-parsed block: one whose
 college, course, kind, page and read run are live under another text that this load no longer files (S866n,
 2026-12-23). The receipt names each one with the live ids (reparsed_held_rows); replacing the old text is a guarded
@@ -34,6 +47,7 @@ read's block is posted and named with the row it now stands beside (beside_other
 Usage (runner): python3 kb/_course_outcomes_load.py --host rccd
                 python3 kb/_course_outcomes_load.py --host rccd --dry   (counts, no post)
                 python3 kb/_course_outcomes_load.py --host rccd --kind objective   (the objectives reread)
+                python3 kb/_course_outcomes_load.py --host elumen_cabrillo --kind missing   (what the college lacks)
 """
 from __future__ import annotations
 
@@ -53,6 +67,7 @@ from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, other
                                        settle_lists, slos_from_list_marks)
 from _outcome_read_order import _when, read_ranks  # noqa: E402
 from course_key import fold, raw_key  # noqa: E402
+from loaded_outranks_notes import STAND_IN_FLAGS, counts_toward_loaded  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "course_outcomes")
@@ -271,12 +286,13 @@ def shared_folder_problem(host: str, slugs: list[str]) -> str | None:
         return ("%s holds the reads of %s: name the college with slugs=" % (host, "; ".join(
             sorted(",".join(sorted(s)) for s in sets))))
     return None
-KINDS = ("all", "slo", "objective")
+ONE_KIND = ("slo", "objective")     # a load of one kind: a later load can post the rows it holds back
+KINDS = ("all",) + ONE_KIND + ("missing",)
 
 
 def only_kind(rows: list[dict], kind: str) -> tuple[list[dict], int]:
-    """The rows of one kind ("all" keeps every row), and how many were held back."""
-    if kind == "all":
+    """The rows of one kind ("all" and "missing" keep every row), and how many were held back."""
+    if kind not in ONE_KIND:
         return rows, 0
     kept = [r for r in rows if r["kind"] == kind]
     return kept, len(rows) - len(kept)
@@ -317,6 +333,64 @@ def never_posted(rows: list[dict], host: str, posted: set) -> list[dict]:
     return out
 
 
+def own_keys(live: dict[tuple, list[dict]]) -> set:
+    """The (college, course key, kind) of each course the table holds a row of the college's own for, from
+    live_courses(). A misfiled row and a statewide substitute are not one (kb/loaded_outranks_notes.py)."""
+    return {_posted_key(*k) for k, there in live.items() if any(counts_toward_loaded(x.get("flags")) for x in there)}
+
+
+def missing_only(rows: list[dict], host: str, held: set) -> tuple[list[dict], list[dict]]:
+    """(the rows a kind=missing load posts, the rows it leaves): posted are those of a course and kind not in held."""
+    lacks = {(x["college"], x["course_code"], x["kind"]) for x in never_posted(rows, host, held)}
+    post, left = [], []
+    for r in rows:
+        (post if (r["college"], r["course_code"], r["kind"]) in lacks else left).append(r)
+    return post, left
+
+
+WHY_LEFT = {"slo": "the college's own SLOs are on file and stay the current ones",
+            "objective": "the college's own objectives are on file and stay the current ones"}
+
+
+def left_rows(left: list[dict]) -> list[dict]:
+    """Every course a kind=missing load skips, by college and kind, with the reason: for the log and the receipt."""
+    codes: dict[tuple, set] = {}
+    for r in left:
+        codes.setdefault((r["college"], r["kind"]), set()).add(r["course_code"])
+    return [{"college": c, "kind": k, "why": WHY_LEFT[k], "courses": sorted(got)} for (c, k), got in sorted(codes.items())]
+
+
+def missing_lines(post: list[dict], left: list[dict], by: str) -> list[str]:
+    """What a kind=missing load says of its rows, every skipped course named; by: what was asked, the table or the
+    receipts."""
+    def n(rows):
+        return ", ".join("%d %s" % (sum(1 for r in rows if r["kind"] == k), k) for k in ONE_KIND)
+    return (["kind missing (%s): to post, %s row(s); skipped, %s row(s)" % (by, n(post), n(left))]
+            + ["  skipped, %s: %s, %d course(s): %s" % (g["why"], g["college"], len(g["courses"]), ", ".join(g["courses"]))
+               for g in left_rows(left)])
+
+
+def stand_ins_under(rows: list[dict], live: dict[tuple, list[dict]]) -> list[dict]:
+    """The courses whose statewide substitute gives way to a row this load posts, each with the substitute's live ids."""
+    under: dict[tuple, list] = {}
+    for k, there in live.items():
+        under.setdefault(_posted_key(*k), []).extend(x["id"] for x in there if set(x.get("flags") or ()) & set(STAND_IN_FLAGS))
+    out = {}
+    for r in rows:
+        ids = under.get(_posted_key(r["college"], r["course_code"], r["kind"]))
+        if ids:
+            out[(r["college"], r["course_code"], r["kind"])] = sorted(ids)
+    return [{"college": c, "course_code": code, "kind": kind, "live_ids": ids} for (c, code, kind), ids in sorted(out.items())]
+
+
+def stand_in_lines(under: list[dict]) -> list[str]:
+    """What a load says of the statewide substitutes its rows take the place of."""
+    if not under:
+        return []
+    return ["statewide substitutes that give way to the college's own (they stay in the table beneath): %d course(s): %s"
+            % (len(under), ", ".join(u["course_code"] for u in under))]
+
+
 def never_posted_lines(rows: list[dict], kind: str, by: str) -> list[str]:
     """What a kind= load says of the rows it holds back that no load has posted; by: what was asked, the table or the
     receipts."""
@@ -339,7 +413,7 @@ def held_back_never_posted(kind: str = "slo") -> list[dict]:
     posted, receipts = posted_on_receipts()
     out, seen = [], set()
     for d in receipts:
-        if d.get("kind") not in KINDS[1:] or d["kind"] == kind or not d.get("held_back"):
+        if d.get("kind") not in ONE_KIND or d["kind"] == kind or not d.get("held_back"):
             continue
         host = d.get("host") or ""
         paths = [os.path.join(OUT_DIR, host, os.path.basename(str(p))) for p in d.get("reads") or []]
@@ -1120,13 +1194,13 @@ def reparsed_split(rows: list[dict], live: dict[tuple, dict[str, int]]) -> tuple
     return post, held
 
 
-OTHER_SELECT = ("course_outcomes?select=id,college,course_code,kind,source_url,fingerprint,read_run,loaded_at"
+OTHER_SELECT = ("course_outcomes?select=id,college,course_code,kind,source_url,fingerprint,read_run,loaded_at,flags"
                 "&order=id&college=in.(%s)")
 
 
 def live_courses(rows: list[dict], key: str, get=None) -> dict[tuple, list[dict]]:
     """Every live row of the colleges these rows name: (college, course, kind) -> [{id, read_run, fingerprint,
-    loaded_at}]. Read by college, every page (Rule 10 b); an answer that is not rows raises, so the load stops."""
+    loaded_at, flags}]. Read by college, every page (Rule 10 b); an answer that is not rows raises, so the load stops."""
     colleges = sorted({r["college"] for r in rows if r.get("college")})
     live: dict[tuple, list[dict]] = {}
     for i in range(0, len(colleges), 10):
@@ -1139,7 +1213,7 @@ def live_courses(rows: list[dict], key: str, get=None) -> dict[tuple, list[dict]
             for x in page:
                 live.setdefault((x.get("college"), x.get("course_code"), x.get("kind") or "slo"), []).append(
                     {"id": x.get("id"), "read_run": str(x.get("read_run")), "fingerprint": x["fingerprint"],
-                     "source_url": x.get("source_url"), "loaded_at": x.get("loaded_at")})
+                     "source_url": x.get("source_url"), "loaded_at": x.get("loaded_at"), "flags": x.get("flags") or []})
             if len(page) < LIVE_PAGE:
                 break
             start += LIVE_PAGE
@@ -1163,10 +1237,14 @@ def other_read_split(rows: list[dict], live: dict[tuple, list[dict]],
     else its loaded_at. A date that cannot be read holds nothing: the block posts and is named.
 
     A block whose text is already live at its own address, from any read, is left out of both lists: the load
-    function keeps the live row, so nothing is posted beside anything."""
+    function keeps the live row, so nothing is posted beside anything.
+
+    A statewide substitute is not a read of the college, so it holds nothing and names nothing, whatever its date
+    (S881: the 898 filed on 2026-12-31 are newer than every read on file that day)."""
     post, held, named = [], [], []
     for r in rows:
-        there = live.get((r["college"], r["course_code"], r.get("kind") or "slo")) or []
+        there = [x for x in live.get((r["college"], r["course_code"], r.get("kind") or "slo")) or []
+                 if not set(x.get("flags") or ()) & set(STAND_IN_FLAGS)]
         run = str(r["read_run"])
         if not there or any(x["fingerprint"] == r["fingerprint"]
                             and (x["read_run"] == run or x.get("source_url") == r["source_url"]) for x in there):
@@ -1230,10 +1308,12 @@ def receipt_of(host: str, run: str, paths: list[str], rows: list[dict], skipped:
                results: list[dict], error: str | None, kind: str = "all", held_back: int = 0,
                sent: list[dict] | None = None, reparsed: list[dict] | None = None,
                older_held: list[dict] | None = None, beside: list[dict] | None = None,
-               unposted: list[dict] | None = None) -> dict:
+               unposted: list[dict] | None = None, left: list[dict] | None = None,
+               under: list[dict] | None = None) -> dict:
     """sent: the rows in batches actually posted (a batch that raised is counted: it may have committed).
     Default every row. reparsed: the blocks reparsed_split held, each named with the live ids it would have stood
-    beside. unposted: the held-back rows for a course the table holds no row of that kind for (never_posted)."""
+    beside. unposted: the held-back rows for a course the table holds no row of that kind for (never_posted). left:
+    the rows a kind=missing load skipped (missing_only). under: the statewide substitutes its rows take the place of."""
     sent = rows if sent is None else sent
     ids = [k["id"] for res in results for k in res.get("inserted_keys") or []]
     return {
@@ -1241,6 +1321,9 @@ def receipt_of(host: str, run: str, paths: list[str], rows: list[dict], skipped:
         "host": host, "load_run": run, "reads": [os.path.relpath(p, os.path.dirname(HERE)) for p in paths],
         "kind": kind, "held_back": held_back,
         "held_back_never_posted": len(unposted or []), "held_back_never_posted_rows": unposted or [],
+        # A kind=missing load names every course it skipped, by college and kind, with the reason.
+        "left_rows": left_rows(left or []),
+        "statewide_gives_way": len(under or []), "statewide_gives_way_rows": under or [],
         "reparsed_held": len(reparsed or []), "reparsed_held_rows": reparsed or [],
         # other_read_split: a block of an older read not posted on top of a newer read's row, and each block posted
         # beside another read's row (it becomes the course's current block).
@@ -1267,7 +1350,8 @@ def main(argv=None) -> int:
     ap.add_argument("--run", default=os.environ.get("GITHUB_RUN_ID", ""))
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--kind", default="all", choices=KINDS,
-                    help="objective: post the objective rows only (the objectives reread); default every row")
+                    help="objective: post the objective rows only (the objectives reread); missing: post, of both "
+                         "kinds, only the rows of a course the table holds none of that kind for; default every row")
     ap.add_argument("--slugs", default="", help="only the reads whose slugs name one of these (comma list)")
     a = ap.parse_args(argv)
     slugs = [x.strip() for x in a.slugs.split(",") if x.strip()]
@@ -1290,7 +1374,7 @@ def main(argv=None) -> int:
             return 1
     every, skipped = rows_from(paths, a.host)
     rows, held_back = only_kind(every, a.kind)
-    held_rows = [r for r in every if a.kind not in ("all", r["kind"])]
+    held_rows = [r for r in every if a.kind in ONE_KIND and r["kind"] != a.kind]
     if a.kind != "all" and not rows:
         # A kind= line left in .load must never turn a later ordinary load into a silent no-op.
         print("kind=%s found no %s rows in the reads of %s: nothing to load. A stale kind= line in "
@@ -1323,9 +1407,12 @@ def main(argv=None) -> int:
     key = os.environ.get("SUPABASE_SERVICE_KEY")
     if a.dry and not key:
         print("re-parsed blocks: not checked (no SUPABASE_SERVICE_KEY, so the table was not read)")
-        if a.kind != "all":
-            for line in never_posted_lines(never_posted(held_rows, a.host, posted_on_receipts()[0]), a.kind,
-                                           "by the load receipts; the table was not read"):
+        by = "by the load receipts; the table was not read"
+        if a.kind in ONE_KIND:
+            for line in never_posted_lines(never_posted(held_rows, a.host, posted_on_receipts()[0]), a.kind, by):
+                print(line)
+        elif a.kind == "missing":
+            for line in missing_lines(*missing_only(rows, a.host, posted_on_receipts()[0]), by):
                 print(line)
         return 0
     if not key:
@@ -1341,15 +1428,24 @@ def main(argv=None) -> int:
         print(line)
     try:
         live = live_courses(rows + held_rows, key)
+        left = []
+        if a.kind == "missing":
+            rows, left = missing_only(rows, a.host, own_keys(live))
+            held_back = len(left)
+            for line in missing_lines(rows, left, "the table was read"):
+                print(line)
         rows, older_held, beside = other_read_split(rows, live, read_ranks(_heads(a.host)))
+        under = stand_ins_under(rows, live)
+        for line in stand_in_lines(under):
+            print(line)
     except Exception as exc:  # the same stop: a table that cannot be read is never posted to unchecked
         print("load refused: the table could not be read for other reads' rows (%s); nothing was posted."
               % (str(exc).splitlines() or [type(exc).__name__])[0][:200])
         return 2
     for line in other_read_lines(older_held, beside):
         print(line)
-    unposted = never_posted(held_rows, a.host, {_posted_key(*k) for k in live})
-    if a.kind != "all":
+    unposted = never_posted(held_rows, a.host, own_keys(live))
+    if a.kind in ONE_KIND:
         for line in never_posted_lines(unposted, a.kind, "the table holds no such row for the course"):
             print(line)
     if a.dry:
@@ -1371,7 +1467,7 @@ def main(argv=None) -> int:
             error = "batch %d: %s" % (i // BATCH + 1, (str(exc).splitlines() or [type(exc).__name__])[0][:300])
             break
     receipt = receipt_of(a.host, a.run, paths, rows, skipped, results, error, a.kind, held_back, sent, reparsed,
-                         older_held, beside, unposted)
+                         older_held, beside, unposted, left, under)
     os.makedirs(RECEIPTS, exist_ok=True)
     path = os.path.join(RECEIPTS, "course_outcomes_%s_%s.json" % (a.host, a.run))
     with open(path, "w") as f:
