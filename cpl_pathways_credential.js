@@ -21,6 +21,7 @@
 //                             certification no college gives credit for: { t, i, ask }; null where neither holds the name,
 //                             undefined while they are read
 //   collegeName(k), region(c) a record's college by its number; a college's region, or ""; same(a, b), one college under two spellings
+//   far(college)              from a school's own route, how far a college stands from the school (cpl_pathways_school.js), or null
 //   classes(name)             { programs: [{ adult, school, name, region, course }] } or null (cpl_pathways_taught.js)
 //   skills(record)            a promise of { u, s: [[words, kind, weight]] } or null (library/adopt/credential_skills.json)
 //   file()                    a promise of kb/status/program_ladders/search.json, or null
@@ -43,7 +44,8 @@
     return String(list || "").split(/\s*[;,]\s*/).map(function (x) { return x.split(":")[0].replace(/[\s\u00a0]+/g, " ").trim(); }).filter(function (x, i, all) { return x && !/^and \d+ more$/.test(x) && /\d/.test(x) && all.indexOf(x) === i; }).sort(function (a, b) { return a.localeCompare(b, "en", { numeric: true }); });
   }
   /* What the page says, from the records alone. here: the picked college's own credit; could: the courses it teaches that
-     the credential fits; credit: every college that gives credit, the picked one first, then its region, then by units. */
+     the credential fits; credit: every college that gives credit, the picked one first, then the closest to the school the
+     route starts from, then its region, then by units. */
   // Where no college credits it yet: the colleges that credit course credentials in the same work, the most of them first.
   function related(ctx, title, region) {
     var list = ((window.CPL_PATHWAYS_TAUGHT || {}).RELATED || {})[title] || [], by = {}, out = [];
@@ -60,12 +62,13 @@
   function model(ctx, c) {
     var t = ctx.classes(c.t), all = (t && t.programs) || [], own = ctx.school ? all.filter(function (p) { return p.school === ctx.school || ctx.same(p.school, ctx.school); }) : [], rows;
     var region = ctx.college ? ctx.region(ctx.college) : own.length ? own[0].region : "";
-    rows = (c.a || []).map(function (a) { var n = ctx.collegeName(a[0]); return { college: n, units: Number(a[1]) || 0, codes: codes(a[2]), more: rest(a[2]), near: !!region && ctx.region(n) === region, here: !!ctx.college && ctx.same(n, ctx.college) }; });
-    rows.sort(function (x, y) { return y.here - x.here || y.near - x.near || y.units - x.units || x.college.localeCompare(y.college); });
+    var far = own.length && ctx.far || function () { return 0; };
+    rows = (c.a || []).map(function (a) { var n = ctx.collegeName(a[0]); return { college: n, far: far(n), units: Number(a[1]) || 0, codes: codes(a[2]), more: rest(a[2]), near: !!region && ctx.region(n) === region, here: !!ctx.college && ctx.same(n, ctx.college) }; });
+    rows.sort(function (x, y) { return y.here - x.here || x.far - y.far || y.near - x.near || y.units - x.units || x.college.localeCompare(y.college); });
     var programs = all.map(function (p) { return { own: own.indexOf(p) >= 0, adult: p.adult, school: p.school, name: p.name, region: p.region, course: p.course || "", near: !!region && p.region === region }; });
     programs.sort(function (x, y) { return y.own - x.own || y.near - x.near || y.adult - x.adult || x.school.localeCompare(y.school) || x.name.localeCompare(y.name); });
-    var fits = (c.c || []).map(function (x) { var n = ctx.collegeName(x[0]); return { college: n, codes: codes(x[1]), near: !!region && ctx.region(n) === region, here: !!ctx.college && ctx.same(n, ctx.college) }; });
-    fits.sort(function (x, y) { return y.here - x.here || y.near - x.near || x.college.localeCompare(y.college); });
+    var fits = (c.c || []).map(function (x) { var n = ctx.collegeName(x[0]); return { college: n, far: far(n), codes: codes(x[1]), near: !!region && ctx.region(n) === region, here: !!ctx.college && ctx.same(n, ctx.college) }; });
+    fits.sort(function (x, y) { return y.here - x.here || x.far - y.far || y.near - x.near || x.college.localeCompare(y.college); });
     return { title: c.t, issuer: c.i || "", ask: c.ask || null, region: region, school: own.length ? programs[0] : null, credit: rows, related: rows.length ? [] : related(ctx, c.t, region), here: rows[0] && rows[0].here ? rows[0] : null, fits: fits, could: fits[0] && fits[0].here ? fits[0].codes : [],
       classes: programs, adult: programs.filter(function (p) { return p.adult; }).length, regions: regionsOf(ctx, rows, fits, programs, region) };
   }
@@ -266,7 +269,7 @@
   function draw(ctx) {
     var c = ctx.credential(ctx.name), m, key;
     if (!V) make();
-    key = JSON.stringify([ctx.name, ctx.college, ctx.school, c === undefined ? 0 : c ? 1 : 2, !!ctx.classes(ctx.name), F().say.view]);
+    key = JSON.stringify([ctx.name, ctx.college, ctx.school, c === undefined ? 0 : c ? 1 : 2, !!ctx.classes(ctx.name), !!ctx.far, F().say.view]);
     if (V.key !== key) {
       V.key = key; now = ctx;
       if (!c) { [V.route, V.programs, V.classes, V.regions, V.skills].forEach(function (n) { R().fill(n, []); }); R().fill(V.credit, [el("p", "cplpf-big", c === null ? "The Credential Catalog holds no credential by this name." : "Reading the credential\u2026")]); }

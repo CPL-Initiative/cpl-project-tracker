@@ -112,6 +112,13 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
   c = ctxOf(p); page = C.draw(c); await tick(); part(page, 2).querySelector("tbody button").click();
   check("⭐ (g) a school's name in Classes opens its own route", c.went.pop()[1].school === txt(part(page, 2).querySelector("tbody button")), c.went);
 
+  // ── from a school's own route, the closest college first ── Antelope Valley's EMT class named West Los Angeles College
+  const from = (o) => C.model(ctxOf(p, Object.assign({ school: "Fresno Adult School" }, o)), EMT), by = from({}).credit.map((r) => r.college), close = by[by.length - 1], dist = (n) => (n === close ? 0 : 50);
+  check("⭐ the college closest to the school stands first, and the rest keep their order", from({ far: dist }).credit.map((r) => r.college).join() === [close].concat(by.slice(0, -1)).join(), from({ far: dist }).credit.slice(0, 3).map((r) => r.college));
+  check("(g) a picked college still comes before the closest, and a page from no school measures nothing", from({ far: dist, college: by[1] }).credit[0].college === by[1] && C.model(ctxOf(p, { far: dist }), EMT).credit[0].college !== close, close);
+  c = ctxOf(p, { school: "Fresno Adult School" }); page = C.draw(c); await tick(); const before = stops(page)[2]; c = ctxOf(p, { school: "Fresno Adult School", far: dist }); page = C.draw(c); await tick();
+  check("⭐ the page is drawn again once the distances are in, and its Credit stop names the closest", stops(page)[2] !== before && stops(page)[2].includes(p.w.CPL_PATHWAYS_WAY.words.short(close)), [before, stops(page)[2]]);
+
   // ── a college's course list the Catalog shortened ── what it left out is counted wherever the list is said
   const at = D.colleges.findIndex((x) => x[0] === "Cabrillo College"), LONG = { t: "A Long List", i: "", c: [], a: [[at, 27.5, "KIN 13: 3 hours in Health; FT 183: 7 hours in Fire; FT 183L: 1 hour in Fire; and 3 more"]] };
   c = ctxOf(p, { name: LONG.t, college: "Cabrillo College", credential: () => LONG, classes: () => null, skills: () => Promise.resolve(null) }); page = C.draw(c); await tick();

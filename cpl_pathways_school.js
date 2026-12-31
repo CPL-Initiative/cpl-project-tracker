@@ -233,5 +233,5 @@
     document.head.appendChild(s);
   }
 
-  window.CPL_PATHWAYS_SCHOOL = { load: load, near: near, teaches: teaches, named: named, draw: draw, page: function () { return V && V.page; }, index: index };
+  window.CPL_PATHWAYS_SCHOOL = { load: load, placed: function () { return !!(file && file.points); }, apart: apart, near: near, teaches: teaches, named: named, draw: draw, page: function () { return V && V.page; }, index: index };
 })();
