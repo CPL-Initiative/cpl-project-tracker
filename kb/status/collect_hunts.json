@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 337,
+    "rows": 336,
     "frees": 21621,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -107,7 +107,7 @@
         "frees": 167
       },
       "reader_build_item": {
-        "rows": 3,
+        "rows": 2,
         "frees": 151
       },
       "reader_shows_superseded_row": {
@@ -10117,36 +10117,6 @@
       "frees": {
         "n": 0,
         "what": "days (2 with no run)"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ]
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-daily-build-leaves-fold-list-groups-stale-s882n",
-      "key": "hunt-courses-daily-build-leaves-fold-list-groups-stale-s882n",
-      "found_on": "2026-12-31",
-      "from": "Sky, the S882n night run (2026-12-31, the 08:12Z firing)",
-      "pillar": "Collect",
-      "college": "Statewide",
-      "kind": "reader_build_item",
-      "source": "JS tests on main, runs 52925729993, 52928198264 and 52929286579 (2026-12-31, shard 5); tests/cid_pattern_folds_test.py; #5952",
-      "reason": "The daily build of 11:43 PM PT on December 31 gave ENGL C1000E its own card, so unified_courses_data.js held 540 C-ID and CCN groups and kb/reference/cid_pattern_folds.json, which a session commits, named 539. The test that holds the two together failed on main for three runs and on every pull request tested from 11:44 PM PT until #5952 merged at about 1:33 AM PT (python3 kb/_build_cid_pattern_folds.py --refresh: one group added, no course moved). The daily build does not run the refresh, so the next build that adds or retitles a C-ID or CCN group turns main red the same way. It leaves when the build that writes unified_courses_data.js refreshes the fold list's groups in the same commit, or the test reads the groups from the course data instead of the committed file.",
-      "leaves_when": "the daily build refreshes the fold list's groups itself, or the test no longer compares a committed copy",
-      "examples": [
-        "ENGL C1000E, Academic Reading and Writing: on file after the build of 11:43 PM PT, missing from the fold list's groups until #5952",
-        "#5947 at c24aef2fe1: lints (5) failed on this check alone; its own new step passed",
-        "#5951 at f99e6c0db2: fast failed on this check"
-      ],
-      "recheck_on": "2027-01-02",
-      "owner": "COBI (Courses)",
-      "frees": {
-        "n": 0,
-        "what": "courses"
       },
       "actions": [
         "Paste a URL",
