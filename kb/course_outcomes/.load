@@ -1,2 +1,4 @@
-host=foothill
-run=2026-12-31T07:38Z S882n Foothill College: the load of new-only reread 52922608470 (126 pages asked; 4 print SLOs, 94 print objectives alone, 28 answer 404)
+host=elumen_cabrillo
+kind=missing
+slugs=cabrillo
+run=2026-12-31T20:43Z S881 Cabrillo College: the objectives and SLOs its courses lack, from read 53005499503
