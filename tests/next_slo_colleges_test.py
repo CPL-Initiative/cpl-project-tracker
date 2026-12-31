@@ -379,6 +379,9 @@ with tempfile.TemporaryDirectory() as root:
 # --college prints one college's block; an unknown slug fails.
 import contextlib  # noqa: E402
 import io  # noqa: E402
+# The repo's own queue opens every filed read, so it is built once here and each check below asks that one answer.
+REPO, _queue = M.queue(), M.queue
+M.queue = lambda *a, **k: _queue(*a, **k) if a or k else REPO
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
     code = M.main(["--college", "golden_west"])
@@ -768,8 +771,9 @@ _live, _ = M.live_counts()
 _none = M.prints_no_slos()
 _slug = {r["college"]: r["slug"] for r in rows}
 _bad = []
+_loaded = M.loaded()[0]
 for r in rows:
-    if r["college"] not in M.loaded()[0]:
+    if r["college"] not in _loaded:
         continue
     st = M.slo_standing(_live.get(_slug[r["college"]]), _none.get(_slug[r["college"]]))
     ok = (r["state"] == "done" and (st is None or st["done"])) or (r["state"] == "gap" and st and not st["done"] and r["gap"] == st["gap"] > 0)
