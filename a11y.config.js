@@ -801,6 +801,25 @@ const PATHWAYS_SEED = [["Cerritos College", "42158", "Apprenticeship: Field Iron
   ["West Los Angeles College", "08182", "Aviation Maintenance Technician", "A.S. Degree", 14, 1, 0, 16],
   ["Norco College", "50001", "Ironworking Fundamentals", "Certificate of Achievement", 3, 2, 1, 6],
   ["Foothill College", "12050", "Respiratory Therapy", "A.S. Degree", 2, 5, 0, 21]];
+/* A partner's own path, Cal-JAC's (cpl_pathways_partner.js). The Credential Catalog's file and the statewide
+   recommendations are this tree's own; Moreno Valley's fire program joins the seeded rows, so the path has its degree. */
+const CPLPW_PARTNER = "cpl-pathways/partner/cal-jac";
+async function seedPartner(page, theme) {
+  await cplpwAt(page, CPLPW_PARTNER);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForFunction(() => window.CPL_PATHWAYS_TAB && window.CPL_PATHWAYS_PARTNER && window.CPL_PATHWAYS_CREDENTIAL
+    && (window.CPL_PATHWAYS_TAB._roepTable.error || window.CPL_PATHWAYS_TAB._roepTable.index), null, { timeout: 60000 });
+  await closeGreeting(page);
+  await page.evaluate((rows) => {
+    const T = window.CPL_PATHWAYS_TAB, R = T._roepTable;
+    R.index = rows.map((r) => ({ college: r[0], control_number: r[1], program_title: r[2], award: r[3], counts: { here: r[4], adopt: r[5], consider: r[6], courses: r[7] } }));
+    R.error = null; R.reading = false; R.counted = true;
+    T._roepIndexLanded();
+  }, PATHWAYS_SEED.concat([["Moreno Valley College", "41745", "Fire Technology", "Certificate of Achievement", 0, 4, 0, 9]]));
+  await page.waitForFunction(() => document.querySelectorAll("#cpl-pathways-root .cplppt table").length === 3, null, { timeout: 30000 });
+  await page.waitForTimeout(400);
+}
+
 async function seedPathways(page, theme, what, view) {
   await cplpwAt(page, "cpl-pathways" + (what === "guide" || what === "end" ? "/guide" : ""));
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
@@ -5613,6 +5632,22 @@ module.exports = {
     routes: [{ hash: CPLPW_SCHOOLS, name: "schools" }],
     widths: [320, 390, 768, 1440],
     seed: (page) => seedSchool(page, "light", CPLPW_SCHOOLS),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-partner": {
+    file: "index.html",
+    title: "CPL Pathways: Cal-JAC's path, from its academy to a bachelor's degree",
+    routes: [{ hash: CPLPW_PARTNER, name: "partner" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedPartner(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-partner-dark": {
+    file: "index.html",
+    title: "CPL Pathways: Cal-JAC's path, dark",
+    routes: [{ hash: CPLPW_PARTNER, name: "partner" }],
+    widths: [390, 1440],
+    seed: (page) => seedPartner(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-requests-closed": {
