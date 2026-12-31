@@ -3712,7 +3712,7 @@ module.exports = {
     widths: [390, 1280],
     seed: async (page) => {
       await page.waitForSelector("#ev-letter:not([hidden])", { timeout: 20000 });
-      await page.click("#ev-letter");
+      await page.evaluate(() => document.getElementById("ev-letter").click());   // a pointer press would hide every focus ring
       await page.waitForSelector("#ev-letter-box textarea", { timeout: 20000 });
     },
   },
@@ -3724,7 +3724,7 @@ module.exports = {
     seed: async (page) => {
       await page.waitForSelector("#ev-letter:not([hidden])", { timeout: 20000 });
       await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
-      await page.click("#ev-letter");
+      await page.evaluate(() => document.getElementById("ev-letter").click());   // a pointer press would hide every focus ring
       await page.waitForSelector("#ev-letter-box textarea", { timeout: 20000 });
     },
   },
