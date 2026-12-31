@@ -447,6 +447,67 @@ async function cobiFrontChecks(page) {
   say("on a phone the bar at the foot opens every view, and Escape comes back to it", s.on && s.fits && s.sideways <= 0, s);
   return out.concat(await cobiFrontNames(page), await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
 }
+/* College Collections under COBI's one row, as a browser draws it, with counts as long as the cards are sized for. At three widths the
+   rest of COBI's header is gone, the band runs from the top of the window with the row on it, and each card's count and title are one
+   line in one size; on a phone a title may stand beneath its count and is never cut. The words on the row, the band and the card in use
+   are read against the page's own pixels, since the light behind them is a picture to every other measure. Then a press on the view the
+   visit came from, which brings the whole header back. */
+async function seedCollectionsRow(page, theme, panel) {   /* past the team phrase, where a card has its count beside its title */
+  await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
+  await page.evaluate(() => { if (location.hash !== "#commons/lists/subjects") location.hash = "commons/lists/subjects"; });
+  await page.waitForSelector("#commons-root .ccol-tab .ccol-pill", { state: "attached", timeout: 60000 });
+  await seedFront(page, theme, panel);
+}
+async function collectionsRowChecks(page, theme) {
+  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) });
+  const go = async (hash) => { await page.evaluate((h) => { location.hash = h; }, hash); await page.waitForTimeout(900); };
+  await page.reload({ waitUntil: "load" });   /* the day greeted, so the Tab key starts at the top */
+  await seedCollectionsRow(page, theme);
+  /* COBI's display serif comes from another site, which this run does not reach; without it a narrower face would stand in and no pair
+     would ever break. Sierra keeps the same face in the repository. */
+  await page.addStyleTag({ content: "@font-face{font-family:'Playfair Display';font-weight:600;src:url(sierra/fonts/playfair-display-latin-600-normal.woff2)}" });
+  const serif = await page.evaluate(() => document.fonts.load("20px 'Playfair Display'").then((f) => f.map((x) => x.family + " " + x.weight + " " + x.status), String));
+  say("the cards are measured in COBI's own display serif", /^"?Playfair Display"? 600 loaded$/.test(String(serif)), serif);
+  await go("exhibits");
+  await go("commons/lists/subjects");
+  for (const width of [1900, 1440, 1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(400);
+    const s = await page.evaluate(() => {
+      const LONG = { training_agencies: "175", agency_issuers: "8,888" }, cards = Array.from(document.querySelectorAll("#commons-root .ccol-tab"));
+      cards.forEach((b) => { b.querySelector(".ccol-pill").textContent = LONG[b.id.replace("ccol-tab-", "")] || "88,888"; });
+      window.scrollTo(0, 0);
+      const box = (q) => document.querySelector(q).getBoundingClientRect(), lines = (n) => { const g = document.createRange(); g.selectNodeContents(n); return new Set(Array.from(g.getClientRects()).filter((r) => r.width > 1).map((r) => Math.round(r.top))).size; };
+      const row = box(".cfr-over"), band = box(".ccol-head"), title = box(".ccol-head h2"), parts = cards.flatMap((b) => Array.from(b.children, (n) => getComputedStyle(n)));
+      return { cards: cards.length, pairs: cards.filter((b) => /^[\d,]+ [A-Z][A-Za-z ]+$/.test(b.textContent) && b.children.length === 2).length, rest: [".cfr-sky", ".cfr-bar", ".cfr-menu", ".cfr-shelf", ".cfr-lead", ".cfr-range"].filter((q) => box(q).height > 0), way: Array.from(document.querySelectorAll(".cfr-over nav li"), (n) => n.textContent.trim()).join(" / "),
+        joined: row.top === 0 && row.height >= 48 && Math.abs(band.top) < 1 && band.left < 1 && band.right > document.documentElement.clientWidth - 1 && title.top >= row.bottom - 1,
+        broken: cards.filter((b) => lines(b) > 1).map((b) => b.textContent), cut: cards.filter((b) => Array.from(b.children).some((n) => lines(n) > 1) || b.scrollWidth > b.parentNode.clientWidth).map((b) => b.textContent),
+        size: ((all) => [Math.min(...all), Math.max(...all)])(parts.map((c) => parseFloat(c.fontSize))), faces: Array.from(new Set(parts.map((c) => c.fontFamily.split(",")[0]))), sideways: document.documentElement.scrollWidth - innerWidth };
+    });
+    say(`at ${width}px one row stands for COBI's header, on the band, and names where the visit began`, !s.rest.length && s.joined && s.way === "COBI / Exhibits / College Collections" && s.sideways <= 0, s);
+    say(`at ${width}px each card's count and title are ${width > 560 ? "one line" : "whole"}, all in one size`, s.pairs > 9 && s.pairs === s.cards && !s.cut.length && s.size[1] - s.size[0] < 0.1 && s.faces.length === 1 && (width <= 560 || !s.broken.length), s);
+    const words = await page.evaluate(() => Array.from(document.querySelectorAll(".cfr-over nav a,.cfr-over [aria-current],.cfr-over>.cfr-w,.ccol-head h2,.ccol-intro,.ccol-head-acts .ccol-word,.ccol-lc:has(>[aria-current=true]) :is(.ccol-pill,.ccol-name)")).flatMap((n) => {
+      const g = document.createRange(), c = getComputedStyle(n); g.selectNodeContents(n);
+      return Array.from(g.getClientRects()).filter((r) => r.width > 4 && r.height > 4 && r.bottom < innerHeight).map((r) => ({ says: n.textContent.trim().slice(0, 30), x: r.x, y: r.y, w: r.width, h: r.height, color: c.color, need: parseFloat(c.fontSize) >= 24 ? 3 : 4.5 }));
+    }));
+    const clear = await page.addStyleTag({ content: ".cfr-over *,.cfr-over li::before,.ccol-head *,.ccol-lc *{color:transparent!important;text-decoration-color:transparent!important}" });
+    await page.waitForTimeout(150);
+    const read = await require("./tests/cobi_front_contrast.js").behind(page, words), low = read.filter((r) => !(r.got >= r.need)), least = read.reduce((a, b) => (b.got / b.need < a.got / a.need ? b : a));
+    await clear.evaluate((n) => n.remove());
+    const is = await page.evaluate(() => window.CPL_THEME.effective()), card = read.slice(-2).map((r) => r.says + " " + r.got.toFixed(2));
+    say(`at ${width}px, ${theme}, every word on the row, the band and the card in use reads on what is behind it`, is === theme && read.length > 9 && !low.length, { is, measured: read.length, closest: least, card, under: low });
+  }
+
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.evaluate(() => document.activeElement.blur());
+  const walked = [];
+  for (let i = 0; i < 3; i++) { await page.keyboard.press("Tab"); walked.push(await page.evaluate(() => { const n = document.activeElement, r = n.getBoundingClientRect(); return n.textContent.trim() + (r.width > 1 && r.height >= 24 && r.top >= 0 ? "" : ", out of sight or under 24px"); })); }
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(900);
+  const back = await page.evaluate(() => ({ at: location.hash, header: [".cfr-bar", ".cfr-menu", ".cfr-over"].map((q) => document.querySelector(q).getBoundingClientRect().height > 0), on: document.activeElement.className }));
+  say("Tab reaches Skip to the page, COBI and Exhibits; Enter opens Exhibits with COBI's whole header and the keyboard on the view", walked.join() === "Skip to the page,COBI,Exhibits" && back.at === "#exhibits" && back.header.join() === "true,true,false" && /cpl-main/.test(back.on), { walked, back });
+  return out;
+}
 /* Every college's name where it stands, on the mountains and under the bars: all of them there, ten pixels or a phone's
    eleven, none on the rock, on its neighbor, on the words above or out of the band, and the page itself never wider than the
    window. The bars stand on one line, inside the band and under those words. Then the plain mountains: no peak and no larger
@@ -3538,6 +3599,19 @@ module.exports = {
     widths: [390, 1024, 1440],
     settle: 1200,
     seed: (page) => seedFront(page, th, k),
+    mayHideBelow: FRONT_HIDES,
+  }]))),
+  /* College Collections keeps one row of that header over its own band: the way back, Resource Links and the account (December 31, 2026).
+     The row on the band, then each of the two panels open from it (on a phone the account opens from the foot of the window). */
+  ...Object.fromEntries([["", "the way back over its band"], ["links", "Resource Links open"], ["me", "the account open"]].flatMap(([k, says]) => ["light", "dark"].map((th) => [["cobi-collections", k, th === "dark" && th].filter(Boolean).join("-"), {
+    file: "index.html",
+    title: `COBI's row on College Collections: ${says}${th === "dark" ? ", dark" : ""}`,
+    routes: [{ hash: "commons/lists/subjects", name: says }],
+    widths: k || th === "dark" ? [390, 1440] : [320, 390, 768, 1024, 1440],
+    settle: 1200,
+    routeSettle: 400,
+    seed: (page) => seedCollectionsRow(page, th, k),
+    ...(k ? {} : { keyboard: (page) => collectionsRowChecks(page, th) }),
     mayHideBelow: FRONT_HIDES,
   }]))),
 

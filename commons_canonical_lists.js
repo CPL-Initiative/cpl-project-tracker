@@ -2805,7 +2805,7 @@
       ".ccol .ccol-head h2{font-size:38px;line-height:1.1;color:var(--on-seal-blue);}",
       /* COBI's one row stands over this band (cobi_front.js, BARE). The band slides up under it, to the window's edges, so the two are one blue
          block and the light and the seal start in the window's own corner, behind the row's words. --cfr-row is how high the row stands. */
-      "html.cfr-on[data-cfr-bare=row] #tab-commons .main-container:has(.ccol-head){margin-top:calc(-1*var(--cfr-row,0px));padding:0 0 2rem;}html.cfr-on[data-cfr-bare=row] :is(.ccol,.ccol-head){border-radius:0;}html.cfr-on[data-cfr-bare=row] .ccol-head{padding-top:calc(var(--cfr-row,0px) + 10px);}",
+      "html.cfr-on[data-cfr-bare=row] #tab-commons>:has(.ccol-head){margin-top:calc(-1*var(--cfr-row,0px));padding:0 0 2rem;}html.cfr-on[data-cfr-bare=row] :is(.ccol,.ccol-head){border-radius:0;}html.cfr-on[data-cfr-bare=row] .ccol-head{padding-top:calc(var(--cfr-row,0px) + 10px);}",
       ".ccol-stamp{margin:4px 0 0;font-size:13px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));outline:none;}",
       ".ccol-main{position:relative;}.ccol-why{position:absolute;z-index:30;box-sizing:border-box;padding:12px 16px 14px;border-radius:8px;background-color:var(--cmn-card-sun);color:var(--cmn-ink);font-size:14px;line-height:21px;box-shadow:0 14px 28px color-mix(in srgb,var(--seal-blue) 22%,transparent);}.ccol-why[hidden],.ccol-for{display:none;}@media (hover:none){.ccol-for:not(:empty){display:block;}}",
       "#ccol-vision-open{text-decoration:underline;text-underline-offset:3px;font-size:inherit;}.ccol-vision{box-sizing:border-box;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:hidden;margin:auto;padding:0;border:0;border-radius:12px;background-color:var(--cmn-surface);color:var(--cmn-ink);box-shadow:0 24px 64px color-mix(in srgb,var(--seal-blue) 40%,transparent);}.ccol-vision::backdrop{background:color-mix(in srgb,var(--seal-blue) 45%,transparent);}",
@@ -2842,9 +2842,9 @@
       /* Each list is an open figure, as on COBI's own page (December 31, 2026): its count and its title in one row of the display serif, 247
          Subjects, then how far along it is, with no sheet, hairline or shadow. Both keep the regular weight of December 24's "no bold on numbers";
          Playfair is loaded from 600 up, so they draw as COBI's figures do. The list in use keeps its light and a bar under the pair.
-         Every card has one width, so a size taken from the card (cqi) is one size for them all. The longest pair, 75 Training Agencies, is 9.3
-         letters wide and a third digit makes it 9.9, so a card holds each pair in one row; under 21px, on a phone, a title goes beneath its
-         figure instead, and 8.1 keeps the longest title whole. */
+         Every card has one width, so a size taken from the card (cqi) is one size for them all. The longest pair, 75 Training Agencies, is
+         9.25em wide, and 175 would make it 9.6em, so a size of the card's width over 9.9 holds each pair in one row. A phone's card would take
+         that under 21px: the size stops there, a title that does not fit goes beneath its figure, and 8.1 keeps the longest title whole. */
       ".ccol-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 12px;align-items:stretch;list-style:none;margin:2px -12px 28px;padding:0;}",
       "@container (max-width:1000px){.ccol-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}",
       "@container (max-width:560px){.ccol-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}}",
