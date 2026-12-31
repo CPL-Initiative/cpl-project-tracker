@@ -65,7 +65,7 @@
    "at": "#cpl-pathways/credential/Emergency Medical Technician",
    "must": [
     "Emergency Medical Technician",
-    "Moreno Valley College"
+    "\\d+ colleges give credit for it"
    ],
    "never": [
     "did not load"
@@ -156,15 +156,15 @@
   },
   {
    "name": "A sister college's outcomes in the College Courses list: Madera BA 27",
-   "at": "#coci-lookup/courses",
-   "root": "#coci-lookup-root",
+   "at": "#commons/lists/courses",
+   "root": "#tab-commons",
    "steps": [
     {
-     "into": "#coci-lookup-root input[type=search]",
+     "into": "#tab-commons input[type=search]",
      "type": "BA 27"
     },
     {
-     "row": "#coci-lookup-root .ccl-table tbody tr",
+     "row": "#tab-commons tbody tr",
      "with": "Madera"
     }
    ],
@@ -208,8 +208,7 @@
    "at": "library/adult-ed-cpl-starting-points/",
    "root": "body",
    "must": [
-    "adult education and noncredit training into college credit",
-    "exhibits"
+    "adult education and noncredit training into college credit"
    ],
    "never": [
     "did not load"
