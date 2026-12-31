@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-30T23:41:09Z",
+ "written_at": "2026-12-31T00:01:33Z",
  "rows": [
   {
    "key": "requirements",
@@ -745,7 +745,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-30T12:57:13Z",
+    "at": "2026-12-30T13:39:03Z",
     "every_hours": null
    },
    "facts": {
@@ -1267,7 +1267,7 @@
     "kind": "not_shrinking",
     "n": 2969,
     "was": 2640,
-    "since": "2026-12-23",
+    "since": "2026-12-24",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1278,7 +1278,7 @@
     "kind": "not_shrinking",
     "n": 22,
     "was": 19,
-    "since": "2026-12-23",
+    "since": "2026-12-24",
     "words": "credentials with no Common SUBJ (24 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#commons/lists/exhibits/job/nosubj",
@@ -1290,7 +1290,7 @@
     "kind": "not_shrinking",
     "n": 537,
     "was": 537,
-    "since": "2026-12-23",
+    "since": "2026-12-24",
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
