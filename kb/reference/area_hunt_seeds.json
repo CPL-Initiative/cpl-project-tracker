@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 226,
+  "rows": 227,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
    "courses": 69,
-   "programs": 102,
+   "programs": 103,
    "skyview": 4,
    "library": 4,
    "credentials": 10,
@@ -4582,7 +4582,8 @@
     "https://catalog.swccd.edu/sitemap.xml: robots.txt answered a challenge (run 48951496627)",
     "Nov 30 capture 46373520837: 451 pages listed, 451 answered, 221 programs found",
     "the title-and-award lookup ran on 39 programs with no page to search: 39 not_matched",
-    "https://catalog.swccd.edu/sitemap.xml: robots.txt answered a challenge again on 2026-12-13 (run 49078943146)"
+    "https://catalog.swccd.edu/sitemap.xml: robots.txt answered a challenge again on 2026-12-13 (run 49078943146)",
+    "Two of its programs hold a record with no course and wait on this host (kb/program_requirements_college/reread_20261230_no_course.json, 2026-12-30): 32693 Administration of Justice, A.S.-T and 36634 Psychology, A.A.-T"
    ],
    "owner": "The CPL queue (nightly)",
    "frees": {
@@ -6901,6 +6902,34 @@
     "No source"
    ],
    "from": "S880, 2026-12-30 (the second round of records that hold another program's page)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-san-jose-city-46293-signed-in-page-s881",
+   "key": "hunt-programs-san-jose-city-46293-signed-in-page-s881",
+   "kind": "programs_page_unread",
+   "college": "San Jose City College",
+   "pillar": "Build",
+   "source": "kb/program_requirements_college/reread_20261230_no_course.json, San Jose City 46293, verdict closed",
+   "reason": "The record of 46293 Information Systems Security: Cybersecurity, A.S. holds no course. The catalog's own list links the program's page on another host, nextcourseleaf.sjcc.edu, and that page asks for a sign-in, which our reader never works around. The host's name reads as the catalog in preparation, so the page may move to catalog.sjcc.edu once the new edition is published. Until then the page shows the state's course list with its own words.",
+   "examples": [
+    "https://nextcourseleaf.sjcc.edu/degrees-certificates/computer-information-systems/information-systems-security-cybersecurity-associate-in-science/ answered 'Sign in to your account' on 2026-12-30"
+   ],
+   "found_on": "2026-12-30",
+   "recheck_on": "2027-01-06",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 1,
+    "what": "program whose record holds no course"
+   },
+   "leaves_when": "The record of 46293 is read from its own page on an open host, or a person at the college sends the program's page or says that the current catalog does not print it.",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S881, 2026-12-30 (the round of 80 records that held no course; COBIx's review of the pull request)"
   },
   {
    "area": "programs",
