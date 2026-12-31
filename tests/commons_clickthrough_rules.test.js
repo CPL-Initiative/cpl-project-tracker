@@ -15,7 +15,7 @@ check("\u2b50 a figure is plain when and only when its rule says no list holds w
 check("a number checked for the same count opens a filter or a job, never a whole list", all.filter((q) => RULES[q.w] === "same").every((q) => q.href.replace("#commons/lists/", "").includes("/")), all.filter((q) => RULES[q.w] === "same").map((q) => q.href));
 check("\u2b50 the script waits for College Collections and for nothing the old page drew", /#commons-root \.ccol-tab/.test(script) && !/cmf-(?!cview)|cmn-next/.test(script));   /* cmf-cview is the Collect bar */
 const page = fs.readFileSync("commons_canonical_lists.js", "utf8"), folds = (script.match(/for \(const more of (\[[^\]]*\])/) || [])[1];
-check("\u2b50 the walk opens AI Assist on every list, with every item, COBI's jobs and the parked groups showing (COBIx on #5500)", /"\/lists\/assist"/.test(script) && !!folds && JSON.parse(folds).length === 3
+check("\u2b50 the walk opens AI Assist on every list, with every item and the parked groups showing (COBIx on #5500)", /"\/lists\/assist"/.test(script) && !!folds && JSON.parse(folds).length === 2
   && JSON.parse(folds).every((id) => page.includes('"' + id.replace(/^#/, "").replace(/-b$/, "") + '"')), folds);
 /* The file two filters read is built as the site deploys, and never committed or published twice (as kb/status/session_spend.json is). */
 check("\u2b50 the deploy builds the filters' file into the site, git ignores it, and no publish line names it",

@@ -81,7 +81,7 @@ async function openCommons(browser, base, desk) {
     // An item joins as its list is read: every list is in once no number reads TBA.
     await page.waitForSelector(ASSIST, { timeout: 90000 });
     await page.waitForFunction(() => !/ (is|are) TBA: not read yet/.test((document.getElementById("ccol-desk") || {}).textContent || ""), null, { timeout: 90000 });
-    for (const more of ["#ccol-ai-all", "#ccol-ai-cobi-b", "#ccol-ai-park-b"]) if (await page.$(more)) await page.click(more);
+    for (const more of ["#ccol-ai-all", "#ccol-ai-park-b"]) if (await page.$(more)) await page.click(more);
   } else {
     await page.waitForSelector("#commons-root .ccol-table tbody tr", { timeout: 90000 });
     await page.click('#commons-root .ccol-head-acts >> text="Show numbers"');

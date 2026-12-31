@@ -624,6 +624,7 @@
   function codesFigures(F) { return figuresOf(codesItems(F)); }
   function figuresOf(L) {
     return { n: L.length, pairs: L.reduce(function (t, x) { return t + x.open.length; }, 0), courses: L.reduce(function (t, x) { return t + x.n; }, 0),
+      at: [].concat.apply([], L.map(function (x) { return x.open.map(function (o) { return [o.college, o.code || x.code]; }); })),   /* each code at each college, for the job's size */
       sure: L.filter(function (x) { return x.conf >= SURE; }).length, first: L[0] ? L[0].key + ": " + codesLine(L[0]) : "" };
   }
   /* The confident first, in the bands the Subjects page counts in; in a band, the code with the most courses. */
@@ -1079,13 +1080,26 @@
     hunts: { list: "course_slos", files: ["kb/status/collect_hunts.json"], pick: function (F) {
       return { items: (F["kb/status/collect_hunts.json"].rows || []).map(function (r) { return { key: r.id, title: r.college + ": " + r.source, note: r.reason || "" }; }) };
     } },
-    topfix: { list: "programs" }, programs: { list: "programs" }, catalogdata: { list: "programs" }, catalogs: { list: "programs" },
+    topfix: { list: "programs" }, programs: { list: "programs" }, catalogs: { list: "programs" },
+    objectives: { list: "course_slos" }, slos: { list: "course_slos" }, plos: { list: "program_plos" },
     signin: { list: "connections" }
   };
+  /* A job that is now several opens the first of them: the catalog data job became one job a field on December 31, 2026. */
+  var RENAMED = { catalogdata: "objectives" };
   /* A decision filed on a Commons card has a numbered id and no list of its own; it opens beside the courses. */
-  function entry(id) { return JOBS[id] || (/^decision-/.test(String(id)) ? { list: "courses" } : null); }
+  function entry(id) { id = nowId(id); return JOBS[id] || (/^decision-/.test(String(id)) ? { list: "courses" } : null); }
+  function nowId(id) { return Object.prototype.hasOwnProperty.call(RENAMED, id) ? RENAMED[id] : id; }
+  /* The jobs of a file built before a rename, each under the name it has now, so its address still opens it. */
+  function current(items) {
+    var has = {};
+    items.forEach(function (x) { has[x.id] = true; });
+    return items.map(function (x) {
+      var id = nowId(x.id);
+      return id === x.id || has[id] ? x : Object.assign({}, x, { id: id });
+    });
+  }
 
-  function address(id) { var J = entry(id); return J ? "#commons/lists/" + J.list + "/job/" + id : ""; }
+  function address(id) { var J = entry(id); return J ? "#commons/lists/" + J.list + "/job/" + nowId(id) : ""; }
 
   /* The job's items, read once and kept for the visit. A file that fails says so rather than reading as no items. */
   var READ = {};
@@ -1105,14 +1119,55 @@
     return READ[id];
   }
 
+  /* Who a job waits on, in the page's words (Sam, 2026-12-31): waits_on for the job, parts for its shares. */
+  var WAITS = { person: "Needs a person", college: "Waiting on the college", cobi: "COBI can do it" };
+  /* A file built before the job carried its own word says it by its list. */
+  function waitsOn(it) { return (it && (it.waits_on || (it.list === "sam" ? "person" : it.list ? "cobi" : ""))) || ""; }
+  /* A job's size: the courses on programs active in COCI it adds data to or connects. No word where the file carries no size yet. */
+  var SIZED = { courses: ["course", "courses"], colleges: ["college", "colleges"], programs: ["program", "programs"], codes: ["college listing", "college listings"],
+    mids: ["M-ID", "M-IDs"], credentials: ["credential", "credentials"], sources: ["source", "sources"] };
+  function sizeSaid(it) { return !it || it.size === undefined ? "" : it.size ? count(it.size.courses, "course", "courses") : "Size not known"; }
+  /* What the size was counted from, where part of the job has no course on file. */
+  function sizeFrom(it) {
+    var z = it && it.size, u = z && SIZED[z.by];
+    return u && z.matched < z.items ? "Counted from " + z.matched.toLocaleString("en-US") + " of " + count(z.items, u[0], u[1]) + "." : "";
+  }
+  /* A request's day: the month and the day, with the year once it is not this one. */
+  function askDay(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || "")), M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    return m ? M[+m[2] - 1] + " " + +m[3] + (+m[1] === new Date().getFullYear() ? "" : ", " + m[1]) : String(d || "");
+  }
+  function askSaid(a) { return [a && a.access ? "access requested " + askDay(a.access) : "", a && a.export ? "export requested " + askDay(a.export) : ""].filter(Boolean).join(", "); }
+  function asksOf(groups) { var by = {}; (groups || []).forEach(function (g) { (g.asks || []).forEach(function (a) { by[a.name] = a; }); }); return by; }
+  /* Colleges in lines, the ones with the same requests together, the oldest request first and the ones with none last. */
+  function askLines(names, asks) {
+    var by = {}, L = [];
+    (names || []).forEach(function (n) {
+      var a = asks[n], said = askSaid(a);
+      if (!by[said]) L.push(by[said] = { said: said, at: [a && a.access, a && a.export].filter(Boolean).sort()[0] || "9999", names: [] });
+      by[said].names.push(n);
+    });
+    return L.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; }).map(function (x) { return x.names.join(", ") + (x.said ? ": " + x.said : ""); });
+  }
+  /* The shares of a job that more than one party holds, or that has a request on record: { who, words, lines }, the most courses first. */
+  function shares(it) {
+    var P = (it && it.parts || []).slice(), asks = asksOf(it && it.parked), u = PARK_UNIT[it && it.id] || ["item", "items"];
+    if (P.length < 2 && !Object.keys(asks).length) return [];
+    return P.sort(function (a, b) { return (b.courses || 0) - (a.courses || 0); }).map(function (p) {
+      var n = count(p.n, u[0], u[1]);
+      return { who: p.who, words: WAITS[p.who] + ": " + (p.courses == null ? n : count(p.courses, "course", "courses") + (u[0] === "college" ? " at " : ", ") + n), lines: askLines(p.names, asks) };
+    });
+  }
+
   /* A settled or parked group in words: what holds it, how many, why, and which ones (kb/status/priority_items.json parked). */
-  var PARK_STATUS = { settled: "Done", cobi: "Queued on COBI", ruled: "Covered by your ruling", outside: "Waiting outside" };
+  var PARK_STATUS = { settled: "Done", cobi: "Queued on COBI", ruled: "Covered by your ruling", outside: WAITS.college };
   var PARK_UNIT = { cor: ["college", "colleges"], stuck: ["college", "colleges"], topfix: ["college", "colleges"], signin: ["college", "colleges"],
     catalogs: ["college", "colleges"], hunts: ["source", "sources"], programs: ["program", "programs"], nosubj: ["credential", "credentials"],
-    skills: ["credential", "credentials"], held: ["course", "courses"], hunt: ["course", "courses"], titles: ["title", "titles"], exhibit: ["title", "titles"] };
+    skills: ["credential", "credentials"], held: ["course", "courses"], hunt: ["course", "courses"], titles: ["title", "titles"], exhibit: ["title", "titles"], misfile: ["course", "courses"] };
   function parked(id, g) {
-    var u = PARK_UNIT[id] || ["item", "items"];
-    return (PARK_STATUS[g.status] || "Parked") + ", " + Number(g.n).toLocaleString("en-US") + " " + u[g.n === 1 ? 0 : 1] + ". " + g.reason + (g.names && g.names.length ? ": " + g.names.join(", ") : "") + ".";
+    var u = PARK_UNIT[id] || ["item", "items"], asks = asksOf([g]);
+    return (PARK_STATUS[g.status] || "Parked") + ", " + Number(g.n).toLocaleString("en-US") + " " + u[g.n === 1 ? 0 : 1] + ". " + g.reason
+      + (g.names && g.names.length ? ": " + g.names.map(function (n) { var a = askSaid(asks[n]); return n + (a ? " (" + a + ")" : ""); }).join(", ") : "") + ".";
   }
 
   function bot(it) {
@@ -1146,13 +1201,16 @@
       if (/^View: /.test(l)) l = "Where: " + SITE + address(it.id) + " (the list, filtered to this job).";
       if (l.indexOf(ONE) === 0) l = ROUND + " " + ANSWER;
       out.push(l);
-      if (gate && /^Metric: /.test(l)) out.push(gate);
+      if (!/^Metric: /.test(l)) return;
+      if (it.size) out.push("Size: " + count(it.size.courses, "course", "courses") + " on programs active in COCI. " + sizeFrom(it));
+      shares(it).forEach(function (x) { out.push(x.words + (x.lines.length ? " (" + x.lines.join("; ") + ")" : "") + "."); });
+      if (gate) out.push(gate);
     });
     if (!sweep && out.join("\n").indexOf(ROUND) < 0) out.push(ROUND + (/Nothing goes live without me/.test(it.prompt || "") ? "" : " Nothing goes live without me."));
-    return out.join("\n");
+    return out.map(function (l) { return l.replace(/ +$/, ""); }).join("\n");
   }
 
-  var api = { JOBS: JOBS, entry: entry, address: address, read: read, parked: parked, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
+  var api = { JOBS: JOBS, RENAMED: RENAMED, current: current, WAITS: WAITS, waitsOn: waitsOn, sizeSaid: sizeSaid, sizeFrom: sizeFrom, shares: shares, entry: entry, address: address, read: read, parked: parked, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
     rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey },
     rounds: ROUNDS, courses: { match: courseMatch, item: courseItem, named: courseNamed }, titles: { match: titleMatch, item: titleItem, sites: savedSites, apart: joinStop, swap: { items: swapItems, rows: swapRows, stands: titleStands, check: titleCheck, said: titleSaid } }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

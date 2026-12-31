@@ -3,8 +3,8 @@
 //
 // WHAT THIS GUARDS (each a way a bot would work from a list that is not the page's):
 //   (I1) ⭐ the file's items are the model's Priority List: the same ids, in the same order, with the same pillars, as
-//        jobItems returns over the same files; Sam's numbered list first (list "sam",
-//        list_n 1..M), then the rows under "COBI is working on" (list "cobi", list_n null; Clarity, 2026-12-07);
+//        jobItems returns over the same files; one list, numbered 1 to the last (list_n), COBI's own work among the rest
+//        (Sam, 2026-12-31; it was his numbered list, then the rows under "COBI is working on");
 //   (I2) ⭐ every item names an owner bot, from kb/reference/cobi_area_bots.json;
 //   (I3) ⭐ an item that still awaits Sam's ruling never carries a sweep prompt (a ruling job with nothing left awaiting
 //        him, needs_sam.awaiting false, gets one), and one whose own pillar waits on another
@@ -15,12 +15,13 @@
 //   (I7) ⭐ main builds the file and a PR never commits it: commons-data-main.yml runs the builder and stages the file,
 //        and scripts/check_generated.sh's guard names it;
 //   (I8) the page names the actor COBI, never an internal name, in every prompt.
-//   (I9) ⭐ the order is the rank, recomputed on every build (COBIx's audit, Dec 15; S812): each item carries what it frees
-//        times its readiness, each list runs highest first after a pinned milestone, and each row says why it sits there;
-//   (I10) ⭐ a milestone met and not acted on is pinned first: the mapped remint at 636 ready against the 300 trigger, with
-//        213 ready M-IDs off the list pinned Dec 9, leads Sam's list as the Next big move; no pinned gap, no pin;
+//   (I9) ⭐ the order is the size, worked out on every build (Sam, 2026-12-31: "how much college data each job adds or connects, in
+//        one comparable unit"): each item carries the courses it reaches, what they were counted from and who holds it; the list
+//        runs most courses first, and an item whose size is not known comes last (tests/priority_job_sizes.test.js holds the unit);
+//   (I10) ⭐ the second mapped remint, whose trigger is met, ranks by the courses of its ready M-IDs, like every job: it is
+//        never pinned first (it led as the Next big move from Dec 15 to Dec 31, 2026); no pinned gap, no job;
 //   (I11) no recheck date is typed: an item with no computed recheck takes the first Monday after the data day, and
-//        Refresh everything (the same builder) carries the rank.
+//        Refresh everything (the same builder) carries the sizes.
 // Run from repo root: `npm test` (or `node tests/priority_items.test.js`).
 const fs = require("fs");
 const B = require("../scripts/build_priority_items.js");
@@ -38,17 +39,16 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
 
   /* ── (I1) the page's list ── */
   check("(I1) the file holds items", items.length > 3, items.length);
-  const sam = items.filter((x) => x.list === "sam");
-  check("(I1) the jobs under COBI is working on come after Sam's", items.map((x) => x.list).join().indexOf("cobi,sam") < 0, items.map((x) => x.list + ":" + x.id).join());
-  check("(I1) list_n numbers Sam's list only", sam.every((x, i) => x.list_n === i + 1) && items.every((x) => x.list === "sam" || x.list_n === null));
-  const all = F.jobItems(page.M, F.needsModel(page.M), page.M._opts || {}), split = F.droplist.splitJobs(all), raw = split.sam.concat(split.cobi);
+  check("(I1) ⭐ one list: list_n numbers every item in its order, COBI's own work among the rest", items.every((x, i) => x.list_n === i + 1) && items.map((x) => x.list).join().indexOf("cobi,sam") >= 0, items.map((x) => x.list_n + ":" + x.list + ":" + x.id).join());
+  const J0 = await B.jobs({}), raw = J0.raw;
   check("(I1) ⭐ the same ids, order and pillars as jobItems over the same files",
     JSON.stringify(raw.map((it) => [it.key, it.pillar])) === JSON.stringify(items.map((x) => [x.id, x.pillar])));
   check("(I1) each item's pillars are jobStates' output", raw.every((it, i) => JSON.stringify(F.jobStates(it)) === JSON.stringify(items[i].pillars)));
   check("(I1) each item's metric, count, owner and recheck are the page's", raw.every((it, i) => it.metric === items[i].metric && it.n === items[i].n && it.owner === items[i].owner && it.recheck === items[i].recheck));
-  check("(I1) each item's prompt is the page's jobNote (job N of Sam's list; a sweep note under COBI is working on)",
-    raw.every((it, i) => (it.cobi ? F.jobNote(it) : F.jobNote(it, i + 1, split.sam.length)) === items[i].prompt));
-  const FIELDS = ["id", "name", "pillar", "card", "metric", "n", "list", "list_n", "rank", "order", "to", "owner", "recheck", "pillars", "needs_sam", "sam_acted", "prompt", "sweep_prompt", "owner_bot", "state_hash", "live_overlay"];
+  check("(I1) each item's prompt is the page's jobNote, by its place (a sweep note where nothing awaits a person)",
+    raw.every((it, i) => J0.F.jobNote(it, i + 1, raw.length) === items[i].prompt) && items.every((x) => (x.list === "cobi") === /, sweep: /.test(x.prompt.split("\n")[0]) && x.prompt.split("\n")[0].indexOf("job " + x.list_n + " of " + items.length) > 0), items.map((x) => x.prompt.split("\n")[0]).slice(0, 3));
+  J0.w.close();
+  const FIELDS = ["id", "name", "pillar", "card", "metric", "n", "list", "list_n", "size", "waits_on", "parts", "open_question", "order", "to", "owner", "recheck", "pillars", "needs_sam", "sam_acted", "prompt", "sweep_prompt", "owner_bot", "state_hash", "live_overlay"];
   check("(I1) every item carries every field", items.every((x) => FIELDS.every((k) => k in x)), FIELDS.filter((k) => !items.every((x) => k in x)));
 
   /* ── (I2) owner bots ── */
@@ -63,7 +63,7 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
   /* ── (I3) sweep prompts ── */
   check("(I3) ⭐ an item that still awaits Sam's ruling never carries a sweep prompt", items.every((x) => !x.needs_sam.ruling || x.needs_sam.awaiting === false || x.sweep_prompt === null),
     items.filter((x) => x.needs_sam.ruling && x.needs_sam.awaiting !== false && x.sweep_prompt).map((x) => x.id));
-  check("(I3) ⭐ a ruling item under COBI is working on is awaiting false and on the cobi list",
+  check("(I3) ⭐ a ruling item with nothing awaiting a person is awaiting false, and on the cobi list",
     items.every((x) => !x.needs_sam.ruling || (x.needs_sam.awaiting === false) === (x.list === "cobi")), items.map((x) => x.id + ":" + x.list + ":" + x.needs_sam.awaiting));
   check("(I3) the list holds both kinds (a ruling item and a sweep item)", items.some((x) => x.needs_sam.ruling) && items.some((x) => x.sweep_prompt));
   check("(I3) needs_sam is { ruling: bool, why }", items.every((x) => typeof x.needs_sam.ruling === "boolean" && "why" in x.needs_sam && (!x.needs_sam.ruling || x.needs_sam.why)));
@@ -79,9 +79,9 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
       && typeof B.sweepPrompt(Object.assign({}, base, { pillars: { Collect: "done", Curate: "needs action", Connect: "waits on Curate" } }), 1, 1) === "string");
   check("(I3) no sweep prompt when the item needs a ruling, whatever its pillars say",
     B.sweepPrompt(Object.assign({}, base, { needs_sam: { ruling: true, why: "w" }, pillars: { Collect: "done", Curate: "needs action", Connect: "waits on Curate" } }), 1, 1) === null);
-  const swc = B.sweepPrompt(Object.assign({}, base, { pillar: "Collect", needs_sam: { ruling: true, awaiting: false, why: "w" }, pillars: { Collect: "COBI is working on it", Curate: "waits on Collect", Connect: "waits on Collect" } }), null, 13);
-  check("(I3) ⭐ a ruling item with nothing awaiting Sam gets a sweep, unnumbered, under COBI is working on",
-    typeof swc === "string" && /sweep: on CPL Commons \(\w+\), under COBI is working on: /.test(swc) && !/job \S+ of/.test(swc), swc);
+  const swc = B.sweepPrompt(Object.assign({}, base, { pillar: "Collect", needs_sam: { ruling: true, awaiting: false, why: "w" }, pillars: { Collect: "COBI is working on it", Curate: "waits on Collect", Connect: "waits on Collect" } }), 4, 13);
+  check("(I3) ⭐ a ruling item with nothing awaiting Sam gets a sweep, by its place in the list",
+    typeof swc === "string" && swc.indexOf("COBI Courses bot, sweep: job 4 of 13 on CPL Commons (Collect), X.\n") === 0, swc);
   check("(I3) needsSam reads awaiting from the page's split", B.needsSam({ key: "cor", pillar: "Collect", owner: "COBI", rule: "r", cobi: true }).awaiting === false
     && B.needsSam({ key: "cor", pillar: "Collect", owner: "COBI", rule: "r" }).awaiting === true);
   check("(I3) a decision waiting needs Sam's ruling", B.needsSam({ key: "decision-0", pillar: "Curate", owner: "CPL curator", rule: "The decision itself." }).ruling === true);
@@ -143,51 +143,46 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
   /* ── (I8) the actor is COBI ── */
   check("(I8) no prompt, sweep prompt or name renders an internal name", !/\bSky\b/.test(JSON.stringify(doc)));
 
-  /* ── (I9) the rank ── */
-  check("(I9) ⭐ every item carries its rank: unit, what it frees, course equivalents, readiness and score",
-    items.every((x) => x.rank && "unit" in x.rank && typeof x.rank.n === "number" && typeof x.rank.courses === "number"
-      && [1, 0.5, 0.2].indexOf(x.rank.ready) >= 0 && Math.abs(x.rank.score - x.rank.courses * x.rank.ready) <= 1),
-    items.map((x) => x.id + ":" + JSON.stringify(x.rank)));
-  /* Since Dec 16 (Sam's order of operations) the rank orders each group of the order: the same tier and stage. */
-  const grp = (x) => x.order.tier + ":" + x.order.stage;
-  const ordered = (L) => L.every((x, i) => i === 0 || grp(L[i - 1]) !== grp(x) || L[i - 1].rank.pin || L[i - 1].rank.score >= x.rank.score);
-  check("(I9) ⭐ Sam's list runs highest score first inside each group of the order, after any pin", ordered(sam), sam.map((x) => x.id + " " + x.rank.score));
-  check("(I9) ⭐ COBI's list runs highest score first inside each group of the order", ordered(items.filter((x) => x.list === "cobi")), items.filter((x) => x.list === "cobi").map((x) => x.id + " " + x.rank.score));
-  check("(I9) readiness reads the list: a ruling on Sam's list 1 (an outside hand 0.2), COBI's list 0.5",
-    items.every((x) => x.list === "cobi" ? x.rank.ready === 0.5 : x.rank.ready === (/^(terms|signin)$/.test(x.id) ? 0.2 : 1)), items.map((x) => x.id + ":" + x.list + ":" + x.rank.ready));
-  const hunts = items.find((x) => x.id === "hunts");
-  check("(I9) the hunts job ranks by the courses its rows free, not its row count",
-    !hunts || (hunts.rank.unit === "course" && hunts.rank.n === J("kb/status/collect_hunts.json").totals.frees), hunts && hunts.rank);
-  check("(I9) ⭐ every job carries the score that ranks it", items.every((x) => x.rank && Number.isFinite(x.rank.score)), items.filter((x) => !x.rank || !Number.isFinite(x.rank.score)).map((x) => x.id));
-  const wts = F.jobItems(page.M, F.needsModel(page.M), page.M._opts || {}).filter((it) => it.rank.unit === "college")[0];
-  check("(I9) a college counts the course on a program active in COCIs per college", !wts || Math.abs(wts.rank.weight - page.M.courses.active / page.M.allColleges) < 0.01, wts && wts.rank);
+  /* ── (I9) the size ── */
+  const courses = (x) => (x.size ? x.size.courses : null), said = items.map((x) => x.id + " " + courses(x));
+  check("(I9) ⭐ every item carries its size, what it was counted from, and who it waits on",
+    items.every((x) => (x.size === null || (Number.isInteger(x.size.courses) && x.size.courses >= 0 && !!x.size.by && x.size.items >= x.size.matched)) && ["person", "college", "cobi"].indexOf(x.waits_on) >= 0 && x.parts.length > 0), said);
+  check("(I9) ⭐ the list runs most courses first, and a size that is not known comes last", B.orderViolations(items).length === 0 && items.filter((x) => x.size).length > items.length / 2
+    && items.every((x, i) => !i || courses(x) == null || (courses(items[i - 1]) != null && courses(items[i - 1]) >= courses(x))), said);
+  check("(I9) ⭐ an item needs a person only while its question is open", items.every((x) => (x.waits_on === "person") === (x.list === "sam") && (x.waits_on === "person") === !!x.open_question), items.map((x) => [x.id, x.list, x.waits_on, x.open_question]));
+  check("(I9) no item carries the old rank, its pin or its readiness", items.every((x) => !("rank" in x)));
+  const hunts = items.find((x) => x.id === "hunts"), HF = J("kb/status/collect_hunts.json");
+  check("(I9) the hunts job is sized by the courses its colleges still lack, never its row count or more than its rows name",
+    !hunts || (hunts.size && hunts.size.by === "sources" && hunts.size.items === HF.rows.length && hunts.size.courses !== HF.rows.length && hunts.size.courses <= HF.totals.frees), hunts && [hunts.size, HF.totals.frees]);
+  const CD = J("kb/status/commons_data.json"), ownCourses = (name) => CD.live.colleges[String(CD.colleges.find((c) => c.name === name).id)].program_courses.active_courses;
+  const named = items.filter((x) => x.size && x.size.by === "colleges" && x.parts.every((p) => p.names && p.names.length));
+  check("(I9) ⭐ a college counts as its own courses on programs active in COCI, never an average", named.length > 0 && named.every((x) => [].concat(...x.parts.map((p) => p.names)).reduce((n, c) => n + ownCourses(c), 0) === x.size.courses), named.map((x) => [x.id, x.size.courses]));
   /* The Curate burndown on the committed pairs holds the ratchet too (tests/commons_eta_burndown.test.js holds the rest). */
   const CB = page.M.curation && page.M.curation.burn, cbad = (CB ? CB.days : []).filter((r, i, a) => i && a[i - 1].dateN != null && r.left < a[i - 1].left && r.added === 0 && (r.dateN == null || r.dateN > a[i - 1].dateN));
   check("(I9) ⭐ Curate: no date moves later on a day when left fell and nothing was added (the committed pairs)", CB && CB.days.length > 7 && cbad.length === 0, cbad.map((r) => r.n));
 
-  /* ── (I10) the Next big move ── */
+  /* ── (I10) the second mapped remint ── */
   const MAPF = J("kb/status/mapped_remint_readiness.json");
   /* Both gates are given here too, unmet: the live files met the Courses gate on Dec 27, 2026 (526 of 2,650 below the text bar) and the Disciplines gate
      the next day (0 of batch 1's 640 left), and a met gate no longer lifts its job. */
   const STAT = J("kb/status/commons.json");
   Object.assign(STAT.rows.find((r) => r.key === "course").facts.to_confirm, { cards: 213, disciplines: 1, batch1: 28, batch1_of: 640, lifts_to_ready: 200, pending: 0, by_discipline: [{ discipline: "Business", code: "BUSI", cards: 213, batch1: 28, pending: 0, first: "BUSI M1450" }] });
   const over = (ready) => ({ "kb/status/commons.json": STAT, "kb/status/mapped_remint_readiness.json": ready });
+  const LIVE = (MAPF.ready_ids || []).slice(0, 210), PINNED = LIVE.concat(["AAAA M1001", "BBBB M1002", "CCCC M1003"]);
   const withPin = Object.assign({}, MAPF, { ready: 636, trigger: 300, trigger_met: true, pool: 2650, needs_text: 584,
-    pinned: { on: "2026-12-09", count: 564, ready_not_pinned: 213, pinned_not_ready: 141, ready_not_pinned_ids: ["AAAA M1001", "BBBB M1002", "CCCC M1003"] } });
+    pinned: { on: "2026-12-09", count: 564, ready_not_pinned: 213, pinned_not_ready: 141, ready_not_pinned_ids: PINNED } });
   const pdoc = await B.build({ now: "2026-12-15T00:00:00Z", head: "e".repeat(40), files: over(withPin) });
-  /* Since Dec 16 the remint follows Disciplines to confirm, whose gate sits upstream of it (Sam's order of operations). */
-  const rm = pdoc.items.find((x) => x.id === "remint"), cf = pdoc.items.find((x) => x.id === "confirm");
-  check("(I10) ⭐ the mapped remint is pinned as the Next big move, behind only the disciplines its stage waits on",
-    rm && rm.id === "remint" && rm.list === "sam" && rm.list_n === 2 && cf && cf.list === "sam" && cf.list_n === 1 && rm.rank.pin === true && /^Next big move/.test(rm.name), pdoc.items.slice(0, 3).map((x) => x.id));
-  const met = await B.build({ now: "2026-12-15T00:00:00Z", head: "e".repeat(40), files: over(Object.assign({}, withPin, { needs_text: 526 })) });
-  const mm = met.items.find((x) => x.id === "remint"), open = met.items.filter((x) => x.list === "sam" && x.order && x.order.tier === "gate");
-  check("(I10) ⭐ with the Courses gate met, the remint keeps its pin and stands behind every gate still open", rm.order.gate_met === false && mm && mm.order.gate_met === true && mm.rank.pin === true && open.length > 0 && open.every((x) => x.list_n < mm.list_n), mm && [mm.list_n, open.map((x) => x.id)]);
+  const rm = pdoc.items.find((x) => x.id === "remint");
+  check("(I10) ⭐ the second mapped remint stands where its courses put it, with no pin and no other name", rm && rm.list === "sam" && rm.waits_on === "person" && rm.name === "Second mapped remint" && rm.size && rm.size.by === "mids" && rm.size.items === PINNED.length && rm.size.courses > 0
+    && rm.list_n > 1 && B.orderViolations(pdoc.items).length === 0 && !pdoc.items.some((x) => /Next big move/.test(x.name)), rm && [rm.list_n, rm.name, rm.size]);
+  const met = await B.build({ now: "2026-12-15T00:00:00Z", head: "e".repeat(40), files: over(Object.assign({}, withPin, { needs_text: 526 })) }), mm = met.items.find((x) => x.id === "remint");
+  check("(I10) ⭐ with the Courses gate met, its label changes and its place does not", rm.order.gate_met === false && mm && mm.order.gate_met === true && mm.list_n === rm.list_n && met.items.map((x) => x.id).join() === pdoc.items.map((x) => x.id).join(), mm && [rm.list_n, mm.list_n]);
   check("(I10) ⭐ its metric names 636 ready against the 300 trigger, 213 off the pinned list and 141 pinned no longer passing, and whose go it waits on",
     rm && /^636 M-IDs ready against the trigger of 300; 213 ready M-IDs are not on the list pinned Dec 9, 2026, and 141 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go$/.test(rm.metric), rm && rm.metric);
   check("(I10) it counts the 213, on the Courses card, with the Courses bot", rm && rm.n === 213 && rm.card === "courses" && rm.owner_bot && rm.owner_bot.area === "Courses");
   const noPin = await B.build({ now: "2026-12-15T00:00:00Z", head: "e".repeat(40), files: over(Object.assign({}, withPin, { pinned: null })) });
   const under = await B.build({ now: "2026-12-15T00:00:00Z", head: "e".repeat(40), files: over(Object.assign({}, withPin, { ready: 290 })) });
-  check("(I10) no pinned gap on file, or a trigger not met: no pin", !noPin.items.some((x) => x.id === "remint") && !under.items.some((x) => x.id === "remint"));
+  check("(I10) no pinned gap on file, or a trigger not met: no job", !noPin.items.some((x) => x.id === "remint") && !under.items.some((x) => x.id === "remint"));
   check("(I10) the committed readiness builder writes the pinned gap", /doc\["pinned"\] = pinned_gap\(/.test(fs.readFileSync("kb/_mid_mapped_readiness.py", "utf8")));
 
   /* ── (I11) recheck and Refresh everything ── */
@@ -195,7 +190,7 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
   check("(I11) ⭐ the default recheck is the first Monday after the data day (Tue Dec 15 to Mon Dec 21; a Monday to the next)",
     mon === "2026-12-21" && monOn === "2026-12-21", mon + " " + monOn);
   check("(I11) no row carries a typed recheck date", !/recheck: "\d{4}-\d{2}-\d{2}"/.test(SRC) && !/JOB_RECHECK = "/.test(SRC));
-  check("(I11) Refresh everything runs this same builder, so it carries the rank",
+  check("(I11) Refresh everything runs this same builder, so it carries the sizes",
     /build_priority_items/.test(fs.readFileSync("tests/commons_refresh.test.js", "utf8")) || /build_priority_items/.test(fs.readFileSync(".github/workflows/commons-data-main.yml", "utf8")));
 
   page.w.close();

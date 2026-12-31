@@ -4,6 +4,11 @@
    commons_front.js make each item; this script only loads the page in jsdom, the way a test
    does, against the committed files, and writes what the page drew. Nothing about a job is restated here.
 
+   THE ORDER. One list, by the courses each job adds data to or connects, most first (Sam, 2026-12-31); a job whose size is not
+   known comes last. scripts/priority_job_sizes.js turns what a job holds (colleges, programs, M-IDs, codes, credentials) into
+   courses of active programs at a college, from committed files, and jobItems sorts by it. The gates and stages of December 16
+   stay on each item (order) as a label.
+
    WHAT IT ADDS. Per item: the owner bot (kb/reference/cobi_area_bots.json, through the page's botFor), whether the job
    needs a ruling from Sam, a sweep work order for the owner bot, the live overlay the page puts on top of the files, and
    a state hash, so a bot can tell whether the job moved since its order was written. Per Commons card short of 100
@@ -24,6 +29,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { execFileSync } = require("child_process");
+const SIZES = require("./priority_job_sizes.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = "kb/status/priority_items.json";
@@ -52,14 +58,14 @@ function stateHash(it) {
 /* A job needs a ruling from Sam when its work is his curation (a Curate job he owns), an open decision, or a Collect job
    whose colleges he rules on one by one (RULING_JOBS: cor, his hunt-or-ask call per college with no COR source found;
    COBIx's seven-PR note, item 4, 2026-12-06). */
-const RULING_JOBS = { cor: true };
+const RULING_JOBS = { cor: true, stuck: true, topfix: true, programs: true };
 /* The person's part of a job names the role (commons_front.js CURATOR, "CPL curator"); an older owner may still read "Sam". */
 const CURATOR_OWNER = /^(CPL curator|Sam)\b/;
 function needsSam(it) {
   const owner = String(it.owner || "");
-  const ruling = /^decision-/.test(it.key) || RULING_JOBS[it.key] === true || (it.pillar === "Curate" && CURATOR_OWNER.test(owner));
-  /* awaiting: false once nothing on the job waits on him (the page's awaitingSam, carried as it.cobi): the job sits under
-     "COBI is working on", off his numbered list, and its owner bot gets a sweep (the drop-when-ruled spec, 2026-12-07). */
+  const ruling = it.cobi !== true || /^decision-/.test(it.key) || RULING_JOBS[it.key] === true || (it.pillar === "Curate" && CURATOR_OWNER.test(owner));
+  /* awaiting: true only while a question on the job has no answer on record (the page's awaitingSam, carried as it.cobi); once
+     every one is answered its owner bot gets a sweep (the drop-when-ruled spec, 2026-12-07; Sam, 2026-12-31). */
   if (ruling) return { ruling: true, awaiting: it.cobi !== true, why: "A person's curation: " + String(it.rule || "the decision itself").replace(/\.$/, "") + "." };
   if (CURATOR_OWNER.test(owner)) return { ruling: false, why: "No ruling; the curator's part is a hand-over or a request: " + owner + "." };
   return { ruling: false, why: null };
@@ -67,13 +73,13 @@ function needsSam(it) {
 
 /* The work order for the job's owner bot, or null where the bot has nothing it may do yet: the job still awaits Sam's
    ruling, or the job's own pillar waits on another. A ruling job with nothing left awaiting him (needs_sam.awaiting
-   false) gets its sweep; it has no number on his list (n null) and is named as under "COBI is working on". */
+   false) gets its sweep. */
 function sweepPrompt(x, n, of) {
   const lead = x.pillars[x.pillar] || "";
   if ((x.needs_sam.ruling && x.needs_sam.awaiting !== false) || /^waits on /.test(lead)) return null;
   const bot = x.owner_bot ? "COBI " + x.owner_bot.area + " bot" : "COBI";
   return [
-    bot + ", sweep: " + (n ? "job " + n + " of " + of + " on CPL Commons (" + x.pillar + "), " : "on CPL Commons (" + x.pillar + "), under COBI is working on: ") + x.name + ".",
+    bot + ", sweep: " + "job " + n + " of " + of + " on CPL Commons (" + x.pillar + "), " + x.name + ".",
     "State hash: " + x.state_hash + ". If kb/status/priority_items.json carries a different hash for job " + x.id + " when you start, the job moved; read the new item first.",
     "Metric: " + x.metric + ".",
     "Next need: " + x.next_need + ".",
@@ -167,27 +173,36 @@ function onFile(D) {
   return { course_slos: slo == null ? null : slo, program_plos: parts.some((n) => n == null) ? null : parts.reduce((a, n) => a + n, 0) };
 }
 
+/* The page's own job list over the committed files, with what only a build can read beside it: each job's size and the saves in the
+   committed snapshot. The tests read it too, for the keys each job awaits. */
+async function jobs(opts) {
+  const { w, F, M } = await loadPage(opts), Z = SIZES.load(ROOT, (opts && opts.files) || {});
+  return { w, F, M, raw: F.jobItems(M, F.needsModel(M), Object.assign({}, M._opts, { sizeOf: Z.of, saved: Z.saved })) };
+}
+
 async function build(opts) {
   opts = opts || {};
-  const { w, F, M } = await loadPage(opts);
-  const N = F.needsModel(M), raw = F.jobItems(M, N, M._opts || {});
+  const { w, F, M, raw } = await jobs(opts);
   const botsFile = (opts.files && opts.files["kb/reference/cobi_area_bots.json"]) || JSON.parse(fs.readFileSync(path.join(ROOT, "kb/reference/cobi_area_bots.json"), "utf8"));
   const assists = (key) => (botsFile.bots || []).filter((b) => (b.assists || []).indexOf(key) >= 0).map((b) => ({ area: b.area, id: b.id }));
-  /* Sam's numbered list first, then the jobs under "COBI is working on" (unnumbered: list_n null), as the page draws them;
-     "job N of M" counts Sam's list only. */
-  const parts = F.droplist.splitJobs(raw), of = parts.sam.length;
-  const items = parts.sam.concat(parts.cobi).map((it, i) => {
-    const n = it.cobi ? null : i + 1, bot = F.botFor(it.key);
+  /* One list and one set of numbers, COBI's own work beside the rest (Sam, 2026-12-31): list_n is a job's place in it. list says
+     whether the job holds a question for a person (sam) or none (cobi); waits_on says who the work waits on. */
+  const of = raw.length;
+  const items = raw.map((it, i) => {
+    const n = i + 1, bot = F.botFor(it.key);
     const view = it.on ? F.SITE + "#commons/jobs/" + it.key : it.to && it.to.charAt(0) === "#" ? F.SITE + it.to : it.to || "";
     const x = {
       id: it.key, name: it.name, pillar: it.pillar, wave: !!it.wave, card: F.jobCard(it), metric: it.metric, n: it.n,
       /* A long measure, one thought to a line (an array inside is a list), for AI Assist on the lists page. */
       metric_lines: it.metricLines || undefined,
       list: it.cobi ? "cobi" : "sam", list_n: n,
-      /* The rank the page sorts by, recomputed on every build (COBIx's audit, Dec 15; S812): what the job frees, in course
-         equivalents, times its readiness; pin marks the Next big move. */
-      rank: it.rank ? JSON.parse(JSON.stringify(it.rank)) : null,
-      /* Where the order of operations puts the job (Sam, 2026-12-16): the card whose gate it moves (else its own), that
+      /* The size the list is sorted by: the active-program courses the job reaches (courses), what it was counted from (by), how
+         many of its items (items) and how many of them reach one (matched). Null: not known. */
+      size: it.size ? JSON.parse(JSON.stringify(it.size)) : null,
+      /* Who it waits on (person, college, cobi), its shares with each one's items, courses and names, and the question still open. */
+      waits_on: it.waits, parts: JSON.parse(JSON.stringify(it.parts)),
+      open_question: it.cobi || !it.awaits ? null : it.awaits.question,
+      /* The gate and stage, a label (Sam, 2026-12-16 and 2026-12-31): the card whose gate the job moves (else its own), that
          card's stage, and its group: gate (it moves an unmet gate), mission (the rest of a card's work) or hopper. */
       order: JSON.parse(JSON.stringify(it.order || null)),
       to: it.to || "#commons/jobs/" + it.key, owner: it.owner, recheck: it.recheck,
@@ -212,19 +227,19 @@ async function build(opts) {
       open: lines.filter((l) => !l.met).map((l) => l.label), jobs: items.filter((x) => x.card === k).map((x) => x.id),
       pillars: cs[k] ? JSON.parse(JSON.stringify(cs[k])) : null, owner_bot: cardOwner(botsFile, k) };
   }).filter((c) => c.short_of_100).map((c) => { delete c.short_of_100; return c; });
-  /* The order of operations as the page computed it: each gate's figure, threshold and whether it is met, and each
-     card's stage and edges. A fault in the goals file, or a list that breaks the order, stops the build. */
+  /* The gates and stages as the page computed them, for each row's label: each gate's figure, threshold and whether it is met, and
+     each card's stage and edges. A fault in the goals file, or a list out of its order, stops the build. */
   const faults = F.orderFaults(M.goals), OS = JSON.parse(JSON.stringify(F.orderState(M))), gcards = (M.goals && M.goals.cards) || {};
   if (faults.length) throw new Error("kb/reference/commons_card_goals.json, the order of operations: " + faults.join("; "));
   const order_of_operations = { stages: OS.stages, gates: OS.gates,
     cards: Object.keys(gcards).map((k) => ({ card: k, goal: gcards[k].goal || null, stage: gcards[k].stage == null ? null : gcards[k].stage, depends_on: (gcards[k].depends_on || []).slice(),
       unblocks: (gcards[k].unblocks || []).slice(), hopper: !!gcards[k].hopper })) };
-  const broke = orderViolations(items, order_of_operations);
-  if (broke.length) throw new Error("The Priority List breaks the order of operations: " + broke.join("; "));
+  const broke = orderViolations(items);
+  if (broke.length) throw new Error("The Priority List is out of order: " + broke.join("; "));
   w.close();
   return {
     order_of_operations: order_of_operations,
-    about: "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
+    about: "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order: size.courses, the courses of active programs the job adds data to or connects, most first, and a job whose size is not known last. waits_on names who the work waits on and parts its shares. order_of_operations carries each gate as computed and each card's stage and edges, a label since December 31, 2026; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
     generated_at: opts.now || new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
     head: opts.head !== undefined ? opts.head : headSha(),
     items: items,
@@ -239,24 +254,14 @@ async function build(opts) {
   };
 }
 
-/* The two ways a list breaks the order of operations (Sam, 2026-12-16), as sentences, inside each list (Sam's numbered
-   list and the rows under COBI is working on are drawn apart): an item above a job that moves the unmet gate of a card
-   its own card depends on, directly or through another; and a hopper item above one that is not. O is the file's
-   order_of_operations ({ gates, cards }). */
-function orderViolations(items, O) {
-  const cards = {}, out = [];
-  ((O && O.cards) || []).forEach((c) => { cards[c.card] = c; });
-  const gates = (O && O.gates) || {};
-  const up = (k) => { const seen = {}; (function walk(x) { ((cards[x] || {}).depends_on || []).forEach((d) => { if (!seen[d]) { seen[d] = true; walk(d); } }); })(k); return Object.keys(seen); };
-  ["sam", "cobi"].forEach((list) => {
-    const L = (items || []).filter((x) => x.list === list);
-    L.forEach((a, i) => {
-      const needs = a.order && a.order.card ? up(a.order.card).filter((c) => gates[c] && !gates[c].met) : [];
-      L.slice(i + 1).forEach((b) => {
-        if (a.order && b.order && a.order.hopper && !b.order.hopper) out.push(a.id + " is a hopper item and sits above " + b.id + ", which is not");
-        needs.forEach((c) => { if ((gates[c].jobs || []).indexOf(b.id) >= 0 && !(b.order && b.order.hopper)) out.push(a.id + " sits above " + b.id + ", which moves the unmet gate of " + c + ", a card " + a.order.card + " depends on"); });
-      });
-    });
+/* The ways a list breaks its order, as sentences: a job above one that reaches more courses, or a job of no known size above one
+   that has a size. */
+function orderViolations(items) {
+  const n = (x) => (x.size && typeof x.size.courses === "number" ? x.size.courses : null), out = [];
+  (items || []).slice(1).forEach((b, i) => {
+    const a = items[i], p = n(a), q = n(b);
+    if (p == null && q != null) out.push(a.id + ", whose size is not known, sits above " + b.id + " (" + q + " courses)");
+    else if (p != null && q != null && p < q) out.push(a.id + " (" + p + " courses) sits above " + b.id + " (" + q + ")");
   });
   return out;
 }
@@ -267,7 +272,7 @@ function same(a, b) {
   return strip(a) === strip(b);
 }
 
-module.exports = { build, onFile, loadPage, orderViolations, stateHash, needsSam, sweepPrompt, goalLine, cardOwner, same, LIVE_OVERLAY, OUT };
+module.exports = { build, jobs, onFile, loadPage, orderViolations, stateHash, needsSam, sweepPrompt, goalLine, cardOwner, same, LIVE_OVERLAY, OUT };
 
 if (require.main === module) {
   build().then((doc) => {

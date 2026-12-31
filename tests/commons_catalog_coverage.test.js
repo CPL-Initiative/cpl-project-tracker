@@ -100,9 +100,9 @@ async function model(files) {
   DEC6[DATA_PATH].statewide.harvested = DEC6[DATA_PATH].statewide.colleges - 3;
   const x = await bar(DEC6), m = await model(DEC6);
   check("(C1) ⭐ the headline reads the catalog items: 32,809 of 40,550 (81%)", x.head("catalogs") === "32,809 of 40,550 catalog items collected (81%): programs and program outcomes", x.head("catalogs"));
-  /* 40,550 less 32,809 is 7,741; 177,472 less 77,412 is 100,060. */
-  check("(C1) ⭐ the course outline items are counted apart: 77,412 of 177,472, and the job says what is left of each",
-    m.split.outlines.collected === 77412 && m.split.outlines.needed === 177472 && m.job("catalogdata").metric.indexOf("107,801 items: 7,741 from catalogs, 100,060 from course outlines; ") === 0, JSON.stringify(m.split) + " | " + m.job("catalogdata").metric);
+  /* 177,472 less 77,412 is 100,060. */
+  check("(C1) ⭐ the course outline items are counted apart: 77,412 of 177,472, and the SLO and objective jobs hold what is left of them",
+    m.split.outlines.collected === 77412 && m.split.outlines.needed === 177472 && m.job("slos").n + m.job("objectives").n === 100060, JSON.stringify(m.split) + " | " + [m.job("slos").n, m.job("objectives").n]);
   check("(C2) the colleges with a saved catalog read are the file's own count", m.collected.n === 115 && m.collected.of === 118 && m.collected.words === "colleges", JSON.stringify(m.collected));
 
   /* (C4) the Programs tab: the census leads when the headline lags */
