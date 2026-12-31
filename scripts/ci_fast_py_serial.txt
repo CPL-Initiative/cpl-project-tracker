@@ -1,0 +1,7 @@
+# Python tests the fast job runs alone, first, before the four-at-a-time batch.
+# A test belongs here when it writes inside the working tree, moves the git index,
+# or creates a temporary file under the repository. One path per line; the comment
+# after it is the reason. A test the selection did not pick is ignored.
+
+tests/adult_ed_rebuild_test.py  # writes library/adult-ed-cpl-starting-points/caep_core.json and caep_details.json, then restores them
+tests/ccr_universe_orbits_test.py  # creates a temporary directory under the repository root
