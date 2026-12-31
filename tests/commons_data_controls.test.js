@@ -508,7 +508,7 @@ function audit(x, where, bad, seen) {
     /* Two ACCTA courses, an older read of the first (dropped by the newest-read rule), 520 filler rows so the read takes
        two pages, and a course whose only list is empty. */
     ROWS.push({ course_code: "ACCT A101", course_title: "Financial Accounting", kind: "slo", outcomes: ["Old wording"], fingerprint: "f0", read_run: 1, source_kind: "catalog", loaded_at: "2026-11-01T00:00:00Z" });
-    ROWS.push({ course_code: "ACCT A101", course_title: "Financial Accounting", kind: "objective", outcomes: ["Explain the accounting cycle."], fingerprint: "f2", read_run: 2, source_kind: "catalog", loaded_at: "2026-11-09T00:00:00Z" });
+    ROWS.push({ course_code: "ACCT A101", course_title: "Financial Accounting", kind: "objective", outcomes: ["Explain the accounting cycle."], fingerprint: "f2", read_run: 2, source_kind: "other", source_system: "ccn_template", loaded_at: "2026-11-09T00:00:00Z" });
     ROWS.push({ course_code: "ACCT A101", course_title: "Financial Accounting", kind: "slo", outcomes: ["Prepare financial statements.", "Record journal entries."], fingerprint: "f1", read_run: 2, source_kind: "catalog", source_system: "courseleaf", loaded_at: "2026-11-09T00:00:00Z" });
     for (let i = 0; i < 520; i++) ROWS.push({ course_code: "ANTH A" + (100 + i), course_title: "Filler " + i, kind: "slo", outcomes: ["Filler outcome " + i], fingerprint: "a" + i, read_run: 2 });
     ROWS.push({ course_code: "ACCT A200", course_title: "Empty Course", kind: "slo", outcomes: [], fingerprint: "e", read_run: 2 });
@@ -537,6 +537,8 @@ function audit(x, where, bad, seen) {
       check("drill 3 ⭐: the next click opens the course's SLO text, the newest read only, SLOs before objectives",
         cb.getAttribute("aria-expanded") === "true" && /Prepare financial statements\./.test(txt(tx)) && !/Old wording/.test(txt(tx))
         && JSON.stringify(blocks) === JSON.stringify(["slo", "objective"]) && /Explain the accounting cycle/.test(txt(tx)), [blocks, txt(tx).slice(0, 160)]);
+      check("drill 3b ⭐: a list from the statewide outline names it, never the college's page nor the loader's own code (S881)",
+        /As printed in the statewide course outline, read /.test(txt(tx)) && /\(courseleaf\)/.test(txt(tx)) && !/ccn_template|the college's page/.test(txt(tx)), txt(tx).slice(-260));
       const eb = more.querySelector('button[data-course="ACCT A200"]');
       eb.click(); await settle();
       const et = z.d.getElementById(eb.getAttribute("aria-controls"));
