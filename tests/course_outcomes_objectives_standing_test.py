@@ -454,12 +454,13 @@ class FakeTable:
 def run_main(table, argv, batch=None):
     """load.main against the pinned Cuesta read and a fake table, receipts in a temp dir: (exit, receipt)."""
     saved = (load.read_files, load._rpc, load.RECEIPTS, load.BATCH, os.environ.get("SUPABASE_SERVICE_KEY"),
-             load.whole_run_problem, load._get_page)
+             load.whole_run_problem, load._get_page, load._probe)
     tmp = tempfile.mkdtemp(prefix="co_load_")
     load.read_files = lambda host, slugs=None: [CUESTA]
     load.whole_run_problem = lambda host, slugs, paths: None  # a trial file is no run; the refusal has its own check
     load._rpc = table.rpc
     load._get_page = table.page
+    load._probe = lambda path, key: 200   # the table has the confidence and flags columns
     load.RECEIPTS = tmp
     if batch:
         load.BATCH = batch
@@ -468,7 +469,7 @@ def run_main(table, argv, batch=None):
         code = load.main(argv)
     finally:
         load.read_files, load._rpc, load.RECEIPTS, load.BATCH = saved[:4]
-        load.whole_run_problem, load._get_page = saved[5], saved[6]
+        load.whole_run_problem, load._get_page, load._probe = saved[5:8]
         if saved[4] is None:
             os.environ.pop("SUPABASE_SERVICE_KEY", None)
         else:
