@@ -1,0 +1,54 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page, the second read (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 08422, 21273. The first read, run 52912168106, printed too little of these pages. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Fullerton College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/musical-theatre-level-1-certificate/",
+   "why": "08422: its outcomes, on the page's own tab",
+   "capture_view": true,
+   "expand": true,
+   "part": [
+    {
+     "from": "^Program Student Learning Outcomes\\n(?!PROGRAM CODE|Program Student)",
+     "to": "^\\[Tab: |^PROGRAM CODE|^(?:contact|faculty|counsel)",
+     "lines": 30
+    },
+    {
+     "only": "^Outcome \\d",
+     "lines": 30
+    }
+   ]
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/fashion/fashion-design-certificate/",
+   "why": "21273: its outcomes, on the page's own tab",
+   "capture_view": true,
+   "expand": true,
+   "part": [
+    {
+     "from": "^Program Student Learning Outcomes\\n(?!PROGRAM CODE|Program Student)",
+     "to": "^\\[Tab: |^PROGRAM CODE|^(?:contact|faculty|counsel)",
+     "lines": 30
+    },
+    {
+     "only": "^Outcome \\d",
+     "lines": 30
+    }
+   ]
+  }
+ ]
+}
