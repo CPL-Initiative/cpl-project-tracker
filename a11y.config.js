@@ -97,13 +97,13 @@ async function resourceLinksChecks(page) {
    under the chosen theme. Then the line under the pointer and at keyboard focus, the skip link over the words, and the list that Resource Links opens.
    A page that leaves room under its masthead ({ flat: true }) has a plain blue bar instead of the join; { noSkip: true } is a page that has never had a skip link. */
 async function mastheadChecks(page, { flat, noSkip } = {}) {
-  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) }), WORDS = ".cpl-band-mast .cplh-in :is(a,button,.cplh-theme>span):not(.cplh-panel *)";
+  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) }), WORDS = ".cpl-band-mast .cplh-in :is(a,button,summary,.cplh-theme>span,[role=status]):not(.cplh-panel *)";
   for (const width of [1440, 1024, 800, 390, 320]) {
     await page.setViewportSize({ width, height: 900 }); await page.mouse.move(width / 2, 890); await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await page.waitForTimeout(150);
     const words = await page.evaluate((q) => Array.from(document.querySelectorAll(q)).filter((e) => e.getClientRects().length).map((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(), on = e.getAttribute("aria-pressed") === "true";
       const line = c.textDecorationLine + (c.textDecorationLine === "none" ? "" : " " + c.textDecorationColor), gold = getComputedStyle(document.querySelector(".cpl-band-mast")).getPropertyValue("--band-gold").trim();
       const probe = document.createElement("i"); probe.style.color = gold; document.body.appendChild(probe); const want = on ? "underline " + getComputedStyle(probe).color : "none"; probe.remove();
-      return { says: e.textContent.trim(), ink: c.color.match(/[\d.]+/g).slice(0, 3).map(Number), x: r.left, y: r.top, w: r.width, h: r.height, plain: line === want && parseFloat(c.borderTopWidth) === 0 && parseFloat(c.borderBottomWidth) === 0 && /^rgba\(0, 0, 0, 0\)$/.test(c.backgroundColor), act: /^(A|BUTTON)$/.test(e.tagName) }; }), WORDS);
+      return { says: e.textContent.trim(), ink: c.color.match(/[\d.]+/g).slice(0, 3).map(Number), x: r.left, y: r.top, w: r.width, h: r.height, plain: line === want && parseFloat(c.borderTopWidth) === 0 && parseFloat(c.borderBottomWidth) === 0 && /^rgba\(0, 0, 0, 0\)$/.test(c.backgroundColor), act: /^(A|BUTTON|SUMMARY)$/.test(e.tagName) }; }), WORDS);
     const join = await page.evaluate(() => document.querySelector(".cpl-band-mast").getBoundingClientRect().bottom), reach = await page.evaluate(() => { const b = document.querySelector(".cpl-band-below"); return b && parseFloat(getComputedStyle(b).borderTopWidth); });
     const room = { masthead: join, "the band behind it": reach, over: Math.min(...words.map((w) => w.y)), under: join - Math.max(...words.map((w) => w.y + w.h)) };
     say(width + (flat ? "px: the masthead stands alone" : "px: the band reaches up by the masthead's whole height") + ", and there is room over and under the words", (flat ? reach === null : reach !== null && Math.abs(join - reach) < 0.5) && room.over >= 8 && room.under >= 8, room);
@@ -131,6 +131,18 @@ async function mastheadChecks(page, { flat, noSkip } = {}) {
   if (!noSkip) await page.focus('body a[href^="#"]'); const skip = noSkip ? [] : await page.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(); return [0.1, 0.5, 0.9].map((k) => { const on = document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2); return on === e ? "itself" : on && on.textContent.trim().slice(0, 30); }); });
   if (!noSkip) say("the skip link stands over the masthead's words when the keyboard reaches it", skip.length === 3 && skip.every((x) => x === "itself"), skip);
   return out.concat(await resourceLinksChecks(page));
+}
+// The Fact Sheet's own menu on the masthead, Print or save: its two words open inside the window, a keyboard reaches them, and
+// the masthead stays as tall as the blue behind it is drawn for.
+async function factsheetMenuChecks(page) {
+  const out = [], WORD = "header.cplh .save-menu > summary", tall = () => page.evaluate(() => document.querySelector("header.cplh").getBoundingClientRect().height);
+  for (const width of [1280, 600, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 }); await page.waitForTimeout(150); const shut = await tall(); await page.focus(WORD); await page.keyboard.press("Enter"); await page.waitForTimeout(150);
+    const s = await page.evaluate(() => { const m = document.querySelector("header.cplh .save-menu"), r = m.querySelector(".save-menu-list").getBoundingClientRect(); return { open: m.open, left: Math.round(r.left), right: Math.round(r.right), window: innerWidth }; });
+    await page.keyboard.press("Tab"); s["Tab reaches"] = await page.evaluate(() => document.activeElement.id); s.grew = await tall() - shut; await page.focus(WORD); await page.keyboard.press("Enter");
+    out.push({ name: width + "px: Print or save opens its words inside the window, and the masthead keeps its height", ok: s.open && s.left >= 0 && s.right <= s.window && s["Tab reaches"] === "btn-print" && s.grew === 0, detail: JSON.stringify(s) });
+  }
+  return out;
 }
 // A page whose Ask Sierra is the bar's own chip (the funding page since 2026-10-26, Sam: "Add
 // the Ask Sierra chip in the lower right corner"): open her as the chip does.
@@ -3784,6 +3796,21 @@ module.exports = {
        carries its own label through ::before (factsheet.css, the 560px block).
        Measured S350 at 390px: 56 figures, none without its label. */
     mayHideBelow: [".sw-head"],
+    /* COBI's blue masthead since 2026-12-31, with a line of the page's own tools. */
+    keyboard: async (page) => (await mastheadChecks(page)).concat(await factsheetMenuChecks(page)),
+  },
+  /* What is CPL? pressed on the Fact Sheet: the window frames a section of the page it stands on. */
+  "fact-sheet-what-is-cpl": {
+    file: "fact-sheet/index.html",
+    title: "CPL Fact Sheet, What is CPL? and the common terms, dark",
+    widths: [390, 1280],
+    settle: 1200,
+    mayHideBelow: [".sw-head"],
+    seed: async (page) => {
+      await page.waitForSelector("#cplh-panel [data-cpllk]", { state: "attached", timeout: 20000 }); await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+      for (const word of ["[data-cplh-links]", '#cplh-panel [data-cpllk="cpl"]']) { await page.focus(word); await page.keyboard.press("Enter"); await page.waitForTimeout(400); }
+    },
+    keyboard: (page) => cplWindowChecks(page, ["Resource Links", "Resource Links", "Resource Links"]),
   },
   /* Ask Sierra open beside the Fact Sheet (Sam, Open Asks Sheet 126 card 1: the side bar in
      place of the drawer), from her chip: the page's own word left the header on 2026-10-30
@@ -3809,6 +3836,7 @@ module.exports = {
     title: "CPL Fact Sheet (public), dark",
     mayHideBelow: [".sw-head"],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")),
+    keyboard: mastheadChecks,
   },
 
   /* The public CPL Library (2026-10-20). It reads cpl_library_public() live, which a
