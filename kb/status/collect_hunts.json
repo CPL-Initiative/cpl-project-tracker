@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 341,
-    "frees": 18737,
+    "rows": 342,
+    "frees": 21378,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 18737,
+      "courses": 21378,
       "credentials": 847,
       "other": 5003,
       "programs": 2551
@@ -17,6 +17,10 @@
       "cr_map_cr_id": {
         "rows": 1,
         "frees": 31055
+      },
+      "outline_words_filed_as_objectives": {
+        "rows": 1,
+        "frees": 2641
       },
       "reader_fix": {
         "rows": 11,
@@ -445,6 +449,33 @@
       "pillar": "Collect",
       "rank": null,
       "what_is_unreachable": "A MAP CR ID for each credit recommendation; the view has no ID column"
+    },
+    {
+      "id": "hunt-courses-final-exam-lines-stand-as-objectives-s881",
+      "key": "hunt-courses-final-exam-lines-stand-as-objectives-s881",
+      "kind": "outline_words_filed_as_objectives",
+      "area": "courses",
+      "college": "Mt. San Antonio College and nine others",
+      "pillar": "Curate",
+      "source": "public.course_outcomes, read live 2026-12-30 about 3:58 PM PT, after kb/migrations/2026-12-30_s881_outcome_form_words.sql took the outline form's own words out of 3,393 lists",
+      "reason": "2,644 objectives in 2,641 lists at ten colleges are the words Final examination and nothing else: 1,555 at Mt. San Antonio College, 849 at East Los Angeles, 62 at Los Angeles City, 57 at Los Angeles Trade Technical and 44 at Los Angeles Harbor. They name a meeting of the class, not something a student learns. The form-words rule left them because they are the college's own line, not the form's, so they need a rule of their own: the line leaves only where it stands alone and the list keeps at least one objective.",
+      "examples": [
+        "East Los Angeles A S L 001: 'Final examination.' is one of its 22 objectives",
+        "East Los Angeles A S L 004: one of 12",
+        "Cerritos AUTO 205: one of 4"
+      ],
+      "found_on": "2026-12-30",
+      "recheck_on": "2027-01-06",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 2641,
+        "what": "course objective lists"
+      },
+      "actions": [
+        "No source"
+      ],
+      "leaves_when": "A reviewed migration with its undo file takes the lines out, no list is emptied, and a live count of objectives that say only Final examination reads 0.",
+      "from": "kb/reference/area_hunt_seeds.json"
     },
     {
       "area": "courses",
