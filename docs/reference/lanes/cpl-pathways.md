@@ -34,11 +34,15 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
 
 ### What is on it
 
-- **Its own header, with a path back** (Sam, December 31; #5968, looked at live at 7:30 AM PT). COBI's header is off the page while CPL
-  Pathways is open and returns on every other view. The path begins with COBI, then the view the visit came from: *COBI / CPL Pathways*,
-  *COBI / My College / CPL Pathways / Citrus College*, *COBI / Credential Catalog / CPL Pathways*. Each step is a link, and nothing is
-  stored. `BARE` and `COBI_FRONT.begun()` in `cobi_front.js` hold the rule, `cpl_pathways_frame.js` draws the path, and
-  `tests/cobi_front.test.js` *B2* guards both.
+- **Its own header, with a path back** (#5968): *COBI / My College / CPL Pathways / Citrus College*, each step a link, nothing stored
+  (`BARE` and `COBI_FRONT.begun()` in `cobi_front.js`; `cpl_pathways_frame.js`; guard `tests/cobi_front.test.js` *B2*).
+- **Student, College or Partner comes first** (#5978, looked at live). A visit that reaches the front page chooses one; a shared link to
+  a program or college never waits on it, and the choice lives in memory only. The header then holds one row: the question or search box,
+  the college, *Ask Sierra* and *Search*. *Featured programs showing all stages, from high school to
+  Bachelor's and Career* follows. A student and a partner see no catalog checks; a program or course page tells them its confidence in one
+  line and sends them to the college's catalog and a counselor. The pages say *CPL* where *credit* was vague. *Resource Links*, with
+  *What is CPL?* first, is in COBI's header (#5981) and comes to this one ([#5986](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5986)),
+  all from `resource_links.js`; the window shows the Fact Sheet's own section.
 - **A page for each credential** (#5895): the route across the top (Class, Certification, Credit, Program, Degree, Work), then the
   colleges that give credit, the programs it counts in, the classes toward it, the regions and the skills. Its doors: *Colleges and
   classes* on a program's certification, *Degree route* on the Adult Ed page and in the Credential Catalog (settled credentials only),
@@ -142,10 +146,15 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
 
 ## Next
 
-1. **The good features, on the Catalog and then on the Adult Ed and noncredit page** (Sam, December 31). The Catalog's part, in his
-   order, is the [library lane](library.md)'s, *The Credential Catalog*; the Adult Ed and noncredit page follows it. **Open figures that
-   filter, on the other views,** are on `claude/open-figures-s881`: one style, `cpl-figs` in `commons_look.js`, which College Data
-   Collection, the Collection ETA and College Collections' lists take there. The Adult Ed page and My College are to come.
+1. **The good features on the Catalog, then on the Adult Ed and noncredit page** (Sam, December 31). The Catalog's part is the
+   [library lane](library.md)'s. **Open figures that filter, on the other views:** [#5984](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5984), fifteen views, one
+   style (`cpl-figs`). The Adult Ed and noncredit page takes its turn after that merge.
+   **Cal-JAC's path from the partner's page** (Sam, December 31):
+   [#5982](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5982), `#cpl-pathways/partner/cal-jac`, from its EMT Academy to Moreno Valley's bachelor's. Two gaps it shows: the
+   Firefighter Journeyperson Certificate has no statewide recommendation on file, and Moreno Valley gives CPL for none of the five.
+   **More complete pathways to feature** (Sam): COBIx extends `kb/_build_cpl_pathways_candidates.py` (the adult
+   school stage from the class list, each stage in the pathway's own field, a family for each); then the featured row reads the complete
+   families, Moreno Valley, Santa Ana, Cerritos and West Los Angeles first.
 2. **The employer view:** [a picture](https://claude.ai/artifact/Uva8LmYCKVF9vNstCoBgxf) of one job in one region (emergency medical
    technicians, Inland Empire and Desert) is with Sam, and nothing is built until he reacts. To become real it needs a link from each
    program and credential to its jobs. It names a region's workforce board as a place, never as a partner
@@ -155,17 +164,15 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
 4. **Left of a request:** *Request Adopt* on a phone, and `/sent`, which draws only once a request is saved.
 5. **Colleges that teach it, the rules still to write:** notary public (West Los Angeles CAOT 023A to C, and East Los Angeles LAW 002, by
    its outcomes and not its title), loan signing agent and dialysis technician. Left out of *Related credit*: College of the Canyons'
-   *Medical Assisting*, whose units sit in two screenwriting courses (MEA 108, 208); read that exhibit in MAP first. Modesto Junior
-   College's exhibits for MDAST 322, 323, 325 and 326 say *Industry Certification* and never name the one they accept.
+   *Medical Assisting*, whose units sit in two screenwriting courses (MEA 108, 208); read that exhibit in MAP first.
 6. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`): 17 working pages open every night at 12:19 UTC with the live database, and
-   a page joins with one row. Started by hand on December 31, all 17 pass (run 52994179845); the schedule had not fired by 7:52 AM PT, so
-   look again January 1. A session asks for its own look by a new line in `kb/live_pages/.run` on a `claude/` branch. Left: dark and the signed-in views; Safari and Firefox; one CVC chip at rest.
+   a page joins with one row; its first scheduled run is to be seen January 1. A session asks for its own look by a new line in
+   `kb/live_pages/.run` on a `claude/` branch. Left: dark and the signed-in views; Safari and Firefox; one CVC chip at rest.
 7. **Retiring the Adult Ed page** is Sam's to say.
 
-**A stop before the fire certificate:** we hold no fire pre-apprenticeship. The statewide one Sky 881 found on the web is Cal-JAC's
-Firefighter Pre-Apprenticeship Academy, an EMT academy, and EMT has its route at Moreno Valley already. A stop needs a class we hold; Sam
-may send the name of a local one. **For Sam, later:** may pay from the Centers of Excellence show beyond the ironworkers'? Its reuse
-terms are not confirmed.
+**A stop before the fire certificate:** Cal-JAC's Firefighter Pre-Apprenticeship Academy is an EMT academy, and its path is #5982. We hold
+no local fire pre-apprenticeship; Sam may send the name of one. **For Sam, later:** may pay from the Centers of Excellence show beyond the
+ironworkers'? Its reuse terms are not confirmed.
 
 ## How it works
 
