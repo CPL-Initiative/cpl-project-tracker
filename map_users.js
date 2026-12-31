@@ -43,7 +43,9 @@
                 // The CPL Coordinator compared across MAP College Contacts and the
                 // landing page (Jessica and Sam, 2026-11-05); null until
                 // map_cpl_coordinator_compare() answers a signed-in reader.
-                coordCmp: null, coordCmpError: null, coordCmpFilter: "all" };
+                coordCmp: null, coordCmpError: null, coordCmpFilter: "all",
+                // The figure whose colleges alone are listed, in the first three lenses (the fourth has coordCmpFilter).
+                fig: null };
 
   // ── Auth (shared cpl_sb magic-link session + cpl_team_pass phrase) ──
   // Reads-only here; the roster RLS validates the access token / x-team-pass
@@ -82,10 +84,7 @@
       ".mapu { max-width: 1100px; margin: 0 auto; color: var(--text-body); }",
       ".mapu h2 { color: var(--navy-primary); margin: 16px 0 4px; }",
       ".mapu-intro { color: var(--text-muted); max-width: var(--cpl-measure,none); margin: 0 0 12px; font-size: .92rem; }",
-      ".mapu-stat { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 14px; }",
-      ".mapu-stat .box { flex:1 1 150px; border:1px solid var(--border); border-radius:8px; background: var(--surface-subtle); padding:10px 12px; }",
-      ".mapu-stat .box .n { font-size:1.5rem; font-weight:700; color: var(--navy-primary); }",
-      ".mapu-stat .box .l { font-size:.74rem; color: var(--text-muted); text-transform:uppercase; letter-spacing:.05em; }",
+      ".mapu .cpl-fig-date { white-space:nowrap; }",
       ".mapu-toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 12px; }",
       ".mapu-toolbar input.q { flex:1 1 220px; min-width:180px; padding:8px 12px; border:1px solid var(--border-strong); border-radius:6px; font-size:.9rem; }",
       ".mapu-toolbar input.q:focus { border-color: var(--navy-secondary); }",
@@ -1678,8 +1677,25 @@
       }).join("");
   }
 
+  /* An open figure (cpl-figs, the look every COBI view shares, commons_look.js). It is a button, a filter of the list below, where
+     it counts some of the list and never all or none; else it is text. */
+  function fig(n, label, key, now, note) {
+    var tag = key ? "button" : "div";
+    return "<" + tag + (key ? ' type="button" data-fig="' + key + '" aria-pressed="' + (key === now) + '"' : "")
+      + (note ? ' title="' + esc(note) + '"' : "") + '><span class="n">' + n + '</span> <span class="l">' + esc(label) + "</span></" + tag + ">";
+  }
+  function some(n, of) { return n > 0 && n < of; }
+  // The roster's figures that list their colleges.
+  var ROSTER_FIGS = {
+    coord: function (r) { return !!coordFor(r.college).coord; },
+    nclead: function (r) { return !!coordFor(r.college).ncLead; },
+    nonusers: function (r) { return landingMissing(landingFor(r.college)) > 0; }
+  };
+  function rosterFig(k) { var all = state.summary || []; return some(all.filter(ROSTER_FIGS[k]).length, all.length) && k; }
+
   function filteredSorted() {
     var rows = (state.summary || []).slice();
+    if (ROSTER_FIGS[state.fig] && rosterFig(state.fig)) rows = rows.filter(ROSTER_FIGS[state.fig]);
     var q = state.q.trim().toLowerCase();
     if (q) rows = rows.filter(function (r) { return (r.college || "").toLowerCase().indexOf(q) >= 0; });
     rows.sort(function (a, b) {
@@ -1698,6 +1714,8 @@
 
   function render(root) {
     ensureCss();
+    // The page's loading box (dashed, centered) is inline on the root and would stay around the painted tab.
+    root.removeAttribute("style");
     if (state.loading) { root.innerHTML = '<div class="mapu"><p class="mapu-gate">Loading MAP users…</p></div>'; return; }
     if (state.error) {
       root.innerHTML = '<div class="mapu"><div class="mapu-empty">Could not load MAP users ('
@@ -1734,16 +1752,14 @@
       });
     }
 
-    html += '<div class="mapu-stat">'
-      + '<div class="box"><div class="n">' + totalUsers.toLocaleString() + '</div><div class="l">MAP users</div></div>'
-      + '<div class="box"><div class="n">' + totalColleges + '</div><div class="l">Colleges</div></div>'
-      + '<div class="box"><div class="n">' + fmtDate(lastSynced) + '</div><div class="l">Data as of</div></div>'
-      + '<div class="box"><div class="n">' + (cc ? cc.coord + " of " + cc.of : "TBA")
-      + '</div><div class="l">CPL Coordinators on landing pages</div></div>'
-      + '<div class="box"><div class="n">' + (cc && state.coord.ncLeadKnown ? cc.ncLead + " of " + cc.of : "TBA")
-      + '</div><div class="l">NC CPL Leads on landing pages</div></div>'
-      + (lc ? '<div class="box"><div class="n">' + lc.miss + " of " + lc.n
-        + '</div><div class="l">Landing-page contacts not MAP users</div></div>' : "")
+    function of(n, all) { return n + " <small>of " + all + "</small>"; }
+    html += '<div class="cpl-figs">'
+      + fig(totalUsers.toLocaleString(), "MAP users")
+      + fig(totalColleges, "Colleges")
+      + '<div><span class="n cpl-fig-date">' + fmtDate(lastSynced) + '</span> <span class="l">Data as of</span></div>'
+      + fig(cc ? of(cc.coord, cc.of) : "TBA", "CPL Coordinators on landing pages", rosterFig("coord"), state.fig)
+      + fig(cc && state.coord.ncLeadKnown ? of(cc.ncLead, cc.of) : "TBA", "NC CPL Leads on landing pages", rosterFig("nclead"), state.fig)
+      + (lc ? fig(of(lc.miss, lc.n), "Landing-page contacts not MAP users", rosterFig("nonusers"), state.fig) : "")
       + "</div>";
 
     // Lens switch. Reviewer-only: the worklist is built from gated contact rows,
@@ -1874,17 +1890,18 @@
       + "something MAP holds. Sierra ignores these proposals — she keeps answering from MAP's "
       + "own designations.</p>";
 
-    h += '<div class="mapu-stat">'
-      + '<div class="box"><div class="n">' + rows.length + '</div><div class="l">No student contact</div></div>'
-      + '<div class="box"><div class="n">' + proposable.length + '</div><div class="l">Have a proposal</div></div>'
-      + '<div class="box"><div class="n">' + asks.length + '</div><div class="l">Must be asked</div></div>'
+    var both = !!proposable.length && !!asks.length, only = both ? state.fig : null;
+    h += '<div class="cpl-figs">'
+      + fig(rows.length, "No student contact")
+      + fig(proposable.length, "Have a proposal", both && "proposed", only)
+      + fig(asks.length, "Must be asked", both && "ask", only)
       + "</div>";
 
     h += '<div class="mapu-toolbar"><button class="mapu-rosterbtn" data-gap-csv>CSV</button>'
       + '<span class="mapu-auth">Nothing here writes to MAP — MAP has no write API. '
       + "Set the value in MAP; this list clears itself at the next sync.</span></div>";
 
-    h += '<div class="mapu-scroll" role="region" tabindex="0" aria-label="Colleges with a person to propose"><table class="mapu-table mapu-gaptable"><thead><tr>'
+    h += '<div class="mapu-scroll"' + (only === "ask" ? " hidden" : "") + ' role="region" tabindex="0" aria-label="Colleges with a person to propose"><table class="mapu-table mapu-gaptable"><thead><tr>'
       + "<th>College</th><th>Proposed student contact</th>"
       + '<th title="Where this proposal came from — the role that college has '
       + 'designated in MAP, or a person a curator typed in here.">Proposed because</th>'
@@ -1910,7 +1927,7 @@
     });
     h += "</tbody></table></div>";
 
-    if (asks.length) {
+    if (asks.length && only !== "proposed") {
       h += '<h3 class="mapu-subh">Must be asked (' + asks.length + ")</h3>"
         + '<p class="mapu-intro">No CPL-side contact is on file for these, so there is nobody to '
         + "propose from their own MAP data. Leadership addresses are not used as a default: "
@@ -1999,17 +2016,21 @@
         + esc(state.gapsError) + "). Sign in at the top right of the page (Account on a phone), with the team phrase or an email link, and try again.</div>";
     }
     if (!state.gaps) return '<p class="mapu-gate">Loading the contact directory…</p>';
-    var rows = contactRows();
-    var withPc = rows.filter(function (r) { return !!r.primary_contact_email; }).length;
-    var withAsst = rows.filter(function (r) { return !!r.cpl_assistant_email; }).length;
-    var withCouns = rows.filter(function (r) {
-      var f = fallbackFor(r.college);
-      return f && (f.contacts || []).some(function (c) { return c.email; });
-    }).length;
-    // Proposals are counted over EVERY college, not the filtered view, so the
-    // stat and the export button never disagree with each other.
-    var nProp = rows.filter(function (r) { return !!proposedFillFor(r); }).length;
-    if (state.propOnly) rows = rows.filter(function (r) { return !!proposedFillFor(r); });
+    var rows = contactRows(), all = rows.length, n = {};
+    var HAS = {
+      pc: function (r) { return !!r.primary_contact_email; },
+      asst: function (r) { return !!r.cpl_assistant_email; },
+      couns: function (r) {
+        var f = fallbackFor(r.college);
+        return !!f && (f.contacts || []).some(function (c) { return c.email; });
+      },
+      prop: function (r) { return !!proposedFillFor(r); }
+    };
+    // Counted over EVERY college, not the filtered view, so a figure and the
+    // export button never disagree with each other.
+    Object.keys(HAS).forEach(function (k) { n[k] = rows.filter(HAS[k]).length; });
+    var nProp = n.prop, only = HAS[state.fig] && some(n[state.fig], all) ? state.fig : null;
+    if (only) rows = rows.filter(HAS[only]);
 
     var h = '<p class="mapu-intro">Every college with the contacts MAP holds, plus the '
       + "college's own published counseling inbox where we've verified one. "
@@ -2017,20 +2038,18 @@
       + "Refreshes from the monthly MAP sync, so it stays current; use ⬇ when you need "
       + "a snapshot to hand round.</p>";
 
-    h += '<div class="mapu-stat">'
-      + '<div class="box"><div class="n">' + rows.length + '</div><div class="l">Colleges</div></div>'
-      + '<div class="box"><div class="n">' + withPc + '</div><div class="l">Primary contact email</div></div>'
-      + '<div class="box"><div class="n">' + withAsst + '</div><div class="l">CPL Assistant email</div></div>'
-      + '<div class="box"><div class="n">' + withCouns + '</div><div class="l">Counseling inbox verified</div></div>'
-      + '<div class="box"><div class="n">' + nProp + '</div><div class="l">Proposed for MAP</div></div>'
+    h += '<div class="cpl-figs">' + fig(all, "Colleges")
+      + [["pc", "Primary contact email"], ["asst", "CPL Assistant email"], ["couns", "Counseling inbox verified"], ["prop", "Proposed for MAP"]]
+        .map(function (f) { return fig(n[f[0]], f[1], some(n[f[0]], all) && f[0], only); }).join("")
       + "</div>";
 
     h += '<div class="mapu-toolbar">'
       + '<button class="mapu-rosterbtn" data-dir-csv><b>Export to CSV / Excel</b></button>'
       + '<button class="mapu-rosterbtn" data-prop-csv><b>Proposed fills for MAP (' + nProp + ')</b></button>'
       + '<label class="mapu-auth"><input type="checkbox" data-prop-only'
-      + (state.propOnly ? " checked" : "") + '> Show only colleges with a proposed fill</label>'
+      + (only === "prop" ? " checked" : "") + '> Show only colleges with a proposed fill</label>'
       + '<span class="mapu-auth">Downloads a spreadsheet file — double-click it to open in Excel.</span>'
+      + '<span class="mapu-count">' + rows.length + " of " + all + " colleges</span>"
       + "</div>";
 
     h += '<div class="mapu-scroll" role="region" tabindex="0" aria-label="Contact directory"><table class="mapu-table mapu-dirtable"><thead><tr>'
@@ -2201,12 +2220,10 @@
       + "coordinator. Each person shows the active MAP user roles their email holds. MAP has no CPL Coordinator user "
       + "role, and the Users module’s College CPL Role(s) field is not in the report the daily sync reads, so it is "
       + "not compared here." + (synced ? " Read from MAP " + fmtDate(synced) + "." : "") + "</p>";
-    h += '<div class="mapu-stat">';
-    COORD_FINDINGS.forEach(function (f) {
-      h += '<div class="box" title="' + esc(f[2]) + '"><div class="n">' + (n[f[0]] || 0) + '</div><div class="l">' + esc(f[1]) + "</div></div>";
-    });
-    h += '<div class="box" title="The CPL Assistant email is one of the coordinators’ own"><div class="n">' + nCross
-      + '</div><div class="l">Assistant email is the coordinator’s</div></div></div>';
+    h += '<div class="cpl-figs">' + COORD_FINDINGS.map(function (f) {
+      return fig(n[f[0]] || 0, f[1], some(n[f[0]], all.length) && f[0], state.coordCmpFilter, f[2]);
+    }).join("") + fig(nCross, "Assistant email is the coordinator’s", some(nCross, all.length) && "crossover", state.coordCmpFilter,
+      "The CPL Assistant email is one of the coordinators’ own") + "</div>";
     var opts = [["all", "All colleges"], ["gaps", "Everything but a match"]]
       .concat(COORD_FINDINGS.map(function (f) { return [f[0], f[1]]; }))
       .concat([["crossover", "Assistant email is the coordinator’s"]]);
@@ -2335,9 +2352,21 @@
     });
     root.querySelectorAll("[data-lens]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        state.lens = btn.getAttribute("data-lens");
+        state.lens = btn.getAttribute("data-lens"); state.fig = null;
         if (loadLensData(root)) return;
         render(root);
+      });
+    });
+    // A figure that filters lets go on the second press, and keeps the focus through the repaint. The roster's stand above every
+    // lens: pressed from another, they open the roster.
+    root.querySelectorAll("[data-fig]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var k = btn.getAttribute("data-fig");
+        if (state.lens === "coordinators" && !ROSTER_FIGS[k]) state.coordCmpFilter = state.coordCmpFilter === k ? "all" : k;
+        else state.fig = state.fig === k ? null : k;
+        if (ROSTER_FIGS[k]) state.lens = "all";
+        renderInto(root, true);
+        root.querySelector('[data-fig="' + k + '"]').focus({ preventScroll: true });
       });
     });
     root.querySelectorAll("[data-fix]").forEach(function (btn) {
@@ -2411,7 +2440,7 @@
     });
     var ponly = root.querySelector("[data-prop-only]");
     if (ponly) ponly.addEventListener("change", function () {
-      state.propOnly = !!ponly.checked;
+      state.fig = ponly.checked ? "prop" : null;
       renderInto(root, true);   // keepData: this is a view filter, not a refetch
     });
     var cf = root.querySelector("[data-coord-filter]");
@@ -2511,7 +2540,7 @@
      address, and opening it again would undo a lens picked since; visiting another tab ends the visit. */
   var arrivedFrom = null;
   window.addEventListener("cpl-tab-activated", function (e) {
-    if (e && e.detail && e.detail.tab !== "map-users") arrivedFrom = null;
+    if (e && e.detail && e.detail.tab !== "map-users") { arrivedFrom = null; state.fig = null; state.coordCmpFilter = "all"; }
   });
 
   function activate() {
@@ -2522,7 +2551,7 @@
        word leaves the lens as it is. */
     var h = String(location.hash || "");
     var a = h !== arrivedFrom && window.CPL_SESSION && CPL_SESSION.arrival ? CPL_SESSION.arrival("map-users") : null;
-    if (a && LENSES.indexOf(a[0]) >= 0 && (a[0] === "all" || signedIn())) { state.lens = a[0]; arrivedFrom = h; }
+    if (a && LENSES.indexOf(a[0]) >= 0 && (a[0] === "all" || signedIn())) { state.lens = a[0]; state.fig = null; arrivedFrom = h; }
     else if (!a) arrivedFrom = h;
     renderInto(root, !!state.summary);
     loadLensData(root);
