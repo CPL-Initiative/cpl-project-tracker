@@ -130,7 +130,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "communicate complex ideas clearly and persuasively in written and oral forms.",
+    "demonstrate knowledge and understanding of public policy.",
+    "evaluate arguments using evidence-based reasoning.",
+    "demonstrate high - level critical thinking and analytical skills."
+   ],
    "careers": []
   },
   "blocks": [
@@ -685,5 +690,57 @@
    "No program learning outcomes or careers are printed in this section."
   ]
  },
- "extracted_run": "39046850071"
+ "extracted_run": "39046850071",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_folsom_lake_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=324",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Law, Public Policy, and Society",
+   "printed_award": "A.A.-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/folsom_lake.json",
+   "key": "p.324 Law, Public Policy, and Society – A.A.-T"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "communicate complex ideas clearly and persuasively in written and oral forms.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "demonstrate knowledge and understanding of public policy.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "evaluate arguments using evidence-based reasoning.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "demonstrate high - level critical thinking and analytical skills.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

@@ -1,0 +1,981 @@
+{
+ "session": "S880",
+ "college": "Porterville College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 7,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_7.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql",
+ "batch": "plo_porterville_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_porterville_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/porterville.json"
+ ],
+ "counts": {
+  "records": 86,
+  "programs_filled": 8,
+  "outcomes_added": 31,
+  "by_rule": {
+   "own_page": {
+    "programs": 7,
+    "outcomes": 28,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_of_the_active_version": {
+    "programs": 1,
+    "outcomes": 3,
+    "flag": "outcomes_of_the_programs_active_version",
+    "confidence": 85,
+    "rule": "the catalog prints one page for the program; the record is the version the state lists as active, and the state lists an older version of it apart"
+   }
+  },
+  "kept_as_they_are": 75,
+  "left_with_none": 3,
+  "left_with_none_by_reason": {
+   "outside the round: the state lists the program as active for teach-out only, not active": 2,
+   "outside the round: the state lists the program as approved, not active": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "06771",
+   "title": "Agriculture: Production",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06773",
+   "title": "Biological & Physical Science",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06797",
+   "title": "Psychiatric Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06809",
+   "title": "Child Development",
+   "award": "A.A. Degree",
+   "holds": 9,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09520",
+   "title": "Commercial Art",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09528",
+   "title": "Business",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18526",
+   "title": "Liberal Arts-Arts and Humanities",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30235",
+   "title": "Biological and Physical Science",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31070",
+   "title": "LVN to RN",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "31088",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31240",
+   "title": "Fire Technology Structural Firefighter",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 16,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31324",
+   "title": "Communication Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31565",
+   "title": "Industrial Maintenance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31585",
+   "title": "Entrepreneurship",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31849",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32284",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33085",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33091",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33714",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33933",
+   "title": "Music",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35227",
+   "title": "Business Management-Global Entrepreneurship",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35229",
+   "title": "Business Management-Accounting",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35239",
+   "title": "LVN to RN 30-Unit Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35250",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35256",
+   "title": "Human Resource Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35431",
+   "title": "Business Information Systems",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35432",
+   "title": "Computer Information Systems",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35449",
+   "title": "Advanced Information Systems",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35554",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35682",
+   "title": "Agribusiness",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36021",
+   "title": "High Beginning English as a Second Language (ESL)",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36022",
+   "title": "Advanced English as a Second Language",
+   "award": "Noncredit program",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36023",
+   "title": "High Intermediate English as a Second Language (ESL)",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36659",
+   "title": "Early Intervention Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36704",
+   "title": "Early Child Care Administration Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37175",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37239",
+   "title": "Social Science",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37377",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37556",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39770",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as active for teach-out only, not active"
+  },
+  {
+   "control_number": "39837",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as active for teach-out only, not active"
+  },
+  {
+   "control_number": "39841",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40122",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40906",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41689",
+   "title": "Personal Training",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41893",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42376",
+   "title": "Administration of Justice",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42395",
+   "title": "Digital Video Production",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42412",
+   "title": "Child Development Teacher Permit",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42417",
+   "title": "Child Development Associate Teacher",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43117",
+   "title": "Law Enforcement Officer Reserve",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43139",
+   "title": "Modern Police Science",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43554",
+   "title": "Popular Music Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43784",
+   "title": "Hospitality Management",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44014",
+   "title": "Entrepreneurship",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44039",
+   "title": "Module 1: Electric Vehicle (EV) Safety",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44089",
+   "title": "Module 2: Electric Vehicle (EV) Components",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44090",
+   "title": "Module 3: Electric Vehicle (EV) Diagnostics",
+   "award": "Noncredit program",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44091",
+   "title": "Module 4: Advanced Electric Vehicle (EV) Safety",
+   "award": "Noncredit program",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44409",
+   "title": "Welding",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44512",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44805",
+   "title": "Tutor Training Level 1",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44924",
+   "title": "Digital Video Production for Business",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44926",
+   "title": "Culinary Arts",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45470",
+   "title": "Computer Science & Software Engineering (AS-T)",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45511",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45513",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45517",
+   "title": "User Experience Design",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45519",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45536",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45541",
+   "title": "Film, Television, and Electronic Media",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45593",
+   "title": "Intercollegiate Athletics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45626",
+   "title": "Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45634",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45637",
+   "title": "Modern Policing",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45769",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45797",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46183",
+   "title": "Mathematics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "30357",
+   "title": "Registered Nursing",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.101 Registered Nursing – Associate in Science",
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=101",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Provide safe, quality, evidence-based, patient-centered nursing care to diverse patients across the lifespan in a variety of healthcare settings.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Exercise clinical judgment to make increasingly complex patient-centered care decisions.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Participate in quality improvement processes to improve patient care outcomes.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Participate in teamwork and collaboration with members of the interprofessional team, the patient, and the patient’s support persons.",
+     "lines": [
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Use information management systems and patient care technology to communicate, manage knowledge, mitigate error, and support decision-making.",
+     "lines": [
+      13,
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Incorporate leadership, management, legal, and ethical principles to guide practice as a Registered Nurse.",
+     "lines": [
+      17,
+      18
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Promote a culture of caring in all healthcare environments.",
+     "lines": [
+      19,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31127",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.91 History – Associate in Arts for Transfer",
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=91",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically analyze and evaluate primary sources",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate competing interpretations and multiple narratives of the past",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Conduct historical research.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35388",
+   "title": "Public Safety",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.100 Public Safety – Associate of Science",
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=100",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify the procedures involved in the justice system from arrest to release",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify the importance of the inter-cooperation of all three parts of the criminal justice system.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of the principles of fire development, cause, and prevention.",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38309",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.80 Biology – Associate in Science for Transfer",
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=80",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the scientific method by proposing hypotheses based on observations, testing hypotheses, and analysis of experimental data to develop a conclusion.",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate results from laboratory activities and scientific research.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use scientific terminology appropriately.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Describe biological processes, levels of organization, inheritance, evolution, and ecological relationships.",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43487",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.85 Communication Studies 2.0 – Associate in Arts for Transfer",
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=85",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Construct and deliver a presentation with communicative competence and confidence",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate the dynamics of effective communication in a variety of settings and contexts.",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44092",
+   "title": "Module 5: Advanced Electric Vehicle (EV) Components",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.121 Module 5: Advanced Electric Vehicle (EV) Components – Certificates of Competency",
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=121",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Assemble a complete electric vehicle from scratch, incorporating all essential components, including the battery, motor controller, motor, pedal, screen, and other necessary elements",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "execute the ability to build a wire harness using provided wiring diagrams, ensuring accurate connections, and adhering to quality control and safety standards",
+     "lines": [
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "integrate all vehicle components into a final assembly, perform system testing and verification, and conduct safety checks to ensure the system’s proper operation",
+     "lines": [
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "effectively diagnose and troubleshoot anomalies introduced by the instructor, applying in-depth issue diagnosis and troubleshooting techniques",
+     "lines": [
+      13,
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "identify and repair or replace faulty components to restore the system to working order, documenting the repairs and solutions as part of the troubleshooting process",
+     "lines": [
+      17,
+      18,
+      19
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "perform final system verification and testing, document the results, and certify the completed system for functionality and safety.",
+     "lines": [
+      20,
+      21,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45313",
+   "title": "Child and Adolescent Development",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.83 Child and Adolescent Development – Associates in Arts for Transfer",
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=83",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "evaluate theories, concepts, developmental processes, and empirical approaches in the scientific study of child and adolescent development from diverse perspectives across the domains of physical, cognitive, language, emotional& social development",
+     "lines": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "develop evidence-based strategies for children and families relevant to a culturally pluralistic and linguistically diverse society",
+     "lines": [
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "analyze biological, psychological and environmental influences used to study child and adolescent development.",
+     "lines": [
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45544",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "rule": "own_page_of_the_active_version",
+   "flag": "outcomes_of_the_programs_active_version",
+   "confidence": 85,
+   "why": "the catalog prints one Environmental Science transfer degree, effective summer 2025, and the state lists an older version of it, 39770, for teach-out only",
+   "printed": "p.89 Environmental Science – Associate in Science for Transfer",
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=89",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and describe major local, regional and global environmental issues; using the scientific method to analyze and interpret quantitative data and visual representations of data to identify and evaluate potential solutions to major environmental issues",
+     "lines": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "identify and evaluate relationships between human actions and environmental issues",
+     "lines": [
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "evaluate the impacts of the relationships between environmental issues and human populations.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql through kb/migrations/.apply: its Porterville College statement empties the 8 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_porterville_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-31T03:07Z",
+  "rows_with_no_outcome": 11,
+  "same_records_as_committed": true
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_porterville_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 8,
+  "with_outcomes": 8,
+  "outcomes": 31
+ },
+ "live_select_result": null
+}

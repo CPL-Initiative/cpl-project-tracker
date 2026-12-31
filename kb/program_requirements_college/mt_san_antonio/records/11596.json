@@ -97,7 +97,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Define organizational culture, socialization, and mentoring.",
+    "Apply management concepts and functions.",
+    "Explain theory and practical application of Equal Employment Opportunity current employment laws."
+   ],
    "careers": []
   },
   "blocks": [
@@ -199,5 +203,50 @@
   "staged_sha256": "ab6d69333362bbb2ede85961d91b578ff5e25b43a799d0525ff74d9e56c6270b",
   "closed_list": "none: the state Program Course File lists no course for this program",
   "why_below_80": "catalog match confidence 63 (close title (Business: Small Business Mgmt - Level II vs Business: Small Business Management - Level II (), token overlap 0.67)"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_antonio_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Business: Small Business Management - Level II; the state's list says Mgmt",
+  "source": {
+   "address": "https://catalog.mtsac.edu/programs/programsaz/business/business-small-business-management-level-ii-certificate/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Business: Small Business Management - Level II",
+   "printed_award": "Certificate N0475",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_antonio.json",
+   "key": "Business: Small Business Management - Level II – Certificate N0475"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Define organizational culture, socialization, and mentoring.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply management concepts and functions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Explain theory and practical application of Equal Employment Opportunity current employment laws.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

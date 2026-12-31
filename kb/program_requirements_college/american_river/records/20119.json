@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "diagnose and repair automotive major automotive components.",
+    "describe the relationship between automotive components.",
+    "complete service and repair tasks to industry time and quality standards.",
+    "follow Federal Environmental Protection Agency (EPA) guidelines for handling and use of hazardous material found in an automotive shop.",
+    "demonstrate safe work practices in the auto shop."
+   ],
    "careers": []
   },
   "blocks": [
@@ -257,5 +263,68 @@
   ]
  },
  "extracted_run": "39047245752",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_american_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=375",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Automotive Component Service Technician",
+   "printed_award": "Certificate",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/american_river.json",
+   "key": "p.375 Automotive Component Service Technician – Certificate"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "diagnose and repair automotive major automotive components.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "describe the relationship between automotive components.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "complete service and repair tasks to industry time and quality standards.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "follow Federal Environmental Protection Agency (EPA) guidelines for handling and use of hazardous material found in an automotive shop.",
+    "lines": [
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "demonstrate safe work practices in the auto shop.",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

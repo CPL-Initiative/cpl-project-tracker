@@ -144,7 +144,12 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Synthesize research-based theories, including principles and practices of child and adolescent development and learning.",
+    "Utilize critical thinking skills to analyze, evaluate, and make decisions concerning complex contemporary issues and the interactions among individuals and across societies.",
+    "Use scientific methodologies to analyze human development from infancy through adolescence.",
+    "Demonstrate knowledge of development in all learning domains from conception through adolescence, including knowledge about typical and atypical development."
+   ],
    "careers": [
     "teachers of young children",
     "teacher educators",
@@ -273,5 +278,56 @@
    "combined": "General Education (Cal-GETC) and Elective Courses / 40-41"
   }
  ],
- "read_run": "39891604919"
+ "read_run": "39891604919",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_berkeley_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40015",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Child and Adolescent Development",
+   "printed_award": "AA-T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/berkeley_city.json",
+   "key": "Child and Adolescent Development – AA-T Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Synthesize research-based theories, including principles and practices of child and adolescent development and learning.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize critical thinking skills to analyze, evaluate, and make decisions concerning complex contemporary issues and the interactions among individuals and across societies.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Use scientific methodologies to analyze human development from infancy through adolescence.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate knowledge of development in all learning domains from conception through adolescence, including knowledge about typical and atypical development.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

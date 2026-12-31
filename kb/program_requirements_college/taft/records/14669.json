@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Acquire proficiency in current software used in graphic design.",
+    "Develop a creative process to imagine, research, explore, and execute design. Analyze design problems and develop solutions in visual communications.",
+    "Articulate design choices when presenting design works."
+   ],
    "careers": [
     "entry-level production designers",
     "junior graphic designers"
@@ -191,5 +195,50 @@
    "The page prints no program learning outcomes for this certificate."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_taft_20261227",
+  "flag": "outcomes_from_the_colleges_program_page",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "program_page",
+  "why": "its catalog page prints none; the college's own page of the certificate prints three",
+  "source": {
+   "address": "https://www.taftcollege.edu/o/academics/page/graphic-design-certificate-of-achievement/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Graphic Design",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/taft.json",
+   "key": "Graphic Design – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Acquire proficiency in current software used in graphic design.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop a creative process to imagine, research, explore, and execute design. Analyze design problems and develop solutions in visual communications.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Articulate design choices when presenting design works.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

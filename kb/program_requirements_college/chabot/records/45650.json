@@ -140,7 +140,11 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply logic, reasoning, and problem solving.",
+    "Develop effective speaking and writing skills.",
+    "Develop creative and innovative abilities."
+   ],
    "careers": []
   },
   "blocks": [
@@ -331,5 +335,49 @@
    "No program learning outcomes in the provided text; description is cut off mid-sentence ('non-integrated Liberal Studies Teacher ...'), so careers/outcomes may appear in the truncated portion."
   ]
  },
- "extracted_run": "38843479215"
+ "extracted_run": "38843479215",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_chabot_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/7074",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Elementary Teacher Education: Integrated Programs",
+   "printed_award": "Associate in Arts for Transfer",
+   "printed_control_number": "45650",
+   "filed_in": "kb/program_outcomes_printed/chabot.json",
+   "key": "Elementary Teacher Education: Integrated Programs – Associate in Arts for Transfer"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply logic, reasoning, and problem solving.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop effective speaking and writing skills.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop creative and innovative abilities.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

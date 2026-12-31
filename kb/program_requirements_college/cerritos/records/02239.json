@@ -130,7 +130,14 @@
    },
    "open_elective_units": null,
    "ge_pattern": "General Education PLAN A",
-   "outcomes": [],
+   "outcomes": [
+    "Engage in nursing practice that is patient-centered and culturally appropriate for individuals, families, and communities.",
+    "Integrate principles of quality improvement and safety into nursing practice within healthcare organizations and systems.",
+    "Utilize evidence-based practice in providing nursing care to patients across the lifespan.",
+    "Demonstrate leadership and professional behaviors that influence individuals and groups in the delivery of nursing care.",
+    "Communicate effectively and collaboratively with the interprofessional team, patient, family, and community in the delivery of nursing care.",
+    "Utilize technologies for the management of information in the delivery of patient care."
+   ],
    "degree_total": {
     "min": 60,
     "max": 60
@@ -314,5 +321,70 @@
    "words": "(3) electives as needed"
   }
  ],
- "read_run": "37961137169"
+ "read_run": "37961137169",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cerritos_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/nursing-aa/",
+   "heading": "END OF PROGRAM STUDENT LEARNING OUTCOMES (EPSLOS):",
+   "printed_title": "Registered Nursing",
+   "printed_award": "A.S.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cerritos.json",
+   "key": "Registered Nursing – A.S."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Engage in nursing practice that is patient-centered and culturally appropriate for individuals, families, and communities.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Integrate principles of quality improvement and safety into nursing practice within healthcare organizations and systems.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize evidence-based practice in providing nursing care to patients across the lifespan.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate leadership and professional behaviors that influence individuals and groups in the delivery of nursing care.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Communicate effectively and collaboratively with the interprofessional team, patient, family, and community in the delivery of nursing care.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Utilize technologies for the management of information in the delivery of patient care.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

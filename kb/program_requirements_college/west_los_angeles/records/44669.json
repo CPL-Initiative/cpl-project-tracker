@@ -106,7 +106,17 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply knowledge, techniques, skills and modern tools of mathematics, applied sciences, and technology to solve broadly-defined systems problems appropriate to the discipline.",
+    "Analyze and interpret aeronautical and aircraft technical data",
+    "Function effectively as a member as well as a leader on maintenance crews, and multi-disciplinary and diverse teams.",
+    "Make professional and ethical decisions.",
+    "Apply written, oral, and graphical communication in broadly-defined technical and non-technical environments; and an ability to identify and use appropriate technical literature.",
+    "Conduct standard tests, measurements, and experiments and analyze and interpret the results to improve processes.",
+    "Research, adapt and display proficiency in the techniques, skills and technology of aircraft maintenance.",
+    "Apply knowledge of probability, statistics, and economic analysis and cost control, and other technical sciences and specialties necessary in the field of aircraft maintenance.",
+    "Evaluate and organize pertinent knowledge to identify and solve chronic issues."
+   ],
    "careers": []
   },
   "blocks": [
@@ -377,5 +387,108 @@
   "staged_sha256": "76fda92cf8a232241b0311090262260b3a2568c62aef19016de3f28c251d5a0e",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
   "why_below_80": "units check is incomplete"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_west_los_angeles_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=48",
+   "heading": "Avionics Program Learning Outcomes",
+   "printed_title": "AVIATION MAINTENANCE TECHNOLOGY - AVIONICS",
+   "printed_award": "BACHELOR OF SCIENCE DEGREE",
+   "printed_control_number": "44669",
+   "filed_in": "kb/program_outcomes_printed/west_los_angeles.json",
+   "key": "p.48 AVIATION MAINTENANCE TECHNOLOGY - AVIONICS – BACHELOR OF SCIENCE DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply knowledge, techniques, skills and modern tools of mathematics, applied sciences, and technology to solve broadly-defined systems problems appropriate to the discipline.",
+    "lines": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze and interpret aeronautical and aircraft technical data",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Function effectively as a member as well as a leader on maintenance crews, and multi-disciplinary and diverse teams.",
+    "lines": [
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Make professional and ethical decisions.",
+    "lines": [
+     14
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply written, oral, and graphical communication in broadly-defined technical and non-technical environments; and an ability to identify and use appropriate technical literature.",
+    "lines": [
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Conduct standard tests, measurements, and experiments and analyze and interpret the results to improve processes.",
+    "lines": [
+     19,
+     20,
+     21
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Research, adapt and display proficiency in the techniques, skills and technology of aircraft maintenance.",
+    "lines": [
+     22,
+     23,
+     24
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Apply knowledge of probability, statistics, and economic analysis and cost control, and other technical sciences and specialties necessary in the field of aircraft maintenance.",
+    "lines": [
+     25,
+     26,
+     27,
+     28
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Evaluate and organize pertinent knowledge to identify and solve chronic issues.",
+    "lines": [
+     29,
+     30
+    ]
+   }
+  ]
  }
 }

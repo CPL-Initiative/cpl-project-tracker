@@ -205,7 +205,10 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and evaluate artistic and cultural creations as a reflection of certain socio-cultural periods.",
+    "Demonstrate effective communication through written and oral forms, and through other forms as appropriate."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -909,5 +912,43 @@
    "filed_by": "S811 (SkyPlover's worker)"
   },
   "staged_sha256": "9cec2aaf173e9d87c52ec6142baa8f75260f61adbfdee3533ea1c7dac6091801"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_skyline_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its option I",
+  "source": {
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Interdisciplinary Studies: Arts and Humanities",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/skyline.json",
+   "key": "Interdisciplinary Studies: Arts and Humanities – Associate in Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and evaluate artistic and cultural creations as a reflection of certain socio-cultural periods.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate effective communication through written and oral forms, and through other forms as appropriate.",
+    "lines": [
+     4
+    ]
+   }
+  ]
  }
 }

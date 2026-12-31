@@ -138,7 +138,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze a business situation and recommend a solution or plan for improvement, applying legal and ethical principles in business decision making.",
+    "Obtain information related to the profession using traditional and electronic sources. Synthesize the information into a business report.",
+    "Analyze data and prepare common business and personal financial reports.",
+    "Analyze impact of globalization on culture, politics, and economics"
+   ],
    "careers": []
   },
   "blocks": [
@@ -221,5 +226,56 @@
    "The page prints no program learning outcomes."
   ]
  },
- "extracted_run": "39891604919"
+ "extracted_run": "39891604919",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_berkeley_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39984",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Business Administration 2.0",
+   "printed_award": "AS-T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/berkeley_city.json",
+   "key": "Business Administration 2.0 – AS-T Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze a business situation and recommend a solution or plan for improvement, applying legal and ethical principles in business decision making.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Obtain information related to the profession using traditional and electronic sources. Synthesize the information into a business report.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze data and prepare common business and personal financial reports.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze impact of globalization on culture, politics, and economics",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

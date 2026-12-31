@@ -117,7 +117,39 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Write letters given visual or aural input.",
+    "Produce phonetic sounds orally for individual letters.",
+    "Write numerals and their corresponding English words.",
+    "Respond appropriately to directions and commands given in class.",
+    "Use phrases appropriately to convey and obtain basic information in the classroom.",
+    "Identify pictures of basic vocabulary with spoken words.",
+    "Arrange letters to form familiar vocabulary acquisition with regularity.",
+    "Write simple sentences using the verb “to be” about personal information or pictures.",
+    "Complete cloze activities with correct vocabulary.",
+    "Use correct word order to write simple sentences.",
+    "Place days of the week in the correct order.",
+    "Match vocabulary words to their corresponding pictures.",
+    "Write sentences with the verb “to be” using correct subject-verb agreement.",
+    "Respond to high-frequency commands and social expressions and attempt to reproduce what is heard.",
+    "Sustain a brief 3 to 5-minute conversation on a familiar topic using simple questions and respond accurately with yes or no answers, single words, and short phrases.",
+    "Ask and respond to simple questions and requests related to personal information and needs.",
+    "Identify basic information from charts and use prepositions of time to describe or organize temporal information.",
+    "Accurately produce statements using simple present, simple past, and present continuous verb tenses in conversation.",
+    "Accurately formulate yes or no questions, wh-questions, and affirmative and negative statements in speaking and writing.",
+    "Identify nouns in speaking and in writing using determiners and pronouns.",
+    "Write simple and compound sentences using coordinating conjunctions.",
+    "Match phonological sounds to letters and clusters of letters in verb tenses and produce proper question intonation.",
+    "Read and complete simple forms and personal information.",
+    "Make statements related to basic daily needs, preferences, and familiar activities with limited attention to stress and intonation.",
+    "Identify the main topic of conversation or short paragraph of a familiar topic.",
+    "Some basic texts for key information and define the sequence of a simple narrative passage.",
+    "Use predicting or decoding strategies to interpret new words in familiar contexts.",
+    "Accurately produce affirmative and negative statements in writing.",
+    "Compose a short paragraph of related sentences including compound sentences.",
+    "Accurately use future tense, verbs followed by gerunds and infinitives, modals, frequency adverbs, quantifiers, and comparatives and superlatives in speaking and writing.",
+    "Respond appropriately to oral instructions in academic and workplace settings."
+   ],
    "careers": []
   },
   "blocks": [
@@ -173,5 +205,267 @@
   "ESL12",
   "ESL13"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_compton_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=89",
+   "heading": "Program Learning Outcomes: Upon successful completion of the",
+   "printed_title": "ESL Level 1",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/compton.json",
+   "key": "p.89 ESL Level 1 – Certificate of Completion"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Write letters given visual or aural input.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Produce phonetic sounds orally for individual letters.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Write numerals and their corresponding English words.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Respond appropriately to directions and commands given in class.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Use phrases appropriately to convey and obtain basic information in the classroom.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Identify pictures of basic vocabulary with spoken words.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Arrange letters to form familiar vocabulary acquisition with regularity.",
+    "lines": [
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Write simple sentences using the verb “to be” about personal information or pictures.",
+    "lines": [
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Complete cloze activities with correct vocabulary.",
+    "lines": [
+     14
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Use correct word order to write simple sentences.",
+    "lines": [
+     15
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Place days of the week in the correct order.",
+    "lines": [
+     16
+    ]
+   },
+   {
+    "seq": 12,
+    "text": "Match vocabulary words to their corresponding pictures.",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "seq": 13,
+    "text": "Write sentences with the verb “to be” using correct subject-verb agreement.",
+    "lines": [
+     18,
+     19
+    ]
+   },
+   {
+    "seq": 14,
+    "text": "Respond to high-frequency commands and social expressions and attempt to reproduce what is heard.",
+    "lines": [
+     20,
+     21
+    ]
+   },
+   {
+    "seq": 15,
+    "text": "Sustain a brief 3 to 5-minute conversation on a familiar topic using simple questions and respond accurately with yes or no answers, single words, and short phrases.",
+    "lines": [
+     22,
+     23,
+     24
+    ]
+   },
+   {
+    "seq": 16,
+    "text": "Ask and respond to simple questions and requests related to personal information and needs.",
+    "lines": [
+     25,
+     26
+    ]
+   },
+   {
+    "seq": 17,
+    "text": "Identify basic information from charts and use prepositions of time to describe or organize temporal information.",
+    "lines": [
+     27,
+     28
+    ]
+   },
+   {
+    "seq": 18,
+    "text": "Accurately produce statements using simple present, simple past, and present continuous verb tenses in conversation.",
+    "lines": [
+     29,
+     30
+    ]
+   },
+   {
+    "seq": 19,
+    "text": "Accurately formulate yes or no questions, wh-questions, and affirmative and negative statements in speaking and writing.",
+    "lines": [
+     31,
+     32
+    ]
+   },
+   {
+    "seq": 20,
+    "text": "Identify nouns in speaking and in writing using determiners and pronouns.",
+    "lines": [
+     33,
+     34
+    ]
+   },
+   {
+    "seq": 21,
+    "text": "Write simple and compound sentences using coordinating conjunctions.",
+    "lines": [
+     35,
+     36
+    ]
+   },
+   {
+    "seq": 22,
+    "text": "Match phonological sounds to letters and clusters of letters in verb tenses and produce proper question intonation.",
+    "lines": [
+     37,
+     38
+    ]
+   },
+   {
+    "seq": 23,
+    "text": "Read and complete simple forms and personal information.",
+    "lines": [
+     39
+    ]
+   },
+   {
+    "seq": 24,
+    "text": "Make statements related to basic daily needs, preferences, and familiar activities with limited attention to stress and intonation.",
+    "lines": [
+     40,
+     41
+    ]
+   },
+   {
+    "seq": 25,
+    "text": "Identify the main topic of conversation or short paragraph of a familiar topic.",
+    "lines": [
+     42,
+     43
+    ]
+   },
+   {
+    "seq": 26,
+    "text": "Some basic texts for key information and define the sequence of a simple narrative passage.",
+    "lines": [
+     44,
+     45
+    ]
+   },
+   {
+    "seq": 27,
+    "text": "Use predicting or decoding strategies to interpret new words in familiar contexts.",
+    "lines": [
+     46,
+     47
+    ]
+   },
+   {
+    "seq": 28,
+    "text": "Accurately produce affirmative and negative statements in writing.",
+    "lines": [
+     48
+    ]
+   },
+   {
+    "seq": 29,
+    "text": "Compose a short paragraph of related sentences including compound sentences.",
+    "lines": [
+     49,
+     50
+    ]
+   },
+   {
+    "seq": 30,
+    "text": "Accurately use future tense, verbs followed by gerunds and infinitives, modals, frequency adverbs, quantifiers, and comparatives and superlatives in speaking and writing.",
+    "lines": [
+     51,
+     52,
+     53
+    ]
+   },
+   {
+    "seq": 31,
+    "text": "Respond appropriately to oral instructions in academic and workplace settings.",
+    "lines": [
+     54,
+     55
+    ]
+   }
+  ]
+ }
 }

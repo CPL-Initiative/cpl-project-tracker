@@ -146,7 +146,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and describe major local, regional and global environmental issues; using the scientific method to analyze and interpret quantitative data and visual representations of data to identify and evaluate potential solutions to major environmental issues",
+    "identify and evaluate relationships between human actions and environmental issues",
+    "evaluate the impacts of the relationships between environmental issues and human populations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -331,5 +335,57 @@
    "Catalog prints BIOL P135 as 'General Biology' and CHEM P101A as 'General Chemistry' without the 'I'."
   ]
  },
- "extracted_run": "39046786897"
+ "extracted_run": "39046786897",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_porterville_20261227",
+  "flag": "outcomes_of_the_programs_active_version",
+  "confidence": 85,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_of_the_active_version",
+  "why": "the catalog prints one Environmental Science transfer degree, effective summer 2025, and the state lists an older version of it, 39770, for teach-out only",
+  "source": {
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=89",
+   "heading": "Program Learning Outcomes:",
+   "printed_title": "Environmental Science",
+   "printed_award": "Associate in Science for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/porterville.json",
+   "key": "p.89 Environmental Science – Associate in Science for Transfer"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and describe major local, regional and global environmental issues; using the scientific method to analyze and interpret quantitative data and visual representations of data to identify and evaluate potential solutions to major environmental issues",
+    "lines": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "identify and evaluate relationships between human actions and environmental issues",
+    "lines": [
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "evaluate the impacts of the relationships between environmental issues and human populations.",
+    "lines": [
+     10,
+     11
+    ]
+   }
+  ]
+ }
 }

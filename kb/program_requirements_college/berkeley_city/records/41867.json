@@ -124,7 +124,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate fundamental understanding of mental health crisis management, including obtaining the Mental Health First Aid Certificate (MHFA) issues by the National Council on Mental Wellbeing",
+    "Demonstrate awareness of trauma-informed self-care",
+    "Demonstrate entry-level group and individual facilitation skills."
+   ],
    "careers": [
     "Peer Support Specialist",
     "Community Health Worker",
@@ -174,5 +178,49 @@
   ]
  },
  "extracted_run": "49096388993",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_berkeley_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40074",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Social and Human Service Work Readiness",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/berkeley_city.json",
+   "key": "Social and Human Service Work Readiness – Certificate of Completion"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate fundamental understanding of mental health crisis management, including obtaining the Mental Health First Aid Certificate (MHFA) issues by the National Council on Mental Wellbeing",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate awareness of trauma-informed self-care",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate entry-level group and individual facilitation skills.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

@@ -140,7 +140,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Critically analyze and evaluate primary sources",
+    "Evaluate competing interpretations and multiple narratives of the past",
+    "Conduct historical research."
+   ],
    "careers": []
   },
   "blocks": [
@@ -321,5 +325,50 @@
   ]
  },
  "extracted_run": "39046786897",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_porterville_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=91",
+   "heading": "Program Learning Outcomes:",
+   "printed_title": "History",
+   "printed_award": "Associate in Arts for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/porterville.json",
+   "key": "p.91 History – Associate in Arts for Transfer"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critically analyze and evaluate primary sources",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate competing interpretations and multiple narratives of the past",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Conduct historical research.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

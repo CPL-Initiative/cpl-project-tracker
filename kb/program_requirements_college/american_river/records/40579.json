@@ -128,7 +128,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "demonstrate proper wiring of motor control systems.",
+    "define principles of basic AC and DC motor theory.",
+    "apply National Electrical Manufacturers Association (NEMA) standards for sizing motor starters and controllers.",
+    "develop a basic programmable logic controller (PLC) program to control a motor control process."
+   ],
    "careers": []
   },
   "blocks": [
@@ -233,5 +238,58 @@
   "ELECT141",
   "ELECT298"
  ],
- "source_coverage": 0.556
+ "source_coverage": 0.556,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_american_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=179",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Electrical Apprenticeship Level IV",
+   "printed_award": "Certificate",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/american_river.json",
+   "key": "p.179 Electrical Apprenticeship Level IV – Certificate"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "demonstrate proper wiring of motor control systems.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "define principles of basic AC and DC motor theory.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "apply National Electrical Manufacturers Association (NEMA) standards for sizing motor starters and controllers.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "develop a basic programmable logic controller (PLC) program to control a motor control process.",
+    "lines": [
+     7,
+     8
+    ]
+   }
+  ]
+ }
 }

@@ -124,7 +124,19 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "demonstrate safe working practices in a field construction environment.",
+    "demonstrate proper selection, use, care, preparation, and handling of the carpenter's tools of the trade.",
+    "analyze, interpret, and apply national building codes relating to carpentry.",
+    "analyze and interpret residential and commercial construction blueprints.",
+    "evaluate, layout, and construct various systems such as floor, wall, roof, and concrete form.",
+    "evaluate and layout a building site using architectural drawings.",
+    "calculate elevations by using an engineer's rod and various leveling devices.",
+    "estimate and order material for construction projects.",
+    "identify and select appropriate materials for each phase of construction.",
+    "develop interpersonal skills with customers, co-workers, and different trades-workers.",
+    "plan projects with given information such as blueprints, specifications, and contract documents."
+   ],
    "careers": []
   },
   "blocks": [
@@ -282,5 +294,115 @@
    "No program learning outcomes or careers appear in the provided text."
   ]
  },
- "extracted_run": "39047245752"
+ "extracted_run": "39047245752",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_american_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=156",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Carpenter Apprenticeship",
+   "printed_award": "A.A.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/american_river.json",
+   "key": "p.156 Carpenter Apprenticeship – A.A."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "demonstrate safe working practices in a field construction environment.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "demonstrate proper selection, use, care, preparation, and handling of the carpenter's tools of the trade.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "analyze, interpret, and apply national building codes relating to carpentry.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "analyze and interpret residential and commercial construction blueprints.",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "evaluate, layout, and construct various systems such as floor, wall, roof, and concrete form.",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "evaluate and layout a building site using architectural drawings.",
+    "lines": [
+     13,
+     14
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "calculate elevations by using an engineer's rod and various leveling devices.",
+    "lines": [
+     15,
+     16
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "estimate and order material for construction projects.",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "identify and select appropriate materials for each phase of construction.",
+    "lines": [
+     18,
+     19
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "develop interpersonal skills with customers, co-workers, and different trades-workers.",
+    "lines": [
+     20,
+     21
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "plan projects with given information such as blueprints, specifications, and contract documents.",
+    "lines": [
+     22,
+     23
+    ]
+   }
+  ]
+ }
 }

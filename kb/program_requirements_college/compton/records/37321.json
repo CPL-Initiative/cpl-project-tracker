@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply principles from mathematics, physics, and chemistry to solve applied problems in engineering.",
+    "Identify different digital and analog sensor technologies.",
+    "Follow and build robotic devices and components in accordance with industry standard schematics and diagrams.",
+    "Solving Engineering Problems: students will apply principles from mathematics, physics, and chemistry to solve applied problems in engineering.",
+    "Digital and Analog Sensor Technologies: Upon completion of the courses in this discipline, the student will be able to identify different digital and analog sensor technology.",
+    "Industry Standards: Upon completion of the courses in this discipline, the student will be able to follow and build robotic devices and components in accordance with industry standard schematics and diagrams."
+   ],
    "careers": [
     "machining industry"
    ]
@@ -176,5 +183,80 @@
    "The adjacent Machinist and Numerical Control Programmer certificates share these courses but were not read."
   ]
  },
- "extracted_run": "39006336111"
+ "extracted_run": "39006336111",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_compton_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the catalog prints one set for the degree or certificate program in Machine Tool Technology, above the department's awards; this is one of them",
+  "source": {
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=100",
+   "heading": "Program Learning Outcomes: Upon successful completion",
+   "printed_title": "CNC Machine Operator",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/compton.json",
+   "key": "p.100 CNC Machine Operator – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply principles from mathematics, physics, and chemistry to solve applied problems in engineering.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify different digital and analog sensor technologies.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Follow and build robotic devices and components in accordance with industry standard schematics and diagrams.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Solving Engineering Problems: students will apply principles from mathematics, physics, and chemistry to solve applied problems in engineering.",
+    "lines": [
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Digital and Analog Sensor Technologies: Upon completion of the courses in this discipline, the student will be able to identify different digital and analog sensor technology.",
+    "lines": [
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Industry Standards: Upon completion of the courses in this discipline, the student will be able to follow and build robotic devices and components in accordance with industry standard schematics and diagrams.",
+    "lines": [
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  ]
+ }
 }

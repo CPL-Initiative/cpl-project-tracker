@@ -148,7 +148,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge of the historical process within particular fields of history and effectively link historical cause and effect",
+    "Apply historical methodology and critical thinking in order to analyze primary and secondary sources and historical arguments",
+    "Interpret the diverse historical forces which have shaped the past and inform the content of the present"
+   ],
    "careers": []
   },
   "blocks": [
@@ -369,5 +373,49 @@
    "combined": "General Education (CalGETC) and Elective Courses / 42"
   }
  ],
- "read_run": "39891604919"
+ "read_run": "39891604919",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_berkeley_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40068",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "History",
+   "printed_award": "AA-T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/berkeley_city.json",
+   "key": "History – AA-T Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate knowledge of the historical process within particular fields of history and effectively link historical cause and effect",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply historical methodology and critical thinking in order to analyze primary and secondary sources and historical arguments",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Interpret the diverse historical forces which have shaped the past and inform the content of the present",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

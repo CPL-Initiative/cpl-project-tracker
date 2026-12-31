@@ -161,7 +161,12 @@
     "max": 23
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Fulfill the requirements for an entry-level position in renewable and sustainable energy industries related to building and construction.",
+    "Apply critical thinking skills to execute daily duties in industry workplaces related to renewable and sustainable energy employment.",
+    "Display the skills and aptitude necessary to pass industry credential and certification exams in the renewable and sustainable energy fields.",
+    "Exhibit effective written, oral communication, and interpersonal skills necessary to effectively interact within the many trades related to the renewable and sustainable energy fields."
+   ],
    "careers": []
   },
   "blocks": [
@@ -986,5 +991,63 @@
   ],
   "notes": []
  },
- "extracted_run": "39056007346"
+ "extracted_run": "39056007346",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_the_desert_20261227",
+  "flag": "outcomes_of_the_programs_newer_version",
+  "confidence": 65,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_of_two_versions",
+  "why": "the catalog prints one Building & Energy Systems Professionals A.S. Degree, and the state lists a newer version of it, 45692, as approved",
+  "source": {
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=131",
+   "heading": "Learning Outcomes",
+   "printed_title": "Building & Energy Systems Professionals",
+   "printed_award": "AS Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_the_desert.json",
+   "key": "p.131 Building & Energy Systems Professionals – AS Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Fulfill the requirements for an entry-level position in renewable and sustainable energy industries related to building and construction.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply critical thinking skills to execute daily duties in industry workplaces related to renewable and sustainable energy employment.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Display the skills and aptitude necessary to pass industry credential and certification exams in the renewable and sustainable energy fields.",
+    "lines": [
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Exhibit effective written, oral communication, and interpersonal skills necessary to effectively interact within the many trades related to the renewable and sustainable energy fields.",
+    "lines": [
+     10,
+     11,
+     12
+    ]
+   }
+  ]
+ }
 }

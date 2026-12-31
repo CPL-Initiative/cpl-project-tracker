@@ -1,0 +1,1423 @@
+{
+ "session": "S880",
+ "college": "Compton College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 7,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_7.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql",
+ "batch": "plo_compton_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_compton_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/compton.json"
+ ],
+ "counts": {
+  "records": 83,
+  "programs_filled": 12,
+  "outcomes_added": 83,
+  "by_rule": {
+   "own_page": {
+    "programs": 1,
+    "outcomes": 31,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_set_of_the_program": {
+    "programs": 11,
+    "outcomes": 52,
+    "flag": "outcomes_shared_by_the_programs_options",
+    "confidence": 75,
+    "rule": "the record's own catalog page prints one set for a program, and the record is one of the program's options"
+   }
+  },
+  "kept_as_they_are": 61,
+  "left_with_none": 10,
+  "left_with_none_by_reason": {
+   "its entry in the catalog prints no outcomes": 9,
+   "it is a general education pattern, and its entry in the catalog prints no outcomes": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "37317",
+   "title": "Automotive Brakes/Suspension, Transmission/Drive Train Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37318",
+   "title": "Automotive Tune-Up Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37320",
+   "title": "Business Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37323",
+   "title": "Refrigeration",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37325",
+   "title": "Early Childhood Education",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37332",
+   "title": "Air Conditioning and Refrigeration Electric Controls",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37333",
+   "title": "Early Intervention Assistant",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37334",
+   "title": "Marketing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37362",
+   "title": "Air Conditioning",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37363",
+   "title": "Automotive Engine Rebuilding and Repair Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37370",
+   "title": "Commercial Music",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37373",
+   "title": "Computer Systems Applications",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37374",
+   "title": "Cosmetology Level II",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37375",
+   "title": "Heating, Ventilation, and Air Conditioning (HVAC) and Refrigeration",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37376",
+   "title": "Automotive Collision Repair",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37381",
+   "title": "Retail Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37477",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37559",
+   "title": "Ethnic Studies: African American Studies Option",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37569",
+   "title": "Automotive Collision Repair/Painting",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37570",
+   "title": "Machine Tool Technology: Machinist option",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37573",
+   "title": "Ethnic Studies: American Cultures Option",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37574",
+   "title": "Ethnic Studies: Chicano Studies Option",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37632",
+   "title": "Liberal Studies: Elementary Teaching (Teacher Preparation Option)",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37633",
+   "title": "General Studies: Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its entry in the catalog prints no outcomes"
+  },
+  {
+   "control_number": "37634",
+   "title": "Child Development",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37920",
+   "title": "Welding",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38037",
+   "title": "Air Conditioning and Refrigeration",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38069",
+   "title": "Business Management",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38070",
+   "title": "Computer Information Systems",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38089",
+   "title": "Business: Marketing",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38171",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38173",
+   "title": "General Science",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38174",
+   "title": "Machine Tool Technology: Numerical Control Programmer option",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38176",
+   "title": "General Studies: Kinesiology and Wellness",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its entry in the catalog prints no outcomes"
+  },
+  {
+   "control_number": "38212",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38213",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38214",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38215",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38217",
+   "title": "General Studies: Arts and Humanities",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its entry in the catalog prints no outcomes"
+  },
+  {
+   "control_number": "38218",
+   "title": "General Studies: Fine and Applied Arts",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its entry in the catalog prints no outcomes"
+  },
+  {
+   "control_number": "38219",
+   "title": "General Studies: Biological and Physical Sciences",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its entry in the catalog prints no outcomes"
+  },
+  {
+   "control_number": "38220",
+   "title": "General Studies: Culture and Communication",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its entry in the catalog prints no outcomes"
+  },
+  {
+   "control_number": "38330",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38387",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38421",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38422",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38424",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38486",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38567",
+   "title": "Engineering Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40270",
+   "title": "Personal Care Attendant",
+   "award": "Noncredit program",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41007",
+   "title": "Biomanufacturing Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41026",
+   "title": "Biomanufacturing",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41100",
+   "title": "Biotechnology Laboratory Assistant",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41438",
+   "title": "Basic Career Training",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41600",
+   "title": "Apple Apps Development: Swift",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41603",
+   "title": "ESL Level 3",
+   "award": "Noncredit program",
+   "holds": 14,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41625",
+   "title": "ESL Level 2",
+   "award": "Noncredit program",
+   "holds": 17,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42312",
+   "title": "ESL for Childhood Education",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42372",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42423",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42724",
+   "title": "Real Estate Salesperson",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43216",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43700",
+   "title": "Social Media",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43718",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43856",
+   "title": "High School Social Sciences",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "its entry in the catalog prints no outcomes"
+  },
+  {
+   "control_number": "43857",
+   "title": "High School Spanish",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "its entry in the catalog prints no outcomes"
+  },
+  {
+   "control_number": "44275",
+   "title": "Certified Nursing Assistant",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45446",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "it is a general education pattern, and its entry in the catalog prints no outcomes"
+  },
+  {
+   "control_number": "45460",
+   "title": "High School Mathematics",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "its entry in the catalog prints no outcomes"
+  },
+  {
+   "control_number": "45545",
+   "title": "Social Justice Studies: LGBTQ Studies",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46580",
+   "title": "Mathematics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "37321",
+   "title": "CNC Machine Operator",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the degree or certificate program in Machine Tool Technology, above the department's awards; this is one of them",
+   "printed": "p.100 CNC Machine Operator – Certificate of Achievement",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=100",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply principles from mathematics, physics, and chemistry to solve applied problems in engineering.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify different digital and analog sensor technologies.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Follow and build robotic devices and components in accordance with industry standard schematics and diagrams.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Solving Engineering Problems: students will apply principles from mathematics, physics, and chemistry to solve applied problems in engineering.",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Digital and Analog Sensor Technologies: Upon completion of the courses in this discipline, the student will be able to identify different digital and analog sensor technology.",
+     "lines": [
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Industry Standards: Upon completion of the courses in this discipline, the student will be able to follow and build robotic devices and components in accordance with industry standard schematics and diagrams.",
+     "lines": [
+      14,
+      15,
+      16,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37322",
+   "title": "Special Education Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the degree or certificate program in Child Development, above the department's awards; this is one of them",
+   "printed": "p.82 Special Education Assistant – Certificate of Achievement",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=82",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrated Understanding of Children’s Needs: Students integrate an understanding of the needs, characteristics and multiple influences on the development of children ranging from birth to adolescence as related to high quality care and education",
+     "lines": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Designing Environments for Children: Students design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for all children.",
+     "lines": [
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Guidance and Assessment: Students apply effective observation, assessment, guidance and interaction strategies that support all children’s social and emotional development",
+     "lines": [
+      13,
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37335",
+   "title": "Numerical Control Programmer",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the degree or certificate program in Machine Tool Technology, above the department's awards; this is one of them",
+   "printed": "p.100 Numerical Control Programmer – Certificate of Achievement",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=100",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply principles from mathematics, physics, and chemistry to solve applied problems in engineering.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify different digital and analog sensor technologies.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Follow and build robotic devices and components in accordance with industry standard schematics and diagrams.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Solving Engineering Problems: students will apply principles from mathematics, physics, and chemistry to solve applied problems in engineering.",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Digital and Analog Sensor Technologies: Upon completion of the courses in this discipline, the student will be able to identify different digital and analog sensor technology.",
+     "lines": [
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Industry Standards: Upon completion of the courses in this discipline, the student will be able to follow and build robotic devices and components in accordance with industry standard schematics and diagrams.",
+     "lines": [
+      14,
+      15,
+      16,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37360",
+   "title": "Administration of Justice",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the degree or certificate program in Administration of Justice, above the department's awards; this is one of them",
+   "printed": "p.73 Administration of Justice – Certificate of Achievement",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=73",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "The Fourth Amendment: Recognize unlawful behavior and take appropriate enforcement action properly utilizing probable cause as required in the fourth amendment of the U.S. Constitution.",
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "The Criminal Justice Reports: Properly document a criminal investigation, crime analysis report, intelligence report, or other criminal justice documentation. The report will include the correct elements of the incident involved, will include the relevant facts, be accurate and complete and will be grammatically correct.",
+     "lines": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Interpreting Criminal Profiles and Identifying Criminal Behaviors: After being provided a hypothetical crime scenario will be able to recognize and interpret as suspicious or criminal behavior based on facts presented in the scenario.",
+     "lines": [
+      13,
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Certificates, Graduation, and Transfer Students: Successfully earn a certificate/graduate/transfer to four-year universities and will successfully compete for jobs in which they can apply legal, investigative, and communicative skills acquired in the administration of justice program.",
+     "lines": [
+      17,
+      18,
+      19,
+      20,
+      21
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "The Criminal Justice System: Explain what the criminal justice system is, what role it performs in society and how its components interact with one another in achieving its goals.",
+     "lines": [
+      22,
+      23,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37361",
+   "title": "Welding",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the degree or certificate program in Welding, above the department's awards; this is one of them",
+   "printed": "p.114 Welding – Certificate of Achievement",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=114",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Success in the Welding Industry: Demonstrate knowledge of the skills needed for success in the welding industry.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Acquire and use specific safety knowledge and skills relating to welding discipline and will be able to apply those skills to specific job requirements.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Successfully earn a certificate/graduate/transfer to four-year universities and will successfully compete for jobs in which they can apply their knowledge and communicative skills acquired in welding program.",
+     "lines": [
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37367",
+   "title": "Automotive Technician I",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the degree or certificate program in Automotive Technology, above the department's awards; this is one of them",
+   "printed": "p.76 Automotive Technician I – Certificate of Achievement",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Given an in-class exam, based on readings, classroom discussions and demonstrations, take a Pass/No Pass practice exam, or an official ASE Certification Test exam with a grade equivalent of \"pass.\"",
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop knowledge and skills for job entry positions in the automotive field.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Working in the field, will develop updated knowledge and skills in the automotive field.",
+     "lines": [
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37369",
+   "title": "Automotive Technician II",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the degree or certificate program in Automotive Technology, above the department's awards; this is one of them",
+   "printed": "p.76 Automotive Technician II – Certificate of Achievement",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Given an in-class exam, based on readings, classroom discussions and demonstrations, take a Pass/No Pass practice exam, or an official ASE Certification Test exam with a grade equivalent of \"pass.\"",
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop knowledge and skills for job entry positions in the automotive field.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Working in the field, will develop updated knowledge and skills in the automotive field.",
+     "lines": [
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37378",
+   "title": "Automotive Painting and Refinishing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the degree or certificate program in Automotive Collision Repair/Painting, above the department's awards; this is one of them",
+   "printed": "p.75 Automotive Painting and Refinishing – Certificate of Achievement",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=75",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Pass at least one ASE certification test or practice test in Auto Collision Repair (B2, B3, B4, B5 or B6).",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Pass the official I-CAR MIG welding qualification test or ECC imitation. Welds include butt weld, lap weld, and plug weld in flat and vertical positions.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Examine a damaged vehicle and create an informal written estimate of the parts, tools, materials, and time needed to repair the vehicle.",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37379",
+   "title": "Machinist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the degree or certificate program in Machine Tool Technology, above the department's awards; this is one of them",
+   "printed": "p.100 Machinist – Certificate of Achievement",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=100",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply principles from mathematics, physics, and chemistry to solve applied problems in engineering.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify different digital and analog sensor technologies.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Follow and build robotic devices and components in accordance with industry standard schematics and diagrams.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Solving Engineering Problems: students will apply principles from mathematics, physics, and chemistry to solve applied problems in engineering.",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Digital and Analog Sensor Technologies: Upon completion of the courses in this discipline, the student will be able to identify different digital and analog sensor technology.",
+     "lines": [
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Industry Standards: Upon completion of the courses in this discipline, the student will be able to follow and build robotic devices and components in accordance with industry standard schematics and diagrams.",
+     "lines": [
+      14,
+      15,
+      16,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38547",
+   "title": "Nursing: Upward Mobility Option",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the degree programs in Nursing, above the department's awards; this is one of them",
+   "printed": "p.105 Nursing Upward Mobility Option – A.S. Degree",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=105",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Adhere to standards of professional practice, is accountable for his/her actions and behaviors, and practice nursing within legal, ethical, and regulatory frameworks.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communicate effectively, accurately, and in a timely manner with patients, significant others, and members of the health care team.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Utilize the nursing process to provide patient centered nursing care, integrating evidence-based practice to address the unmet basic needs for a diverse population of patients in a variety of health care settings.",
+     "lines": [
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Implement health education to promote and facilitate informed decision making, achieve positive outcomes, and support self-care activities.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Utilize teamwork and collaboration while providing quality care to individuals and families.",
+     "lines": [
+      15,
+      16
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Manage care of the patient by demonstrating effective use of human, physical, financial, and technological resources.",
+     "lines": [
+      17,
+      18
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Demonstrate the ability to recognize potential threats to patient safety from both system ineffectiveness and individual performance and appropriately intervene.",
+     "lines": [
+      19,
+      20,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38548",
+   "title": "Nursing",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the degree programs in Nursing, above the department's awards; this is one of them",
+   "printed": "p.105 Nursing – A.S. Degree",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=105",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Adhere to standards of professional practice, is accountable for his/her actions and behaviors, and practice nursing within legal, ethical, and regulatory frameworks.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communicate effectively, accurately, and in a timely manner with patients, significant others, and members of the health care team.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Utilize the nursing process to provide patient centered nursing care, integrating evidence-based practice to address the unmet basic needs for a diverse population of patients in a variety of health care settings.",
+     "lines": [
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Implement health education to promote and facilitate informed decision making, achieve positive outcomes, and support self-care activities.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Utilize teamwork and collaboration while providing quality care to individuals and families.",
+     "lines": [
+      15,
+      16
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Manage care of the patient by demonstrating effective use of human, physical, financial, and technological resources.",
+     "lines": [
+      17,
+      18
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Demonstrate the ability to recognize potential threats to patient safety from both system ineffectiveness and individual performance and appropriately intervene.",
+     "lines": [
+      19,
+      20,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41599",
+   "title": "ESL Level 1",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.89 ESL Level 1 – Certificate of Completion",
+   "address": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=89",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Write letters given visual or aural input.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Produce phonetic sounds orally for individual letters.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Write numerals and their corresponding English words.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Respond appropriately to directions and commands given in class.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Use phrases appropriately to convey and obtain basic information in the classroom.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Identify pictures of basic vocabulary with spoken words.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Arrange letters to form familiar vocabulary acquisition with regularity.",
+     "lines": [
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Write simple sentences using the verb “to be” about personal information or pictures.",
+     "lines": [
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Complete cloze activities with correct vocabulary.",
+     "lines": [
+      14
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Use correct word order to write simple sentences.",
+     "lines": [
+      15
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "Place days of the week in the correct order.",
+     "lines": [
+      16
+     ]
+    },
+    {
+     "seq": 12,
+     "text": "Match vocabulary words to their corresponding pictures.",
+     "lines": [
+      17
+     ]
+    },
+    {
+     "seq": 13,
+     "text": "Write sentences with the verb “to be” using correct subject-verb agreement.",
+     "lines": [
+      18,
+      19
+     ]
+    },
+    {
+     "seq": 14,
+     "text": "Respond to high-frequency commands and social expressions and attempt to reproduce what is heard.",
+     "lines": [
+      20,
+      21
+     ]
+    },
+    {
+     "seq": 15,
+     "text": "Sustain a brief 3 to 5-minute conversation on a familiar topic using simple questions and respond accurately with yes or no answers, single words, and short phrases.",
+     "lines": [
+      22,
+      23,
+      24
+     ]
+    },
+    {
+     "seq": 16,
+     "text": "Ask and respond to simple questions and requests related to personal information and needs.",
+     "lines": [
+      25,
+      26
+     ]
+    },
+    {
+     "seq": 17,
+     "text": "Identify basic information from charts and use prepositions of time to describe or organize temporal information.",
+     "lines": [
+      27,
+      28
+     ]
+    },
+    {
+     "seq": 18,
+     "text": "Accurately produce statements using simple present, simple past, and present continuous verb tenses in conversation.",
+     "lines": [
+      29,
+      30
+     ]
+    },
+    {
+     "seq": 19,
+     "text": "Accurately formulate yes or no questions, wh-questions, and affirmative and negative statements in speaking and writing.",
+     "lines": [
+      31,
+      32
+     ]
+    },
+    {
+     "seq": 20,
+     "text": "Identify nouns in speaking and in writing using determiners and pronouns.",
+     "lines": [
+      33,
+      34
+     ]
+    },
+    {
+     "seq": 21,
+     "text": "Write simple and compound sentences using coordinating conjunctions.",
+     "lines": [
+      35,
+      36
+     ]
+    },
+    {
+     "seq": 22,
+     "text": "Match phonological sounds to letters and clusters of letters in verb tenses and produce proper question intonation.",
+     "lines": [
+      37,
+      38
+     ]
+    },
+    {
+     "seq": 23,
+     "text": "Read and complete simple forms and personal information.",
+     "lines": [
+      39
+     ]
+    },
+    {
+     "seq": 24,
+     "text": "Make statements related to basic daily needs, preferences, and familiar activities with limited attention to stress and intonation.",
+     "lines": [
+      40,
+      41
+     ]
+    },
+    {
+     "seq": 25,
+     "text": "Identify the main topic of conversation or short paragraph of a familiar topic.",
+     "lines": [
+      42,
+      43
+     ]
+    },
+    {
+     "seq": 26,
+     "text": "Some basic texts for key information and define the sequence of a simple narrative passage.",
+     "lines": [
+      44,
+      45
+     ]
+    },
+    {
+     "seq": 27,
+     "text": "Use predicting or decoding strategies to interpret new words in familiar contexts.",
+     "lines": [
+      46,
+      47
+     ]
+    },
+    {
+     "seq": 28,
+     "text": "Accurately produce affirmative and negative statements in writing.",
+     "lines": [
+      48
+     ]
+    },
+    {
+     "seq": 29,
+     "text": "Compose a short paragraph of related sentences including compound sentences.",
+     "lines": [
+      49,
+      50
+     ]
+    },
+    {
+     "seq": 30,
+     "text": "Accurately use future tense, verbs followed by gerunds and infinitives, modals, frequency adverbs, quantifiers, and comparatives and superlatives in speaking and writing.",
+     "lines": [
+      51,
+      52,
+      53
+     ]
+    },
+    {
+     "seq": 31,
+     "text": "Respond appropriately to oral instructions in academic and workplace settings.",
+     "lines": [
+      54,
+      55
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql through kb/migrations/.apply: its Compton College statement empties the 12 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_compton_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-31T03:07Z",
+  "rows_with_no_outcome": 22,
+  "same_records_as_committed": true
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_compton_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 12,
+  "with_outcomes": 12,
+  "outcomes": 83
+ },
+ "live_select_result": null
+}

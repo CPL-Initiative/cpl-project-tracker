@@ -184,6 +184,13 @@ def batch_of(slug: str) -> str:
 SEEN = dict.fromkeys(P.ROUND_6, (
     "reread_20261229_empty_1", "reread_20261229_wrong_page_1", "reread_20261230_wrong_page_2", "hand_filed_20261229_missing_12",
     "hand_filed_20261229_missing_13", "hand_filed_20261229_missing_15", "hand_filed_20261230_missing_18", "hand_filed_20261230_held_3"))
+SEEN.update(dict.fromkeys(P.ROUND_7, (
+    "reread_20261229_empty_1", "reread_20261229_wrong_page_1", "reread_20261230_wrong_page_2", "reread_20261230_own_entry",
+    "reread_20261230_no_course", "hand_filed_20261214", "hand_filed_20261215_matches", "hand_filed_20261228_missing",
+    *("hand_filed_%s_missing_%s" % at for at in (("20261228", 2), ("20261229", 3), ("20261229", 5), ("20261229", 6), ("20261229", 7),
+                                                 ("20261229", 8), ("20261229", 10), ("20261229", 11), ("20261229", 13), ("20261229", 15),
+                                                 ("20261229", 16), ("20261230", 17), ("20261230", 19), ("20261230", 20), ("20261230", 21),
+                                                 ("20261230", 22))))))
 
 
 def read_again(slug: str, cn: str) -> dict | None:
@@ -963,10 +970,14 @@ LIVE_CHECK = {
 LIVE_CHECK.update({slug: {"read_at": "2026-12-28T14:39Z", "rows_with_no_outcome": n, "same_records_as_committed": True}
                    for slug, n in (("sierra", 73), ("mt_san_jacinto", 114), ("victor_valley", 185), ("el_camino", 162), ("ca_ada", 51))})
 LIVE_CHECK.update({
-    slug: {"read_at": "2026-12-30T11:02Z", "rows_with_no_outcome": n, "same_records_as_committed": slug not in PAIRS.LIVE_LACKS and slug not in PAIRS.LIVE_OLDER,
+    slug: {"read_at": read_at, "rows_with_no_outcome": n, "same_records_as_committed": slug not in PAIRS.LIVE_LACKS and slug not in PAIRS.LIVE_OLDER,
            **({"committed_with_no_live_row": sorted(PAIRS.LIVE_LACKS[slug])} if slug in PAIRS.LIVE_LACKS else {}),
            **({"live_rows_older_than_the_committed_record": sorted(PAIRS.LIVE_OLDER[slug])} if slug in PAIRS.LIVE_OLDER else {})}
-    for slug, n in zip(P.ROUND_6, (24, 29, 27, 19, 15, 25, 11, 9, 8, 8, 4, 5, 8, 3, 2, 16))})
+    for slugs, read_at, rows in (
+        (P.ROUND_6, "2026-12-30T11:02Z", (24, 29, 27, 19, 15, 25, 11, 9, 8, 8, 4, 5, 8, 3, 2, 16)),
+        (P.ROUND_7, "2026-12-31T03:07Z", (126, 25, 31, 22, 18, 15, 30, 9, 11, 9, 8, 6, 7, 8, 6, 7,
+                                          11, 7, 10, 4, 5, 4, 5, 3, 2, 2, 3, 3, 15, 3, 10, 2, 2, 4, 2, 6, 2, 3, 4, 1, 2, 3, 4, 2, 1, 1, 5, 1)))
+    for slug, n in zip(slugs, rows, strict=True)})
 # After the load: the read-back's own answer for a college (rows, with_outcomes, outcomes), with read_at and apply_run.
 LIVE_RESULT: dict[str, dict] = {
     slug: {"rows": rows, "with_outcomes": rows, "outcomes": outcomes, "read_at": "2026-12-28T00:29Z", "apply_run": run}

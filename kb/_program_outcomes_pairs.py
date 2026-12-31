@@ -349,7 +349,12 @@ CATALOG_LEFT = {
 }
 
 # Read live on 2026-12-27 at 21:40 UTC; MiraCosta and Los Angeles Trade-Technical on 2026-12-30 at 11:02 UTC.
-LIVE_LACKS = {"antelope_valley": {"35818"}, "merced": {"40858"}, "miracosta": {"05143", "07862", "46055"}}
+LIVE_LACKS = {"antelope_valley": {"35818"}, "merced": {"40858"}, "miracosta": {"05143", "07862", "46055"},
+              # Round 7: records with no course, which the loader passes over.
+              "mt_san_antonio": {"38084", "39517"}, "berkeley_city": {"19976"}, "skyline": {"32964", "45267"},
+              "college_of_the_desert": {"04356", "07913", "07926", "07929", "18689", "35778", "35780", "35794", "35907", "35969", "36308", "36768",
+                                        "36769", "36770", "38980", "39401", "40196", "40197", "44964", "45323"},
+              "long_beach_city": {"08835", "12778", "12779", "20751", "20888"}, "monterey_peninsula": {"39294", "40936"}}
 LIVE_OLDER = {"los_angeles_trade_technical": {"08481", "21852"}}
 LIVE_ONLY = {
     "glendale_community": {cn: (title, "Noncredit program") for cn, title in (

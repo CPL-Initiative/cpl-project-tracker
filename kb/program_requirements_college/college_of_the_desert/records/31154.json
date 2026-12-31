@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will effectively interpret musical theatre scripts and songs.",
+    "Students will integrate interdisciplinary performance skills required for success in the musical theatre field."
+   ],
    "careers": []
   },
   "blocks": [
@@ -344,5 +347,43 @@
    "Catalog codes with leading zeros (MUS 007, TA 002, DANC 075, TA 096, etc.) were matched to the closed list's codes (MUS 7, TA 2, DANC 75, TA096)."
   ]
  },
- "extracted_run": "39056007346"
+ "extracted_run": "39056007346",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_the_desert_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=229",
+   "heading": "Learning Outcomes",
+   "printed_title": "Musical Theatre",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_the_desert.json",
+   "key": "p.229 Musical Theatre – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will effectively interpret musical theatre scripts and songs.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will integrate interdisciplinary performance skills required for success in the musical theatre field.",
+    "lines": [
+     4,
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -103,7 +103,11 @@
    },
    "open_elective_units": null,
    "ge_pattern": null,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the knowledge and skills to provide safe and effective nursing care.",
+    "Identify vital questions, problems or issues and communicate effectively other members of the health care team.",
+    "Demonstrate academic skills that prepare them to participate in all domains of society: civically, economically, and politically."
+   ],
    "careers": []
   },
   "blocks": [
@@ -281,5 +285,49 @@
    "No general education pattern is named in the text; no program learning outcomes or careers are printed."
   ]
  },
- "extracted_run": "38242003226"
+ "extracted_run": "38242003226",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_chaffey_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19130",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Nursing: Vocational",
+   "printed_award": "A.S. Degree",
+   "printed_control_number": "04789",
+   "filed_in": "kb/program_outcomes_printed/chaffey.json",
+   "key": "Nursing: Vocational – A.S. Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the knowledge and skills to provide safe and effective nursing care.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify vital questions, problems or issues and communicate effectively other members of the health care team.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate academic skills that prepare them to participate in all domains of society: civically, economically, and politically.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "analyze the influence of family, community, and culture on the child's development and identify ways to respond to the diversity of cultures represented in an early childhood education setting.",
+    "plan and implement a developmentally appropriate, anti-bias, and culturally supportive classroom environment that supports children's learning through play, exploration, and problem-solving.",
+    "build on systematic observations of children's behavior and the classroom environment to design, implement, and evaluate developmentally appropriate, anti-bias, and culturally supportive learning activities for young children.",
+    "describe and apply positive guidance and conflict-resolution strategies that teach children self-discipline and effective, respectful social skills within a diverse group of peers.",
+    "analyze how one's own racial and cultural background, societal beliefs, and values impact their work with children and families.",
+    "advocate for and promote culturally supportive, anti-bias education in the early childhood education community.",
+    "identify and examine specific values, beliefs, and experiences of diverse populations by race, ethnicity, socioeconomic status, gender identity, sexual orientation, developmental ability, and age.",
+    "identify the cognitive and emotional aspects of institutional discrimination and individual prejudice."
+   ],
    "careers": [
     "teacher",
     "associate teacher"
@@ -216,5 +225,103 @@
    "The description notes that completion of ECE 320 (one of the elective options) plus verified work experience qualifies for the Associate Teacher Child Development Permit."
   ]
  },
- "extracted_run": "39047245752"
+ "extracted_run": "39047245752",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_american_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=507",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Diversity, Equity, and Inclusion Specialist",
+   "printed_award": "Certificate",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/american_river.json",
+   "key": "p.507 Diversity, Equity, and Inclusion Specialist – Certificate"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "analyze the influence of family, community, and culture on the child's development and identify ways to respond to the diversity of cultures represented in an early childhood education setting.",
+    "lines": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "plan and implement a developmentally appropriate, anti-bias, and culturally supportive classroom environment that supports children's learning through play, exploration, and problem-solving.",
+    "lines": [
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "build on systematic observations of children's behavior and the classroom environment to design, implement, and evaluate developmentally appropriate, anti-bias, and culturally supportive learning activities for young children.",
+    "lines": [
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "describe and apply positive guidance and conflict-resolution strategies that teach children self-discipline and effective, respectful social skills within a diverse group of peers.",
+    "lines": [
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "analyze how one's own racial and cultural background, societal beliefs, and values impact their work with children and families.",
+    "lines": [
+     19,
+     20,
+     21
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "advocate for and promote culturally supportive, anti-bias education in the early childhood education community.",
+    "lines": [
+     22,
+     23
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "identify and examine specific values, beliefs, and experiences of diverse populations by race, ethnicity, socioeconomic status, gender identity, sexual orientation, developmental ability, and age.",
+    "lines": [
+     24,
+     25,
+     26,
+     27
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "identify the cognitive and emotional aspects of institutional discrimination and individual prejudice.",
+    "lines": [
+     28,
+     29
+    ]
+   }
+  ]
+ }
 }

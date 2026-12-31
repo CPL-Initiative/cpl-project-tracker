@@ -133,7 +133,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "analyze poetry, drama, and prose (fiction and non-fiction) based on a knowledge of the fundamental elements of literature.",
+    "identify and distinguish major literary developments in British and American literature, identifying key authors and their major works, and recognize their historical, cultural, and literary significance.",
+    "assess relevant opposing views and respond critically to the arguments of others.",
+    "synthesize relevant material to compose academic essays that support insightful thesis statements with appropriate evidence and that develop arguments with analysis and relevant external sources, all with a concern for audience.",
+    "evaluate and integrate print and electronic sources in their essays, applying current MLA standards of documentation."
+   ],
    "careers": []
   },
   "blocks": [
@@ -355,5 +361,71 @@
    "Text begins mid-page at page 262; preceding content of the English program pages was not provided."
   ]
  },
- "extracted_run": "39046850071"
+ "extracted_run": "39046850071",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_folsom_lake_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=263",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "English",
+   "printed_award": "A.A.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/folsom_lake.json",
+   "key": "p.263 English – A.A."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "analyze poetry, drama, and prose (fiction and non-fiction) based on a knowledge of the fundamental elements of literature.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "identify and distinguish major literary developments in British and American literature, identifying key authors and their major works, and recognize their historical, cultural, and literary significance.",
+    "lines": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "assess relevant opposing views and respond critically to the arguments of others.",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "synthesize relevant material to compose academic essays that support insightful thesis statements with appropriate evidence and that develop arguments with analysis and relevant external sources, all with a concern for audience.",
+    "lines": [
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "evaluate and integrate print and electronic sources in their essays, applying current MLA standards of documentation.",
+    "lines": [
+     14,
+     15
+    ]
+   }
+  ]
+ }
 }

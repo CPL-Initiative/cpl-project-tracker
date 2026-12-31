@@ -145,7 +145,12 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to articulate knowledge about various cultural, literary, humanistic activities, and artistic expression of human beings throughout history.",
+    "Students will be able to demonstrate an understanding of the ways in which people, through the ages in different cultures, have responded to themselves and the world around them in artistic and cultural creation.",
+    "Students will be able to demonstrate an understanding of aesthetics and be capable of incorporating these concepts when constructing value judgments.",
+    "Students will be able to demonstrate an understanding of how historical context has influenced the development of various achievements in western culture, including religion, art, literature, drama, music, architecture and philosophy."
+   ],
    "careers": []
   },
   "blocks": [
@@ -504,5 +509,56 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38979392604"
+ "extracted_run": "38979392604",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_lemoore_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,liberal-arts-arts-and-humanities-aa-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "heading": "Program Outcomes",
+   "printed_title": "Liberal Arts: Arts & Humanities",
+   "printed_award": "A.A. Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/lemoore.json",
+   "key": "Liberal Arts: Arts & Humanities – A.A. Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to articulate knowledge about various cultural, literary, humanistic activities, and artistic expression of human beings throughout history.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to demonstrate an understanding of the ways in which people, through the ages in different cultures, have responded to themselves and the world around them in artistic and cultural creation.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to demonstrate an understanding of aesthetics and be capable of incorporating these concepts when constructing value judgments.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to demonstrate an understanding of how historical context has influenced the development of various achievements in western culture, including religion, art, literature, drama, music, architecture and philosophy.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

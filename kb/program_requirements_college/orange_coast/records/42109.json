@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Meets Title 22 minimum licensing requirements for employment as an Infant-Toddler Teacher, and satisfies the specialization unit requirement for the Child Development Permit at the Master Teacher level. If paired with Child Development Lead Teacher certificate holder can be employed as an Infant-toddler Teacher, Lead Preschool Teacher or Mentor Teacher."
+   ],
    "careers": [
     "Infant-Toddler Teacher",
     "Lead Preschool Teacher",
@@ -172,5 +174,35 @@
    "Total Units 9 matches the sum of the three required courses."
   ]
  },
- "extracted_run": "39726645292"
+ "extracted_run": "39726645292",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_orange_coast_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/infant-toddler-specialization-coa/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Infant and Toddler Specialization",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "42109",
+   "filed_in": "kb/program_outcomes_printed/orange_coast.json",
+   "key": "Infant and Toddler Specialization – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Meets Title 22 minimum licensing requirements for employment as an Infant-Toddler Teacher, and satisfies the specialization unit requirement for the Child Development Permit at the Master Teacher level. If paired with Child Development Lead Teacher certificate holder can be employed as an Infant-toddler Teacher, Lead Preschool Teacher or Mentor Teacher.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

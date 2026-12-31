@@ -117,7 +117,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Assemble a complete electric vehicle from scratch, incorporating all essential components, including the battery, motor controller, motor, pedal, screen, and other necessary elements",
+    "execute the ability to build a wire harness using provided wiring diagrams, ensuring accurate connections, and adhering to quality control and safety standards",
+    "integrate all vehicle components into a final assembly, perform system testing and verification, and conduct safety checks to ensure the system’s proper operation",
+    "effectively diagnose and troubleshoot anomalies introduced by the instructor, applying in-depth issue diagnosis and troubleshooting techniques",
+    "identify and repair or replace faulty components to restore the system to working order, documenting the repairs and solutions as part of the troubleshooting process",
+    "perform final system verification and testing, document the results, and certify the completed system for functionality and safety."
+   ],
    "careers": []
   },
   "blocks": [
@@ -178,5 +185,85 @@
    "The section appears to end with 'Effective Summer 2024' before the Tutor Training Level 1 section."
   ]
  },
- "extracted_run": "39046786897"
+ "extracted_run": "39046786897",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_porterville_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=121",
+   "heading": "Program Learning Outcomes:",
+   "printed_title": "Module 5: Advanced Electric Vehicle (EV) Components",
+   "printed_award": "Certificates of Competency",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/porterville.json",
+   "key": "p.121 Module 5: Advanced Electric Vehicle (EV) Components – Certificates of Competency"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Assemble a complete electric vehicle from scratch, incorporating all essential components, including the battery, motor controller, motor, pedal, screen, and other necessary elements",
+    "lines": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "execute the ability to build a wire harness using provided wiring diagrams, ensuring accurate connections, and adhering to quality control and safety standards",
+    "lines": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "integrate all vehicle components into a final assembly, perform system testing and verification, and conduct safety checks to ensure the system’s proper operation",
+    "lines": [
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "effectively diagnose and troubleshoot anomalies introduced by the instructor, applying in-depth issue diagnosis and troubleshooting techniques",
+    "lines": [
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "identify and repair or replace faulty components to restore the system to working order, documenting the repairs and solutions as part of the troubleshooting process",
+    "lines": [
+     17,
+     18,
+     19
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "perform final system verification and testing, document the results, and certify the completed system for functionality and safety.",
+    "lines": [
+     20,
+     21,
+     22
+    ]
+   }
+  ]
+ }
 }

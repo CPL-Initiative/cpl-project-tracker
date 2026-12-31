@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "The Film & Television program offers a Certificate of Achievement that, when completed, gives the student the basic skills required for entry-level employment in the film, video, television, multi-media and entertainment industries. Courses emphasize producing, directing, camera operation, lighting, sound, editing, visual effects, and storytelling."
+   ],
    "careers": [
     "film",
     "video",
@@ -517,5 +519,35 @@
    "Catalog titles differ from state file for FILM A220 ('Introduction to Immersive Media (VR/AR)') and FILM A261 ('Television Studio Operations')."
   ]
  },
- "extracted_run": "39726645292"
+ "extracted_run": "39726645292",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_orange_coast_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/film-television/film-television-certificate-achievement/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Film & Television",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "22383",
+   "filed_in": "kb/program_outcomes_printed/orange_coast.json",
+   "key": "Film & Television – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "The Film & Television program offers a Certificate of Achievement that, when completed, gives the student the basic skills required for entry-level employment in the film, video, television, multi-media and entertainment industries. Courses emphasize producing, directing, camera operation, lighting, sound, editing, visual effects, and storytelling.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

@@ -120,7 +120,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Student will demonstrate proper welding techniques using SMAW, GMAW and GTAW welding equipment in all four positions.",
+    "Student will demonstrate fabrication techniques including measuring, bending, cutting, and fitting."
+   ],
    "careers": []
   },
   "blocks": [
@@ -210,5 +213,44 @@
    "The catalog prints 'Introduction To Gas Tungsten Arc Welding' with a capital 'To' for WELD 013A; code matches the closed list."
   ]
  },
- "extracted_run": "39056007346"
+ "extracted_run": "39056007346",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_the_desert_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=140",
+   "heading": "Learning Outcomes",
+   "printed_title": "Welding Technology SENSE Entry-Level Welder",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_the_desert.json",
+   "key": "p.140 Welding Technology SENSE Entry-Level Welder – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Student will demonstrate proper welding techniques using SMAW, GMAW and GTAW welding equipment in all four positions.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Student will demonstrate fabrication techniques including measuring, bending, cutting, and fitting.",
+    "lines": [
+     5,
+     6
+    ]
+   }
+  ]
+ }
 }

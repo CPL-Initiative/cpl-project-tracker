@@ -117,7 +117,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Fulfill the requirements for an entry-level position in their field.",
+    "Apply critical thinking skills to execute daily duties in their area of employment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -157,5 +160,43 @@
    "The careers and outcomes printed on this page belong to the Electrical, Energy, Mechanical and Plumbing Codes certificates, not to this program, and were not recorded."
   ]
  },
- "extracted_run": "39056007346"
+ "extracted_run": "39056007346",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_the_desert_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=110",
+   "heading": "Learning Outcomes",
+   "printed_title": "California Building/Fire Codes",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_the_desert.json",
+   "key": "p.110 California Building/Fire Codes – Certificate of Completion"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Fulfill the requirements for an entry-level position in their field.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply critical thinking skills to execute daily duties in their area of employment.",
+    "lines": [
+     4,
+     5
+    ]
+   }
+  ]
+ }
 }

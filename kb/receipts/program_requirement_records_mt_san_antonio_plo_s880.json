@@ -1,0 +1,3070 @@
+{
+ "session": "S880",
+ "college": "Mt. San Antonio College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 7,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_7.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql",
+ "batch": "plo_mt_san_antonio_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_mt_san_antonio_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/mt_san_antonio.json"
+ ],
+ "counts": {
+  "records": 417,
+  "programs_filled": 3,
+  "outcomes_added": 9,
+  "by_rule": {
+   "own_page_own_number": {
+    "programs": 1,
+    "outcomes": 3,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 95,
+    "rule": "the record's own catalog page prints the set, with the record's control number"
+   },
+   "own_page_title_spelled": {
+    "programs": 2,
+    "outcomes": 6,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 80,
+    "rule": "the record's own catalog page spells or prefixes the title differently; the award is the same"
+   }
+  },
+  "kept_as_they_are": 289,
+  "left_with_none": 125,
+  "left_with_none_by_reason": {
+   "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses": 84,
+   "outside the round: the state lists the program as approved, not active": 28,
+   "its catalog page prints no outcomes": 4,
+   "its catalog page prints no outcomes, only a link to the outcomes of the program's courses": 4,
+   "the live table holds no row for this record, so there is nothing to add to": 2,
+   "outside the round: its record holds no course list": 1,
+   "outside the round: the state lists the program as active for teach-out only, not active": 1,
+   "outside the round: it was looked at on 2026-12-28 and has its row in rechecks": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "02990",
+   "title": "Agricultural Science and Technology",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "02994",
+   "title": "Landscape Design  - Level I",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02996",
+   "title": "Park and Sports Turf Management",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03000",
+   "title": "General Business",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03001",
+   "title": "Accounting",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03003",
+   "title": "Business Management",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03005",
+   "title": "Marketing Management",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03006",
+   "title": "Real Estate",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03007",
+   "title": "Administrative Assistant",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03011",
+   "title": "Computer - Database Management Systems",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03014",
+   "title": "Sign Language Interpreting",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03019",
+   "title": "Electronics and Computer Engineering Technology",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03023",
+   "title": "Air Conditioning and Refrigeration",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03024",
+   "title": "Aviation Science",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03027",
+   "title": "Commercial Flight",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03030",
+   "title": "Manufacturing Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03034",
+   "title": "Engineering and Construction Technology",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03047",
+   "title": "Photography",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03054",
+   "title": "Nursing - Registered Nursing (RN) Generic Option",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03056",
+   "title": "Respiratory Therapy",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03057",
+   "title": "Radiologic Technology",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03058",
+   "title": "Mental Health Technology - Psychiatric Technician",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03059",
+   "title": "Emergency Medical Services - Paramedic",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03061",
+   "title": "Interior Design: Kitchen and Bath",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03064",
+   "title": "Fashion Merchandising",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03081",
+   "title": "Administration of Justice",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03083",
+   "title": "Child Development",
+   "award": "A.S. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03086",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08042",
+   "title": "Horse Ranch Management",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08043",
+   "title": "Animal Science",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "08045",
+   "title": "Ornamental Horticulture",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08046",
+   "title": "Interior Landscaping",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08047",
+   "title": "Landscape and Park Maintenance",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08048",
+   "title": "Nursery Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08049",
+   "title": "Landscape Irrigation",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08051",
+   "title": "Tree Care & Maintenance",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08052",
+   "title": "Sports Turf Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08053",
+   "title": "Accounting - Computerized",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08056",
+   "title": "Business Management - Level III",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08062",
+   "title": "Administrative Assistant Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08063",
+   "title": "Administrative Assistant Level III",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08069",
+   "title": "Microcomputer Productivity Software",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08074",
+   "title": "Electronic Communications",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08075",
+   "title": "Electronics Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08078",
+   "title": "Airframe and Aircraft Powerplant Maintenance Technology",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08079",
+   "title": "Architectural Technology Concentration",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08081",
+   "title": "Architectural Design Concentration Level I",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "08086",
+   "title": "Nursing- Licensed Vocational Nurse (LVN) to Registered Nurse (RN) Option",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08087",
+   "title": "Nursing- Licensed Psychiatric Technician (LPT) to Registered Nurse (RN) Option",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08089",
+   "title": "Addiction Counseling",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08093",
+   "title": "Child Development - Infant/Toddler Care Teacher",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08094",
+   "title": "Child Development - School Age Child",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08095",
+   "title": "Child Development - Level III",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08098",
+   "title": "Child Development - Program Administration",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08099",
+   "title": "Child Development – Early Childhood Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08101",
+   "title": "Animation",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10180",
+   "title": "Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11095",
+   "title": "Interior Design",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11111",
+   "title": "Fire Technology",
+   "award": "A.S. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11120",
+   "title": "Audio Media",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "11592",
+   "title": "Business Management - Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11594",
+   "title": "Small Business Management",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11894",
+   "title": "International Business",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11896",
+   "title": "Business: International - Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12009",
+   "title": "Airframe Maintenance Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12010",
+   "title": "Aircraft Powerplant Maintenance Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12073",
+   "title": "Registered Veterinary Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12076",
+   "title": "Architectural Technology Concentration Level I",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12077",
+   "title": "Architectural Technology Concentration Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12146",
+   "title": "Histotechnician Training",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12157",
+   "title": "Human Resources Management",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12158",
+   "title": "Fashion design - Level I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12162",
+   "title": "Business: Human Resources Mgmt - Level II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12164",
+   "title": "Fashion Design and Technologies",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12193",
+   "title": "Accounting - Financial Planning",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12194",
+   "title": "Accounting - Managerial",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12263",
+   "title": "Computer and Networking Technology",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12309",
+   "title": "Business:  Retail Management",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12310",
+   "title": "Business: Retail Management - Level II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12344",
+   "title": "Hospitality: Restaurant Management - Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12345",
+   "title": "Hospitality & Restaurant Management",
+   "award": "A.S. Degree",
+   "holds": 23,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12346",
+   "title": "Hospitality: Hospitality Management - Level II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12544",
+   "title": "Computer and Networking Technology - Level I",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "12632",
+   "title": "Animation - Junior Animator Level II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12633",
+   "title": "Junior Game Designer - Level II",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12653",
+   "title": "Television Production",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "13547",
+   "title": "Child Development - Level II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "14115",
+   "title": "Interior Design: Level III",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "15228",
+   "title": "Interior Design - Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "15398",
+   "title": "Educational Paraprofessional (Instructional Assistant)",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16430",
+   "title": "Applied Laboratory Science Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16544",
+   "title": "Cloud and Network Cyber Security Administration",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17592",
+   "title": "Welder - Licensed",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17593",
+   "title": "Welder-Automotive, Cutting & Modification",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17594",
+   "title": "Welder - Gas Tungsten Arc Welding",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17595",
+   "title": "Welding - Semiautomatic Arc Welding",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17787",
+   "title": "Architectural Design Concentration",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17853",
+   "title": "Architectural Design Concentration Level ll",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17854",
+   "title": "Architectural Design Concentration Level III",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18233",
+   "title": "Liberal Arts and Sciences: Business",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18234",
+   "title": "Liberal Arts and Sciences: Communication",
+   "award": "A.A. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18235",
+   "title": "Fine Arts",
+   "award": "A.A. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18236",
+   "title": "Humanities",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18237",
+   "title": "Liberal Arts and Sciences: Information Technology",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18238",
+   "title": "Kinesiology and Wellness",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18239",
+   "title": "Language Arts",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18240",
+   "title": "Mathematics",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18242",
+   "title": "Natural Sciences",
+   "award": "A.A. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18744",
+   "title": "Public Works/Landscape Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19250",
+   "title": "Computer Programming",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19893",
+   "title": "Photography Digital Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "22147",
+   "title": "Pet Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22148",
+   "title": "Horse Ranch Management - Level II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22150",
+   "title": "Park Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22152",
+   "title": "Accounting - Professional Accounting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22153",
+   "title": "Business:  Human Resources Management--Level III",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22154",
+   "title": "Business:  Retail Management - Level III",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "22155",
+   "title": "Business: International - Level III",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22156",
+   "title": "Marketing Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22157",
+   "title": "Real Estate Broker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22160",
+   "title": "Audio Media",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "22161",
+   "title": "Radio Broadcasting: On-Air",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "outside the round: its record holds no course list"
+  },
+  {
+   "control_number": "22162",
+   "title": "Film and Television Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22167",
+   "title": "Programming in C++",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22172",
+   "title": "Computer and Networking Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "22175",
+   "title": "Sign Language Interpreting",
+   "award": "Certificate of Achievement requiring 60+S/90+Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22176",
+   "title": "Electronics and Computer Engineering Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22177",
+   "title": "Air Conditioning and Refrigeracion",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22179",
+   "title": "Manufacturing Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22180",
+   "title": "Engineering and Construction Technology - Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22181",
+   "title": "Photography - Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "22182",
+   "title": "Mental Health Technology - Psychiatric Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "22183",
+   "title": "Paramedic",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22184",
+   "title": "Interior Design: Kitchen and Bath Specialization",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22185",
+   "title": "Fashion Design - Level II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22186",
+   "title": "Fashion Merchandising - Level II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22187",
+   "title": "Addiction Counseling",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22188",
+   "title": "Administration of Justice",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24034",
+   "title": "Small Business Management - Level 2",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24035",
+   "title": "Small Business Management - Level 1",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24057",
+   "title": "Livestock Production Management",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "24058",
+   "title": "Basic Skills",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24066",
+   "title": "Administrative Assistant - Level 2",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24074",
+   "title": "Accounting - Payroll",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24089",
+   "title": "Accounting - Bookkeeping",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24108",
+   "title": "Business Management - Level 1",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24110",
+   "title": "Business Management - Level 2",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24162",
+   "title": "Electronic Assembly and Fabrication",
+   "award": "Noncredit program",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24171",
+   "title": "Electronics and Computer Engineering Technology",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24172",
+   "title": "Pet Science",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24209",
+   "title": "Nursery Management",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24210",
+   "title": "Electronics Communications",
+   "award": "Noncredit program",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24223",
+   "title": "Licensed Welder",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24235",
+   "title": "Small Business Management - Level 3",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24242",
+   "title": "Floral Design",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24245",
+   "title": "Photography - Level 1",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24246",
+   "title": "Accounting - Computerized",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24249",
+   "title": "Business Management - Level 3",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24284",
+   "title": "Computer Systems Technology",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24320",
+   "title": "Human Resource Management Level 1",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24340",
+   "title": "Horse Ranch Management",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "24359",
+   "title": "Retail Management - Level 2",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24373",
+   "title": "Welding Technologies",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24379",
+   "title": "Welder with Concentration in Semiautomatic ARC Welding",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24380",
+   "title": "Welder with Concentration in Gas tungsten ARC Welding",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24383",
+   "title": "Retail Management - Level 3",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24406",
+   "title": "Welder with Concentration in Automotive Welding, Cutting and Modification",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24418",
+   "title": "Retail Management - Level 1",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24431",
+   "title": "International Business - Level 2",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30317",
+   "title": "Building Automation",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30318",
+   "title": "Building Automation",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30537",
+   "title": "Integrated Pest Management",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30541",
+   "title": "Paralegal/Legal Assistant",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30545",
+   "title": "Fashion Merchandising - Level I",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30762",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30805",
+   "title": "Basic Career Readiness",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30847",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as active for teach-out only, not active"
+  },
+  {
+   "control_number": "30868",
+   "title": "Consumer Relations",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31012",
+   "title": "Interior Design - Level 1",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31566",
+   "title": "Industrial Design Engineering - Level III",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "31568",
+   "title": "Industrial Design Engineering - Level II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "31569",
+   "title": "Industrial Design Engineering - Level I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "31604",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31607",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31635",
+   "title": "Industrial Desing Engineering",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "31650",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31668",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31773",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31790",
+   "title": "Theater Arts",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31865",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32278",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32338",
+   "title": "Photography - Level I",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32542",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32892",
+   "title": "Dance Teacher",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33309",
+   "title": "Landscape Constructions",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33311",
+   "title": "Horticulture Science",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33391",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33703",
+   "title": "Personal Care Aide",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33831",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33876",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "35116",
+   "title": "Environmental Studies",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35351",
+   "title": "Photography Video Production",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35534",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35586",
+   "title": "Agriculture Plant Science",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "35635",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "35718",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "35774",
+   "title": "Public Health",
+   "award": "A.S. Degree",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35796",
+   "title": "World Languages and Global Studies",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35909",
+   "title": "Electronic Systems Technology - Cabling and Wiring",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36041",
+   "title": "Physical Therapy Aide",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36115",
+   "title": "Financial and Database Management",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36278",
+   "title": "Basic Excel Applications",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36375",
+   "title": "Office Computer Applications - Level 1",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36441",
+   "title": "Video Engineering",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "36560",
+   "title": "Basic Computer Presentation and Publication",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36697",
+   "title": "Film, Television, and Electronic Media",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "36743",
+   "title": "Secondary Education",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36803",
+   "title": "Sewing and Tailoring",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36834",
+   "title": "Office Computer Applications - Level 2",
+   "award": "Noncredit program",
+   "holds": 9,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36843",
+   "title": "HSE Reading and Language Arts",
+   "award": "Noncredit program",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36870",
+   "title": "ASVAB Test Preparation",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36871",
+   "title": "HSE Mathematics",
+   "award": "Noncredit program",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36872",
+   "title": "Certified Nursing Assistant (CNA)",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36873",
+   "title": "HSE Social Studies",
+   "award": "Noncredit program",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36874",
+   "title": "HSE Science",
+   "award": "Noncredit program",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36926",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "36931",
+   "title": "Culinary Arts Management",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "36941",
+   "title": "Digital Supply Chain Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "37023",
+   "title": "Drone Camera Operator",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "37041",
+   "title": "Audio Arts",
+   "award": "A.S. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37042",
+   "title": "Virtual Reality Designer",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "37052",
+   "title": "Technical Theater",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "37313",
+   "title": "Architectural Design Concentration - Level 1",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37314",
+   "title": "Architecture Foundational Skills",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37437",
+   "title": "Human Prosection",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "37443",
+   "title": "Appliance Repair",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37444",
+   "title": "General Office Skills",
+   "award": "Noncredit program",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37445",
+   "title": "Manufacturing and Electrical Systems",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37446",
+   "title": "Medical Secretary",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37598",
+   "title": "Welding Basics",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37599",
+   "title": "Trades Pre-Apprenticeships",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37603",
+   "title": "Hospitality Management",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "37884",
+   "title": "Nutrition",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "37886",
+   "title": "Big Data Analytics",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "37907",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "38020",
+   "title": "Graphic Design - Level I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "38082",
+   "title": "ESL - Beginning Level",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38083",
+   "title": "Care Coordinator – Level 1",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38084",
+   "title": "Baking and Pastry - Level I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "the live table holds no row for this record, so there is nothing to add to"
+  },
+  {
+   "control_number": "38085",
+   "title": "Child Development - Early Intervention and Inclusion",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "38086",
+   "title": "Culinary - Advanced",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "38091",
+   "title": "Baking and Pastry",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "38094",
+   "title": "ESL - Advanced Level",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38095",
+   "title": "Sports Medicine",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38096",
+   "title": "Occupational Therapy Aide",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38097",
+   "title": "ESL - Intermediate Level",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38102",
+   "title": "Surgical Technician",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38103",
+   "title": "Hospitality",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38104",
+   "title": "Emergency Medical Technician",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38105",
+   "title": "Solar Panel",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38106",
+   "title": "Care Coordinator – Level 2",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38107",
+   "title": "General Accounting",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38108",
+   "title": "Medical Assistant",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38111",
+   "title": "Administrative Assistant - Level 1",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38112",
+   "title": "Payroll and Tax Accounting",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38725",
+   "title": "Microenterprise",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38731",
+   "title": "Biology",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "38766",
+   "title": "Printmaking",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "38783",
+   "title": "College Readiness for Healthcare Program",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38833",
+   "title": "Fashion Design - Level 1",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39212",
+   "title": "Unmanned Aircraft System",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "39411",
+   "title": "Unmanned Aircraft Systems",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "39517",
+   "title": "Child Development - Level I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "the live table holds no row for this record, so there is nothing to add to"
+  },
+  {
+   "control_number": "39646",
+   "title": "Fashion Computer Aided Design",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "39689",
+   "title": "Introduction to Computer Information Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39709",
+   "title": "Pilates Professional Teacher Training: Cadillac, Chair, Auxiliary",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "39710",
+   "title": "Pilates Professional Teacher Training: Mat and Reformer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39842",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "39844",
+   "title": "Social Justice Studies: General",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "39845",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "40141",
+   "title": "CIS Professional in JAVA Programming",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40143",
+   "title": "CIS Professional in Linux",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40154",
+   "title": "Fashion Historical Costuming",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "40158",
+   "title": "CIS Professional in Networking",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40159",
+   "title": "CIS Professional in Telecommunications",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40160",
+   "title": "CIS Professional in SQL",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40180",
+   "title": "CIS Professional in Network Security",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40184",
+   "title": "CIS Professional in Information and Operating Systems Security",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "40185",
+   "title": "CIS Cloud Computing for Amazon Web Services",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "40186",
+   "title": "CIS Professional in Web Programming",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40188",
+   "title": "CIS Professional in Object-Oriented Design and Programming",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40254",
+   "title": "Contact Tracer",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40255",
+   "title": "Fashion Merchandising - Level 1",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "40274",
+   "title": "Artificial Intelligence in Business",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "40282",
+   "title": "Computed Tomography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40299",
+   "title": "Music Studies - Level I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "40525",
+   "title": "Fashion Retailing Fundamentals Online",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "40567",
+   "title": "CIS Professional in Python Programming",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "40968",
+   "title": "Geotech",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41115",
+   "title": "Computer Networking Technology Fundamentals",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41116",
+   "title": "Electronics Technology - Level 1",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41117",
+   "title": "Electronics Technology - Level 2",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41118",
+   "title": "Electronics Engineering Technology",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41168",
+   "title": "Pharmacy Technician",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41228",
+   "title": "Graphic Design - Level 2 - Generalist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "41229",
+   "title": "Graphic Design - Level 2 - Motion Graphics",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "41230",
+   "title": "Graphic Design - Level 2 - UI/UX and Web Design",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "41235",
+   "title": "Graphic Design - Level 2 - Marketing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "41543",
+   "title": "Engineering Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41560",
+   "title": "Engineering with Emphasis in Chemical and Materials Engineering Applications AS",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41561",
+   "title": "Engineering with Emphasis in Electrical Engineering Applications AS",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41569",
+   "title": "Electronics Technology - Level 1",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41570",
+   "title": "Electronics Technology - Level 2",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41601",
+   "title": "Computer Networking Technology Fundamentals",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41622",
+   "title": "Computer Networking Technology Industry Certifications",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41644",
+   "title": "Engineering with Emphasis in Electrical Engineering Applications Level 2",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41646",
+   "title": "Big Data Analytics for Business",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41656",
+   "title": "Engineering with Emphasis in Chemical and Materials Engineering Applications - Level 2",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41657",
+   "title": "Engineering with Emphasis in Mechanical Engineering Applications Level 2",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41660",
+   "title": "Engineering with Emphasis in Civil Engineering Applications Level 1",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41661",
+   "title": "Engineering with Emphasis in Software Engineering Applications Level 1",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41662",
+   "title": "Engineering with Emphasis in Civil Engineering Applications Level 2",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41663",
+   "title": "Engineering with Emphasis in Civil Engineering Applications AS",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41664",
+   "title": "Engineering with Emphasis in Software Engineering Applications Level 2",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41665",
+   "title": "Engineering with Emphasis in Chemical and Materials Engineering Applications - Level 1",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41666",
+   "title": "Engineering with Emphasis in Mechanical Engineering Applications",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41667",
+   "title": "Engineering with Emphasis in Mechanical Engineering Applications Level 1",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41668",
+   "title": "Engineering with Emphasis in Electrical Engineering Applications Level - 1",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41671",
+   "title": "Engineering with Emphasis in Software Engineering Applications",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41685",
+   "title": "Forensics Competition Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41694",
+   "title": "Artificial Intelligence for Business",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "41807",
+   "title": "Computer Networking Technology Industry Certification",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41812",
+   "title": "Geographic Information Systems (GIS)",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41813",
+   "title": "Sales Engineering",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41815",
+   "title": "Geographic Information Systems (GIS)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41903",
+   "title": "Technical Sales",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41993",
+   "title": "Public Health",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "41998",
+   "title": "Theater Performance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42011",
+   "title": "American Language Advanced Proficiency English for English Language Learners",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42019",
+   "title": "American Language Foundational English for English Language Learners",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42021",
+   "title": "American Language Communication for English Language Learners",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42022",
+   "title": "Surveying Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42212",
+   "title": "Logistics Analyst",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42213",
+   "title": "Logistics Operations Specialist",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42214",
+   "title": "Logistics Technician",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42265",
+   "title": "Horse Ranch Management - Level I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42289",
+   "title": "Livestock Production Management",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42291",
+   "title": "Animal Science Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42337",
+   "title": "Commercial Music",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42340",
+   "title": "Commercial Music",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42359",
+   "title": "Surveying Engineering Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42545",
+   "title": "Social Media Marketing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42652",
+   "title": "Agriculture Animal Sciences",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42657",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42732",
+   "title": "Construction Management - Level I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "42753",
+   "title": "ESL Oral Communication - Literacy Level",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42788",
+   "title": "Construction Management - Level II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "42789",
+   "title": "Construction Management",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "42849",
+   "title": "Social Media Marketing",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42876",
+   "title": "Wildland Fire Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "42896",
+   "title": "Digital Supply Chain Management",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42916",
+   "title": "Vocational Nursing",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42952",
+   "title": "eDiscovery Litigation Support",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "43032",
+   "title": "Wildland Fire Technology",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "43220",
+   "title": "Cannabis - Level 1",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43261",
+   "title": "Cannabis - Level 2",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43262",
+   "title": "Cannabis Operations",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43275",
+   "title": "Baking and Pastry - Advanced",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "43276",
+   "title": "Culinary Arts - Level II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "43373",
+   "title": "Post Production for Film and Television",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "43411",
+   "title": "Child Development - Early Intervention and Inclusion",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "43572",
+   "title": "Music Studies Level II - Jazz",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "43617",
+   "title": "Child Development - Classroom Curriculum",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "43623",
+   "title": "Real Estate Sales",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43630",
+   "title": "Ownership Services Technician",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43670",
+   "title": "Consumer Affairs - Accredited Financial Counselor",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43684",
+   "title": "Music Studies Level II - Music Education",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "43706",
+   "title": "Deaf Studies",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43709",
+   "title": "Deaf Studies",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43714",
+   "title": "Consumer Affairs",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43715",
+   "title": "Child and Adolescent Development",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "43747",
+   "title": "ESL - Literacy Level",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43751",
+   "title": "Criminal Justice",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43752",
+   "title": "Law Enforcement",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43753",
+   "title": "Manufacturing Foundation",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43777",
+   "title": "Digital Media Specialist",
+   "award": "Noncredit program",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43853",
+   "title": "Social Media Content Creator - Level I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "43999",
+   "title": "Regenerative Communities",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44198",
+   "title": "Social Media Content Creator - Level II",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "44262",
+   "title": "Phlebotomy Technician",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44263",
+   "title": "Child Development",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44279",
+   "title": "Food Services",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44520",
+   "title": "Histotechnology",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "holds": 9,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44688",
+   "title": "Supermarket Refrigeration",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44689",
+   "title": "Audio Arts Level II",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44690",
+   "title": "Audio Arts Level I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44693",
+   "title": "Paralegal/Legal Assistant",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44694",
+   "title": "Illustration Level 2: Entertainment Arts Emphasis",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44695",
+   "title": "Illustration Level 2: Narrative Illustration Emphasis",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44696",
+   "title": "Illustration Level 1",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44929",
+   "title": "Real Estate Styling and Staging",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "45046",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: it was looked at on 2026-12-28 and has its row in rechecks"
+  },
+  {
+   "control_number": "45109",
+   "title": "Cybersecurity Essentials",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45123",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "45126",
+   "title": "Graphic Design Basics",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45453",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses"
+  },
+  {
+   "control_number": "45828",
+   "title": "Library Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45976",
+   "title": "Music Studies Level 2 - Performance",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "46187",
+   "title": "Yoga",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "46341",
+   "title": "American Sign Language (ASL)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46344",
+   "title": "Linguistics",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46352",
+   "title": "Museum Studies and Art Gallery",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 9,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46371",
+   "title": "Business Management and Financial Systems",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46523",
+   "title": "Printmaking",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "11595",
+   "title": "Business: Small Business Mgmt - Level III",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Business: Small Business Management - Level III; the state's list says Mgmt",
+   "printed": "Business: Small Business Management - Level III – Certificate N0647",
+   "address": "https://catalog.mtsac.edu/programs/programsaz/business/business-small-business-management-level-iii-certificate/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "I am able to describe the basic accounting system and how it is used to serve business needs.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "I am able to define and outline the key principles of continuous quality management.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "I am able to contrast quality management theory and previous management thought.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11596",
+   "title": "Business: Small Business Mgmt - Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Business: Small Business Management - Level II; the state's list says Mgmt",
+   "printed": "Business: Small Business Management - Level II – Certificate N0475",
+   "address": "https://catalog.mtsac.edu/programs/programsaz/business/business-small-business-management-level-ii-certificate/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Define organizational culture, socialization, and mentoring.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply management concepts and functions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain theory and practical application of Equal Employment Opportunity current employment laws.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24107",
+   "title": "International Business - Level 1",
+   "award": "Noncredit program",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "International Business – Level 1 – Certificate of Completion",
+   "address": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-international-business/international-business-level-1/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will identify how governments influence trade.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will list and explain the foundations upon which business is built and the economic challenges facing the United States.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will develop a working knowledge of marketing terminology.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql through kb/migrations/.apply: its Mt. San Antonio College statement empties the 3 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_mt_san_antonio_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-31T03:07Z",
+  "rows_with_no_outcome": 126,
+  "same_records_as_committed": false,
+  "committed_with_no_live_row": [
+   "38084",
+   "39517"
+  ]
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_mt_san_antonio_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 3,
+  "with_outcomes": 3,
+  "outcomes": 9
+ },
+ "live_select_result": null
+}

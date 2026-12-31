@@ -140,7 +140,10 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Construct and deliver a presentation with communicative competence and confidence",
+    "demonstrate the dynamics of effective communication in a variety of settings and contexts."
+   ],
    "careers": []
   },
   "blocks": [
@@ -267,5 +270,44 @@
    "Footer 'Effective Summer 2025' follows the section."
   ]
  },
- "extracted_run": "39046786897"
+ "extracted_run": "39046786897",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_porterville_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=85",
+   "heading": "Program Learning Outcomes:",
+   "printed_title": "Communication Studies 2.0",
+   "printed_award": "Associate in Arts for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/porterville.json",
+   "key": "p.85 Communication Studies 2.0 – Associate in Arts for Transfer"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Construct and deliver a presentation with communicative competence and confidence",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "demonstrate the dynamics of effective communication in a variety of settings and contexts.",
+    "lines": [
+     4,
+     5
+    ]
+   }
+  ]
+ }
 }

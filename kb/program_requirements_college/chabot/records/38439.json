@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "connect observed behaviors of children birth to 36 months to developmental concepts and theories in all developmental domains and analyze the multiple contextual influences on infant and toddler development including diverse family practices and environment;",
+    "analyze the multiple contextual influences on infant and toddler development including diverse family practices and environment, including strategies to promote healthy relationships in the care and education of infants and toddlers and to create safe and healthy environments which meet licensing requirements and are responsive to the needs of individual infants and toddlers."
+   ],
    "careers": [
     "aides",
     "assistant teachers",
@@ -239,5 +242,45 @@
    "Careers are taken from the description ('aides, assistant teachers and head teachers in programs that serve infants and toddlers'). Permit levels named in the description (Associate Teacher, Teacher, Master Teacher, Site Supervisor) are not recorded as careers."
   ]
  },
- "extracted_run": "38843479215"
+ "extracted_run": "38843479215",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_chabot_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6277",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Infant/Toddler Specialist",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/chabot.json",
+   "key": "Infant/Toddler Specialist – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "connect observed behaviors of children birth to 36 months to developmental concepts and theories in all developmental domains and analyze the multiple contextual influences on infant and toddler development including diverse family practices and environment;",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "analyze the multiple contextual influences on infant and toddler development including diverse family practices and environment, including strategies to promote healthy relationships in the care and education of infants and toddlers and to create safe and healthy environments which meet licensing requirements and are responsive to the needs of individual infants and toddlers.",
+    "lines": [
+     6,
+     7
+    ]
+   }
+  ]
+ }
 }

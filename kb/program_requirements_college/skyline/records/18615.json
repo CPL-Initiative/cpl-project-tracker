@@ -226,7 +226,10 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the major concepts, fundamental principles and basic theories of at least one area of science.",
+    "Evaluate proposed solutions to contemporary social issues requiring scientific literacy."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -1091,5 +1094,43 @@
   "parser_notes": [],
   "found_in_catalog_after_all": true,
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_skyline_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its options II, III and IV",
+  "source": {
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-natural-sciences-aa.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Interdisciplinary Studies: Social and Natural Sciences",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/skyline.json",
+   "key": "Interdisciplinary Studies: Social and Natural Sciences – Associate in Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain the major concepts, fundamental principles and basic theories of at least one area of science.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate proposed solutions to contemporary social issues requiring scientific literacy.",
+    "lines": [
+     4
+    ]
+   }
+  ]
  }
 }

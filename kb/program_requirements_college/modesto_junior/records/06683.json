@@ -111,7 +111,12 @@
    },
    "open_elective_units": null,
    "ge_pattern": "MJC local general education requirements (Areas 1B, 2, 3, 6, 7)",
-   "outcomes": [],
+   "outcomes": [
+    "Competently perform the duties and functions delegated to registered respiratory care practitioners in a proficient and ethical manner.",
+    "Demonstrate knowledge and clinical skill in Respiratory Care.",
+    "Evaluate habits, interests, and attitudes which promote lifelong learning.",
+    "Successfully pass the National Board for Respiratory Care (NBRC) Therapist Multiple Choice Exam (TMC) and Clinical Simulation (CSE) Exam as a Registered Respiratory Therapist (RRT) and be eligible for licensure in the State of California."
+   ],
    "careers": [
     "Respiratory Therapist"
    ],
@@ -376,5 +381,56 @@
    "words": "TO EARN AN ASSOCIATE IN SCIENCE DEGREE IN RESPIRATORY CARE\n(Total\n15)\nComplete all of the following\nCONSULT WITH AN EDUCATIONAL COUNSELOR FOR SELECTION OF THE FOLLOWING MJC REQUIREMENTS:\n0\nAREA 1B"
   }
  ],
- "read_run": "38477845911"
+ "read_run": "38477845911",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_modesto_junior_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,respiratory-care-mjc-fall-2026v2?tenant=mjc.elumenapp.com",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Respiratory Care",
+   "printed_award": "A.S. Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/modesto_junior.json",
+   "key": "Respiratory Care – A.S. Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Competently perform the duties and functions delegated to registered respiratory care practitioners in a proficient and ethical manner.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge and clinical skill in Respiratory Care.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate habits, interests, and attitudes which promote lifelong learning.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Successfully pass the National Board for Respiratory Care (NBRC) Therapist Multiple Choice Exam (TMC) and Clinical Simulation (CSE) Exam as a Registered Respiratory Therapist (RRT) and be eligible for licensure in the State of California.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

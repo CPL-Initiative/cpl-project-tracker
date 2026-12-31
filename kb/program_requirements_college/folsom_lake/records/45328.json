@@ -528,7 +528,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "develop a reasoned solution to a problem.",
+    "explain the values of a culture as expressed through its art or language.",
+    "evaluate the methods of inquiry and evidence used in the behavioral and social sciences.",
+    "evaluate new and accepted ideas about the natural universe using testable methodology."
+   ],
    "careers": []
   },
   "blocks": [
@@ -2470,5 +2475,60 @@
    "No program outcomes or careers are printed."
   ]
  },
- "extracted_run": "39046850071"
+ "extracted_run": "39046850071",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_folsom_lake_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says California General Education Transfer Curriculum (Cal-GETC)",
+  "source": {
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=291",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/folsom_lake.json",
+   "key": "p.291 California General Education Transfer Curriculum (Cal-GETC) – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "develop a reasoned solution to a problem.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "explain the values of a culture as expressed through its art or language.",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "evaluate the methods of inquiry and evidence used in the behavioral and social sciences.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "evaluate new and accepted ideas about the natural universe using testable methodology.",
+    "lines": [
+     8,
+     9
+    ]
+   }
+  ]
+ }
 }

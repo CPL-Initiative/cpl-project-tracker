@@ -144,7 +144,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Examine real world choices presented to individuals, households, firms, and governments by applying, and explaining, economic terms, concepts, and models used in macroeconomics and microeconomics.",
+    "Evaluate economic models to explore the relationship of incentives, exogenous events, and policy proposals on decision-making by individuals, households, and businesses.",
+    "Evaluate economic models to explore the consequences of macroeconomic events and macroeconomic policy proposals on macroeconomic indicators."
+   ],
    "careers": []
   },
   "blocks": [
@@ -310,5 +314,49 @@
    "combined": "General Education (Cal-GETC) and Elective Courses / 35-40"
   }
  ],
- "read_run": "39891604919"
+ "read_run": "39891604919",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_berkeley_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39985",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Economics",
+   "printed_award": "AA-T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/berkeley_city.json",
+   "key": "Economics – AA-T Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Examine real world choices presented to individuals, households, firms, and governments by applying, and explaining, economic terms, concepts, and models used in macroeconomics and microeconomics.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate economic models to explore the relationship of incentives, exogenous events, and policy proposals on decision-making by individuals, households, and businesses.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate economic models to explore the consequences of macroeconomic events and macroeconomic policy proposals on macroeconomic indicators.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

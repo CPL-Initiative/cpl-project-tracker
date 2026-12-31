@@ -100,7 +100,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "I am able to describe the basic accounting system and how it is used to serve business needs.",
+    "I am able to define and outline the key principles of continuous quality management.",
+    "I am able to contrast quality management theory and previous management thought."
+   ],
    "careers": []
   },
   "blocks": [
@@ -235,5 +239,50 @@
   "staged_sha256": "23c80a77c5eec1339120cf2dbefef71a2fe8e4d4aa5be3f277a3ae2239bea6f4",
   "closed_list": "none: the state Program Course File lists no course for this program",
   "why_below_80": "catalog match confidence 63 (close title (Business: Small Business Mgmt - Level III vs Business: Small Business Management - Level III (), token overlap 0.67)"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_antonio_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Business: Small Business Management - Level III; the state's list says Mgmt",
+  "source": {
+   "address": "https://catalog.mtsac.edu/programs/programsaz/business/business-small-business-management-level-iii-certificate/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Business: Small Business Management - Level III",
+   "printed_award": "Certificate N0647",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_antonio.json",
+   "key": "Business: Small Business Management - Level III – Certificate N0647"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "I am able to describe the basic accounting system and how it is used to serve business needs.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "I am able to define and outline the key principles of continuous quality management.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "I am able to contrast quality management theory and previous management thought.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

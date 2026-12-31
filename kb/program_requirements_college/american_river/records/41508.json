@@ -121,7 +121,19 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "explain the basic tools and tasks pertaining to the elevator trade.",
+    "exhibit the basic skills needed to conduct themselves in a professional matter, in order to be a successful elevator apprentice.",
+    "express knowledge in basic mathematics, measurement, print reading, and safety pertaining to the elevator industry.",
+    "employ construction safety standards prescribed by OSHA and apply safe working practices and procedures relevant to elevator work.",
+    "plan how to build and install essential elevator hoistway, pit, and machine room structures.",
+    "solve mathematical and algebraic equations that pertain to voltage, current, and resistance in electrical theory (Ohm’s Law).",
+    "interpret the electrical inductance of transformers and the functions of step-down and step-up transformers.",
+    "demonstrate how to install and maintain passenger and freight doors, entrances, and operators.",
+    "diagnose hydraulic controllers.",
+    "evaluate how capacitors and capacitance, inductors and inductance, and diodes pertain to the elevator industry.",
+    "diagnose digital and analog control systems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -222,5 +234,117 @@
    "The 16-unit work experience block can be met only by repeated enrollment in ELEVA 298 (0.5-6 units per enrollment); reviewer may confirm repeatability."
   ]
  },
- "extracted_run": "39047245752"
+ "extracted_run": "39047245752",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_american_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=182",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Elevator Apprenticeship Level IV",
+   "printed_award": "Certificate",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/american_river.json",
+   "key": "p.182 Elevator Apprenticeship Level IV – Certificate"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "explain the basic tools and tasks pertaining to the elevator trade.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "exhibit the basic skills needed to conduct themselves in a professional matter, in order to be a successful elevator apprentice.",
+    "lines": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "express knowledge in basic mathematics, measurement, print reading, and safety pertaining to the elevator industry.",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "employ construction safety standards prescribed by OSHA and apply safe working practices and procedures relevant to elevator work.",
+    "lines": [
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "plan how to build and install essential elevator hoistway, pit, and machine room structures.",
+    "lines": [
+     13,
+     14
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "solve mathematical and algebraic equations that pertain to voltage, current, and resistance in electrical theory (Ohm’s Law).",
+    "lines": [
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "interpret the electrical inductance of transformers and the functions of step-down and step-up transformers.",
+    "lines": [
+     18,
+     19
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "demonstrate how to install and maintain passenger and freight doors, entrances, and operators.",
+    "lines": [
+     20,
+     21
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "diagnose hydraulic controllers.",
+    "lines": [
+     22
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "evaluate how capacitors and capacitance, inductors and inductance, and diodes pertain to the elevator industry.",
+    "lines": [
+     23,
+     24
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "diagnose digital and analog control systems.",
+    "lines": [
+     25
+    ]
+   }
+  ]
+ }
 }

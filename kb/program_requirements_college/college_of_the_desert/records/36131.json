@@ -129,7 +129,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Be qualified for jobs as agriculture bookkeeper, marketing assistant, and farm and ranch manager assistant.",
+    "Demonstrate proficiency in office and computer skills in day-today agriculture business."
+   ],
    "careers": []
   },
   "blocks": [
@@ -506,5 +509,44 @@
    "Required courses sum to 23 units plus 6 elective units, consistent with the printed CERTIFICATE TOTAL 29."
   ]
  },
- "extracted_run": "39056007346"
+ "extracted_run": "39056007346",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_the_desert_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=93",
+   "heading": "Learning Outcomes",
+   "printed_title": "Agriculture Office Professional",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_the_desert.json",
+   "key": "p.93 Agriculture Office Professional – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Be qualified for jobs as agriculture bookkeeper, marketing assistant, and farm and ranch manager assistant.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency in office and computer skills in day-today agriculture business.",
+    "lines": [
+     5,
+     6
+    ]
+   }
+  ]
+ }
 }

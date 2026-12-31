@@ -119,7 +119,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Estimate costs for a volume production or catering event and prepare a professional client summary.",
+    "Demonstrate safe production, service and reuse of volume foods.",
+    "Demonstrate the ability to prepare and plate or prepare and set up a buffest table service to meet volume production cooking requirements."
+   ],
    "careers": []
   },
   "blocks": [
@@ -165,5 +169,52 @@
    "Outcomes and careers printed in the text belong to the Culinary Fundamentals and Culinary Management certificates, not this program, so none were recorded."
   ]
  },
- "extracted_run": "39056007346"
+ "extracted_run": "39056007346",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_the_desert_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=167",
+   "heading": "Learning Outcomes",
+   "printed_title": "Culinary Catering",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_the_desert.json",
+   "key": "p.167 Culinary Catering – Certificate of Completion"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Estimate costs for a volume production or catering event and prepare a professional client summary.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate safe production, service and reuse of volume foods.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate the ability to prepare and plate or prepare and set up a buffest table service to meet volume production cooking requirements.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   }
+  ]
+ }
 }
