@@ -126,33 +126,30 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
 1. **One live look at each of the newest pieces:** a program's *Colleges and classes*, *Degree route* from a school's panel, a follow-up that
    names a credential, one request with an exhibit to adopt (EMT at Chaffey) and one with a draft (CompTIA SecurityX at Allan Hancock, AJ
    162). *EMT certification* in an address opens *Emergency Medical Technician*, seen live at 3:08 PM PT.
-2. **The scores behind the evidence** ([#5897](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5897),
-   `kb/_request_evidence_scores.py`). **The pilot held:** Sky 881 marked 205 of its 395 rows, from all 60 pairs, without
-   seeing the scores; 180 scores stand within 25 points of the mark (88%), and each pair's average does on 60 of 60. Low scores run 11 to 15 points under the
-   marks and high ones 9 over. The full run started at 3:13 PM PT (run 52859974951, 10,815 pairs, about $1.13, with a stop at $3.50) on
-   `claude/request-evidence-ratings-s881` and commits `library/adopt/evidence/ratings/<shard>.json` there. Then `evidence.js` reads those
-   files beside `ratings.json`, whose hand-written scores win, with a test, in a pull request of its own.
+2. **The scores behind the evidence: live** ([#5897](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5897), [#5906](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5906)): 10,875 pairs, 89,239 rows,
+   $1.13 in all, one file for each certification in `library/adopt/evidence/ratings/`; `evidence.js` reads them, and the hand-written scores
+   in `ratings.json` win. **They were checked against 205 rows marked without seeing them:** 180 stand within 25 points (88%), and each
+   pair's average does on 60 of 60. Low scores run 11 to 15 points under the marks and high ones 9 over.
 3. ***Closest credit,*** a line on a credential's page, and on the Adult Ed page, where no college credits the certification: the
    college whose exhibit stands nearest, from a short list a person can read, so a school sees whom to ask. Medical assistant (CCMA) and
    Medical administrative and office assistant: Modesto Junior College. Forklift operator: Long Beach City College, noncredit CONST 605
    for CONST 205. Physical therapy aide: College of the Canyons, NC.PTA-100 for PTA 100. `SAME_CREDENTIAL` in
    `kb/_build_adult_ed_could_adopt.py` leaves course exhibits out on purpose, and stays as it is.
-4. **The adult ed view, being built.**
-   - **Students sent to a school** ([#5903](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5903), ready, on its checks): a
-     pathway's *Before college* stop lists the classes that lead to a certification the program gives credit for, in the college's own
-     region, adult schools first, and a school's name opens the route from its class. Until now only 114 of 3,458 routes named a school,
-     by its agreement. A college whose region has no such class shows no stop. `cpl_pathways_school.js` reads
-     `classes_by_credential.json`, which `scripts/build_pathways_classes.js` writes from the page's own join (213 credentials, 4,091
-     classes, 239 schools and colleges, 17 KB zipped), so no pathway reads the Catalog's 2.6 MB.
-   - **Then a page for each school,** built and not yet in a pull request; it opens one once the line above is live: `#cpl-pathways/schools` lists
-     175 adult schools and 83 colleges by region, with a search, and `/schools/<School>` holds *Classes that lead to credit*, its own
-     consortium first, *No credit yet* with *Request*, *Colleges nearby* and *Other classes*; *Copy link* and *Print* carry the whole
-     page. A search finds a school by name. *Nearby* goes by distance there, 40 miles at most, then by units; until it lands, a *Before
-     college* stop can name a class across a wide region (Chino for Palo Verde College). Left: its tests once more, and a picture for Sam.
+4. **The adult ed view: live, with its nightly step to land.**
+   - **Students sent to a school** ([#5903](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5903)): a pathway's *Before college* stop lists the classes within
+     about 40 miles that lead to a certification the program gives credit for, adult schools first. A school's name opens the route
+     from its class. Until then only 114 of 3,458 routes named a school, by its agreement.
+   - **A page for each school** ([#5908](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5908)): `#cpl-pathways/schools` lists 175 adult schools and 83
+     colleges by region, with a search, and `/schools/<School>` holds *Classes that lead to credit*, *No credit yet* with *Request*,
+     *Colleges nearby* and *Other classes*; *Copy link* and *Print* carry the whole page. A search finds a school by name.
+   - **The closest college is measured.** Ranked by region and units, Grossmont's CNA class named Lemoore College, while two Los Angeles
+     colleges give the same credit. `classes_by_credential.json` holds a place for each school (its own where on file, else the middle of
+     its consortium's colleges, its county's or its region's), so a page prints a region, never a number of miles.
+   - **The list follows its sources every night** ([#5911](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5911), high risk): `cer-procedures.yml` and
+     `scripts/daily_build.sh` each run `scripts/build_pathways_classes.js` (213 credentials, 4,091 classes, 258 schools and colleges).
    - **A class takes its group's certifications,** so *Adobe Character Animator* leads to Adobe's Photoshop certification, and *CEUs for
      CNA* to *CNA*. The fix belongs in the Adult Ed page's groups (`caep_core.json`).
-   - **The index's nightly step** in `cer-procedures.yml` is a pull request of its own, since a workflow is high risk. Retiring the Adult
-     Ed page is Sam's to say.
+   - **Retiring the Adult Ed page** is Sam's to say.
 5. **A sister college's outcomes** (live on 132 courses, [#5765](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5765)) in two
    more places: the College Courses list and Program Requirements.
 6. ***Request Adopt* on a phone,** and `/sent`, which draws only once a request is saved.
