@@ -5720,7 +5720,9 @@
     spot = plan.words.guide ? "guide" : any ? "list" : "front";
     if (spot === "front") frontFresh();
     // What the address names is the whole view: the rest takes its default, and a typed search starts fresh.
-    shareSeen = window.CPL_COLLEGE_CHOICE; sharePending = false;   // the address wins over an older shared choice
+    // An address that names a view wins over a college shared before it. The bare one, come to from another tab, still takes a
+    // college picked there since this page last looked.
+    if (any || !came) { shareSeen = window.CPL_COLLEGE_CHOICE; sharePending = false; }
     pickedCollege = plan.college || ""; arrivedCollege = !!plan.college;
     pickedQuery = ""; wayAt = plan.at || ""; part = partIn(plan);
     shownIdent = null; shownItem = null;
