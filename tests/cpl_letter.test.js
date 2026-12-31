@@ -66,6 +66,7 @@ const at = (...names) => ({ credentials: [{ name: "EMT", at: names }] });
   check("⭐ (b) who it goes to and its subject stand above it", facts(n) === "To: CPL coordinator at Moreno Valley College, cpl@example.edu | Subject: Credit for EMT in FIRE 71", facts(n));
   check("⭐ (b) none on file and a read that failed are told apart", /To: CPL coordinator at Moreno Valley College\. No email on file\./.test(facts(draw({ email: "" }))) && /College\. The contact did not load\./.test(facts(draw(null))));
   check("(b) its words are in a box with a name, for a person to edit", box.value === ask().body && n.querySelector("label").htmlFor === box.id && said(n.querySelector("label")) === "Letter" && !box.readOnly);
+  check("(b) a reader who enters the box starts at the letter's first line", box.selectionStart === 0 && box.selectionEnd === 0);
   check("(b) two letters on a page keep their own names", new Set([...d.querySelectorAll("textarea")].map((x) => x.id)).size === 3);
   const open = (a) => { const u = a.href, q = new URLSearchParams(u.split("?")[1]); return [decodeURIComponent(u.split("?")[0]), q.get("subject"), q.get("body").replace(/\r\n/g, "\n")]; };
   check("⭐ (b) Open in email carries the address, the subject and every word", JSON.stringify(open(mail)) === JSON.stringify(["mailto:cpl@example.edu", ask().subject, ask().body]), open(mail));

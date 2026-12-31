@@ -82,7 +82,7 @@
       acts = el("p", "cpllt-acts"), copy = el("button", "cpllt-copy", "Copy letter"), mail = el("a", "cpllt-word", "Open in email"), note = el("span");
     to.textContent = "CPL coordinator at " + r.college + (email ? ", " + email : contact ? ". No email on file." : ". The contact did not load.");
     [el("dt", null, "To"), to, el("dt", null, "Subject"), el("dd", null, w.subject)].forEach(function (n) { dl.appendChild(n); });
-    label.htmlFor = area.id = id; area.value = w.body; area.rows = 16; area.spellcheck = true;
+    label.htmlFor = area.id = id; area.value = w.body; area.setSelectionRange(0, 0); area.rows = 16; area.spellcheck = true;
     copy.type = "button"; note.setAttribute("role", "status");
     function follow() { mail.href = address(email, w.subject, area.value); note.textContent = ""; }
     area.addEventListener("input", follow); follow();
