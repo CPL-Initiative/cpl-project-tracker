@@ -1,14 +1,14 @@
 {
  "run": "53032948107",
- "at": "2026-12-31T21:07:11Z",
+ "at": "2026-12-31T21:28:02Z",
  "tenants": [
   {
-   "tenant": "dvc",
+   "tenant": "lmc",
    "signed_in": true,
-   "departments": 82,
-   "listed": 1538,
+   "departments": 55,
+   "listed": 716,
    "deactivated": 0,
-   "read": 1538,
+   "read": 716,
    "unread": 0,
    "stopped": null
   }
