@@ -102,6 +102,16 @@ async function read(files) {
   const gone = await read({ [P.waiting]: settledQ });
   check("(B) ⭐ and its answer sends it away again", gone.by.stuck && gone.by.stuck.waits !== "person" && gone.share("stuck", "person").indexOf(PCC) < 0, gone.by.stuck && [gone.by.stuck.waits, gone.by.stuck.parts]);
 
+  /* A college under another ruling (COBI keeps hunting for its outlines) comes back on a new question as well. */
+  const other = REAL[P.live].colleges.find((c) => c.name !== PCC && now.share("stuck", "college").concat(now.share("stuck", "cobi")).indexOf(c.name) >= 0);
+  const keep = other && Object.assign(copy(REAL[P.cor]), { rulings: REAL[P.cor].rulings.filter((r) => r.college !== other.name).concat({ college: other.name, slug: other.slug, ruling: "keep_hunting", date: "2026-12-30", at: "2026-12-30T12:00:00-08:00", who: "Sam", words: "keep hunting", source: "test" }) });
+  const noAsk = () => { const f = W(); f.rulings = f.rulings.filter((e) => !other || e.item_key !== "JOB:cor|" + other.name); return f; };
+  const held = other && await read({ [P.cor]: keep, [P.waiting]: noAsk() }), asks = noAsk();
+  if (other) asks.questions = [{ item_key: "JOB:cor|" + other.name, question: "paid_copy", asked_on: "2026-12-30", words: "The college sells its outlines. Buy them?" }];
+  const back = other && await read({ [P.cor]: keep, [P.waiting]: asks });
+  check("(B) ⭐ a ruling that COBI keeps hunting stands with no question filed, and a new question brings that college back, alone", !now.by.stuck || (!!other && held.by.stuck.waits !== "person" && back.by.stuck.waits === "person" && back.share("stuck", "person").join() === other.name),
+    other && [other.name, held.by.stuck && held.by.stuck.waits, back.by.stuck && back.by.stuck.awaits]);
+
   /* ── (R) an answer in each record, for every open item, takes the job off the list ── */
   const all = { [P.waiting]: W(), [P.misfile]: copy(REAL[P.misfile]), [P.nosubj]: copy(REAL[P.nosubj]), [P.look]: copy(REAL[P.look]), [P.retire]: copy(REAL[P.retire]) }, filed = [], when = { date: "2026-12-31", at: "2026-12-31T08:00:00-08:00", who: "Sam", words: "yes", source: "test" };
   const flagged = J("kb/reference/cid_pattern_folds.json");

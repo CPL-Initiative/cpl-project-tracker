@@ -177,7 +177,7 @@ function onFile(D) {
    committed snapshot. The tests read it too, for the keys each job awaits. */
 async function jobs(opts) {
   const { w, F, M } = await loadPage(opts), Z = SIZES.load(ROOT, (opts && opts.files) || {});
-  return { w, F, M, raw: F.jobItems(M, F.needsModel(M), Object.assign({}, M._opts, { sizeOf: Z.of, saved: Z.saved })) };
+  return { w, F, M, raw: F.jobItems(M, F.needsModel(M), Object.assign({}, M._opts, { sizeOf: Z.of, saved: Z.saved, pathways: Z.pathways() })) };
 }
 
 async function build(opts) {

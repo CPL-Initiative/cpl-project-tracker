@@ -1085,6 +1085,14 @@
       first: HU.first ? HU.first.college + ": " + HU.first.reason + "." : "The first row on the view.",
       rule: "Per source: paste a URL, name a contact, say it needs a sign-in, or say there is no source.",
       holds: "A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI." });
+    /* The complete pathways job, named by its hunt row. A build reads its counts from the candidates file (opts.pathways); a page
+       with no such read says the row's own count. */
+    var PJ = (M.rowJobs || {}).pathways, PW = (opts || {}).pathways || null, STAGE = { high_school: "high school", adult_school: "adult school", certificate: "certificate", associate: "associate degree", bachelor: "bachelor's degree", career: "career" };
+    if (PJ && (PW ? PW.left : PJ.frees.n) > 0) add({ key: "pathways", pillar: PJ.pillar, n: PW ? PW.left : PJ.frees.n, covers: PW ? { pathways: true } : null, park: false, to: "#cpl-pathways", name: PJ.title, owner: PJ.owner, recheck: PJ.recheck_on, x: 0,
+      metric: PW ? fmt(PW.complete) + " of " + plural(PW.candidates, "candidate pathway", "candidate pathways") + (PW.complete === 1 ? " holds" : " hold") + " all six stages; " + fmt(PW.oneShort) + (PW.oneShort === 1 ? " is" : " are") + " one stage short" : plural(PJ.frees.n, "program", "programs") + " to make complete pathways",
+      counted: "kb/reference/cpl_pathways_candidates.json: each candidate program and the programs that feed it, by the stages on file",
+      first: PW ? PW.next.map(function (c) { return c.college + ", " + c.title + " (no " + c.lacks.map(function (k) { return STAGE[k] || k; }).join(", no ") + ")"; }).join("; ") + "." : "The first candidate in the file.",
+      rule: "Nothing; the search is COBI's.", holds: "None." });
     /* The Programs card's own denominator (Sam's card goals, 2026-12-02): the target, the Active programs in current
        catalogs, leaving out those found only on the CO curriculum inventory. */
     /* #4478 (Sam, 2026-12-09): the four catalog-data fields still to collect, with the catalog vs outline split; its
@@ -1978,7 +1986,7 @@
      a job can never disagree; a ruled item has already left its job (PR C1), and a fully ruled job is not open. */
   var JOB_CARD = { held: "subjects", codes: "subjects", codenames: "subjects", titles: "subjects", subjrule: "subjects", doubt: "courses", confirm: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "colleges", catalogs: "colleges", programs: "programs", terms: "courses-data", hunt: "courses-data",
-    objectives: "courses-data", slos: "courses-data", plos: "programs", stuck: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect",
+    objectives: "courses-data", slos: "courses-data", plos: "programs", pathways: "programs", stuck: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect",
     foldretire: "courses", foldlook: "courses", misfile: "courses", foldstale: "courses", remint: "courses" };
   function jobCard(it) { return it.card || JOB_CARD[it.key] || null; }
   /* ── One rule for every pillar mark (Sam, 2026-12-01, 3:34 to 3:42 PM PT: one item can need action in all three
@@ -2757,8 +2765,11 @@
       M.readiness = subjReadiness(r[7], r[3]);
       M.platforms = {}; M.allColleges = ((r[1] && r[1].colleges) || []).length || null;
       ((r[1] && r[1].colleges) || []).forEach(function (c) { if (c && c.platform) M.platforms[c.platform] = (M.platforms[c.platform] || 0) + 1; });
-      M.hunts = huntsOf(r[12]);
-      M.huntsFile = r[12] && Array.isArray(r[12].rows) ? r[12] : null;
+      /* A hunt row that names a job of its own ("job") stands on the Priority List by itself, so the sources COBI cannot read leave it
+         out: here, in their view (commons_hunts.js) and in their job (commons_jobs.js). */
+      M.huntsFile = r[12] && Array.isArray(r[12].rows) ? Object.assign({}, r[12], { rows: r[12].rows.filter(function (x) { return !x.job; }) }) : null;
+      M.hunts = huntsOf(M.huntsFile);
+      M.rowJobs = {}; (M.huntsFile ? r[12].rows : []).forEach(function (x) { if (x.job) M.rowJobs[x.job] = x; });
       M.integ = r[9] && Array.isArray(r[9].integrations) ? r[9] : null;
       M.goals = r[13] && r[13].cards ? r[13] : null;
       M.cdcWritten = r[1] && r[1].written_at || null;   /* the Collect bar's "as of" */

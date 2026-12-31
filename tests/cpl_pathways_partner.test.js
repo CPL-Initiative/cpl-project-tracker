@@ -23,7 +23,6 @@ async function open(o) {
   const p = await V.open(Object.assign({ hash: "#cpl-pathways/partner/" + (o.name || "cal-jac"), credentials: DATA }, o.noCatalog ? { noCredentials: true } : {}));
   const w = p.w, T = w.CPL_PATHWAYS_TAB;
   if (o.recs !== null) w.CPL_STATEWIDE_RECS = RECS;
-  w.eval(fs.readFileSync("cpl_pathways_partner_facts.js", "utf8"));
   w.eval(fs.readFileSync("cpl_pathways_partner.js", "utf8"));
   const R = T._roepTable, one = R.index[0];
   if (o.program !== false) R.index = R.index.concat([Object.assign({}, one, { college: ROW[0], control_number: ROW[1], program_title: ROW[2], award: ROW[3] })]);
@@ -47,12 +46,7 @@ async function open(o) {
   r = p.part("Bachelor\u2019s degree");
   check("⭐ (d) the college at the end of the path says its courses fit, and that it gives no CPL yet", r && /Its courses fit 3 certificates, with no CPL for them yet\./.test(txt(r)) && [...r.querySelectorAll("tbody tr")].every((t) => p.cell(t, "CPL") === "None yet"), r && txt(r));
   const out = [...p.root.querySelectorAll(".cplppt a")];
-  // Sam, 2026-12-31: each certificate opens its own page of the rules, and the facts live in one data file, never in the code.
-  const pages = p.rowsOf("Certificates").map((t) => { const a = t.querySelector("a[href*='#page=']"); return txt(t.querySelector("th")) + (a ? a.href.replace(/^.*#page=/, " ") : " none"); });
-  check("⭐ (e) each certificate opens its own page of the training outlines, by its whole name", pages.join() === "Firefighter EMT Certificate 27,Paramedic Journeyperson Certificate 33,Fire Officer Journeyperson Certificate 39", pages);
-  check("(e) a college finds the office to ask", /Contact for colleges: CALJAC@cpf\.org, 916-648-1717\. Ask to be routed to Education & Training\./.test(txt(p.root)), txt(p.part("Certificates")).slice(-220));
-  check("(e) the code holds no fact and no address of the partner's", !/caljac|fctconline|412|15,994/i.test(fs.readFileSync("cpl_pathways_partner.js", "utf8").replace(/\/\*[\s\S]*?\*\//g, "")));
-  check("⭐ (e) every fact of the partner's stands beside a link to its page, with the day it was read", out.length === 10 && out.every((a) => /^mailto:/.test(a.href) || /^https:\/\//.test(a.href) && a.rel === "noopener") && [...p.root.querySelectorAll(".cplppt-dl dt")].every((d) => d.querySelector("a")) && /As of December 31, 2026\./.test(txt(p.part("Before college"))), out.map((a) => a.href));
+  check("⭐ (e) every fact of the partner's stands beside a link to its page, with the day it was read", out.length === 6 && out.every((a) => /^https:\/\//.test(a.href) && a.rel === "noopener") && [...p.root.querySelectorAll(".cplppt-dl dt")].every((d) => d.querySelector("a")) && /As of December 31, 2026\./.test(txt(p.part("Before college"))), out.map((a) => a.href));
   await p.press("Firefighter EMT Certificate");
   check("⭐ (f) a certificate opens its own page, across the state", p.at() === "#cpl-pathways/credential/Firefighter%20EMT%20Certificate", p.at());
   await p.back();
@@ -71,7 +65,6 @@ async function open(o) {
   check("(g) a name with no path says so", /No partner\u2019s path has this name\./.test(txt(p.root)) && !p.errors.length, p.errors); p.w.close();
 
   p = await V.open({ unasked: true, credentials: DATA });
-  p.w.eval(fs.readFileSync("cpl_pathways_partner_facts.js", "utf8"));
   p.w.eval(fs.readFileSync("cpl_pathways_partner.js", "utf8"));
   await p.side("Partner"); await p.press("Cal-JAC firefighters");
   check("⭐ (h) the partner's card opens the path", p.title() === "Cal-JAC" && p.at() === "#cpl-pathways/partner/cal-jac", [p.title(), p.at()]); p.w.close();

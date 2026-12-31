@@ -450,7 +450,6 @@ publish cpl_pathways_guide.js
 publish cpl_pathways_list.js
 publish cpl_pathways_membership_data.js
 publish cpl_pathways_partner.js
-publish cpl_pathways_partner_facts.js
 publish cpl_pathways_requests.js
 publish cpl_pathways_roep_data.js
 publish cpl_pathways_say.js

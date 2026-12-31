@@ -151,9 +151,9 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
     && items.every((x, i) => !i || courses(x) == null || (courses(items[i - 1]) != null && courses(items[i - 1]) >= courses(x))), said);
   check("(I9) ⭐ an item needs a person only while its question is open", items.every((x) => (x.waits_on === "person") === (x.list === "sam") && (x.waits_on === "person") === !!x.open_question), items.map((x) => [x.id, x.list, x.waits_on, x.open_question]));
   check("(I9) no item carries the old rank, its pin or its readiness", items.every((x) => !("rank" in x)));
-  const hunts = items.find((x) => x.id === "hunts"), HF = J("kb/status/collect_hunts.json");
+  const hunts = items.find((x) => x.id === "hunts"), HF = J("kb/status/collect_hunts.json"), sources = HF.rows.filter((r) => !r.job).length;   /* a row with a job of its own is not a source (tests/priority_pathways_job.test.js) */
   check("(I9) the hunts job is sized by the courses its colleges still lack, never its row count or more than its rows name",
-    !hunts || (hunts.size && hunts.size.by === "sources" && hunts.size.items === HF.rows.length && hunts.size.courses !== HF.rows.length && hunts.size.courses <= HF.totals.frees), hunts && [hunts.size, HF.totals.frees]);
+    !hunts || (hunts.size && hunts.size.by === "sources" && hunts.size.items === sources && hunts.size.courses !== sources && hunts.size.courses <= HF.totals.frees), hunts && [hunts.size, HF.totals.frees]);
   const CD = J("kb/status/commons_data.json"), ownCourses = (name) => CD.live.colleges[String(CD.colleges.find((c) => c.name === name).id)].program_courses.active_courses;
   const named = items.filter((x) => x.size && x.size.by === "colleges" && x.parts.every((p) => p.names && p.names.length));
   check("(I9) ⭐ a college counts as its own courses on programs active in COCI, never an average", named.length > 0 && named.every((x) => [].concat(...x.parts.map((p) => p.names)).reduce((n, c) => n + ownCourses(c), 0) === x.size.courses), named.map((x) => [x.id, x.size.courses]));

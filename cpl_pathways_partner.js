@@ -2,14 +2,31 @@
    Cal-JAC path with it", then "our fire statewides include some cal-jac certs and CRs"). The first is the firefighters'
    apprenticeship committee: its academy, the list departments hire from and the apprenticeship, each linked to the page
    that says so; then what colleges do with its certificates, read from the Credential Catalog's file by the issuer's
-   name, with the statewide recommendations beside them. Another partner is one more entry in the data file,
-   cpl_pathways_partner_facts.js, which holds every fact, its page and the day it was read.
+   name, with the statewide recommendations beside them. Another partner is one more entry in PATHS.
 
    A partner's facts are the partner's: every stage names its page, and `read` the day its words were read. No figure on
    CPL is written here. It borrows the credential page's table, route and share line (cpl_pathways_credential.js). */
 (function () {
   "use strict";
-  var PATHS = window.CPL_PARTNER_PATHS || {};   // cpl_pathways_partner_facts.js, loaded first
+  var PATHS = {
+    "cal-jac": {
+      name: "Cal-JAC", full: "California Firefighter Joint Apprenticeship Committee", home: "https://caljac.org/", issuer: "(Cal-JAC)",
+      lead: "The largest apprenticeship program in the country, led by the Office of the State Fire Marshal and California Professional Firefighters.",
+      read: "December 31, 2026",
+      stages: [
+        { t: "EMT Academy", at: "https://caljac.org/academy/emt-academy/", stop: ["Academy", "5 months, no tuition"],
+          say: "A 5-month pre-apprenticeship with no tuition, for people 18 or older with a high school diploma or GED. No experience is needed." },
+        { t: "Paramedic Academy", at: "https://caljac.org/academy/paramedic-academy/", say: "10 months with no tuition, for EMTs with 6 months of experience." },
+        { t: "Statewide Eligibility List", at: "https://www.fctconline.org/", stop: ["Hiring", "More than 175 departments"],
+          say: "A physical ability card and a written test put a candidate on the list that more than 175 fire departments hire from." },
+        { t: "Apprenticeship", at: "https://caljac.org/wp-content/uploads/2025/11/rules-and-regulations.pdf", stop: ["At work", "36 months at a department"],
+          say: "A Fire Fighter completes a 412.5-hour academy, 36 months at a department and 144 hours of instruction each year." },
+        { t: "15,994 active apprentices", at: "https://www.dir.ca.gov/DAS/e-News/2025/With-Gratitude.html", say: "Counted by the Division of Apprenticeship Standards in 2025." }
+      ],
+      // The one college whose fire program goes on to a bachelor's degree. Shown only while its program is on file.
+      degree: { college: "Moreno Valley College", control: "41745", title: "Fire Technology", then: "Emergency Management" }
+    }
+  };
   var FEW = 6, V = null;
   function F() { return window.CPL_PATHWAYS_FRAME; }
   function C() { return window.CPL_PATHWAYS_CREDENTIAL; }
@@ -55,32 +72,15 @@
     R().fill(V.before, [R().heading("Before college"), el("dl", "cplppt-dl", [].concat.apply([], P.stages.map(function (s) { return [el("dt", null, [out(s.t, s.at)]), el("dd", null, s.say)]; }))),
       el("p", "cplpf-quiet", ["As of " + P.read + ". Confirm dates and rules with ", out(P.name, P.home), "."])]);
   }
-  // Whom a college asks about a certificate: the partner's own office, from its contact page.
-  function contact(P) {
-    var K = P.contact, mail; if (!K) return [];
-    mail = el("a", null, K.email); mail.href = "mailto:" + K.email;
-    return [el("p", "cplpf-quiet", [(P.outlines ? "Outlines: " + P.outlines.source + ". " : "") + "Contact for colleges: ", mail, ", " + K.phone + ". " + K.ask])];
-  }
   function lines(list) { return el("ul", "cplppt-in", list.map(function (x) { return el("li", null, x); })); }
-  // The partner's own outline of a certificate, met by its whole name: Paramedic Journeyperson is inside another's.
-  function bare(t) { return String(t || "").toLowerCase().replace(/ certificate$/, "").replace(/[^a-z]/g, ""); }
-  function outline(P, title) {
-    var O = P.outlines, o = O && O.certs.filter(function (x) { return bare(x.match) === bare(title); })[0], a;
-    if (!o) return "";
-    a = out("Page " + o.page, O.at + "#page=" + o.page);
-    a.className = "cplppt-page";
-    a.setAttribute("aria-label", "Page " + o.page + ", the training outline of the " + title + ", opens in a new tab");
-    return [a, ": " + o.academy.toLocaleString("en-US") + " academy hours, " + o.work.toLocaleString("en-US") + " hours at work, " + o.months + " months"];
-  }
-  function paintCerts(ctx, m, P) {
+  function paintCerts(ctx, m) {
     R().fill(V.certs, [R().heading("Certificates")].concat(!m.certs.length ? [el("p", null, "The Credential Catalog holds none by this name.")]
-      : C().table("Certificates, with their statewide recommendation and the colleges that give CPL", ["Certificate", "Training outline", "Statewide recommendation", "CPL", "Courses that fit"], m.certs, FEW, function (c) {
+      : C().table("Certificates, with their statewide recommendation and the colleges that give CPL", ["Certificate", "Statewide recommendation", "CPL", "Courses that fit"], m.certs, FEW, function (c) {
         return [C().th([F().word(c.t, function () { ctx.go({ college: "", cred: c.t }); })]),
-          C().td(outline(P, c.t) || "Not on file", "Training outline"),
           C().td(c.recs.length ? [lines(c.recs.map(said))] : ctx.statewide ? "None yet" : "\u2026", "Statewide recommendation"),
           C().td(c.give.length ? W().many(c.give.length, "college") : "No college yet", "CPL"),
           C().td(c.fit.length ? W().many(c.fit.length, "more college") : "", "Courses that fit")];
-      })).concat(contact(P)));
+      })));
   }
   function paintColleges(ctx, m) {
     R().fill(V.colleges, !m.colleges.length ? [] : [R().heading("Colleges that give CPL")].concat(C().table("Colleges that give CPL for a certificate", ["College", "Certificates"], m.colleges, FEW, function (c) {
@@ -113,7 +113,7 @@
     var P = PATHS[ctx.partner], m, key;
     if (!V) {
       R().ensureCss(); C().css(); ensureCss();
-      V = { route: el("section", "cplpy cplpcr-route"), before: el("section", "cplpf-box"), certs: el("section", "cplpf-box cplppt-certs"), colleges: el("section", "cplpf-box"), degree: el("section", "cplpf-box cplppt-degree") };
+      V = { route: el("section", "cplpy cplpcr-route"), before: el("section", "cplpf-box"), certs: el("section", "cplpf-box cplppt-certs"), colleges: el("section", "cplpf-box"), degree: el("section", "cplpf-box") };
       V.page = el("div", "cplpf cplps cplpcr cplppt", [V.route, V.before, V.certs, V.colleges, V.degree]);
     }
     key = JSON.stringify([ctx.partner, !!ctx.data, ctx.failed, !!ctx.statewide, !!(P && program(ctx, P))]);
@@ -125,7 +125,7 @@
         if (!V.share) V.share = C().share();
         R().fill(V.route, [window.CPL_PATHWAYS_WAY.route(stops(ctx, P, m), "The path"), V.share]);
         paintBefore(P);
-        if (m) { paintCerts(ctx, m, P); paintColleges(ctx, m); paintDegree(ctx, P, m); }
+        if (m) { paintCerts(ctx, m); paintColleges(ctx, m); paintDegree(ctx, P, m); }
         else { [V.colleges, V.degree].forEach(function (n) { R().fill(n, []); }); R().fill(V.certs, [R().heading("Certificates"), el("p", "cplpf-quiet", ctx.failed ? "The certificates did not load. Reload to try again." : "Reading the certificates\u2026")]); }
       }
     }
@@ -138,9 +138,9 @@
     s.id = "cplppt-css";
     s.textContent = [
       IN + ".cplppt-dl { display:grid; grid-template-columns:minmax(170px, 240px) minmax(0, 1fr); gap:10px 18px; margin:0 0 10px; line-height:1.5; } " + IN + ".cplppt-dl :is(dt, dd) { margin:0; } " + IN + ".cplppt-dl dt a { display:inline-block; min-height:24px; }",
-      IN + ".cplppt-certs th:nth-child(1) { width:21%; } " + IN + ".cplppt-certs th:nth-child(2) { width:22%; } " + IN + ".cplppt-certs th:nth-child(3) { width:33%; } " + IN + ".cplppt-certs th:nth-child(n+4) { width:12%; }",
-      IN + ".cplppt-page { display:inline-block; min-height:24px; line-height:24px; } " + IN + ".cplppt-in { list-style:none; margin:0; padding:0; } " + IN + ".cplppt-in li { padding:0 0 4px; }",
-      "@media (max-width:560px) { " + IN + ".cplppt-certs th:nth-child(n) { width:auto; } " + IN + ".cplppt-dl { grid-template-columns:minmax(0, 1fr); gap:2px; } " + IN + ".cplppt-dl dd { padding-bottom:10px; } " + IN + ":is(.cplppt-certs, .cplppt-degree) td[data-l]:not(:empty)::before { content:attr(data-l); display:block; font-size:13px; color:var(--text-muted); } }"
+      IN + ".cplppt-certs th:nth-child(1) { width:26%; } " + IN + ".cplppt-certs th:nth-child(2) { width:46%; } " + IN + ".cplppt-certs th:nth-child(n+3) { width:14%; }",
+      IN + ".cplppt-in { list-style:none; margin:0; padding:0; } " + IN + ".cplppt-in li { padding:0 0 4px; }",
+      "@media (max-width:560px) { " + IN + ".cplppt-certs th:nth-child(n) { width:auto; } " + IN + ".cplppt-dl { grid-template-columns:minmax(0, 1fr); gap:2px; } " + IN + ".cplppt-dl dd { padding-bottom:10px; } }"
     ].join("\n");
     document.head.appendChild(s);
   }

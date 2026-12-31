@@ -8,6 +8,8 @@
      direct       a gap already counted in courses of active programs (kb/_catalog_coverage.py: objectives, SLOs).
      colleges     a college counts as its own active-program courses, the live count (kb/status/commons_data.json). Never an average.
      programs     a program counts as its courses in the state's program course file.
+     pathways     a candidate pathway that lacks a stage counts as the courses of its program and of the programs that feed it
+                  (kb/reference/cpl_pathways_candidates.json).
      mids         a common course counts as its member courses.
      codes        a local subject code at a college counts as the courses under it.
      courses      a course counts as itself, where an active program at that college holds it.
@@ -26,7 +28,8 @@ const zlib = require("zlib");
 const LIVE = "kb/status/commons_data.json", COURSES = "kb/reference/coci_program_course_file.csv.gz", IDENTITY = "kb/college_identity",
   LISTS = "kb/status/subject_courses", MEMBERS = "unified_courses_members.js", ADOPT = "library/adopt/adopt_data.json", MORE = "library/adopt/adopt_more.json",
   CATALOG = "kb/it_ai_credential_catalog.json", SKILLS = "library/adopt/credential_skills.json", HELD = "kb/exhibits_review.json",
-  HELD_COURSES = "kb/exhibits_review_courses.json", SAVES = "kb/coci_curation.json", CENSUS = "kb/status/harvest_gap_census.json", OUTCOMES = "kb/status/commons_data_programs";
+  HELD_COURSES = "kb/exhibits_review_courses.json", SAVES = "kb/coci_curation.json", CENSUS = "kb/status/harvest_gap_census.json", OUTCOMES = "kb/status/commons_data_programs",
+  PATHWAYS = "kb/reference/cpl_pathways_candidates.json";
 /* The course statuses the live table keeps (chatbox/build_program_courses.py). */
 const TAUGHT = new Set(["Active", "Approved", "Active - Teachout Only"]);
 
@@ -185,6 +188,18 @@ function load(root, files) {
     return out;
   };
 
+  /* The candidate pathways: how many, how many hold every stage, how many are one stage short, and the ones still to complete, nearest
+     first as the file sorts them, each by its program's and its feeders' control numbers. Null with no file. */
+  const lacks = (c) => Object.keys(c.stages || {}).filter((k) => !c.stages[k].held);
+  const pathways = () => once("pathways", [PATHWAYS], () => {
+    const C = (json(PATHWAYS) || {}).candidates;
+    if (!Array.isArray(C) || !C.length) return null;
+    const left = C.filter((c) => lacks(c).length);
+    return { candidates: C.length, complete: C.length - left.length, left: left.length, oneShort: left.filter((c) => lacks(c).length === 1).length,
+      next: left.slice(0, 3).map((c) => ({ college: c.college, title: c.title, lacks: lacks(c) })),
+      programs: left.map((c) => [c.control].concat((c.feeders || []).map((f) => f.control)).filter(Boolean).map(String)) };
+  });
+
   /* What a job holds, as courses: { courses, by, items, matched } or null. covers.items is how many things the job counts, where
      the files list fewer of them than the page does. */
   function of(covers) {
@@ -194,6 +209,7 @@ function load(root, files) {
   function sizeOf(covers) {
     if (typeof covers.direct === "number") return { courses: covers.direct, by: "courses", items: covers.direct, matched: covers.direct };
     if (covers.programsLeft) return of({ programs: programsLeft() });
+    if (covers.pathways) return pathways() ? of({ programs: pathways().programs }) : null;
     if (covers.lever) return of({ programs: leverPrograms(covers.lever) });
     if (covers.noOutcomes) return of({ programs: programsNoOutcomes() });
     if (covers.noSkills) return of({ credentials: credentialsNoSkills() });
@@ -219,7 +235,7 @@ function load(root, files) {
     const each = (list, f) => list.forEach((x) => { let hit = false; items++; f(x, (k) => { if (k && A.all.has(k)) { got.add(k); hit = true; } }); if (hit) matched++; });
     let by = null;
     if (covers.courses) { by = "courses"; each(covers.courses, ([c, code], add) => add(pair(c, code))); }
-    else if (covers.programs) { by = "programs"; each(covers.programs, (cn, add) => (A.programs[cn] || []).forEach(add)); }
+    else if (covers.programs) { by = "programs"; each(covers.programs, (cn, add) => [].concat(cn).forEach((k) => (A.programs[k] || []).forEach(add))); }
     else if (covers.codes) { by = "codes"; each(covers.codes, ([c, code], add) => { const id = covers.byId ? c : collegeId(c); (lists().codes[id + "|" + String(code).toUpperCase().trim()] || []).forEach((k) => add(id + "|" + k)); }); }
     else if (covers.mids) {
       const M = members();
@@ -237,6 +253,6 @@ function load(root, files) {
   /* A person's saved subject for a common course, from the committed snapshot of saves: a common subject, a merge, a ruling,
      or a confirm for a batch of cards. A title a machine fixed is not one. */
   const saved = (mid) => { const S = json(SAVES) || {}, c = (S.curations || {})[mid] || {}; return !!(c.discipline || c.merge_into || c.ruling || (S._bulk_confirms || {})[mid]); };
-  return { of, saved, active, activeAt, collegeId, lackingAt, programsLeft, leverPrograms, programsNoOutcomes, credentialsNoSkills };
+  return { of, saved, active, activeAt, collegeId, lackingAt, programsLeft, leverPrograms, programsNoOutcomes, credentialsNoSkills, pathways };
 }
 module.exports = { load, keyOf, nameOf };

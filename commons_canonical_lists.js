@@ -2795,6 +2795,7 @@
       ".ccol-sum th,.ccol-sum td{border-bottom:1px solid var(--cmn-line);padding:6px 8px;text-align:left;vertical-align:top;}",
       ".ccol-sum th{font-weight:700;}",
       ".ccol-err{color:var(--cmn-ask-fg);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
+      ".ccol-err .ccol-word{color:inherit;font-weight:600;}",   /* the link blue is 1.36:1 on the dark notice's amber */
       ".ccol-table tr[aria-current=true]{background:var(--cmn-head-bg);}",
       ".ccol :focus-visible{outline:2px solid var(--cmn-accent);outline-offset:2px;}",
       /* The debut look (Sam, 2026-12-24): a masthead, the cards as one sheet rising out of it, AI Assist the only gold. */
@@ -4287,7 +4288,7 @@
     if (from) box.appendChild(el("p", { class: "ccol-src", text: from }));
     [["Start with", "Start with"], ["Next need", "Next"], ["I can rule on", "Ready for a person's ruling"], ["Holds", "On hold"]].forEach(function (k) {
       /* The round itself starts with its first item, so the line that names one is left to the jobs without a round. */
-      var w = k[0] === "Start with" && r && r.round ? "" : J.said(it, k[0]); if (w) box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
+      var w = k[0] === "Start with" && r && r.round ? "" : J.said(it, k[0]); if (w && w !== "None.") box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
     });
     var hand = it.id === "replace" ? swapNode() : handNode(it.id); if (hand) box.appendChild(hand);
     var acted = actedNode(it); if (acted) box.appendChild(acted);

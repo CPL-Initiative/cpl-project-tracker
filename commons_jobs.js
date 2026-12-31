@@ -1022,6 +1022,8 @@
   }
 
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
+  /* The pathways job: candidate programs with a stage missing between high school and career, nearest to complete first (the file's order). */
+  var PATHWAYS = "kb/reference/cpl_pathways_candidates.json", STAGES = { high_school: "high school", adult_school: "adult school", certificate: "certificate", associate: "associate degree", bachelor: "bachelor's degree", career: "career" };
   var JOBS = {
     confirm: { list: "courses", files: [COMMONS], pick: function (F) {
       var T = coursesFacts(F[COMMONS]), first = T.batch1_ids || [];
@@ -1078,10 +1080,16 @@
     skills: { list: "credentials" },
     terms: { list: "courses" }, stuck: { list: "course_slos" }, cor: { list: "course_slos" }, hunt: { list: "course_slos" },
     hunts: { list: "course_slos", files: ["kb/status/collect_hunts.json"], pick: function (F) {
-      return { items: (F["kb/status/collect_hunts.json"].rows || []).map(function (r) { return { key: r.id, title: r.college + ": " + r.source, note: r.reason || "" }; }) };
+      return { items: (F["kb/status/collect_hunts.json"].rows || []).filter(function (r) { return !r.job; }).map(function (r) { return { key: r.id, title: r.college + ": " + r.source, note: r.reason || "" }; }) };
     } },
     topfix: { list: "programs" }, programs: { list: "programs" }, catalogs: { list: "programs" },
     objectives: { list: "course_slos" }, slos: { list: "course_slos" }, plos: { list: "program_plos" },
+    pathways: { list: "programs", files: [PATHWAYS], pick: function (F) {
+      return { items: (F[PATHWAYS].candidates || []).map(function (c) {
+        var lacks = Object.keys(c.stages || {}).filter(function (k) { return !c.stages[k].held; }).map(function (k) { return STAGES[k] || k; });
+        return lacks.length ? { key: c.id, title: c.college + ": " + c.title, note: "Missing: " + lacks.join(", ") } : null;
+      }).filter(Boolean) };
+    } },
     signin: { list: "connections" }
   };
   /* A job that is now several opens the first of them: the catalog data job became one job a field on December 31, 2026. */

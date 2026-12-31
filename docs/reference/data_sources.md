@@ -82,7 +82,6 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | Sixteen catalogs that print a list of outcomes in each program's own section, read line by line | Read once (S880) | Programs (outcomes) | Read them again with the 2027-28 catalogs, for the records they leave empty |
 | The catalogs of 48 more colleges, and the program pages San Diego Mesa and Taft keep beside theirs | Read once (S881) | Programs (outcomes) | Read them again with the 2027-28 catalogs, for the records they leave empty. Cerritos: read its own page of program outcomes when it opens |
 | CSU San Bernardino's list of course outline sites | Connected, read once (S880) | Courses | Look a college up here before asking it where its outlines are |
-| Cal-JAC's training outlines, five firefighter certificates | Connected, linked from the partner's page (S881) | Credentials, Exhibits, CPL Pathways | Compare each outline's subjects with the matching courses' outcomes, as Certified Welder's are; the Firefighter Journeyperson Certificate has no statewide recommendation yet |
 | Colleges' own CPL standing for each course | Found (S880) | Courses, CPL Pathways | Read Madera's report 511 whole, then show Sam what it would add |
 | El Camino's one PDF of program outcomes, by department | Read once (S880) | Programs (outcomes) | Read it again when the college prints a new one |
 | Department pages that print one list of outcomes: Sierra, Mt. San Jacinto, Victor Valley, Cañada | Read once (S880) | Programs (outcomes) | Read them again with the 2027-28 catalogs, for the records they leave empty |
@@ -251,16 +250,6 @@ disclosure to the CO's designated agents and to districts, so colleges can award
 program and security terms before it goes to DAS. Sky's read in chat: name the designated agent, keep student-level rows in
 MAP and out of COBI, and question adding name and date of birth. Apprenticeship CPL's measure today: `apprenticeship_credits`
 (lane [`disposition-grain-student-detail`](lanes/disposition-grain-student-detail.md)).
-
-### Cal-JAC's training outlines, five firefighter certificates
-The California Firefighter Joint Apprenticeship Committee prints one training outline for each of its five certificates in
-its Rules and Regulations (October 2023, https://caljac.org/wp-content/uploads/2025/11/rules-and-regulations.pdf): academy
-subjects, work processes with hours, and topics of related instruction. Found by COBIx and pasted by Sam on 2026-12-31
-(https://gist.github.com/cobi-cto/6fa7337dac80fc2b388095fa666b0fa1), with each page number and the college contact. The
-pages, hours and links live in `cpl_pathways_partner_facts.js`, read by `#cpl-pathways/partner/cal-jac`. Cal-JAC prints no
-separate task books. Plug-in: an outline is the issuer's own list of skills, so faculty can set it beside the outcomes of the
-courses that fit (`library/adopt/review_matches.json`). The Firefighter Journeyperson Certificate (page 10) is the one of the
-five with no statewide recommendation, while seven colleges give CPL for it.
 
 ### Credit for Being You, the student portal's requests
 The CO's student portal (https://creditforbeingyou.org/, linked from the public header as *add what you have learned
