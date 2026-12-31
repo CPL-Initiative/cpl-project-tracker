@@ -4,7 +4,7 @@
  "shape": "certificate",
  "title": "Web Design",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=178",
+ "source_url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=178",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
