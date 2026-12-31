@@ -290,6 +290,8 @@ jobs:
             git add library/cpl-innovation-showcase/index.html library/my-cpl-story/index.html 2>/dev/null || true
             # The Adult Ed page's college noncredit block (kb/_build_adult_ed_noncredit_exam.py, S861).
             git add library/adult-ed-cpl-starting-points/caep_core.json 2>/dev/null || true
+            # CPL Pathways' class list, built from the block above and the adoption page's data (scripts/build_pathways_classes.js).
+            git add library/adult-ed-cpl-starting-points/classes_by_credential.json 2>/dev/null || true
             git add library/adopt/adopt_data.json library/adopt/adopt_more.json library/adopt/adopt_align.json library/adopt/adopt_ai.json 2>/dev/null || true
             # The certifications a program could request, one file for each field of study (kb/_cert_fields.py, run by kb/_build_adopt_page.py).
             # On a line of its own: until the folder is first built, git add fails on it and must not stop the files above.
