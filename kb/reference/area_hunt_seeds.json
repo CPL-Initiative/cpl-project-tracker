@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 235,
+  "rows": 234,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 73,
+   "courses": 72,
    "programs": 106,
    "skyview": 4,
    "library": 4,
@@ -7242,36 +7242,6 @@
   },
   {
    "area": "courses",
-   "id": "hunt-courses-daily-build-leaves-fold-list-groups-stale-s882n",
-   "key": "hunt-courses-daily-build-leaves-fold-list-groups-stale-s882n",
-   "found_on": "2026-12-31",
-   "from": "Sky, the S882n night run (2026-12-31, the 08:12Z firing)",
-   "pillar": "Collect",
-   "college": "Statewide",
-   "kind": "reader_build_item",
-   "source": "JS tests on main, runs 52925729993, 52928198264 and 52929286579 (2026-12-31, shard 5); tests/cid_pattern_folds_test.py; #5952",
-   "reason": "The daily build of 07:43Z on December 31 gave ENGL C1000E its own card, so unified_courses_data.js held 540 C-ID and CCN groups and kb/reference/cid_pattern_folds.json, which a session commits, named 539. The test that holds the two together failed on main for three runs and on every pull request tested from 07:44Z until #5952 merged at about 09:33Z (python3 kb/_build_cid_pattern_folds.py --refresh: one group added, no course moved). The daily build does not run the refresh, so the next build that adds or retitles a C-ID or CCN group turns main red the same way. It leaves when the build that writes unified_courses_data.js refreshes the fold list's groups in the same commit, or the test reads the groups from the course data instead of the committed file.",
-   "leaves_when": "the daily build refreshes the fold list's groups itself, or the test no longer compares a committed copy",
-   "examples": [
-    "ENGL C1000E, Academic Reading and Writing: on file after the build of 07:43Z, missing from the fold list's groups until #5952",
-    "#5947 at c24aef2fe1: lints (5) failed on this check alone; its own new step passed",
-    "#5951 at f99e6c0db2: fast failed on this check"
-   ],
-   "recheck_on": "2027-01-02",
-   "owner": "Sky (Courses)",
-   "frees": {
-    "n": 0,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ]
-  },
-  {
-   "area": "courses",
    "id": "hunt-courses-reread-settled-page-ignores-heading-rules-and-sister-colleges-s882n",
    "key": "hunt-courses-reread-settled-page-ignores-heading-rules-and-sister-colleges-s882n",
    "found_on": "2026-12-31",
@@ -8948,6 +8918,22 @@
     "leaves_when": "each of the 1 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more"
    },
    "area": "programs"
+  },
+  {
+   "id": "hunt-courses-daily-build-leaves-fold-list-groups-stale-s882n",
+   "kind": "close",
+   "reason": "The daily build now refreshes kb/reference/cid_pattern_folds.json after it writes the course list, and a test fails when the committed groups lag that list.",
+   "on": "2026-12-31",
+   "by": "cursor-agent, 2026-12-31",
+   "before": {
+    "leaves_when": "the daily build refreshes the fold list's groups itself, or the test no longer compares a committed copy",
+    "frees": {
+     "n": 0,
+     "what": "courses"
+    },
+    "owner": "Sky (Courses)"
+   },
+   "area": "courses"
   }
  ]
 }

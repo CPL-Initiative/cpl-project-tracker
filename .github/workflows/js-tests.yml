@@ -3669,6 +3669,10 @@ jobs:
       - name: C-ID/CCN pattern folds (kb/cid_pattern_folds.py, kb/_build_cid_pattern_folds.py)
         if: matrix.shard == 5
         run: python3 tests/cid_pattern_folds_test.py
+      # The committed fold list's groups against the committed course list, and the daily build that refreshes it.
+      - name: Fold list groups match the course list (kb/reference/cid_pattern_folds.json)
+        if: matrix.shard == 5
+        run: python3 tests/cid_pattern_folds_groups_current_test.py
       # Loaded records outrank stale notes (S761; Sam, 2026-12-01: "Load, don't hold"): the folded course key, misfiled
       # rows left out of every loaded count, the precedence rule, and COR still needed's done test. Fixtures only.
       - name: Loaded outranks notes (kb/course_key.py, kb/loaded_outranks_notes.py)
