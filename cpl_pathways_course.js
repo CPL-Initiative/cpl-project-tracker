@@ -144,7 +144,7 @@
     return r.shape === "paragraph" && items.length === 1 ? t.el("p", null, items[0]) : t.el("ul", "cplpyc-plain", items.map(function (o) { return t.el("li", null, o); }));
   }
   function readFrom(t, r) {
-    return t.el("p", "src", ["As printed in ", t.P.source(r.source_url, t.P.sourceOf[r.source_kind] || "the college’s page"), r.loaded_at ? ", read " + t.P.day(r.loaded_at) + "." : "."]);
+    return t.el("p", "src", ["As printed in ", t.P.source(r.source_url, t.P.sourceOf(r)), r.loaded_at ? ", read " + t.P.day(r.loaded_at) + "." : "."]);
   }
   // None on file here, and a college of the same district teaches the same course: its outcomes, named as its own.
   function fromSister(t, box, s) {
@@ -171,7 +171,8 @@
       if (!got.objective.length) return;
       var n = got.objective.reduce(function (sum, r) { return sum + r.outcomes.length; }, 0), kids = [t.el("summary", null, "Course objectives (" + n + ")")];
       got.objective.forEach(function (r) { kids.push(printed(t, r), readFrom(t, r)); });
-      aims.appendChild(t.el("details", "cplpy-fold", kids));
+      var fold = aims.appendChild(t.el("details", "cplpy-fold", kids));
+      fold.open = !got.slo.length && !got.printed && !got.sister;   // the only words on file for the course are in sight
       aims.hidden = false;
     }, function () {
       if (!box.isConnected) return;

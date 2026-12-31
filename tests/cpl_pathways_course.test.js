@@ -148,6 +148,20 @@ const collected = /collected/i;
   mine = txt(panel(p).querySelector(".learn"));
   check("⭐ (j) a course with outcomes of its own shows its own alone", /Identify lead on a job site\./.test(mine) && !/Norco/.test(mine), mine);
   p.w.close();
+  /* A common course with no objectives of its own shows the statewide outline's (S881). Guards: them shown as the college's
+     own; them left folded where the course has nothing else; them in place of a sister college's outcomes. */
+  const state = { college: CER, course_code: "IWAP 40.50", kind: "objective", outcomes: ["Explain a sound argument."], read_run: 20261231, loaded_at: "2026-12-31T12:00:00Z",
+    source_url: "https://www.cccco.edu/template.pdf", source_kind: "other", source_system: "ccn_template" };
+  p = await open("/course/IWAP%2040.50/public", { outcomes: OUTCOMES.concat([state]) });
+  let aims = panel(p).querySelector(".aims");
+  check("⭐ (k) the statewide outline's objectives name it as their source, with its address", !aims.hidden && /Explain a sound argument\.As printed in the statewide course outline, read 12\/3[01]\/2026\./.test(txt(aims)) &&
+    aims.querySelector(".src a").href === state.source_url && !/ccn_template|college.s page/.test(txt(aims)), txt(aims));
+  check("(k) and stand open where the course has no outcomes on file", aims.querySelector("details").open && /Not collected/.test(txt(panel(p).querySelector(".learn"))), txt(panel(p).querySelector(".learn")));
+  p.w.close();
+  p = await open("/course/IWAP%2040.50/public", { outcomes: OUTCOMES.concat([theirs, state]), sisters: list(77, 100) });
+  aims = panel(p).querySelector(".aims");
+  check("⭐ (k) a sister college's outcomes still stand above them", /Mix a base to a printed ratio\./.test(txt(panel(p).querySelector(".learn"))) && !aims.hidden && !aims.querySelector("details").open, txt(aims));
+  p.w.close();
   p = await open("/course/IWAP%2040.50/public", { outcomes: OUTCOMES.concat([theirs]), sisters: list(58, 93) });
   check("(j) a description that is not word for word is said with its likeness", /with a description 93% the same\./.test(txt(panel(p).querySelector(".learn"))), txt(panel(p).querySelector(".learn")));
   p.w.close();

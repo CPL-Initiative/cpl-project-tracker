@@ -1,8 +1,8 @@
 {
   "_source": "COCI_Summary.xlsx col 'COMMON COURSE NUMBER' (orig col AH), CCCCO, retrieved 2026-05-20",
-  "_note": "Approved AB1111 Common Course Numbered courses. ccn = full descriptor e.g. 'ANTH C1000'. description = the official CCN template's Catalog/Course Description, Part 1 (Identical and Required), word for word; template = the PDF it was read from; templates_only = numbers with a template and no course in COCI's list yet (kb/_read_ccn_templates.py). A refresh from COCI keeps these fields.",
+  "_note": "Approved AB1111 Common Course Numbered courses. ccn = full descriptor e.g. 'ANTH C1000'. description = the official CCN template's Catalog/Course Description, Part 1 (Identical and Required), word for word; template = the PDF it was read from; templates_only = numbers with a template and no course in COCI's list yet (kb/_read_ccn_templates.py). A refresh from COCI keeps these fields. description = the official CCN template's Catalog/Course Description, Part 1 (Identical and Required), word for word; template = the PDF it was read from; objectives = the template's Course Objectives/Outcomes, Part 1 (Identical and Required), and objectives_lead the line that opens them; templates_only = numbers with a template and no course in COCI's list yet (kb/_read_ccn_templates.py). A refresh from COCI keeps these fields.",
   "count": 58,
-  "_description_source": "https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Educational-Services-and-Support/course-outline-of-records-submission/, read 2026-12-27",
+  "_description_source": "https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Educational-Services-and-Support/course-outline-of-records-submission/, read 2026-12-31",
   "courses": [
     {
       "ccn": "ANTH C1000",
@@ -15,7 +15,14 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1000-introduction-to-biological-anthropology-with-lab-a11y.pdf?la=en&hash=3564B6C06E77A235BBF2CB3DB9AF8FA58BCCED1D",
         "sha256": "2cdfe3fb84fda7494be83403d9f1f531f023be8abf8ea5410c9e83b64b037365"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate an understanding of the scientific method and an ability to interpret data to arrive at reasoned conclusions.",
+        "Identify the principles of human inheritance, molecular biology, genetics, and evolutionary processes from the perspective of biological anthropology.",
+        "Identify the biological and cultural factors responsible for human variation.",
+        "Identify and compare primate and hominin species in terms of their osteological, morphological, and/or behavioral adaptations."
+      ]
     },
     {
       "ccn": "ANTH C1001",
@@ -28,7 +35,14 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1001-introduction-to-biological-anthropology-a11y.pdf?la=en&hash=96286B9DA22E5D2BC2BB4D75DAC4B9A3DF89ACC5",
         "sha256": "24dab3094dc6a71bc3c51bf0418be76aae17d9d4159c995376a7198efa5dfa89"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate an understanding of the scientific method and an ability to interpret data to arrive at reasoned conclusions.",
+        "Identify the principles of human inheritance, molecular biology, genetics, and evolutionary processes from the perspective of biological anthropology.",
+        "Identify the biological and cultural factors responsible for human variation.",
+        "Identify and compare primate and hominin species in terms of their osteological, morphological, and/or behavioral adaptations."
+      ]
     },
     {
       "ccn": "ANTH C1001H",
@@ -41,7 +55,14 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1001h-introduction-to-biological-anthropology-honors-a11y.pdf?la=en&hash=D1838AD0EDFC273D98BCE5D1F545119722843D07",
         "sha256": "be0e5bb887fbc4221ecc98e8a933795357c04cf1aa85427890555dfc4f5612cd"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate an understanding of the scientific method and an ability to interpret data to arrive at reasoned conclusions.",
+        "Identify the principles of human inheritance, molecular biology, genetics, and evolutionary processes from the perspective of biological anthropology.",
+        "Identify the biological and cultural factors responsible for human variation.",
+        "Identify and compare primate and hominin species in terms of their osteological, morphological, and/or behavioral adaptations."
+      ]
     },
     {
       "ccn": "ANTH C1001L",
@@ -54,7 +75,13 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1001l-biological-anthropology-lab-a11y.pdf?la=en&hash=EA74453D6C49CCE335173A442F719244F7E3E35D",
         "sha256": "287a5d04c0a7d8b010a6b4c29ab92ca7c7936d519742fdf7f1e71f1689ce078d"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate an understanding of the scientific method and an ability to interpret data to arrive at reasoned conclusions.",
+        "Describe the principles of human inheritance, genetics, and evolutionary processes.",
+        "Identify and compare primate and hominin species in terms of their osteological, morphological, and/or behavioral adaptations."
+      ]
     },
     {
       "ccn": "ANTH C1001LH",
@@ -67,7 +94,13 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1001lh-biological-anthropology-lab-honors-a11y.pdf?la=en&hash=DC490686CEF18F7CBC18A2755D3278B8C637D67F",
         "sha256": "ca4ce3d4eb419e56eef65d491e568410f2719240ca31dd3e8fa201dad7dab8b3"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate an understanding of the scientific method and an ability to interpret data to arrive at reasoned conclusions.",
+        "Describe the principles of human inheritance, genetics, and evolutionary processes.",
+        "Identify and compare primate and hominin species in terms of their osteological, morphological, and/or behavioral adaptations."
+      ]
     },
     {
       "ccn": "ARTH C1100",
@@ -80,7 +113,13 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-arth-c1100-survey-of-art-from-prehistory-to-the-medieval-era-jan2025-v2-a11y.pdf?la=en&hash=4A5CDC6E82EF8AC8A2C47F378B741F00A17AEE1F",
         "sha256": "4842161c28a16d4549f8c314da10d83099c6b38dacdcab75996d89a561b01ca0"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Identify, examine, and assess representative works of art and architecture from prehistory to the medieval era employing appropriate art historical terminology.",
+        "Analyze works of art and architecture in terms of aesthetic, socio-political, religious, historical, technological, and cultural contexts in which they were created.",
+        "Develop critical thinking, information literacy, and problem solving through an engagement with art, architecture, artists, and patrons from prehistory to the medieval era."
+      ]
     },
     {
       "ccn": "ARTH C1100H",
@@ -93,7 +132,13 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccncoursetemplatearthc1100hsurveyofartfromprehistorytothemedievalerahonorsjan2025v2a11y.pdf?la=en&hash=344CCBBBC57C37EEFDC0B39B4FB0A36534BEA7CD",
         "sha256": "6c0e415d72623bfbad885943c2e1bca1d6645039e0d686636a4a0e98e6fa23fd"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Identify, examine, and assess representative works of art and architecture from prehistory to the medieval era employing appropriate art historical terminology.",
+        "Analyze works of art and architecture in terms of aesthetic, socio-political, religious, historical, technological, and cultural contexts in which they were created.",
+        "Develop critical thinking, information literacy, and problem solving through an engagement with art, architecture, artists, and patrons from prehistory to the medieval era."
+      ]
     },
     {
       "ccn": "ARTH C1200",
@@ -106,7 +151,13 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-arth-c1200-survey-of-art-from-the-renaissance-to-contemporary-jan2025-v2-a11y.pdf?la=en&hash=814A7BC9F5BD6278F55C31D5826622BFDF28D150",
         "sha256": "b80f41fe479cc42bd28b04e000ec8a53875050c1278725ef547668bfdb958297"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Identify, examine, and assess representative works of art and architecture from the Renaissance to the contemporary period employing appropriate art historical terminology.",
+        "Analyze works of art and architecture and critique them in terms of aesthetic, socio-political, religious, historical, technological, and cultural contexts in which they were created.",
+        "Develop critical thinking, information literacy, and problem solving through an engagement with art, architecture, artists, and patrons from the Renaissance to the contemporary period."
+      ]
     },
     {
       "ccn": "ARTH C1200H",
@@ -119,7 +170,13 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccncoursetemplatearthc1200hsurveyofartfromtherenaissancetocontemporaryhonorsjan2025v2a11y.pdf?la=en&hash=8849A2E5006AFD332DB8AC62858B87B9F4C04A3A",
         "sha256": "30055b92da50cf81b09499ca8e1fe60a32ae25c3295e6bef9f509314931c042a"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Identify, examine, and assess representative works of art and architecture from the Renaissance to the contemporary period employing appropriate art historical terminology.",
+        "Analyze works of art and architecture and critique them in terms of aesthetic, socio-political, religious, historical, technological, and cultural contexts in which they were created.",
+        "Develop critical thinking, information literacy, and problem solving through an engagement with art, architecture, artists, and patrons from the Renaissance to the contemporary period."
+      ]
     },
     {
       "ccn": "ASTR C1000",
@@ -132,7 +189,14 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-astr-c1000-introduction-to-astronomy-with-lab-a11y.pdf?la=en&hash=6C8B47B48E65E577DDFF255CE3301AAFBBD11BFA",
         "sha256": "1bd1aece42f07cb319ae58d964b17098b5f2efea6d7c3dbcb9b543eebbfbea51"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply fundamental theoretical principles and evidence-based reasoning to explain how observations and data inform our current understanding of the universe and everyday phenomena.",
+        "Distinguish and compare the size, scale, and structure of astronomical objects.",
+        "Describe the diverse perspectives and contributions that have shaped humanity's understanding of the universe through the field of astronomy.",
+        "Collect, analyze, and interpret astronomical data to draw and communicate valid scientific conclusions."
+      ]
     },
     {
       "ccn": "ASTR C1001",
@@ -145,7 +209,13 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-astr-c1001-introduction-to-astronomy-a11y.pdf?la=en&hash=25FF84AE0D86BE4E22271187FEBDD741E35C37F8",
         "sha256": "63fdc097813ad126996101bf13bf29e8aab9362f7ef225d3a1ac3753444e81e9"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply fundamental theoretical principles and evidence-based reasoning to explain how observations and data inform our current understanding of the universe and everyday phenomena.",
+        "Distinguish and compare the size, scale, and structure of astronomical objects.",
+        "Describe the diverse perspectives and contributions that have shaped humanity's understanding of the universe through the field of astronomy."
+      ]
     },
     {
       "ccn": "ASTR C1001H",
@@ -158,7 +228,13 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-aster-c1001h-introduction-to-astronomy-honors-a11y.pdf?la=en&hash=3A1E882ED53F37D24B87A0C650C8B07D80E09740",
         "sha256": "9cd684b3d239081909d09427b31856faa579da2e2c034a2d2087469965261726"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply fundamental theoretical principles and evidence-based reasoning to explain how observations and data inform our current understanding of the universe and everyday phenomena.",
+        "Distinguish and compare the size, scale, and structure of astronomical objects.",
+        "Describe the diverse perspectives and contributions that have shaped humanity's understanding of the universe through the field of astronomy."
+      ]
     },
     {
       "ccn": "ASTR C1001L",
@@ -171,7 +247,11 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-astr-c1001l-introduction-to-astronomy-lab-a11y.pdf?la=en&hash=29CDD9568B843584B19C918BBA6747E63B1C9D31",
         "sha256": "d9930026f90acaaa0c824cd3b6f7cb32b9c52dd4a3dc88a8ed0beff2e83d1e42"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Collect, analyze, and interpret astronomical data to draw and communicate valid scientific conclusions."
+      ]
     },
     {
       "ccn": "BIOL C1000",
@@ -184,7 +264,16 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1000-introduction-to-biology-with-lab-ca-a11y.pdf?la=en&hash=2FC5355FBCB34D63CF969926132E2E44EDB9BA6D",
         "sha256": "f44f92042ae598a8dd026d6c3849cff02a895ffb78a1105526b2aeca09ad2772"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply the scientific method, including recognizing the elements of experimental design, gathering and analyzing data, and interpreting results.",
+        "Demonstrate scientific literacy by evaluating social, ethical, and equity issues connected to biological sciences",
+        "Describe how living things are made of smaller structures that work together to enable the organism to survive.",
+        "Compare how living things depend on each other and the physical environment as they interact to obtain, change, and exchange matter and energy.",
+        "Explain how the diversity of living things is the result of evolution of organisms through mechanisms such as heredity, random change, and natural selection.",
+        "Collaborate on laboratory investigations of the biological content using appropriate, safe methods and equipment."
+      ]
     },
     {
       "ccn": "BIOL C1000H",
@@ -197,7 +286,16 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1000h-introduction-to-biology-with-lab-honors-ca-a11y.pdf?la=en&hash=A30ACEE817F7C09C8AD036C00B9A2FF738822B6C",
         "sha256": "8c85ed22a9d338975df945895a8df4e28ed9b02cbeaf476fce840660d544be39"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply the scientific method, including recognizing the elements of experimental design, gathering and analyzing data, and interpreting results.",
+        "Demonstrate scientific literacy by evaluating social, ethical, and equity issues connected to biological sciences",
+        "Describe how living things are made of smaller structures that work together to enable the organism to survive.",
+        "Compare how living things depend on each other and the physical environment as they interact to obtain, change, and exchange matter and energy.",
+        "Explain how the diversity of living things is the result of evolution of organisms through mechanisms such as heredity, random change, and natural selection.",
+        "Collaborate on laboratory investigations of the biological content using appropriate, safe methods and equipment."
+      ]
     },
     {
       "ccn": "BIOL C1001",
@@ -210,7 +308,15 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1001-introduction-to-biology-ca-a11y.pdf?la=en&hash=41E3F165F4595EE969EE9BE654927F93923C478D",
         "sha256": "c7dcd448e8c6862d2f04c6412468c7bad280ae93f067a7843e24c0443c52fa22"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply the scientific method, including recognizing the elements of experimental design and interpreting results.",
+        "Demonstrate scientific literacy by evaluating social, ethical, and equity issues connected to biological sciences.",
+        "Describe how living things are made of smaller structures that work together to enable the organism to survive.",
+        "Compare how living things depend on each other and the physical environment as they interact to obtain, change, and exchange matter and energy.",
+        "Explain how the diversity of living things is the result of evolution of organisms through mechanisms such as heredity, random change, and natural selection."
+      ]
     },
     {
       "ccn": "BIOL C1001H",
@@ -223,7 +329,15 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1001h-introduction-to-biology-honors-ca-a11y.pdf?la=en&hash=21DC39BEBD3A429FE9AEDDA757EAB52362482F4F",
         "sha256": "2f98d5a1943247268cacf5d20eb9f5c08a133900f6ca1f41d8bef3bfd2beebca"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply the scientific method, including recognizing the elements of experimental design and interpreting results.",
+        "Demonstrate scientific literacy by evaluating social, ethical, and equity issues connected to biological sciences.",
+        "Describe how living things are made of smaller structures that work together to enable the organism to survive.",
+        "Compare how living things depend on each other and the physical environment as they interact to obtain, change, and exchange matter and energy.",
+        "Explain how the diversity of living things is the result of evolution of organisms through mechanisms such as heredity, random change, and natural selection."
+      ]
     },
     {
       "ccn": "BIOL C1001L",
@@ -236,7 +350,16 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1001l-introduction-to-biology-lab-ca-a11y.pdf?la=en&hash=D9EE188705AC2FA4D9B51811C18D825ADE4A9C72",
         "sha256": "07f56628a9f818e63021c0646422896bbf4b43d2662c954366040a098f90003e"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply the scientific method, including recognizing the elements of experimental design, gathering and analyzing data, and interpreting results.",
+        "Demonstrate scientific literacy by evaluating social, ethical, and equity issues connected to biological sciences.",
+        "Describe how living things are made of smaller structures that work together to enable the organism to survive.",
+        "Compare how living things depend on each other and the physical environment as they interact to obtain, change, and exchange matter and energy.",
+        "Explain how the diversity of living things is the result of evolution of organisms through mechanisms such as heredity, random change, and natural selection.",
+        "Collaborate on laboratory investigations of the biological content using appropriate, safe methods and equipment."
+      ]
     },
     {
       "ccn": "CDEV C1000",
@@ -249,7 +372,15 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-cdev-c1000-child-growth-and-development-a11y.pdf?la=en&hash=6300C784D377C808D3F8CE264E3170A97FD79DC6",
         "sha256": "b7966d7b69aab189221af00824d43aeb8fa18e09231b6ff0314d1cfd860ea76b"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Identify the typical progression of development across all domains.",
+        "Describe the impact of multiple factors on development and well-being, including those related to biology, environment, culture, and social interactions.",
+        "Summarize major theories of child development.",
+        "Apply objective and ethical techniques and skills when observing, describing, and evaluating behavior in children.",
+        "Differentiate characteristics of typical and atypical development."
+      ]
     },
     {
       "ccn": "CDEV C1000H",
@@ -262,7 +393,15 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-cdev-c1000h-child-growth-and-development-honors-a11y.pdf?la=en&hash=E9E165A801ADD5E9E0E4C7432AFEF59CAE4D8325",
         "sha256": "e62046dcc4f3f8446a5697ad3a5e8c32194c2d4d44b28abc6432c2bd42001bd6"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Identify the typical progression of development across all domains.",
+        "Describe the impact of multiple factors on development and well-being, including those related to biology, environment, culture, and social interactions.",
+        "Summarize major theories of child development.",
+        "Apply objective and ethical techniques and skills when observing, describing, and evaluating behavior in children.",
+        "Differentiate characteristics of typical and atypical development."
+      ]
     },
     {
       "ccn": "COMM C1000",
@@ -275,7 +414,16 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-public-speaking-august2024-c1000-a11y.pdf?la=en&hash=3E4E5D10D974799B3962D057AFCCB1D80E0B8D36",
         "sha256": "4baf8ff521328ae7fe979621d6b2e853d4735718b9d358cbc79b8991ce0d580b"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply rhetorical theories to create and analyze public speeches in a variety of contexts including historical and/or contemporary.",
+        "Formulate and implement effective research strategies to gather information and ideas from primary and secondary sources, evaluating them for credibility, accuracy, and relevancy.",
+        "Employ sound reasoning and construct compelling arguments in support of a guiding thesis and organizational pattern appropriate for the audience, occasion, and purpose",
+        "Demonstrate rhetorical sensitivity to diversity, equity, inclusion, accessibility, and belonging and adhere to ethical communication practices which include truthfulness, accuracy, honesty, and reason.",
+        "Compose and deliver a variety of speeches, including Informative and Persuasive speeches, to a live audience (one to many) using effective delivery practices.",
+        "Employ effective listening practices."
+      ]
     },
     {
       "ccn": "COMM C1000H",
@@ -288,7 +436,16 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-public-speaking-honors-aug2024c1000h-a11y.pdf?la=en&hash=8C762635E23D3BCC5930C31DDA5077A1806E9D58",
         "sha256": "041e598378d785c6f5647a83f50e48338f7511a02c4d0f8c244cd4db5028057c"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply rhetorical theories to create and analyze public speeches in a variety of contexts including historical and/or contemporary.",
+        "Formulate and implement effective research strategies to gather information and ideas from primary and secondary sources, evaluating them for credibility, accuracy, and relevancy.",
+        "Employ sound reasoning and construct compelling arguments in support of a guiding thesis and organizational pattern appropriate for the audience, occasion, and purpose",
+        "Demonstrate rhetorical sensitivity to diversity, equity, inclusion, accessibility, and belonging and adhere to ethical communication practices which include truthfulness, accuracy, honesty, and reason.",
+        "Compose and deliver a variety of speeches, including Informative and Persuasive speeches, to a live audience (one to many) using effective delivery practices.",
+        "Employ effective listening practices."
+      ]
     },
     {
       "ccn": "COMM C1004",
@@ -301,7 +458,15 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-comm-c1004-interpersonal-communication-a11y.pdf?la=en&hash=CB6ECCD2C4E58841859B640E2FFD24E1873ED147",
         "sha256": "a101f5586d33893bd4444b0db2cd78263f1734d438e5a6bfc9634b925e3abc00"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Evaluate and apply research methods and theories of interpersonal communication.",
+        "Analyze the ways that communication can create, develop and shape perceptions of personal and social identities including variables such as but not limited to culture, gender, ethnicity, race, age, and orientation.",
+        "Evaluate the influences of culture, gender, ethnicity, race, age, accessibility, and orientation on the development, maintenance, and dissolution of interpersonal relationships.",
+        "Critically assess and utilize ethical communication practices within interpersonal relationships as part of interpersonal communication competency.",
+        "Critically assess sources of conflict in interpersonal relationships and implement appropriate conflict management strategies."
+      ]
     },
     {
       "ccn": "COMM C1004H",
@@ -314,7 +479,15 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-comm-c1004h-interpersonal-communication-honors-a11y.pdf?la=en&hash=5B4DD8626F7B42FE5D578C1EE938FCEE002AA597",
         "sha256": "a9000299217a07921231868657cda2a90c1166380d397ce7cef0dd6b19e264d4"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Evaluate and apply research methods and theories of interpersonal communication.",
+        "Analyze the ways that communication can create, develop and shape perceptions of personal and social identities including variables such as but not limited to culture, gender, ethnicity, race, age, and orientation.",
+        "Evaluate the influences of culture, gender, ethnicity, race, age, accessibility, and orientation on the development, maintenance, and dissolution of interpersonal relationships.",
+        "Critically assess and utilize ethical communication practices within interpersonal relationships as part of interpersonal communication competency.",
+        "Critically assess sources of conflict in interpersonal relationships and implement appropriate conflict management strategies."
+      ]
     },
     {
       "ccn": "ECON C2001",
@@ -327,7 +500,13 @@
         "date": "2025-03-18",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccncoursetemplateeconc2001principlesofmicroeconomicsjan2025v21a11y.pdf?la=en&hash=C63FA6DAE9337EF3B970F2BD5EA102E11EBE9978",
         "sha256": "67fa81987e4acc2d08bf66e44063f296e73f8087b391729b60a9b1b2067ac005"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Perform and interpret microeconomic calculations.",
+        "Apply microeconomic models to analyze market outcomes, including market failures and government policies.",
+        "Model how consumers and firms make decisions under a variety of market structures."
+      ]
     },
     {
       "ccn": "ECON C2001H",
@@ -340,7 +519,13 @@
         "date": "2025-03-18",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-econ-c2001h-principles-of-microeconomics-honors-jan2025-v2-a11y.pdf?la=en&hash=4E7D070D05DD294709070EE651302BE03784AFB3",
         "sha256": "8db743172046cc7dda65e19e288d0071557aacc7a7c315c8f6188d6b8f875560"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Perform and interpret microeconomic calculations.",
+        "Apply microeconomic models to analyze market outcomes, including market failures and government policies.",
+        "Model how consumers and firms make decisions under a variety of market structures."
+      ]
     },
     {
       "ccn": "ECON C2002",
@@ -354,7 +539,13 @@
         "updated": "2025-11-20",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-econ-c2002-principles-of-mamcroeconomics-jan2025-v2-a11y.pdf?la=en&hash=88616BC287210F9E8690DD3EFC85F2C6935C1EF1",
         "sha256": "f3746209820b9e85f0dd43d3cd127b3a5f96ebe4e6215ac19c885406339c1d64"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Interpret and analyze domestic and international macroeconomic data.",
+        "Apply macroeconomic models to explain economic issues and outcomes.",
+        "Analyze the effects of macroeconomic policies."
+      ]
     },
     {
       "ccn": "ECON C2002H",
@@ -368,7 +559,13 @@
         "updated": "2025-11-20",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-econ-c2002h-principles-of-macroeconomics-honors-jan2025-v2-a11y.pdf?la=en&hash=1F0A7B5A4AF57D5B233135446D32F546D6E7C75A",
         "sha256": "217847403d73098bb5a6f52576b78f6afb16743bcc11383e7c44e0b92b67c3e3"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Interpret and analyze domestic and international macroeconomic data.",
+        "Apply macroeconomic models to explain economic issues and outcomes.",
+        "Analyze the effects of macroeconomic policies."
+      ]
     },
     {
       "ccn": "ENGL C1000",
@@ -381,7 +578,13 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-academic-reading-and-writing-aug2024c1000-a11y.pdf?la=en&hash=BA0658FCC4395754046989A1054424AD17F91F37",
         "sha256": "b81ceab47dd4cbe491f9c3f66ad1f7348b7ff76a64f135dfcb3c2ef2323bcf07"
-      }
+      },
+      "objectives_lead": "At the completion of this course, the student should be able to",
+      "objectives": [
+        "Read analytically to understand and respond to diverse academic texts.",
+        "Compose thesis-driven academic writing that demonstrates analysis and synthesis of sources as appropriate to the rhetorical situation.",
+        "Demonstrate strategies for planning, outlining, drafting, revising, editing, and proofreading written work."
+      ]
     },
     {
       "ccn": "ENGL C1000E",
@@ -394,7 +597,13 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-academic-reading-and-writing-embeddedsupport-aug2024c1000e-a11y.pdf?la=en&hash=454F7EC0757942A673888F637FCDA0228094433A",
         "sha256": "2382ceceb8b84bd55ceacb5bb5f8671da61dd775b00c96e1a115cca6f1399b67"
-      }
+      },
+      "objectives_lead": "At the completion of this course, the student should be able to",
+      "objectives": [
+        "Read analytically to understand and respond to diverse academic texts.",
+        "Compose thesis-driven academic writing that demonstrates analysis and synthesis of sources as appropriate to the rhetorical situation.",
+        "Demonstrate strategies for planning, outlining, drafting, revising, editing, and proofreading written work."
+      ]
     },
     {
       "ccn": "ENGL C1000H",
@@ -407,7 +616,13 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-academic-reading-and-writing-honors-aug2024c1000h-a11y.pdf?la=en&hash=5D7E972FDA1459477EB2069D534B72030FCA3298",
         "sha256": "37dec5576d18e2af73552c79fdea230dc9d115631f21e6e8b4a1b2bd804d593e"
-      }
+      },
+      "objectives_lead": "At the completion of this course, the student should be able to",
+      "objectives": [
+        "Read analytically to understand and respond to diverse academic texts.",
+        "Compose thesis-driven academic writing that demonstrates analysis and synthesis of sources as appropriate to the rhetorical situation.",
+        "Demonstrate strategies for planning, outlining, drafting, revising, editing, and proofreading written work."
+      ]
     },
     {
       "ccn": "ENGL C1001",
@@ -420,7 +635,15 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-critical-thinking-and-writing-aug2024-v2c1001-a11y.pdf?la=en&hash=B5BDC332D0D52C911453213508FB955DE6E471DC",
         "sha256": "641982b0a1689fb5cd76d05140f5469287c531e9a95577d3f63ae6833a205ff7"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Define, recognize, and utilize forms of critical reasoning, including deductive and inductive reasoning, in a variety of rhetorical contexts.",
+        "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+        "Employ critical reading and research strategies to locate and evaluate complex texts representative of diverse experiences, perspectives, and forms of authority.",
+        "Evaluate and document evidence to construct arguments in a variety of rhetorical situations, distinguishing knowledge from belief and fact from judgment.",
+        "Draft written arguments to respond appropriately to texts, with attention to intended audience, purpose, and social context, and revise for clarity, cogency, persuasiveness, and soundness."
+      ]
     },
     {
       "ccn": "ENGL C1001H",
@@ -433,7 +656,15 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-critical-thinking-and-writing-honors-aug2024-v2c1001h-a11y.pdf?la=en&hash=3B32F5A84E2BF23FE77015545354B5760DC968C4",
         "sha256": "e6cfa498153018334b279cf48cb57521b81fff1cde06d2d4ab5f54a554b2afbe"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Define, recognize, and utilize forms of critical reasoning, including deductive and inductive reasoning, in a variety of rhetorical contexts.",
+        "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+        "Employ critical reading and research strategies to locate and evaluate complex texts, primarily non-fiction, representative of diverse experiences, perspectives, and forms of authority.",
+        "Evaluate and document evidence to construct arguments in a variety of rhetorical situations, distinguishing knowledge from belief and fact from judgment.",
+        "Draft written arguments to respond appropriately to texts, with attention to intended audience, purpose, and social context, and revise for clarity, cogency, persuasiveness, and soundness."
+      ]
     },
     {
       "ccn": "ENGL C1002",
@@ -446,7 +677,15 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-engl-c1002-introduction-to-literature-jan2025-v2-a11y.pdf?la=en&hash=3F6BC598908749AC1C0C99E068477C6C1440B5F9",
         "sha256": "439e276fbb54929525bd64e3cd5e996870b3ac79b5f8d3d43ba96604887356a6"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Interpret and analyze a variety of diverse texts.",
+        "Identify key elements of major literary genres (including poetry, drama, fiction) in order to analyze and interpret texts.",
+        "Define common literary terms and apply them to the analysis of specific texts.",
+        "Compose formal written analyses of texts by diverse authors that demonstrate appropriate academic discourse and the conventions of literary analysis.",
+        "Integrate research, including primary and secondary sources, applying documentation skills responsibly and effectively."
+      ]
     },
     {
       "ccn": "ENGL C1002H",
@@ -459,7 +698,15 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-engl-c1002h-introduction-to-literature-honors-jan2025-v2-a11y.pdf?la=en&hash=DC01778F4AFD7F911F4A52118AB1622892A27155",
         "sha256": "5610e0c5c59f57ea3c2592e016580c54f1a3b2a30e01269c892521132b074a0a"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Interpret and analyze a variety of diverse texts.",
+        "Identify key elements of major literary genres (including poetry, drama, fiction) in order to analyze and interpret texts.",
+        "Define common literary terms and apply them to the analysis of specific texts.",
+        "Compose formal written analyses of texts by diverse authors that demonstrate appropriate academic discourse and the conventions of literary analysis.",
+        "Integrate research, including primary and secondary sources, applying documentation skills responsibly and effectively."
+      ]
     },
     {
       "ccn": "ENGL C1003",
@@ -472,7 +719,19 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-engl-c1003-critical-thinking-and-writing-through-literature-jan2025-v2-a11y.pdf?la=en&hash=AF5EFEF0719AA42759D85598EC98F2067C5D9C5B",
         "sha256": "6353c58b5da13cc1d865f59f452383ffa5952eda7c5a3a0698ed8679af72a8da"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Critically read, analyze, compare, and evaluate diverse complex literary texts.",
+        "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+        "Compose thesis-driven arguments to suit a variety of rhetorical situations, including interpretation, evaluation, and literary analysis, supporting them with a variety of appropriate textual evidence and examples.",
+        "Identify a text's premise(s) and/or assumptions in various social, historical, cultural, psychological, or aesthetic contexts.",
+        "Analyze and employ logical and structural methods such as inductive and deductive reasoning, causation, and supporting claims with reasons, evidence, and responding to diverse perspectives and values.",
+        "Find, analyze, interpret, and evaluate primary and secondary sources, incorporating them into written work using appropriate documentation format without plagiarism.",
+        "Draft and revise writing for style, diction, and tone showing awareness of audience and social context, and the purpose of the specific writing task; engage in a revision process so that language use does not impede clarity or disrupt meaning.",
+        "Identify key elements of major genres (including poetry, drama, fiction) in order to analyze and interpret texts.",
+        "Define common literary terms and apply these to analysis of specific texts."
+      ]
     },
     {
       "ccn": "ENGL C1003H",
@@ -485,7 +744,19 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccncoursetemplateenglc1003hcriticalthinkingandwritingthroughliteraturehonorsjan2025v2a11y.pdf?la=en&hash=01DD73E84F9F35353D887DBAD4214EA9F694FE20",
         "sha256": "72c9226a9f296d47a705fe65551c2fa8667d883afc85b8d7874a92399915e924"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Critically read, analyze, compare, and evaluate diverse complex literary texts.",
+        "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+        "Compose thesis-driven arguments to suit a variety of rhetorical situations, including interpretation, evaluation, and literary analysis, supporting them with a variety of appropriate textual evidence and examples.",
+        "Identify a text's premise(s) and/or assumptions in various social, historical, cultural, psychological, or aesthetic contexts.",
+        "Analyze and employ logical and structural methods such as inductive and deductive reasoning, causation, and supporting claims with reasons, evidence, and responding to diverse perspectives and values.",
+        "Find, analyze, interpret, and evaluate primary and secondary sources, incorporating them into written work using appropriate documentation format without plagiarism.",
+        "Draft and revise writing for style, diction, and tone showing awareness of audience and social context, and the purpose of the specific writing task; engage in a revision process so that language use does not impede clarity or disrupt meaning.",
+        "Identify key elements of major genres (including poetry, drama, fiction) in order to analyze and interpret texts.",
+        "Define common literary terms and apply these to analysis of specific texts."
+      ]
     },
     {
       "ccn": "HIST C1001",
@@ -498,7 +769,14 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1001-united-states-history-to-1877-jan2025-v2-a11y.pdf?la=en&hash=26FD49DA7B1630CCC3394391ACF68740F2AFEE00",
         "sha256": "19f13cb9b7a7d791caa2109a52d0655c8595c4ec9f7a641d708b770c178d853c"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses supportive evidence.",
+        "Demonstrate an understanding of U.S. History through analytical categories such as race, class, gender, sexuality, ethnicity.",
+        "Analyze economic, political, and cultural developments as well as social movements and assess their historical significance.",
+        "Analyze the relevance of Early American History to the present day."
+      ]
     },
     {
       "ccn": "HIST C1001H",
@@ -511,7 +789,14 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1001h-united-states-history-to-1877-honors-jan2025-v2-a11y.pdf?la=en&hash=353F8D6B39AD8C44D99BCC9DE23F5394B326B620",
         "sha256": "aaec90e66b02edc6a966d22fb71cf9a8292baf04f7d9317193f5d535b39a5d6d"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses supportive evidence.",
+        "Demonstrate an understanding of U.S. History through analytical categories such as race, class, gender, sexuality, ethnicity.",
+        "Analyze economic, political, and cultural developments as well as social movements and assess their historical significance.",
+        "Analyze the relevance of Early American History to the present day."
+      ]
     },
     {
       "ccn": "HIST C1002",
@@ -524,7 +809,14 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1002-united-states-since-1865-jan2025-v2-a11y.pdf?la=en&hash=9EF81DC7A972606224CBCCFA27A8713E25E7ADCE",
         "sha256": "a8ef5d4c57772b880d07dfeff95f9234f5dcb322e6b517765cdd1c007c3a9ced"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses supportive evidence.",
+        "Demonstrate an understanding of U.S. History through analytical categories such as race, class, gender, sexuality, and ethnicity.",
+        "Analyze economic, political, and cultural developments as well as social movements and assess their historical significance",
+        "Analyze the relevance of Modern American History to the present day."
+      ]
     },
     {
       "ccn": "HIST C1002H",
@@ -537,7 +829,14 @@
         "date": "2025-01-08",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1002h-united-states-since-1865-honors-jan2025-v2-a11y.pdf?la=en&hash=5E623D803C7EA48F528AF9523F5E0184B122B215",
         "sha256": "1bbf248e882be22cf39be39a64473f6b928abbce7536fd8d0a517979ec3d2af7"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses supportive evidence.",
+        "Demonstrate an understanding of U.S. History through analytical categories such as race, class, gender, sexuality, and ethnicity.",
+        "Analyze economic, political, and cultural developments as well as social movements and assess their historical significance",
+        "Analyze the relevance of Modern American History to the present day."
+      ]
     },
     {
       "ccn": "MATH C2210",
@@ -550,7 +849,21 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2210-calculus-i-early-transcendentals-a11y.pdf?la=en&hash=341BF921BF7CAF04DB5F469B1DE6A08D6A6BE93A",
         "sha256": "870d331b3087775f4a2ae1f90b5591025409ab0d6b33bf19e19f659a952b21a7"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Compute the limit of a function and evaluate indeterminate forms using L'Hôpital's Rule.",
+        "Determine the continuity of a function.",
+        "Find the derivative of a function as a limit.",
+        "Find the equation of a tangent line to the graph of a function.",
+        "Compute derivatives using differentiation formulas.",
+        "Use differentiation to solve applications such as related rate problems and optimization problems.",
+        "Use implicit differentiation and find derivatives of transcendental functions.",
+        "Graph functions using methods of calculus.",
+        "Evaluate a definite integral as a limit.",
+        "Evaluate integrals using the Fundamental Theorem of Calculus.",
+        "Apply integration to find areas."
+      ]
     },
     {
       "ccn": "MATH C2210E",
@@ -563,7 +876,21 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2210e-calculus-i-early-transcendentals-with-embedded-support-a11y.pdf?la=en&hash=3D53D1C9508B0A551714BEF6F8BC0A8A649A7F29",
         "sha256": "1cb252f2ca52deb9fab19662df1331d5495faa187b673826cf339a8ed82206e7"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Compute the limit of a function and evaluate indeterminate forms using L'Hôpital's Rule.",
+        "Determine the continuity of a function.",
+        "Find the derivative of a function as a limit.",
+        "Find the equation of a tangent line to the graph of a function.",
+        "Compute derivatives using differentiation formulas.",
+        "Use differentiation to solve applications such as related rate problems and optimization problems.",
+        "Use implicit differentiation and find derivatives of transcendental functions.",
+        "Graph functions using methods of calculus.",
+        "Evaluate a definite integral as a limit.",
+        "Evaluate integrals using the Fundamental Theorem of Calculus.",
+        "Apply integration to find areas."
+      ]
     },
     {
       "ccn": "MATH C2210H",
@@ -576,7 +903,21 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2210h-calculus-i-early-transcendentals-honors-a11y.pdf?la=en&hash=2FC78C6CC4B688C5E0162B1CF97093FDB98BFDCE",
         "sha256": "683c05af66c47757364b5cfe5728fa1ba978a56c9453a6ce3834b7dc858c77ef"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Compute the limit of a function and evaluate indeterminate forms using L'Hôpital's Rule.",
+        "Determine the continuity of a function.",
+        "Find the derivative of a function as a limit.",
+        "Find the equation of a tangent line to the graph of a function.",
+        "Compute derivatives using differentiation formulas.",
+        "Use differentiation to solve applications such as related rate problems and optimization problems.",
+        "Use implicit differentiation and find derivatives of transcendental functions.",
+        "Graph functions using methods of calculus.",
+        "Evaluate a definite integral as a limit.",
+        "Evaluate integrals using the Fundamental Theorem of Calculus.",
+        "Apply integration to find areas."
+      ]
     },
     {
       "ccn": "MATH C2211",
@@ -589,7 +930,21 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2211-calculus-i-late-transcendentals-a11y.pdf?la=en&hash=06923D4C782CC9D04736FDA27090DCD9FA6CF38F",
         "sha256": "76b98fa23a811fb18819c791d3c74e7c5d81557bd1b0f9a8b006bdc31c2284ce"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Compute the limit of a function.",
+        "Determine the continuity of a function.",
+        "Find the derivative of a function as a limit.",
+        "Find the equation of a tangent line to the graph of a function.",
+        "Compute derivatives using differentiation formulas.",
+        "Use differentiation to solve applications such as related rate problems and optimization problems.",
+        "Use implicit differentiation.",
+        "Graph functions using methods of calculus.",
+        "Evaluate a definite integral as a limit.",
+        "Evaluate integrals using the Fundamental Theorem of Calculus.",
+        "Apply integration to find areas and volumes."
+      ]
     },
     {
       "ccn": "MATH C2211E",
@@ -602,7 +957,21 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2211e-calculus-i-late-transcendentals-with-embedded-support-a11y.pdf?la=en&hash=3A3D60F5C4A071EB8AC50332BEFB8300A9B50A66",
         "sha256": "bfc4149224d01aeefbb202e95ae3b0548c9a56032eb1adff3c84a25d142b0c56"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Compute the limit of a function.",
+        "Determine the continuity of a function.",
+        "Find the derivative of a function as a limit.",
+        "Find the equation of a tangent line to the graph of a function.",
+        "Compute derivatives using differentiation formulas.",
+        "Use differentiation to solve applications such as related rate problems and optimization problems.",
+        "Use implicit differentiation.",
+        "Graph functions using methods of calculus.",
+        "Evaluate a definite integral as a limit.",
+        "Evaluate integrals using the Fundamental Theorem of Calculus.",
+        "Apply integration to find areas and volumes."
+      ]
     },
     {
       "ccn": "MATH C2220",
@@ -615,7 +984,17 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2220-calculus-ii-early-transcendentals-a11y.pdf?la=en&hash=8249E60A2FE7845CDDF712B2B752E08949417BCF",
         "sha256": "4905667f344fe0b2abad8cc47724035977551a235308cef3738017577a7f6d27"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply integration to find areas and volumes.",
+        "Evaluate definite and indefinite integrals using a variety of integration formulas and techniques.",
+        "Use integration to solve applications such as work or length of a curve.",
+        "Evaluate improper integrals.",
+        "Determine convergence of sequences and series.",
+        "Represent functions as power series.",
+        "Graph, differentiate, and integrate functions in polar and parametric form."
+      ]
     },
     {
       "ccn": "MATH C2220H",
@@ -628,7 +1007,17 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2220h-calculus-ii-early-transcendentals-honors-a11y.pdf?la=en&hash=6B10900A7838922431AEC201234CEE5363B61D00",
         "sha256": "0bada42e0b01a16c8226bcb3b921d9968c838d8c4d14db3bd1ab9e1bc9221efe"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply integration to find areas and volumes.",
+        "Evaluate definite and indefinite integrals using a variety of integration formulas and techniques.",
+        "Use integration to solve applications such as work or length of a curve.",
+        "Evaluate improper integrals.",
+        "Determine convergence of sequences and series.",
+        "Represent functions as power series.",
+        "Graph, differentiate, and integrate functions in polar and parametric form."
+      ]
     },
     {
       "ccn": "MATH C2221",
@@ -641,7 +1030,18 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2221-calculus-ii-late-transcendentals-a11y.pdf?la=en&hash=7ACF86F9E739B0A08FA7D8BDECE326AC281F7BCA",
         "sha256": "bffabfa03b542bc97537cb6f67fdd99d328b173d65fdf5b578a0d2b755c0ac2e"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Evaluate indeterminate forms using L'Hôpital's Rule.",
+        "Find derivatives of transcendental functions.",
+        "Evaluate definite and indefinite integrals using a variety of integration formulas and techniques.",
+        "Use integration to solve applications such as work or length of a curve.",
+        "Evaluate improper integrals.",
+        "Determine convergence of sequences and series.",
+        "Represent functions as power series.",
+        "Graph, differentiate, and integrate functions in polar and parametric form."
+      ]
     },
     {
       "ccn": "POLS C1000",
@@ -654,7 +1054,16 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-american-government-and-politics-july2024c1000-a11y.pdf?la=en&hash=36CC76CCBBCE1A45179BB616CF31887121FA5735",
         "sha256": "68affbaf058e1b4755d88ce5e9f6c1a4f16e6d654a37881419646799a1642dc7"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Explain the founding and development of the U.S. and California Constitution.",
+        "Critique governing institutions and political processes within the United States and California.",
+        "Employ introductory political science research methods to contextualize contemporary political issues and operations in the United States and California",
+        "Assess civil liberties and civil rights of individuals and groups as articulated in the U.S. and California Constitutions and subsequent court decisions.",
+        "Investigate the role of identity and political ideology in shaping public opinion and public policy in the United States and California.",
+        "Analyze how to effectively participate in politics at the national, state, county, and/or city levels."
+      ]
     },
     {
       "ccn": "POLS C1000H",
@@ -667,7 +1076,16 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-american-government-and-politics-honors-july2024c1000h-a11y.pdf?la=en&hash=6DB7744EE573FBCFE1BE3F6B5082DE75785C6244",
         "sha256": "e0101366d7eb89e4a6ba5a8d5dbc2fc80952de3a2effd9bcf479653e9c0d2547"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Explain the founding and development of the U.S. and California Constitution.",
+        "Critique governing institutions and political processes within the United States and California.",
+        "Employ introductory political science research methods to contextualize contemporary political issues and operations in the United States and California",
+        "Assess civil liberties and civil rights of individuals and groups as articulated in the U.S. and California Constitutions and subsequent court decisions.",
+        "Investigate the role of identity and political ideology in shaping public opinion and public policy in the United States and California.",
+        "Analyze how to effectively participate in politics at the national, state, county, and/or city levels."
+      ]
     },
     {
       "ccn": "PSYC C1000",
@@ -680,7 +1098,14 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-psychology-aug2024c1000-a11y.pdf?la=en&hash=FFC14366EAD2DCF64574CB3A25CBE7767F198F0B",
         "sha256": "9599540330d626e620dfd62dbd4054aecab16e1dac14f3559f96c3c4e2d14c6a"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate fundamental knowledge and comprehension of major concepts, theoretical perspectives, historical and cultural contexts, and empirical findings within the broad discipline of psychology.",
+        "Use a scientific approach (including critical and creative thinking) to understand individuals’ mind and behavior within psychological, biological, sociocultural, and ethnocultural contexts while recognizing that biases filter experiences.",
+        "Apply psychological theories, concepts, and values to individual, interpersonal, group, and societal issues to demonstrate awareness of self and others.",
+        "Draw logical and objective conclusions about the mind and behavior from evidence to show how psychology evaluates, modifies, and supports its claims and counters unsubstantiated statements, opinions or beliefs."
+      ]
     },
     {
       "ccn": "PSYC C1000H",
@@ -693,7 +1118,14 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-psychology-honors-aug2024c1000h-a11y.pdf?la=en&hash=B3E36EA3E6E8C495DDAF8239F8264E6E1E20CAE1",
         "sha256": "4c4460546478568d776aadd3248cc3e49767b5608563441c43543d388c4ed74b"
-      }
+      },
+      "objectives_lead": "At the completion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate fundamental knowledge and comprehension of major concepts, theoretical perspectives, historical and cultural contexts, and empirical findings within the broad discipline of psychology.",
+        "Use a scientific approach (including critical and creative thinking) to understand individuals’ mind and behavior within psychological, biological, sociocultural, and ethnocultural contexts while recognizing that biases filter experiences.",
+        "Apply psychological theories, concepts, and values to individual, interpersonal, group, and societal issues to demonstrate awareness of self and others.",
+        "Draw logical and objective conclusions about the mind and behavior from evidence to show how psychology evaluates, modifies, and supports its claims and counters unsubstantiated statements, opinions, or beliefs."
+      ]
     },
     {
       "ccn": "SOCI C1000",
@@ -706,7 +1138,15 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-soci-c1000-introduction-to-sociology-ca-nc-a11y.pdf?la=en&hash=2651CD6437EEBD6E7AC944B8659DBE2B530A395B",
         "sha256": "85312120751de39585bba1336545a8b70f073340a5b1dc9911c501bc1027ca8a"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Define and apply the sociological imagination to everyday life.",
+        "Compare a variety of major sociological theories and concepts and apply them to socially-constructed dynamics.",
+        "Explain what makes sociology a social/behavioral science and the methods sociologists use to ethically conduct research.",
+        "Analyze the origins and processes of social inequality, systemic oppression, and social change using an intersectional approach.",
+        "Identify and evaluate the social forces and structures that shape, guide, and influence individual and group behaviors in society."
+      ]
     },
     {
       "ccn": "SOCI C1000H",
@@ -719,7 +1159,15 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-soci-c1000h-introduction-to-sociology-honors-ca-nc-a11y.pdf?la=en&hash=109C3AA48D7F62E19F70F3E7C1D85FF7E9E92744",
         "sha256": "d999a4d98c705efcae90ef1fbd469ad8afcead6e444f25d0108afd2f9899d792"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Define and apply the sociological imagination to everyday life.",
+        "Compare a variety of major sociological theories and concepts and apply them to socially-constructed dynamics.",
+        "Explain what makes sociology a social/behavioral science and the methods sociologists use to ethically conduct research.",
+        "Analyze the origins and processes of social inequality, systemic oppression, and social change using an intersectional approach.",
+        "Identify and evaluate the social forces and structures that shape, guide, and influence individual and group behaviors in society."
+      ]
     },
     {
       "ccn": "STAT C1000",
@@ -732,7 +1180,16 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-statistics-aug2024c1000-a11y.pdf?la=en&hash=62144BADEAF2F069CC639B58D2A1B8DD824AF0AD",
         "sha256": "fca604cb6a557ba925d4d00ba939599cc8d3125a6e53e8369aa63f5d7e922a23"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Assess how data were collected and recognize how data collection affects what conclusions can be drawn from the data.",
+        "Identify appropriate graphs and summary statistics for variables and relationships between them and correctly interpret information from graphs and summary statistics.",
+        "Describe and apply probability concepts and distributions.",
+        "Demonstrate an understanding of, and ability to use, basic ideas of statistical processes, including hypothesis tests and confidence interval estimation.",
+        "Identify appropriate statistical techniques and use technology-based statistical analysis to describe, interpret, and communicate results.",
+        "Evaluate ethical issues in statistical practice."
+      ]
     },
     {
       "ccn": "STAT C1000E",
@@ -745,7 +1202,16 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-statistics-support-aug2024c1000e-a11y.pdf?la=en&hash=80B5309C57C1E742C07A2A99A45BF5191DCFB037",
         "sha256": "70d51e1a29171c59b153bc0655ba465ee6069011c902d2db4d9d898f19ed87f4"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Assess how data were collected and recognize how data collection affects what conclusions can be drawn from the data.",
+        "Identify appropriate graphs and summary statistics for variables and relationships between them and correctly interpret information from graphs and summary statistics.",
+        "Describe and apply probability concepts and distributions.",
+        "Demonstrate an understanding of, and ability to use, basic ideas of statistical processes, including hypothesis tests and confidence interval estimation.",
+        "Identify appropriate statistical techniques and use technology-based statistical analysis to describe, interpret, and communicate results.",
+        "Evaluate ethical issues in statistical practice."
+      ]
     },
     {
       "ccn": "STAT C1000H",
@@ -758,7 +1224,16 @@
         "date": "2024-09-27",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-statistics-honors-aug2024c1000h-a11y.pdf?la=en&hash=581CB43B9378F3DABACC8E5A1E718C295F5CE63D",
         "sha256": "e740036037e2ef047b65c289688fc9188c38bc3683a3e3155feb9febefb7c251"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Assess how data were collected and recognize how data collection affects what conclusions can be drawn from the data.",
+        "Identify appropriate graphs and summary statistics for variables and relationships between them and correctly interpret information from graphs and summary statistics.",
+        "Describe and apply probability concepts and distributions.",
+        "Demonstrate an understanding of, and ability to use, basic ideas of statistical processes, including hypothesis tests and confidence interval estimation.",
+        "Identify appropriate statistical techniques and use technology-based statistical analysis to describe, interpret, and communicate results.",
+        "Evaluate ethical issues in statistical practice."
+      ]
     }
   ],
   "templates_only": [
@@ -771,7 +1246,14 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1000h-introduction-to-biological-anthropology-with-lab-honors-1-a11y.pdf?la=en&hash=60E39D1EC08C0C07A818896838D62F25D828C569",
         "sha256": "4f28139dd35455fdd56983805b1a1e9166ad28d689233f34dcfb1fecea9ecf45"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Demonstrate an understanding of the scientific method and an ability to interpret data to arrive at reasoned conclusions.",
+        "Identify the principles of human inheritance, molecular biology, genetics, and evolutionary processes from the perspective of biological anthropology.",
+        "Identify the biological and cultural factors responsible for human variation.",
+        "Identify and compare primate and hominin species in terms of their osteological, morphological, and/or behavioral adaptations."
+      ]
     },
     {
       "ccn": "ASTR C1000H",
@@ -782,7 +1264,14 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-astr-c1000h-introduction-to-astronomy-with-lab-honors-a11y.pdf?la=en&hash=CBA18A7551B9FD6A5FE65DE022F030F70A85AEB7",
         "sha256": "dcc74a3d3373311d3470a2fa101b68c30c7061877ab0c404cd57e9e5b8b949b7"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply fundamental theoretical principles and evidence-based reasoning to explain how observations and data inform our current understanding of the universe and everyday phenomena.",
+        "Distinguish and compare the size, scale, and structure of astronomical objects.",
+        "Describe the diverse perspectives and contributions that have shaped humanity's understanding of the universe through the field of astronomy.",
+        "Collect, analyze, and interpret astronomical data to draw and communicate valid scientific conclusions."
+      ]
     },
     {
       "ccn": "ASTR C1001LH",
@@ -793,7 +1282,11 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-astr-c1001lh-introduction-to-astronomy-lab-honors-a11y.pdf?la=en&hash=32C30A39098109E7E6DD276683D1AE5B7619EA09",
         "sha256": "e29482e72de51d7ec0ce52002baca61c4679951d709e8170305c9bd517d08b8e"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Collect, analyze, and interpret astronomical data to draw and communicate valid scientific conclusions."
+      ]
     },
     {
       "ccn": "BIOL C1001LH",
@@ -804,7 +1297,16 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1001lh-introduction-to-biology-lab-honors-ca-a11y.pdf?la=en&hash=2EED02861733775DA46DBA79B2CA3C80C02CCB32",
         "sha256": "33437b60efd6d800146d1a17b9d57af61c6739e2c2f9ad145d9f1cfcb92667ab"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply the scientific method, including recognizing the elements of experimental design, gathering and analyzing data, and interpreting results.",
+        "Demonstrate scientific literacy by evaluating social, ethical, and equity issues connected to biological sciences.",
+        "Describe how living things are made of smaller structures that work together to enable the organism to survive.",
+        "Compare how living things depend on each other and the physical environment as they interact to obtain, change, and exchange matter and energy.",
+        "Explain how the diversity of living things is the result of evolution of organisms through mechanisms such as heredity, random change, and natural selection.",
+        "Collaborate on laboratory investigations of the biological content using appropriate, safe methods and equipment."
+      ]
     },
     {
       "ccn": "MATH C2211H",
@@ -815,7 +1317,21 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2211h-calculus-i-late-transcendentals-honors-a11y.pdf?la=en&hash=BC2E4B37C466B9E6F483332FCC1C149B284785D4",
         "sha256": "098ad24e3e0996fd3ecc98499ff04f71e5b004d4d0112c36af4735da0dbfb146"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Compute the limit of a function.",
+        "Determine the continuity of a function.",
+        "Find the derivative of a function as a limit.",
+        "Find the equation of a tangent line to the graph of a function.",
+        "Compute derivatives using differentiation formulas.",
+        "Use differentiation to solve applications such as related rate problems and optimization problems.",
+        "Use implicit differentiation.",
+        "Graph functions using methods of calculus.",
+        "Evaluate a definite integral as a limit.",
+        "Evaluate integrals using the Fundamental Theorem of Calculus.",
+        "Apply integration to find areas and volumes."
+      ]
     },
     {
       "ccn": "MATH C2220E",
@@ -826,7 +1342,17 @@
         "date": "2026-04-15",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2220e-calculus-II-early-transcendentals-with-embedded-support.pdf?la=en&hash=57514DB77F101144623EC6893B0A36FF85AC53C4",
         "sha256": "d3a4ba3af425b9027813c07552cac831318f73f68ee6d60ef1bbcaebcc0e82bb"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Apply integration to find areas and volumes.",
+        "Evaluate definite and indefinite integrals using a variety of integration formulas and techniques.",
+        "Use integration to solve applications such as work or length of a curve.",
+        "Evaluate improper integrals.",
+        "Determine convergence of sequences and series.",
+        "Represent functions as power series.",
+        "Graph, differentiate, and integrate functions in polar and parametric form."
+      ]
     },
     {
       "ccn": "MATH C2221E",
@@ -837,7 +1363,18 @@
         "date": "2026-04-15",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2221e-calculus-II-late-transcendentals-with-embedded-support.pdf?la=en&hash=4DDB35C2F3D53F11956E639157601E5B6D6469EE",
         "sha256": "898a35eae7790c495e36e82ca6c44959e0f6ae66bafe47b54d5d506c4dce8b16"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Evaluate indeterminate forms using L'Hôpital's Rule.",
+        "Find derivatives of transcendental functions.",
+        "Evaluate definite and indefinite integrals using a variety of integration formulas and techniques.",
+        "Use integration to solve applications such as work or length of a curve.",
+        "Evaluate improper integrals.",
+        "Determine convergence of sequences and series.",
+        "Represent functions as power series.",
+        "Graph, differentiate, and integrate functions in polar and parametric form."
+      ]
     },
     {
       "ccn": "MATH C2221H",
@@ -848,7 +1385,18 @@
         "date": "2025-06-16",
         "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2221h-calculus-ii-late-transcendentals-honors-a11y.pdf?la=en&hash=AF8492EA7D05B17B0E4B76989950563F6AE16120",
         "sha256": "f0df94a84f3c20eb6d70e7d0d221d3e3b6c6a56b1d503cb0cb3244aa08828a42"
-      }
+      },
+      "objectives_lead": "At the conclusion of this course, the student should be able to",
+      "objectives": [
+        "Evaluate indeterminate forms using L'Hôpital's Rule.",
+        "Find derivatives of transcendental functions.",
+        "Evaluate definite and indefinite integrals using a variety of integration formulas and techniques.",
+        "Use integration to solve applications such as work or length of a curve.",
+        "Evaluate improper integrals.",
+        "Determine convergence of sequences and series.",
+        "Represent functions as power series.",
+        "Graph, differentiate, and integrate functions in polar and parametric form."
+      ]
     }
   ]
 }

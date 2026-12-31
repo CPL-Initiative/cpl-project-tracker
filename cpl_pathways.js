@@ -2623,6 +2623,9 @@
    * only the record's own; it never passes for none. */
   var OUT_SELECT = "course_code,course_title,kind,heading,lead,outcomes,shape,fingerprint,source_url,source_kind,source_system,read_run,loaded_at";
   var OUT_SOURCE = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
+  // A common course with no objectives of the college's own shows the statewide outline's (kb/_statewide_objectives.py).
+  function outcomeFrom(o) { return statewideRow(o) ? "the statewide course outline" : OUT_SOURCE[o.source_kind] || "the college's page"; }
+  function statewideRow(o) { return !!o && o.source_system === "ccn_template"; }
   var OUT_KIND = { slo: "Student learning outcomes", objective: "Course objectives" };
   var outIndex = {};
   var outPending = false;
@@ -2760,8 +2763,8 @@
     if (o.heading && String(o.heading).toLowerCase() !== kindWords.toLowerCase()) box.appendChild(el("p", "cplpw-outsrc", "Printed under " + o.heading));
     if (o.lead) box.appendChild(el("p", null, o.lead));
     box.appendChild(outcomeList(items, o.shape === "paragraph"));
-    box.appendChild(el("p", "cplpw-outsrc", ["As printed in ", outcomeSource(o.source_url, OUT_SOURCE[o.source_kind] || "the college's page"),
-      (o.source_system ? " (" + o.source_system + ")" : "") + (o.loaded_at ? ", read " + outcomeDay(o.loaded_at) : "") + "."]));
+    box.appendChild(el("p", "cplpw-outsrc", ["As printed in ", outcomeSource(o.source_url, outcomeFrom(o)),
+      (o.source_system && !statewideRow(o) ? " (" + o.source_system + ")" : "") + (o.loaded_at ? ", read " + outcomeDay(o.loaded_at) : "") + "."]));
     return box;
   }
 
@@ -3762,7 +3765,7 @@
     tile: roepTile, equivalent: roepUnitNotes, outcomes: roepOutcomes, termMap: roepReadMap, stack: roepStack, certs: roepCerts,
     checks: roepChecks, side: openSideBody, bar: openGetCreditBar, contacts: collegeContacts, letter: loadLetter, online: cvcLookup,
     asks: roepAsk, name: roepTitle, learn: courseOutcomes, official: officialText, coci: fillCourseDesc, elsewhere: elsewhere,
-    shared: sharedIds, transfers: transfersTo, source: outcomeSource, day: outcomeDay, sourceOf: OUT_SOURCE,
+    shared: sharedIds, transfers: transfersTo, source: outcomeSource, day: outcomeDay, sourceOf: outcomeFrom,
     exhibit: { name: exhibitName, type: exhibitType, groups: creditGroups, of: creditSays, through: creditVersionOf, says: creditVersionWords, opens: function (e) { return EXHIBIT_CODE.test(String((e && e.exhibit) || "").trim()); }, most: EXHIBIT_MAX },
     // Listed on CVC, in the course's panel and on its card, once CVC's search has answered.
     listed: function (college, code, tile, box) {

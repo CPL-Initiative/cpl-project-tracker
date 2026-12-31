@@ -1,0 +1,29 @@
+{
+ "_what": "The statewide outline's objectives for each college common course (CCN) that has no objectives on file: one function that holds the 66 templates' words and adds the rows, and one nightly run of it. Written by kb/_statewide_objectives.py from kb/reference/ccn_courses.json.",
+ "migration": "kb/migrations/2026-12-31_s881_statewide_objectives.sql",
+ "schedule": "kb/migrations/2026-12-31_s881_statewide_objectives_schedule.sql",
+ "rollback": "kb/migrations/2026-12-31_s881_statewide_objectives_rollback.sql",
+ "table": "public.course_outcomes (adds rows only; kind objective, source_system ccn_template, flag statewide_template, read_run 20261231)",
+ "ruling": "Sam, 2026-12-27: \"any time there is a CID or CCN, we just go with the official text\"; Sam, 2026-12-01: load, don't hold, with a bare flag and a confidence.",
+ "how_each_applies": [
+  "1. After the merge, kb/migrations/.apply names the migration: supabase-migrate.yml creates the function. It changes no table.",
+  "2. One run by the connector: select public.add_statewide_objectives(); its answer goes under applied. It raises, and adds nothing, past 1,100 rows.",
+  "3. The schedule file by the connector's apply_migration (cron.job belongs to supabase_admin), nightly at 03:37 UTC, ten minutes before the unique lists."
+ ],
+ "read_live": {
+  "at": "2026-12-31T04:49Z",
+  "by": "the function's own SELECT, on the live tables",
+  "would_add": 898,
+  "colleges": 72,
+  "of_them_with_no_learning_outcomes_either": 601
+ },
+ "readers": "A page shows the newest read of each kind, so a college's own objectives win over these. The counts of what a college has collected leave the flag out (kb/loaded_outranks_notes.py STAND_IN_FLAGS). The unique lists and the sister colleges' file read learning outcomes alone.",
+ "undo": "The rollback file: delete from public.course_outcomes where flags @> array['statewide_template'] and source_system = 'ccn_template' and kind = 'objective'; then the job and the function go.",
+ "check_after": "select count(*), count(distinct college), count(distinct course_code) from public.course_outcomes where flags @> array['statewide_template'];",
+ "proof": [
+  "tests/ccn_objectives_test.py",
+  "tests/statewide_objectives_sql_proof.py",
+  "tests/loaded_outranks_notes_test.py"
+ ],
+ "applied": null
+}

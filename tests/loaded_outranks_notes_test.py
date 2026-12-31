@@ -85,6 +85,8 @@ check("⭐ GUARD: a Cerritos whose only rows are misfiled stays at 0 loaded (ten
       cer["outcomes"]["slo_courses_on_active"] == 0 and cer["outcomes"]["objective_courses_on_active"] == 0
       and cer["outcomes"]["slo_courses"] == 0, cer["outcomes"])
 check("a row with another flag (a batch flag) still counts as loaded", han["outcomes"]["slo_courses_on_active"] == 1, han["outcomes"])
+check("a statewide outline's objectives count toward no college's own collection (S881)", not LO.counts_toward_loaded(["statewide_template"])
+      and LO.NOT_LOADED_FLAGS == LO.MISFILED_FLAGS + LO.STAND_IN_FLAGS)
 check("counts_toward_loaded names exactly the two misfiled flags",
       not LO.counts_toward_loaded(["tenant_college_differs"]) and not LO.counts_toward_loaded(["x", "control_number_conflict"])
       and LO.counts_toward_loaded(["queue_verdict_stale"]) and LO.counts_toward_loaded(None))

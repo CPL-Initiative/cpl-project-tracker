@@ -163,6 +163,7 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
    - **Retiring the Adult Ed page** is Sam's to say.
 5. **A sister college's outcomes** in the College Courses list and Program Requirements: live ([#5924](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5924)). `kb/sister_outcomes.json`
    (read December 29) is still to follow its sources every night, as the classes do.
+   A common course with no objectives on file shows the statewide outline's (`kb/_statewide_objectives.py`).
 6. **A request reaches the college, and MAP answers: live.** *Draft letter* opens a letter to every CPL coordinator on file, for a person
    to send ([#5926](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5926), [#5934](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5934)); the evidence page says *In MAP* where the college gives the credit
    ([#5929](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5929)); the team reads every request, its status and its letter at `#cpl-pathways/requests`, behind the team phrase

@@ -84,7 +84,7 @@
     var exam = (/\b[A-Z]{2,3}\d?-\d{3}\b/.exec(x.cert.description || "") || [""])[0];
     return {
       cert: x.cert.title, issuer: x.cert.issuer || "", issuerUrl: x.cert.url || "", areas: x.cert.areas || null, as: x.cert.as || "", related: !!x.cert.related,
-      college: x.course.college, code: x.course.code, title: x.course.title || "", units: x.course.units || 0, outlineUrl: o.url || "", unread: !x.outline, read: o.read || "", aiPage: x.aiPage || "",
+      college: x.course.college, code: x.course.code, title: x.course.title || "", units: x.course.units || 0, outlineUrl: o.url || "", unread: !x.outline, read: o.read || "", stateOutline: o.stateOutline || "", aiPage: x.aiPage || "",
       compared: !!x.pair, rows: rows, total: rows.length || (x.pair && x.pair.domains_n) || 0,
       matched: rows.length ? rows.filter(function (r) { return r.found; }).length : (x.pair && x.pair.matched_n) || 0,
       overall: scored ? Math.round(sum / rows.length) : null, marks: x.scale || null,
@@ -161,7 +161,8 @@
           + (rated ? '<td role="cell" class="ev-c" data-l="Confidence">' + bar(r.score) + "<b>" + r.score + "</b>" + (r.why ? '<span class="ev-why">' + esc(r.why) + "</span>" : "") + "</td>" : "") + "</tr>";
       }).join("") + "</tbody></table></div>"
       + '<p class="ev-note">CPL-AI drew the skill areas from the course outline and chose the quotes.' + (m.rows.some(function (r) { return r.adds; }) ? " This page adds the outcome or objective that asks for the same skill." : "") + (rated && m.rows.some(function (r) { return r.shade.length; }) ? " Shaded words are the ones each rating compares." : "")
-      + (m.read ? " The outcomes and objectives are the college’s own words, read " + day(m.read) + "." : "") + "</p>"
+      + (m.stateOutline ? " The objectives are from " + out(m.stateOutline, "the statewide course outline") + "." + (m.slo.length ? " The outcomes are the college’s own words, read " + day(m.read) + "." : "")
+        : m.read ? " The outcomes and objectives are the college’s own words, read " + day(m.read) + "." : "") + "</p>"
       + (m.moved && (m.areas || []).length ? '<p class="ev-exam"><b>The exam has changed since.</b> CPL-AI read the outline of exam ' + esc(m.exam) + "; the issuer’s page now lists " + esc(list(m.areas.map(function (a) { return a[0].charAt(0).toLowerCase() + a[0].slice(1) + (a[1] ? " (" + a[1] + ")" : ""); }))) + ".</p>" : "")
       + "</section>";
   }
@@ -282,13 +283,15 @@
   // The course's outcomes and objectives as the college prints them: the newest read of each kind, as CPL Pathways shows them.
   function outline(college, code) {
     var codes = [code, code.replace(/\s+/g, ""), code.replace(/\s+/g, "-")].filter(function (c, i, a) { return a.indexOf(c) === i; });
-    return json(REST + "/course_outcomes?select=course_code,course_title,kind,outcomes,source_url,source_kind,read_run,loaded_at&kind=in.(slo,objective)&college=eq." + encodeURIComponent(college)
+    return json(REST + "/course_outcomes?select=course_code,course_title,kind,outcomes,source_url,source_kind,source_system,read_run,loaded_at&kind=in.(slo,objective)&college=eq." + encodeURIComponent(college)
       + "&course_code=in.(" + codes.map(function (c) { return encodeURIComponent('"' + c.replace(/"/g, "") + '"'); }).join(",") + ")&order=loaded_at.desc,id.desc", { headers: { apikey: ANON, Authorization: "Bearer " + ANON } })
       .then(function (rows) {
         function newest(kind) { var k = rows.filter(function (r) { return (r.kind || "slo") === kind && (r.outcomes || []).length; }); return k.filter(function (r) { return r.read_run === k[0].read_run; }); }
         function texts(k) { return k.reduce(function (a, r) { return a.concat(r.outcomes); }, []); }
         var s = newest("slo"), o = newest("objective"), first = s[0] || o[0] || {};
-        return { slo: texts(s), objective: texts(o), url: first.source_kind === "course_outline" ? first.source_url : "", title: first.course_title || "", read: first.loaded_at || "" };
+        return { slo: texts(s), objective: texts(o), url: first.source_kind === "course_outline" ? first.source_url : "", title: first.course_title || "", read: first.loaded_at || "",
+          // A common course with no objectives of the college's own shows the statewide outline's (kb/_statewide_objectives.py).
+          stateOutline: o[0] && o[0].source_system === "ccn_template" ? o[0].source_url : "" };
       });
   }
   // The Catalog's card for it, with the college's place in the Catalog's list. Null where the Catalog holds neither.
