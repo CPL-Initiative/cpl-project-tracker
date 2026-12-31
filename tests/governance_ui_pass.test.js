@@ -94,7 +94,25 @@ function dialogPath() {
   });
 }
 
-dialogPath().then(report, (e) => { check("(h) dialog path completed", false, String(e)); report(); });
+// (i) the page as the team reads it, over the committed register and candidates: no internal name on it
+function namesPath() {
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="governance-root"></div></body></html>', { url: "https://example.org/", runScripts: "dangerously" });
+  const w = dom.window, read = (f) => JSON.parse(fs.readFileSync("kb/" + f, "utf8"));
+  w.localStorage.setItem("cpl_team_pass", "seed-phrase");
+  w.fetch = function (url) {
+    const m = String(url).match(/(governance_register|governance_candidates)\.json/), body = m ? read(m[1] + ".json") : [];
+    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
+  };
+  w.eval(SRC);
+  w.CPL_GOVERNANCE.activate();
+  return new Promise((res) => setTimeout(res, 80)).then(() => {
+    const said = w.document.getElementById("governance-root").textContent, hit = said.match(/.{0,50}(COBIx|\bSky(?!View)[A-Z\d' ]).{0,40}/i);
+    check("(i) the register and the candidates are on the page", said.length > 20000 && /Pull request merge/.test(said), String(said.length));
+    check("(i) \u2b50 no internal name stands on the page", !hit, hit && hit[0]);
+  });
+}
+
+dialogPath().then(namesPath).then(report, (e) => { check("(h) dialog path completed", false, String(e)); report(); });
 
 function report() {
   let failed = 0;

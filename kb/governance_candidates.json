@@ -9,13 +9,6 @@
   },
   "candidates": [
     {
-      "key": "workflow:cobix-merge.yml",
-      "kind": "cadence",
-      "label": "COBIx merge",
-      "detail": "Scheduled: 7,37 * * * *",
-      "where": ".github/workflows/cobix-merge.yml"
-    },
-    {
       "key": "workflow:commons-clickthrough.yml",
       "kind": "cadence",
       "label": "Commons click-through",
@@ -119,6 +112,13 @@
       "label": "My College public layer",
       "detail": "Scheduled: 40 13 * * *",
       "where": ".github/workflows/college-briefing-publish.yml"
+    },
+    {
+      "key": "workflow:cobix-merge.yml",
+      "kind": "cadence",
+      "label": "Pull request merge",
+      "detail": "Scheduled: 7,37 * * * *",
+      "where": ".github/workflows/cobix-merge.yml"
     },
     {
       "key": "workflow:repo-size-guard.yml",
