@@ -782,7 +782,7 @@
    "source": "ACE Military Guide (acenet.edu)",
    "reason": "Page now returns HTTP 200 but robots.txt and terms return an empty app shell, so permission cannot be read; do not scrape (Nov 17 check was HTTP 500)",
    "found_on": "2026-11-17",
-   "recheck_on": "2026-12-31",
+   "recheck_on": "2027-01-31",
    "owner": "Common CRs (recorded recheck of robots and terms only, no scraping)",
    "examples": [
     "robots.txt returns app shell",
@@ -803,7 +803,7 @@
    "rank": null,
    "what_is_unreachable": "ACE credit recommendation text for military exhibits MAP does not send",
    "note": "examples are status checks, not records",
-   "recheck_note": "S872n, 2026-12-24 about 12:17Z: www.acenet.edu/robots.txt answers HTTP 200 as text (504 bytes; it disallows SharePoint form and list paths only) and www.acenet.edu/Pages/Terms-of-Use.aspx answers HTTP 200 with readable text. The terms' Prohibited Technical Uses bar 'any robot, spider, scraper, or other automated means to access the Sites for any purpose without our express written permission'. So the permission is now readable and it is a no: reading the guide by machine needs ACE's written permission, a person's ask. The guide's own host, militaryguide.acenet.edu, is outside this session's network (the proxy refused it), so its robots.txt was not read. Nothing was scraped."
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: www.acenet.edu/robots.txt answers HTTP 200 as text (504 bytes; it disallows SharePoint form and list paths only) and www.acenet.edu/Pages/Terms-of-Use.aspx answers HTTP 200 with readable text. The terms' Prohibited Technical Uses bar 'any robot, spider, scraper, or other automated means to access the Sites for any purpose without our express written permission'. So the permission is now readable and it is a no: reading the guide by machine needs ACE's written permission, a person's ask. The guide's own host, militaryguide.acenet.edu, is outside this session's network (the proxy refused it), so its robots.txt was not read. Nothing was scraped. S882n, 2026-12-31 (the 08:12Z firing): www.acenet.edu/robots.txt answers HTTP 200 as text (504 bytes, SharePoint form and list paths only) and www.acenet.edu/Pages/Terms-of-Use.aspx answers HTTP 200 (167,269 bytes); the terms still bar 'any robot, spider, scraper, or other automated means to access the Sites for any purpose without our express written permission'. Unchanged since December 24: the answer is a no until a person asks ACE in writing. militaryguide.acenet.edu is outside this session's network (the proxy refused it), so its robots.txt was not read. Nothing was scraped."
   },
   {
    "area": "courses",
@@ -1221,7 +1221,7 @@
    ],
    "found_on": "2026-12-02",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-07",
    "frees": {
     "n": 0,
     "what": "programs (not counted)"
@@ -1234,7 +1234,7 @@
    ],
    "pillar": "Build",
    "from": "COBIx review of #4094, 2026-12-02; added by Sky",
-   "recheck_note": "S872n, 2026-12-24 about 12:17Z: College of the Desert is still not started. Its catalog host, catalog.collegeofthedesert.edu, is outside this session's network (the proxy refused it), so robots.txt was not re-read here; a read from an Actions runner is the next route. Twenty claude/s768n-item1-* branches still stand on the remote; whether each is landed or superseded: outcome not recorded."
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: College of the Desert is still not started. Its catalog host, catalog.collegeofthedesert.edu, is outside this session's network (the proxy refused it), so robots.txt was not re-read here; a read from an Actions runner is the next route. Twenty claude/s768n-item1-* branches still stand on the remote; whether each is landed or superseded: outcome not recorded. S882n, 2026-12-31 (the 08:12Z firing): 22 claude/s768n-item1-* and 13 claude/s773n-item1-* branches stand on the remote (the December 24 note counted twenty of the first). Whether each is landed or superseded: outcome not recorded. College of the Desert's catalog host is still outside this session's network; no runner read was sent this firing."
   },
   {
    "area": "programs",
@@ -1251,7 +1251,7 @@
    ],
    "found_on": "2026-12-02",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-31",
+   "recheck_on": "2027-01-07",
    "frees": {
     "n": 4,
     "what": "colleges (23 programs listed to reread)"
@@ -1265,7 +1265,7 @@
    "pillar": "Build",
    "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
    "leaves_when": "each of the six captures is sent and kept-better, or closed with a recorded reason",
-   "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): the five wave branches still stand on the remote (claude/s763n-wave-cuyamaca, -lamission, -latradetech, -santarosa, -shasta), none landed. Tail mode (Sam, 2026-12-13) dispatches no keep-better reread, so they wait on that rule; whether each is closed with a recorded reason instead: outcome not recorded."
+   "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): the five wave branches still stand on the remote (claude/s763n-wave-cuyamaca, -lamission, -latradetech, -santarosa, -shasta), none landed. Tail mode (Sam, 2026-12-13) dispatches no keep-better reread, so they wait on that rule; whether each is closed with a recorded reason instead: outcome not recorded. S882n, 2026-12-31 (the 08:12Z firing): ten claude/s763n-wave-* branches stand on the remote (cerritos, clovis, cuyamaca, goldenwest, lamission, latradetech, modesto, santamonica, santarosa, shasta), none landed since December 24. Tail mode sends no keep-better reread (0 programs ready to read, floor 25, census of 07:47Z). Whether each is closed with a recorded reason instead: outcome not recorded."
   },
   {
    "area": "programs",
@@ -2464,7 +2464,7 @@
     "MATH 5B Calculus II: MATH C2220 has no Active outline in the Dec 4 index"
    ],
    "found_on": "2026-12-04",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-07",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 8,
@@ -2478,7 +2478,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 06:12Z firing, 2026-12-06 (first filed 2026-12-05)",
-   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not worked. The wanted-list change the Dec 16 note names (an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43) is not built, and no reread is due before it. Outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: 663 of 689, 26 left, unchanged since Dec 16. The queue asks for a fresh index first (the filed index of Dec 4 holds no outline for 26 record courses); it has not run, and the wanted-list change the Dec 16 note names is not built."
+   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not worked. The wanted-list change the Dec 16 note names (an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43) is not built, and no reread is due before it. Outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: 663 of 689, 26 left, unchanged since Dec 16. The queue asks for a fresh index first (the filed index of Dec 4 holds no outline for 26 record courses); it has not run, and the wanted-list change the Dec 16 note names is not built. S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Reedley holds SLOs on 663 of 689, 26 left, unchanged since December 16. The queue now offers a new-only reread of 8 courses from the index of December 4 (47301412578: an outline for 730 record courses, SLOs filed for 722). It was not sent: the night's one full read was Foothill's. The wanted-list change is not built."
   },
   {
    "area": "programs",
@@ -3356,7 +3356,7 @@
     "PHIL 23 (SLO text cut by pdf_items_cut at load, receipt course_outcomes_gavilan_47919429196)"
    ],
    "found_on": "2026-12-07",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-01",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 13,
@@ -3370,7 +3370,7 @@
    ],
    "pillar": "Collect",
    "from": "S778, COBIx's review of #4307 (2026-12-07)",
-   "recheck_note": "S878n, 2026-12-25 (the 13:12Z firing): the layout is read (college page read 51791261072: ENGL C1000, ECON C2002, SPAN 23, PHIL 23, each 200). The common-course outlines print one numbered list under 'STUDENT LEARNING OUTCOMES/OBJECTIVES:' or 'STUDENT LEARNING OUTCOMES/COURSE OBJECTIVES:'. #5469 reads it as the SLOs and, marked objectives_same_as_slos, as the objectives, with its tests on the printed text; the filed trial parses as filed. SPAN 23 and PHIL 23 print the SLO heading with nothing under it (independent study outlines of 2008 and 2010): the recorded reason for those two is that the outline prints none. Next, after #5469 merges: a read of the eleven C-numbered outlines on a night's outline run (index 47832682455, slugs gavilan, new_only; the outline queue offers Gavilan no reread, because it reads the census's sign_in at gavilan.curriqunet.com and not the filed PDF reads), then the load. Today's two outline runs were spent before this firing. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): #5469 merged on Dec 25 (13:53Z). No common-numbered Gavilan course holds a row, and SPAN 23 and PHIL 23 hold none (the outline prints none, recorded Dec 25). SLOs on 499 of 552, 53 left. The read of the eleven was not run: the night's two outline runs were used by the 06:12Z firing. Next: index 47832682455, slugs gavilan, new_only, on the first free full-read slot, then the load."
+   "recheck_note": "S878n, 2026-12-25 (the 13:12Z firing): the layout is read (college page read 51791261072: ENGL C1000, ECON C2002, SPAN 23, PHIL 23, each 200). The common-course outlines print one numbered list under 'STUDENT LEARNING OUTCOMES/OBJECTIVES:' or 'STUDENT LEARNING OUTCOMES/COURSE OBJECTIVES:'. #5469 reads it as the SLOs and, marked objectives_same_as_slos, as the objectives, with its tests on the printed text; the filed trial parses as filed. SPAN 23 and PHIL 23 print the SLO heading with nothing under it (independent study outlines of 2008 and 2010): the recorded reason for those two is that the outline prints none. Next, after #5469 merges: a read of the eleven C-numbered outlines on a night's outline run (index 47832682455, slugs gavilan, new_only; the outline queue offers Gavilan no reread, because it reads the census's sign_in at gavilan.curriqunet.com and not the filed PDF reads), then the load. Today's two outline runs were spent before this firing. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): #5469 merged on Dec 25 (13:53Z). No common-numbered Gavilan course holds a row, and SPAN 23 and PHIL 23 hold none (the outline prints none, recorded Dec 25). SLOs on 499 of 552, 53 left. The read of the eleven was not run: the night's two outline runs were used by the 06:12Z firing. Next: index 47832682455, slugs gavilan, new_only, on the first free full-read slot, then the load. S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Gavilan holds SLOs on 499 of 552, 53 left, unchanged. The read of the eleven common-numbered outlines was not run: the night's one full read was Foothill's (the 07:12Z firing), and the queue offers Gavilan no reread (the census recorded sign_in at gavilan.curriqunet.com). Next, as before: index 47832682455, slugs gavilan, new_only, on the first free full-read slot, then the load."
   },
   {
    "area": "courses",
@@ -4136,7 +4136,7 @@
     "Santa Rosa Junior 16986, 32357, 37016 (restored)"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-31",
+   "recheck_on": "2027-01-07",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 15,
@@ -4150,7 +4150,7 @@
    ],
    "pillar": "Collect",
    "from": "S786n night run, the 09:12Z firing of 2026-12-09",
-   "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): the ten claude/s786n-reread-* branches still stand on the remote, none landed. Tail mode (Sam, 2026-12-13) dispatches no keep-better reread; keep-better's tie rule: outcome not recorded."
+   "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): the ten claude/s786n-reread-* branches still stand on the remote, none landed. Tail mode (Sam, 2026-12-13) dispatches no keep-better reread; keep-better's tie rule: outcome not recorded. S882n, 2026-12-31 (the 08:12Z firing): the ten claude/s786n-reread-* branches still stand on the remote, none landed. Tail mode sends no keep-better reread; keep-better's tie rule: outcome not recorded."
   },
   {
    "area": "programs",
@@ -4255,7 +4255,7 @@
     "PSY 10: named by a program record, no Active outline row in report 213"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-29",
+   "recheck_on": "2027-01-07",
    "owner": "Sky",
    "frees": {
     "n": 8,
@@ -4270,7 +4270,7 @@
    "pillar": "Collect",
    "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4484; COBIx's blocker on #4484 at d524bd1f",
    "leaves_when": "each of the 8 courses has an outline loaded, or is shown to be no longer offered",
-   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): a live read at 09:44Z finds no course_outcomes row for any of the eight (CSCI 40, DFT 24, ENGR 1, GEOG 20, KIN 11, MATH 17, MUS 9, PSY 10), matched with spaces and leading zeros folded. Whether each is renumbered or inactive was not read: outcome not recorded."
+   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): a live read at 09:44Z finds no course_outcomes row for any of the eight (CSCI 40, DFT 24, ENGR 1, GEOG 20, KIN 11, MATH 17, MUS 9, PSY 10), matched with spaces and leading zeros folded. Whether each is renumbered or inactive was not read: outcome not recorded. S882n, 2026-12-31 (the 08:12Z firing): a live read at 08:20Z, matched with spaces and leading zeros folded, finds no course_outcomes row for any of the eight (CSCI 40, DFT 24, ENGR 1, GEOG 20, KIN 11, MATH 17, MUS 9, PSY 10), as on December 25. The queue reads SLOs on 600 of 623 Active-program courses, 23 left, and offers no reread. Whether each is renumbered or inactive was not read: outcome not recorded."
   },
   {
    "area": "courses",
@@ -4317,7 +4317,7 @@
     "WELD 107: named by a program record, no PDF on the list under that code"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-29",
+   "recheck_on": "2027-01-07",
    "owner": "Sky",
    "frees": {
     "n": 19,
@@ -4332,7 +4332,7 @@
    "pillar": "Collect",
    "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4485",
    "leaves_when": "each of the 19 courses has an outline loaded, or is shown to be no longer offered",
-   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): a live read at 09:44Z, matched with spaces and leading zeros folded, finds a course_outcomes row for 3 of the 19 (COMM 5, HW 1, SSCI 25) and none for the other 16. The index key's fold for CDEVC 1000 and SOCIC 1000 is not built."
+   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): a live read at 09:44Z, matched with spaces and leading zeros folded, finds a course_outcomes row for 3 of the 19 (COMM 5, HW 1, SSCI 25) and none for the other 16. The index key's fold for CDEVC 1000 and SOCIC 1000 is not built. S882n, 2026-12-31 (the 08:12Z firing): a live read at 08:20Z, matched with spaces and leading zeros folded, finds a course_outcomes row for 5 of the 19: COMM 5, HW 1 and SSCI 25 hold an SLO and an objective row as before, and CDEVC 1000 and SOCIC 1000 now hold an objective row and no SLO row (which load filed the two was not traced). The other 14 hold none. The queue reads SLOs on 648 of 695, 47 left, and offers no reread."
   },
   {
    "area": "courses",
@@ -4409,7 +4409,7 @@
     "PHOW NC001"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-07",
    "owner": "Sky",
    "frees": {
     "n": 52,
@@ -4422,7 +4422,7 @@
    "pillar": "Collect",
    "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
    "leaves_when": "each of the 52 has an outline row read and loaded, or a verdict that the college lists no Active outline",
-   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: Santa Barbara City holds SLOs on 1,269 of 1,397 Active-program courses (128 left); index 48525017120 holds an outline for 1,358 record courses and a new-only reread asks for 2. The 52 codes were not matched against a fresh index at this firing: outcome not recorded for them."
+   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: Santa Barbara City holds SLOs on 1,269 of 1,397 Active-program courses (128 left); index 48525017120 holds an outline for 1,358 record courses and a new-only reread asks for 2. The 52 codes were not matched against a fresh index at this firing: outcome not recorded for them. S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Santa Barbara City holds SLOs on 1,326 of 1,397 Active-program courses, 71 left (128 on December 24). Index 48525017120 holds an outline for 1,433 record courses; a new-only reread asks for 2, and read 52522827033 opened both and neither printed an SLO. The 52 codes were not matched against a fresh index: outcome not recorded for them."
   },
   {
    "area": "courses",
@@ -4496,7 +4496,7 @@
     "DMA 001 and DMA 1"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-29",
+   "recheck_on": "2027-01-07",
    "owner": "Sky",
    "frees": {
     "n": 45,
@@ -4509,7 +4509,7 @@
    "pillar": "Collect",
    "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
    "leaves_when": "each of the 45 has an outline row read and loaded, or a verdict that the college lists no Active outline",
-   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): still 45. The fresh index of the 06:12Z firing (51737901036) holds an outline for 603 of the college's 648 record courses, as the Dec 10 index did. The spelling fold (ART 091 and ART 91) is not built."
+   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): still 45. The fresh index of the 06:12Z firing (51737901036) holds an outline for 603 of the college's 648 record courses, as the Dec 10 index did. The spelling fold (ART 091 and ART 91) is not built. S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: San Jose City holds SLOs on 342 of 354 Active-program courses, 12 left. Index 51737901036 of December 25 holds an outline for 625 of its record courses and the filed reads hold SLOs for 602; a new-only reread asks for 23. The 45 codes were not matched against the index this firing, and the spelling fold (ART 091 and ART 91) is not built: outcome not recorded for them."
   },
   {
    "area": "programs",
@@ -5335,7 +5335,7 @@
     "Berkeley City College: all 24 listed hold a filed record and none is in the census gap (s812a)"
    ],
    "found_on": "2026-12-16",
-   "recheck_on": "2026-12-25",
+   "recheck_on": "2027-01-07",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 9,
@@ -5349,7 +5349,7 @@
    ],
    "pillar": "Collect",
    "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
-   "recheck_note": "S880, 2026-12-29 (round s880p): Santa Ana 32396 is answered from its 2026-27 catalog. It has a record, read from the entry that prints its number, in batch hand_filed_20261229_missing_14, which waits for its load. S852, 2026-12-21 09:15Z: scripts/programs_ready_to_read.py reads 3 ready (census of 08:09Z; floor 25) and 30 waiting on a reader change, unchanged; no paid read. Thursday's first firing checks again. S872n, 2026-12-24 (the 11:12Z firing): scripts/programs_ready_to_read.py reads 3 ready (census of 2026-12-24 09:29Z; floor 25) and 30 waiting on a reader change, unchanged since Dec 21; no paid read. Thursday's rotation (06:12Z Dec 25) checks again."
+   "recheck_note": "S880, 2026-12-29 (round s880p): Santa Ana 32396 is answered from its 2026-27 catalog. It has a record, read from the entry that prints its number, in batch hand_filed_20261229_missing_14, which waits for its load. S852, 2026-12-21 09:15Z: scripts/programs_ready_to_read.py reads 3 ready (census of 08:09Z; floor 25) and 30 waiting on a reader change, unchanged; no paid read. Thursday's first firing checks again. S872n, 2026-12-24 (the 11:12Z firing): scripts/programs_ready_to_read.py reads 3 ready (census of 2026-12-24 09:29Z; floor 25) and 30 waiting on a reader change, unchanged since Dec 21; no paid read. Thursday's rotation (06:12Z Dec 25) checks again. S882n, 2026-12-31 (the 08:12Z firing): the four claude/harvest-wave-s812a, -s812b, -s812c and -s813a branches still stand on the remote. scripts/programs_ready_to_read.py reads 0 ready (census of 2026-12-31 07:47Z; floor 25) and 1 waiting on a reader change (reader_page_assignment); on December 24 it read 3 and 30. No paid read."
   },
   {
    "area": "courses",
@@ -5450,7 +5450,7 @@
    "reason": "Sam's Connect rulings of 2026-12-16, item 2, say Copper Mountain's outlines are public at report 148 (192 courses). The index run made 0 page loads on the host: the reader's robots step stopped it before the dashboard, and it filed 0 of the 283 courses the loaded program records name. The Dec 13 census recorded the same host as refused with no HTTP status. The run does not say which rule refused it (a Disallow line, or a challenge answering in place of robots.txt), and the sandbox cannot reach the host. Nothing routes around robots.txt. Copper Mountain College holds 0 rows in course_outcomes (live read, 06:25Z). Next: read the host's robots.txt from a runner and name the rule; if the report path /DynamicReports/ is allowed while the dashboard is not, the read needs the course ids from another public list (the Connect session's notes name one: /workspace/connect-notes/20261215-connect-stuck-lines.md, on a disk a cloud session cannot read). The collection-path registry and the parked export-wait list keep Copper Mountain as blocked until then.",
    "examples": "index_49991616678.json: search status null, loads 0, error 'the page made no NewSearch request'; census 49204036771 row: cor_access refused, status null; record courses with no outline: ACCT 001, ANTH 001, ART 001A",
    "found_on": "2026-12-17",
-   "recheck_on": "2026-12-19",
+   "recheck_on": "2027-01-01",
    "owner": "Sam",
    "leaves_when": "A runner read names the robots rule and either the public report is read under it and loaded with a receipt, or Sam rules on the host.",
    "frees": {
@@ -5465,7 +5465,7 @@
    ],
    "pillar": "Collect",
    "from": "S828 (SkyWrybill), the 06:12Z firing, 2026-12-17 (docs/session_829_handoff.md)",
-   "recheck_note": "S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded."
+   "recheck_note": "S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded. S882n, 2026-12-31 (the 08:12Z firing): cmccd.curriqunet.com is outside this session's network (the proxy refused the request for robots.txt), and the outline queue still skips the college (the census recorded refused). The read of robots.txt from a runner, which names the rule, was not sent this firing: outcome not recorded. Copper Mountain's outline rows were not counted live this firing."
   },
   {
    "area": "courses",
@@ -5661,14 +5661,15 @@
     "no_code_match at confidence 30: AET 005 Fundamentals of Electronics (DC), AET10 Surveying, AET23 Advanced Irrigation Design",
     "ESL150, GEOG059 and WT 049: the outline prints no SLOs and no objectives"
    ],
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-07",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 28,
     "what": "courses"
    },
    "from": "S851, the 07:12Z firing of 2026-12-21",
-   "leaves_when": "The 28 no-SLO outlines are opened and each is a reader item or a recorded 'prints none', the 28 read courses with no row are named, and the no_code_match courses are counted against the college's Active-program courses."
+   "leaves_when": "The 28 no-SLO outlines are opened and each is a reader item or a recorded 'prints none', the 28 read courses with no row are named, and the no_code_match courses are counted against the college's Active-program courses.",
+   "recheck_note": "S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Coalinga holds SLOs on 260 of 271 Active-program courses, 11 left; no reread is offered. The 28 outlines with no SLO were not opened and the 28 read courses with no row were not named this firing: outcome not recorded."
   },
   {
    "area": "courses",
@@ -5901,7 +5902,7 @@
     "AP C 714 BASIC COMMERCIAL FRAMING (2 Active programs): the list holds no C subject",
     "NURS 117-MS Introduction to Nursing Concepts: the list's Active row is NURS 117"
    ],
-   "recheck_on": "2026-12-30",
+   "recheck_on": "2027-01-07",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 172,
@@ -5912,7 +5913,8 @@
     "Name a contact",
     "No source"
    ],
-   "leaves_when": "An index read that keeps the newest Historical row for these 172 codes names each as an outline to read, a course under a newer code, or a course the college's list does not hold."
+   "leaves_when": "An index read that keeps the newest Historical row for these 172 codes names each as an outline to read, a course under a newer code, or a course the college's list does not hold.",
+   "recheck_note": "S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Palomar holds SLOs on 921 of 1,093 Active-program courses, 172 left, unchanged. Index 51263994726 of December 23 holds an outline for 1,121 record courses and a new-only reread asks for 3. The index read that keeps the newest Historical row is not built."
   },
   {
    "area": "courses",
@@ -5930,7 +5932,7 @@
     "PHYSICS A185: HTTP 404; the college's subject is PHYS",
     "WELD A100: HTTP 404 at both addresses"
    ],
-   "recheck_on": "2026-12-30",
+   "recheck_on": "2027-01-02",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 36,
@@ -5941,7 +5943,7 @@
     "No source"
    ],
    "leaves_when": "The queue offers Orange Coast no reread of a code that answered 404 at every address in its newest read, and each of the 36 is named as a records spelling joined to the college's code or a course the catalog no longer prints.",
-   "recheck_note": "S880, 2026-12-29: the reread was sent again (read 52531386556): 61 asked, 4 print SLOs (COUN A107, COUN A107H, ETHS A105, GNDR A105), 54 answered HTTP 404, and ENGL A270, MUS A285 and PSCI A190 print objectives and no SLOs, as in December (page read 52542965610). By the state's file 13 of the 404s are courses of active programs the catalog holds no page for, and 23 are other spellings of courses on file. The build this row asks for is still owed: the queue offered the same codes again."
+   "recheck_note": "S880, 2026-12-29: the reread was sent again (read 52531386556): 61 asked, 4 print SLOs (COUN A107, COUN A107H, ETHS A105, GNDR A105), 54 answered HTTP 404, and ENGL A270, MUS A285 and PSCI A190 print objectives and no SLOs, as in December (page read 52542965610). By the state's file 13 of the 404s are courses of active programs the catalog holds no page for, and 23 are other spellings of courses on file. The build this row asks for is still owed: the queue offered the same codes again. S882n, 2026-12-31 (the 08:12Z firing): the build this row asks for is #5947 (a new-only reread leaves out a page whose newest read, by the parser as it stands and within 30 days, answered 404 or printed nothing). COBIx read it with no blockers on 197c52cc55; its test check failed there for want of a CI step for the new test, which head 8314a07222 adds, so it waits on COBIx's read of that head. On main's queue (live count 07:42Z) Orange Coast holds SLOs on 1,465 of 1,489, 24 left, and is still offered a reread of 56; with #5947 it is offered none. The records spellings (ARTHC 1100 to ARTH C1100) are not joined in the course key yet."
   },
   {
    "area": "courses",
@@ -5959,7 +5961,7 @@
     "PEAC AQA1: live as AQA 1 Aqua Aerobics (read 44472580748)",
     "PEAC TEN1: live as TEN 1 Introduction to Tennis (read 44472580748)"
    ],
-   "recheck_on": "2026-12-30",
+   "recheck_on": "2027-01-07",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 16,
@@ -5969,7 +5971,7 @@
     "No source"
    ],
    "leaves_when": "The index keeps Chabot's lettered numbers under their subject, with a test on these codes and a second reader, and the 16 courses' live rows carry the full code through a reread or a guarded update whose receipt holds the before-values.",
-   "recheck_note": "S866n 13:12Z, 2026-12-23: #5344 is live. It merged at 12:50Z on COBIx's read of its head; supabase-migrate run 51336476676 applied the guarded update (68 updated; backup table course_outcomes_backup_m20261223125233 holds 68). Live SELECT 13:13Z: all 68 ids sit under an ATHL, DANC or PEAC lettered code (34 codes) and 0 under a cut code. The plan file kb/course_outcomes/chabot/code_rekey_plan_s866n.json keeps a later load and a new-only reread on the full code (FT 1 only for outline 7150). Left on this row: the outline index's own fix (a lettered number stays under its subject), with a second reader. It waits for a row a runner's preparation run prints, since no filed index or read keeps the host's subject and number fields and the sandbox cannot reach chabot.curriqunet.com (the session's network settings refuse the host). It matters only for a lettered course the records add later."
+   "recheck_note": "S866n 13:12Z, 2026-12-23: #5344 is live. It merged at 12:50Z on COBIx's read of its head; supabase-migrate run 51336476676 applied the guarded update (68 updated; backup table course_outcomes_backup_m20261223125233 holds 68). Live SELECT 13:13Z: all 68 ids sit under an ATHL, DANC or PEAC lettered code (34 codes) and 0 under a cut code. The plan file kb/course_outcomes/chabot/code_rekey_plan_s866n.json keeps a later load and a new-only reread on the full code (FT 1 only for outline 7150). Left on this row: the outline index's own fix (a lettered number stays under its subject), with a second reader. It waits for a row a runner's preparation run prints, since no filed index or read keeps the host's subject and number fields and the sandbox cannot reach chabot.curriqunet.com (the session's network settings refuse the host). It matters only for a lettered course the records add later. S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Chabot holds SLOs on 871 of 878 Active-program courses, 7 left; a new-only reread asks for 1 course. Whether the index keeps the lettered numbers under their subject with a test of its own: not read this firing, outcome not recorded."
   },
   {
    "area": "programs",
