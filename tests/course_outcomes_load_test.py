@@ -194,6 +194,21 @@ def _():
     rows, _ = load.rows_from([SD_TRIAL], "sdccd")
     geog = {r["college"] for r in rows if r["kind"] == "objective" and r["course_code"] == "GEOG 101"}
     assert geog >= {"San Diego City College", "San Diego Miramar College"}, geog
+    # A college whose own records name the course takes the objectives too, flagged, where the outline prints no SLO for
+    # it: HUMA 101, LIBS 101 and MUSI 100 list City under Colleges and print Mesa's and Miramar's SLOs alone (S881).
+    trial = {r["code"]: r for r in json.load(open(SD_TRIAL))["rows"]}
+    ours = lambda kind, sister: {(r["college"], r["course_code"]) for r in rows if r["kind"] == kind
+                                 and (load.SISTER_LISTED in (r.get("flags") or [])) is sister}
+    city = {("San Diego City College", c) for c in ("HUMA 101", "LIBS 101", "MUSI 100")}
+    assert ours("objective", True) == city, ours("objective", True)
+    assert not ours("slo", True) and not city & ours("slo", False), "a sister college's SLOs never stand in for City's"
+    assert all(r["confidence"] == load.SISTER_CONFIDENCE and r["outcomes"] == trial[r["course_code"]]["objectives"]
+               for r in rows if load.SISTER_LISTED in (r.get("flags") or []))
+    assert {c for c, code in ours("objective", False) if code == "ARCH 100"} == {"San Diego Mesa College"}, \
+        "no other college's records name ARCH 100"
+    row = lambda *groups: {"named_by": ["san_diego_city", "san_diego_mesa"], "groups": [{"group": g} for g in groups]}
+    assert load.group_sisters("sdccd", row("Mesa"), {}) == ["San Diego City College"]
+    assert load.group_sisters("sdccd", row("Continuing Education"), {}) == [] == load.group_sisters("rccd", row("Mesa"), {})
     # A read filed before the reader took objectives loads exactly as before.
     old = json.load(open(TRIAL))
     for r in old["rows"]:
