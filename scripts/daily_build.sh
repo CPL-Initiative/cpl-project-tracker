@@ -794,6 +794,12 @@ step "Rebuild the Adult Ed page's college noncredit block" <<'STEP'
 python3 kb/_build_adult_ed_noncredit_exam.py || echo "::warning title=Adult Ed noncredit not rebuilt::kb/_build_adult_ed_noncredit_exam.py failed; the page reads the previous block and JS tests' freshness check reads it stale. Check the step log."
 STEP
 
+# CPL Pathways' class list (Sam, 2026-12-30): every adult school's and noncredit program's classes by the credential each
+# leads to. After the adoption page's data and the noncredit block, which it reads; the CER procedures run builds it too.
+step "Build CPL Pathways' class list" <<'STEP'
+node scripts/build_pathways_classes.js || echo "::warning title=Class list not rebuilt::scripts/build_pathways_classes.js failed; CPL Pathways reads the previous list until the next run. Check the step log."
+STEP
+
 # This week in the colleges, for COBI's new front end (docs/plans/cobi_front_end_live_build.md): each college's students served, units applied
 # and units transcribed, read from the page this run built, one reading a day, nine kept. kb/status/front_week.json
 # holds what rose since the nearest kept day at least seven days back; kb/status/front_week_days.json holds the readings.

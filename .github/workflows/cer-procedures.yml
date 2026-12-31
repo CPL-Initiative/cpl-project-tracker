@@ -185,6 +185,13 @@ jobs:
       - name: Build the Adult Ed page's college noncredit block
         run: python3 kb/_build_adult_ed_noncredit_exam.py || echo "::warning title=Adult Ed noncredit not rebuilt::kb/_build_adult_ed_noncredit_exam.py failed; the page reads the previous block until the next run."
 
+      # CPL Pathways' class list (Sam, 2026-12-30, one pathway, five views): every adult school's and noncredit program's classes by
+      # the credential each leads to, for a pathway's Before college stop and each school's own page. Built from the caep_core.json
+      # the two steps above wrote and the adoption page's committed data, no secret, no table write; Node is on the runner and
+      # the script loads no package. Committed with caep_core.json below, so the two always agree.
+      - name: Build CPL Pathways' class list
+        run: node scripts/build_pathways_classes.js || echo "::warning title=Class list not rebuilt::scripts/build_pathways_classes.js failed; CPL Pathways reads the previous list until the next run."
+
       # Another look (Sam, 2026-10-31) leaves a title this run holds to Review, so it rebuilds after it.
       - name: Build the Exhibits tab's Another look
         run: python3 kb/_sweep_exhibit_titles.py --quiet || echo "::warning title=Another look not rebuilt::kb/_sweep_exhibit_titles.py failed; the Exhibits tab reads the previous file until the next run."
@@ -224,6 +231,7 @@ jobs:
           if [ "${{ steps.sbs.outcome }}" = "success" ]; then
             git add kb/exhibits_review.json kb/exhibits_review_courses.json kb/exhibits_adoption.json kb/exhibits_review_subjects.json 2>/dev/null || true
             git add library/adult-ed-cpl-starting-points/caep_core.json 2>/dev/null || true
+            git add library/adult-ed-cpl-starting-points/classes_by_credential.json 2>/dev/null || true
             git add kb/exhibit_side_by_side.json kb/side_by_side.json 2>/dev/null || true
           else
             echo "::error title=Side by side not rebuilt::kb/_build_side_by_side.py failed, so this run keeps the Exhibits review queue out of its commit."
