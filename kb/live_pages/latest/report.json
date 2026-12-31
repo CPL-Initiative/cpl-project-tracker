@@ -1,8 +1,8 @@
 {
- "read_at": "2026-12-31T12:22Z",
+ "read_at": "2026-12-31T12:25Z",
  "site": "https://cpl-initiative.github.io/cpl-project-tracker/",
- "pages": 3,
- "failing": 2,
+ "pages": 2,
+ "failing": 1,
  "rows": [
   {
    "name": "Outcomes of round 7: American River College 04536",
@@ -10,6 +10,7 @@
    "width": 1440,
    "ok": false,
    "settled": true,
+   "note": "locator.click: Timeout 8000ms exceeded. Call log: - waiting for getByRole('button', { name: 'Program learning outcomes' }).filter({ visible: true }).first()",
    "missing": [
     "demonstrate safe working practices"
    ],
@@ -17,45 +18,26 @@
    "sideways": 0,
    "words": "CPL Pathways American River College Carpenter Apprenticeship View as Student College Carpenter Apprenticeship American River College, 5 certificates that lead into an associate degree. Ask Sierra Hide Ask Certificates of achievement 5 certificates 10 to 37 units each Credit counts in each of them Associate degree A.A. Carpenter Apprenticeship, 37 units in the major All 17 major courses earn credit Career Carpenters and 4 more careers Associate degree in Carpenter Apprenticeship 37 units in the major. Credit for prior learning can earn all 17 courses. Certifications Carpenters Apprenticeship, Carpenter Journeyperson Carpenters Apprenticeship, Carpenter Carpenters Apprenticeship, Shingler Journeyperson Adopt Carpenters Apprenticeship, Tilt-Up Exterior Finish Details Commercial Roof Framing See all 19 A minimum of 21 units from the following CARPT 101 CVC 1.5 units Introduction to Apprenticeship II CPL Carpenters Apprenticeship, Carpenter Journeyperson Carpenters Apprenticeship, Carpenter and 5 more CARPT 106 CVC 1.5 units Introduction to Apprenticeship CPL Carpenters Apprenticeship, Carpenter Journeyperson Carpenters Apprenticeship, Carpenter and 6 more CARPT 107 CVC 1.5 units Riggin",
    "picture": "01.jpg",
-   "ms": 6275,
+   "ms": 14300,
    "errors": [],
    "stopped": [],
    "tries": 2
   },
   {
-   "name": "Round 24: Modesto Junior College 06692",
-   "at": "#cpl-pathways/college/Modesto Junior College/record/06692",
+   "name": "The statewide objectives on a course: Citrus College ECON C2002H",
+   "at": "#cpl-pathways/college/Citrus College/record/45031",
    "width": 1440,
    "ok": true,
    "settled": true,
    "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways Modesto Junior College Communication Studies View as Student College Communication Studies Modesto Junior College, a certificate that carries into associate degrees. Ask Sierra Hide Ask Certificate of achievement 12 units 7 courses Up to 6 units of credit Associate degrees A.A. and A.A.-T Communication Studies, 21 units in the major Every certificate course carries in Associate degree in Communication Studies In this pathway Communication Studies, A.A. Communication Studies, A.A.-T Credit for prior learning can earn up to 6 of its 21 units in the major. Required courses, choose 3 units COMMC1000 CVC 3 units Introduction to Public Speaking CPL COMM102 CVC 3 units Introduction to Human Communication CPL Required courses, choose 3 units COMM104 CVC 3 units Argumentation COMM107 CVC 3 units Critical Thinking Through Debate Elective courses - complete 15 units COMM103 3 units Interpersonal Communication CPL COMM105 3 units Intercollegiate Speech and Debate COMM106 3 units Group & Organizational Communication Adopt COMM120 3 units Oral Interpretation Adopt COMM123 3 units Storytelling COMM130 3 units Intercultural Communication COMM132 3 units Introduction to Mass Communicat",
+   "words": "CPL Pathways Citrus College Cal-GETC ECON C2002H View as Student College Cal-GETC Citrus College, a certificate of achievement. Ask Sierra Hide Ask Certificate of achievement 35 to 44 units 237 courses to choose from Certificate of achievement 35 to 44 units. No course here earns credit yet. Certifications Adopt POST Basic Academy Basic Correctional Officer Academy Department of Veterans Affairs Police Officer DLPT, Spanish Introduction to Chemistry Spanish for Heritage Speakers 1 See all 10 Area 1: English Communication, 1A: English Composition, choose 1 course, 3 units ENGL C1000 CVC 4 units Academic Reading and Writing Adopt ENGL C1000E CVC 5 units Academic Reading and Writing ENGL C1000H CVC 4 units Academic Reading and Writing - Honors Adopt ENGL C1002 CVC 3 units Introduction to Literature Adopt Area 1: English Communication, 1B: Critical Thinking and Composition, choose 1 course, 3 units ENGL C1001 CVC 4 units Critical Thinking and Writing ENGL C1001H CVC 4 units Critical Thinking and Writing - Honors ENGL C1003 CVC 4 units Critical Thinking and Writing through Literature ENGL C1003H 4 units Critical Thinking and Writing through Literature - Honors Area 1: English Communicat",
    "picture": "02.jpg",
-   "ms": 10142,
+   "ms": 10838,
    "errors": [],
    "stopped": [],
    "tries": 1
-  },
-  {
-   "name": "The statewide objectives on a course: Citrus College BIOL C1000",
-   "at": "#cpl-pathways/college/Citrus College/record/45031",
-   "width": 1440,
-   "ok": false,
-   "settled": true,
-   "note": "locator.click: Timeout 8000ms exceeded. Call log: - waiting for getByRole('button', { name: 'BIOL C1000' }).filter({ visible: true }).first()",
-   "missing": [
-    "Apply\\ the\\ scientific\\ method,\\ including\\ recognizi"
-   ],
-   "found": [],
-   "sideways": 0,
-   "words": "CPL Pathways Citrus College Cal-GETC View as Student College Cal-GETC Citrus College, a certificate of achievement. Ask Sierra Hide Ask Certificate of achievement 35 to 44 units 237 courses to choose from Certificate of achievement 35 to 44 units. No course here earns credit yet. Certifications Adopt POST Basic Academy Basic Correctional Officer Academy Department of Veterans Affairs Police Officer DLPT, Spanish Introduction to Chemistry Spanish for Heritage Speakers 1 See all 10 Area 1: English Communication, 1A: English Composition, choose 1 course, 3 units ENGL C1000 CVC 4 units Academic Reading and Writing Adopt ENGL C1000E CVC 5 units Academic Reading and Writing ENGL C1000H CVC 4 units Academic Reading and Writing - Honors Adopt ENGL C1002 CVC 3 units Introduction to Literature Adopt Area 1: English Communication, 1B: Critical Thinking and Composition, choose 1 course, 3 units ENGL C1001 CVC 4 units Critical Thinking and Writing ENGL C1001H CVC 4 units Critical Thinking and Writing - Honors ENGL C1003 CVC 4 units Critical Thinking and Writing through Literature ENGL C1003H 4 units Critical Thinking and Writing through Literature - Honors Area 1: English Communication, 1C: Ora",
-   "picture": "03.jpg",
-   "ms": 14207,
-   "errors": [],
-   "stopped": [],
-   "tries": 2
   }
  ]
 }
