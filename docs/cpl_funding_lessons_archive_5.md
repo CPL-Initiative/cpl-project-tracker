@@ -1,7 +1,7 @@
 ---
 title: "CPL Implementation Funding tab — archived lessons, part 5 (2026-10-20 to 2026-10-24)"
 date: 2026-11-25
-updated: 2026-12-27
+updated: 2026-12-31
 tags: [lessons, archive, funding, implementation-funding, dashboard-tab]
 related:
   - "[[cpl_funding_lessons]]"
@@ -222,3 +222,13 @@ says 116 and 2, and a Priority 3 strategy still ends in *studentsr*.
 ## Moved from the lane (S880, 2026-12-27), verbatim
 
 **SHIPPED (#5030 merged 2026-12-17, S835), approved for prod by Sam after Malone's review.** Sam: *"I want to be very careful about changes to this page because the colleges are actively using it daily."* **DECIDED (Sam's words in `cpl_memory`, slugs `r-funding-*-sam-2026-12-17`):** the noncredit course attestation count card loses its four squares (`simple_view.js`); the college name is plain text in the regular font with the row toggle and opens no bottom bar, while the details row's CPL landing page link still opens the page in a new tab; *Why are my qualified funds $0?* sits beside How to maximize funding on each $0 priority row, only for an institution whose Funds Qualified So Far reads $0 in all (the mock's audit: 17 of 118, exactly those 17); its panel (`whyHtml` in `funding-model/maximize_bar.js`) defines applied credit as CPL added to a student's CPL Plan in MAP, not yet transcribed, and its Priority 1 steps are: act on each CR marked Needs Action, if the college has not yet set up default credit for basic military training, and if it has not yet, consider articulating the CRs its students hold most often, all sources, as MAP Student Intake lists them; noncredit rows gain How to maximize funding; the NC Priority 2 row's link reads *Explanation of NC Priority 2*. **DECIDED (S833):** the steps stay general, since tailoring them per college would publish each college's default-credit set-up. **Closed (S836n, 2026-12-18):** COBIx's two follow-up tests. #5044 (merged 2026-12-18) pins the institution-level $0 gate as W6 in `tests/funding_maximize_bar.test.js`; the older-attestation branch left the page under Sam's *"use just card 2 for all instances"* (COBIx on #5030, 21:02Z Dec 17), so it has nothing to test. The day-filed question is answered: NC Priority 2 counts an attestation the day it is filed (Sam, 2026-12-17).
+
+## Moved from the lane (S881, fifth checkpoint), verbatim
+
+✅ **Sam's phone asks of 2026-10-29 (S518, #2558):** lessons, *Moved from the lane (S530)*.
+
+✅ **The My College view and the one public page (Sam, 2026-10-15):** lessons, *Moved from the lane (S491)*.
+
+✅ **The attestation form in Sam's words (#2476):** lessons, *Moved from the lane (S494)*; `NC_LEAD_TYPES` matches `cna_lead_chk`.
+
+✅ **How NC-2 is counted (Sam, Open Asks Sheet 125 card 1, 2026-10-24: *name-then-attest*):** lessons, *Moved from the lane (S503)*.

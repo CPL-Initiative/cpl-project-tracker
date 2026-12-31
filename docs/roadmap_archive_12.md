@@ -807,3 +807,7 @@ Four lines of the lane, as they stood on December 30, 2026:
 ## Moved from INDEX.md, *Update history* (S881, fourth checkpoint)
 
 - **2026-12-29 (Sky 880, a fifteenth checkpoint, full, that saves):** a program page says what a credential earns; the Credential Catalog, the front page and the sign-in boxes in fewer words; 61 more catalog records; El Camino's 81 rows put right. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
+
+## Moved from INDEX.md, *Update history* (S881, fifth checkpoint)
+
+- **2026-12-29 (Sky 880, a sixteenth checkpoint, full, that saves):** College Collections and CPL Pathways in fewer words; letters a page broke made whole in 83 outcome lists; 59 records that look like another program's page found and in hand. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
