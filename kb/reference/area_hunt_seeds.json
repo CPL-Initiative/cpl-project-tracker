@@ -7377,7 +7377,9 @@
     "what": "nightly job that gives a new common course the state's objectives"
    },
    "leaves_when": "select jobname, schedule from cron.job where jobname = 'statewide-objectives-nightly' returns the schedule 37 3 * * *, and that live read stands on the receipt under applied.schedule.",
-   "actions": [],
+   "actions": [
+    "Approve the nightly job"
+   ],
    "from": "S881, 2026-12-31 (COBIx's review of the live counts)"
   }
  ],
