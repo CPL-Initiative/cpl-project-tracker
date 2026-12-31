@@ -72,7 +72,7 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | The course outline of record's MQ discipline | Assessed | Subjects (the CSR and the MQ view), Courses | Keep the field in the SLO pass's reader and file it per course |
 | LACCD's class schedule search (PeopleSoft guest), each subject code beside its printed title at the nine LACCD colleges | Found (Sam, 2026-11-26) | Subjects (local subject titles), Courses | Read each college's subject list from the guest search on the runners; file the titles through `kb/_file_found_subject_titles.py` with the page as the finding |
 | MAP College Contacts report: IT Contact, Lead Manager, Primary Contact Phone, the VRC official from the MAP cohort application (each with its email) | Found (Sam's screenshot, 2026-11-24); the sync reads the report's other 22 fields | Student-contact routing, the CSM Workspace | Add the fields to `CONTACTS_FIELD_MAP` in `map/sync_map_users.py` after a value-signature probe confirms each exact API name (MAP rejects the whole report on an unknown column), with columns on `map_college_contacts`; the Noncredit CPL Lead field follows when ITPI adds it (Sam is asking Pedro) |
-| The Chancellor's Office's CCN templates, the official description of each common course number | Connected, by hand (2026-12-27) | Courses | Read a new number's template when COCI lists it: `python3 kb/_read_ccn_templates.py DIR --fetch` |
+| The Chancellor's Office's CCN templates, the official description and objectives of each common course number | Connected, by hand (2026-12-27; objectives 2026-12-31) | Courses | Read a new number's template when COCI lists it: `python3 kb/_read_ccn_templates.py DIR --fetch` |
 | The MAP website's CPL Success Stories page | Connected, by hand (S822) | My CPL Stories | Kristen loads new stories in the manager first, so the page becomes a check, not a source |
 | The Ventura district's public course search | Connected, its three colleges read whole (S880, #5603) | Courses (outcomes, objectives) | Its three colleges are live |
 | Rio Hondo's program outcomes, section 11 of its catalog | Read once (S880) | Programs (outcomes) | Read it again with the 2027-28 catalog, for the records it leaves empty |
@@ -386,7 +386,8 @@ Chancellor's Office, on its course outline of record page
 What it holds: one PDF per common course number, whose identical elements were *"established by the discipline faculty and
 the Academic Senate"* (the page's words): title, description, topics and objectives. The page listed 66 that day, all 58
 numbers COCI lists and 8 more. Plug-in: the official description of every CCN course, where the pages had shown one college's
-text. The topics and objectives are not read yet. Connection: none needed; `kb/_read_ccn_templates.py` reads the page by hand,
+text. Its objectives, read by Sky 881 (2026-12-31), fill in where a college has filed none for a common course, labeled as
+the statewide course outline's (`kb/_statewide_objectives.py`). The topics are not read yet. Connection: none needed; `kb/_read_ccn_templates.py` reads the page by hand,
 and `--check` compares the file with the PDFs.
 
 ### Rio Hondo's program outcomes, section 11 of its catalog
