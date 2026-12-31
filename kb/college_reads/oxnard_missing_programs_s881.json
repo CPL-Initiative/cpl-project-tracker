@@ -1,0 +1,98 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Oxnard College's 2 active programs with no catalog record (live list 2026-12-30 03:32 UTC): 07084 Dental Hygiene A.S. and 42311 Emergency Medical Technician, noncredit. The 2026-2027 catalog is a CourseLeaf site the district's three colleges share; only its Oxnard pages are read. This read prints the table of programs, the dental hygiene, emergency medical and noncredit departments with the awards they list, the two pages nearest to these programs, and the addendum. One department whose transfer degree's record holds no outcomes (38036) answers whether the catalog prints any. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Oxnard College",
+ "outside_hosts": {
+  "vcccd.edu": "Oxnard College's own 2026-2027 catalog (catalog.vcccd.edu/oxnard), served on its district's catalog host"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/",
+   "why": "the table of programs, by name and by department",
+   "capture_view": true,
+   "links": "/oxnard/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/dental-hygiene/",
+   "why": "07084 Dental Hygiene A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/dental-hygiene/",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/dental-hygiene/dental-hygiene-bs/",
+   "why": "07084: the bachelor's degree (45433), whether it names the associate degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/emergency-medical-technology/",
+   "why": "42311 Emergency Medical Technician, noncredit: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/emergency-medical-technology/",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/emergency-medical-technology/emergency-medical-technician-coa/",
+   "why": "42311: the credit certificate of the same title (40766)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/noncredit-programs-courses/",
+   "why": "42311: the noncredit programs and courses",
+   "capture_view": true,
+   "links": "/noncredit",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/addendum/",
+   "why": "the catalog's addendum: programs added, changed or removed after the catalog",
+   "capture_view": true,
+   "links": "addend|\\.pdf",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/chicana-o-studies/",
+   "why": "Social Justice Studies: Chicana/o Studies A.A.-T (38036), whose record holds no outcomes: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/chicana",
+   "links_cap": 60,
+   "follow": "latina|aat"
+  }
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Cabrillo College's 2 active programs with no catalog record (live list 2026-12-30 03:32 UTC): 09602 General Science A.S. and 36878 Academic Writing and Research Literacy, a noncredit certificate. The 2026-2027 catalog is an eLumen site that names each program on its department's page alone. This read prints the opening page with every address of its menu, the addendum, the 20 departments these programs could stand in with the awards they list, and the page an earlier search offered for 36878. One program whose record holds no outcomes answers whether the catalog prints any. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Cabrillo College",
+ "outside_hosts": {
+  "elumenapp.com": "Cabrillo College's own 2026-2027 catalog (cabrillo.elumenapp.com), served on its catalog vendor's domain, with the vendor's API its pages call (api-prod.elumenapp.com)"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/welcome",
+   "why": "the catalog's opening page with every address of its menu",
+   "capture_view": true,
+   "links": "/catalog/",
+   "links_cap": 400,
+   "expand": true
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,addendum-and-disclaimer?tenant=cabrillo.elumenapp.com",
+   "why": "the catalog's addendum",
+   "capture_view": true,
+   "links": "addend|\\.pdf",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,computer-applications-and-business-technology?tenant=cabrillo.elumenapp.com",
+   "why": "36878 Academic Writing and Research Literacy: two of its courses are CABT courses: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,english?tenant=cabrillo.elumenapp.com",
+   "why": "36878: one of its courses is an ENGL course: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,english-as-a-second-language?tenant=cabrillo.elumenapp.com",
+   "why": "36878: noncredit English: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,learning-skills?tenant=cabrillo.elumenapp.com",
+   "why": "36878: noncredit skills: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,library-science?tenant=cabrillo.elumenapp.com",
+   "why": "36878: research skills: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,digital-management-career-preparation?tenant=cabrillo.elumenapp.com",
+   "why": "36878: noncredit skills: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,computer-and-information-systems?tenant=cabrillo.elumenapp.com",
+   "why": "36878: digital skills: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,counseling-and-guidance?tenant=cabrillo.elumenapp.com",
+   "why": "36878: noncredit skills: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,biology?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,chemistry?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,physics?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,geology?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,geography?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,astronomy?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,oceanography?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,environmental-science?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,health-science?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,engineering?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,education?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,honors?tenant=cabrillo.elumenapp.com",
+   "why": "09602 General Science A.S.: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,digital-literacy-certificate-of-competency-fall-2025?tenant=cabrillo.elumenapp.com",
+   "why": "36878: the page an earlier search offered",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,de-escalation-verbal-communication-and-self-defense-certificate-of-completion-fall-2022?tenant=cabrillo.elumenapp.com",
+   "why": "De-escalation: Verbal Communication and Self-Defense (41997), whose record holds no outcomes",
+   "capture_view": true
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Modesto Junior College's 3 active programs with no catalog record (live list 2026-12-30 03:32 UTC): 06692 Communication Studies A.A., 32773 Communication Studies certificate and 44877 Cal-GETC certificate. The 2026-2027 catalog is an eLumen site of 213 program pages. This read prints its page of programs with every address and opens each communication studies and Cal-GETC page it names, then its list by type of award, its general education page and its addendum. One program whose record holds no outcomes answers whether the catalog prints any. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Modesto Junior College",
+ "outside_hosts": {
+  "elumenapp.com": "Modesto Junior College's own 2026-2027 catalog (mjc.elumenapp.com), served on its catalog vendor's domain, with the vendor's API its pages call (api-prod.elumenapp.com)"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/programs",
+   "why": "the page of programs, every address; then each communication studies and Cal-GETC page",
+   "capture_view": true,
+   "links": "/catalog/",
+   "links_cap": 400,
+   "follow": "/program[/,](?:communication-studies|.*getc|.*general-education)"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=mjc.elumenapp.com",
+   "why": "the same list as the catalog's content call gives it",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,bytype?tenant=mjc.elumenapp.com",
+   "why": "the list of programs by type of award",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,communication-studies-mjc-spring-2026?tenant=mjc.elumenapp.com",
+   "why": "32773 Communication Studies, certificate: the page an earlier check named",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/mjc-ge",
+   "why": "44877 Cal-GETC: the general education page and the menu beside it",
+   "capture_view": true,
+   "links": "/catalog/",
+   "links_cap": 400,
+   "follow": "getc"
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,addendum?tenant=mjc.elumenapp.com",
+   "why": "the catalog's addendum",
+   "capture_view": true,
+   "links": "addend|\\.pdf",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,respiratory-care-mjc-fall-2026v2?tenant=mjc.elumenapp.com",
+   "why": "Respiratory Care A.S. (06683), whose record holds no outcomes",
+   "capture_view": true
+  }
+ ]
+}
