@@ -1,0 +1,113 @@
+{
+ "college": "Mission College",
+ "reread_run": "52887798249",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52699690566",
+ "at": "2026-12-31T02:39:16Z",
+ "posted": 1,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 1,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "18067"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 0,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Mission College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52699690566;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.A. Degree",
+   "checks": {
+    "flags": [
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "list_incomplete",
+      "words": "The page prints 0 of the 1 courses the state lists for this program, so its course list may be incomplete."
+     },
+     {
+      "code": "low_page_coverage",
+      "words": "The page names the program's title and award but prints under half of the courses the state lists for it."
+     }
+    ],
+    "listed": 1,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "equal",
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 100,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Core Requirements",
+      "rule": "choose_units",
+      "stated": {
+       "max": 18,
+       "min": 18
+      },
+      "courses": [],
+      "minimum": 18,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Identify artwork from various periods and styles, and recognize the way art can affect or reflect cultural, political and humanistic issues.",
+      "Describe western and/or non-western works of philosophical, historical, literary, aesthetic and their cultural importance"
+     ],
+     "ge_pattern": "AA/AS General Education or Cal-GETC Breadth",
+     "total_units": {
+      "max": 18,
+      "min": 18
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Liberal Arts: Arts and Humanities AA",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 18,
+   "total_min": 18,
+   "source_url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-arts-and-humanities-aa-2025fa",
+   "catalog_year": "2026-2027",
+   "extracted_run": 47296654382,
+   "program_title": "Liberal Arts: Arts & Humanities",
+   "control_number": "18067"
+  }
+ ]
+}

@@ -4,43 +4,9 @@
  "shape": "certificate",
  "title": "Honeywell Tool and Die Apprenticeship",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15821",
- "record_shape": 4,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9034,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9034,
-    "output_tokens": 1183,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1183,
-  "output_tokens_details": {
-   "thinking_tokens": 574
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.0598,
- "ms": 11852,
- "seconds": 12.2,
- "parts": null,
+ "source_url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+ "record_shape": 6,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -56,7 +22,14 @@
     "MATH104",
     "MFET105"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "COMMC1000",
+    "ENGE151",
+    "ENGLC1000",
+    "MACT140",
+    "MATH104",
+    "MFET105"
+   ],
    "none_placed": true,
    "pass": false
   },
@@ -74,6 +47,7 @@
     0.0
    ],
    "stated": null,
+   "against": null,
    "why": [
     "the record names no total"
    ]
@@ -88,8 +62,8 @@
    "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_printed": false,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
@@ -97,54 +71,65 @@
    "not_verbatim": [],
    "pass": true
   },
+  "degree": {
+   "status": "n/a"
+  },
   "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
     "max": null
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
    "outcomes": [],
    "careers": []
   },
   "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "COMMC1000",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGE 151",
-    "why": "named only as an advisory in the MFET 120 course description, under the Manufacturing Fundamentals Certificate of Performance"
-   },
-   {
-    "code": "ENGL C1000",
-    "why": "named only as an advisory in the MFET 114 course description, under the Manufacturing Fundamentals Certificate of Performance"
-   },
-   {
-    "code": "MACT 140",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 104",
-    "why": "not in the text"
-   },
-   {
-    "code": "MFET 105",
-    "why": "named only in the Manufacturing Fundamentals Certificate of Performance section, a different program"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The catalog text supplied is the section 'Manufacturing Fundamentals - Certificate of Performance: City', not the Honeywell Tool and Die Apprenticeship Certificate of Achievement. No section for the named award appears in the text, so no blocks, totals, outcomes or careers are recorded and section_heading is left empty.",
-   "The Manufacturing Fundamentals section requires MFET 101, MFET 105 and MFET 115 (9 units) plus one of MFET 120, MFET 107G + MFET 114, or MFET 107H + MFET 114 (4.0-4.5 units), with a total of 13.0-13.5 units. These requirements were not recorded because they belong to a different award.",
-   "The source URL may point to the wrong catalog page; a reviewer should locate the Honeywell Tool and Die Apprenticeship page for 2026-2027."
+   "The 2026-27 catalog does not print this program, so the record holds no course.",
+   "The catalog's list of 229 programs has no 'Honeywell Tool and Die Apprenticeship'. The nearest, 'Solar Turbines, Incorporated Apprenticeship - Certificate of Achievement: City', is 22358, holds its own record and prints 4 of the 6 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "38252422845"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52847113860",
+ "hand_filed": {
+  "batch": "reread_20261230_no_course",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+  "retrieved": "2026-12-30 13:50-13:52 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/no-course-records-s881",
+   "by": "S881, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S881, 2026-12-30"
+  },
+  "staged_sha256": "4a1b6cfb148128f9f6e7583d80c627747249c3642efaddd2a0d2d6d2dff06baf",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
+ }
 }

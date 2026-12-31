@@ -56,12 +56,13 @@ a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
 .ev-sub > p { font-size: 1.1rem; }
 .ev-acts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
 .ev-acts a { font-weight: 700; }
+#ev-letter-box { padding-block: 24px; border-bottom: 1px solid var(--line); }
 #ev-body { padding-block: 28px 44px; }
 .foot { background: var(--foot-bg); color: var(--foot-fg); }
 .foot-in { padding-block: 22px 26px; font-size: .9rem; }
 /* In the Catalog's bar, which has its own Copy link and less room; on paper the page is whole again. */
 @media screen {
-  .in-frame :is(.cplh, .foot, .ev-acts > :not(#ev-print)) { display: none; }
+  .in-frame :is(.cplh, .foot, .ev-acts > :not(#ev-print, #ev-letter:not([hidden]))) { display: none; }
   .in-frame .ev-band { padding-block: 14px 12px; } .in-frame .ev-band h1 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); } .in-frame .title-accent { margin: 9px 0 7px; } .in-frame #ev-body { padding-block: 20px 88px; } /* the last lines clear the Ask Sierra button */
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
@@ -73,7 +74,7 @@ a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
 @media print {
   @page { size: letter; margin: .42in .5in; }
   /* html first: the header's own rules come later in the page. */
-  html :is(.cplh-end, .ev-acts, .foot, .skip-link) { display: none; }
+  html :is(.cplh-end, .ev-acts, .foot, .skip-link, #ev-letter-box) { display: none; }
   html .cplh { border: 0; } html .cplh-in { min-height: 0; padding: 0; } html .cplh-logo img { height: 28px; }
   body { background: none; } .wrap { padding-left: 0; padding-right: 0; }
   .ev-band { padding-block: 8px 4px; border: 0; background: none; } .ev-band h1 { font-size: 16pt; } .ev-sub > p { font-size: 10pt; }
@@ -191,12 +192,14 @@ a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
   <section class="ev-band cpl-band cpl-band-words wrap" aria-labelledby="ev-title">
     <h1 id="ev-title">Credit for a certification in a course</h1><div class="title-accent" aria-hidden="true"></div>
     <div class="ev-sub"><p id="ev-where"></p>
-      <p class="ev-acts"><button type="button" class="word" id="ev-print">Print</button><span><button type="button" class="word" id="ev-copy">Copy link</button> <span id="ev-copied" role="status" aria-live="polite"></span></span><a id="ev-catalog" class="word" href="../">Credential Catalog</a></p></div>
+      <p class="ev-acts"><button type="button" class="word" id="ev-print">Print</button><button type="button" class="word" id="ev-letter" aria-expanded="false" aria-controls="ev-letter-box" hidden>Draft letter</button><span><button type="button" class="word" id="ev-copy">Copy link</button> <span id="ev-copied" role="status" aria-live="polite"></span></span><a id="ev-catalog" class="word" href="../">Credential Catalog</a></p></div>
   </section>
+  <section id="ev-letter-box" class="wrap" aria-label="Letter to the college" hidden></section>
   <div id="ev-body" class="ev wrap" tabindex="-1"><p role="status">Reading the comparison…</p></div>
 </main>
 <footer class="foot"><div class="foot-in wrap"><p>Published by the California Community Colleges Chancellor's Office, Credit for Prior Learning Initiative.</p></div></footer>
 <script src="../exhibit_draft.js"></script>
+<script src="../../../cpl_letter.js"></script>
 <script src="../evidence.js"></script>
 <script>window.CPL_EVIDENCE.start();</script>
 </body>

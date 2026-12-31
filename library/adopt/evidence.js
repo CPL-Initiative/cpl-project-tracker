@@ -282,7 +282,8 @@
         c = got[0];
         return c && { exhibits: (c.m || []).map(function (e) { return { id: e[0], college: e[1] >= 0 ? d.colleges[e[1]][0] : e[2] || "" }; }), types: (c.y || []).map(function (i) { return d.types[i]; }), sector: (d.sectors || {})[c.s] || "", kind: c.k || "",
           title: c.t, issuer: c.i || "", url: c.u && c.lk !== "broken" ? c.u : "", at: at, college: d.colleges[at][0], status: got[1], statewide: c.sw || [], awards: (c.a || []).map(function (a) {
-          var codes = String(a[2] || "").split(";").map(function (s) { return s.split(":")[0].replace(/[\s.]+$/, "").trim(); }).filter(function (s, i, all) { return s && all.indexOf(s) === i; });
+          // The Catalog names a college's first courses and ends "; and 3 more", which list() joins with its own "and".
+          var codes = String(a[2] || "").replace(/; and (\d+ more)$/, "; $1").split(";").map(function (s) { return s.split(":")[0].replace(/[\s.]+$/, "").trim(); }).filter(function (s, i, all) { return s && all.indexOf(s) === i; });
           return { college: d.colleges[a[0]][0], course: list(codes), units: a[1] };
         }).sort(function (x, y) { return x.college.localeCompare(y.college); }) };
       });
@@ -317,7 +318,10 @@
         var sh = two[0], jev = two[1], pair = best ? sh.pairs.filter(function (p) { return p.id === best.id; })[0] : null;
         if (best && !pair) throw new Error("the comparison is not in its file");
         var course = pair ? sh.courses[pair.course] : { code: codeLike(q.course || "") };
-        var key = Object.keys(sk || {}).filter(function (k) { return same(k.split("|")[1], c.title) && same(k.split("|")[0], c.issuer); })[0], pub = (sk && sk[key]) || {};
+        // Its issuer's own, else the one list under its name: the NREMT's skills for EMT are filed under an adult school's course, and
+        // CPL Pathways reads them the same way (issuerSkills in cpl_pathways.js).
+        var named = Object.keys(sk || {}).filter(function (k) { return same(k.split("|")[1], c.title); });
+        var key = named.filter(function (k) { return same(k.split("|")[0], c.issuer); })[0] || (named.length === 1 ? named[0] : ""), pub = (sk && sk[key]) || {};
         return (course.code ? outline(c.college, course.code) : Promise.resolve({})).catch(none).then(function (o) {
           return build({ cert: { title: c.title, issuer: c.issuer, url: c.url || pub.u || "", description: sh ? sh.credential.description : "",
               areas: sk ? (pub.s || []).map(function (s) { return [s[0], s[2]]; }) : null,
@@ -335,6 +339,29 @@
   function copy(url, note) {
     var no = function () { note.innerHTML = 'Copy did not work. The link is <span class="ev-url">' + out(url, esc(url)) + "</span>."; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { note.textContent = "Link copied"; }, no); else no();
+  }
+
+  /* The letter that hands this page to the college (cpl_letter.js): a person copies it or opens it in their own email.
+     The CPL coordinator's address comes from the college contacts, read the first time the letter opens. */
+  function coordinator(college) {
+    return json(REST + "/map_college_contacts_pub?select=college,cpl_coordinator_email", { headers: { apikey: ANON, Authorization: "Bearer " + ANON } }).then(function (rows) {
+      var hit = rows.filter(function (r) { return same(r.college, college); })[0], mail = String((hit && hit.cpl_coordinator_email) || "").trim();
+      return { email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? mail : "" };
+    }, function () { return null; });
+  }
+  function letter(m, url, go, room) {
+    if (!go || !room || !window.CPL_LETTER) return;
+    go.hidden = false;
+    go.onclick = function () {
+      room.hidden = !room.hidden; go.setAttribute("aria-expanded", String(!room.hidden));
+      if (room.hidden || room.querySelector("textarea")) return;
+      room.innerHTML = '<p role="status">Reading the contacts…</p>';
+      coordinator(m.college).then(function (contact) {
+        room.innerHTML = "";
+        room.appendChild(window.CPL_LETTER.node({ college: m.college, code: m.code, title: m.title, credentials: [{ name: m.cert, at: m.awards.map(function (a) { return a.college; }) }],
+          evidence: { url: new URL(url, location.href).href, compared: m.compared && m.total > 0, confidence: m.overall, draft: !!(window.CPL_EXHIBIT_DRAFT && m.card) } }, contact));
+      });
+    };
   }
 
   /* A long quote folds at five lines, four on a phone; its word opens the rest. A quote that fits never shows the word. */
@@ -368,6 +395,7 @@
       var it = address({ credential: m.cert, issuer: m.issuer, college: m.college, course: m.code });
       $("ev-copy").onclick = function () { copy(it, $("ev-copied")); };
       $("ev-catalog").href = it.replace("/evidence/?", "/?");
+      letter(m, it, $("ev-letter"), $("ev-letter-box"));
       $("ev-body").innerHTML = page(m);
       if (window.CPL_EXHIBIT_DRAFT && m.card) window.CPL_EXHIBIT_DRAFT.wire($("ev-body"), window.CPL_EXHIBIT_DRAFT.draft(m));
       fold($("ev-body"));

@@ -55,6 +55,7 @@ function serve(w, opts, asked) {
     asked.push((init && init.method) || "GET", String(url));
     const name = new URL(String(url), BASE).pathname.split("/").pop();
     if (opts.no && opts.no.test(url)) return Promise.resolve({ ok: false, status: 503, json: () => Promise.reject(new Error("503")) });
+    if (/map_college_contacts_pub/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve([{ college: "Allan Hancock College", cpl_coordinator_email: " cpl@example.edu " }, { college: "Mt. San Antonio College", cpl_coordinator_email: "ask in person" }]) });
     if (/course_outcomes/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve(/Allan%20Hancock/.test(url) && /AJ%20162/.test(url) ? ROWS : []) });
     if (/\.json\.gz$/.test(name)) return Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(Buffer.from(JSON.stringify(shard(name.replace(".json.gz", ""))))) });
     const own = /\/evidence\/ratings\/([a-z0-9]+\.json)$/.exec(new URL(String(url), BASE).pathname), held = own && "library/adopt/evidence/ratings/" + own[1];
@@ -62,6 +63,7 @@ function serve(w, opts, asked) {
     return Promise.resolve(body ? { ok: true, json: () => Promise.resolve(body) } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
   };
 }
+const LETTER = read("cpl_letter.js");
 const FROM = "Object.defineProperty(document, 'currentScript', { value: { src: '" + BASE + "evidence.js' }, configurable: true });";
 const txt = (n) => (n ? n.textContent.replace(/\s+/g, " ").trim() : "");
 const q = (credential, issuer, course, college) => ({ credential, issuer, college: college || "Allan Hancock College", course: course === undefined ? "AJ 162" : course });
@@ -70,7 +72,7 @@ async function open(ask, opts) {
   const asked = [], w = new JSDOM(PAGE, { url: BASE + "evidence/" + address(ask), runScripts: "outside-only", pretendToBeVisual: true }).window;
   serve(w, opts || {}, asked);
   if (opts && opts.clip) Object.defineProperty(w.navigator, "clipboard", { value: opts.clip, configurable: true });
-  w.eval(DRAFT); w.eval(FROM + JS);
+  w.eval(DRAFT); w.eval(LETTER); w.eval(FROM + JS);
   const m = await w.CPL_EVIDENCE.start();
   return { w, d: w.document, m, asked, E: w.CPL_EVIDENCE, body: w.document.getElementById("ev-body") };
 }
@@ -175,6 +177,21 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("⭐ D two cards of one title: the link's issuer says which", said.join("|") === twin.map((c) => c.i).join("|") && said[0] !== said[1], twin[0].t + ": " + said.join(" | "));
   p = await open(q(twin[0].t, "An Issuer Neither Names", ""));
   check("⭐ D and with neither's issuer it guesses at none", !p.m && /does not hold the certification or the college this link names/.test(txt(p.body)), txt(p.body).slice(0, 120));
+
+  /* The Catalog keeps a college's first courses and ends "; and 3 more": said once here (it read "and and 3 more"). And a certification
+     whose skills stand under another issuer's name alone shows them, as its page on CPL Pathways does: the NREMT's for EMT. */
+  const cut = DATA.credentials.find((c) => (c.a || []).some((a) => /\d: [^]*; and \d+ more$/.test(a[2] || "")));
+  if (cut) {
+    p = await open(q(cut.t, cut.i, "", DATA.colleges[cut.a[0][0]][0]));
+    const row = cut.a.find((a) => /\d: [^]*; and \d+ more$/.test(a[2])), n = /; and (\d+) more$/.exec(row[2])[1], li = [...p.d.querySelectorAll(".ev-who li")].map(txt);
+    check("⭐ D a college's shortened list ends in how many more, once", li.some((t) => t.startsWith(DATA.colleges[row[0]][0] + ", ") && t.includes(" and " + n + " more, ")) && !/and and/.test(txt(p.body)), li.slice(0, 3));
+  }
+  const SK = json("library/adopt/credential_skills.json").skills, flat = (x) => String(x || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9+#]+/g, " ").trim(), under = (c) => Object.keys(SK).filter((k) => k.split("|")[1] === flat(c.t));
+  const lent = DATA.credentials.filter((c) => under(c).length === 1 && !SK[flat(c.i) + "|" + flat(c.t)]);
+  for (const c of lent.slice(0, 2)) {
+    p = await open(q(c.t, c.i, ""));
+    check("⭐ D skills filed under another issuer's name alone are shown: " + c.t, SK[under(c)[0]].s.every((x) => txt(p.body).includes(txt({ textContent: x[0] }))) && !/No skills from the issuer/.test(txt(p.body)), txt(p.body).slice(0, 300));
+  }
 
   /* E. What cannot be read */
   for (const [name, no] of [["the Catalog's join", /adopt_ai/], ["the Catalog's cards", /adopt_data/], ["the rest of the Catalog's cards", /adopt_more/], ["the comparison's own file", /shards/]]) {
@@ -315,6 +332,28 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
     check("H credit elsewhere with no exhibit on file: the draft says to search MAP first", /Search MAP first: 2 colleges credit it already/.test(E.html(E.draft(model({ awards: [{}, {}] })))) && !/Search MAP first/.test(E.html(E.draft(model({})))));
     check("H an exhibit with no college on file still shows", /MAP<\/li>/.test(E.html(E.draft(model({ card: { exhibits: [{ id: "MAP-1", college: "" }], types: [] } })))));
     check("H the page loads it before the page's own script", PAGE.indexOf("exhibit_draft.js") > 0 && PAGE.indexOf("exhibit_draft.js") < PAGE.indexOf('src="../evidence.js"'));
+  }
+
+  // ── I. The letter that hands this page to the college (cpl_letter.js). A person sends it; the page does not. ──
+  {
+    const wait = () => new Promise((r) => setTimeout(r, 30)), at = (x) => x.d.getElementById("ev-letter-box"), go = (x) => x.d.getElementById("ev-letter"), contacts = (x) => x.asked.filter((u) => /map_college_contacts_pub/.test(u)).length;
+    const first = q("CompTIA SecurityX", "CompTIA"), x = await open(first);
+    check("I the control waits for the comparison, and starts closed", /id="ev-letter"[^>]* hidden>Draft letter</.test(PAGE) && !go(x).hidden && at(x).hidden && go(x).getAttribute("aria-expanded") === "false" && contacts(x) === 0, go(x).outerHTML);
+    go(x).click(); await wait();
+    const box = at(x).querySelector("textarea"), n = x.m.overall;
+    check("⭐ I it opens on the page, to the coordinator on file", !at(x).hidden && go(x).getAttribute("aria-expanded") === "true" && txt(at(x).querySelector("dl")) === "ToCPL coordinator at Allan Hancock College, cpl@example.edu" + "SubjectCredit for CompTIA SecurityX in AJ 162", txt(at(x).querySelector("dl")));
+    check("⭐ I it gives the page's own confidence and the page's own address", !!box && n > 0 && box.value.includes("with an overall confidence of " + n + " out of 100") && box.value.includes("\n" + BASE + "evidence/" + address(first) + "\n"), box && box.value);
+    check("I and says the page drafts the exhibit where it does", box.value.includes("drafts the exhibit for the MAP platform") && !!x.m.card && /MAP/.test(txt(x.body)), txt(x.body).slice(-200));
+    box.value = "Mine"; go(x).click();
+    check("I a second press closes it", at(x).hidden && go(x).getAttribute("aria-expanded") === "false");
+    go(x).click(); await wait();
+    check("⭐ I and a third brings back the words as edited, with the contacts read once", at(x).querySelector("textarea").value === "Mine" && contacts(x) === 1 && !x.asked.some((u) => /^(POST|PATCH|PUT|DELETE)$/.test(u)));
+    const y = await open(first, { no: /map_college_contacts_pub/ });
+    go(y).click(); await wait();
+    check("I contacts that do not load are said, and the letter still opens", /The contact did not load\./.test(txt(at(y))) && !!at(y).querySelector("textarea"), txt(at(y)));
+    const z = await open(q("No such certification", ""));
+    check("⭐ I a link that names nothing offers no letter", go(z).hidden && at(z).hidden);
+    check("I it stays on screen: paper leaves it out, and the Catalog's bar keeps its control", /html :is\([^)]*#ev-letter-box\) \{ display: none; \}/.test(PAGE) && /\.ev-acts > :not\(#ev-print, #ev-letter:not\(\[hidden\]\)\)/.test(PAGE));
   }
 
   let failed = 0;

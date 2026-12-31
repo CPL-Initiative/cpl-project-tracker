@@ -331,6 +331,12 @@ block("14. the display facts render on a checked program, quoted, never recomput
   const en = withDisplay("miramar_35030");
   const ectx = M.buildProgramCoursesContext("San Diego Miramar College", rowsOf(en.src, en.d.control_number), ["entrepreneurship"],
     new Map([[en.d.control_number, en.rec]]));
+  // Sam, 2026-12-30: "I don't think we want the students viewing all the notes on what does and doesn't match up...but we
+  // do want the citrus folks to see it."
+  check("a difference is told to a visitor from a college, and left out for anyone else",
+    /Mention a difference only to a visitor who says they work at a college\./.test(mctx)
+    && /For anyone else, answer from the catalog's version and leave the difference out\./.test(mctx)
+    && !/Mention a difference when the visitor asks/.test(mctx), mctx);
   check("a second course MAP names is labeled as that, never as a catalog difference",
     ectx.includes("MAP names a second course (San Diego Miramar College's to reconcile): MAP lists AUTO 156G")
     && !/Catalog and state file differ[^\n]*MAP lists AUTO 156G/.test(ectx), ectx);

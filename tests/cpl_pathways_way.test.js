@@ -388,6 +388,24 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
     p.w.close();
   }
 
+  /* (aa) A long list to choose from (Citrus's Cal-GETC: 237 courses in 11 lists ran 28 screens on a phone). Sam, 2026-12-29:
+     "do you think you could make the choice clear and easy?"; and of the page on a computer, 2026-12-30: "Cal-getc looks
+     great!". So only a narrow page folds, and never a required course, one with credit, or one a student ticked. */
+  const run = (at, n) => Array.from({ length: n }, (_, i) => course("ZED " + (at + i), 3)), pickOne = (name, cs, rule) => ({ name, rule: rule || "choose_courses", minimum: 1, option_group: null, stated: { min: 3, max: 3 }, courses: cs });
+  const LISTS = [pickOne("Area 3: Arts", run(100, 20)), pickOne("Area 1: English", run(200, 16)), all("Core Courses", run(300, 20)), pickOne("Electives", run(400, 17), "choose_units")];
+  const facts = {}; LISTS.forEach((b) => b.courses.forEach((c) => { facts[c.code] = { title: "Course " + c.code }; }));
+  facts["ZED 115"].here = earns("Emergency Medical Technician", "77");
+  p = await V.open({ hash: at(NORCO, "50003"), records: Object.assign({}, RECORDS, { [NORCO + "|50003"]: record(NORCO, "50003", "Ironworking Fundamentals", CERT, LISTS, facts, { total: 40 }) }), ladders: WAY });
+  const cardsOf = (code) => [...p.root.querySelectorAll("ul.cplpy-cards")].filter((u) => u.querySelector('li[data-code="' + code + '"]'))[0], arts = cardsOf("ZED 100"), every = word(p, "All 20 courses"), kept = (u) => [...u.querySelectorAll("li.cplpw-rtile")].map((li) => li.getAttribute("data-code"));
+  check("⭐ (aa) a list of more than 16 courses to choose from folds on a phone, and says which list it is", !!every && arts.classList.contains("long") && every.parentNode === arts.lastElementChild && every.getAttribute("aria-label") === "All 20 courses, Area 3: Arts" && !!word(p, "All 17 courses"), every && every.getAttribute("aria-label"));
+  check("⭐ (aa) a list of 16 and a list of required courses never fold", !cardsOf("ZED 200").classList.contains("long") && !cardsOf("ZED 300").classList.contains("long") && p.root.querySelectorAll(".cplpy-every").length === 2);
+  check("(aa) every course is on the page, in the catalog's order", same(kept(arts), LISTS[0].courses.map((c) => c.code)), kept(arts));
+  const sheet = [...p.w.document.querySelectorAll("style")].map((x) => x.textContent).join(" "), narrow = (/@container cplpf \(max-width:560px\) \{([\s\S]*?)\} \}/.exec(sheet) || [])[1] || "";
+  check("⭐ (aa) only a narrow page hides a card, and never one with credit or one ticked", /\.cplpy-cards\.long > \.cplpw-rtile:nth-child\(n\+9\):not\(\.here\):not\(\.yours\) \{ display:none; \}/.test(narrow) && (sheet.match(/\.cplpy-cards\.long/g) || []).length === 2 && arts.children[15].classList.contains("here"), narrow.slice(-300));
+  check("(aa) a printed page shows every course and no word to press", /@media print \{[^@]*\.cplpy-cards\.long > \.cplpw-rtile \{ display:grid !important; \}[^@]*\.cplpy-every,/.test(sheet));
+  await click(p, every);
+  check("⭐ (aa) one press shows the rest and takes its own word away", !arts.classList.contains("long") && !word(p, "All 20 courses") && !!word(p, "All 17 courses"));
+
   let bad = 0;
   for (const [n, ok, why] of results) { if (!ok) bad++; console.log((ok ? "PASS  " : "FAIL  ") + n + (!ok && why !== undefined ? "  — " + JSON.stringify(why).slice(0, 900) : "")); }
   console.log("\n" + (results.length - bad) + "/" + results.length + " checks passed: a pathway's own page");

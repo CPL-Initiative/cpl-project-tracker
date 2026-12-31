@@ -1172,9 +1172,9 @@
  ],
  "rechecks_by_reason": {
   "college_prints_none": 181,
-  "catalog_prints_none": 83,
+  "catalog_prints_none": 85,
   "program_not_in_the_catalog": 24,
-  "only_another_programs_set_is_printed": 15,
+  "only_another_programs_set_is_printed": 14,
   "department_not_known": 4,
   "only_an_assessment_plan_prints_them": 1
  },
@@ -3547,17 +3547,6 @@
   {
    "college": "MiraCosta College",
    "slug": "miracosta",
-   "control_number": "05130",
-   "title": "Licensed Vocational Nursing",
-   "award": "A.A. Degree",
-   "reason": "only_another_programs_set_is_printed",
-   "why": "the only list the catalog prints under this title is another program's (the Certificate of Achievement, 22002)",
-   "looked": "2026-12-30",
-   "look_again": "2027-28"
-  },
-  {
-   "college": "MiraCosta College",
-   "slug": "miracosta",
    "control_number": "45045",
    "title": "California General Education Transfer Curriculum (Cal-GETC)",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
@@ -4562,6 +4551,28 @@
    "control_number": "45031",
    "title": "Cal-GETC",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "control_number": "05130",
+   "title": "Licensed Vocational Nursing",
+   "award": "A.A. Degree",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Skyline College",
+   "slug": "skyline",
+   "control_number": "45600",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
    "reason": "catalog_prints_none",
    "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
    "looked": "2026-12-30",

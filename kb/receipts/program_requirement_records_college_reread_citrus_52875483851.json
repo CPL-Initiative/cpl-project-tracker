@@ -182,5 +182,13 @@
    "program_title": "Cal-GETC",
    "control_number": "45031"
   }
- ]
+ ],
+ "live_read": {
+  "at": "2026-12-31T01:10Z (5:10 PM PT, December 30)",
+  "display_run": 52875746675,
+  "display": "written 2 of 2 planned, errors 0",
+  "45031": "Cal-GETC: 237 courses on the page, 35 to 44 units, confidence 80, from its own catalog page",
+  "11244": "Public Works Administration: 6 courses, 18 units, 9 outcomes, confidence 85, from its own catalog page",
+  "by": "S881"
+ }
 }

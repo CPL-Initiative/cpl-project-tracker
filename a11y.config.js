@@ -626,6 +626,10 @@ async function seedAsk(page, theme, at, sent) {
     at(".cpladp-send").click();
   }, !!sent);
   if (sent) await cplpwDrawn(page, ".cplpys .cplpf-card p");
+  if (sent === "letter") {   // the letter that goes with the request, beside the page (cpl_letter.js)
+    await page.evaluate(() => document.querySelector("#cpl-pathways-root .cplpys-next button").click());
+    await cplpwDrawn(page, ".cplpw-cside .cpllt textarea");
+  }
   await page.waitForTimeout(400);
 }
 
@@ -1136,7 +1140,7 @@ async function seedRecords(page, theme) {
       record: { program: { measure: "units" }, blocks: [
         { name: "Choose 6 units", rule: "choose_units", minimum: 6, courses: [
           { code: "ARTH 4", units: 3, alternatives: [], catalog_addition: true },
-          { code: "ARTH 27", units: null, alternatives: [] }] }] },
+          { code: "ARTH 27", units: null, alternatives: [] }].concat(Array.from({ length: 16 }, (_, i) => ({ code: "ARTH " + (60 + i), units: 3, alternatives: [] }))) }] },   /* past 16, so a phone folds it */
       /* S360: the COCI status chip, COCI's units and a kept unit difference (Sam's rules 1-3) */
       display: { build: "2360b83e8100", built: "2026-10-06", checks: { coverage: { listed: 23, placed: 21 }, additions: 4, arithmetic: "unequal",
         units_differ: { blocks: [25.5, 25.5], printed: [26.5, 26.5] } },
@@ -3701,6 +3705,29 @@ module.exports = {
     widths: [390, 1280],
     seed: (page) => page.waitForSelector(".ev-meter", { timeout: 20000 }),
   },
+  "public-adopt-evidence-letter": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "A request's evidence (public), its letter open",
+    widths: [390, 1280],
+    seed: async (page) => {
+      await page.waitForSelector("#ev-letter:not([hidden])", { timeout: 20000 });
+      await page.evaluate(() => document.getElementById("ev-letter").click());   // a pointer press would hide every focus ring
+      await page.waitForSelector("#ev-letter-box textarea", { timeout: 20000 });
+    },
+  },
+  "public-adopt-evidence-letter-dark": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "A request's evidence (public), its letter open, dark",
+    widths: [390, 1280],
+    seed: async (page) => {
+      await page.waitForSelector("#ev-letter:not([hidden])", { timeout: 20000 });
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+      await page.evaluate(() => document.getElementById("ev-letter").click());   // a pointer press would hide every focus ring
+      await page.waitForSelector("#ev-letter-box textarea", { timeout: 20000 });
+    },
+  },
   "public-adopt-evidence-dark": {
     file: "library/adopt/evidence/index.html",
     query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
@@ -5739,6 +5766,22 @@ module.exports = {
     routes: [{ hash: CPLPW_ASK + "/sent", name: "ask-sent-dark" }],
     widths: [390, 1440],
     seed: (page) => seedAsk(page, "dark", CPLPW_ASK, true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-letter": {
+    file: "index.html",
+    title: "CPL Pathways: Request recorded with its letter open",
+    routes: [{ hash: CPLPW_ASK_MANY + "/sent", name: "ask-letter" }],
+    widths: [390, 1440],
+    seed: (page) => seedAsk(page, "light", CPLPW_ASK_MANY, "letter"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-letter-dark": {
+    file: "index.html",
+    title: "CPL Pathways: Request recorded with its letter open, dark",
+    routes: [{ hash: CPLPW_ASK + "/sent", name: "ask-letter-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedAsk(page, "dark", CPLPW_ASK, "letter"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   // The pages a bachelor's stop opens where the degree's own record has not been read (2026-12-27).

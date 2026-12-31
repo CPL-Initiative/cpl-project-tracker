@@ -91,8 +91,14 @@ function makeDom() {
   window.fetch = function (url) {
     log.fetches.push(String(url));
     // A relative read (kb/status/commons.json, the Courses List's line and the Progress page) answers 404 here.
+    // kb/sister_outcomes.json: which college's outcomes stand in for a course with none of its own.
+    if (/^kb\/sister_outcomes\.json/.test(String(url))) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ courses: { "Rio Hondo College": {
+      "CARP-040K": { from: "American River College", alike: 92, agree: 65 } } } }) });
     if (!/^https?:/.test(String(url))) return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) });
     const qp = new URL(String(url)).searchParams;
+    if (qp.get("college") === "eq.American River College" && /CARP040K/.test(qp.get("course_code") || "")) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([
+      { course_code: "CARP 040K", heading: "Student Learning Outcomes", lead: null, outcomes: ["Rig a load."], maps_to: null, shape: "list", fingerprint: "c".repeat(32),
+        source_url: "https://example.org/outline/carp040k", source_kind: "course_outline", source_system: "curriqunet", read_run: 20, loaded_at: "2026-10-13T20:00:00Z" }]) });
     const want = (qp.get("course_code") || "").replace(/^in\.\(|\)$/g, "").split(",").map((c) => c.replace(/^"|"$/g, ""));
     if (want.indexOf("ESL-010") >= 0) return Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve(null) });
     const rows = qp.get("college") === "eq.American River College" && want.indexOf("CARPT111") >= 0 ? [
@@ -248,6 +254,16 @@ const rowByTitle = (doc, t) => visibleRows(doc).find((tr) => txt(cellOf(doc, tr,
   await sleep(20);
   check("outcomes: re-opening reads them from memory", outReads().length === 1, outReads().join(" | "));
   reopen();
+  // A course with none of its own shows those of the college in its district that teaches the same course (Sam, 2026-12-29).
+  const rig = () => cellOf(doc, rowByTitle(doc, "Rigging"), "Title").querySelector("button").click();
+  rig();
+  await sleep(40);
+  const sis = Array.from(doc.querySelectorAll(".cplcoci-outs")).map(txt).filter((t) => /Rig a load/.test(t))[0] || "";
+  check("outcomes: with none of its own, a course names the college whose outcomes it shows, before it prints them",
+    /^None read from Rio Hondo College yet\. American River College, in the same district, teaches this course with a description 92% the same\./.test(sis)
+    && sis.indexOf("Rig a load") > 0, sis);
+  check("outcomes: and says how often the two agree", /their outcomes agree 65 times in 100\./.test(sis), sis);
+  rig();
 
   // ── 7. a spreadsheet of the filtered set ──
   typeIn(window, doc.getElementById(P + "cf-" + colOf(doc, "Local subject")), "ENGL");
