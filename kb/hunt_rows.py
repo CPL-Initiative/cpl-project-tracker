@@ -186,6 +186,14 @@ def _need(row, d):
     ex = row.get("examples")
     if ex is not None and not (isinstance(ex, list) and len(ex) <= 3 and all(isinstance(x, str) for x in ex)):
         raise SystemExit("the row's examples are a list of up to three strings (one string is not a list)")
+    # The rest of what that test asks of every row: a row with no quick action passed here and turned main red (#5958, S881).
+    if not row.get("source"):
+        raise SystemExit("the row needs source")
+    if not isinstance((row.get("frees") or {}).get("n"), (int, float)) or isinstance(row["frees"]["n"], bool):
+        raise SystemExit("the row needs frees, with its number n and what it counts")
+    act = row.get("actions")
+    if not (isinstance(act, list) and act and all(isinstance(x, str) and x.strip() for x in act)):
+        raise SystemExit("the row needs actions: a list of one quick action or more")
     if row["id"] in _by_id(d):
         raise SystemExit("%s is already a row. A row on the list is not rewritten: give the later state its own id, "
                          "with --replaces %s if it takes this one's place." % (row["id"], row["id"]))

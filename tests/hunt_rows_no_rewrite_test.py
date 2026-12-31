@@ -66,7 +66,8 @@ else:
 def row(i, **kw):
     r = {"id": "hunt-x-%d" % i, "key": "hunt-x-%d" % i, "area": "programs", "reason": "the page refused the read",
          "owner": "Programs", "recheck_on": "2026-12-20", "found_on": "2026-12-10", "recheck_note": "first look",
-         "leaves_when": "each preview is read and its programs are loaded", "frees": {"n": 1, "what": "programs"}}
+         "leaves_when": "each preview is read and its programs are loaded", "frees": {"n": 1, "what": "programs"},
+         "source": "s", "actions": ["No source"]}
     r.update(kw)
     return r
 
@@ -260,11 +261,19 @@ def _refused(row):
 
 
 _ROW = {"id": "hunt-x", "area": "programs", "reason": "r", "owner": "The CPL queue (nightly)",
-        "recheck_on": "2026-12-18", "found_on": "2026-12-17", "leaves_when": "w"}
+        "recheck_on": "2026-12-18", "found_on": "2026-12-17", "leaves_when": "w",
+        "source": "s", "frees": {"n": 1, "what": "programs"}, "actions": ["No source"]}
 check("add refuses examples given as one string", _refused(dict(_ROW, examples="a; b; c")))
 check("add refuses four examples", _refused(dict(_ROW, examples=["a", "b", "c", "d"])))
 check("add takes a list of up to three examples, or none",
       not _refused(dict(_ROW, examples=["a", "b", "c"])) and not _refused(_ROW))
+# The rest of what tests/commons_hunts.test.js asks of every row: #5958's row had no quick action, and main went red (S881).
+check("add refuses a row with no quick action, or one given as a string",
+      _refused(dict(_ROW, actions=[])) and _refused({k: v for k, v in _ROW.items() if k != "actions"})
+      and _refused(dict(_ROW, actions="No source")) and _refused(dict(_ROW, actions=[" "])))
+check("add refuses a row with no source, or with no number of what it frees",
+      _refused(dict(_ROW, source="")) and _refused(dict(_ROW, frees={"what": "programs"})) and _refused(dict(_ROW, frees=None))
+      and not _refused(dict(_ROW, frees={"n": 0, "what": "programs"})))
 
 if FAILS:
     print("%d of %d FAILED" % (len(FAILS), N[0]))

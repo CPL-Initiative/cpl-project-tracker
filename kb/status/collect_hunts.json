@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 336,
+    "rows": 338,
     "frees": 21611,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 20,
       "courses": 21611,
       "credentials": 847,
-      "other": 5003,
+      "other": 5044,
       "programs": 2368
     },
     "kinds": {
@@ -162,6 +162,10 @@
         "rows": 1,
         "frees": 42
       },
+      "programs_record_from_another_page": {
+        "rows": 5,
+        "frees": 71
+      },
       "programs_item1_page_not_found": {
         "rows": 18,
         "frees": 159
@@ -189,10 +193,6 @@
       "programs_item1_pin_refused_heading": {
         "rows": 1,
         "frees": 19
-      },
-      "programs_record_from_another_page": {
-        "rows": 4,
-        "frees": 31
       },
       "programs_item1_short_listing": {
         "rows": 1,
@@ -371,6 +371,10 @@
         "frees": 1
       },
       "exhibit_subject_skipped_on_load": {
+        "rows": 1,
+        "frees": 1
+      },
+      "nightly_job_waits_on_approval": {
         "rows": 1,
         "frees": 1
       },
@@ -3417,6 +3421,32 @@
       "pillar": "Collect",
       "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)",
       "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): the count fix is not built. New evidence, stronger than a title match: Diablo Valley's 2026-2027 course pages print the old code themselves (\"Formerly BIOSC-116 (26-27)\" on BIOL 116). kb/reference/elumen_renamed_course_pages.json (#5460) holds 20 such pairs. A live read at 09:42Z: the state's program course lists for Diablo Valley name all 20 old codes, none holds an SLO row under the old code, and each holds one under the new code. Sixteen are a subject change (BIOSC to BIOL), which the letter-for-letter title match of Dec 7 may or may not have caught: not compared with the 40. Next: the count credits an old code whose pair in that file holds SLOs, tested on these 20, then the title rule for colleges with no such line. S878n, 2026-12-25 (the 12:12Z firing): the count fix for a pair the college's own page prints is built and waits on COBIx (#5467). kb/course_key.py credits an Active-program course listed under an old code when kb/reference/elumen_renamed_course_pages.json pairs it with a new code that holds a row of that kind; the live counts and the harvest row's SQL both read it, and no key moves. A read-only live read at 12:18Z with the new SQL: 20 credited, all at Diablo Valley (885 of 987 Active-program courses with SLOs, 905 with the credit; statewide 63,987, 64,007 with it, of 88,735); none of the 20 new codes is on an Active program's list. Still open: the title rule for colleges whose pages print no Formerly line (the Dec 7 read's 40 courses at 15 colleges), not compared with these 20."
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-older-transfer-degree-newer-page-s881",
+      "key": "hunt-programs-older-transfer-degree-newer-page-s881",
+      "kind": "programs_record_from_another_page",
+      "college": "Statewide",
+      "pillar": "Build",
+      "source": "COBI's first note on pull request 5953, with kb/program_requirements_college/reread_20261231_namesake.json",
+      "reason": "Seventy-one older transfer degrees are still on the state's list for the students who are finishing them, and each college's catalog prints the newer version's page. Their records stopped showing the newer version's courses on December 31, 2026. The paid catalog reader does not look at the answers already on file, so its next run at these colleges could hand the newer version's page to about 40 of them again.",
+      "examples": [
+        "Allan Hancock 31828 Business Administration, A.S.-T held the courses of Business Administration 2.0 (41542), the one degree for transfer in business the catalog prints.",
+        "American River 35620 Biology, A.S.-T held the courses of Biology 2.0 (46503)."
+      ],
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-14",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 40,
+        "what": "older transfer degrees that a later read could give the newer version's courses again"
+      },
+      "leaves_when": "The catalog reader skips a program that already has a verdict on file, and a test holds it to that; or a rule in the reader refuses a page whose heading names the newer version.",
+      "actions": [
+        "No source"
+      ],
+      "from": "S881, 2026-12-31 (COBIx's first note on the round of 125 records read from a neighbor's page)"
     },
     {
       "kind": "outline_reread",
@@ -9479,6 +9509,30 @@
       "from": "S781, the S779 NEXT line in lanes/cer-procedures.md",
       "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): a live read of kb_curation at 11:16Z finds no subj_override row for the title Hazardous Materials First Responder Operational: Decontamination, so Sam's FIRE is still unwritten. The one-title follow-up filing with current_code ENVS is not built; this firing holds no key for the loader.",
       "examples_note": "one item"
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-statewide-objectives-nightly-schedule-s881",
+      "key": "hunt-courses-statewide-objectives-nightly-schedule-s881",
+      "kind": "nightly_job_waits_on_approval",
+      "college": "Statewide",
+      "pillar": "Build",
+      "source": "COBI's review of pull request 5958, with kb/migrations/2026-12-31_s881_statewide_objectives_schedule.sql and the receipt beside it",
+      "reason": "A college course with a common course number shows the state's official objectives where the college has none of its own. The 898 courses that had none on December 31, 2026 took them that morning in one run by hand. The nightly job that does the same for a course that joins later is written and not set. Setting a database job asks the CPL curator for one approval in the Claude app, and the first request closed with no answer when the machine restarted. Until he approves it, a new course shows no objectives unless a session runs the step by hand.",
+      "examples": [
+        "ECON C2002H at Citrus College had no objectives until the run by hand on December 31, 2026, and shows the state's now.",
+        "A course that a college adds in January shows none until the next run by hand."
+      ],
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-04",
+      "owner": "CPL curator",
+      "frees": {
+        "n": 1,
+        "what": "nightly job that gives a new common course the state's objectives"
+      },
+      "leaves_when": "select jobname, schedule from cron.job where jobname = 'statewide-objectives-nightly' returns the schedule 37 3 * * *, and that live read stands on the receipt under applied.schedule.",
+      "actions": [],
+      "from": "S881, 2026-12-31 (COBIx's review of the live counts)"
     },
     {
       "area": "programs",
