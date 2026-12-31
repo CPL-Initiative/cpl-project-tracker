@@ -3836,6 +3836,20 @@ module.exports = {
       await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
     },
   },
+  // What is CPL? on the Catalog, in dark, where the window's ground comes from the page's own --surface. The header's list shuts
+  // when the window takes the focus, so every way out lands on the word that opens the list.
+  "public-adopt-what-is-cpl": {
+    file: "library/adopt/index.html",
+    title: "Credential Catalog (public), What is CPL? and the common terms, dark",
+    widths: [390, 1280],
+    settle: 1200,
+    seed: async (page) => {
+      await page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 });
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+      for (const word of ["[data-cplh-links]", '#cplh-panel [data-cpllk="cpl"]']) { await page.focus(word); await page.keyboard.press("Enter"); await page.waitForTimeout(400); }
+    },
+    keyboard: (page) => cplWindowChecks(page, ["Resource Links", "Resource Links", "Resource Links"]),
+  },
   "public-adopt-matrix": {
     file: "library/adopt/index.html",
     title: "Credential Catalog (public), College matrix with a cell's panel open",
@@ -3849,7 +3863,7 @@ module.exports = {
   },
   "public-adopt-list": {
     file: "library/adopt/index.html",
-    title: "Credential Catalog (public), the List with every credit status",
+    title: "Credential Catalog (public), the List with every CPL status",
     widths: [390, 1280],
     seed: async (page) => {
       await page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 });

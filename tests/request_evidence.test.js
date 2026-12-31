@@ -11,7 +11,7 @@
 //   C. No comparison, or one with no skill areas: said plainly, both lists side by side, and no score anywhere.
 //   D. ⭐ The comparison is found through the Catalog's own join: half of its cards carry a title CPL-AI does not, and eight
 //      of its colleges another name. A title match told those colleges that nothing had been compared.
-//   E. ⭐ A file that cannot be read never becomes a claim ("No college credits it yet", "has not compared").
+//   E. ⭐ A file that cannot be read never becomes a claim ("No college awards CPL for it yet", "has not compared").
 //   F. The ratings file, on its one rule: the score is how much of what the course asks for the certification covers, and one
 //      that goes deeper covers it in full. Every row is one of CPL-AI's, its reason agrees with its score, and it shades only
 //      words a quote holds.
@@ -86,7 +86,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   /* A. SecurityX */
   let p = await open(q("CompTIA SecurityX", "CompTIA")), d = p.d, rows = rowsOf(d);
   const pair = shard("comptia2").pairs.find((x) => x.id === "comptia2_ccc000648528"), rated = RATED.pairs[pair.id].rows;
-  check("A the title is a statement: the certification, then the course", txt(d.querySelector("h1")) === "Credit for CompTIA SecurityX in AJ 162, Ethical Hacking" && /^Allan Hancock College, 3 units$/.test(txt(d.getElementById("ev-where"))), txt(d.querySelector("h1")));
+  check("A the title is a statement: the certification, then the course", txt(d.querySelector("h1")) === "CPL for CompTIA SecurityX in AJ 162, Ethical Hacking" && /^Allan Hancock College, 3 units$/.test(txt(d.getElementById("ev-where"))), txt(d.querySelector("h1")));
   check("⭐ A the count is of the course's skill areas", txt(d.querySelector(".ev-says")) === "CPL-AI found all " + pair.domains.length + " of the course’s skill areas in the certification.", txt(d.querySelector(".ev-says")));
   const scores = rows.map((r) => Number(txt(r.querySelector(".ev-c > b"))));
   check("⭐ A the overall confidence is the average of the rows, and the page says so", rows.length === pair.domains.length && scores.every((n) => n >= 0 && n <= 100)
@@ -114,7 +114,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("A the shaded words are the ratings file's own", marks.length >= rows.length && rows.every((r) => [...r.querySelectorAll("mark")].every((k) => rated[txt(r.querySelector("th"))].shade.includes(k.textContent))), String(marks.length));
   check("A what no row quotes is listed for faculty to read", /Other outcomes and objectives/.test(txt(p.body)) && [...d.querySelectorAll(".ev-rest li")].every((li) => OBJ.concat(SLO).map(bare).includes(txt(li)) && !txt(d.querySelector(".ev-tbl")).includes(txt(li))));
   check("A the outcomes are the college's own words, with the day they were read", /The outcomes and objectives are the college’s own words, read November 18, 2026\./.test(txt(d.querySelector(".ev-rows"))), txt(d.querySelector(".ev-rows > .ev-note")));
-  check("⭐ A a certification no college credits says so, in the Catalog's own sense of it", /No college credits it yet Allan Hancock College would be the first on record in the Mapping Articulated Pathways \(MAP\) platform\./.test(txt(d.querySelector(".ev-who"))
+  check("⭐ A a certification no college credits says so, in the Catalog's own sense of it", /No college awards CPL for it yet Allan Hancock College would be the first on record in the Mapping Articulated Pathways \(MAP\) platform\./.test(txt(d.querySelector(".ev-who"))
     .replace("yetAllan", "yet Allan")), txt(d.querySelector(".ev-who")));
   check("A Faculty decide closes the page, with CPL-AI's credit line and caveat word for word", txt(p.body.lastElementChild.querySelector("h2")) === "Faculty decide" && txt(d.querySelector(".ev-credit")) === AI.credit + " " + AI.caveat, txt(d.querySelector(".ev-credit")));
   check("⭐ A the word match is never read, and nothing is sent", !p.asked.some((u) => /adopt_align/.test(u)) && !p.asked.some((u) => /^(POST|PATCH|PUT|DELETE)$/.test(u)), p.asked.join(" ").slice(0, 300));
@@ -132,7 +132,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("B every quote stands word for word here too", !verbatim(rows, pen).length, verbatim(rows, pen).join());
   const card = DATA.credentials.find((c) => c.t === "CompTIA PenTest+"), listed = [...d.querySelectorAll(".ev-who li")];
   check("⭐ B the outline names the certification, and the colleges that credit it are the Catalog's", /The outline names this certification: “[^”]*Pentest\+[^”]*”/.test(txt(d.querySelector(".ev-named"))) && listed.length === card.a.length
-    && txt(d.querySelector(".ev-who h2")) === card.a.length + " colleges credit it already" && card.a.every((a) => listed.some((li) => txt(li).startsWith(DATA.colleges[a[0]][0] + ", "))), txt(d.querySelector(".ev-who")));
+    && txt(d.querySelector(".ev-who h2")) === card.a.length + " colleges award CPL for it already" && card.a.every((a) => listed.some((li) => txt(li).startsWith(DATA.colleges[a[0]][0] + ", "))), txt(d.querySelector(".ev-who")));
   check("B an exam that changed since the comparison is said", /The exam has changed since\. CPL-AI read the outline of exam PT0-002; the issuer’s page now lists /.test(txt(d.querySelector(".ev-exam"))), txt(d.querySelector(".ev-exam")));
 
   /* C. Nothing to score */
@@ -152,7 +152,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   p = await open(q(ase, "National Institute for Automotive Service Excellence (ASE)", best[1][0], mtsac));
   check("⭐ D a card CPL-AI titles another way still finds its comparison, at a college it names another way", p.m.compared && p.m.total === best[1][4] && p.m.matched === best[1][3] && best[0].title !== ase && !Object.values(shard(best[0].code).courses).some((c) => c.college === mtsac), JSON.stringify(best[1]));
   check("⭐ D and says what the comparison is with", txt(p.d.querySelector(".ev-named")).startsWith("The comparison is with " + best[0].title + "."), txt(p.d.querySelector(".ev-named")));
-  check("D the title keeps the Catalog's own name for it", txt(p.d.querySelector("h1")).startsWith("Credit for " + ase + " in " + best[1][0]), txt(p.d.querySelector("h1")));
+  check("D the title keeps the Catalog's own name for it", txt(p.d.querySelector("h1")).startsWith("CPL for " + ase + " in " + best[1][0]), txt(p.d.querySelector("h1")));
   check("⭐ D a pair no one rated shows its quotes without a confidence, and claims no added outcome", p.m.overall === null && rowsOf(p.d).length === best[1][4] && !p.d.querySelector(".ev-meter, .ev-c") && p.d.querySelectorAll(".ev-tbl thead th").length === 3 && !/this page adds|each rating/.test(txt(p.body)), txt(p.d.querySelector(".ev-rows > .ev-note")));
   const food = "Food Handler Card", fk = Object.keys(AI.by_exhibit[food][0].by_college).find((k) => /^\d+$/.test(k) && at(food, k, true));
   p = await open(q(food, "California Department of Public Health (CDPH)", "", DATA.colleges[fk][0]));
@@ -163,7 +163,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("⭐ D and the link passed on names the course the reader saw", !!passed && passed.href.startsWith(BASE + "evidence/?credential=") && passed.href.endsWith("&course=" + encodeURIComponent(p.m.code)) && txt(p.d.getElementById("ev-copied")).includes(passed.href) && p.d.getElementById("ev-catalog").href === passed.href.replace("/evidence/?", "/?"), txt(p.d.getElementById("ev-copied")) + " · " + p.d.getElementById("ev-catalog").href);
   const rda = MORE.held.find((c) => c.ai && AI.by_exhibit[c.t]), rk = Object.keys(AI.by_exhibit[rda.t][0].by_college).find((k) => /^\d+$/.test(k));
   p = await open(q(rda.t, rda.i, "", DATA.colleges[rk][0]));
-  check("⭐ D one the Catalog is still reviewing never reads as credited nowhere", txt(p.d.querySelector(".ev-who h2")) === "A college may credit it already" && !/No college credits it|the first on record/.test(txt(p.body)), txt(p.d.querySelector(".ev-who")));
+  check("⭐ D one the Catalog is still reviewing never reads as credited nowhere", txt(p.d.querySelector(".ev-who h2")) === "A college may award CPL for it already" && !/No college (?:credits|awards CPL for) it|the first on record/.test(txt(p.body)), txt(p.d.querySelector(".ev-who")));
 
   const loose = (t) => t.replace(/([A-Z]) ?0+(?=\d)/, "$1"), zero = (() => { for (const [t, certs] of Object.entries(AI.by_exhibit)) for (const c of certs) for (const k in c.by_college) { const r = c.by_college[k].find((x) => /^[A-Z]+ 0\d/.test(x[0]) && x[4] > 0); if (r && /^\d+$/.test(k) && certs.length === 1 && c.by_college[k].filter((x) => loose(x[0]) === loose(r[0])).length === 1 && DATA.credentials.some((y) => y.t === t)) return [t, k, r]; } })();
   p = await open(q(zero[0], (DATA.credentials.find((c) => c.t === zero[0]) || {}).i, loose(zero[2][0]), DATA.colleges[zero[1]][0]));
@@ -196,7 +196,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   /* E. What cannot be read */
   for (const [name, no] of [["the Catalog's join", /adopt_ai/], ["the Catalog's cards", /adopt_data/], ["the rest of the Catalog's cards", /adopt_more/], ["the comparison's own file", /shards/]]) {
     p = await open(q("CompTIA SecurityX", "CompTIA"), { no });
-    check("⭐ E " + name + " unread: the page says so and claims nothing", txt(p.body) === "The comparison did not load.Try again in a moment." && txt(p.d.querySelector("h1")) === "Credit for a certification in a course", txt(p.body).slice(0, 160));
+    check("⭐ E " + name + " unread: the page says so and claims nothing", txt(p.body) === "The comparison did not load.Try again in a moment." && txt(p.d.querySelector("h1")) === "CPL for a certification in a course", txt(p.body).slice(0, 160));
   }
   // A common course with no objectives of its own shows the statewide outline's (S881): never called the college's own words.
   const STATE = "https://www.cccco.edu/template.pdf";
@@ -215,7 +215,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
     check("⭐ E a link to something the Catalog does not hold prints none of the link's words", /does not hold the certification or the college this link names/.test(txt(p.body)) && !txt(p.d.body).includes(ask.credential === "CompTIA SecurityX" ? ask.college : ask.credential), txt(p.body));
   }
   p = await open(q("Certified Ethical Hacker (CEH)", "EC-Council", "call this number now, it is urgent 555"));
-  check("⭐ E nor does a course that is no course's code", txt(p.d.querySelector("h1")) === "Credit for Certified Ethical Hacker (CEH)" && !/urgent/.test(txt(p.d.body)) && /with a course at this college/.test(txt(p.body)), txt(p.d.querySelector("h1")));
+  check("⭐ E nor does a course that is no course's code", txt(p.d.querySelector("h1")) === "CPL for Certified Ethical Hacker (CEH)" && !/urgent/.test(txt(p.d.body)) && /with a course at this college/.test(txt(p.body)), txt(p.d.querySelector("h1")));
   p = await open({});
   check("E the bare address points to the Catalog", /This page opens from a request\./.test(txt(p.body)) && p.body.querySelector("a").href === BASE);
 
@@ -265,13 +265,13 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   }
   let f = await form(q("CompTIA SecurityX", "CompTIA"));
   const mini = f.see && f.see.querySelector(".ev-mini"), options = f.see ? [...f.see.querySelectorAll("option")] : [];
-  check("⭐ G the form shows what the college will see, for the course the request names", !!mini && txt(f.see).startsWith("Evidence for the college.") && txt(mini.querySelector(".ev-mini-t")) === "Credit for CompTIA SecurityX in AJ 162, Ethical Hacking" && /Overall confidence \d+ of 100/.test(txt(mini)) && mini.querySelectorAll("tbody tr").length === 3, txt(f.see).slice(0, 300));
+  check("⭐ G the form shows what the college will see, for the course the request names", !!mini && txt(f.see).startsWith("Evidence for the college.") && txt(mini.querySelector(".ev-mini-t")) === "CPL for CompTIA SecurityX in AJ 162, Ethical Hacking" && /Overall confidence \d+ of 100/.test(txt(mini)) && mini.querySelectorAll("tbody tr").length === 3, txt(f.see).slice(0, 300));
   check("G it says how many rows wait on the whole page", /And 7 more rows/.test(txt(mini)), txt(mini).slice(-120));
   check("G the course named is the one picked among the college's", options.length > 1 && options.filter((o) => o.selected).map(txt).join() === "AJ 162, Ethical Hacking", options.map(txt).join(" | "));
   const other = options.findIndex((o) => !o.selected), pickIt = f.see.querySelector("select");
   pickIt.value = String(other); pickIt.dispatchEvent(new f.w.Event("change"));
   for (let i = 0; i < 40 && txt(f.see.querySelector(".ev-mini-t")).includes("AJ 162"); i++) await new Promise((r) => setTimeout(r, 25));
-  check("G another course draws its own", txt(f.see.querySelector(".ev-mini-t")).startsWith("Credit for CompTIA SecurityX in " + txt(options[other]).split(",")[0]), txt(f.see.querySelector(".ev-mini-t")));
+  check("G another course draws its own", txt(f.see.querySelector(".ev-mini-t")).startsWith("CPL for CompTIA SecurityX in " + txt(options[other]).split(",")[0]), txt(f.see.querySelector(".ev-mini-t")));
   f.d.getElementById("pn-see-open").click();
   await new Promise((r) => setTimeout(r, 30));
   const bar = f.d.getElementById("sk-bar"), frame = bar && bar.querySelector("iframe");
@@ -290,7 +290,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("G a course's code matches however it is written", f.see && [...f.see.querySelectorAll("option")].filter((o) => o.selected).map(txt).join() === "AJ 162, Ethical Hacking", txt(f.see).slice(0, 160));
   f = await form(q("CompTIA PenTest+", "CompTIA"));
   const qa = f.d.getElementById("pn-qa");
-  check("⭐ G a certification other colleges credit shows it too, under Ask a college to add it", !!qa && !!f.see && !!(qa.compareDocumentPosition(f.see) & 4) && txt(f.see.querySelector(".ev-mini-t")) === "Credit for CompTIA PenTest+ in AJ 162, Ethical Hacking" && /your message to Allan Hancock College\./.test(txt(f.see)), txt(f.see).slice(0, 200));
+  check("⭐ G a certification other colleges credit shows it too, under Ask a college to add it", !!qa && !!f.see && !!(qa.compareDocumentPosition(f.see) & 4) && txt(f.see.querySelector(".ev-mini-t")) === "CPL for CompTIA PenTest+ in AJ 162, Ethical Hacking" && /your message to Allan Hancock College\./.test(txt(f.see)), txt(f.see).slice(0, 200));
   check("G the outcomes are asked of the database once, however often the panel is drawn", f.asked.filter((u) => /course_outcomes/.test(u)).length === 1, f.asked.filter((u) => /course_outcomes/.test(u)).length + " reads");
   const here = few.credentials.find((c) => c.t === "CompTIA PenTest+").a.map((a) => DATA.colleges[a[0]][0]).find((n) => (AI.by_exhibit["CompTIA PenTest+"][0].by_college[col(n)] || []).length);
   f = await form(q("CompTIA PenTest+", "CompTIA", "", here));
@@ -334,7 +334,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
     check("⭐ H a statewide recommendation names its units as MAP gives them: a range stays a range, and none is named where MAP names none", !/NaN/.test(said)
       && /National Registry, 6–7.units/.test(sw) && emt.sw.some((r) => r.u === "") && !/[^\d.]0.units/.test(sw), sw.slice(0, 260));
     const E = x.w.CPL_EXHIBIT_DRAFT, model = (o) => Object.assign({ cert: "X", issuer: "", college: "A", code: "", title: "", units: 0, about: "", rows: [], awards: [], card: { exhibits: [], types: [], kind: "certification", sector: "" } }, o);
-    check("H credit elsewhere with no exhibit on file: the draft says to search MAP first", /Search MAP first: 2 colleges credit it already/.test(E.html(E.draft(model({ awards: [{}, {}] })))) && !/Search MAP first/.test(E.html(E.draft(model({})))));
+    check("H credit elsewhere with no exhibit on file: the draft says to search MAP first", /Search MAP first: 2 colleges award CPL for it already/.test(E.html(E.draft(model({ awards: [{}, {}] })))) && !/Search MAP first/.test(E.html(E.draft(model({})))));
     check("H the college's own exhibit comes first", /B$/.test(txt(new JSDOM(E.html(E.draft(model({ college: "B", card: { exhibits: [{ id: "MAP-1", college: "A" }, { id: "MAP-2", college: "B" }], types: [] } })))).window.document.querySelector("li"))));
     check("H an exhibit with no college on file still shows", /MAP<\/li>/.test(E.html(E.draft(model({ card: { exhibits: [{ id: "MAP-1", college: "" }], types: [] } })))));
     check("H the page loads it before the page's own script", PAGE.indexOf("exhibit_draft.js") > 0 && PAGE.indexOf("exhibit_draft.js") < PAGE.indexOf('src="../evidence.js"'));
@@ -349,14 +349,14 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
     const day = new Date(DATA.written_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Los_Angeles" });
     let y = await at("AJ 162: 3 hours in Computer Security");
     check("⭐ J credit MAP holds in this course: said first, with the course, the units and the day of the Catalog's file", !!y.box && y.d.getElementById("ev-body").firstElementChild === y.box && txt(y.box.querySelector("h2")) === "In MAP"
-      && txt(y.box).includes("Allan Hancock College gives this credit in AJ 162, 3 units, as of " + day + "."), txt(y.box));
+      && txt(y.box).includes("Allan Hancock College awards CPL for it in AJ 162, 3 units, as of " + day + "."), txt(y.box));
     check("⭐ J and nothing is left to write, to draft or to decide", y.next() === "false,false,false", y.next());
     check("J the comparison still stands, and the college is not told twice that it is one of them", y.x.m.rows.length > 0 && !!y.d.querySelector(".ev-tbl") && !/is one of them/.test(txt(y.d.body)));
     check("⭐ J its exhibit opens in MAP", /Exhibit=MAP-7&View=Non-Military$/.test(y.box.querySelector("a").href), y.box.innerHTML);
     y = await at("AJ-162", [["MAP-1", other], ["MAP-2", -1, "Another college"]]);
     check("⭐ J the same code written another way is the same course, and of several exhibits, none its own, none is named as the college's", txt(y.box.querySelector("h2")) === "In MAP" && !y.box.querySelector("a"), txt(y.box));
     y = await at("AJ 160: 3 hours in Computer Security");
-    check("⭐ J credit in another course says which, and the next steps stand", txt(y.box.querySelector("h2")) === "In MAP at this college" && /gives this credit in AJ 160, 3 units/.test(txt(y.box)) && y.next() === "true,true,true", txt(y.box) + y.next());
+    check("⭐ J credit in another course says which, and the next steps stand", txt(y.box.querySelector("h2")) === "In MAP at this college" && /awards CPL for it in AJ 160, 3 units/.test(txt(y.box)) && y.next() === "true,true,true", txt(y.box) + y.next());
     y.d.getElementById("ev-letter").click(); await wait();
     const letter = (y.d.querySelector("#ev-letter-box textarea") || {}).value || "";
     check("⭐ J the letter tells the college what it gives already, and offers MAP's own exhibit, never a new draft", /Allan Hancock College gives credit for it today in AJ 160\./.test(letter) && /links the exhibit the MAP platform already holds/.test(letter) && !/drafts the exhibit/.test(letter), letter);

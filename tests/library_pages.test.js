@@ -154,8 +154,10 @@ for (const p of HEADERED) {
   const panel = word && d.getElementById(word.getAttribute("aria-controls"));
   const nav = d.querySelector('.cplh nav[aria-label="CPL pages"]');
   const links = nav ? Array.from(nav.querySelectorAll("a")) : [];
-  check(`(6) ${p.name}: ⭐ the links sit behind one word, Links: a button, collapsed, controlling a hidden panel`,
-    !!word && word.textContent.trim() === "Links" && word.getAttribute("type") === "button" &&
+  // A page that loads resource_links.js carries What is CPL? in its list, and its word says Resource Links (Sam, 2026-12-31).
+  const says = /<script src="[^"]*resource_links\.js"/.test(p.html) ? "Resource Links" : "Links";
+  check(`(6) ${p.name}: ⭐ the links sit behind one word, ${says}: a button, collapsed, controlling a hidden panel`,
+    !!word && word.textContent.trim() === says && word.getAttribute("type") === "button" &&
     word.getAttribute("aria-expanded") === "false" && !!panel && panel.hidden && nav.contains(word) &&
     d.querySelectorAll("[data-cplh-links]").length === 1 && links.length >= 5 && links.every((a) => panel.contains(a)));
   const described = links.map((a) => {
