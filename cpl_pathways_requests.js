@@ -19,7 +19,7 @@
 
   var KEY = "cpl_team_pass", FEW = 25, MOST = 1000;
   var COLS = "id,created_at,program_label,course_code,course_title,credentials,adopter_college,contact_name,contact_email,note";
-  var V = null, now = null, rows = null, state = "", which = "";   // state: "", reading, closed, refused, failed, read
+  var V = null, now = null, rows = null, state = "", which = "";   // state: "", reading, closed, refused, barred, failed, read
 
   function F() { return window.CPL_PATHWAYS_FRAME; }
   function W() { return window.CPL_PATHWAYS_WAY.words; }
@@ -47,7 +47,7 @@
   function load(ctx, words) {
     state = "reading";
     return allowed(ctx, words).then(function (ok) {
-      if (!ok) { state = words === undefined ? "closed" : "refused"; return; }
+      if (!ok) { state = words !== undefined ? "refused" : signed() ? "barred" : "closed"; return; }
       if (words) try { window.localStorage.setItem(KEY, words); } catch (e) { /* a private window: the phrase lasts the page */ }
       return ask(ctx, "cpl_adoption_interest?select=" + COLS + "&order=created_at.desc&limit=" + MOST, words).then(function (got) { rows = got || []; state = "read"; });
     }).catch(function () { state = "failed"; }).then(function () { if (now) now.again(); });
@@ -103,19 +103,28 @@
       K.td(from(r), "From"), K.td(when(r.created_at), "Date"), K.td([status(r)].concat(names(r).map(function (n) { var t = instead(r, n); return t && el("div", "cplprq-note", "In MAP for " + t); }).filter(Boolean)), "Status"), K.td(done(r) ? "" : [by], "Letter")];
   }
 
+  // Closed for want of a phrase or a sign-in, or by one that does not open the list: 1, or the line that says so.
+  function shutBy(st) { return st === "closed" ? 1 : st === "refused" ? "That phrase doesn\u2019t match." : st === "barred" ? "That sign-in isn\u2019t on the reviewers\u2019 list." : 0; }
+  // A sign-in made on the page opens the list without another press.
+  if (typeof window.addEventListener === "function") window.addEventListener("cpl-session-changed", function () { if (now && shutBy(state) && signed()) load(now); });
+
   /* ── The page ── */
   function shut(ctx) {
     var i = el("input"), l = el("label", null, "Team phrase"), b = F().next("Open"), f = el("form", "cplprq-shut", [l, i, b]);
     i.type = "password"; i.id = "cplprq-phrase"; i.autocomplete = "current-password"; l.setAttribute("for", i.id); b.type = "submit";
     f.addEventListener("submit", function (e) { e.preventDefault(); if (i.value.trim()) load(ctx, i.value.trim()); });
-    // COBI's sign-in stands in its header, which is off here: the words lead to it, open.
-    var sign = F().word("a reviewer\u2019s sign-in", function () { var I = window.COBI_IDENTITY; if (I) I._setOpen(true); location.hash = "#dashboard"; if (I) I.renderAll(); });
-    return [el("p", "cplpf-big", ["Requests name the people who asked, so the list opens with the team phrase or ", sign, "."]), f];
+    // COBI's header, which holds its sign-in, is off here: the same form opens under the phrase, and its link comes back to this page.
+    var spot = el("div", "cplprq-sign"), S = window.CPL_REVIEWER_SIGNIN, sign = "a reviewer\u2019s sign-in";
+    if (S) {
+      sign = F().word(sign, function () { if (!spot.firstChild) { S.mountInto(spot, { title: "Sign in", blurb: "Reviewers only.", returnTab: "cpl-pathways" }); sign.setAttribute("aria-expanded", "true"); } var at = spot.querySelector("input"); if (at) at.focus(); });
+      sign.setAttribute("aria-expanded", "false");
+    }
+    return [el("p", "cplpf-big", ["Requests name the people who asked, so the list opens with the team phrase or ", sign, "."]), f, spot];
   }
   function paint(ctx) {
     var list = (rows || []).filter(function (r) { return !which || (which === "map") === done(r); }), say = el("p", "cplprq-say");
     say.setAttribute("role", "status");
-    if (state === "closed" || state === "refused") { if (state === "refused") say.textContent = "That phrase doesn\u2019t match."; return shut(ctx).concat(say); }
+    if (shutBy(state)) { say.textContent = shutBy(state) === 1 ? "" : shutBy(state); return shut(ctx).concat(say); }
     if (state !== "read") { say.textContent = state === "failed" ? "The requests did not load." : "Reading the requests\u2026"; return [say].concat(state === "failed" ? [F().word("Try again", function () { load(ctx); ctx.again(); })] : []); }
     if (!rows.length) { say.textContent = "No requests yet."; return [say]; }
     var pick = el("div", "cplprq-pick", [["", "All"], ["open", "Open"], ["map", "In MAP"]].map(function (o) { var w = F().word(o[1], function () { which = o[0]; V.key = ""; now.again(); }); w.setAttribute("aria-pressed", String(which === o[0])); return w; }));
@@ -140,7 +149,7 @@
     s.id = "cplprq-css";
     s.textContent = [
       IN + ".cplprq-list { list-style:none; margin:0; padding:0; } " + IN + ".cplprq-note { margin:4px 0 0; color:var(--text-muted); } " + IN + "td a { display:inline-block; min-height:24px; line-height:24px; }",
-      IN + ".cplprq-shut { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:14px 0; } " + IN + ".cplprq-shut label { font-weight:600; } " + IN + ".cplprq-shut input { flex:0 1 280px; min-width:0; min-height:36px; padding:6px 10px; font:inherit; color:var(--text-body); background:var(--surface); border:1px solid var(--text-muted); border-radius:8px; }",
+      IN + ".cplprq-shut { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:14px 0; } " + IN + ".cplprq-shut label { font-weight:600; } " + IN + ".cplprq-sign { max-width:440px; } " + IN + ".cplprq-shut input { flex:0 1 280px; min-width:0; min-height:36px; padding:6px 10px; font:inherit; color:var(--text-body); background:var(--surface); border:1px solid var(--text-muted); border-radius:8px; }",
       IN + ".cplprq-pick { display:flex; flex-wrap:wrap; gap:4px 18px; margin:0 0 12px; } " + IN + ".cplprq-pick [aria-pressed=true] { text-decoration:underline; text-underline-offset:4px; } " + IN + ".cplprq-say:empty { display:none; }"
     ].join("\n");
     document.head.appendChild(s);
