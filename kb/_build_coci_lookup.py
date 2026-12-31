@@ -39,6 +39,7 @@ import course_list  # noqa: E402  (the export's rows, then the courses programs 
 from coci_campus_letter import fold as fold_campus_letter  # noqa: E402
 from coci_subject_folds import fold as fold_subject  # noqa: E402
 from description_text import clean_desc  # noqa: E402  (Excel's escapes, cp1252 misreads and web tags undone)
+from _normalize_common_titles import fix_mojibake  # noqa: E402  (the same misreads undone in a title, as on the M-ID rows)
 
 XLSX = "kb/reference/coci_course_list.xlsx"
 MEMBERSHIPS = "kb/coci_minted_memberships.json"
@@ -118,7 +119,7 @@ def main():
         ctrl = str(row[idx["CourseControlNumber"]] or "").strip()
         subj = str(row[idx["Subject"]] or "").strip()
         num = str(row[idx["Course_Number"]] or "").strip()
-        title = str(row[idx["CourseTitle"]] or "").strip()
+        title = fix_mojibake(str(row[idx["CourseTitle"]] or "").strip())   # "Learnerâ€™s Permit" (S881); COCI's own text is queued in kb/coci_title_corrections.json
         fs, fn = fold_campus_letter(college, subj, num)
         fs, fn = fold_subject(college, fs, fn, title)
         was_folded = (fs, fn) != (subj, num)
