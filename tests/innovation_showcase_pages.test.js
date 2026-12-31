@@ -64,6 +64,8 @@ for (const [k, f] of Object.entries(pages)) {
 
 {
   const sd = new JSDOM(fs.readFileSync(pages.show, "utf8")).window.document;
+  const css = Array.from(sd.querySelectorAll("style"), (s) => s.textContent).join("\n"), box = (css.match(/\.kpi\{[^}]*\}/g) || []).pop() || "";
+  check("(6) its small figures stand open: the last rule for them draws no box", /padding:0;border:0;border-radius:0;background:none/.test(box), box);
   check("(6) the showcase links to the My CPL Story page",
     [...sd.querySelectorAll("nav.links a")].some((a) => a.getAttribute("href") === "../my-cpl-story/" && /My CPL Story/.test(a.textContent)));
 }
