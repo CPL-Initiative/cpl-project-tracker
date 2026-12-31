@@ -35,6 +35,14 @@
   }
   var CLOSE = 40, FAR = 1e4;
   function apart(a, b) { var n = miles(a, b); return n === null ? FAR : n; }
+  /* The colleges that teach toward a certification no college credits yet, in credit courses: the reader's own first, then the
+     closest to them or to a school, then by name. Null until the file is here. */
+  function teaches(title, from) {
+    var all = file && file.teach, by = all && Object.prototype.hasOwnProperty.call(all, title) ? all[title] : null;
+    if (!by) return file ? [] : null;
+    return Object.keys(by).map(function (c) { return { college: c, codes: by[c], here: c === from, far: from ? apart(from, c) : FAR }; })
+      .sort(function (x, y) { return y.here - x.here || x.far - y.far || x.college.localeCompare(y.college); });
+  }
   function words(t) { return String(t || "").toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 1; }); }
   function near(credential, college) {
     var rows = file && Object.prototype.hasOwnProperty.call(file.classes, credential) ? file.classes[credential] : null, at = file && (file.colleges || {})[college], by = {}, out = [];
@@ -155,10 +163,13 @@
     R().fill(V.near, near.length ? [R().heading("Colleges nearby")].concat(K.table("Colleges near " + s.school + " that give credit", ["College", "Certifications it credits", "Place"], near, 6, function (r) {
       return [K.th([F().word(r.college, function () { now.go({ college: r.college }); })]), K.td(R().num(r.n), "Certifications it credits"), K.td(place(s, r.near, r.college) || "This college", "Place")];
     })) : []);
-    R().fill(V.asks, asks.length ? [R().heading("No credit yet")].concat(K.table("Certifications no college gives credit for yet", ["Certification", "Class", "Request"], asks, FEW, function (r) {
-      var b = r.c.ask ? F().word(r.c.ask.review ? "See its review" : "Request", function () { now.request(r.c, b); }) : null;
-      if (b) b.setAttribute("aria-label", b.textContent + ": " + r.c.t);
-      return [K.th([F().word(r.c.t, function () { now.go({ college: "", cred: r.c.t, school: s.school }); })]), K.td(r.names[0] + (r.names.length > 1 ? " and " + w.many(r.names.length - 1, "more class", "more classes") : ""), "Class"), K.td(b ? [b] : "", "Request")];
+    asks.forEach(function (r) { r.at = (teaches(r.c.t, s.school) || [])[0] || null; });
+    var taught = asks.some(function (r) { return r.at; });
+    R().fill(V.asks, asks.length ? [R().heading("No credit yet")].concat(K.table("Certifications no college gives credit for yet", ["Certification", "Class"].concat(taught ? ["Taught at"] : [], ["Request"]), asks, FEW, function (r) {
+      var b = r.c.ask ? F().word(r.c.ask.review ? "See its review" : "Request", function () { now.request(r.c, b, r.at && !r.c.ask.review ? r.at.college : ""); }) : null;
+      if (b) b.setAttribute("aria-label", b.textContent + ": " + r.c.t + (r.at && !r.c.ask.review ? " at " + r.at.college : ""));
+      return [K.th([F().word(r.c.t, function () { now.go({ college: "", cred: r.c.t, school: s.school }); })]), K.td(r.names[0] + (r.names.length > 1 ? " and " + w.many(r.names.length - 1, "more class", "more classes") : ""), "Class")]
+        .concat(taught ? [K.td(r.at ? [r.at.college, el("span", "cplpcr-c", w.said(K.few(r.at.codes)))] : "", "Taught at")] : [], [K.td(b ? [b] : "", "Request")]);
     })) : []);
     R().fill(V.other, other.length ? [R().heading("Other classes")].concat(K.table("Classes that lead to no single certification", ["Class"], other, FEW, function (n) { return [K.th(n)]; })) : []);
   }
@@ -222,5 +233,5 @@
     document.head.appendChild(s);
   }
 
-  window.CPL_PATHWAYS_SCHOOL = { load: load, near: near, named: named, draw: draw, page: function () { return V && V.page; }, index: index };
+  window.CPL_PATHWAYS_SCHOOL = { load: load, near: near, teaches: teaches, named: named, draw: draw, page: function () { return V && V.page; }, index: index };
 })();

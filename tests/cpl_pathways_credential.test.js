@@ -50,6 +50,21 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
   check("(c) with how many of each", /2 adult ed programs and 1 noncredit program teach toward it, Inland Empire first\./.test(txt(part(page, 2))), txt(part(page, 2)).slice(0, 140));
   check("⭐ (d) the issuer's skills stand in its own words, linked, and never as markup", /SkillsAirway, Respiration & Ventilation8% - 12%<b>Trauma<\/b>/.test(txt(part(page, 4))) && !part(page, 4).querySelector("li b") && part(page, 4).querySelector("a").href === "https://www.nremt.org/", txt(part(page, 4)));
 
+  // ── (g) no college credits it yet ── the colleges that teach it can each be asked, and credit in the same work stands under them
+  const NONE = { t: "Forklift operator", i: "", a: [], c: [], ask: { credential: "Forklift operator", issuer: "" } }, askedOf = [];
+  p.w.CPL_PATHWAYS_TAUGHT = Object.assign({}, p.w.CPL_PATHWAYS_TAUGHT, { RELATED: { "Forklift operator": ["Emergency Medical Technician", "A title the Catalog lost"] } });
+  c = ctxOf(p, { name: NONE.t, college: "Chaffey College", credential: (n) => (n === NONE.t ? NONE : D.credentials.find((x) => x.t === n) || null), classes: () => null,
+    teaches: () => Promise.resolve([{ college: "Chaffey College", codes: ["WHSE 10"] }, { college: "Norco College", codes: ["A 1", "A 2", "A 3", "A 4", "A 5"] }]), request: (x, by, at) => askedOf.push([x.t, at]) });
+  page = C.draw(c); await tick(); await tick();
+  const heads = [...part(page, 0).querySelectorAll("h4")].map(txt);
+  check("⭐ (g) the colleges that teach it stand first, then related credit", heads.join() === "Colleges that teach it,Related credit", heads);
+  check("(g) each with its courses, three and a count where there are many", body(page, 0).map((r) => [...r.cells].map(txt).join(" / ")).join(" | ") === "Chaffey College / WHSE 10 / Request | Norco College / A 1, A 2, A 3 and 2 more / Request", body(page, 0).map(txt));
+  body(page, 0)[1].querySelector("td button").click();
+  check("⭐ (g) and its own Request, spoken with the college", JSON.stringify(askedOf) === JSON.stringify([["Forklift operator", "Norco College"]]) && body(page, 0)[1].querySelector("td button").getAttribute("aria-label") === "Request: Forklift operator at Norco College", askedOf);
+  const rel = body(page, 0, 1).map((r) => txt(r.cells[0]));
+  check("(g) related credit lists the Catalog's colleges, the picked one first, and passes over a title the Catalog lost", rel[0] === "Chaffey College" && !/lost/.test(txt(part(page, 0))), rel);
+  m = C.model(ctxOf(p), EMT); check("(g) a credential with credit has no related list", m.related.length === 0);
+
   const could = EMT.c.find((x) => name(x[0]) === "Crafton Hills College");
   c = ctxOf(p, { college: "Crafton Hills College", skills: () => Promise.reject(new Error("no file")) }); page = C.draw(c); await tick();
   check("⭐ (b) a college that gives none is told so, with the course it teaches", !!could && /Crafton Hills College gives no credit for it yet\. It teaches /.test(txt(part(page, 0))) && C.codes(could[1]).every((x) => txt(part(page, 0)).includes(x)), txt(part(page, 0)).slice(0, 160));
