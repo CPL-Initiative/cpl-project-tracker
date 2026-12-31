@@ -199,7 +199,28 @@ credential (`d-trained-by-committees-only-s746`).
 `kb/_build_roep_display.py` reads, since S746 (#3927), `kb/exhibits_adoption.json`
 (MAP's live articulated-exhibit view) as a third CPL-here source
 (`adoption_index`), adding a credential to a course only where MAP's CR read and
-the dated feed do not already name it.
+the dated feed do not already name it. Since S881 ([#5889](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5889))
+a record that holds no course carries the state's own course list, marked as not
+matched with the catalog. It claims no rule, because the state names a program's
+courses and never which of them are required.
+
+`kb/_build_adult_ed_could_adopt.py` writes the Adult Ed page's credit lists each
+night, in `cer-procedures.yml`: the colleges that could adopt a credential, and
+since S881 the colleges that give credit
+([#5888](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5888))
+and MAP's exhibits to adopt
+([#5891](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5891)).
+A run that would take away more than one pairing in ten writes nothing and exits
+3, since a short MAP export is the likelier cause.
+
+`kb/_program_records_read_again.py` files a new read over a program record that
+cited the wrong page, and keeps the old file's hash for the undo
+([playbook](../docs/kb-notes/playbook-put-right-a-record-read-from-the-wrong-page.md)).
+
+`kb/_request_evidence_scores.py`
+([#5897](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5897))
+scores each row of the evidence a credit request carries, on GitHub's runner, and
+stops at $3.50 over all its runs.
 
 ## Governance register (added Session 120, 2026-08-05)
 

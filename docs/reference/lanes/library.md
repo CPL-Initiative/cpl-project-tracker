@@ -1,7 +1,7 @@
 ---
 title: "Library / where decks, films and documents live — lane state"
 created: 2026-10-05
-updated: 2026-12-27
+updated: 2026-12-30
 tags: [reference, roadmap-lane, library, drive, deliverables]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -18,7 +18,7 @@ CPLLibrary folder on the MAP team's SharePoint site; the repos keep only the sou
 
 ## Status
 
-**The tab follows Sam's approved mock of 2026-12-02** ([spec](library_mock/library-mock-spec.md), the source of
+**The tab follows Sam's approved mock of 2026-12-02** ([spec](../library_mock/library-mock-spec.md), the source of
 truth for wording and behavior; path `docs/reference/library_mock/library-mock-spec.md`). PR A built every approved
 change except the replace step: the gold view tabs, one 13px size, Find a document, the six-column List with None and
 the Public tag, the bottom bar with Copy link, the Publish step on `cpl_library_set_public()`, and Ask a session to
@@ -40,7 +40,7 @@ his instructions stay (`kb/receipts/2026-12-22_s862_library_module_3_1_request_c
 
 **PITFALL (S735): a session cannot write `public_summary` or any other public field;** only `cpl_library_set_public()` with the team phrase or a reviewer sign-in does: verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S800 checkpoint)*.
 
-**Adult Ed CPL Starting Points** (`library/adult-ed-cpl-starting-points/`, in use with CAEP; source `CPLBrain` `04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/page.html`, copied with `scripts/library_page.py`): its check, *Send a student*, and S856 and S857's Quick Adopt, could adopt and noncredit block (#5238, #5239, #5240, #5244, #5245, #5243, all merged), verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/library.md (S865 checkpoint)*. **S865 (#5314, merged; CPLBrain#1090):** the list holds every credential: it opens on one unfiltered *All credentials (68)*, led by what the most adult schools and noncredit colleges teach, with one plain line saying that order, and *Show all N credentials* also clears every filter. Guard `tests/adult_ed_show_all.test.js`. Library and COBI Share open the same page. **NEXT:** the next `library-publish.yml` run writes the page's a11y report (dispatch one if the 3-hourly run has not).
+**Two public pieces follow MAP by themselves (S881, December 30).** The **Credential Catalog** is rebuilt in the daily build (`kb/_build_adopt_page.py`): 2,577 settled credentials on December 30, 364 being reviewed and 7,308 not yet evaluated. The **Adult Ed page** (`library/adult-ed-cpl-starting-points/`) takes its colleges and its exhibits each night ([#5888](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5888), [#5891](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5891)). Its state, and the edits its vault copy still lacks, are the [NC / Learning Partners lane](nc-learning-partners.md)'s. Its paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S881, first checkpoint)*.
 
 **LIVE: the publishing model and the check run (#3560 parts 1 and 2; #3572, #3577, #3581):** a listing needs a passing check at the page's current version key and url; the paragraph as it stood, with its DECIDED lines and guards: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S744 checkpoint)*.
 
@@ -50,7 +50,7 @@ his instructions stay (`kb/receipts/2026-12-22_s862_library_module_3_1_request_c
 
 ✅ **The public library is built** (2026-10-20): one record and a switch, never a copy; `cpl_library_set_public()` lists, `cpl_library_public()` (anon) serves `library/` and the Admin tab's panel. Schema `kb/supabase_cpl_library_public.sql`; test `tests/public_library.test.js`; `npm run a11y -- public-library public-library-dark` (a bare `library` is not a target). The paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
 
-**LIVE (S880, #5609): the public Library, its sixteen pieces, the Credential Catalog, CPL Opportunity Analysis, My CPL Story and the Innovation Showcase carry the College Collections header.** `library/piece_header.js` dresses a piece's own header, so a new piece gets it with no line of its own; a piece whose markup already carries `cpl-band` is left alone. The run of 20:01Z found nothing new; two pieces still fail on older faults: two buttons one pixel wide on My CPL Story, and parts both drop on a small screen. State and what is left: [`my-college-action-page`](my-college-action-page.md).
+**LIVE (S880, #5609): the public Library, its sixteen pieces, the Credential Catalog, CPL Opportunity Analysis, My CPL Story and the Innovation Showcase carry the College Collections header.** `library/piece_header.js` dresses a piece's own header, so a new piece gets it with no line of its own; a piece whose markup already carries `cpl-band` is left alone. The run of 20:01Z found nothing new; two pieces still fail on older faults: two buttons one pixel wide on My CPL Story, and parts both drop on a small screen. The list of pages: [`cpl_pathways_lessons`](../../cpl_pathways_lessons.md), *Moved from the My College lane*.
 
 **The Cable Splicer flyer waits on Sam's press** (the re-point is *Revise* on its card; open question: no record for "Foothill Sheet Metal"; Ashley's remaining flyers through Start): verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
 
@@ -115,6 +115,8 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
   `web`, sources in `CPLBrain/04-projects/cpl-initiative/connections/`, through a committed receipt; private until Sam
   shares them. **NEXT:** write the records, with Trained by (https://claude.ai/artifact/VbgjS2qtA86E8CUDHJvQxe); CVC joins when built.
 - **The Credential Catalog (`library/adopt/`, S669, #3405 to #3407) is built;** **NEXT:** COBIx's scoring of the 185 unreviewed credentials in `kb/_build_adopt_align.py`. 603 of the 7,308 it lists as not yet evaluated say what comes first, a graduate degree, and offer no request ([#5718](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5718)). Bullet: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *S805 checkpoint*.
+- **A request carries its evidence (S881, [#5893](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5893)):** `library/adopt/evidence/` sets each skill of the certification beside the outcome that asks for it, then MAP's exhibit to adopt or MAP's own form answered ([#5902](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5902)). Scores follow ([#5897](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5897)); the work is the [CPL Pathways lane](cpl-pathways.md)'s.
+- **After an edit to the Catalog's page itself** (`library/adopt/index.html`), run `python3 scripts/library_a11y_line.py adopt`, or `tests/library_check_footer.test.js` fails.
 - **Owed to COBIx on the next Library change:** the `style=` entity pattern in either quote or unquoted
   (`apply_edits.mjs` RISKS, `library_publish.py` _RISKS); `tests/pages_size_guard.test.js` walking `kb/` minus
   `kb/receipts`; Leave it out on a published picture opens a request that replaces the public copy (the file stays
@@ -137,6 +139,4 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
 
 **S819 SkyYellowlegs (2026-12-15): SC's ask is built (#4879, #4880, #4882, #4883, #4886 merged; `d-library-export-and-edit-on-every-doc-built-s819`):** the paragraph as it stood, verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/library.md (S819 checkpoint)*. **NEXT, in order:** (1) one live Revise on a never-published piece now that #4886 is merged. (2) The live looks: exports, *Make this the newest draft* on Module 3.3, Edit text on a published page, the Word export's pictures after #4882's deploy. (3) S811's NEXT list. Open: a ready draft of a published page has no word that drops it.
 
-**MERGED (#4926, S819) and DONE (S847, #5190 merged S850): the public Library hero on a wide window and beside the Ask Sierra bar:** verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S850 full checkpoint)*. **VERIFIED (S858, 2026-12-21):** `npm run a11y` passes `public-library`, `public-library-sierra` and both dark variants (9 and 6 widths; axe-core 4.10.2).
-
-**S848 (2026-12-21): the public Library hero follows the photo's curve** (#5192; `library/story_hero.js`): verbatim in [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880, ninth checkpoint*.
+**The public Library's hero** (its photo's curve, a wide window, beside *Ask Sierra*) is finished: two lines, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S881, first checkpoint)*.

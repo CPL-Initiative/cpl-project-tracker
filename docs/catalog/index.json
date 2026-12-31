@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 640,
+   "count": 641,
    "docs": [
     {
      "created": "2026-08-14",
@@ -6841,7 +6841,7 @@
      ],
      "title": "Check the saved reads before calling a source blocked",
      "type": "methodology",
-     "updated": "2026-11-20"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-06-09",
@@ -11455,6 +11455,27 @@
      "title": "Playbook: unattended news aggregation into a live dashboard tab",
      "type": "playbook",
      "updated": ""
+    },
+    {
+     "created": "2026-12-30",
+     "governs": [
+      "kb/_program_records_read_again.py",
+      ".github/workflows/college-page-read.yml",
+      ".github/workflows/program-requirements-college.yml",
+      "kb/_build_roep_display.py"
+     ],
+     "path": "docs/kb-notes/playbook-put-right-a-record-read-from-the-wrong-page.md",
+     "status": "published",
+     "tags": [
+      "playbook",
+      "program-requirements",
+      "catalogs",
+      "collection",
+      "college-reads"
+     ],
+     "title": "Put right a record read from the wrong page",
+     "type": "playbook",
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-06-15",
@@ -17454,7 +17475,7 @@
   },
   {
    "blurb": "Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per \u00a711 roadmap lane under `reference/lanes/`. PULL \u2014 read the one lane you are working.",
-   "count": 86,
+   "count": 87,
    "docs": [
     {
      "created": "2026-08-28",
@@ -17596,6 +17617,19 @@
      "title": "CPL clean-up worklist \u2014 lane state",
      "type": null,
      "updated": "2026-12-24"
+    },
+    {
+     "created": "2026-12-30",
+     "governs": [],
+     "path": "docs/reference/lanes/cpl-pathways.md",
+     "status": "internal",
+     "tags": [
+      "reference",
+      "roadmap-lane"
+     ],
+     "title": "CPL Pathways \u2014 lane state",
+     "type": null,
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-11-02",
@@ -17763,7 +17797,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-27"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-08-28",
@@ -17842,7 +17876,7 @@
      ],
      "title": "My College (college action page) / MAP-team queue \u2014 lane state",
      "type": null,
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-12-12",
@@ -17870,7 +17904,7 @@
      ],
      "title": "NC / Learning Partners \u2014 lane state",
      "type": null,
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-08-28",
@@ -18525,7 +18559,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-10-04",
@@ -18701,8 +18735,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 830,
+   "count": 831,
    "docs": [
+    {
+     "created": "2026-12-30",
+     "governs": [],
+     "n": 882,
+     "path": "docs/session_882_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 882 handoff (from Sky 881)",
+     "type": null,
+     "updated": "2026-12-30"
+    },
     {
      "created": "2026-12-27",
      "governs": [],
@@ -32005,5 +32053,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1787
+ "total": 1790
 }

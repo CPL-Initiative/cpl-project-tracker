@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-30T19:14:26Z",
-  "session": 880,
-  "moniker": "Sky 880",
+  "written_at": "2026-12-30T23:14:20Z",
+  "session": 881,
+  "moniker": "Sky 881",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_881_handoff.md",
+  "handoff": "docs/session_882_handoff.md",
   "next_step": {
-    "title": "The next catalog records, one college at a time",
-    "text": "Rounds 23 and 24 of the missing catalog records, then the outcomes that catalogs print and our records lack."
+    "title": "Citrus's records, then the others that held no course",
+    "text": "Citrus College's Cal-GETC and Public Works Administration take the courses their own catalog pages print, and the 80 more programs read on December 30 get one answer each. After them come rounds 23 and 24 of the missing catalog records."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,18 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-30T22:18:00Z",
+      "text": "A program page shows how sure its record is, from 0 to 100, in place of a line that a person had confirmed it (PR 5894)."
+    },
+    {
+      "at": "2026-12-30T22:10:00Z",
+      "text": "165 programs at 65 colleges whose catalog record holds no course show the state's own course list, marked as not matched with the catalog yet (PRs 5889 and 5890)."
+    },
+    {
+      "at": "2026-12-30T17:04:00Z",
+      "text": "151 programs at 16 colleges gained 741 learning outcomes, each copied from the college's own catalog page (PRs 5872 and 5880)."
+    },
     {
       "at": "2026-12-30T15:47:00Z",
       "text": "23 programs at Chabot, Los Angeles City, Moorpark, San Diego Mesa, Taft and Ventura gained a catalog record (PR 5871)."

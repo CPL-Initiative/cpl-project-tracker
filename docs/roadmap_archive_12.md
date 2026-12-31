@@ -787,3 +787,19 @@ From the catalog records of rounds one and two (San Francisco, Skyline, Mt. San 
 ## Moved from INDEX.md, *Update history* (S880, twenty-first checkpoint)
 
 - **2026-12-29 (Sky 880, a thirteenth checkpoint, full, that saves):** outcomes stand on 71,607 of 88,735 courses after loads at thirteen more colleges, Santa Rosa and Cerritos last; 56 more catalog records are live, so 18,724 of 20,282 active programs hold one; 132 courses show the labeled outcomes of a college in their district; and the Exhibits list takes Sam's six changes, with past names that read as a record.
+
+## S881, first checkpoint: moved from lanes/program-requirements-harvest.md
+
+Four lines of the lane, as they stood on December 30, 2026:
+
+- **Counted again (live, Dec 29):** program outcomes on 17,548 of 20,282 active programs at the last split, from 15,317; course outcomes on 71,907 of 88,735 courses; catalog records on 18,826 programs (20:24Z). Fifteen colleges hold no course outcomes, from 26. By college: the plan.
+
+- **OUTCOME LISTS, CLEANED (Dec 29):** printed headings (700 outlines; #5732, #5735), a page's own words (859; #5739, #5741), and Foothill's run-on descriptions, Lake Tahoe's area lists and Madera's form words (1,555; [#5750](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5750), applied by #5751) no longer stand as outcomes. One rule for every reader and the load: `heading_only()` and `PAGE_BUTTON`. Lake Tahoe was read again (236 courses; #5753), and 400 courses a one-kind load had held back are live (#5756). Thirteen more colleges are loaded, Santa Rosa and Cerritos last (#5760, #5763, #5772). **NEXT:** the label before an outcome (*SLO1 -*) leaves about 3,400 lists (`kb/_outcome_labels_fix.py`); El Camino.
+
+**curriQunet capture-only waves (S812, S813, read by S821n):** the paragraph as it stood, verbatim in [`roadmap_archive_10`](roadmap_archive_10.md), *Moved from lanes/program-requirements-harvest.md (S821 checkpoint)*. Landing the four wave branches moves no count (`hunt-programs-capture-waves-unlanded-s821n`, recheck Dec 18). **NEXT:** a paid read only under tail mode (25 or more ready, or a hunt row frees a batch); Bakersfield 09247's pin waits on a person's confirm; Hancock 45970 Barbering stays blocked.
+
+**Not complete yet, unblocked (S811, S812):** **DECIDED** `d-hand-read-batch-public-line-s811`; 102 hand-read records LIVE: verbatim in [`roadmap_archive_10`](roadmap_archive_10.md), *Moved from lanes/program-requirements-harvest.md (S856 checkpoint)*.
+
+## Moved from INDEX.md, *Update history* (S881, first checkpoint)
+
+- **2026-12-29 (Sky 880, a fourteenth checkpoint, full, that saves):** the microcopy standard and its skill; CPL Pathways from a student's side; 3,352 outcome lists at 27 colleges without their own label; El Camino's outcomes; 41 more catalog records. The handoff is [`session_881_handoff.md`](session_881_handoff.md).

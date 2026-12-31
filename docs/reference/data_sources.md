@@ -337,7 +337,7 @@ visitor's browser on sidebar open, hover or focus; the ids are `kb/reference/cvc
 CVC's College filter, read 2026-12-15; Calbright, North Orange Continuing Education and San Diego College of Continuing
 Education are not in the filter). A harvest was deliberately not built: nothing is stored. Connection: none needed;
 `search.cvc.edu` is on the Default cloud environment's allowed hosts (Sam approved, 2026-12-15). Lane:
-[`my-college-action-page`](lanes/my-college-action-page.md).
+[`cpl-pathways`](lanes/cpl-pathways.md).
 
 ### The CAEP noncredit inventory
 Handed over by Sam for the meeting of 2026-11-25 with the CDE Adult Education Office and LWDA (S735); registered by S860,
