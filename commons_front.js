@@ -694,7 +694,7 @@
     "#commons/lists/exhibits/job/nosubj": "Credentials with no common subject code",
     "#commons/lists/subjects/job/codes": "Local subject codes with no curated common subject",
     "#commons/lists/subjects/job/codenames": "Local subject codes whose name points to another common subject",
-    "#collect/hunts": "Sources COBI cannot read"
+    "#collect/hunts": "Sources COBI cannot read yet"
   };
   function jobName(to, fallback) { return JOB_NAMES[to] || fallback; }
   /* A job worked in batches says so in its own words (it.round); COBIx's placement of the misfile job, #3055, 2026-12-22. */
@@ -2487,10 +2487,10 @@
     if (at) rows = [at].concat(rows.filter(function (r) { return r !== at; }));   /* the row the address names leads */
     return [at ? p(["Opened at one row, marked below: " + (at.college || "Statewide") + ", " + String(at.kind || "a hunt").replace(/_/g, " ")
         + (at.found_on ? ", found " + longDay(at.found_on) : "") + ". ", a("#commons/bar/sources", "Show every row")], "cmf-hunt-at-line") : null,
-      barHead("sources", fmt(H.rows.length), [" sources COBI cannot read"]),
+      barHead("sources", fmt(H.rows.length), [" sources COBI cannot read yet"]),
       HU ? p(["Reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck. ", el("a", { href: toBar("#collect/hunts"), "aria-label": "See full list of sources COBI cannot read", text: "See full list" })]) : null,
       pick ? p([fmt(rows.length) + " at " + pick.name + "."]) : null,
-      rows.length ? barTable("Sources COBI cannot read", [["College", "20%"], ["Reason", "40%"], ["Owner", "24%"], ["Recheck", "16%"]],
+      rows.length ? barTable("Sources COBI cannot read yet", [["College", "20%"], ["Reason", "40%"], ["Owner", "24%"], ["Recheck", "16%"]],
         rows.map(function (r) {
           var here = r === at;
           return el("tr", { id: huntRowId(r.key), "data-hunt": r.key || null, "aria-current": here ? "true" : null, cls: here ? "cmf-hunt-at" : null }, [

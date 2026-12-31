@@ -8,7 +8,7 @@
 //   (D1) ⭐ with every card ruled live the round asks for none, and one card left unruled is the one it asks for;
 //   (D2) the read sends apikey and Authorization, the doubt page's headers, and asks for that page's own rows;
 //   (D3) ⭐ the job's count names its list's build day (Pacific time), never a bare stale figure;
-//   (D5) ⭐ the Sources COBI cannot read job: "1 outline site", and its recheck is the one date it names.
+//   (D5) ⭐ the Sources COBI cannot read yet job: "1 outline site", and its recheck is the one date it names.
 // Run from repo root: `npm test` (or `node tests/commons_doubt_live_overlay.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");

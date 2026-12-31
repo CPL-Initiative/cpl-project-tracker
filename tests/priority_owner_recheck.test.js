@@ -1,6 +1,6 @@
 // Every Priority List row and every Collect hunt row renders with an owner and a recheck date (S764; Sam, 2026-12-02,
 // 3:31 AM PT, relayed by COBIx: "We don't want any rules that cause sources to go silent or dormant or on hold and then
-// forgotten"). The rows Sam saw signed out with neither: Sources COBI cannot read, Course outlines (COR): no source
+// forgotten"). The rows Sam saw signed out with neither: Sources COBI cannot read yet, Course outlines (COR): no source
 // found yet, Colleges whose course outlines are stuck.
 //
 // WHAT THIS GUARDS (each line names the mutation that turns it red):
@@ -71,7 +71,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const by = Object.fromEntries(items.map((it) => [it.key, it]));
   /* The shared recheck is computed, never typed (COBIx's audit, Dec 15; S812): the first Monday after the data day. */
   const RC = F.jobRecheck(M), isMon = new Date(RC + "T00:00:00Z").getUTCDay() === 1;
-  check("(2) ⭐ Sources COBI cannot read, COR no source found yet and the stuck outlines are COBI's, rechecked on the computed Monday or their rows' own date",
+  check("(2) ⭐ Sources COBI cannot read yet, COR no source found yet and the stuck outlines are COBI's, rechecked on the computed Monday or their rows' own date",
     isMon && by.hunts.owner === "COBI" && by.cor.owner === "COBI" && by.stuck.owner === "COBI" && by.cor.recheck === RC && by.stuck.recheck === RC
       && by.hunts.recheck === "2999-01-03", [by.hunts, by.cor, by.stuck].map((it) => it.owner + " " + it.recheck));
   check("(2) a curation row is the CPL curator's, a role and never a name", ["held", "nosubj", "exhibit", "titles", "doubt", "decision-0"].every((k) => by[k] && /^CPL curator$/.test(by[k].owner)));
@@ -80,7 +80,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const built = (await require("../scripts/build_priority_items.js").build({})).items, hj = built.find((x) => x.id === "hunts");
   check("(3) the Priority List builds from the committed files", built.length > 3, built.length);
   check("(3) ⭐ every job carries its owner and a recheck date", built.every((x) => x.owner && DATE.test(x.recheck || "")), built.filter((x) => !x.owner || !DATE.test(x.recheck || "")).map((x) => x.id));
-  check("(3) the Sources COBI cannot read job names COBI as its owner", !hj || hj.owner === "COBI", hj && hj.owner);
+  check("(3) the Sources COBI cannot read yet job names COBI as its owner", !hj || hj.owner === "COBI", hj && hj.owner);
 
   // (4) the hunt view over the committed file.
   const HD = JSON.parse(fs.readFileSync("kb/status/collect_hunts.json", "utf8"));
