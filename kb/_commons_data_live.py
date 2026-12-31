@@ -49,7 +49,7 @@ THE RULES, each the repo's own and never restated:
             Active control numbers), compared on kb/course_key.py's key (upper case, spaces and hyphens removed,
             leading zeros folded where the fold is unambiguous at the college; S761); "SLO courses on Active
             programs" is the same set met by course_outcomes' keys of kind slo. A row flagged misfiled
-            (kb/loaded_outranks_notes.py MISFILED_FLAGS: tenant_college_differs, control_number_conflict) is left
+            (kb/loaded_outranks_notes.py MISFILED_FLAGS: control_number_conflict) is left
             out of every outcomes count, so a course another college's outline was filed under never reads loaded.
   colleges  the identity crosswalk, through the builder's own Resolver: a college's COCI spellings (Calbright's and
             the continuing-education campuses' " Credit" twins) count once, programs deduplicated by control
@@ -121,8 +121,8 @@ TABLES = {
     "programs": "coci_college_programs (status Active, Active - Teachout Only, Approved; distinct control numbers)",
     "records": "program_requirement_records (counts by HEAD; by status through the college's control numbers)",
     "program_courses": "coci_program_courses (distinct course codes on Active programs)",
-    "outcomes": "course_outcomes (distinct course keys, kind slo or objective; rows flagged tenant_college_differs or "
-                "control_number_conflict left out)",
+    "outcomes": "course_outcomes (distinct course keys, kind slo or objective; rows flagged control_number_conflict "
+                "left out)",
     "registry": "program_source_registry (counts by HEAD, read as booleans)",
     "totals": "collection_totals() over chatbox_college_courses, course_outcomes (kind slo, every row) and "
               "program_requirement_records (statewide alone)",
