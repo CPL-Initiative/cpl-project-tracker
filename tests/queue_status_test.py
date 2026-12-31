@@ -247,6 +247,14 @@ with tempfile.TemporaryDirectory() as d:
                    "collected_with_gaps": {"programs": 2208}, "set_aside": {"programs": 161}}, f)
     hs = M.census_headline(hist, cp)
     check("the census's set-aside rides on its day", hs and hs[-1].get("set_aside") == 161 and M.census_set_aside(cp) == 161, hs)
+    # A program flagged discontinued is set aside too: main went red when the census's first one was left as work (S881).
+    with open(cp, encoding="utf-8") as f:
+        gone = json.load(f)
+    gone["discontinued"] = {"programs": 2}
+    gp = cp + ".gone"
+    with open(gp, "w", encoding="utf-8") as f:
+        json.dump(gone, f)
+    check("and the programs flagged discontinued ride with it", M.census_set_aside(gp) == 163, M.census_set_aside(gp))
     with open(cp, "w", encoding="utf-8") as f:
         json.dump({"basis": "committed", "universe": 20282, "passing": 15710, "written_at": "2026-11-29 07:44Z"}, f)
     check("a census without a live count leaves the headline alone", M.census_headline(hist, cp) is None)

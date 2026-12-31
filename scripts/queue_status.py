@@ -416,13 +416,17 @@ def census_gaps_noted(path=CENSUS):
 
 def census_set_aside(path=CENSUS):
     """The census's programs set aside, college to confirm (Sam, 2026-12-09, r-set-aside-not-in-catalog-ad-sam-2026-12-09:
-    letters A and D of the not-in-catalog rounds, out of the outstanding count), or None when the file holds none."""
+    letters A and D of the not-in-catalog rounds, out of the outstanding count), with those flagged discontinued, which are
+    out of the queue the same way (kb/_catalog_coverage.py counts both); None when the file holds no set-aside."""
     try:
         with open(path, encoding="utf-8") as f:
-            n = (json.load(f).get("set_aside") or {}).get("programs")
+            c = json.load(f)
     except (OSError, ValueError):
         return None
-    return n if isinstance(n, int) and not isinstance(n, bool) else None
+    n, gone = ((c.get(k) or {}).get("programs") for k in ("set_aside", "discontinued"))
+    if not isinstance(n, int) or isinstance(n, bool):
+        return None
+    return n + (gone if isinstance(gone, int) and not isinstance(gone, bool) else 0)
 
 
 def census_duplicates(path=CENSUS):

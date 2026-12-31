@@ -67,7 +67,7 @@ check("(9) each college recounts the same way",
           and c["fields"]["programs"]["denominator_bucket"] == "offered"
           for c, r in ((c, next(r for r in rows9 if r["id"] == c["id"])) for c in B9["colleges"])))
 check("(9) a program still to collect stays in the denominator",
-      P9["needed"] - P9["collected"] == sum(r["gap"] + (r.get("discontinued") or 0) for r in rows9) > 0,
+      P9["needed"] - P9["collected"] == sum(r["gap"] for r in rows9) > 0,
       P9["needed"] - P9["collected"])
 check("(9) the course fields say how many colleges have a catalog course list on file",
       S9["fields"]["slos"]["catalog_checked"] == {"colleges": 19, "of": F["colleges"]} == S9["courses_catalog_checked"]
@@ -125,8 +125,13 @@ check("(6) a college's set-aside leaves its programs and program outcomes needed
       c1["fields"]["programs"]["needed"] == c0["fields"]["programs"]["needed"] - 5
       and c1["fields"]["plos"]["needed"] == c0["fields"]["plos"]["needed"] - 5
       and c1["fields"]["slos"] == c0["fields"]["slos"], (c1["fields"], c0["fields"]))
-check("(6) the set-aside is never collected: collected = active - set aside - gap - discontinued",
-      c1["fields"]["programs"]["collected"] == one["active"] - 5 - one["gap"] - (one.get("discontinued") or 0))
+check("(6) the set-aside is never collected: collected = active - set aside - gap",
+      c1["fields"]["programs"]["collected"] == one["active"] - 5 - (one.get("discontinued") or 0) - one["gap"])
+gone = CC.college(dict(rows[0], set_aside=5, discontinued=2))["fields"]
+check("(6) a program flagged discontinued is set aside too, so nothing is left to collect for it (S881)",
+      gone["programs"]["needed"] == c1["fields"]["programs"]["needed"] - 2 and gone["programs"]["set_aside"] == 7
+      and gone["plos"]["needed"] == c1["fields"]["plos"]["needed"] - 2
+      and gone["programs"]["needed"] + gone["programs"]["tail"] - gone["programs"]["collected"] == rows[0]["gap"], gone["programs"])
 S6 = CC.block([one] + rows[1:])["statewide"]
 check("(6) statewide carries the set-aside count, and the rows still sum to the headline",
       S6["set_aside"] == 5 and S6["fields"]["programs"]["set_aside"] == 5
