@@ -481,13 +481,14 @@ places file says. `kb/reference/college_collection_paths.json` names each colleg
 ### The catalogs of 48 more colleges, and two colleges' own program pages
 Found by Sky 881, 2026-12-31. Holders: the colleges, in their 2026-27 catalogs (`ROUND_7` in `kb/_program_outcomes_printed.py`
 names them). San Diego Mesa and Taft print no outcomes for these programs in the catalog. Each prints a list on its own page
-of the program or its field, at www.sdmesa.edu and www.taftcollege.edu/o/academics. What they hold: at 28 of the colleges, a
-list for some of the programs whose records held none. Plug-in: 520 outcomes for 128 records, and 199 records left empty (as
-of 2026-12-31, from the receipts). Mt. San Antonio (92), Palomar (23), Cerritos (13) and Compton (10) hold most of the empty
-ones. Connection: the one the sixteen catalogs above have. Two sites were not read. Cerritos's page of program outcomes
-(www.cerritos.edu/academics/academic-affairs/slo/pslo-statements.htm) reset the connection three times, and Monterey
-Peninsula's catalog asks each visitor to pass a bot check. `kb/reference/college_collection_paths.json` names each college's
-page. Lane: [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+of the program or its field, at www.sdmesa.edu and www.taftcollege.edu/o/academics, and these seven pages name no catalog
+year. What they hold: at 28 of the colleges, a list for some of the programs whose records held none. Plug-in: 520 outcomes
+for 128 records, and 199 records left empty (as of 2026-12-31, from the receipts). Mt. San Antonio (92), Palomar (23),
+Cerritos (13) and Compton (10) hold most of the empty ones. Connection: the one the sixteen catalogs above have. Two sites
+were not read. Cerritos's page of program outcomes (www.cerritos.edu/academics/academic-affairs/slo/pslo-statements.htm)
+reset the connection three times, and Monterey Peninsula's catalog asks each visitor to pass a bot check.
+`kb/reference/college_collection_paths.json` names each college's page. Lane:
+[`program-requirements-harvest`](lanes/program-requirements-harvest.md).
 
 ### San Diego College of Continuing Education's outcomes page
 Found by Sky 880 on 2026-12-27, after its course outlines turned out to print no outcomes. Holder: the college, at
