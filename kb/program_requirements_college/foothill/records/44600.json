@@ -122,6 +122,7 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
+    "Students will demonstrate appropriate use of business terms and concepts across a standard breadth of business functions (R&D, Mfg, Sales, Mktg, Ops, IT, Acctg, Finance, etc.).",
     "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects."
    ],
    "careers": [
@@ -194,5 +195,51 @@
    "Units are quarter units (Foothill is on the quarter system); the certificate total of 18 matches the award band 12Q to fewer than 24Q."
   ]
  },
- "extracted_run": "39671107254"
+ "extracted_run": "39671107254",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_foothill_20261231",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "complete_partial_list",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/business-administration/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Business Administration",
+   "printed_award": "AA = Associate in Arts Degree; CA = Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "business-administration",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate appropriate use of business terms and concepts across a standard breadth of business functions (R&D, Mfg, Sales, Mktg, Ops, IT, Acctg, Finance, etc.).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects.",
+    "lines": [
+     3
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "the excerpt begins mid-list, so the first visible outcome is truncated ('...ropriate use of business terms and concepts...') and was not recorded.": "",
+   "Earlier outcomes may be missing from the text.": ""
+  }
+ }
 }

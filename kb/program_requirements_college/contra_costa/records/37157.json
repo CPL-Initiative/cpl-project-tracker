@@ -147,7 +147,8 @@
    "outcomes": [
     "Students who complete the program will be able to demonstrate an understanding of Latinos and Chicanos as a diverse population, including ethnic, racial, gender and sexual diversity.",
     "Students who complete the program will be able to explain major moments in the history of Latinos and Chicanos, including their struggles for gender and sexual equality, political empowerment and access to U.S. political institutions.",
-    "Students who complete the program will be able to explain the cultural experiences and contributions of Latinos and Chicanos to the United States, including those of women and Les"
+    "Students who complete the program will be able to explain the cultural experiences and contributions of Latinos and Chicanos to the United States, including those of women and Lesbian, Gay, Bisexual, and Transsexual (LGBT) people.",
+    "Students who complete the program will be able to explain processes of Latino racial and ethnic formations."
    ],
    "careers": [
     "Government careers",
@@ -341,5 +342,69 @@
    "The page header and summary say 18-19 credits for the major and 60 overall."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=76",
+   "heading": "Learning Outcomes",
+   "printed_title": "Social Justice: Latino and Chicano Studies",
+   "printed_award": "Associate of Arts (A.A.) for Transfer",
+   "printed_control_number": "37157",
+   "printed_sets": [
+    "Social Justice: Latino and Chicano Studies - A.A.T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "6c9d6d35-380a-11f0-a76c-43728f194234",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students who complete the program will be able to demonstrate an understanding of Latinos and Chicanos as a diverse population, including ethnic, racial, gender and sexual diversity.",
+    "Students who complete the program will be able to explain major moments in the history of Latinos and Chicanos, including their struggles for gender and sexual equality, political empowerment and access to U.S. political institutions.",
+    "Students who complete the program will be able to explain the cultural experiences and contributions of Latinos and Chicanos to the United States, including those of women and Les"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students who complete the program will be able to demonstrate an understanding of Latinos and Chicanos as a diverse population, including ethnic, racial, gender and sexual diversity.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students who complete the program will be able to explain major moments in the history of Latinos and Chicanos, including their struggles for gender and sexual equality, political empowerment and access to U.S. political institutions.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students who complete the program will be able to explain the cultural experiences and contributions of Latinos and Chicanos to the United States, including those of women and Lesbian, Gay, Bisexual, and Transsexual (LGBT) people.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students who complete the program will be able to explain processes of Latino racial and ethnic formations.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The third program outcome is cut off in the source text ('...including those of women and Les');": "",
+   "it is copied as printed and any further outcomes are missing.": ""
+  }
+ }
 }

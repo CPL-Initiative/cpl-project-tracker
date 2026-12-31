@@ -144,7 +144,10 @@
    },
    "electives_fill_degree": true,
    "outcomes": [
-    "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, antiblackness, racial capitalism, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, exploitation colonialism, xenophobia, intersectionality, and anti-racism as analyzed in Chicana and Chicano Studies."
+    "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, antiblackness, racial capitalism, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, exploitation colonialism, xenophobia, intersectionality, and anti-racism as analyzed in Chicana and Chicano Studies.",
+    "Apply theory and knowledge produced by Chicana, Chicano, Latina, and Latino American communities to describe understanding of the critical events, histories, cultures, intellectual traditions, contributions, lived-experiences and social struggles of those groups with a particular emphasis on subjection or subject formation, agency and group-affirmation.",
+    "Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Chicana, Chicano, Latina, and Latino American communities.",
+    "Explain and assess, while critically situating within historical context, how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced, enacted, and studied by Chicana, Chicano, Latina, Latino, and Latinx Americans are relevant to current and structural issues at the communal, local, national, international, and transnational political levels as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies."
    ],
    "careers": [
     "non-profit organizations",
@@ -320,5 +323,67 @@
    "words": "Completion of General Education requirements, plus electives as needed to reach 60 units.\n42"
   }
  ],
- "read_run": "38979725726"
+ "read_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=155",
+   "heading": "Learning Outcomes",
+   "printed_title": "Chicana and Chicano Studies AA",
+   "printed_award": null,
+   "printed_control_number": "43686",
+   "printed_sets": [
+    "Chicana and Chicano Studies AA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "98cada7d-ca54-11f0-8f3d-8f7f0430b1d0",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, antiblackness, racial capitalism, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, exploitation colonialism, xenophobia, intersectionality, and anti-racism as analyzed in Chicana and Chicano Studies."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, antiblackness, racial capitalism, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, exploitation colonialism, xenophobia, intersectionality, and anti-racism as analyzed in Chicana and Chicano Studies.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply theory and knowledge produced by Chicana, Chicano, Latina, and Latino American communities to describe understanding of the critical events, histories, cultures, intellectual traditions, contributions, lived-experiences and social struggles of those groups with a particular emphasis on subjection or subject formation, agency and group-affirmation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Chicana, Chicano, Latina, and Latino American communities.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Explain and assess, while critically situating within historical context, how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced, enacted, and studied by Chicana, Chicano, Latina, Latino, and Latinx Americans are relevant to current and structural issues at the communal, local, national, international, and transnational political levels as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The Program Outcomes list is cut off mid-sentence at outcome 2 ('Apply theory and knowledge produced by Chicana, Chicano, Latina, and Latino A...');": "",
+   "only outcome 1 is recorded, outcome 2 and any later outcomes need review against the full page.": ""
+  }
+ }
 }

@@ -124,7 +124,8 @@
    "outcomes": [
     "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
     "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental",
-    "Students will demonstrate positive interaction strategies that suppo"
+    "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+    "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession."
    ],
    "careers": []
   },
@@ -367,5 +368,70 @@
    "No careers or job titles are named; the description mentions only entry-level employment and qualification for the California Child Development Permit."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=32",
+   "heading": "Learning Outcomes",
+   "printed_title": "Child and Family Education Cert",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "20198",
+   "printed_sets": [
+    "Child and Family Education Cert"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "0bc97ba8-ca55-11f0-8f3d-41585e85d936",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental",
+    "Students will demonstrate positive interaction strategies that suppo"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The Program Outcomes text is cut off: outcome 2 appears to end mid-sentence ('...support learning through developmental') and outcome 3 ends mid-word ('that suppo').": "",
+   "They are recorded as printed;": "",
+   "a reviewer should check the full outcomes on the source page.": ""
+  }
+ }
 }

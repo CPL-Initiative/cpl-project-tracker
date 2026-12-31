@@ -146,7 +146,8 @@
    "outcomes": [
     "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipmen",
     "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
-    "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coating"
+    "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coatings to industry standards.",
+    "Evaluate, analyze, color-sand and final detail a vehicle for customer delivery to industry standard."
    ],
    "careers": [
     "cost estimator",
@@ -270,5 +271,69 @@
    },
    "words": "Completion of General Education requirements, plus electives as needed to reach 60 units.\n30"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=12",
+   "heading": "Learning Outcomes",
+   "printed_title": "Automotive Refinishing Specialist AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "10237",
+   "printed_sets": [
+    "Automotive Refinishing Specialist AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "7b211a38-ed87-11f0-a9ac-190e4d6a4030",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipmen",
+    "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+    "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coating"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipmen",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coatings to industry standards.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate, analyze, color-sand and final detail a vehicle for customer delivery to industry standard.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "Program outcomes appear truncated in the source (outcome 1 ends 'equipmen', outcome 3 ends 'paint coating');": "",
+   "copied as printed.": ""
+  }
+ }
 }

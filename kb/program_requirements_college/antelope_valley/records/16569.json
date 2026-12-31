@@ -142,7 +142,9 @@
    "outcomes": [
     "Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
     "Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
-    "Analyze and evaluate critical aspects of the fire protection job"
+    "Analyze and evaluate critical aspects of the fire protection job relative to safe work practices, standards, proper use of tools, power equipment, apparatus, and personal protective equipment.",
+    "Use and properly interpret drawings, plans, and maps including, topographic and street maps to identify location of the fire protection equipment or incident location as well as hazards associated with incident location.",
+    "Value diversity within the community and/or agency served by Emergency Services Personnel through good citizenship and understanding the fire fighter's role in the modern community."
    ],
    "careers": [
     "fire fighting"
@@ -289,5 +291,76 @@
    "Career recorded as 'fire fighting' from 'enhanced employability in the field of fire fighting'; the description also mentions 'supervisory and management positions', not recorded as a named career."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=132",
+   "heading": "Learning Outcomes",
+   "printed_title": "Wildland Fire Technology AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "16569",
+   "printed_sets": [
+    "Wildland Fire Technology AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "6e87adaf-ca5d-11f0-8f3d-4342ceb0cc73",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+    "Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+    "Analyze and evaluate critical aspects of the fire protection job"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze and evaluate critical aspects of the fire protection job relative to safe work practices, standards, proper use of tools, power equipment, apparatus, and personal protective equipment.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use and properly interpret drawings, plans, and maps including, topographic and street maps to identify location of the fire protection equipment or incident location as well as hazards associated with incident location.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Value diversity within the community and/or agency served by Emergency Services Personnel through good citizenship and understanding the fire fighter's role in the modern community.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "Third program outcome is printed without a closing period;": "",
+   "copied as printed.": ""
+  }
+ }
 }

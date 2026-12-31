@@ -164,7 +164,8 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Solve engineering problems related to civil, electrical, mechanical, or materials engineering at the level of a lower division engineering major."
+    "Solve engineering problems related to civil, electrical, mechanical, or materials engineering at the level of a lower division engineering major.",
+    "Apply scientific, mathematical, economic, social, and practical knowledge in order to design and build structures, machines, devices, systems, and materials."
    ],
    "careers": []
   },
@@ -297,5 +298,54 @@
    "Potential Careers section prints 'None'; careers left empty. The description mentions engineers and students interested in chemistry, physics, biology and medicine but does not present these as career outcomes."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=73",
+   "heading": "Learning Outcomes",
+   "printed_title": "Engineering",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "01393",
+   "printed_sets": [
+    "Engineering - A.S. degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "9e8de327-593a-11f1-bbb6-f13d234f1f81",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Solve engineering problems related to civil, electrical, mechanical, or materials engineering at the level of a lower division engineering major."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Solve engineering problems related to civil, electrical, mechanical, or materials engineering at the level of a lower division engineering major.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply scientific, mathematical, economic, social, and practical knowledge in order to design and build structures, machines, devices, systems, and materials.",
+    "lines": [
+     3
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "Program Outcomes: the second outcome is cut off in the text ('Apply scientific, mathematical, economic, social, and practical knowledge in order to design and build struct');": "",
+   "it was not recorded because it is incomplete.": "",
+   "Reviewer should check the source for the full text and any further outcomes.": ""
+  }
+ }
 }

@@ -125,7 +125,8 @@
     "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using gas welding processes.",
     "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using arc welding processes.",
     "Inspect and evaluate welds to assure that they meet industry standards.",
-    "Analyze and evaluate the welding area to assure safe work practices, proper equipment usage, and proper use of personal protective"
+    "Analyze and evaluate the welding area to assure safe work practices, proper equipment usage, and proper use of personal protective equipment.",
+    "Read and properly interpret industry standard blueprints and architectural drawings."
    ],
    "careers": [
     "welding field"
@@ -226,5 +227,78 @@
   ]
  },
  "extracted_run": "45574354887",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=29",
+   "heading": "Learning Outcomes",
+   "printed_title": "Welding Cert",
+   "printed_award": "Certificate requiring 18 to fewer than 30 semester units (valid only through 2018-2019)",
+   "printed_control_number": "20186",
+   "printed_sets": [
+    "Welding Cert"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "55adad2b-ca5d-11f0-8f3d-ad0c4b0149c7",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using gas welding processes.",
+    "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using arc welding processes.",
+    "Inspect and evaluate welds to assure that they meet industry standards.",
+    "Analyze and evaluate the welding area to assure safe work practices, proper equipment usage, and proper use of personal protective"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using gas welding processes.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using arc welding processes.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Inspect and evaluate welds to assure that they meet industry standards.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze and evaluate the welding area to assure safe work practices, proper equipment usage, and proper use of personal protective equipment.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Read and properly interpret industry standard blueprints and architectural drawings.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The 'Program Outcomes' list is cut off at the end of the text: outcome 4 ends mid-sentence ('...proper use of personal protective').": "",
+   "It is recorded as printed;": "",
+   "there may be further outcomes not captured.": ""
+  }
+ }
 }

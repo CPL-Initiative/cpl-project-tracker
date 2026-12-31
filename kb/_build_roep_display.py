@@ -1125,9 +1125,11 @@ def gaps_for(college: str, platform: str, award: str, measure: str, filed: dict,
         g.append({"kind": "Fixed by a rerun", "owner": "procedure", "where": proc,
                   "text": "A person's reading found a misread; the fix went into the procedure, and the rerun's record is the one shown."})
     # A record that holds outcomes shows no note that its page prints none (S881, American River 04536).
+    # Nor, once its list was completed, a note that the list is cut off.
     outcomes = (rec.get("program") or {}).get("outcomes")
+    answered = (filed.get("plo_handover") or {}).get("notes_answered")
     for n in rec.get("notes") or []:
-        said = beside_outcomes(n) if outcomes else n
+        said = beside_outcomes(n, answered) if outcomes else n
         if said:
             g.append({"kind": "Reader's note", "owner": "procedure", "where": proc, "text": said})
     return g

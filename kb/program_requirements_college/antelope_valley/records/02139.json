@@ -144,7 +144,8 @@
     "Understand and apply ethical principles to work effectively as a business manager in a diverse, globalized business setting.",
     "Prepare and analyze basic financial statements, financial ratios, cash flow projections, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
     "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including effective use of appropriate technologies, preparation of written reports, and delivery of formal presentations.",
-    "Exhibit an understanding of the legal and social envi"
+    "Exhibit an understanding of the legal and social environment of business, particularly regarding civil and criminal law, consumer protection, contracts, employment, and personal property rights.",
+    "Demonstrate proficiency in business technology and software applications, utilizing critical thinking and analytical skills to solve real-world business problems."
    ],
    "careers": [
     "accounting",
@@ -464,5 +465,78 @@
   ]
  },
  "extracted_run": "45574354887",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=19",
+   "heading": "Learning Outcomes",
+   "printed_title": "General Business AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "2139",
+   "printed_sets": [
+    "General Business AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "28c5d524-ed91-11f0-a9ac-bb10c16e252b",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Understand and apply ethical principles to work effectively as a business manager in a diverse, globalized business setting.",
+    "Prepare and analyze basic financial statements, financial ratios, cash flow projections, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+    "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including effective use of appropriate technologies, preparation of written reports, and delivery of formal presentations.",
+    "Exhibit an understanding of the legal and social envi"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Understand and apply ethical principles to work effectively as a business manager in a diverse, globalized business setting.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Prepare and analyze basic financial statements, financial ratios, cash flow projections, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including effective use of appropriate technologies, preparation of written reports, and delivery of formal presentations.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Exhibit an understanding of the legal and social environment of business, particularly regarding civil and criminal law, consumer protection, contracts, employment, and personal property rights.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate proficiency in business technology and software applications, utilizing critical thinking and analytical skills to solve real-world business problems.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "Program outcome 4 is cut off in the source text ('...legal and social envi');": "",
+   "recorded as printed, not completed.": "",
+   "The outcomes list may continue beyond the truncation.": ""
+  }
+ }
 }

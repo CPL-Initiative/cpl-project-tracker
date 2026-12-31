@@ -123,7 +123,8 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
-    "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices."
+    "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession."
    ],
    "careers": [
     "Transitional Kindergarten (TK) teachers",
@@ -251,5 +252,62 @@
    "Proposal sequence table places CFE 116 in Year 2 Spring and CFE 211 in Year 2 Fall, differing from the Recommended Pathway term order; requirements are the same."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=32",
+   "heading": "Learning Outcomes",
+   "printed_title": "Child and Family Education Specialization with Core 8 Option Certificate (24 Unit)",
+   "printed_award": null,
+   "printed_control_number": "43840",
+   "printed_sets": [
+    "Child and Family Education Specialization with Core 8 Option Certificate (24 Unit)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "11cacef6-ca55-11f0-8f3d-7783446efe6a",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+    "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "Program Outcomes list is cut off mid-word in the third outcome ('...deepen underst');": "",
+   "only the two complete outcomes were recorded.": "",
+   "Reviewer should check the full list.": ""
+  }
+ }
 }
