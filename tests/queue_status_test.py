@@ -201,7 +201,7 @@ check("⭐ the harvest row credits a renamed course from the course key's own SQ
       and all("('%s', '%s', '%s')" % (c, o, n) in _hs for c, by in M.CK.renamed_pairs().items() for o, ns in by.items() for n in ns),
       _hs[2600:3400])
 check("the harvest row leaves misfiled outline rows, and the statewide outline's, out of the match",
-      "not (coalesce(o.flags, '{}'::text[]) && array['tenant_college_differs', 'control_number_conflict', 'statewide_template']::text[])" in _hs, _hs[:200])
+      "not (coalesce(o.flags, '{}'::text[]) && array['control_number_conflict', 'statewide_template']::text[])" in _hs, _hs[:200])
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _commons_data_live as _CDL  # noqa: E402
 import course_key as _CK  # noqa: E402

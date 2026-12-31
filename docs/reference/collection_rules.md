@@ -13,7 +13,7 @@ blockers to Sam (Dec 1, 2026). The rules are in CLAUDE.md "Collection rules"; th
 Areas: Courses, Programs, Subjects, Exhibits, Common CRs, Commons Clarity, Viz, Connect, Cobi.
 
 ## Two rules the code enforces (kept here, not in CLAUDE.md)
-- **Misfiled rows are kept, not counted.** A row flagged `tenant_college_differs` or `control_number_conflict` is left out of every loaded count.
+- **Misfiled rows are kept, not counted.** A row flagged `control_number_conflict` is left out of every loaded count. A row flagged `tenant_college_differs` counts: since December 31 (#6003) the reader files it there only where the course has the outline's code or title.
 - **One course key.** Uppercase, spaces and hyphens removed, leading zeros folded where the match is one to one (`ACCT 1` is `ACCT 001`). SQL, scheduler and pages share it.
 
 ## Before a load
@@ -21,7 +21,7 @@ Areas: Courses, Programs, Subjects, Exhibits, Common CRs, Commons Clarity, Viz, 
 - [ ] Every row gets a bare snake_case flag and a 0-100 confidence (keep a row's own). One filter on the flag removes the batch.
 - [ ] Dry run first. It prints rows in, rows filed, rows skipped (with reasons), by college. A skip with no reason is a bug.
 - [ ] Courses are matched with the shared course key (leading zeros folded one to one). Rows that match no program are kept and flagged.
-- [ ] A row under the wrong college is kept, flagged `tenant_college_differs` or `control_number_conflict`, and left out of every loaded count.
+- [ ] A row under the wrong college is kept, flagged `control_number_conflict`, and left out of every loaded count.
 - [ ] An add-only load declares `-- declared-rows: <schema.table> <N> max` (Sam, Dec 1, 3:01 PM PT): 0 to N rows load, each skipped key is named on the receipt, and rows past N go to `public.load_overflow`, flagged with the load id and the reason, never the live table. Every other load (a delete, an overwrite, an update) keeps its exact count, and more rows than the PR declares is a hard stop.
 - [ ] Name the apply step in the PR body: the workflow and its trigger (`supabase-migrate.yml` from a merged `kb/migrations/.apply`, or the load workflow and its trigger file) and who runs it.
 - [ ] A receipt with ids, a one-line undo, and one live SELECT that shows the rows. A delete or overwrite copies the rows to a backup first.

@@ -184,11 +184,13 @@ def _census_mod():
     return mod
 
 
-MISFILED_FLAGS = ("tenant_college_differs", "control_number_conflict")   # kb/loaded_outranks_notes.py's list
+# One row that another college's read files here, right or wrong, is no load of this college (S847n), so this list keeps
+# tenant_college_differs where the live counts dropped it (S881, kb/loaded_outranks_notes.py): it judges a receipt.
+NO_LOAD_FLAGS = ("tenant_college_differs", "control_number_conflict")
 
 
 def _misfiled(receipt, root=KB):
-    """(college, course code) pairs a receipt's reads flag as misfiled. A read files a course under another college
+    """(college, course code) pairs a receipt's reads flag as no load. A read files a course under another college
     when the course's control number belongs there; the row loads, kept and flagged, and is no load of that college
     (S847n: Glendale's read filed one course each under Diablo Valley, East Los Angeles and Pasadena City, and
     Pasadena City, which has no source, read as loaded). A read file that is not on disk names none."""
@@ -199,7 +201,7 @@ def _misfiled(receipt, root=KB):
         if not os.path.exists(path):
             continue
         for row in _json(path).get("rows") or []:
-            if set(row.get("flags") or ()) & set(MISFILED_FLAGS):
+            if set(row.get("flags") or ()) & set(NO_LOAD_FLAGS):
                 out.add((row.get("college"), row.get("code")))
     return out
 

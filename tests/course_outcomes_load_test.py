@@ -1169,8 +1169,9 @@ def _():
     assert load.other_read_split([row], {key: [_stand_in("ART 1")]}, dates) == ([row], [], []), "the college's own waits on a substitute"
     held = load.other_read_split([row], {key: [_stand_in("ART 1", flags=())]}, dates)[1]
     assert len(held) == 1, "a newer row of the college's own still holds an older read's block"
-    assert load.own_keys({key: [_stand_in("ART 1")]}) == set() == load.own_keys({key: [_stand_in("ART 1", flags=("tenant_college_differs",))]})
-    assert load.own_keys({key: [_stand_in("ART 1", flags=("one_source",))]}) == {load._posted_key(*key)}
+    assert load.own_keys({key: [_stand_in("ART 1")]}) == set() == load.own_keys({key: [_stand_in("ART 1", flags=("control_number_conflict",))]})
+    for flag in ("one_source", "tenant_college_differs"):   # an outline another college's read files here is this college's own (S881)
+        assert load.own_keys({key: [_stand_in("ART 1", flags=(flag,))]}) == {load._posted_key(*key)}, flag
     assert "flags" in load.OTHER_SELECT, "the live read by college must carry the flags"
 
 

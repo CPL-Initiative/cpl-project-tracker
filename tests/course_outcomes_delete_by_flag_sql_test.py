@@ -43,8 +43,9 @@ check("⭐ a dry run unless p_dry_run is false: the dry branch returns before an
       and code.index("if coalesce(p_dry_run, true) then") < code.index("insert into public.course_outcomes_flag_backup")
       and re.search(r"if coalesce\(p_dry_run, true\) then\s+return ", code))
 prot = re.search(r"protected constant text\[\] := array\[(.*?)\];", code)
-check("⭐ GUARD: the protected flags are exactly the two misfiled flags, the same list the Commons counts leave out",
-      prot and [x.strip(" '") for x in prot.group(1).split(",")] == list(LO.MISFILED_FLAGS), prot.group(1) if prot else "")
+check("⭐ GUARD: the protected flags are exactly KEPT_FLAGS, and every flag the Commons counts leave out as misfiled is one",
+      prot and [x.strip(" '") for x in prot.group(1).split(",")] == list(LO.KEPT_FLAGS) and set(LO.MISFILED_FLAGS) <= set(LO.KEPT_FLAGS),
+      prot.group(1) if prot else "")
 check("⭐ GUARD: every row it removes is chosen with the protected flags excluded, at the select and at the delete",
       "where flags @> array[p_flag] and not (flags && protected)" in code
       and "delete from public.course_outcomes where id = any(ids) and not (flags && protected);" in code
@@ -72,7 +73,7 @@ check("the table comment's flag list is exactly COBIx's six (consolidated list, 
       _flags and [f.strip() for f in _flags.group(1).split(",")] == ["queue_verdict_stale", "source_program_page",
                                                                      "objectives_from_page_source", "not_in_program_records",
                                                                      "control_number_conflict", "held_by_objectives_reread"]
-      and all(f in _comment for f in LO.MISFILED_FLAGS), _comment[-400:])
+      and all(f in _comment for f in LO.KEPT_FLAGS), _comment[-400:])
 for name, text in ((MIG, sql), (RB, rb)):
     rows, _, why = RUN.declarations(text)
     check("%s: the runner reads its header (declared-rows public.course_outcomes 0) and finds no transaction control" % os.path.basename(name),
