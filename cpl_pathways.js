@@ -6725,7 +6725,7 @@
       window.CPL_TABS.loadScript("cpl_pathways_credential.js", "CPL_PATHWAYS_CREDENTIAL", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_school.js", "CPL_PATHWAYS_SCHOOL", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_requests.js", "CPL_PATHWAYS_REQUESTS", pageLanded);
-      window.CPL_TABS.loadScript("cpl_pathways_partner.js", "CPL_PATHWAYS_PARTNER", pageLanded);
+      window.CPL_TABS.loadScript("cpl_pathways_partner_facts.js", "CPL_PARTNER_PATHS", function () { window.CPL_TABS.loadScript("cpl_pathways_partner.js", "CPL_PATHWAYS_PARTNER", pageLanded); });
       window.CPL_TABS.loadScript("cpl_pathways_course.js", "CPL_PATHWAYS_COURSE", landed);
       window.CPL_TABS.loadScript("cpl_pathways_list.js", "CPL_PATHWAYS_LIST", landed);
       window.CPL_TABS.loadScript("cpl_pathways_sent.js", "CPL_PATHWAYS_SENT", landed);
