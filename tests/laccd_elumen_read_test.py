@@ -330,6 +330,17 @@ def _():
     assert R.confidence_of("JOURNAL 219-1", "Techniques", "CCC000000001", "here", act, ref)["confidence"] == 95
 
 
+@check("the letters after a number are part of it, four of them or a space before them: ANT 001 L is the lab, never ANT 001 (S881)")
+def _():
+    assert R.join_key("ANT 001 L") == R.join_key("ANT 001L") == "ANT|1L" and R.join_key("ANT 001") == "ANT|1"
+    assert R.join_key("MATH 300PLUS") == R.join_key("MATH300PLUS") == "MATH|300PLUS"
+    assert R.join_key("PLNT SC 710") == "PLNTSC|710" and R.join_key("ESL PRON") is None
+    act = {"here": {"by_key": {R.join_key(c): c for c in ("ANT 001", "ANT 001L")}, "by_norm": {"ANT 001": "ANT 001"}}}
+    ref = {"slugs": {"here": {"titles": {}, "controls": {}}}, "ctrl_college": {}, "mis_of_slug": {"here": "111"}}
+    m = R.confidence_of("ANT 001 L", "Biological Anthropology Laboratory", None, "here", act, ref)
+    assert m["record_code"] == "ANT 001L" and "code_norm_only" not in m["flags"], m
+
+
 @check("self-recall: each outline of the filed LACCD read with a hyphenated number is filed under the code it prints; by code AND "
        "title the state's list names one course for at least 430 of the 453, and two for none (S881)")
 def _():

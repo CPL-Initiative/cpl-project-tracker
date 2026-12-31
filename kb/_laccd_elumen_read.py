@@ -197,15 +197,17 @@ def join_key(code: str | None) -> str | None:
     read PLNTSC|710, ASL|1, ASL|1. norm_code keeps one word of a subject ("SC 710"), so two subjects can share it;
     this key is tried first, norm_code after it. A hyphen between two digits stands inside the number: the outline's and
     the state list's KIN 386-1 is the program file's KIN3861, and both read KIN|3861 (S881: KIN 386-1 had read KIN|1, so
-    358 of the LACCD read's 453 outlines with such a number were filed under another course)."""
+    358 of the LACCD read's 453 outlines with such a number were filed under another course). Up to four letters after the
+    digits are in the number, and a space before them is not: MATH 300PLUS reads MATH|300PLUS, and ANT 001 L is the state
+    list's ANT 001L, never ANT 001."""
     up = re.sub(r"(?<=\d)-(?=\d)", "", (code or "").upper().strip())
     # The number starts at its first digit, so a letter before it joins the subject on both sides ("A S L001" and
     # "A S L 001" read ASL|1; RCCD's "KIN-A11" reads KINA|11).
-    m = re.match(r"^(.*?)[ \-]*(\d{1,5}(?:[A-Z]{1,3}\d{0,2})?)$", up)
+    m = re.match(r"^(.*?)[ \-]*(\d{1,5}(?: ?[A-Z]{1,4}\d{0,2})?)$", up)
     if not m or not m.group(1):
         return None
     subj = re.sub(r"[^A-Z]", "", m.group(1))
-    num = re.sub(r"^0+(?=\d)", "", m.group(2))
+    num = re.sub(r"^0+(?=\d)", "", m.group(2).replace(" ", ""))
     return "%s|%s" % (subj, num) if subj else None
 
 
