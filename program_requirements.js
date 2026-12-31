@@ -1872,6 +1872,8 @@
   function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
   /* The system an outcome was read from, in parentheses, or "" where it has no name to print (outcome_source_words.js). */
   function sourceName(o) { var N = window.CPL_OUTCOME_SOURCE, name = N ? N.word(o.source_system) : ""; return name ? " (" + name + ")" : ""; }
+  /* Its lines, numbered once and able to wrap (the same file). */
+  function outcomeLines(o) { var N = window.CPL_OUTCOME_SOURCE, items = o.outcomes || []; return N && N.lines ? N.lines(items) : items; }
   function codeKey(code) { return String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   var outcomeIndex = {};
   function outcomeCodes(college) {
@@ -1961,9 +1963,9 @@
     });
   }
   function outcomesBlock(o) {
-    var maps = o.maps_to || [];
-    var list = o.shape === "paragraph" && o.outcomes.length === 1 ? el("p", { text: o.outcomes[0] })
-      : el("ol", { cls: "prh-outlist" }, o.outcomes.map(function (t, i) {
+    var maps = o.maps_to || [], items = outcomeLines(o);
+    var list = o.shape === "paragraph" && items.length === 1 ? el("p", { text: items[0] })
+      : el("ol", { cls: "prh-outlist" }, items.map(function (t, i) {
         var m = maps[i] && maps[i].length ? maps[i] : null;
         return el("li", {}, [t, m ? el("span", { cls: "prh-alts", text: "Maps to: " + m.join("; ") }) : null]);
       }));
