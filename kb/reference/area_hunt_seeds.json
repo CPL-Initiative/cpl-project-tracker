@@ -2,14 +2,14 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 237,
+  "rows": 234,
   "by_area": {
    "exhibits": 28,
-   "subjects": 7,
+   "subjects": 6,
    "common_crs": 2,
    "courses": 73,
    "programs": 107,
-   "skyview": 4,
+   "skyview": 2,
    "library": 4,
    "credentials": 11,
    "signin": 1,
@@ -1499,38 +1499,6 @@
    "owner": "COBIx",
    "from": "/workspace/cobix/notes/20261202-citrus-cod-shared-cn.md",
    "rank": null,
-   "id": "hunt-skyview-citrus-desert-confirm",
-   "kind": "coci_cn_confirm",
-   "college": "College of the Desert",
-   "source": "Live COCI (coci2.ccctechcenter.org/courses), Control Number filter, one number at a time",
-   "reason": "110 control numbers in the COCI list export carry both Citrus College and College of the Desert. MIS course basic fall 2025 (kb/reference/cb_course_basic_fall2025.csv) places 103 at College of the Desert alone, and COBIx's live COCI sample of 2026-12-02 covers 2 of the other 7 (CCC000625148, CCC000635371). Five are confirmed by neither. All 110 are pinned in kb/reference/coci_false_college_rows.json with their evidence.",
-   "examples": [
-    "CCC000255006",
-    "CCC000631334",
-    "CCC000649368"
-   ],
-   "frees": {
-    "n": 5,
-    "what": "control numbers"
-   },
-   "actions": [
-    "Check each on live COCI's Control Number filter",
-    "Desert alone: record the evidence in kb/reference/coci_false_college_rows.json",
-    "Listed under Citrus: remove it from the list, which restores the Citrus row at the next regen",
-    "Recheck on 2026-12-09"
-   ],
-   "pillar": "Collect",
-   "what_is_unreachable": "Whether each of the five numbers confirmed by neither MIS nor the live sample is College of the Desert's alone",
-   "key": "coci_cn_confirm|hunt-skyview-citrus-desert-confirm",
-   "examples_note": "five numbers: also CCC000649881 and CCC000652561"
-  },
-  {
-   "area": "skyview",
-   "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
-   "owner": "COBIx",
-   "from": "/workspace/cobix/notes/20261202-citrus-cod-shared-cn.md",
-   "rank": null,
    "id": "hunt-skyview-coci-collision-ccc000572195",
    "kind": "coci_cn_collision",
    "college": "Statewide",
@@ -1552,35 +1520,6 @@
    "pillar": "Connect",
    "what_is_unreachable": "Which college owns CCC000572195",
    "key": "coci_cn_collision|hunt-skyview-coci-collision-ccc000572195"
-  },
-  {
-   "area": "skyview",
-   "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
-   "owner": "COBIx",
-   "from": "/workspace/cobix/notes/20261202-citrus-cod-shared-cn.md",
-   "rank": null,
-   "id": "hunt-skyview-ccc000546118-riverside-norco",
-   "kind": "coci_cn_district_check",
-   "college": "Norco College",
-   "source": "Live COCI plus the Riverside City College and Norco College catalogs",
-   "reason": "Live COCI lists CCC000546118 only as Riverside City College SOC 1H; the COCI list export also files Norco College CHI 11 under it. Same district, so it needs its own catalog check before any drop rule.",
-   "examples": [
-    "Riverside City College SOC 1H",
-    "Norco College CHI 11"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "control numbers"
-   },
-   "actions": [
-    "Check both catalogs for the course and its number",
-    "No drop rule until the catalogs agree",
-    "Recheck on 2026-12-09"
-   ],
-   "pillar": "Collect",
-   "what_is_unreachable": "Whether Norco College's CHI 11 row on CCC000546118 is a false copy",
-   "key": "coci_cn_district_check|hunt-skyview-ccc000546118-riverside-norco"
   },
   {
    "area": "skyview",
@@ -1614,37 +1553,6 @@
    "what_is_unreachable": "A version of rule W that makes no wrong auto-accept on the decided cards",
    "key": "confidence_rule_wrong_accept|hunt-courses-rule-w-wrong-accept",
    "recheck_note": "S872n, 2026-12-24 about 12:17Z: the held-out calibration on main now reads 300 decided cards and rule W makes 2 wrong auto-accepts beside 9 right (it was 1 wrong in 3 on 149 cards on Dec 5). W and D are still HELD_RULES, run() applies neither, and tests/ccr_confidence_rules_test.py passes 54 of 54. The rule's fix or a ruling is still owed; the second wrong card was not named tonight."
-  },
-  {
-   "area": "subjects",
-   "id": "hunt-subjects-remint-evidence-bar",
-   "kind": "subject_remint_evidence_bar",
-   "college": "Statewide",
-   "source": "kb/status/mid_outcomes_compare_2026-12-02.md and kb/status/mid_readiness.json (the draft gate d-remint-ready-gate-draft-s707)",
-   "reason": "The re-mint evidence records wait for Sam to adopt the readiness bar; no committed bar-P rule names where the 259 ready M-IDs come from (COBIx names it on #4101)",
-   "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
-   "owner": "Subjects (Sam rules)",
-   "examples": [
-    "ADS 190 X",
-    "AG-AB 104",
-    "AG-EH 132 X"
-   ],
-   "frees": {
-    "n": 259,
-    "what": "M-IDs ready for a re-mint evidence record"
-   },
-   "actions": [
-    "Adopt the bar as drafted",
-    "Change the bar",
-    "On recheck, if no outcome, show 'outcome not recorded'"
-   ],
-   "key": "subject_remint_evidence_bar|hunt-subjects-remint-evidence-bar",
-   "from": "docs/reference/lanes/common-subjects-reference.md NEXT (4), S766; COBIx on #4103",
-   "pillar": "Curate",
-   "rank": 2,
-   "what_is_unreachable": "Sam's adoption of the re-mint readiness bar",
-   "note": "A Curate ruling for Sam, not a source hunt; the 49 C-ID/CCN candidates stay review-only"
   },
   {
    "area": "programs",
@@ -9088,6 +8996,51 @@
     "owner": "Sky (Courses)"
    },
    "area": "courses"
+  },
+  {
+   "id": "hunt-subjects-remint-evidence-bar",
+   "kind": "close",
+   "reason": "The bar this row waited for is adopted. On December 8, 2026, 4:12 PM PT, Sam replaced bar P with 3 districts whose outline text covers at least 25% of an M-ID's members (docs/reference/sam_rulings.md, #4414). kb/_mid_mapped_readiness.py applies it, and kb/status/mapped_remint_readiness.json names every ready M-ID under it (907 of 2,644 on December 31), so the 259 of the old draft have a rule and a list. The evidence records themselves are ruled (December 15, 4:22 PM PT, #4893) and written for 646 M-IDs in kb/status/remint_evidence.json.",
+   "on": "2026-12-31",
+   "by": "S881",
+   "before": {
+    "frees": {
+     "n": 259,
+     "what": "M-IDs ready for a re-mint evidence record"
+    },
+    "owner": "Subjects (Sam rules)"
+   },
+   "area": "subjects"
+  },
+  {
+   "id": "hunt-skyview-citrus-desert-confirm",
+   "kind": "close",
+   "reason": "All five numbers are College of the Desert courses, and kb/reference/coci_false_college_rows.json now holds the evidence for each. The fall 2025 state list files 1,344 courses at Citrus College and none of the five numbers or codes. It lists MATH-010 College Algebra and SPAN-024 Latin American Short Story at College of the Desert under newer numbers, and gives the next number after MATH 010S and CIS 312 to Desert's MATH-210S and CIS-313. Desert's 2026-27 catalog lists MATH 001P in its Liberal Arts: Math and Science A.A., and COBIx read all five on Desert's catalog course pages on December 31.",
+   "on": "2026-12-31",
+   "by": "S881",
+   "before": {
+    "frees": {
+     "n": 5,
+     "what": "control numbers"
+    },
+    "owner": "COBIx"
+   },
+   "area": "skyview"
+  },
+  {
+   "id": "hunt-skyview-ccc000546118-riverside-norco",
+   "kind": "close",
+   "reason": "Norco College's CHI 11 row on CCC000546118 is a false copy. The fall 2025 state list (kb/reference/cb_course_basic_fall2025.csv) gives CCC000546118 to Riverside City College SOC-1H alone, Norco's CHI-11 Chinese Culture and Civilization its own number CCC000534131, and Riverside's CHI-11 the number CCC000420662. Both colleges' filed catalogs name CHI 11, so the course is real and only the number is wrong. What is left is a correction of the course list, not a source to find: Norco's CHI 11 still sits in SOCI M1058 under Sociology's TOP code.",
+   "on": "2026-12-31",
+   "by": "S881",
+   "before": {
+    "frees": {
+     "n": 1,
+     "what": "control numbers"
+    },
+    "owner": "COBIx"
+   },
+   "area": "skyview"
   }
  ]
 }
