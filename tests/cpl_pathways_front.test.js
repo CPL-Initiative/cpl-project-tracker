@@ -14,7 +14,7 @@
 //   (g) a reviewer's figures on the public page;
 //   (h) the stories: the file's own, the first two photos alone fetched, Pause photos, one still photo for a reader who
 //       asks for less motion, and a page that stands without them;
-//   (i) Back, the side menu's press and another tab: nobody starts over;
+//   (i) Back, the side menu's press and another tab: each opens the general view fresh;
 //   (j) late or missing files: the page stands on its own files, and without them the tab opens on its List;
 //   (k) the link rule, the shared header, tokens in place of raw hex, plain words, American headings;
 //   (l) a program that opens on the other side: the visit's side holds from a List, an address and a stackable program;
@@ -147,7 +147,7 @@ const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
   check("⭐ (d) the words open the search, on every college's pathways that name the work, the most credit first", p.at() === "#cpl-pathways/search/ironworker" && found().join("|") === "Field Ironworkers|Construction Technology|Ironworker Safety", [p.at(), found()]);
   check("(d) its title is the search, its line counts the colleges in the rows", p.title() === "Ironworker" && p.lead() === "2 colleges offer it. CPL counts at both.", p.lead());
   await p.back();
-  check("⭐ (i) Back returns to the front page with the words still typed", p.at() === "#cpl-pathways" && p.root.querySelector(".cplpf-front") === page && box.value === "ironworker");
+  check("⭐ (i) Back returns to the front page, its box empty again (Sam, 2026-12-31)", p.at() === "#cpl-pathways" && p.root.querySelector(".cplpf-front") === page && box.value === "", box.value);
   await find("iron");
   check("⭐ (d) a start of a word finds it, and never the middle of another", found().includes("Ironworker Safety") && !p.ways().includes("Environmental Science"), p.ways());
   await p.back(); await find("welding", "Norco College");
@@ -186,13 +186,14 @@ const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
 
   // ── (i) Back, the side menu, another tab ──
   await p.back();
-  check("(i) Back keeps the college and the side picked", p.at() === "#cpl-pathways" && sel.value === "Cerritos College" && p.find("College").getAttribute("aria-pressed") === "true");
-  await p.press("Search"); await p.menu();
+  check("⭐ (i) Back clears the college and keeps the side picked", p.at() === "#cpl-pathways" && sel.value === "" && p.find("College").getAttribute("aria-pressed") === "true", sel.value);
+  await p.choose(sel, "Cerritos College"); await p.press("Search"); await p.menu();
   check("⭐ (i) the side menu's press on the open tab opens the front page", p.at() === "#cpl-pathways" && p.title() === "CPL Pathways" && !!p.root.querySelector(".cplpf-front"), [p.at(), p.title()]);
-  await p.press("Search"); await p.leave("exhibits"); await p.menu();
-  check("⭐ (i) a reader back from another tab finds the view as they left it, under its own address", p.title() === "Cerritos College" && !!p.root.querySelector(".cplpc") && p.at() === "#cpl-pathways/college/Cerritos%20College", [p.at(), p.title()]);
+  await p.choose(sel, "Cerritos College"); await p.press("Search");
   p.w.CPL_SESSION.stashReturnTab("cpl-pathways");
   check("(i) a sign-in link returns to the view on screen", JSON.parse(p.local.cpl_sb_return_tab).tab === "cpl-pathways/college/Cerritos%20College", p.local.cpl_sb_return_tab);
+  await p.leave("exhibits"); await p.menu();
+  check("⭐ (i) a reader back from another tab starts fresh on the front page", p.title() === "CPL Pathways" && !!p.root.querySelector(".cplpf-front") && p.at() === "#cpl-pathways" && sel.value === "", [p.at(), p.title(), sel.value]);
   check("(a) the page threw nothing", !p.errors.length, p.errors);
   p.w.close();
 

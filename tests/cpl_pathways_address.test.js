@@ -195,7 +195,7 @@ function visit(p, hash) {
   bare.w.dispatchEvent(new bare.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-pathways" } }));
   check("(4) the unlock's re-fire on the same visit keeps the reader's place (the college's page)", pathText(bare) === "" && !!bare.root.querySelector(COLLEGE), pathText(bare));
   visit(bare, "#cpl-pathways");
-  check("(4) a later visit by the bare address keeps the reader's place, as before", colOf(bare) === F2.college && !!bare.root.querySelector(COLLEGE));
+  check("(4) ⭐ a later visit by the bare address starts fresh on the front page (Sam, 2026-12-31)", !bare.root.querySelector(COLLEGE) && !!bare.root.querySelector(".cplpf-front"), bare.w.location.hash);
   const u = page("#cpl-pathways/pathway/no-such-pathway/record/00000");
   check("(4) an unknown id opens no pathway, and shows every college", pathText(u) === "" && colOf(u) === "" && !!u.root.querySelector("#cplpw-list"), pathText(u));
 
