@@ -36,7 +36,7 @@
     var e = r.evidence;
     if (!e) return r.page ? "The course, its pathway and the credit it could give are on this page.\n" + r.page : "";
     return "The page below " + (e.compared ? "compares the two, skill area by skill area" + (e.confidence == null ? "" : ", with an overall confidence of " + e.confidence + " out of 100") : "sets the two side by side") +
-      (e.draft ? (e.compared && e.confidence != null ? "," : "") + " and drafts the exhibit for the MAP platform" : "") + ".\n" + e.url;
+      (e.draft ? (e.compared ? "," : "") + " and drafts the exhibit for the MAP platform" : "") + ".\n" + e.url;
   }
   function words(r) {
     var held = r.credentials, one = held.length === 1, course = r.code ? " for " + r.code + (r.title ? ", " + r.title + "," : "") : "";

@@ -12,6 +12,7 @@
 // WHAT IT SAYS. The course, the exhibits and the college the request named, as they were sent. The form hands over no
 // contact detail, so none can show. A person on the CPL team reads each request. COBI sends no mail, and nothing here says
 // one was sent. The other courses are the program's own that could take a credential, less those this visit has asked for.
+// THE LETTER (2026-12-30) puts the request in words for the college's CPL coordinator. Its reader sends it, or does not.
 // WHAT IT KEEPS: that a request was sent, in this page's memory alone. In another visit its address opens the program.
 // The same for every reader: a student may ask a college to adopt a credential too (Sam, 2026-12-28).
 // Guarded by tests/cpl_pathways_sent.test.js.
@@ -99,12 +100,26 @@
     say(false);
     return p;
   }
+  /* ── The letter: the request in words, for its reader to send (cpl_letter.js) ── */
+  function letter(t, code, opener) {
+    var got = of(t.rec, code), ask = t.P.request(t.rec, code), by = {}, body = t.el("div", "cplpw-cside-body"), p = t.el("p", null, "Reading the contacts…");
+    p.setAttribute("role", "status"); body.appendChild(p);
+    (ask ? ask.m.items : []).forEach(function (it) { by[it.title] = it.colleges || []; });
+    t.P.side(t.rec, "Letter", "Resize the letter", body, opener, { sub: t.el("span", "cplpyc-sub", got.college) });
+    Promise.all([t.P.letter(), t.P.contacts(got.college)]).then(function (x) {
+      if (!x[0]) { p.textContent = "The letter did not load. Close and reopen to try again."; return; }
+      body.replaceChild(x[0].node({ college: got.college, code: code, title: t.title(code), page: location.href.replace(/\/sent(\/public)?$/, ""),
+        credentials: got.exhibits.map(function (e) { return { name: window.CPL_PATHWAYS_COURSE.plain(e), at: by[e] || [] }; }) }, x[1] && { email: x[1].coordinator || "" }), p);
+    });
+  }
   function page(t, code) {
     ensureCss();
     var rec = t.rec, rest = more(rec), name = W().words, box = t.el("section", "cplpw-rmain cplpys", asked(t, code)), cards = t.el("ul", "cplpf-three");
     box.setAttribute("aria-label", "Request recorded");
     function toPathway() { t.k.openPart({}); }
     if (rest.length) cards.appendChild(t.F.card([t.named(t.F.word(name.spell(rest.length) + " more " + (rest.length === 1 ? "course" : "courses"), toPathway), name.spell(rest.length) + " more " + (rest.length === 1 ? "course" : "courses") + " on this pathway"), courses(t, rest)]));
+    var say = t.opens(t.F.word("Letter", function () { letter(t, code, say); }));
+    cards.insertBefore(t.F.card([t.named(say, "Letter to " + of(rec, code).college), t.el("p", null, "Ready for you to send.")]), cards.firstChild);
     cards.appendChild(t.F.card([t.out(PLAN + encodeURIComponent(rec.college), "College CPL Plan"), t.el("p", null, "One page to share.")]));
     // The Catalog's own list for the college, once it is read. With none, or none to read, the card is left out.
     t.P.adoptFirst(rec.college).then(function (recs) {

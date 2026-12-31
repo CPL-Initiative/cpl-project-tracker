@@ -428,6 +428,7 @@ publish cpl_funding_ess.js
 publish cpl_funding_nudge.js
 publish cpl_funding_performance.js
 publish cpl_funding_public.html
+publish cpl_letter.js
 publish cpl_memory.js
 publish cpl_news.js
 publish cpl_pathways.js
