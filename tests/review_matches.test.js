@@ -98,7 +98,8 @@ const planted = spawnSync("python3", ["-c", `
 import copy, glob, json, sys
 sys.path.insert(0, "kb")
 import _build_review_matches as B
-doc = json.load(open(sorted(glob.glob("kb/reference/review_matches/*.json"))[0], encoding="utf-8"))
+docs = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob("kb/reference/review_matches/*.json"))]
+doc = next(d for d in docs if d.get("courses"))
 row = next(r for c in doc["courses"] for r in c["rows"] if 0 < r["score"] < 100)
 said, reads = [s[0] for s in doc["skills"]], B.Reads(B.ROOT)
 def stops(change):

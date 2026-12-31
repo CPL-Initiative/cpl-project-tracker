@@ -125,11 +125,11 @@ function settle() { return new Promise(function (r) { setTimeout(r, 30); }); }
   check("an invariant above its target is marked by class AND word",
     collision && collision.classList.contains("above") && /Above target 0/.test(collision.textContent));
   check("a flagged card (nc) leaves the counts: one collision, not two",
-    collision && collision.querySelector(".pl-stat-value").textContent === "1");
+    collision && collision.querySelector(".n").textContent === "1");
   const offScheme = stats[1];
   check("the off-scheme row with a blank discipline is not counted, in words",
     offScheme && offScheme.classList.contains("at") && /At target 0; 1 more with a blank discipline is not counted/.test(offScheme.textContent));
-  const labels = stats.map(function (s) { return s.querySelector(".pl-stat-label").textContent; });
+  const labels = stats.map(function (s) { return s.querySelector(".l").textContent; });
   check("supporting cards use the Courses List's words", labels.indexOf("Local courses span several common subjects") >= 0 &&
     labels.indexOf("Local subject points to another common subject") >= 0 && labels.indexOf("A unit anomaly") >= 0);
   const status = document.getElementById("pl-receipt-status").textContent;

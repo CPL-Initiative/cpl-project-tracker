@@ -94,6 +94,18 @@ function boot(dom, { withPhrase } = {}) {
     return !!list && report && report.style.display === "none";
   })());
 
+  // ── the kind counts: open figures that filter ──
+  {
+    const figs = () => Array.from(root.querySelectorAll(".mem-tiles .cpl-figs > button")), rows = () => root.querySelectorAll(".mem-list li").length;
+    const f = () => figs().filter((b) => b.querySelector(".n").firstChild.textContent !== "0")[0], n = () => parseInt(f().querySelector(".n").textContent, 10);
+    const first = rows(), quiet = figs().every((b) => b.getAttribute("aria-pressed") === "false");
+    f().click();
+    check("figures: ⭐ a kind's count lists that kind, says it is in use and keeps the focus", quiet && figs().length === 9 && !/\.mem-tile[ :.{]/.test(src) &&
+      f().getAttribute("aria-pressed") === "true" && rows() === n() && rows() < first && doc.activeElement === f(), rows() + " of " + first);
+    f().click();
+    check("figures: ⭐ a second press lets go", f().getAttribute("aria-pressed") === "false" && rows() === first, rows() + " of " + first);
+  }
+
   // ── switch to the report view ──
   let repThrew = false;
   try { api._setViewMode("report"); } catch (e) { repThrew = true; console.error("report render threw:", e); }

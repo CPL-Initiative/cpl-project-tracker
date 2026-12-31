@@ -1,7 +1,10 @@
 // Resource Links and the window behind What is CPL? (resource_links.js; Sam, 2026-12-31: "add a 'What is CPL?' link at the
 // top of most cobi views as standard...and make it a popup window that includes some common terms and abbreviations used",
 // "just open the CPL Fact sheet in the popup with focus on that section"). THE FAILURE MODE THIS GUARDS: a window that opens
-// on a section the Fact Sheet no longer has, a list that links a page the site does not publish, or a term with no meaning.
+// on a section the Fact Sheet no longer has, a list that links a page the site does not publish, a term with no meaning, or
+// a window that closes and leaves a keyboard nowhere. The colors a reader sees are measured in a browser (npm run a11y --
+// cobi-what-is-cpl-device): jsdom resolves no var(), and a browser puts a ground of its own behind a frame whose light or
+// dark differs from its page's.
 //   node tests/resource_links.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -11,11 +14,13 @@ function check(name, ok, why) { results.push([name, !!ok, why]); }
 const txt = (n) => (n ? n.textContent.replace(/\s+/g, " ").trim() : "");
 function page(html) { const w = new JSDOM("<!doctype html><html><body>" + (html || "") + "</body></html>", { url: "https://page.test/", runScripts: "outside-only", pretendToBeVisual: true }).window; w.eval(SRC); return w; }
 const press = (w, n) => n.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+const escape = (w, n) => n.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+const wait = () => new Promise((r) => setTimeout(r, 40));
 
 (async () => {
   // ── (a) a header that already holds the public list ──
   let w = page('<nav><button data-cplh-links aria-controls="p">Resource Links</button><div id="p"><ul class="cplh-nav"><li><a href="#">MAP</a></li></ul></div></nav>');
-  w.eval(SRC); await new Promise((r) => setTimeout(r, 40));
+  w.eval(SRC); await wait();
   const said = [...w.document.querySelectorAll("#p li")].map((li) => txt(li.firstElementChild));
   check("⭐ (a) What is CPL? and Common terms come first in a page's own list, once", said.join() === "What is CPL?,Common terms,MAP", said);
 
@@ -39,6 +44,9 @@ const press = (w, n) => n.dispatchEvent(new w.MouseEvent("click", { bubbles: tru
   const sec = s.getElementById("what-is-cpl"), hidden = (n) => { for (; n && n.style; n = n.parentNode) if (n.style.display === "none") return true; return false; };
   check("⭐ (c) that section stands alone: no header, no other section, and its title once", !hidden(sec.querySelector("p")) && hidden(sec.querySelector("h2")) && hidden(s.querySelector("header.cplh")) && [...s.querySelectorAll("main > section")].every((x) => x === sec || hidden(x)));
   check("(c) a link in it opens in its own tab", [...sec.querySelectorAll("a[href]")].length > 0 && [...sec.querySelectorAll("a[href]")].every((a) => a.target === "_blank"));
+  escape(s.defaultView, sec.querySelector("a[href]"));
+  check("⭐ (c) Escape pressed inside that section closes the window, and the word that opened it has the focus", !D.hasAttribute("open") && w.document.activeElement === w.document.querySelector('#p [data-cpllk="cpl"]'), txt(w.document.activeElement).slice(0, 40));
+  press(w, w.document.querySelector('#p [data-cpllk="cpl"]'));
   Object.defineProperty(f, "contentDocument", { configurable: true, get() { throw new Error("another site's copy"); } });
   f.dispatchEvent(new w.Event("load"));
   check("(c) where the page cannot be reached, the Fact Sheet stands whole and scrolls", f.style.height === "70vh", f.style.height);
@@ -55,7 +63,44 @@ const press = (w, n) => n.dispatchEvent(new w.MouseEvent("click", { bubbles: tru
   press(w, D);
   check("(d) a press outside the window closes it", !D.hasAttribute("open"));
 
+  // ── (f) the way out: the focus comes back to a word the reader can see ──
+  // The public header itself, from a page that has it: its list shuts as soon as the focus leaves it for the window.
+  const CAT = fs.readFileSync("library/adopt/index.html", "utf8"), top = CAT.slice(CAT.indexOf('<header class="cplh"'), CAT.indexOf("<!-- cpl-public-header:end -->"));
+  let v = page(top.replace(/<script>[\s\S]*<\/script>/, "")); v.eval(top.match(/<script>([\s\S]*)<\/script>/)[1]); await wait();
+  const word = v.document.querySelector("[data-cplh-links]"), shelf = v.document.getElementById(word.getAttribute("aria-controls")), ask = shelf.querySelector('[data-cpllk="cpl"]');
+  let heard = 0; v.document.addEventListener("keydown", () => { heard++; });
+  for (const [how, out] of [["Escape", (win) => escape(v, win.querySelector("#cpllk-h"))], ["Close", (win) => press(v, win.querySelector("[data-cpllk-close]"))], ["a press outside it", (win) => press(v, win)]]) {
+    press(v, word); ask.focus(); press(v, ask);
+    const win = v.document.querySelector("dialog.cpllk"), stood = win.hasAttribute("open"), shut = shelf.hidden;
+    out(win);
+    check("⭐ (f) " + how + " closes it, and the word that opens the list has the focus, the list having shut", stood && shut && !win.hasAttribute("open") && v.document.activeElement === word, [stood, shut, txt(v.document.activeElement).slice(0, 40)]);
+  }
+  check("⭐ (f) Escape closes the window alone: the page under it never hears the key", heard === 0, heard);
+  // COBI on a phone: the list is opened by a word inside another list, and both shut when the window closes.
+  v = page('<button aria-controls="all">Views</button><div id="all"><button aria-controls="some">Resource Links</button></div><div id="some"><ul class="cplh-nav"><li><button data-cpllk="cpl">What is CPL?</button></li></ul></div>');
+  const [views, more, first] = v.document.querySelectorAll("button"), both = [v.document.getElementById("all"), v.document.getElementById("some")];
+  press(v, first); both.forEach((n) => { n.hidden = true; }); escape(v, v.document.querySelector("#cpllk-h"));
+  check("⭐ (f) a list opened from inside another gives the focus to the first word that still shows", v.document.activeElement === views, txt(v.document.activeElement).slice(0, 40));
+  both[0].hidden = false; press(v, first); escape(v, v.document.querySelector("#cpllk-h"));
+  check("(f) and to the nearer word while that one shows", v.document.activeElement === more, txt(v.document.activeElement).slice(0, 40));
+
+  // ── (g) light or dark: the section takes the window's own, whatever the page says of itself ──
+  const DARK = { color: "rgb(214, 214, 208)", backgroundColor: "rgb(30, 30, 28)" }, LIGHT = { color: "rgb(58, 58, 54)", backgroundColor: "rgb(255, 255, 255)" };   // COBI's, as a browser gives them
+  let now = LIGHT;
+  v = page('<ul class="cplh-nav"><li><button data-cpllk="cpl">What is CPL?</button></li></ul>');
+  const real = v.getComputedStyle.bind(v); v.getComputedStyle = (n, x) => (n.className === "cpllk" ? now : real(n, x));
+  press(v, v.document.querySelector("button"));
+  const held = v.document.querySelector("dialog.cpllk iframe"), inside = new JSDOM(SHEET.replace(/<script[\s\S]*?<\/script>/g, "")).window.document;
+  Object.defineProperty(held, "contentDocument", { configurable: true, value: inside });
+  const says = () => inside.documentElement.getAttribute("data-theme"), again = () => { escape(v, v.document.querySelector("#cpllk-h")); press(v, v.document.querySelector("button")); return says(); };
+  now = DARK; held.dispatchEvent(new v.Event("load"));
+  check("⭐ (g) a dark device with no theme picked, which COBI leaves unsaid: the section is dark", !v.document.documentElement.hasAttribute("data-theme") && says() === "dark", says());
+  now = LIGHT; const l = again(); now = DARK; const k = again();
+  check("⭐ (g) a theme picked between two openings is the section's too", l === "light" && k === "dark", [l, k]);
+
   // ── (e) the look ──
+  const veil = (SRC.match(/\.cpllk::backdrop \{([^}]*)\}/) || [])[1] || "";
+  check("⭐ (e) the veil darkens the page behind in both: the ink's color in light, the ground's in dark", /light-dark\(color-mix\(in srgb, CanvasText \d+%, transparent\), color-mix\(in srgb, Canvas \d+%, transparent\)\)/.test(veil), veil);
   check("⭐ (e) no color of its own: each is a name the page holds", !/#[0-9a-f]{3,8}\b(?![\w-])/i.test(SRC.replace(/"#[^"]*"|'#[^']*'|\/#[^/]*\//g, "")) && ["--surface-opaque", "--text-body", "--text-strong", "--cobalt", "--border"].every((t) => SRC.includes("var(" + t + ",") && new RegExp("[;{\\s]" + t + ":").test(fs.readFileSync("index.html", "utf8"))));
 
   const bad = results.filter((x) => !x[1]);

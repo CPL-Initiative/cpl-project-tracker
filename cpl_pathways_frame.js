@@ -60,8 +60,18 @@
     BAND + " .cplpf-as { display:inline-flex; gap:16px; align-items:baseline; }",
     BAND + " [hidden] { display:none; }",
     /* The light in the header's corner is brightest behind these words, so they sit on a wash of the header's own blue. */
-    BAND + " .cplpf-trail, " + BAND + " .cplpf-who { padding:1px 12px; margin-left:-12px; border-radius:999px; background:color-mix(in srgb, var(--band, var(--seal-blue)) 38%, transparent); }",
-    BAND + " .cplpf-who > *, " + BAND + " .cplpf-as > * { line-height:24px; }",
+    BAND + " .cplpf-trail, " + BAND + " .cplpf-who, " + BAND + " .cplpf-more { padding:1px 12px; margin-left:-12px; border-radius:999px; background:color-mix(in srgb, var(--band, var(--seal-blue)) 38%, transparent); }",
+    BAND + " .cplpf-who > *, " + BAND + " .cplpf-as > *, " + BAND + " .cplpf-more > .cplpf-word { line-height:24px; }",
+    /* Resource Links: the list hangs from the row its word stands in, over the page (Sam, 2026-12-31: "include that on all
+       cobi headers"). It is as wide as the row lets it be, so it never leaves the screen. */
+    BAND + " .cplpf-end { display:flex; flex-wrap:wrap; gap:6px 24px; align-items:baseline; }",
+    BAND + ":has(.cplpf-list:not([hidden])) { z-index:30; }", BAND + " .cplpf-bar:has(.cplpf-list:not([hidden])) { z-index:5; }",
+    BAND + " .cplpf-list { position:absolute; top:calc(100% + 8px); right:var(--cplpf-side); box-sizing:border-box; width:min(36rem, calc(100% - 2 * var(--cplpf-side))); max-height:70vh; overflow:auto; margin:0; padding:6px 20px; list-style:none; border:1px solid var(--border-strong); border-radius:12px; background:var(--surface-opaque); color:var(--text-body); }",
+    BAND + " .cplpf-list li { padding:9px 0; }", BAND + " .cplpf-list li + li { border-top:1px solid var(--border-subtle); }",
+    BAND + " .cplpf-list li > span { display:block; color:var(--text-muted); font-size:.96rem; line-height:1.4; }",
+    BAND + " .cplpf-item { display:inline-block; min-height:24px; padding:0; border:0; background:none; font:600 1rem/1.5 " + SANS + "; color:var(--cobalt); text-align:left; text-decoration:none; cursor:pointer; }",
+    BAND + " .cplpf-item:is(:hover, :focus-visible) { text-decoration:underline; text-underline-offset:3px; }",
+    BAND + " .cplpf-item:focus-visible { outline:3px solid var(--focus-ring); outline-offset:3px; border-radius:3px; }",
     BAND + " .cplpf-word, " + BAND + " .cplpf-word[aria-pressed=true] { color:inherit; font-weight:600; }",
     /* Both sides are white here, so the one that is on carries the bar the List's own Show row puts under its open word. */
     BAND + " .cplpf-word[aria-pressed=true] { font-weight:700; box-shadow:inset 0 -2px 0 currentColor; }",
@@ -229,7 +239,15 @@
     P.as = el("span", "cplpf-as", [lab, P.student, P.college, P.partner]);
     P.as.setAttribute("role", "group"); P.as.setAttribute("aria-labelledby", "cplpf-as");
     P.who = el("div", "cplpf-who", [P.ask, P.as]);
-    P.bar = el("div", "cplpf-bar", [P.way, P.who]);
+    P.links = word("Resource Links", function () { links(P.list.hidden); });
+    P.links.setAttribute("aria-expanded", "false"); P.links.setAttribute("aria-controls", "cplpf-links");
+    P.list = el("ul", "cplpf-list"); P.list.id = "cplpf-links"; P.list.hidden = true;
+    P.more = el("div", "cplpf-more", [P.links, P.list]);
+    P.more.addEventListener("keydown", function (e) { if (e.key === "Escape" && !P.list.hidden) { e.stopPropagation(); links(false); P.links.focus(); } });
+    document.addEventListener("click", function (e) {   // a press elsewhere closes it; one in the window it opened does not
+      if (!P.list.hidden && !P.more.contains(e.target) && !(e.target.closest && e.target.closest("dialog"))) links(false);
+    });
+    P.bar = el("div", "cplpf-bar", [P.way, el("div", "cplpf-end", [P.who, P.more])]);
     P.title = el("h2", "cplpf-title"); P.title.tabIndex = -1;
     P.lead = el("p", "cplpf-lead");
     P.tools = null; P.door = null;
@@ -238,6 +256,16 @@
     P.band = el("div", "cplpf-band cpl-band", [P.page, P.bar, P.head]);
     P.hero = null;
     return P;
+  }
+  /* What is CPL?, the common terms and the public header's list, from the one file every header reads (resource_links.js),
+     asked for when the word is first pressed. */
+  function links(on) {
+    var L = window.CPL_LINKS, T = window.CPL_TABS || {};
+    P.links.setAttribute("aria-expanded", on ? "true" : "false"); P.list.hidden = !on;
+    if (!on || P.list.querySelector(".cplpf-item")) return;
+    if (L) P.list.innerHTML = L.list("cplpf-item");
+    else if (T.loadScript && !P.list.asked) { P.list.asked = true; T.loadScript("resource_links.js", "CPL_LINKS", function () { links(!P.list.hidden); }); }
+    else P.list.textContent = "The list did not load. Reload to try again.";
   }
   function guided(on) { say.guided = on; paint(); changed("guide"); }
   function view(v) {

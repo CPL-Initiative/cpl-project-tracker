@@ -1,0 +1,14 @@
+{
+ "credential": "C-101 Certified Industry 4.0 Associate I - Basic Operations",
+ "issuer": "Smart Automation Certification Alliance  (SACA)",
+ "k": "ce-0efaecc4-6d43-44bc-a19a-a90256e87c70",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "smart automation certification alliance saca|c 101 certified industry 4 0 associate i basic operations", "commit": "23aff9b6138cb29c673bfe52284092ebb9221dcc", "url": "https://credentialengineregistry.org/resources/ce-0efaecc4-6d43-44bc-a19a-a90256e87c70"},
+ "waits": "SACA's public record names a field of work, Industry 4.0 controls, automation and processes, and leaves open what a holder can do. The courses can be compared once SACA's list of skills is on file.",
+ "skills": [
+  ["Industry 4.0 controls, automation, and processes", ""]
+ ],
+ "courses": []
+}

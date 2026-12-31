@@ -86,7 +86,7 @@
   {
    "id": "WELD M1015",
    "title": "Advanced Shielded Metal Arc Welding",
-   "fits": "The advanced stick welding course, with vertical and overhead welds and AWS tests. More colleges teach it than any other of the three.",
+   "fits": "The advanced stick welding course, with vertical and overhead welds and AWS tests.",
    "on_file": ["American River College", "Antelope Valley College", "College of the Canyons", "College of the Desert", "Imperial Valley College", "Laney College", "Lassen College", "Long Beach City College", "Los Angeles Pierce College", "Los Medanos College", "Merced College", "Riverside City College", "San Bernardino Valley College", "Victor Valley College"],
    "rows": [
     {"says": "Identify and apply the correct electrode type, electrode size, current setting, polarity, and welding technique for a given Welding Procedure Specification (WPS).", "score": 80, "skills": ["Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements"], "why": "Covers holding to the settings a procedure names; the welder's procedure may be for another process.",
@@ -117,7 +117,6 @@
     {"says": "Demonstrate advanced welding skills using the Shielded Metal Arc Welding process in the vertical and overhead positions.", "score": 60, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements", "Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries"], "why": "Covers a sound weld to the one procedure the welder chose, which may be another process or position.",
      "asked_by": [
       {"college": "Antelope Valley College", "code": "WELD 130", "kind": "outcome", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Demonstrate advanced welding skills using the Shielded Metal Arc Welding process in the vertical and overhead positions."},
-      {"college": "American River College", "code": "WELD 320", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "demonstrate welding skills on joint designs and positions used in industry."},
       {"college": "College of the Canyons", "code": "WELD 101C", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lab: Demonstrate proficiency in completing vertical and overhead welds using shielded metal arc welding.", "printed_code": "WELD-101C"},
       {"college": "College of the Desert", "code": "WELD 011C", "kind": "outcome", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Demonstrate proper welding techniques using SMAW welding equipment in the overhead position."},
       {"college": "Laney College", "code": "WELD 211C", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Perform (SMAW), Open-Root,V-groove welds, with E6010 & E7018 electrodes, on Steel plates, in the following positions: (1G-Flat, 2G-Horizontal, 3G-Vertical, 4G-OverHead)."},

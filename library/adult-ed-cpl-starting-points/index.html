@@ -14,7 +14,7 @@
 </head>
 <body>
 <style>
-/* Layout: the Credential Catalog's look (library/adopt): public header, a hero with the title, gold-edged figure tiles,
+/* Layout: the Credential Catalog's look (library/adopt): public header, a hero with the title, open figures,
    lede and pickers; tabs; rounded cards and lists; a side panel beside the view; stacked bottom lists; the footer.
    Light unless the reader picks Dark (Sam, 2026-10-24). */
 :root{
@@ -49,12 +49,12 @@ a:focus-visible,button:focus-visible,select:focus-visible,[tabindex]:focus-visib
 .hero h1{color:var(--title);font-size:clamp(1.9rem,1.3rem + 1.6vw,2.6rem);line-height:1.05;letter-spacing:-.02em}
 .title-accent{width:66px;height:4px;background:var(--gold)}
 .lede{max-width:90ch;font-size:1.02rem}
-.facts{display:flex;flex-wrap:wrap;gap:10px}
-.fact{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:8rem;max-width:13rem;padding:6px 12px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;background:var(--surface);color:var(--ink);text-decoration:none}
-a.fact:hover{border-color:var(--line-strong);border-left-color:var(--gold)}
-.fact b{font-family:var(--serif);font-size:1.4rem;line-height:1.1;color:var(--heading);font-variant-numeric:tabular-nums}
-a.fact b{color:var(--link);text-decoration:underline;text-underline-offset:3px}
-.fact span{font-size:.8rem;color:var(--muted);line-height:1.3}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 14px;align-items:start;margin:8px 0 4px}
+.fact{justify-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:24px;max-width:15rem;margin:0;padding:0 0 6px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:inherit;font:inherit;text-align:left}
+button.fact{cursor:pointer}.fact[aria-pressed="true"]{border-bottom-color:var(--band-gold,var(--accent))}
+.fact b{font-family:var(--serif);font-size:clamp(1.9rem,2.6vw,2.6rem);font-weight:600;line-height:1;letter-spacing:-.012em;font-variant-numeric:lining-nums}
+.fact span{font-size:.92rem;font-weight:600;line-height:1.3}
+button.fact:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:3px}
 .picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 14px;align-items:end}
 .pk{display:grid;gap:5px;min-width:0}
 .pk label{color:var(--heading);font-size:.82rem;font-weight:700}
@@ -62,7 +62,7 @@ a.fact b{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .badges{display:flex;flex-wrap:wrap;gap:6px}.badge{display:inline-flex;align-items:center;min-height:25px;padding:1px 9px;border-radius:999px;font:inherit;font-size:.76rem;font-weight:700;white-space:nowrap;border:1px solid transparent;cursor:pointer}.badge.sw{background:var(--sel);color:var(--heading);border-color:var(--line-strong)}.badge.ai{background:var(--surface);color:var(--pill-fg);border:1px dashed var(--line-strong)}.badge:hover{text-decoration:underline;text-underline-offset:2px}
 .pk select{width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--field);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
 #rnote{grid-column:1/-1}
-@media (max-width:1200px){.picker{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:900px){.picker{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.picker{grid-template-columns:1fr}}
+@media (max-width:1200px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.picker{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}.picker{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.picker{grid-template-columns:1fr}}
 .note{font-size:.9rem;color:var(--muted)}
 /* Sized in em, so the chip and pointer scale with the credential name beside it (Sam, 2026-11-29: "shrink the CPL
    link and pointer proportionally to the font size of the credential"); the button keeps its 24px target.
@@ -188,14 +188,14 @@ th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surfac
 <div class="facts">
 <div class="fact"><b>1,733</b><span>adult school programs</span></div>
 <div class="fact"><b>190</b><span>schools in 72 consortia, 14 of them ROPs or county offices</span></div>
-<div class="fact"><b>1,550</b><span>noncredit programs</span></div>
-<div class="fact"><b>64</b><span>noncredit programs with CPL</span></div>
-<div class="fact"><b>667</b><span>prepare for an industry certification or license, at 140 schools</span></div>
-<a class="fact" href="#adopt"><b id="fact-pairs">452</b><span>pairings of a credential with a college that gives credit or could adopt it</span></a><a class="fact" href="#browse"><b id="fact-adopt">27</b><span>credentials with CPL at colleges</span></a>
-<a class="fact" href="#precedent"><b id="fact-thin">12</b><span>credentials only one college gives credit for so far</span></a>
-<a class="fact" href="#build"><b id="fact-build">29</b><span>credentials no college gives credit for yet</span></a>
+<button type="button" class="fact" data-seg="nc" aria-pressed="false"><b>1,550</b><span>noncredit programs</span></button>
+<button type="button" class="fact" data-seg="nccpl" aria-pressed="false"><b id="fact-nccpl">64</b><span>noncredit programs with CPL</span></button>
+<button type="button" class="fact" data-kind="certlic" aria-pressed="false"><b>667</b><span>prepare for an industry certification or license, at 140 schools</span></button>
+<button type="button" class="fact" data-go="adopt"><b id="fact-pairs">452</b><span>pairings of a credential with a college that gives credit or could adopt it</span></button><button type="button" class="fact" data-go="browse" aria-pressed="false"><b id="fact-adopt">27</b><span>credentials with CPL at colleges</span></button>
+<button type="button" class="fact" data-go="precedent" aria-pressed="false"><b id="fact-thin">12</b><span>credentials only one college gives credit for so far</span></button>
+<button type="button" class="fact" data-go="build" aria-pressed="false"><b id="fact-build">29</b><span>credentials no college gives credit for yet</span></button>
 </div>
-<div class="picker"><span class="pk pk-q"><label for="q">Search programs and credentials</label><input id="q" type="search" placeholder="CompTIA, phlebotomy, Part 107, a school" autocomplete="off"></span><span class="pk"><label for="region">Pick a Strong Workforce region</label><select id="region"><option value="">All of California</option></select></span><span class="pk"><label for="sector">Pick an occupation group</label><select id="sector"><option value="">All occupation groups</option></select></span><span class="pk"><label for="site">Pick a training site</label><select id="site"><option value="">All training sites</option></select></span><span class="pk"><label for="seg">Pick who teaches it</label><select id="seg"><option value="">Every provider</option><option value="ae">Adult schools</option><option value="rop">ROPs and county offices</option><option value="nc">College noncredit</option></select></span><span class="pk"><label for="kind">Pick what the program prepares for</label><select id="kind"><option value="">Any program</option><option value="certlic">A certification or license</option></select></span><span class="note" id="rnote"></span></div>
+<div class="picker"><span class="pk pk-q"><label for="q">Search programs and credentials</label><input id="q" type="search" placeholder="CompTIA, phlebotomy, Part 107, a school" autocomplete="off"></span><span class="pk"><label for="region">Pick a Strong Workforce region</label><select id="region"><option value="">All of California</option></select></span><span class="pk"><label for="sector">Pick an occupation group</label><select id="sector"><option value="">All occupation groups</option></select></span><span class="pk"><label for="site">Pick a training site</label><select id="site"><option value="">All training sites</option></select></span><span class="pk"><label for="seg">Pick who teaches it</label><select id="seg"><option value="">Every provider</option><option value="ae">Adult schools</option><option value="rop">ROPs and county offices</option><option value="nc">College noncredit</option><option value="nccpl">College noncredit with CPL</option></select></span><span class="pk"><label for="kind">Pick what the program prepares for</label><select id="kind"><option value="">Any program</option><option value="certlic">A certification or license</option></select></span><span class="note" id="rnote"></span></div>
 </div></section>
 <!-- cpl-public-header:start (CPLBrain/04-projects/cpl-initiative/public-header; apply.py writes this block, edit here and re-apply) -->
 <style>
@@ -338,7 +338,8 @@ function anyFilter(){return !!(state.region||state.sector||state.site||state.kin
 // the linked figures count the data the page loads, never a typed-in number
 (function(){var pairs={},st={};F.forEach(function(f){(f.credit||[]).concat(f.potential||[]).forEach(function(c){pairs[f.id+"|"+c[0]]=1});st[f.status]=(st[f.status]||0)+1});
  function put(id,n){var e=document.getElementById(id);if(e)e.textContent=Number(n||0).toLocaleString("en-US")}
- put("fact-pairs",Object.keys(pairs).length);put("fact-adopt",st.adopt);put("fact-thin",st.thin);put("fact-build",st.build)})();
+ put("fact-pairs",Object.keys(pairs).length);put("fact-adopt",st.adopt);put("fact-thin",st.thin);put("fact-build",st.build);
+ put("fact-nccpl",F.reduce(function(n,f){return n+f.progs.filter(function(p){return p[15]==="nc"&&ownCollege(f,p[0])==="gives"}).length},0))})();
 var TIER={"1":"Occupational program of study","2":"Targeted occupational training","3":"Occupation-focused preparation","4":"General workforce skills"};
 var INTRO={
  browse:"Two or more colleges award credit for each of these in MAP. Request Quick Adopt asks a college near the school to adopt one, with no MAP sign-in. Click a name or a number to list it below, then a row for its details.",
@@ -373,7 +374,9 @@ var SCHOOL_FAMS={};F.forEach(function(f){f.schools.forEach(function(s){(SCHOOL_F
 function R(){return state.region}
 var SOC={"11":"Management","13":"Business and financial operations","15":"Computer and mathematical","17":"Architecture and engineering","19":"Life, physical and social science","25":"Educational instruction and library","27":"Arts, design, entertainment and media","29":"Healthcare practitioners and technical","31":"Healthcare support","33":"Protective service","35":"Food preparation and serving","37":"Building and grounds cleaning and maintenance","39":"Personal care and service","41":"Sales","43":"Office and administrative support","47":"Construction and extraction","49":"Installation, maintenance and repair","51":"Production","53":"Transportation and material moving"};
 function qOK(p,f){var q=state.q;if(!q)return true;q=q.toLowerCase();return (f&&f.name.toLowerCase().indexOf(q)>=0)||[p[0],p[1],p[7]].some(function(x){return String(x||'').toLowerCase().indexOf(q)>=0})}
-function pOK(p,r,f){return qOK(p,f)&&(!state.seg||p[15]===state.seg)&&(!r||p[3]===r)&&(!state.kind||p[14]==='Certification'||p[14]==='License')&&(!state.sector||(';'+p[13]+';').indexOf(';'+state.sector+';')>=0)&&(!state.site||p[0]===state.site)}
+// a noncredit program has CPL where its own college gives credit for the credential
+function segOK(p,f){var s=state.seg;return !s||(s==='nccpl'?p[15]==='nc'&&ownCollege(f,p[0])==='gives':p[15]===s)}
+function pOK(p,r,f){return qOK(p,f)&&segOK(p,f)&&(!r||p[3]===r)&&(!state.kind||p[14]==='Certification'||p[14]==='License')&&(!state.sector||(';'+p[13]+';').indexOf(';'+state.sector+';')>=0)&&(!state.site||p[0]===state.site)}
 function famOK(f){return (!state.sector&&!state.site&&!state.kind&&!state.seg&&!state.q)||f.progs.some(function(p){return pOK(p,'',f)})}
 function L(f,rr){var r=rr===undefined?R():rr;
  var pp=f.progs.map(function(p,i){return[p,i]}).filter(function(x){return pOK(x[0],r,f)}),have={};pp.forEach(function(x){have[x[0][0]]=1});
@@ -436,7 +439,7 @@ function queueRows(){
 var QNAMES=8;
 function names(list,word){if(list.length<=QNAMES)return list.join(', ');
  return list.slice(0,QNAMES).join(', ')+'<details class="more"><summary>and '+(list.length-QNAMES)+' more<span class="sr"> '+word+'</span></summary>'+list.slice(QNAMES).join(', ')+'</details>'}
-function filt(){var t=[];if(R())t.push(esc(R()));if(state.sector)t.push(esc(SOC[state.sector]||state.sector)+' occupations');if(state.site)t.push('near '+esc(state.site));if(state.kind)t.push('programs that prepare for a certification or license');if(state.seg)t.push(({ae:'adult schools',rop:'ROPs and county offices',nc:'college noncredit'})[state.seg]);if(state.q)t.push('matching “'+esc(state.q)+'”');return t.length?' for '+t.join(', '):''}
+function filt(){var t=[];if(R())t.push(esc(R()));if(state.sector)t.push(esc(SOC[state.sector]||state.sector)+' occupations');if(state.site)t.push('near '+esc(state.site));if(state.kind)t.push('programs that prepare for a certification or license');if(state.seg)t.push(({ae:'adult schools',rop:'ROPs and county offices',nc:'college noncredit',nccpl:'college noncredit with CPL'})[state.seg]);if(state.q)t.push('matching “'+esc(state.q)+'”');return t.length?' for '+t.join(', '):''}
 function queue(){
  var rows=queueRows(),n=rows.length,shown=rows.slice(0,QSHOW);
  var fams={},ng=0,nc=0;rows.forEach(function(r){fams[r.f.id]=1;ng+=r.gives.length;nc+=r.could.length});
@@ -497,7 +500,18 @@ method:'<div class="prose"><h2>Read the method</h2><ul class="plain note"><li>So
 // one polite announcement per change of tab, filter or list (aria-live; the text is what the panel now shows)
 var LIVE_T=null;function announce(t){var el=document.getElementById('live');if(!el)return;clearTimeout(LIVE_T);LIVE_T=setTimeout(function(){el.textContent='';setTimeout(function(){el.textContent=t},30)},120)}
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('details.more,details.ncmore'))announce(d.open?'Showing '+((d.querySelector('summary')||{}).textContent||'more').replace(/^and /,'')+'.':'Fewer shown.')},true);
+// the open figures: one filters who teaches it or what it prepares for, or opens its list; pressed again, it lets go.
+// One such filter takes the other's place (no noncredit row names what it prepares for, so the two together list nothing).
+function inUse(b){var d=b.dataset;return d.seg?state.seg===d.seg:d.kind?state.kind===d.kind:state.tab===d.go}
+function pressFact(b){var d=b.dataset,off=b.hasAttribute('aria-pressed')&&inUse(b);QSHOW=100;
+ if(d.go)state.tab=off?'adopt':d.go;else{
+  if(!off){state.seg=d.seg||'';state.kind=d.kind||''}else if(d.seg)state.seg='';else state.kind='';
+  gsel.value=state.seg;ksel.value=state.kind;
+  if(state.tab!=='adopt'&&!STATUS[state.tab])state.tab='adopt'}
+ go(state.tab);if(!off&&tl.getBoundingClientRect().top>innerHeight*.8)tl.scrollIntoView()}
+[].forEach.call(document.querySelectorAll('button.fact'),function(b){b.onclick=function(){pressFact(b)}});
 function render(){
+ [].forEach.call(document.querySelectorAll('.fact[aria-pressed]'),function(b){b.setAttribute('aria-pressed',inUse(b))});
  [].forEach.call(tl.children,function(b){var on=b.dataset.k===state.tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
  var k=state.tab,h='<div class="panel" role="tabpanel" aria-labelledby="tab-'+k+'">';
  h+=k==='adopt'?queue():k==='noncredit'?ncTable():STATUS[k]?'<p>'+INTRO[k]+'</p>'+cards(k):PROSE[k];
@@ -760,7 +774,7 @@ fetch('caep_core.json').then(function(r){return r.json()}).then(start).catch(fun
 
 </script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Accessibility: WCAG 2.1 AA and Section 508, checked Dec 30, 2026, <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/accessibility/20261231-074604Z.txt">report linked</a>.</p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Accessibility: Not yet certified.</p></div>
 <!-- /cpl-library-check -->
 <!-- Ask Sierra: a chip in the bottom-right corner opens Sierra in a side bar, as on the CPL Library. -->
 <script src="../../sierra/sidebar.js" defer></script>

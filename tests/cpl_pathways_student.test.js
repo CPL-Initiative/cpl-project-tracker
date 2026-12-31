@@ -32,7 +32,7 @@ const LISTS = [
 (async () => {
   async function open(o, wide) {
     const p = await V.open(o), asks = [], was = p.w.fetch, reads = [];
-    p.w.CPL_SIERRA_BAR = { setChip() {}, ask: (q, from) => asks.push([q, from]), isOpen: () => false, close() {} };
+    p.w.CPL_SIERRA_BAR = { setChip() {}, ask: (q, from, page) => asks.push([q, from, page]), isOpen: () => false, close() {} };
     p.w.matchMedia = (q) => ({ matches: wide !== false && /min-width/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
     p.w.fetch = (url, x) => { const u = decodeURIComponent(String(url)); if (!/courses:display->courses/.test(u)) return was(url, x); reads.push(u); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(/courses=match\./.test(u) ? LISTS : COUNTS))) }); };
     const send = async (form, words) => { form.querySelector("input").value = words; form.dispatchEvent(new p.w.Event("submit", { bubbles: true, cancelable: true })); await p.settle(); await p.settle(); };
@@ -109,7 +109,7 @@ const LISTS = [
   p = await open({ hash: "#cpl-pathways/college/Norco%20College" });
   check("⭐ (c) her line stands at a step with a field, before anyone asks for it", p.strip() && p.strip().querySelector("input").getAttribute("aria-label") === "Ask Sierra about this page", txt(p.root).slice(0, 200));
   await p.ask("How many units can I bring?");
-  check("⭐ (c) a plain question goes to her with what is on screen, and the page stays", p.at() === "#cpl-pathways/college/Norco%20College" && p.asks.length === 1 && p.asks[0][0] === "How many units can I bring? I am looking at the pathways at Norco College.", [p.at(), p.asks.map((a) => a[0])]);
+  check("⭐ (c) a plain question goes to her with what is on screen, and the page stays", p.at() === "#cpl-pathways/college/Norco%20College" && p.asks.length === 1 && p.asks[0][0] === "How many units can I bring?" && p.asks[0][2] === "the pathways at Norco College", [p.at(), p.asks.map((a) => a[0])]);
   check("(c) no page is offered for a question that names none, and the field is empty again", p.strip().querySelector(".cplpf-goffer").hidden && p.strip().querySelector("input").value === "");
   await p.ask("Does my OSHA 30 card count at Cerritos College?");
   const offer = p.strip().querySelector(".cplpf-goffer"), way = offer.querySelector("button");
@@ -158,7 +158,7 @@ const LISTS = [
   p = await beside({ "FIR 1": { here: V.earns("Firefighter 1A", "MAPIC-2") }, "FIR 2": {} }, "can I get credit for my OSHA 30 for a welding program at Cerritos?");
   let line = p.strip().querySelector(".cplpf-goffer");
   check("⭐ (g) a credential the program asks nothing of is said to earn its course at the college, and none in the program", !line.hidden && txt(line) === "OSHA 30 can earn WELD 10 at Cerritos College. It is not in this program. See where it counts", txt(line));
-  check("⭐ (g) and she is still asked, with the program on screen", p.asks.length === 1 && /^can I get credit for my OSHA 30 for a welding program at Cerritos\? I am looking at Welding/.test(p.asks[0][0]), p.asks.map((x) => x[0]));
+  check("⭐ (g) and she is still asked, with the program on screen", p.asks.length === 1 && p.asks[0][0] === "can I get credit for my OSHA 30 for a welding program at Cerritos?" && /^Welding/.test(p.asks[0][2]), p.asks.map((x) => x[0]));
   line.querySelector("button").click(); await p.settle(); await p.settle();
   check("⭐ (g) the way on opens what the credential counts toward there", p.at() === "#cpl-pathways/college/Cerritos%20College/search/OSHA%2030", p.at());
   p.w.close();
@@ -241,7 +241,7 @@ const LISTS = [
   await p.ask(SAID); await p.settle(); await p.settle();
   check("⭐ (i) it opens the college's pathway with most of the credential's courses, that goes on to a bachelor's, the shortest of them", p.at().startsWith("#cpl-pathways/college/Norco%20College/record/50001"), p.at());
   check("⭐ (i) which says what the credential could earn there, and that the college has yet to adopt it", p.line() === "Firefighter 1A could earn FIT 1 and FIT 2 in this program, once Norco College adopts it. See where it counts", p.line());
-  check("⭐ (i) she heard the sentence once, with the page it was said on", p.asks.length === 1 && p.asks[0][0] === SAID + ". I am looking at the pathways for \u201cfirefighter 1\u201d at Norco College.", p.asks.map((a) => a[0]));
+  check("⭐ (i) she heard the sentence once, with the page it was said on", p.asks.length === 1 && p.asks[0][0] === SAID && p.asks[0][2] === "the pathways for \u201cfirefighter 1\u201d at Norco College", p.asks.map((a) => a[0]));
   p.strip().querySelector(".cplpf-goffer button").click(); await p.settle(); await p.settle();
   check("(i) See where it counts opens every program there that it could count in", p.at() === "#cpl-pathways/college/Norco%20College/search/Firefighter%201A" || p.at() === "#cpl-pathways/college/Norco%20College/search/firefighter%201A", p.at());
   p.w.close();

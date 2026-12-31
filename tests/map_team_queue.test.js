@@ -460,6 +460,32 @@ function byId(items) {
   check("S708: the statewide item points at no tab, since its list is on the item", it4.where === null && !/Go to Exhibits/.test(html4));
 }
 
+// ── Open figures: what each lists or opens, the state it says, and the second press ──
+{
+  const w = makeWin({ teamPass: "p" }), Q = w.CPL_MAP_QUEUE, r = w.document.getElementById("map-queue-root");
+  Q._state.items = Q._buildQueue(Object.assign({}, FULL, { feedback: null }), NOW);
+  Q.render(r);
+  const figs = () => [...r.querySelectorAll(".cpl-figs > *")], n = (i) => Number(figs()[i].querySelector(".n").textContent);
+  const listed = () => [...r.querySelectorAll("[data-item]")], pressed = () => figs().map((f) => f.getAttribute("aria-pressed") || "-").join();
+  const all = listed().length, at = () => w.document.activeElement, waiting = Q._state.items.filter((i) => i.state === "waiting");
+  check("figures: open, no box, none in use on arrival", figs().every((f) => f.tagName === "BUTTON") && !/\.mtq-stat/.test(SRC)
+    && pressed() === "false,false,-,false" && n(0) === waiting.length && n(3) === 1 && n(0) < all);
+  figs()[1].click();
+  check("figures: ⭐ one press lists just the items it counts, says it is in use and keeps the focus", pressed() === "false,true,-,false"
+    && listed().length === n(1) && listed().every((e) => /someone is waiting/.test(e.textContent)) && at() === figs()[1]);
+  figs()[3].click();
+  check("figures: another figure takes over", pressed() === "false,false,-,true" && listed().length === 1 && listed()[0].getAttribute("data-item") === "feedback");
+  figs()[2].click();
+  check("figures: the age goes to the oldest item, even one the filter had left out", pressed() === "false,false,-,false"
+    && waiting.some((i) => i.id === at().getAttribute("data-item") && i.ageDays === n(2)));
+  figs()[0].click(); figs()[0].click();
+  check("figures: ⭐ a second press lets go: every item again", pressed() === "false,false,-,false" && listed().length === all);
+  figs()[0].click(); w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab: "dashboard" } })); Q.render(r);
+  check("figures: the filter lasts the visit, no longer", listed().length === all);
+  Q._state.items = waiting; Q.render(r);
+  check("figures: ⭐ one that would list every item, or none, stays text", figs()[0].tagName === "DIV" && figs()[3].tagName === "DIV" && n(3) === 0);
+}
+
 // ── Report ──
 function report() {
   let failed = 0;

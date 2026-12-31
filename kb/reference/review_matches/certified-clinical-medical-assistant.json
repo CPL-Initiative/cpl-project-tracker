@@ -193,7 +193,7 @@
   {
    "id": "HTEC M1028",
    "title": "Introduction to Medical Assisting",
-   "fits": "The first medical assisting course, with office and clinical work side by side. More colleges teach it than any other of the three.",
+   "fits": "The first medical assisting course, with office and clinical work side by side.",
    "on_file": ["Cerritos College", "Chabot College", "Cosumnes River College", "East Los Angeles College", "Long Beach City College", "Merritt College", "Modesto Junior College", "Saddleback College"],
    "rows": [
     {"says": "Demonstrate communication techniques.", "score": 100, "skills": ["Modify verbal and non-verbal communication for diverse audiences (for example providers, coworkers, supervisors, patients and caregivers, external providers)", "Modify verbal and non-verbal communications with patients and caregivers based on special considerations (for example pediatric, geriatric, hearing impaired, vision impaired, mentally handicapped or disabled)", "Communicate on the telephone with patients and caregivers, providers, third party payers"], "why": "Covers spoken and unspoken communication with patients, caregivers and providers, in person and by telephone.",
