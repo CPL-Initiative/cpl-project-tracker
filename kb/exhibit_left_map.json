@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-30T07:40:16+00:00",
-  "unified_titles": 6292
+  "audit": "2026-12-31T07:40:06+00:00",
+  "unified_titles": 6295
  },
  "rule": {
   "graded": [
@@ -6709,6 +6709,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Business Law I": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Business Management Advanced": {
    "type": "CPL type not recorded",
    "group": ""
@@ -9994,12 +9998,8 @@
    "group": "mixed"
   },
   "Fire Science Career Development Promotions": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Fire Science Career Development Promotions (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Fire Science Tactics and Strategy": {
    "type": "Credit By Exam",
@@ -10186,12 +10186,8 @@
    "group": "cert"
   },
   "Floral Design Advanced": {
-   "type": "Credit By Exam and Portfolio Review (mixed)",
-   "group": "graded"
-  },
-  "Floral Design Advanced (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Floral Design and Practices 1": {
    "type": "Credit By Exam",
@@ -10501,7 +10497,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)": {
+  "Garde Manger: Intermediate Professional Culinary Cookery": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11022,12 +11018,8 @@
    "group": "graded"
   },
   "Hydraulics and Pneumatics": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Hydraulics and Pneumatics (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Hyundai Express Technician": {
    "type": "CPL type not recorded",
@@ -11438,12 +11430,8 @@
    "group": "graded"
   },
   "Instrumentation Devices and Systems": {
-   "type": "Credit By Exam and Portfolio Review (mixed)",
-   "group": "graded"
-  },
-  "Instrumentation Devices and Systems (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Instrumentation and Process Control": {
    "type": "CPL type not recorded",
@@ -11602,12 +11590,8 @@
    "group": "graded"
   },
   "Introduction to Agriculture Education": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Introduction to Agriculture Education (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Introduction to American Indian Studies": {
    "type": "CPL type not recorded",
@@ -12516,6 +12500,10 @@
   "Introduction to the Linux Operating System": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Introductory Accounting I": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Introductory Berry Production": {
    "type": "Credit By Exam",

@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-28T14:43:40Z",
-  "count": 3572,
+  "_synced_at": "2026-12-31T07:32:00Z",
+  "count": 3581,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -32,6 +32,12 @@
       "reviewed_by": "a curator",
       "reviewed_at": "2026-10-31T15:38:42.345407+00:00",
       "unified_title": "AAG Industry Recognized Training"
+    },
+    "ACCTG 001-Introductory Accounting I - Credit By Exam": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-30T15:39:08.23785+00:00",
+      "unified_title": "Introductory Accounting I"
     },
     "ACCTG 15, Individual Income Taxes": {
       "issuing_agency": "California Community Colleges",
@@ -192,6 +198,12 @@
       "reviewed_at": "2026-07-07T15:55:49.989111+00:00",
       "unified_title": "Tractor Operations"
     },
+    "AG 120\tIntroduction to Agriculture Education - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "unified_title": "Introduction to Agriculture Education"
+    },
     "AGBU-059B Portfolio": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
@@ -263,6 +275,12 @@
       "reviewed_by": "exhibits-another-look-s867@bot",
       "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
       "unified_title": "Diesel Engine Principles"
+    },
+    "AGM 262\tHydraulics/Pneumatics - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "unified_title": "Hydraulics and Pneumatics"
     },
     "AGMA-05 AGRICULTURAL AND INDUSTRIAL TECHNICAL SKILLS": {
       "issuing_agency": "California Community Colleges",
@@ -5523,6 +5541,12 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "Keyboarding Intermediate"
     },
+    "BUS 005-Business Law I - Credit by Exam": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-30T15:39:08.23785+00:00",
+      "unified_title": "Business Law I"
+    },
     "BUS 018: Business Law": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
@@ -6623,6 +6647,12 @@
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "unified_title": "CLEP Financial Accounting"
+    },
+    "CLEP Financial Accounting Examination": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-30T15:39:08.23785+00:00",
       "unified_title": "CLEP Financial Accounting"
     },
     "CLEP French (max of 10 units awarded) Level II": {
@@ -11457,6 +11487,12 @@
       "reviewed_at": "2026-07-07T20:44:39.263201+00:00",
       "unified_title": "Principles of Engineering"
     },
+    "EHS 281\tAdvanced Floral Design - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "unified_title": "Floral Design Advanced"
+    },
     "ELET 002: Electronic Circuits": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
@@ -11498,6 +11534,12 @@
       "reviewed_by": "exhibits-another-look-s873@bot",
       "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
       "unified_title": "Digital Principles and Circuits"
+    },
+    "ELTEC 221\tInstrumentation Devices and Systems - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "unified_title": "Instrumentation Devices and Systems"
     },
     "ELTEC 320\tElectrical Safety - Industry Certification": {
       "issuing_agency": "California Community Colleges",
@@ -12474,6 +12516,12 @@
       "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
       "unified_title": "Fire Behavior and Combustion"
     },
+    "FTECH 308\tFire Service Career Development/Promotions - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "unified_title": "Fire Science Career Development Promotions"
+    },
     "FTECH 323X Fire Service In-Service Training/Command & Control - Internship/Apprenticeship": {
       "unified_title": "Fire Service In-Service Training: Command and Control",
       "reviewed_by": "a curator",
@@ -12934,6 +12982,12 @@
       "reviewed_by": "cer-procedure-high-school-rop@bot",
       "reviewed_at": "2026-10-31T14:01:01.108182+00:00",
       "unified_title": "Game Scripting"
+    },
+    "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "unified_title": "Garde Manger: Intermediate Professional Culinary Cookery"
     },
     "General Metals - Credit by Exam (MTT 16 )": {
       "issuing_agency": "California Community Colleges",

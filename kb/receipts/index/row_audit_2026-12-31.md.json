@@ -1,0 +1,20 @@
+{
+ "name": "row_audit_2026-12-31.md",
+ "kind": "row_audit",
+ "bucket": "cpl-receipts",
+ "object": "row_audit/c4c0ab10c0b1/row_audit_2026-12-31.md",
+ "build": null,
+ "built": "2026-12-31",
+ "bytes": 18570,
+ "sha256": "c4c0ab10c0b17a6bd874ead1c80ef02b23cd9e858a66c181fecb0ba44534427b",
+ "rows": 199,
+ "stored_at": "2026-12-31T07:40:06Z",
+ "run": "52921827560",
+ "supersedes": [
+  {
+   "object": "row_audit/row_audit_2026-12-31.md",
+   "sha256": "3617d96f74251cd286a5d66d4dba46e96550e571bf913706a28f57af7c95e595",
+   "seen_in": "bucket"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+  "mode": "stamp",
+  "at": "2026-12-31T07-32-01Z",
+  "ruling": "D13 (Sam's Dec 16 Commons rulings): the nightly stamp marks May-classified exhibit titles at 0.9+ confidence as reviewed, counted as AI-checked partial credit (0.75), with human override and undo",
+  "names_ruling": "Sam, 2026-12-26: \"keep looking. And hopefully that number will shrink, shrink, shrink down to very small.\" A row with `evidence` is a name kb/exhibit_name_check.py passed",
+  "cohort": "exhibit-ai-checked-d13@bot",
+  "file": "kb/unified_titles.json",
+  "count": 6,
+  "rows": [
+    {
+      "raw": "AG 120\tIntroduction to Agriculture Education - Credit by Exam",
+      "unified_title": "Introduction to Agriculture Education",
+      "confidence_title": 0.78,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-31",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "words",
+        "course"
+      ]
+    },
+    {
+      "raw": "AGM 262\tHydraulics/Pneumatics - Credit by Exam",
+      "unified_title": "Hydraulics and Pneumatics",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-31",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "EHS 281\tAdvanced Floral Design - Credit by Exam",
+      "unified_title": "Floral Design Advanced",
+      "confidence_title": 0.8,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-31",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "words",
+        "course"
+      ]
+    },
+    {
+      "raw": "EHS 281\tAdvanced Floral Design - Portfolio",
+      "unified_title": "Floral Design Advanced",
+      "confidence_title": 0.8,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-31",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "words",
+        "course"
+      ]
+    },
+    {
+      "raw": "ELTEC 221\tInstrumentation Devices and Systems - Credit by Exam",
+      "unified_title": "Instrumentation Devices and Systems",
+      "confidence_title": 0.82,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-31",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "words",
+        "course"
+      ]
+    },
+    {
+      "raw": "ELTEC 221\tInstrumentation Devices and Systems - Portfolio",
+      "unified_title": "Instrumentation Devices and Systems",
+      "confidence_title": 0.82,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-31",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "words",
+        "course"
+      ]
+    }
+  ]
+}

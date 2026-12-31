@@ -1,8 +1,8 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-30T07:32:17Z",
-  "count": 31376,
+  "_synced_at": "2026-12-31T07:31:56Z",
+  "count": 31375,
   "curations": {
     "ACCT M1110": {
       "cross_listed_disciplines": "Business",
@@ -57960,11 +57960,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ENGL C1000E": {
-      "merge_into": "ENGL C1000",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "ENGL M1018": {
       "merge_into": "ENGL M1352",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -62225,9 +62220,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENVR M1027": {
-      "unified_title": "Advanced Ecological Restoration Techniques",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Ecology",
+      "reviewed_by": "cc-subjects-s880c@bot",
+      "reviewed_at": "2026-12-30T16:11:00.59736+00:00",
+      "unified_title": "Advanced Ecological Restoration Techniques"
     },
     "ENVR M1028": {
       "unified_title": "Geographic Info. Systems Applications in Natural Resources",
@@ -118573,9 +118569,10 @@
       "reviewed_at": "2026-07-03T16:03:06.542338+00:00"
     },
     "KINE M1864": {
-      "unified_title": "Sociology of Sport",
-      "reviewed_by": "a curator",
-      "reviewed_at": "2026-07-03T16:06:09.563584+00:00"
+      "discipline": "Sociology",
+      "reviewed_by": "cc-subjects-s880c@bot",
+      "reviewed_at": "2026-12-30T16:11:00.59736+00:00",
+      "unified_title": "Sociology of Sport"
     },
     "KINE M1866": {
       "unified_title": "Introductory Lap Swimming for Cardiovascular Fitness",
@@ -158640,6 +158637,10 @@
       "discipline": "Art",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
+    "ARTS M9026": {
+      "discipline": "Art",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "ARTS M9028": {
       "discipline": "Art",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -158651,6 +158652,10 @@
     "ARTS M9040": {
       "discipline": "Art",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "ASTR M1033": {
+      "discipline": "Astronomy",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "ASTR M1040": {
       "discipline": "Astronomy",
@@ -158667,6 +158672,10 @@
     "ATHL M1070": {
       "discipline": "Kinesiology",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "ATHL M1071": {
+      "discipline": "Kinesiology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "ATHL M1085": {
       "discipline": "Kinesiology",
@@ -158808,6 +158817,10 @@
       "discipline": "Automotive Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
+    "AUTO M1172": {
+      "discipline": "Automotive Technology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "AUTO M1178": {
       "discipline": "Automotive Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -158848,6 +158861,10 @@
       "discipline": "Automotive Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
+    "AUTO M1250": {
+      "discipline": "Automotive Technology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "AUTO M1253": {
       "discipline": "Automotive Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -158859,6 +158876,10 @@
     "AUTO M1273": {
       "discipline": "Automotive Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "AUTO M1274": {
+      "discipline": "Automotive Technology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "AUTO M1278": {
       "discipline": "Automotive Technology",
@@ -158939,6 +158960,10 @@
     "AVIA M1050": {
       "discipline": "Aviation",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "AVIA M1057": {
+      "discipline": "Aviation",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "AVIA M1058": {
       "discipline": "Aviation",
@@ -159255,6 +159280,14 @@
     "BIOL M1319": {
       "discipline": "Biological Sciences",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "BIOL M9017": {
+      "discipline": "Biological Sciences",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
+    "BRDC M1024": {
+      "discipline": "Broadcasting Technology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "BRDC M1025": {
       "discipline": "Broadcasting Technology",
@@ -159888,6 +159921,10 @@
       "discipline": "Business",
       "at": "2026-12-27T13:34:52.126+00:00"
     },
+    "BUSI M1430": {
+      "discipline": "Business",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "BUSI M1434": {
       "discipline": "Business",
       "at": "2026-12-27T13:34:52.126+00:00"
@@ -160091,6 +160128,10 @@
     "BUSI M9086": {
       "discipline": "Business",
       "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9087": {
+      "discipline": "Business",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "BUSI M9091": {
       "discipline": "Business",
@@ -162016,6 +162057,10 @@
       "discipline": "Dance",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
+    "DANC M1223": {
+      "discipline": "Dance",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "DANC M1267": {
       "discipline": "Dance",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -162067,6 +162112,10 @@
     "DANC M1366": {
       "discipline": "Dance",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "DANC M1367": {
+      "discipline": "Dance",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "DANC M1374": {
       "discipline": "Dance",
@@ -162148,6 +162197,10 @@
       "discipline": "Dental Technology",
       "at": "2026-12-27T19:33:58.694425+00:00"
     },
+    "DENT M1063": {
+      "discipline": "Dental Technology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "DENT M1099": {
       "discipline": "Dental Technology",
       "at": "2026-12-27T19:33:58.694425+00:00"
@@ -162176,9 +162229,17 @@
       "discipline": "Dental Technology",
       "at": "2026-12-27T19:33:58.694425+00:00"
     },
+    "DENT M1132": {
+      "discipline": "Dental Technology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "DENT M1134": {
       "discipline": "Dental Technology",
       "at": "2026-12-27T19:33:58.694425+00:00"
+    },
+    "DENT M1141": {
+      "discipline": "Dental Technology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "DIES M1031": {
       "discipline": "Diesel Mechanics",
@@ -163335,6 +163396,10 @@
     "ENGL M1184": {
       "discipline": "English",
       "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1198": {
+      "discipline": "English",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "ENGL M1205": {
       "discipline": "English",
@@ -164580,6 +164645,10 @@
       "discipline": "Film and Media Studies",
       "at": "2026-12-27T13:35:26.848+00:00"
     },
+    "FTVE M1036": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "FTVE M1046": {
       "discipline": "Film and Media Studies",
       "at": "2026-12-27T13:35:26.848+00:00"
@@ -165531,6 +165600,10 @@
     "HORT M1105": {
       "discipline": "Ornamental Horticulture",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "HORT M1110": {
+      "discipline": "Ornamental Horticulture",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "HORT M1113": {
       "discipline": "Ornamental Horticulture",
@@ -166784,6 +166857,10 @@
       "discipline": "Kinesiology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
+    "KINE M1795": {
+      "discipline": "Kinesiology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "KINE M1798": {
       "discipline": "Kinesiology",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -166848,6 +166925,10 @@
       "discipline": "Kinesiology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
+    "KINE M1874": {
+      "discipline": "Kinesiology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "KINE M1888": {
       "discipline": "Kinesiology",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -166879,6 +166960,10 @@
     "KINE M1937": {
       "discipline": "Kinesiology",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "KINE M1939": {
+      "discipline": "Kinesiology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "KINE M1947": {
       "discipline": "Kinesiology",
@@ -166932,6 +167017,10 @@
       "discipline": "Kinesiology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
+    "KINE M2016": {
+      "discipline": "Kinesiology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "KINE M2019": {
       "discipline": "Kinesiology",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -166963,6 +167052,18 @@
     "KINE M2029": {
       "discipline": "Kinesiology",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "KINE M2030": {
+      "discipline": "Kinesiology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
+    "KINE M2031": {
+      "discipline": "Kinesiology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
+    "KINE M2032": {
+      "discipline": "Kinesiology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "KINE M2035": {
       "discipline": "Kinesiology",
@@ -167099,6 +167200,10 @@
     "MACH M1016": {
       "discipline": "Machine Tool Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "MACH M1022": {
+      "discipline": "Machine Tool Technology",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "MACH M1023": {
       "discipline": "Machine Tool Technology",
@@ -167784,6 +167889,10 @@
       "discipline": "Commercial Music",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
+    "MUSI M1001": {
+      "discipline": "Music",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "MUSI M1005": {
       "discipline": "Music",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -167948,6 +168057,10 @@
       "discipline": "Music",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
+    "MUSI M9012": {
+      "discipline": "Music",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "MUSI M9015": {
       "discipline": "Music",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -167955,6 +168068,10 @@
     "MUSI M9051": {
       "discipline": "Music",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "MUSI M9053": {
+      "discipline": "Music",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "MUSI M9054": {
       "discipline": "Music",
@@ -167983,6 +168100,10 @@
     "NRSR M1034": {
       "discipline": "Nursing",
       "at": "2026-12-27T19:33:58.694425+00:00"
+    },
+    "NRSR M1036": {
+      "discipline": "Nursing",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "NRSR M1171": {
       "discipline": "Nursing",
@@ -168159,6 +168280,10 @@
     "PARA M1030": {
       "discipline": "Legal Assisting",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "PARA M1042": {
+      "discipline": "Legal Assisting",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "PARA M1053": {
       "discipline": "Legal Assisting",
@@ -169020,6 +169145,10 @@
       "discipline": "Recreation Administration",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
+    "RECR M1011": {
+      "discipline": "Recreation Administration",
+      "at": "2026-12-30T16:11:00.59736+00:00"
+    },
     "RECR M1013": {
       "discipline": "Recreation Administration",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -169055,6 +169184,10 @@
     "RSPT M1065": {
       "discipline": "Respiratory Technologies",
       "at": "2026-12-27T19:33:58.694425+00:00"
+    },
+    "RSPT M1066": {
+      "discipline": "Respiratory Technologies",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "SCLT M1299": {
       "discipline": "Supply Chain Technology",
@@ -170131,6 +170264,10 @@
     "WELD M1131": {
       "discipline": "Welding",
       "at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "WELD M1137": {
+      "discipline": "Welding",
+      "at": "2026-12-30T16:11:00.59736+00:00"
     },
     "WELD M1155": {
       "discipline": "Welding",

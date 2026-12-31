@@ -686,27 +686,26 @@
     "confidence_title": 0.78,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-31",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXS-A1TA-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "AG 120\tIntroduction to Agriculture Education - Industry Certification": {
-    "unified_title": "Introduction to Agriculture Education (Industry Certification)",
-    "confidence_title": 0.7,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": "2026-12-27",
-    "reviewed_by": "exhibit-ai-checked-d13@bot",
+    "unified_title": "Introduction to Agriculture Education",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-31",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+    "reviewed_by": "exhibits-another-look-s880@bot",
     "source_exhibit_ids": [
       "MAPICI-A1TA-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": null,
-    "review_kind": "ai_checked"
+    "_notes": "Curator triage superseded the AI-checked machine classification 'Introduction to Agriculture Education (Industry Certification)' (conf 0.7)."
   },
   "AG 130\tAgriculture Education Early Field Experience - Credit by Exam": {
     "unified_title": "Agriculture Education Early Field Experience",
@@ -1271,27 +1270,26 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-31",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXS-A2-C-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local college course credential."
+    "_notes": "Local college course credential.",
+    "review_kind": "ai_checked"
   },
   "AGM 262\tHydraulics/Pneumatics - Industry Certification": {
-    "unified_title": "Hydraulics and Pneumatics (Industry Certification)",
-    "confidence_title": 0.8,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": "2026-12-27",
-    "reviewed_by": "exhibit-ai-checked-d13@bot",
+    "unified_title": "Hydraulics and Pneumatics",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-31",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+    "reviewed_by": "exhibits-another-look-s880@bot",
     "source_exhibit_ids": [
       "MAPICI-A2-I-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Same credential via industry-cert pathway.",
-    "review_kind": "ai_checked"
+    "_notes": "Curator triage superseded the AI-checked machine classification 'Hydraulics and Pneumatics (Industry Certification)' (conf 0.8)."
   },
   "AGM 280\tMobile Machinery Hydraulic Systems - Credit by Exam": {
     "unified_title": "Mobile Machinery Hydraulic Systems",
@@ -23469,40 +23467,40 @@
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-31",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXS-E2FD-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local EHS 281 course."
+    "_notes": "Local EHS 281 course.",
+    "review_kind": "ai_checked"
   },
   "EHS 281\tAdvanced Floral Design - Industry Certification": {
-    "unified_title": "Floral Design Advanced (Industry Certification)",
-    "confidence_title": 0.75,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": "2026-12-27",
-    "reviewed_by": "exhibit-ai-checked-d13@bot",
+    "unified_title": "Floral Design Advanced",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-31",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+    "reviewed_by": "exhibits-another-look-s880@bot",
     "source_exhibit_ids": [
       "MAPICI-E2FD-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Industry cert variant; possibly AIFD-aligned.",
-    "review_kind": "ai_checked"
+    "_notes": "Curator triage superseded the AI-checked machine classification 'Floral Design Advanced (Industry Certification)' (conf 0.75)."
   },
   "EHS 281\tAdvanced Floral Design - Portfolio": {
     "unified_title": "Floral Design Advanced",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-31",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPPRA-E2FD-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Mechanism variant."
+    "_notes": "Mechanism variant.",
+    "review_kind": "ai_checked"
   },
   "ELTEC 208\tFundamentals of Electricity and Electronics - Credit by Exam": {
     "unified_title": "Fundamentals of Electricity and Electronics",
@@ -23577,40 +23575,40 @@
     "confidence_title": 0.82,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-31",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXS-E2DA-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "ELTEC 221\tInstrumentation Devices and Systems - Industry Certification": {
-    "unified_title": "Instrumentation Devices and Systems (Industry Certification)",
-    "confidence_title": 0.7,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": "2026-12-27",
-    "reviewed_by": "exhibit-ai-checked-d13@bot",
+    "unified_title": "Instrumentation Devices and Systems",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-31",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+    "reviewed_by": "exhibits-another-look-s880@bot",
     "source_exhibit_ids": [
       "MAPICI-E2DA-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Industry cert variant; issuer unknown.",
-    "review_kind": "ai_checked"
+    "_notes": "Curator triage superseded the AI-checked machine classification 'Instrumentation Devices and Systems (Industry Certification)' (conf 0.7)."
   },
   "ELTEC 221\tInstrumentation Devices and Systems - Portfolio": {
     "unified_title": "Instrumentation Devices and Systems",
     "confidence_title": 0.82,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-31",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPPRA-E2DA-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "ELTEC 225\tResidental Wiring - Credit by Exam": {
     "unified_title": "Residential Wiring",
@@ -25957,18 +25955,16 @@
     "_notes": "Local-named course."
   },
   "FTECH 308\tFire Service Career Development/Promotions - Industry Certification": {
-    "unified_title": "Fire Science Career Development Promotions (Industry Certification)",
-    "confidence_title": 0.75,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": "2026-12-27",
-    "reviewed_by": "exhibit-ai-checked-d13@bot",
+    "unified_title": "Fire Science Career Development Promotions",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-31",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+    "reviewed_by": "exhibits-another-look-s880@bot",
     "source_exhibit_ids": [
       "MAPICI-F3SC-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Local-named course.",
-    "review_kind": "ai_checked"
+    "_notes": "Curator triage superseded the AI-checked machine classification 'Fire Science Career Development Promotions (Industry Certification)' (conf 0.75)."
   },
   "FTECH 317\tFirefighter 1 Academy Physical Training - Industry Certificate": {
     "unified_title": "Firefighter 1 Academy Physical Training",
@@ -28262,18 +28258,16 @@
     "review_kind": "ai_checked"
   },
   "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School": {
-    "unified_title": "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)",
-    "confidence_title": 0.7,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": "2026-12-27",
-    "reviewed_by": "exhibit-ai-checked-d13@bot",
+    "unified_title": "Garde Manger: Intermediate Professional Culinary Cookery",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-31",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+    "reviewed_by": "exhibits-another-look-s880@bot",
     "source_exhibit_ids": [
       "MAPICI-GMIP-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Trained at NVC Cooking School; credential is local culinary program completion.",
-    "review_kind": "ai_checked"
+    "_notes": "Curator triage superseded the AI-checked machine classification 'Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)' (conf 0.7)."
   },
   "Gas Heat Transfer Systems (AC/R 115 C )": {
     "unified_title": "Gas Heat Transfer Systems",
@@ -68660,5 +68654,29 @@
     "classified_by": "curator (CER unclassified-triage)",
     "reviewed_at": "2026-12-24T15:46:00+00:00",
     "reviewed_by": "a curator"
+  },
+  "ACCTG 001-Introductory Accounting I - Credit By Exam": {
+    "unified_title": "Introductory Accounting I",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-31",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-30T15:39:08.23785+00:00",
+    "reviewed_by": "cer-procedure-course-identity@bot"
+  },
+  "BUS 005-Business Law I - Credit by Exam": {
+    "unified_title": "Business Law I",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-31",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-30T15:39:08.23785+00:00",
+    "reviewed_by": "cer-procedure-course-identity@bot"
+  },
+  "CLEP Financial Accounting Examination": {
+    "unified_title": "CLEP Financial Accounting",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-31",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-30T15:39:08.23785+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
   }
 }
