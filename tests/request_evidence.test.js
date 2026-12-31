@@ -55,7 +55,7 @@ function serve(w, opts, asked) {
     asked.push((init && init.method) || "GET", String(url));
     const name = new URL(String(url), BASE).pathname.split("/").pop();
     if (opts.no && opts.no.test(url)) return Promise.resolve({ ok: false, status: 503, json: () => Promise.reject(new Error("503")) });
-    if (/map_college_contacts_pub/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve([{ college: "Allan Hancock College", cpl_coordinator_email: " cpl@example.edu " }, { college: "Mt. San Antonio College", cpl_coordinator_email: "ask in person" }]) });
+    if (/map_college_contacts_pub/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve([{ college: "Allan Hancock College", cpl_coordinator_email: "cpl@example.edu,\nsecond@example.edu" }, { college: "Mt. San Antonio College", cpl_coordinator_email: "ask in person" }]) });
     if (/course_outcomes/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve(/Allan%20Hancock/.test(url) && /AJ%20162/.test(url) ? ROWS : []) });
     if (/\.json\.gz$/.test(name)) return Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(Buffer.from(JSON.stringify(shard(name.replace(".json.gz", ""))))) });
     const own = /\/evidence\/ratings\/([a-z0-9]+\.json)$/.exec(new URL(String(url), BASE).pathname), held = own && "library/adopt/evidence/ratings/" + own[1];
@@ -366,7 +366,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
     check("I the control waits for the comparison, and starts closed", /id="ev-letter"[^>]* hidden>Draft letter</.test(PAGE) && !go(x).hidden && at(x).hidden && go(x).getAttribute("aria-expanded") === "false" && contacts(x) === 0, go(x).outerHTML);
     go(x).click(); await wait();
     const box = at(x).querySelector("textarea"), n = x.m.overall;
-    check("⭐ I it opens on the page, to the coordinator on file", !at(x).hidden && go(x).getAttribute("aria-expanded") === "true" && txt(at(x).querySelector("dl")) === "ToCPL coordinator at Allan Hancock College, cpl@example.edu" + "SubjectCredit for CompTIA SecurityX in AJ 162", txt(at(x).querySelector("dl")));
+    check("⭐ I it opens on the page, to every coordinator on file", !at(x).hidden && go(x).getAttribute("aria-expanded") === "true" && txt(at(x).querySelector("dl")) === "ToCPL coordinators at Allan Hancock College, cpl@example.edu, second@example.edu" + "SubjectCredit for CompTIA SecurityX in AJ 162", txt(at(x).querySelector("dl")));
     check("⭐ I it gives the page's own confidence and the page's own address", !!box && n > 0 && box.value.includes("with an overall confidence of " + n + " out of 100") && box.value.includes("\n" + BASE + "evidence/" + address(first) + "\n"), box && box.value);
     check("I and says the page drafts the exhibit where it does", box.value.includes("drafts the exhibit for the MAP platform") && !!x.m.card && /MAP/.test(txt(x.body)), txt(x.body).slice(-200));
     box.value = "Mine"; go(x).click();
