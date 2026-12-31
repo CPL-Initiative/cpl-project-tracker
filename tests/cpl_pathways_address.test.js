@@ -229,11 +229,13 @@ function visit(p, hash) {
   const says = () => s.w.dispatchEvent(new s.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-pathways" } })), front = () => !!s.root.querySelector(".cplpf-front") && !Dr.colSelect(s.root);
   s.w.addEventListener("hashchange", says);
   const wait = () => new Promise((go) => setTimeout(go, 40)); let walked = 0;
-  while (!front() && walked++ < 6) { s.w.history.back(); await wait(); }
+  // A step of the history lands when it lands: on a busy machine one wait is too short, and a second Back would walk too far.
+  const lands = async (ok) => { for (let i = 0; i < 60 && !ok(); i++) await wait(); };
+  while (!front() && walked++ < 6) { const was = at(); s.w.history.back(); await lands(() => at() !== was); await wait(); }
   check("⭐ (6) the browser's Back, step by step, ends on the front page", front() && at() === "#cpl-pathways", at());
-  s.w.history.forward(); await wait();
+  s.w.history.forward(); await lands(() => at() === "#cpl-pathways/programs" && Dr.colSelect(s.root));
   check("(6) and Forward to the list it was left for", at() === "#cpl-pathways/programs" && Dr.colSelect(s.root) && Dr.colSelect(s.root).value === "", at());
-  s.w.location.hash = "#cpl-pathways"; says(); await wait();
+  s.w.location.hash = "#cpl-pathways"; says(); await lands(() => front() && at() === "#cpl-pathways");
   check("⭐ (6) the side menu's press on the open tab opens the front page", front() && at() === "#cpl-pathways", at());
   check("(6) and nothing is stored", !Object.keys(s.local).some((k) => k !== "cpl_sb_return_tab" && /path|view|college|record/i.test(k)));
 
