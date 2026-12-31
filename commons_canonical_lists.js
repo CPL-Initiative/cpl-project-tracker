@@ -3455,6 +3455,9 @@
   /* The same story as slides (Sam, 2026-12-26: "add a slide deck button to a deck based on all this. start with vision and basics and move progressively to
      technical"). commons_deck.js draws them from the words above, from the drawings' own and from the figures counted at publish; each slide has its address,
      #commons/lists/slides/<word>. */
+  /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
+     (outline_links.js). A page that has not read that list links no report. */
+  function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
   var deckTurn = 0;   /* the newest opening of the deck: an older one whose files come late is never shown over it */
   function openDeck(slide) {
     var turn = ++deckTurn;
@@ -3462,7 +3465,7 @@
     function outcomes(college, codes) {
       return restGet("course_outcomes?select=course_code,kind,outcomes,source_url&college=eq." + encodeURIComponent(college) + "&course_code=in.(" + encodeURIComponent(codes.map(function (c) { return '"' + c + '"'; }).join(",")) + ")")
         .then(function (r) { var by = {}; (r.rows || r.body || r || []).forEach(function (x) { var L = (x.outcomes || []).map(function (y) { return typeof y === "string" ? y : y.text || ""; }).filter(Boolean); if (!L.length) return;
-          var c = by[x.course_code] = by[x.course_code] || { said: [], aims: [], at: "" }; if (x.kind === "objective") c.aims = L; else { c.said = L; c.at = /^https:/.test(x.source_url || "") ? x.source_url : ""; } }); return by; });
+          var c = by[x.course_code] = by[x.course_code] || { said: [], aims: [], at: "" }; if (x.kind === "objective") c.aims = L; else { c.said = L; c.at = (/^https:.+/.exec(sourcePage(x.source_url)) || [""])[0]; } }); return by; });
     }
     function show(got) {
       var numbers = got[0];
