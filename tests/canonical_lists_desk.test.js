@@ -327,7 +327,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(B) an arrow key resizes and keeps the focus on the handle", at() === 236 && D.activeElement === w.$('[data-grip="sum1"]'), at());
   const css = Array.from(D.querySelectorAll("style")).map((n) => n.textContent).join("\n");
   check("(C) Programs comes before Subjects, Exhibits before Credit Recs, and Connections is a card", w.L.TABS.slice(0, 6).join() === "programs,subjects,courses,exhibits,crs,credentials" && w.L.TABS.includes("connections") && w.L.TABS.length === 13);
-  check("(C) numbers are not bold", /\.ccol-kn-n\{[^}]*font-weight:400/.test(css) && /\.ccol-pill\{[^}]*font-weight:400/.test(css));
+  check("(C) numbers are not bold", /\.ccol-kn-n\{[^}]*font-weight:400/.test(css) && /\.ccol-tab\{[^}]*font-weight:400/.test(css) && !/\.ccol-pill\{[^}]*font-weight/.test(css));
   check("(C) links show no underline at rest, and one under the pointer or on focus", /:not\(:hover\):not\(:focus-visible\),#tab-commons[^{]*\{text-decoration:none;\}/.test(css));
   await w.go("offerings");
   check("(L) a card says how far along its list is, from the Priority List's measure, and one with no measure says nothing",
@@ -427,13 +427,17 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   v.click("#ccol-desk-close"); await settle(); tops["ccol-desk-h"] = -400; await press("courses", "courses/job/confirm");
   check("(V) ⭐ and pressed again after its panel was closed, it opens the panel and brings it onto the screen", v.d.activeElement.id === "ccol-desk-h" && moved[2] === -416, [v.w.location.hash, v.d.activeElement.id, moved.join()]);
 
-  /* (F) Each list is an open figure, as on COBI's own page: its count, its name, how far along it is, and no box round them. */
+  /* (F) Each list is an open figure, as on COBI's own page: its count and its title in one row, how far along it is, and no box round them. */
   const f = mount({}, REAL, LISTS_REG); await f.go("agency_issuers"); await settle();
   const own = Array.from(f.d.querySelectorAll("style")).map((x) => x.textContent).join("\n");
   const rulesOf = (sel) => own.split("}").map((r) => r.split("{")).filter((r) => r.length === 2 && r[0].trim() === sel).map((r) => r[1]).join(";");
   const boxed = (sel) => /box-shadow|background(-color|-image)?:(?!none)|border:(?!0)/.test(rulesOf(sel)), PARTS = [".ccol-tabs", ".ccol-lc", ".ccol-tab"];
   check("(F) a list at rest has no box, background or shadow", PARTS.every((sel) => rulesOf(sel).length > 40 && !boxed(sel)), PARTS.map(rulesOf).join(" | "));
-  check("(F) its count stands first and large, in the display serif, over its name", /column-reverse/.test(rulesOf(".ccol-tab")) && /'Playfair Display'[^;]*;font-size:clamp\(1\.9rem/.test(rulesOf(".ccol-pill")) && /lining-nums/.test(rulesOf(".ccol-pill")), rulesOf(".ccol-pill"));
+  const cards = f.$$(".ccol-lc"), pair = (li) => Array.from(li.querySelector(".ccol-tab").children).map((n) => n.className).join(), said = (li) => li.querySelector(".ccol-tab").textContent;
+  check("(F) ⭐ a card's count and title are one control with one name, 247 Subjects", cards.length > 9 && cards.every((li) => pair(li) === "ccol-pill,ccol-name" && li.querySelectorAll(".ccol-pill,.ccol-name").length === 2 && said(li) === txt(li.querySelector(".ccol-pill")) + " " + txt(li.querySelector(".ccol-name")) && !li.querySelector(".ccol-tab").hasAttribute("aria-label")) && said(cards.filter((li) => li.getAttribute("data-list") === "agency_issuers")[0]) === LISTS_REG.agency_issuers.R.length.toLocaleString("en-US") + " Agency Issuers", cards.map(said).join(" · "));
+  const partRules = own.split("}").map((r) => r.split("{")).filter((r) => r.length === 2 && /\.ccol-pill|\.ccol-name|\.ccol-tab ?> ?span/.test(r[0])).map((r) => r[1]).join(";");
+  check("(F) ⭐ and one size and face: both are the control's own, and neither part sets another", /font-family:'Playfair Display'[^;]*;font-size:min\(2\.6rem,max\(100cqi\/[\d.]+,/.test(rulesOf(".ccol-tab")) && /lining-nums/.test(rulesOf(".ccol-tab")) && /container-type:inline-size/.test(rulesOf(".ccol-lc")) && partRules.length > 20 && !/font|column|display/.test(partRules) && !cards[0].querySelector(".ccol-tab [style]"), partRules);
+  check("(F) ⭐ a row breaks only between the count and the title, never inside either", /white-space:nowrap/.test(rulesOf(".ccol-tab>span")) && !/white-space/.test(rulesOf(".ccol-tab")) && cards.every((li) => li.querySelector(".ccol-pill").nextSibling.nodeType === 3 && li.querySelector(".ccol-pill").nextSibling.data === " "), rulesOf(".ccol-tab>span"));
   check("(F) the list in use says so and carries a bar", f.$$(".ccol-tab[aria-current]").length === 1 && f.$("#ccol-tab-agency_issuers").getAttribute("aria-current") === "true" && /border-bottom:3px solid transparent/.test(rulesOf(".ccol-tab")) && /border-bottom-color:var\(--cmn-link\)/.test(rulesOf(".ccol-tab[aria-current=true]")));
   const drawn = () => f.$$("#ccol-panel .ccol-table tbody tr").length, all = drawn(), find = f.$("#ccol-panel .ccol-find");
   find.value = "no issuer has this name"; find.dispatchEvent(new f.w.Event("input", { bubbles: true })); await settle();
