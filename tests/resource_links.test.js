@@ -24,6 +24,13 @@ const wait = () => new Promise((r) => setTimeout(r, 40));
   w.eval(SRC); await wait();
   const said = [...w.document.querySelectorAll("#p li")].map((li) => txt(li.firstElementChild));
   check("⭐ (a) What is CPL? and Common terms come first in a page's own list, once", said.join() === "What is CPL?,Common terms,MAP", said);
+  // A word marked "all" (a Library piece, library/piece_header.js) takes every link from here, each described by the line beside it.
+  w = page('<nav><button data-cplh-links="all" aria-controls="p">Resource Links</button><div id="p"><ul class="cplh-nav"><li><a href="#">An older copy</a></li></ul></div></nav>');
+  w.eval(SRC); await wait();
+  const whole = [...w.document.querySelectorAll("#p li")], shared = w.CPL_LINKS.LINKS;
+  check("⭐ (a) a list marked for it is the shared one, whole and once", whole.map((li) => txt(li.firstElementChild)).join() === ["What is CPL?", "Common terms"].concat(shared.map((x) => x[1])).join(), whole.map(txt));
+  check("(a) each of its links opens in its own tab and is described by its line, in the header's own gray", whole.slice(2).every((li, i) => { const a = li.firstElementChild, on = w.document.getElementById(a.getAttribute("aria-describedby")); return a.target === "_blank" && a.rel === "noopener" && on === li.lastElementChild && on.className === "cplh-desc" && txt(on) === shared[i][2]; }));
+  check("⭐ (a) the two first words take the header's own link blue, as the links beside them", /"\.cplh-nav button\[data-cpllk\] \{ color:var\(--cplh-link, " \+ link \+ "\); \}"/.test(SRC));
 
   // ── (b) the list for a header that draws its own panel ──
   const L = w.CPL_LINKS, ul = w.document.createElement("ul"); ul.innerHTML = L.list("cfr-w");
@@ -104,7 +111,7 @@ const wait = () => new Promise((r) => setTimeout(r, 40));
   check("(g) in dark its cards stand on the window's ground, and in light on its own", navy === "rgb(18, 35, 61),true" && cards() === ",false" && ["--surface", "--surface-subtle"].every((t) => new RegExp("background:\\s*var\\(" + t + "\\)").test(fs.readFileSync("fact-sheet/factsheet.css", "utf8"))), [navy, cards()]);
 
   // ── (h) each page that loads the file holds a name for every color the window asks for, in light and in dark ──
-  const names = { ground: ["--surface-opaque", "--card", "--surface"], words: ["--text-body", "--ink"], titles: ["--text-strong", "--heading"], links: ["--cobalt", "--link"], lines: ["--border", "--line"] };
+  const names = { ground: ["--surface-opaque", "--card", "--surface"], words: ["--text-body", "--ink"], titles: ["--text-strong", "--heading", "--ink"], links: ["--cobalt", "--link"], lines: ["--border", "--line"] };
   for (const f of ["library/adopt/index.html", "library/adopt/evidence/index.html", "library/index.html"]) {
     const html = fs.readFileSync(f, "utf8"), root = (sel) => (html.match(new RegExp("\\n" + sel + " \\{([\\s\\S]*?)\\n\\}")) || [])[1] || "", missing = [];
     for (const sel of [":root", ':root\\[data-theme="dark"\\]']) for (const k in names) if (!names[k].some((t) => new RegExp("(^|[\\s;])" + t + ":\\s*#").test(root(sel)))) missing.push(sel + " " + k);
@@ -113,7 +120,8 @@ const wait = () => new Promise((r) => setTimeout(r, 40));
   const chain = (v) => SRC.slice(SRC.indexOf(v + ' = "var(')).split('"')[1];
   check("⭐ (h) and the window asks for them in that order, the browser's color last", [["bg", "ground"], ["ink", "words"], ["strong", "titles"], ["link", "links"], ["edge", "lines"]].every(([v, k]) => { let at = -1; return names[k].every((t) => { const i = chain(v).indexOf("var(" + t + ","), ok = i > at; at = i; return ok; }) && /, [A-Z]\w+\)+$/.test(chain(v)); }), ["bg", "ink", "strong", "link", "edge"].map(chain));
 
-  // ── (i) a page's word says what its list does: Resource Links exactly where the page loads this file (Sam, 2026-12-31) ──
+  // ── (i) a page's word says what its list does: Resource Links exactly where the page loads this file (Sam, 2026-12-31). A
+  // Library piece whose markup says Links takes the name and the whole list at once, from library/piece_header.js ──
   const under = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? under(dir + "/" + e.name) : e.name === "index.html" ? [dir + "/" + e.name] : []);
   const told = under("library").map((f) => { const h = fs.readFileSync(f, "utf8"), src = (h.match(/<script src="([^"]*resource_links\.js)" defer>/) || [])[1];
     return { f, word: ((h.match(/<button[^>]*data-cplh-links[^>]*>([^<]*)</) || [])[1] || "").trim(), src, root: !!src && path.join(path.dirname(f), src) === "resource_links.js" }; }).filter((x) => x.word || x.src);
