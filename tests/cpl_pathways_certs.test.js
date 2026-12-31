@@ -349,8 +349,8 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   check("⭐ (a) a job's name alone takes its issuer's short name; one that says whose it is does not take it twice",
     [says({ name: "Medical Assistant", by: "ASPT" }), says({ name: "Certified SOLIDWORKS Expert", by: "SOLIDWORKS" }), says({ name: "CompTIA Network+", by: "CompTIA" }), says({ name: "Medical Assistant", by: "ASPT", kind: "adopt" })].join() === "ASPT Medical Assistant,Certified SOLIDWORKS Expert,CompTIA Network+,Medical Assistant");
   check("⭐ (a) the short form people know, and a trade's codes left to the panel",
-    [says({ name: "OSHA 30-Hour Construction Industry Outreach" }), says({ name: "Certified Clinical Medical Assistant (CCMA)", short: "CCMA" }), says({ name: "Cisco Certified Support Technician (CCST) Networking" }), says({ name: "Iron Workers Apprenticeship — H07/H47/H75/H77", kind: "adopt" }), says({ name: "Welding Inspector Certification" })].join("|")
-    === "OSHA 30|CCMA|CCST Networking|Iron Workers Apprenticeship|Welding Inspector", [says({ name: "Cisco Certified Support Technician (CCST) Networking" }), says({ name: "Iron Workers Apprenticeship — H07/H47/H75/H77", kind: "adopt" })]);
+    [says({ name: "OSHA 30-Hour Construction Industry Outreach" }), says({ name: "Certified Clinical Medical Assistant (CCMA)", short: "CCMA" }), says({ name: "Cisco Certified Support Technician (CCST) Networking" }), says({ name: "Iron Workers Apprenticeship — H07/H47/H75/H77", kind: "adopt" }), says({ name: "Welding Inspector Certification" }), says({ name: "Defense Language Proficiency Test (DLPT): Spanish", kind: "adopt" })].join("|")
+    === "OSHA 30|CCMA|CCST Networking|Iron Workers Apprenticeship|Welding Inspector|DLPT, Spanish", [says({ name: "Cisco Certified Support Technician (CCST) Networking" }), says({ name: "Iron Workers Apprenticeship — H07/H47/H75/H77", kind: "adopt" })]);
 
   // ── the look ──
   const code = own.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");

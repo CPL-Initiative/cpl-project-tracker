@@ -1124,7 +1124,7 @@ async function seedRecords(page, theme) {
       record: { program: { measure: "units" }, blocks: [
         { name: "Choose 6 units", rule: "choose_units", minimum: 6, courses: [
           { code: "ARTH 4", units: 3, alternatives: [], catalog_addition: true },
-          { code: "ARTH 27", units: null, alternatives: [] }] }] },
+          { code: "ARTH 27", units: null, alternatives: [] }].concat(Array.from({ length: 16 }, (_, i) => ({ code: "ARTH " + (60 + i), units: 3, alternatives: [] }))) }] },   /* past 16, so a phone folds it */
       /* S360: the COCI status chip, COCI's units and a kept unit difference (Sam's rules 1-3) */
       display: { build: "2360b83e8100", built: "2026-10-06", checks: { coverage: { listed: 23, placed: 21 }, additions: 4, arithmetic: "unequal",
         units_differ: { blocks: [25.5, 25.5], printed: [26.5, 26.5] } },
