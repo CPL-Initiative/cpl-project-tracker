@@ -810,6 +810,47 @@ def prints_slos(r: dict) -> bool:
     return bool(r.get("outcomes") or any(g.get("outcomes") for g in r.get("groups") or []))
 
 
+# A character the database refuses in any text: U+0000, and half of a surrogate pair. One U+0000 in Mission College's
+# read stopped its load at the third batch on 2026-12-31, with 400 rows in and 840 out (S881).
+REFUSED = re.compile("[\x00\ud800-\udfff]")
+TAKEN_OUT: list[tuple] = []   # (code, title, characters) of each row that held one, printed per load
+
+
+def storable(r: dict) -> dict:
+    """The row with every character the database refuses out of its texts, each filed fingerprint of a changed row
+    checked first and taken again after; any other row as filed."""
+    found = [0]
+
+    def clean(x):
+        if isinstance(x, str):
+            x, n = REFUSED.subn("", x)
+            found[0] += n
+            return x
+        if isinstance(x, dict):
+            return {k: clean(v) for k, v in x.items()}
+        return [clean(v) for v in x] if isinstance(x, list) else x
+
+    out = clean(r)
+    if not found[0]:
+        return r
+    blocks = [(r, out, "outcomes", "fingerprint"), (r, out, "objectives", "objectives_fingerprint")]
+    blocks += [(g, o, "outcomes", "fingerprint") for g, o in zip(r.get("groups") or [], out.get("groups") or [])]
+    for filed, now, items, fp in blocks:
+        if filed.get(items):
+            if filed.get(fp) != fingerprint(filed[items]):
+                raise SystemExit("%s: the filed %s does not match its %s" % (r.get("code"), fp, items))
+            now[fp] = fingerprint(now[items])
+    TAKEN_OUT.append((out.get("code"), out.get("title"), found[0]))
+    return out
+
+
+def taken_out_line() -> list[str]:
+    """One printed line of the characters the database refuses (TAKEN_OUT), naming each row that held one."""
+    return ["characters the database refuses, taken out: %d in %d row(s): %s"
+            % (sum(n for _, _, n in TAKEN_OUT), len(TAKEN_OUT),
+               "; ".join("%s %s" % (code, title) for code, title, _ in TAKEN_OUT))] if TAKEN_OUT else []
+
+
 def pdf_cut(r: dict) -> dict:
     """A PDF-road row (parsed_from pdf) with its SLOs and objectives cut by the reader's pdf_items_cut, each filed
     fingerprint checked first and recomputed after; any other row as filed."""
@@ -981,6 +1022,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     PAGE_WORDS.clear()
     ENDS_JOINED.clear()
     LABELS_OFF.clear()
+    TAKEN_OUT.clear()
     LABEL_CLEANED.update(colon=0, scans=0, part=0, placeholder=0, note=0, rows=0)
 
     def add(college, r, block, d, kind="slo", sister=False, copied=None):
@@ -1095,7 +1137,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
         slo_read = "slo" in (d.get("collects") or ["slo"])
         for r in d["rows"]:
             ROWS_IN["rows"] += 1
-            r = moved(settled(pdf_cut(r), slo_read), moves)
+            r = moved(settled(pdf_cut(storable(r)), slo_read), moves)
             why = page_college_problem(host, r, names) if r.get("status") == 200 else None
             if "confidence" in r and (r.get("why_none") or not (r.get("named_by") or college_from_file(r))):
                 # A no-gate road keeps every outline in its read; one that met a hard stop (an empty record, the
@@ -1536,7 +1578,8 @@ def main(argv=None) -> int:
     if PDF_CUT["items"]:
         print("PDF items changed by the cut at the content table or the assessment trailer: %(items)d; of them "
               "dropped (the table's own units, or left empty): %(dropped)d" % PDF_CUT)
-    for line in heading_lines() + page_word_lines() + ends_joined_lines() + labels_off_lines() + skip_lines(skipped):
+    for line in (taken_out_line() + heading_lines() + page_word_lines() + ends_joined_lines() + labels_off_lines()
+                 + skip_lines(skipped)):
         print(line)
     if a.host in LABEL_CLEAN_HOSTS:
         print("labels cleaned: %(colon)d leading colon(s) stripped; %(scans)d SCANS line(s), %(part)d Part heading(s), "
