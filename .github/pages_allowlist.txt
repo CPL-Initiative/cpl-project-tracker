@@ -61,6 +61,7 @@ withhold kb/reference/local_course_descriptions.json
 withhold kb/reference/credential_link_checks.json
 withhold kb/reference/cr_review_accepted_d9.json
 withhold kb/reference/industry_cer_join_check.json
+withhold kb/reference/credential_issuers.json
 withhold kb/reference/issuer_key_merges.json
 withhold kb/reference/issuer_review_groups.json
 withhold kb/reference/dash_aug8_baseline.json
@@ -247,6 +248,8 @@ withhold kb/status/cr_decisions_live*.json
 withhold kb/harvest_scouting
 withhold kb/status/harvest_heading_agreement.json
 withhold kb/status/harvest_heading_agreement.md
+# What the Agency Issuers list leaves out, and why (S881): kept so a new one shows in a diff; no page reads it.
+withhold kb/status/agency_issuers_left_off.json
 # The first-listed day of each collected-with-gaps program (S757): the widget reads its counts from commons_history.json.
 withhold kb/status/collected_first_listed.json
 # The Courses and M-IDs score setting (S819): the auditor reads it at build time; the card reads the weight from the audit's stats.

@@ -49,6 +49,7 @@ from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _build_it_ai_credential_catalog as CAT  # noqa: E402  (the catalog's field rule, so the test runs the same one)
+import credential_issuers  # noqa: E402
 import _build_program_certs as PC  # noqa: E402  (the program records, their course sets and the course code fold)
 from _build_program_ladders import EXPORT  # noqa: E402  (the state's program export, which carries the field code)
 
@@ -283,7 +284,7 @@ RENAMED = {(name, by_words(issuer)): title for title, issuer, names in (
 
 class Name:
     """A certification's name read for comparison with another's."""
-    def __init__(self, title, issuer):
+    def __init__(self, title, issuer, parent=""):
         self.title, title, issuer = title, plain(html.unescape(str(title or ""))), plain(issuer)
         self.written = frozenset(re.findall(r"[a-z0-9]+", title.lower())) - CALLED
         while EDITION.search(title):
@@ -299,7 +300,8 @@ class Name:
         self.said = [" ".join(w for w in re.findall(r"[a-z0-9]+", part.lower()) if w not in COMPANY) + " "
                      for part in re.sub(r"\([^)]*\)", " ", issuer).split("/") if part.strip()]
         self.letters = initials(issuer)
-        self.state = bool(STATE.search(issuer + " " + title))
+        # A state board's name may not say California (Structural Pest Control Board); the department above it does.
+        self.state = bool(STATE.search(" ".join((issuer, plain(parent), title))))
         self.rest = frozenset(w for w in self.own if w not in self.by | self.letters | {stem(x) for x in self.letters})
         self.full = self.whole - CALLED - self.letters
 
@@ -356,16 +358,22 @@ FIRST = tuple((re.compile(pattern, re.I), needs) for pattern, needs in (
     (r"\bschool psychologist", "a graduate degree in school psychology"), (r"\bmaster'?s (?:level|drug)", "a master's degree")))
 
 
+def by_hand(root, part="certifications"):
+    """[(the keys a line goes by, the line)] of the list read by hand: (certification, issuer) for the issuer the line names, and
+    for the one that issues it where a source names another body (kb/credential_issuers.py), which the catalog shows."""
+    settled = credential_issuers.settled(root)
+    with open(os.path.join(root, GRADUATE), encoding="utf-8") as f:
+        return [({(clean(r["name"]), clean(i)) for i in (r["issuer"], settled.issuer(r["issuer"], r["name"]))}, r) for r in json.load(f)[part]]
+
+
 def graduate_first(root):
     """{(certification, issuer): what the issuer asks for first}, from the list read by hand."""
-    with open(os.path.join(root, GRADUATE), encoding="utf-8") as f:
-        return {(clean(r["name"]), clean(r["issuer"])): r["needs"] for r in json.load(f)["certifications"]}
+    return {k: r["needs"] for keys, r in by_hand(root) for k in keys}
 
 
 def not_read(root):
     """The certifications on that list whose issuer's page is still to be read: the public Catalog says "likely" beside them."""
-    with open(os.path.join(root, GRADUATE), encoding="utf-8") as f:
-        return {(clean(r["name"]), clean(r["issuer"])) for r in json.load(f)["certifications"] if r.get("page") == "not read"}
+    return {k for keys, r in by_hand(root) if r.get("page") == "not read" for k in keys}
 
 
 def asks_first(name, issuer, reviewed):
@@ -510,7 +518,7 @@ def candidates(catalog, listed, taken, reviewed):
     out, left, over = [], {}, {}
     for c in catalog:
         if c.get("status") in OVER and c.get("name"):
-            n = Name(c["name"], c.get("issuer"))
+            n = Name(c["name"], c.get("issuer"), c.get("parent_organization"))
             over.setdefault(n.written, []).append(n)
 
     def drop(why):
@@ -528,7 +536,7 @@ def candidates(catalog, listed, taken, reviewed):
         elif not card:
             drop("in MAP")
         else:
-            name = Name(x["name"], x.get("issuer"))
+            name = Name(x["name"], x.get("issuer"), x.get("parent_organization"))
             if any(name.issuer(n) for n in over.get(name.written, ())):
                 drop("retired")     # listed twice, and the other listing says so
             elif any(name.same(m) for m in taken):

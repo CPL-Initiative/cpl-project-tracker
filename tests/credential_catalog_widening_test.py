@@ -160,7 +160,9 @@ class Built(unittest.TestCase):
             if r.get("ctid") and r["domain"] in (b.NO_FIELD,) or (r.get("ctid") and r["cip"]["source"] != "rule (domain and name)"):
                 t = top[r["ctid"]]
                 owner = b.issuer_of(b.ctdl_owner(t))[0] or b.ctdl_owner(t)
-                self.assertEqual(r["issuer"], owner, r["name"])
+                # The registry's owner can be the association over the issuer; the row keeps the name its source used (S881).
+                named = [r["issuer"], r.get("source_issuer")] + [o["source_issuer"] for o in r.get("also_listed") or []]
+                self.assertIn(owner, named, r["name"])
 
     def _checks(self):
         with open(os.path.join(REPO, "kb", "reference", "credential_engine_top50_map_check.json"), encoding="utf-8") as fh:

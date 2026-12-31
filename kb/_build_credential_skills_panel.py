@@ -17,7 +17,9 @@ issuer's can-do statements, B = the issuer's exam areas or topics, C = no issuer
 Only the issuer's own text is A or B: a third party's copy never is, whoever holds it. In the dataset, when the CPL-face and
 industry catalogs both hold a key, the better tier wins and the CPL-face row wins a tie. A round's row then takes the place of
 what stands when its tier is as good or better, and a later round that of an earlier one; a row with no lines never removes an
-entry. Student counts, reference ids, reasons and check notes stay out of the public file.
+entry. An entry collected under the body a source names goes under the credential's issuer, the one the Catalog prints
+(kb/reference/credential_issuers.json); where both have one, the better tier stands. Student counts, reference ids, reasons
+and check notes stay out of the public file.
 """
 import collections
 import glob
@@ -27,6 +29,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import credential_issuers  # noqa: E402
 from credential_key import credential_key  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -86,6 +89,11 @@ def build(root=ROOT):
             e, k = entry(c), key_of(c)
             if e and (k not in entries or ORDER[e["t"]] <= ORDER[entries[k]["t"]]):
                 entries[k] = e
+    settled = credential_issuers.settled(root)
+    for named, issuer in settled.moves.items():
+        e, k = entries.pop(named, None), settled.key(named, issuer)
+        if e and (k not in entries or ORDER[e["t"]] < ORDER[entries[k]["t"]]):
+            entries[k] = e
     return {
         "schema": 1,
         "_about": "Skills the issuer publishes, for the Credential Catalog's side panel (library/adopt/). Built by kb/_build_credential_skills_panel.py from the Credentials team's sidebar dataset (rebuilt 2026-12-15) and the rounds collected since (rounds: each round's name and day), keyed on normalized issuer + credential name. t: A = the issuer's can-do statements, B = the issuer's exam areas or topics, C = no issuer text, a framework link only. s: [text, statement or domain, weight]. v: whether every line was found word for word on the issuer's page.",
