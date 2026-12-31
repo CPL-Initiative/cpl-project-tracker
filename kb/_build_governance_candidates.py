@@ -67,6 +67,10 @@ WRITE_METHODS = ("POST", "PATCH", "PUT", "DELETE")
 WRITE_WINDOW = 400
 
 
+# The Governance page prints a label, and a page never prints an internal name (Sam, 2026-11-24).
+PLAIN_LABELS = {"cobix-merge.yml": "Pull request merge"}
+
+
 def read_json(path, default=None):
     try:
         with open(path, "r", encoding="utf-8") as fh:
@@ -107,7 +111,7 @@ def scan_workflows(register):
         out.append({
             "key": "workflow:" + fn,
             "kind": "cadence",
-            "label": (name.group(1).strip() if name else fn),
+            "label": PLAIN_LABELS.get(fn) or (name.group(1).strip() if name else fn),
             "detail": "Scheduled: " + (", ".join(crons) if crons else "(cron not parsed)"),
             "where": ".github/workflows/" + fn,
         })

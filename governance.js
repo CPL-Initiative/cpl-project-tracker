@@ -526,7 +526,7 @@
     });
 
     h += '<p class="gov-note">Register: <code>kb/governance_register.json</code> · '
-      + "live figures from the gated MAP contact tables · draft by SkyMail (Session 120), "
+      + "live figures from the gated MAP contact tables · "
       + esc(R._as_of || "") + "</p></div>";
     root.innerHTML = h;
     wire(root);

@@ -415,7 +415,7 @@
     "funding_video_transcript.test.js": 40,
     "governance.test.js": 91,
     "governance_docs_panel.test.js": 39,
-    "governance_ui_pass.test.js": 20,
+    "governance_ui_pass.test.js": 22,
     "gr_deep_analysis.test.js": 77,
     "gr_memos.test.js": 26,
     "gr_priorities.test.js": 126,
