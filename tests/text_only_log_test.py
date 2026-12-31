@@ -43,6 +43,24 @@ check("a line of JSON still parses, with no address in it", json.loads(got)["url
 for keep in ("5 @ 3 units", "https://medium.com/@college", "BIOL C1000, 1, 4, 5", "Meet @ noon, Room 5"):
     check("%r is no address and stands" % keep, through(lambda: print(keep)) == keep + "\n")
 
+
+
+def pieces():
+    for x in ("Pat Example, pat.example", "@college", ".edu"):
+        print(x, end="", flush=True)
+    print("\n" + COURSE)
+    sys.stdout.writelines(["Lee Example lee.", "example@college.edu\n", COURSE + "\n"])
+    print("Kim Example kim.example@college.edu", end="")
+
+
+got = through(pieces)
+check("a line printed in pieces is read whole, flushed or not, and so is a last line with no newline",
+      got == "\n".join([LOG.CONTACT, COURSE] * 2 + [LOG.CONTACT]), got)
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    through(lambda: print("Pat Example pat.example@college.edu", file=sys.stderr))
+check("stderr goes the same way", err.getvalue() == LOG.CONTACT + "\n", err.getvalue())
+
 was, seen = sys.stdout, CPR.read_plan
 try:
     CPR.read_plan = lambda argv=None: print("Pat Example pat.example@college.edu\n" + COURSE) or 0

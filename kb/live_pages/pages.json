@@ -155,6 +155,15 @@
    ]
   },
   {
+   "name": "A program with no catalog record yet: Clovis Community College 37081",
+   "at": "#cpl-pathways/college/Clovis Community College/record/37081",
+   "must": [
+    "Cyber Security",
+    "Courses on the state's list",
+    "Not matched with the catalog yet"
+   ]
+  },
+  {
    "name": "A program's panel in Program Requirements: Madera College 39725",
    "at": "#program-requirements/list",
    "root": "body",
