@@ -304,6 +304,56 @@ async function pressWords(page, words) {
   }
 }
 
+/* The window behind What is CPL? (resource_links.js), measured from its pixels, since a browser puts a ground of its own behind a
+   frame whose light or dark differs from its page's and no computed color shows it. The Fact Sheet's section stands on the
+   window's own ground, its words read on it, and the page behind is darker than it was. Then each way out: Escape, Escape from
+   inside the section, and Close, with the focus on the word `back` names for each. The page arrives with the window open. */
+async function cplWindowChecks(page, back) {
+  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) });
+  const means = async (boxes) => {   // the mean color of each box, off a picture of the page
+    const shot = (await page.screenshot()).toString("base64");
+    return page.evaluate(async ([png, all]) => {
+      const img = new Image(); img.src = "data:image/png;base64," + png; await img.decode();
+      const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+      const g = c.getContext("2d"), k = img.width / innerWidth; g.drawImage(img, 0, 0);
+      return all.map((b) => { const d = g.getImageData(b.x * k, b.y * k, Math.max(1, b.w * k), Math.max(1, b.h * k)).data, t = [0, 0, 0]; for (let i = 0; i < d.length; i++) if (i % 4 < 3) t[i % 4] += d[i]; return t.map((v) => v / (d.length / 4)); });
+    }, [shot, boxes]);
+  };
+  const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  await page.waitForFunction(() => { const f = document.querySelector("dialog.cpllk[open] iframe"), d = f && f.contentDocument; return d && d.readyState === "complete" && d.getElementById("what-is-cpl") && parseFloat(f.style.height) > 60; }, null, { timeout: 15000 });
+  const at = await page.evaluate(() => {
+    const D = document.querySelector("dialog.cpllk"), f = D.querySelector("iframe"), d = f.contentDocument, r = f.getBoundingClientRect(), w = D.getBoundingClientRect(), rgb = (v) => v.match(/[\d.]+/g).map(Number);
+    const words = Array.from(d.querySelectorAll("#what-is-cpl *")).filter((n) => n.getClientRects().length && Array.from(n.childNodes).some((x) => x.nodeType === 3 && x.data.trim())).map((n) => {
+      let g = n, on = null; for (; g && g.nodeType === 1 && !on; g = g.parentNode) { const c = rgb(d.defaultView.getComputedStyle(g).backgroundColor); if (c.length < 4 || c[3] === 1) on = c.slice(0, 3); }
+      return { says: n.textContent.trim().slice(0, 24), ink: rgb(d.defaultView.getComputedStyle(n).color).slice(0, 3), on };
+    });
+    return { words, ground: { x: r.left + 1, y: r.top + 3, w: 6, h: 6 }, window: { x: r.left - 14, y: r.top + 3, w: 6, h: 6 }, page: { x: 0, y: 0, w: Math.max(1, Math.floor(w.left) - 6), h: innerHeight } };
+  });
+  const [ground, own, dim] = await means([at.ground, at.window, at.page]);
+  say("the Fact Sheet's section stands on the window's own ground", ground.every((v, i) => Math.abs(v - own[i]) < 3), { section: ground.map(Math.round), window: own.map(Math.round) });
+  const worst = at.words.map((w) => [ratio(w.ink, w.on || ground), w.says]).sort((a, b) => a[0] - b[0])[0];
+  say("its words read there", at.words.length > 15 && worst[0] >= 4.5, { words: at.words.length, lowest: worst });
+  const focus = () => page.evaluate(() => { const a = document.activeElement; return { open: document.querySelector("dialog.cpllk").open, word: a && a !== document.body && a.getClientRects().length ? a.textContent.trim() : null }; });
+  const ways = [["Escape", () => page.keyboard.press("Escape")],
+    ["Escape from inside the section", async () => { await page.evaluate(() => document.querySelector("dialog.cpllk iframe").contentDocument.querySelector("#what-is-cpl a[href]").focus()); await page.keyboard.press("Escape"); }],
+    ["Close", () => page.click("[data-cpllk-close]")]];
+  const again = async () => {   // shut whatever the way before left open, then ask again, through the list where it has shut
+    const listed = await page.evaluate(() => { const D = document.querySelector("dialog.cpllk"); if (D.open) D.close(); return Array.from(document.querySelectorAll("button")).some((b) => b.textContent.trim() === "What is CPL?" && b.offsetParent); });
+    await pressWords(page, listed ? ["What is CPL?"] : ["Resource Links", "What is CPL?"]);
+  };
+  for (let i = 0; i < ways.length; i++) {
+    if (i) await again();
+    await ways[i][1](); await page.waitForTimeout(150);
+    const f = await focus();
+    say(ways[i][0] + " closes the window, and the focus is on a word the reader can see", !f.open && f.word === back[i], f);
+  }
+  await page.evaluate(() => { const D = document.querySelector("dialog.cpllk"); if (D.open) D.close(); });
+  const [bare] = await means([at.page]);
+  say("the page behind the window is darker than it was", lum(dim) < lum(bare), { behind: dim.map(Math.round), alone: bare.map(Math.round) });
+  return out;
+}
+
 async function seedFront(page, theme, panel, look) {
   await closeGreeting(page);
   await page.waitForSelector("html.cfr-ready .cfr-range svg path", { state: "attached", timeout: 15000 }).catch(() => {});
@@ -3412,6 +3462,19 @@ module.exports = {
     settle: 1200,
     routeSettle: 400,
     seed: async (page) => { await seedFront(page, "dark"); await pressWords(page, ["Resource Links", "What is CPL?"]); },
+    mayHideBelow: FRONT_HIDES,
+  },
+  /* The device set to dark and no theme picked: COBI follows the device and leaves data-theme off, so nothing on the page's root
+     says dark. Escape leaves COBI's own list open, with the word pressed; Close shuts both. */
+  "cobi-what-is-cpl-device": {
+    file: "index.html",
+    title: "COBI's header: What is CPL?, on a dark device with no theme picked",
+    routes: [{ hash: "dashboard/figures", name: "links" }],
+    widths: [1440],
+    settle: 1200,
+    routeSettle: 400,
+    seed: async (page) => { await page.emulateMedia({ colorScheme: "dark" }); await seedFront(page); await pressWords(page, ["Resource Links", "What is CPL?"]); },
+    keyboard: (page) => cplWindowChecks(page, ["What is CPL?", "What is CPL?", "Resource Links"]),
     mayHideBelow: FRONT_HIDES,
   },
   "cobi-what-is-cpl-phone": {
