@@ -2,40 +2,66 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "COBI's Resource Links",
-   "at": "#today",
+   "name": "EMT in CPL Pathways, phone",
+   "at": "#cpl-pathways/credential/Emergency Medical Technician",
+   "width": 390,
    "must": [
-    "What is CPL\\?",
-    "Common terms",
-    "CPL Fact Sheet"
+    "Emergency Medical Technician",
+    "CPL"
    ],
    "never": [
     "did not load"
    ],
-   "steps": [
-    "Resource Links"
-   ]
+   "steps": []
   },
   {
-   "name": "Cal-JAC's path",
-   "at": "#cpl-pathways/partner/cal-jac",
+   "name": "Phlebotomy, phone",
+   "at": "#cpl-pathways/credential/Phlebotomy technician (CPT1)",
+   "width": 390,
    "must": [
-    "EMT Academy",
-    "Firefighter EMT Certificate",
-    "Emergency Management"
+    "Colleges that teach it",
+    "CPL"
+   ],
+   "never": [
+    "did not load"
+   ],
+   "steps": []
+  },
+  {
+   "name": "EMT in CPL Pathways",
+   "at": "#cpl-pathways/credential/Emergency Medical Technician",
+   "must": [
+    "colleges give CPL for it"
    ],
    "never": [
     "did not load",
-    "No partner"
+    "earns credit",
+    "gives credit",
+    "awards credit"
    ],
    "steps": []
   },
   {
-   "name": "CPL Pathways' Resource Links",
-   "at": "#cpl-pathways",
+   "name": "Moreno Valley fire technology",
+   "at": "#cpl-pathways/college/Moreno Valley College/record/41745",
    "must": [
-    "What is CPL\\?",
-    "Common terms"
+    "Fire Technology",
+    "CPL"
+   ],
+   "never": [
+    "did not load",
+    "earns credit",
+    "gives credit"
+   ],
+   "steps": []
+  },
+  {
+   "name": "Credential Catalog, Resource Links",
+   "at": "library/adopt/",
+   "root": "body",
+   "must": [
+    "Resource Links",
+    "CPL"
    ],
    "never": [
     "did not load"
@@ -45,23 +71,14 @@
    ]
   },
   {
-   "name": "Credential Catalog's faculty reviews",
-   "at": "library/adopt/",
+   "name": "Governance",
+   "at": "#governance",
    "must": [
-    "Worth a faculty review"
+    "Governance",
+    "Pull request merge"
    ],
    "never": [
-    "did not load"
-   ],
-   "steps": []
-  },
-  {
-   "name": "My College, open figures",
-   "at": "#my-college",
-   "must": [
-    "college"
-   ],
-   "never": [
+    "COBIx",
     "did not load"
    ],
    "steps": []
