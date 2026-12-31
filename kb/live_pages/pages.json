@@ -2,31 +2,33 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "Outcomes of round 7: American River College 04536",
-   "at": "#cpl-pathways/college/American River College/record/04536",
+   "name": "Merced College 03476 after its re-read",
+   "at": "#cpl-pathways/college/Merced College/record/03476",
    "must": [
-    "Carpenter Apprenticeship",
-    "demonstrate safe working practices"
+    "Administrative Office Professional"
    ],
    "never": [
-    "did not load"
+    "did not load",
+    "Not matched with the catalog yet"
    ],
-   "steps": [
-    "Program learning outcomes"
-   ]
+   "steps": []
   },
   {
-   "name": "The statewide objectives on a course: Citrus College ECON C2002H",
-   "at": "#cpl-pathways/college/Citrus College/record/45031",
+   "name": "American River College 04536 without the old note",
+   "at": "#cpl-pathways/college/American River College/record/04536",
    "must": [
-    "Course objectives",
-    "Interpret and analyze domestic and international"
+    "Carpenter Apprenticeship"
    ],
    "never": [
-    "did not load"
+    "did not load",
+    "prints no program learning outcomes",
+    "no program learning outcomes"
    ],
    "steps": [
-    "ECON C2002H"
+    {
+     "row": ".cplpw-routcomes",
+     "with": "Program learning outcomes"
+    }
    ]
   }
  ]
