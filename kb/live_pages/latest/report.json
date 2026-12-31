@@ -1,62 +1,75 @@
 {
- "read_at": "2026-12-31T18:13Z",
+ "read_at": "2026-12-31T19:44Z",
  "site": "https://cpl-initiative.github.io/cpl-project-tracker/",
- "pages": 5,
+ "pages": 6,
  "failing": 1,
  "rows": [
   {
-   "name": "COBI's Resource Links",
-   "at": "#today",
-   "width": 1440,
-   "ok": false,
+   "name": "EMT in CPL Pathways, phone",
+   "at": "#cpl-pathways/credential/Emergency Medical Technician",
+   "width": 390,
+   "ok": true,
    "settled": true,
-   "missing": [
-    "What is CPL\\?",
-    "Common terms"
-   ],
+   "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "Each mountain is a college, north to south. Students since April +20,648 110 colleges, up from 95 Units applied since April +118,380 4.9 per student, up from 4.5 Units transcribed since April +57,051 49% of units applied Savings since April +$205M $487M in all, $2.0 billion over 20 years 159 statewide exhibits 2,952 common exhibit titles 2,663 college pathways with CPL 992 of 10,000 apprentices, 2026-27 93 Veteran Star colleges All figures Path to 2030 This week in the colleges Santa Ana College served 106 more students and Butte College 17. Santa Ana College applied 336 more units of credit, Fresno City College 30 and Norco College 10. Santa Ana College transcribed 337 more units. Los Angeles Southwest College passed its first ten students and has now served 71. 11 colleges moved forward since December 23. On view CPL Pathways The path from work and training to a degree (opens in a new tab) Credential Catalog (opens in a new tab) Credentials that earn college credit (opens in a new tab) CPL Fact Sheet (opens in a new tab) One page for a board or a legislator (opens in a new tab) Public Library (opens in a new tab) Guides, films and briefs (opens in a new tab) Ask Sierra (opens in ",
+   "words": "CPL Pathways COBI CPL Pathways Emergency Medical Technician View as Student College Partner Resource Links Emergency Medical Technician National Registry of Emergency Medical Technicians. 37 colleges give CPL for it, and 67 more could adopt it. College Every college Ask Sierra Hide Ask Class Antelope Valley Adult Education and 37 more programs Certification Emergency Medical Technician National Registry of Emergency Medical Technicians CPL 37 colleges Cabrillo and 36 more colleges Program Pick a college Copy link Print CPL Colleges that give CPL Colleges that give CPL for Emergency Medical Technician College Courses Units Cabrillo College FT 183, FT 183L, KIN 13 and 3 more 27.5 units Chaffey College EMT 11, EMT 405 and 1 more 25 units Merced College EMER 50A, EMER 50B and 1 more 22 units San Diego Miramar College AUTO 156G, EMGM 105A, EMGM 106 and 3 more 21.35 units Chabot College EMS 1, EMS 3 and EMS 8 15 units Columbia College EMS 4 and EMS 57 15 units See all 37 Colleges that could adopt it Colleges that could adopt Emergency Medical Technician College Courses Allan Hancock College EMS 102, EMS 306 and EMSP 302 American River College HEED 315, HEED 323 and PMED 1000 Barstow Comm",
    "picture": "01.jpg",
-   "ms": 7214,
+   "ms": 6282,
    "errors": [],
    "stopped": [],
-   "tries": 2
+   "tries": 1
   },
   {
-   "name": "Cal-JAC's path",
-   "at": "#cpl-pathways/partner/cal-jac",
-   "width": 1440,
+   "name": "Phlebotomy, phone",
+   "at": "#cpl-pathways/credential/Phlebotomy technician (CPT1)",
+   "width": 390,
    "ok": true,
    "settled": true,
    "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Cal-JAC View as Student College Partner Resource Links Cal-JAC California Firefighter Joint Apprenticeship Committee. The largest apprenticeship program in the country, led by the Office of the State Fire Marshal and California Professional Firefighters. Academy EMT Academy 5 months, no tuition Hiring Statewide Eligibility List More than 175 departments At work Apprenticeship 36 months at a department Certificate Journeyperson 5 certificates CPL Up to 28.5 units 13 colleges College program Fire Technology Moreno Valley Bachelor’s degree Emergency Management Moreno Valley Copy link Print Before college EMT Academy A 5-month pre-apprenticeship with no tuition, for people 18 or older with a high school diploma or GED. No experience is needed. Paramedic Academy 10 months with no tuition, for EMTs with 6 months of experience. Statewide Eligibility List A physical ability card and a written test put a candidate on the list that more than 175 fire departments hire from. Apprenticeship A Fire Fighter completes a 412.5-hour academy, 36 months at a department and 144 hours of instruction each year. 15,994 active apprentices Counted by the Division of Apprentice",
+   "words": "CPL Pathways COBI CPL Pathways Phlebotomy technician (CPT1) View as Student College Partner Resource Links Phlebotomy technician (CPT1) California Department of Public Health. No California community college gives CPL for it yet. College Every college Ask Sierra Hide Ask Class Amador Adult Education and 64 more programs Certification Phlebotomy technician (CPT1) California Department of Public Health CPL No college yet Copy link Print CPL No California community college gives CPL for it yet. Request Colleges that teach it Colleges that teach toward Phlebotomy technician (CPT1) College Courses Request Bakersfield College MEDS B55 Request Cabrillo College MA 102, MA 130A, MA 130AL and MA 130B Request Cerritos College HO 55 Request Cerro Coso Community College HCRS C060 Request City College of San Francisco HCT 104 Request College of the Canyons CLS 200 and MLT 50 Request See all 22 Related CPL CPL related to Phlebotomy technician (CPT1) College Courses Units Modesto Junior College Medical Assisting Laboratory Procedures 3 units Classes 58 adult ed programs and 7 noncredit programs teach toward it. Classes toward Phlebotomy technician (CPT1) School or college Program Region Amador Adu",
    "picture": "02.jpg",
-   "ms": 4906,
+   "ms": 6099,
    "errors": [],
    "stopped": [],
    "tries": 1
   },
   {
-   "name": "CPL Pathways' Resource Links",
-   "at": "#cpl-pathways",
+   "name": "EMT in CPL Pathways",
+   "at": "#cpl-pathways/credential/Emergency Medical Technician",
    "width": 1440,
    "ok": true,
    "settled": true,
    "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "Credit for Prior Learning Initiative COBI CPL Pathways Resource Links What is CPL? Credit for learning gained outside a college class Common terms Abbreviations and terms used on these pages The CPL Initiative (opens in a new tab) The Chancellor’s Office CPL Initiative, in one page CPL Fact Sheet (opens in a new tab) Goals, live progress and funding MAP (opens in a new tab) The Mapping Articulated Pathways (MAP) platform, where colleges record the credit they award Find your college (opens in a new tab) Each college’s CPL page and the person to contact MAP dashboard (opens in a new tab) Live statewide counts of students, units of credit and savings, by college Credit for Being You (opens in a new tab) The student portal: add what you have learned and request credit CPL Library (opens in a new tab) Presentations, films, visuals and briefs Credential Catalog (opens in a new tab) Credentials colleges award credit for, and how to adopt one in MAP CPL Pathways California community college programs, with Credit for Prior Learning (CPL) for work, service, training and exams. Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s never too late to become wh",
+   "words": "CPL Pathways COBI CPL Pathways Emergency Medical Technician View as Student College Partner Resource Links Emergency Medical Technician National Registry of Emergency Medical Technicians. 37 colleges give CPL for it, and 67 more could adopt it. College Every college Ask Sierra Hide Ask Class Antelope Valley Adult Education and 37 more programs Certification Emergency Medical Technician National Registry of Emergency Medical Technicians CPL 37 colleges Cabrillo and 36 more colleges Program Pick a college Copy link Print CPL Colleges that give CPL Colleges that give CPL for Emergency Medical Technician College Courses Units Cabrillo College FT 183, FT 183L, KIN 13 and 3 more 27.5 units Chaffey College EMT 11, EMT 405 and 1 more 25 units Merced College EMER 50A, EMER 50B and 1 more 22 units San Diego Miramar College AUTO 156G, EMGM 105A, EMGM 106 and 3 more 21.35 units Chabot College EMS 1, EMS 3 and EMS 8 15 units Columbia College EMS 4 and EMS 57 15 units See all 37 Colleges that could adopt it Colleges that could adopt Emergency Medical Technician College Courses Allan Hancock College EMS 102, EMS 306 and EMSP 302 American River College HEED 315, HEED 323 and PMED 1000 Barstow Comm",
    "picture": "03.jpg",
-   "ms": 7210,
+   "ms": 6276,
    "errors": [],
    "stopped": [],
    "tries": 1
   },
   {
-   "name": "Credential Catalog's faculty reviews",
+   "name": "Moreno Valley fire technology",
+   "at": "#cpl-pathways/college/Moreno Valley College/record/41745",
+   "width": 1440,
+   "ok": true,
+   "settled": true,
+   "missing": [],
+   "found": [],
+   "sideways": 0,
+   "words": "CPL Pathways COBI CPL Pathways Moreno Valley College Emergency Management and Homeland Security - Fire Technology View as Student College Partner Resource Links Emergency Management and Homeland Security - Fire Technology Moreno Valley College, from a certificate to a bachelor’s degree. Ask Sierra Hide Ask Certificate of achievement 24 to 27.5 units 12 courses Up to 24 units of credit Associate degree A.S. Emergency Management and Homeland Security - Fire Technology, 24 to 27.5 units in the major Every certificate course carries in Bachelor’s degree 77 units B.S., Emergency Management Up to 51 units of credit Associate degree in Emergency Management and Homeland Security - Fire Technology Credit for prior learning can earn up to 24 of its 24 to 27.5 units in the major. Certifications Homeland Security Program Fire Academy Experience Transportation Security Administration Training Adopt Fire Inspector 1 Firefighter 1 Firefighter 1A See all 21 Required courses, 15 units HLS-1 CVC 3 units Introduction to Homeland Security and Terrorism CPL Homeland Security Program Transportation Security Administration Training HLS-101 CVC 3 units Introduction to Emergency Management CPL Adopt Homela",
+   "picture": "04.jpg",
+   "ms": 7200,
+   "errors": [],
+   "stopped": [],
+   "tries": 1
+  },
+  {
+   "name": "Credential Catalog, Resource Links",
    "at": "library/adopt/",
    "width": 1440,
    "ok": true,
@@ -64,9 +77,9 @@
    "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "Credential Catalog 2,579 Credentials with credit 105 Colleges 7,292 Not yet evaluated 144 Statewide recommendations 60 CPL-AI course matches Start with Certification or license Public safety academy Military service Job experience AP, IB or CLEP Search College Every college Region Every region Field Every field Type Every type Credit status Earns credit 1 Earns credit ✕ Pause photos Christian High school student → Chaffey College student No need to take those classes again. Ask Sierra Ask Worth a faculty review 28 credentials View Cards List No college awards credit for these yet. These are in the most Credential Engine Registry collections. NCCER Plumbing National Center for Construction Education and Research (NCCER) PLMB M1028 Introduction to Plumbing 90 Review Certified Clinical Medical Assistant (CCMA) National Healthcareer Association (NHA) HTEC M1024 Clinical Medical Assisting 2 89 Review NCCER Carpentry National Center for Construction Education and Research (NCCER) CNST M1025 Finish Carpentry 88 Review IT Specialist: Software Development Certiport COMP M1116 C# Programming 87 Review Certified Phlebotomy Technician (CPT) National Healthcareer Association (NHA) HTEC M1086 Ph",
-   "picture": "04.jpg",
-   "ms": 38692,
+   "words": "Skip to the credentials Resource Links What is CPL? Credit for learning gained outside a college class Common terms Abbreviations and terms used on these pages The CPL Initiative What the Chancellor's Office CPL Initiative does, in one page CPL Fact Sheet Credit for prior learning (CPL) in California: goals, live progress and funding MAP The Mapping Articulated Pathways (MAP) platform, where colleges record the credit they award Find your college Your college's credit for prior learning page and the person to contact MAP dashboard Live statewide counts of students, units of credit and savings, by college Credit for Being You The student portal: add what you have learned and request credit CPL Library Presentations, films and briefs from the CPL Initiative Theme Light Dark Credential Catalog 2,579 Credentials with CPL 105 Colleges 7,292 Not yet evaluated 144 Statewide recommendations 60 CPL-AI course matches Start with Certification or license Public safety academy Military service Job experience AP, IB or CLEP Search College Every college Region Every region Field Every field Type Every type CPL status Earns CPL 1 Earns CPL ✕ Pause photos Ismael 14 units in Navy veteran → college s",
+   "picture": "05.jpg",
+   "ms": 74980,
    "errors": [],
    "stopped": [
     "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/credential_submissions_verified"
@@ -74,20 +87,22 @@
    "tries": 1
   },
   {
-   "name": "My College, open figures",
-   "at": "#my-college",
+   "name": "Governance",
+   "at": "#governance",
    "width": 1440,
-   "ok": true,
+   "ok": false,
    "settled": true,
-   "missing": [],
+   "missing": [
+    "Pull request merge"
+   ],
    "found": [],
    "sideways": 0,
-   "words": "Each mountain is a college, north to south. Students since April +20,648 110 colleges, up from 95 Units applied since April +118,380 4.9 per student, up from 4.5 Units transcribed since April +57,051 49% of units applied Savings since April +$205M $487M in all, $2.0 billion over 20 years 159 statewide exhibits 2,952 common exhibit titles 2,663 college pathways with CPL 992 of 10,000 apprentices, 2026-27 93 Veteran Star colleges All figures Path to 2030 This week in the colleges Santa Ana College served 106 more students and Butte College 17. Santa Ana College applied 336 more units of credit, Fresno City College 30 and Norco College 10. Santa Ana College transcribed 337 more units. Los Angeles Southwest College passed its first ten students and has now served 71. 11 colleges moved forward since December 23. On view CPL Pathways The path from work and training to a degree (opens in a new tab) Credential Catalog (opens in a new tab) Credentials that earn college credit (opens in a new tab) CPL Fact Sheet (opens in a new tab) One page for a board or a legislator (opens in a new tab) Public Library (opens in a new tab) Guides, films and briefs (opens in a new tab) Ask Sierra (opens in ",
-   "picture": "05.jpg",
-   "ms": 5333,
+   "words": "Governance The governance register is team only. Unlock with the team phrase. Unlock",
+   "picture": "06.jpg",
+   "ms": 4419,
    "errors": [],
    "stopped": [],
-   "tries": 1
+   "tries": 2
   }
  ]
 }
