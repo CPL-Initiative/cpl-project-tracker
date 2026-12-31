@@ -2432,6 +2432,51 @@ block("(25)", function () {
     });
   });
 });
+/* A course the college holds no outcomes for shows those of the college in its district that teaches the same course, named as
+   that college's (Sam, 2026-12-29: "yes, go ahead with sister college outcomes"). A list that cannot be read adds no link. */
+const SISTER_ROWS = [{ course_code: "ART-110", course_title: null, heading: "Learning Outcomes", lead: null, outcomes: ["Draw from life."], maps_to: null,
+  shape: "list", fingerprint: "s1", source_url: "https://example.org/outline/art110", source_kind: "course_outline", source_system: "elumen",
+  read_run: 300, loaded_at: "2026-10-14T01:00:00Z" }];
+function sisterFetch(asked, file) {
+  const own = outcomesFetch(asked);
+  return function (url) {
+    url = String(url);
+    if (/sister_outcomes\.json$/.test(url)) return Promise.resolve({ ok: !!file, status: file ? 200 : 404, json: function () { return Promise.resolve(file); } });
+    if (/\/course_outcomes\?/.test(url) && /college=eq\.Rio%20Hondo%20College/.test(url)) {
+      asked.push(url);
+      return Promise.resolve({ ok: true, status: 200, headers: { get: function (k) { return /content-range/i.test(k) ? "0-0/1" : null; } },
+        json: function () { return Promise.resolve(JSON.parse(JSON.stringify(SISTER_ROWS))); } });
+    }
+    return own(url);
+  };
+}
+function sisterPage(file) {
+  const asked = [], m = loadModule({ fetch: sisterFetch(asked, file) });
+  m.M._state.registry = REGISTRY; m.M._state.records = [NUMBERED];
+  m.M._state.open = { "Cerritos College|41982": true }; m.M._render(); cardOf(m.M, m.w, m.M._state.records[0]);
+  return tick().then(tick).then(tick).then(function () { return { m: m, asked: asked, rows: m.w.document.querySelectorAll(".prh-split-rec article.prh-rec tbody tr") }; });
+}
+block("(25s)", function () {
+  return sisterPage({ courses: { "Cerritos College": { "ART-110": { from: "Rio Hondo College", alike: 100, agree: 65 }, "HED 100": { from: "Rio Hondo College", alike: 90, agree: 60 } } } }).then(function (g) {
+    const b = g.rows[2].querySelector("button.prh-outbtn"), own = g.rows[0].querySelector("button.prh-outbtn");
+    check("(25s) a course with none of its own names the college whose outcomes it shows", !!b && b.textContent === "Outcomes at Rio Hondo" &&
+      b.getAttribute("aria-label") === "Outcomes at Rio Hondo, for ART 110; Cerritos has none on file", b && b.getAttribute("aria-label"));
+    check("(25s) a course with its own keeps its own", !!own && own.textContent === "Outcomes" && g.rows[0].querySelectorAll("button.prh-outbtn").length === 1);
+    b.click();
+    return tick().then(tick).then(tick).then(function () {
+      const d = g.m.w.document.querySelector(".prh-exdialog"), txt = d ? d.textContent : "";
+      check("(25s) it says whose outcomes they are before it prints them", /None on file for ART 110 at Cerritos College yet\. Rio Hondo College, in the same district, teaches this course with the same description, word for word\./.test(txt)
+        && txt.indexOf("None on file") < txt.indexOf("Draw from life."), txt.slice(0, 400));
+      check("(25s) it says how often the two agree, and where it was read", /their outcomes agree 65 times in 100\./.test(txt) && !!d.querySelector('a[href="https://example.org/outline/art110"]'));
+      g.m.M.closeExhibits();
+    });
+  });
+});
+block("(25t)", function () {
+  return sisterPage(null).then(function (g) {
+    check("(25t) with no list to read, the course has no link and the college's own stay", !g.rows[2].querySelector("button.prh-outbtn") && !!g.rows[0].querySelector("button.prh-outbtn"));
+  });
+});
 block("(25b)", function () {
   const asked = [];
   const m = loadModule({ fetch: outcomesFetch(asked, true) });
