@@ -1,0 +1,189 @@
+{
+ "college": "Mt. San Jacinto College",
+ "reread_run": "52887945596",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52847113860",
+ "at": "2026-12-31T02:40:26Z",
+ "posted": 2,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 2,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "04404",
+  "04405"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 0,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Mt. San Jacinto College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52847113860;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.A. Degree",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     }
+    ],
+    "listed": 3,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "incomplete",
+    "plo_handover": {
+     "flag": "outcomes_set_by_the_department",
+     "batch": "plo_mt_san_jacinto_20261227",
+     "confidence": 30,
+     "application": "department_set"
+    },
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 100,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Build performance skills in instrumental music, voice, piano, and/or guitar.",
+      "Discover how musical works are composed through the study of foundational elements: melody, harmony, rhythm, form, instrumentation, and texture.",
+      "Develop an awareness of the aesthetic values in music and the roles music plays in the aesthetics of various time periods, styles, and world regions.",
+      "Explore how music has evolved throughout history, and in specific styles and world regions.",
+      "Explore various career paths in music and the expectations of each field.",
+      "Enrich the community through interaction in the Arts."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "No section for the Music A.A. Degree; the text is an excerpt of the MSJC C-ID chart (no heading printed in the excerpt)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://catalog.msjc.edu/degrees-certificates-curricula/c-id/msjc-cid--chart/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39779328144,
+   "program_title": "Music",
+   "control_number": "04404"
+  },
+  {
+   "award": "A.A. Degree",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     }
+    ],
+    "listed": 12,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "incomplete",
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 100,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "The student will develop an appreciation for theatre/film through critical analysis of the art form.",
+      "The student will develop knowledge regarding the cultural, artistic and expressive contexts of theater/film.",
+      "The student will develop an awareness of the political, cultural, economic, and historical context of theatrical expression from ethnically diverse voices."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Theater Arts",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://catalog.msjc.edu/instructional-programs/theater-arts/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38748837644,
+   "program_title": "Theater Arts",
+   "control_number": "04405"
+  }
+ ]
+}
