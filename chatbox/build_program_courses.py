@@ -81,6 +81,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "chatbox"))
 from build_coci_offerings import PROG_GLOB, XLSX, fix_moji, make_college_resolver, subject_code  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+from course_list import sheet_rows  # noqa: E402
 
 MEMBERSHIP = os.path.join(ROOT, "kb", "reference", "coci_program_course_file.csv.gz")
 # The MIS Master Course File (CB elements, Fall 2025): the authority for which
@@ -248,11 +250,7 @@ def assemble(mem: list, xwalk: dict, programs: set, courses: dict, mis_owner: di
 
 
 def load_courses() -> dict:
-    import openpyxl
-
-    wb = openpyxl.load_workbook(XLSX, read_only=True, data_only=True)
-    ws = wb.active
-    it = ws.iter_rows(values_only=True)
+    it = sheet_rows(XLSX)
     ix = {h: i for i, h in enumerate(next(it))}
     out: dict = collections.defaultdict(list)
     for r in it:

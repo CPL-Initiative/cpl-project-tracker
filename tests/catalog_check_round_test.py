@@ -435,24 +435,30 @@ check(all(real[cn] == pin for cn, pin in entry.items())
       and {e["cn"] for e in P if e["slug"] == "el_camino"} <= set(real),
       "site_pin_entries keeps the entry's pins and adds the round's where the entry names none")
 
-# The missing-records rounds (S880): their own test, run here so the step that names this test runs both.
+# The missing-records rounds (S880) and the records read from another program's page (S881): their own tests, run here so
+# the step that names this test runs them all. Each is a process of its own and writes nothing in the repo, so they run
+# four at once (S881: one after another they took six minutes of every pull request). Each one's lines print whole.
+import concurrent.futures  # noqa: E402
 import subprocess  # noqa: E402
-s880 = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                                    "catalog_check_round_s880_test.py")])
-check(s880.returncode == 0, "tests/catalog_check_round_s880_test.py passes")
-for words in ("missing_records_s880f_test.py", "missing_records_s880g_test.py", "missing_records_s880h_test.py",
-              "missing_records_s880i_test.py", "missing_records_s880j_test.py", "missing_records_s880k_test.py",
-              "missing_records_s880l_test.py", "missing_records_s880m_test.py", "missing_records_s880q_test.py", "missing_records_s880p_test.py", "missing_records_s880r_test.py",
-              "missing_records_s880s_test.py", "missing_records_s880t_test.py", "missing_records_s880u_test.py",
-              "missing_records_s880v_test.py",
-              "missing_records_s880w_test.py", "missing_records_s880x_test.py", "missing_records_s880y_test.py",
-              "missing_records_s880z_test.py",
-              "program_records_no_course_test.py"):
-    ran = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), words)])
-    check(ran.returncode == 0, "tests/%s passes" % words)
-# The records read from another program's page, put right or emptied (S881).
-ran = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "program_records_namesake_test.py")])
-check(ran.returncode == 0, "tests/program_records_namesake_test.py passes")
+BESIDE = ("catalog_check_round_s880_test.py",
+          "missing_records_s880f_test.py", "missing_records_s880g_test.py", "missing_records_s880h_test.py",
+          "missing_records_s880i_test.py", "missing_records_s880j_test.py", "missing_records_s880k_test.py",
+          "missing_records_s880l_test.py", "missing_records_s880m_test.py", "missing_records_s880p_test.py",
+          "missing_records_s880q_test.py", "missing_records_s880r_test.py", "missing_records_s880s_test.py",
+          "missing_records_s880t_test.py", "missing_records_s880u_test.py", "missing_records_s880v_test.py",
+          "missing_records_s880w_test.py", "missing_records_s880x_test.py", "missing_records_s880y_test.py",
+          "missing_records_s880z_test.py", "program_records_no_course_test.py", "program_records_namesake_test.py")
+
+
+def beside(words):
+    return subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), words)],
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    for words, ran in zip(BESIDE, pool.map(beside, BESIDE)):
+        print("\n── tests/%s\n%s" % (words, ran.stdout), flush=True)
+        check(ran.returncode == 0, "tests/%s passes" % words)
 
 print("\n%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)

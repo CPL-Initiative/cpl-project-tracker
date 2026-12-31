@@ -219,10 +219,16 @@ check(receipt["live_select_result"] is None or isinstance(receipt["live_select_r
 # The outcomes other colleges print and the records read again (S880) follow this load's rules; no workflow step names their tests, so a red one
 # fails this file (tests/every_test_runs_test.py, "run by").
 import subprocess  # noqa: E402
-for name in ("program_outcomes_add_test.py", "elumen_guest_programs_test.py", "program_records_read_again_test.py",
-             "program_records_wrong_page_test.py", "program_records_wrong_page_2_test.py", "citrus_records_s881_test.py"):
-    ran = subprocess.run([sys.executable, os.path.join(ROOT, "tests", name)])
-    check(ran.returncode == 0, "tests/%s passes" % name)
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402
+CHILDREN = ("program_outcomes_add_test.py", "elumen_guest_programs_test.py", "program_records_read_again_test.py",
+             "program_records_wrong_page_test.py", "program_records_wrong_page_2_test.py", "citrus_records_s881_test.py")
+# Each is its own program and reads only files, so they run side by side; what each printed stays together.
+with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 2)) as pool:
+    ran = list(pool.map(lambda name: subprocess.run([sys.executable, os.path.join(ROOT, "tests", name)],
+                                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True), CHILDREN))
+for name, r in zip(CHILDREN, ran):
+    print(r.stdout, end="")
+    check(r.returncode == 0, "tests/%s passes" % name)
 
 print()
 if FAILS:

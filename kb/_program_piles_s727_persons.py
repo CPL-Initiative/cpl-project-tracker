@@ -52,7 +52,6 @@ from __future__ import annotations
 import argparse
 import collections
 import copy
-import glob
 import json
 import os
 import sys
@@ -60,6 +59,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import receipts_once as RO  # noqa: E402
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s713 as P  # noqa: E402
 import _program_piles_s714_fullerton as F  # noqa: E402
@@ -329,10 +329,9 @@ def plan_applied(tag: str) -> bool:
     """A plan's rows reached the live table: a migrate receipt of its apply answered 2xx with rows written, and no
     receipt of its rollback did."""
     applied = rolled = False
-    for path in glob.glob(os.path.join(NG.RECEIPTS, "migration_%s_prreq_*.json" % tag)):
+    for path in RO.files(NG.RECEIPTS, "migration_%s_prreq_*.json" % tag):
         try:
-            with open(path, encoding="utf-8") as fh:
-                d = json.load(fh)
+            d = RO.load(path)
             resp = json.loads(d.get("response") or "null")
         except (OSError, ValueError, TypeError, AttributeError):
             continue
@@ -352,11 +351,10 @@ def posted_runs(college: str, skip: tuple = ()) -> dict:
         return _POSTED[college]
     slug = COLLEGES[college]
     out: dict = {}
-    for path in glob.glob(os.path.join(NG.RECEIPTS, "program_requirement_records_*.json")):
+    for path in RO.files(NG.RECEIPTS, "program_requirement_records_*.json"):
         name = os.path.basename(path)
         try:
-            with open(path, encoding="utf-8") as fh:
-                d = json.load(fh)
+            d = RO.load(path)
         except (OSError, ValueError):
             continue
         if not isinstance(d, dict):
@@ -379,10 +377,9 @@ def posted_runs(college: str, skip: tuple = ()) -> dict:
             for r in rows if isinstance(rows, list) else []:
                 if isinstance(r, dict) and r.get("college") == college and r.get("extracted_run"):
                     out.setdefault(str(r.get("control_number")), []).append((at, str(r["extracted_run"])))
-    for path in glob.glob(os.path.join(NG.RECEIPTS, "program_requirements_reread_*_checked.json")):
+    for path in RO.files(NG.RECEIPTS, "program_requirements_reread_*_checked.json"):
         try:
-            with open(path, encoding="utf-8") as fh:
-                d = json.load(fh)
+            d = RO.load(path)
         except (OSError, ValueError):
             continue
         live = ((d.get("live_runs") or {}) if isinstance(d, dict) else {}).get(college) or {}
