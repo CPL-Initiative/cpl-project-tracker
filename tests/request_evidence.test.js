@@ -63,7 +63,7 @@ function serve(w, opts, asked) {
     return Promise.resolve(body ? { ok: true, json: () => Promise.resolve(body) } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
   };
 }
-const LETTER = read("cpl_letter.js");
+const LETTER = read("cpl_letter.js"), LINKS = read("outline_links.js");  // the page loads both (evidence/index.html)
 const FROM = "Object.defineProperty(document, 'currentScript', { value: { src: '" + BASE + "evidence.js' }, configurable: true });";
 const txt = (n) => (n ? n.textContent.replace(/\s+/g, " ").trim() : "");
 const q = (credential, issuer, course, college) => ({ credential, issuer, college: college || "Allan Hancock College", course: course === undefined ? "AJ 162" : course });
@@ -72,7 +72,7 @@ async function open(ask, opts) {
   const asked = [], w = new JSDOM(PAGE, { url: BASE + "evidence/" + address(ask), runScripts: "outside-only", pretendToBeVisual: true }).window;
   serve(w, opts || {}, asked);
   if (opts && opts.clip) Object.defineProperty(w.navigator, "clipboard", { value: opts.clip, configurable: true });
-  w.eval(DRAFT); w.eval(LETTER); w.eval(FROM + JS);
+  w.eval(DRAFT); w.eval(LETTER); w.eval(LINKS); w.eval(FROM + JS);
   const m = await w.CPL_EVIDENCE.start();
   return { w, d: w.document, m, asked, E: w.CPL_EVIDENCE, body: w.document.getElementById("ev-body") };
 }
@@ -200,6 +200,11 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   }
   // A common course with no objectives of its own shows the statewide outline's (S881): never called the college's own words.
   const STATE = "https://www.cccco.edu/template.pdf";
+  /* The outline is linked where its own site marks the report public, and left unlinked where it does not (outline_links.js, S881). */
+  const src = () => [...d.querySelectorAll(".ev-src a")].map((a) => a.getAttribute("href"));
+  check("⭐ A the outline the college's site marks public is linked", src().indexOf(ROWS[0].source_url) >= 0, src().join(" "));
+  p = await open(q("CompTIA SecurityX", "CompTIA"), { rows: ROWS.map((r) => Object.assign({}, r, { source_url: r.source_url.replace("reportId=296", "reportId=2") })) }); d = p.d;
+  check("⭐ A a report its site does not mark public is not linked, and the outcomes stand", src().length > 0 && !src().some((u) => /reportId=/.test(u)) && /threat and vulnerability management/.test(txt(p.body)), src().join(" "));
   p = await open(q("CompTIA SecurityX", "CompTIA"), { rows: ROWS.map((r) => (r.kind === "slo" ? r : Object.assign({}, r, { source_url: STATE, source_kind: "other", source_system: "ccn_template", read_run: 20261231, loaded_at: "2026-12-31T00:00:00Z" }))) });
   check("⭐ A the statewide outline's objectives are named as the state's, and the outcomes as the college's", /The objectives are from the statewide course outline\. The outcomes are the college’s own words, read November 18, 2026\./.test(txt(p.d.querySelector(".ev-rows")))
     && !!p.d.querySelector('.ev-rows a[href="' + STATE + '"]') && !/outcomes and objectives are the college/.test(txt(p.d.querySelector(".ev-rows"))), txt(p.d.querySelector(".ev-rows")).slice(-420));

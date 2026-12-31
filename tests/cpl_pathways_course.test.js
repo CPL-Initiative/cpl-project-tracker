@@ -148,6 +148,11 @@ const collected = /collected/i;
   mine = txt(panel(p).querySelector(".learn"));
   check("⭐ (j) a course with outcomes of its own shows its own alone", /Identify lead on a job site\./.test(mine) && !/Norco/.test(mine), mine);
   p.w.close();
+  /* A report its site does not mark public is named, never linked (outline_links.js, S881). */
+  p = await open("/course/IWAP%2040.50/public", { outcomes: OUTCOMES.concat([Object.assign({}, theirs, { source_url: "https://outlines.example.org/DynamicReports/AllFieldsReportByEntity/4?entityType=Course&reportId=9" })]), sisters: list(77, 100) });
+  mine = txt(panel(p).querySelector(".learn"));
+  check("⭐ (j) a report no list marks public is named without a link", /As printed in the course outline of record, read 12\/1[34]\/2026/.test(mine) && !panel(p).querySelector('.learn .src a'), mine);
+  p.w.close();
   /* A common course with no objectives of its own shows the statewide outline's (S881). Guards: them shown as the college's
      own; them left folded where the course has nothing else; them in place of a sister college's outcomes. */
   const state = { college: CER, course_code: "IWAP 40.50", kind: "objective", outcomes: ["Explain a sound argument."], read_run: 20261231, loaded_at: "2026-12-31T12:00:00Z",

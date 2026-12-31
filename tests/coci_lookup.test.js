@@ -98,7 +98,7 @@ function makeDom() {
     const qp = new URL(String(url)).searchParams;
     if (qp.get("college") === "eq.American River College" && /CARP040K/.test(qp.get("course_code") || "")) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([
       { course_code: "CARP 040K", heading: "Student Learning Outcomes", lead: null, outcomes: ["Rig a load."], maps_to: null, shape: "list", fingerprint: "c".repeat(32),
-        source_url: "https://example.org/outline/carp040k", source_kind: "course_outline", source_system: "curriqunet", read_run: 20, loaded_at: "2026-10-13T20:00:00Z" }]) });
+        source_url: "https://outlines.example.org/DynamicReports/AllFieldsReportByEntity/40?entityType=Course&reportId=9", source_kind: "course_outline", source_system: "curriqunet", read_run: 20, loaded_at: "2026-10-13T20:00:00Z" }]) });
     const want = (qp.get("course_code") || "").replace(/^in\.\(|\)$/g, "").split(",").map((c) => c.replace(/^"|"$/g, ""));
     if (want.indexOf("ESL-010") >= 0) return Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve(null) });
     const rows = qp.get("college") === "eq.American River College" && want.indexOf("CARPT111") >= 0 ? [
@@ -263,6 +263,9 @@ const rowByTitle = (doc, t) => visibleRows(doc).find((tr) => txt(cellOf(doc, tr,
     /^None read from Rio Hondo College yet\. American River College, in the same district, teaches this course with a description 92% the same\./.test(sis)
     && sis.indexOf("Rig a load") > 0, sis);
   check("outcomes: and says how often the two agree", /their outcomes agree 65 times in 100\./.test(sis), sis);
+  // A report its site does not mark public is named, never linked (outline_links.js, S881).
+  check("outcomes: a report no list marks public is named without a link", /As printed in the course outline of record \(curriqunet\), read 2026-10-13\./.test(sis)
+    && !doc.querySelector('.cplcoci-outs a[href*="reportId="]'), sis);
   rig();
 
   // ── 7. a spreadsheet of the filtered set ──

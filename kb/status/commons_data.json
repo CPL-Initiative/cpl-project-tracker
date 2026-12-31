@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-31T17:50:16Z",
+  "written_at": "2026-12-31T18:32:21Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -27065,14 +27065,6 @@
             "source": "kb/course_outcomes/trial_53005512832/read.json"
           },
           "name": "Evergreen Valley College"
-        },
-        "fresno_city": {
-          "partial": {
-            "words": "partial: a trial read 12 of 1,157 outlines",
-            "basis": "trial",
-            "source": "kb/course_outcomes/trial_53005513845/read.json"
-          },
-          "name": "Fresno City College"
         },
         "fullerton": {
           "why": "group",

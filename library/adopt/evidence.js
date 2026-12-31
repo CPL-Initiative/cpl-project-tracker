@@ -280,6 +280,9 @@
     }
     return ONCE[url];
   }
+  /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
+     (outline_links.js). A page that has not read that list links no report. */
+  function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
   // The course's outcomes and objectives as the college prints them: the newest read of each kind, as CPL Pathways shows them.
   function outline(college, code) {
     var codes = [code, code.replace(/\s+/g, ""), code.replace(/\s+/g, "-")].filter(function (c, i, a) { return a.indexOf(c) === i; });
@@ -289,7 +292,7 @@
         function newest(kind) { var k = rows.filter(function (r) { return (r.kind || "slo") === kind && (r.outcomes || []).length; }); return k.filter(function (r) { return r.read_run === k[0].read_run; }); }
         function texts(k) { return k.reduce(function (a, r) { return a.concat(r.outcomes); }, []); }
         var s = newest("slo"), o = newest("objective"), first = s[0] || o[0] || {};
-        return { slo: texts(s), objective: texts(o), url: first.source_kind === "course_outline" ? first.source_url : "", title: first.course_title || "", read: first.loaded_at || "",
+        return { slo: texts(s), objective: texts(o), url: first.source_kind === "course_outline" ? sourcePage(first.source_url) : "", title: first.course_title || "", read: first.loaded_at || "",
           // A common course with no objectives of the college's own shows the statewide outline's (kb/_statewide_objectives.py).
           stateOutline: o[0] && o[0].source_system === "ccn_template" ? o[0].source_url : "" };
       });

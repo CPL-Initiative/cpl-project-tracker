@@ -169,6 +169,10 @@ run "CDC data dictionary"      "python3 kb/_build_cdc_sharing.py --check"
 # kb/credential_title_moves.json, which the one resolver writes, so a new rename snapshot stales it here.
 run "credential title moves"    "python3 kb/credential_aliases.py --check"
 run "slash-to-and title plan"    "python3 kb/slash_titles.py --check"
+# The outline reports a course page may link (S881). A new index can mark more reports public: a report line, since the page then
+# only names them without a link. A link to a report no list marks public fails in tests/outline_links.test.js.
+report "course outline links"   "python3 kb/_build_outline_links.py --check" \
+  "public reports on file and not linked yet: run python3 kb/_build_outline_links.py"
 # The daily spend file's sessions key is read from the handoffs' Spend: lines (S680): a checkpoint that adds one
 # stales it here, so the session's dollars land with its handoff instead of waiting a day for the census job.
 run "daily spend, sessions"       "python3 kb/_build_spend_daily.py --sessions-only --check"
