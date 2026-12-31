@@ -1,0 +1,30 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: San Diego Mesa College. Seven active programs hold a catalog record with a course list and no outcomes. The catalog's own pages of all seven print none (run 52886227726); the college's own pages of fashion and of construction management print each program's outcomes (run 52889235215), so this plan reads its pages of the two programs left. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "San Diego Mesa College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.sdmesa.edu/academics/v2/programs/health-information-technology",
+   "why": "05348 Health Information Technology: the college's own page of the program"
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.sdmesa.edu/academics/v2/programs/geography",
+   "why": "09423 Geography: the college's own page of the program"
+  }
+ ]
+}

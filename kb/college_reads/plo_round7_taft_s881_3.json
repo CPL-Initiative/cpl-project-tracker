@@ -1,0 +1,33 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Taft College. Five active programs hold a catalog record with a course list and no outcomes. The catalog's own pages of all five print none (runs 52748676871 and 52886227726), and the page of programs asked first is gone (404, run 52889235215). Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Taft College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.taftcollege.edu/o/academics/page/graphic-design-certificate-of-achievement/",
+   "why": "14669 Graphic Design, the certificate: the college's own page of the program"
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.taftcollege.edu/o/academics/page/degrees-and-certificates",
+   "why": "the college's own page of its degrees and certificates, and from it the pages of the four other programs",
+   "links": "degree|certificate|direct|allied|science",
+   "links_cap": 150,
+   "follow": "direct.support.{0,40}certificate|allied.health|life.science|political.science"
+  }
+ ]
+}
