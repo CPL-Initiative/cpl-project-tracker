@@ -314,6 +314,52 @@ RECALL_FLOOR_ALL = 0.91
 RECALL_FLOOR_EACH = 0.89
 
 
+@check("a hyphen between two digits stands inside the number: KIN 386-1 is the program file's KIN3861, never KIN 1 (S881)")
+def _():
+    for a, b in (("KIN 386-1", "KIN3861"), ("CINEMA 009-2", "CINEMA0092"), ("JOURNAL 219-3", "JOURNAL2193")):
+        assert R.join_key(a) == R.join_key(b), (a, b, R.join_key(a), R.join_key(b))
+    assert len({R.join_key(c) for c in ("KIN 386-1", "KIN 392-1", "KIN 301-1", "KIN 386-2", "KIN 1")}) == 5
+    assert (R.join_key("KIN-A11"), R.join_key("PLNT SC 710"), R.join_key("A S L001")) == ("KINA|11", "PLNTSC|710", "ASL|1")
+    assert (R.hyphen_part("JOURNAL 219-3"), R.hyphen_part("JOURNAL 219"), R.hyphen_part("KIN-A11")) == ("3", None, None)
+    act = {"here": {"by_key": {R.join_key("JOURNAL 219-1"): "JOURNAL 219-1"}, "by_norm": {"JOURNAL 219": "JOURNAL 219-1"}}}
+    ref = {"slugs": {"here": {"titles": {}, "controls": {"CCC000000001": R.join_key("JOURNAL 219-1")}}},
+           "ctrl_college": {"CCC000000001": "111"}, "mis_of_slug": {"here": "111"}}
+    for control in (None, "CCC000000001"):   # norm_code drops the part, and a number may name a sibling part
+        m = R.confidence_of("JOURNAL 219-3", "Techniques For Staff Editors III", control, "here", act, ref)
+        assert m["record_code"] is None and "no_code_match" in m["flags"], (control, m)
+    assert R.confidence_of("JOURNAL 219-1", "Techniques", "CCC000000001", "here", act, ref)["confidence"] == 95
+
+
+@check("self-recall: each outline of the filed LACCD read with a hyphenated number is filed under the code it prints; by code AND "
+       "title the state's list names one course for at least 430 of the 453, and two for none (S881)")
+def _():
+    import collections
+    import glob
+    ref, act = R.coci_reference(xlsx=None), R.active_courses()
+    state = collections.defaultdict(list)   # (slug, key) -> the titles of the active courses the state lists there
+    for slug in R.TENANTS.values():
+        doc = json.load(open(os.path.join(ROOT, "kb", "status", "subject_courses", slug + ".json"), encoding="utf-8"))
+        at = {c: i for i, c in enumerate(doc["columns"])}
+        for subject, rows in doc["codes"].items():
+            for r in rows:
+                if r[at["control"]]:
+                    state[(slug, R.join_key("%s %s" % (subject, r[at["number"]])))].append(r[at["title"]])
+    n, away = collections.Counter(), []
+    for path in sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "laccd", "read_*.json"))):
+        for row in json.load(open(path, encoding="utf-8"))["rows"]:
+            if not re.search(r"\d-\d", row["code_printed"] or ""):
+                continue
+            home = ref["info"][R.TENANTS[row["tenant"]]]
+            col, m, _flags = R.scored(row["code_printed"], row["title"], row["control_number"], home, act, ref)
+            if R.join_key(m["record_code"] or row["code_printed"]) != R.join_key(row["code_printed"]):
+                away.append((col["slug"], row["code_printed"], m["record_code"]))
+            both = [t for t in state[(col["slug"], R.join_key(row["code_printed"]))] if R.titles_agree(row["title"], t)]
+            n["own" if len(both) == 1 else "two" if both else "not by both"] += 1
+    # Southwest's KIN 217-1, Self Defense Skills I, prints the number of its KIN 217, Self-Defense Skills: the same course.
+    assert away == [("los_angeles_southwest", "KIN 217-1", "KIN 217")], away
+    assert sum(n.values()) == 453 and n["own"] >= 430 and n["two"] == 0, dict(n)
+
+
 @check("self-recall: COCI's LACCD rows reach 95 at their own college at the floor, and never pass 30 at City")
 def _():
     import csv
