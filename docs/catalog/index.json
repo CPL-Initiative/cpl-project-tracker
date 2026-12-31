@@ -4,7 +4,7 @@
  "lanes": [
   {
    "blurb": "The files that shape how a session BEHAVES rather than record what it did. `CLAUDE.md` auto-loads into every session, so it is the likeliest source of a recurring mismatch between what the system does and what you expected.",
-   "count": 4,
+   "count": 6,
    "docs": [
     {
      "created": "",
@@ -43,6 +43,26 @@
      "status": null,
      "tags": [],
      "title": "CPL Project Tracker \u2014 Claude Code Project Memory",
+     "type": "doctrine",
+     "updated": ""
+    },
+    {
+     "created": "",
+     "governs": [],
+     "path": "kb/README.md",
+     "status": null,
+     "tags": [],
+     "title": "KB \u2014 Knowledge Base",
+     "type": "doctrine",
+     "updated": ""
+    },
+    {
+     "created": "",
+     "governs": [],
+     "path": "README.md",
+     "status": null,
+     "tags": [],
+     "title": "COBI \u2014 Chancellor's Office Business Intelligence",
      "type": "doctrine",
      "updated": ""
     }
@@ -32033,5 +32053,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1788
+ "total": 1790
 }
