@@ -1224,6 +1224,29 @@ def _():
         load.code_moves = saved
 
 
+@check("Las Positas College's 1,526 outline rows link its public outline report (S881): each takes the page, the list and the "
+       "run a load files from the read of December 31, 2026, and both SQL files name every row")
+def _():
+    stem = os.path.join(ROOT, "kb", "migrations", "2026-12-31_s881_outline_links")
+    rec = json.load(open(stem + "_receipt.json", encoding="utf-8"))
+    run, link = rec["read_run after"], rec["link"].replace("<report>", rec["report"]["after"])
+    paths = glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "laspositas", "read_%s_p*.json" % run))
+    filed = {(r["course_code"], r["kind"], r["source_url"]): r for r in load.rows_from(paths, "laspositas")[0]}
+    changed = [dict(zip(rec["columns"], x)) for x in rec["changed"]]
+    assert len(filed) == len(changed) == len({c["id"] for c in changed}) == rec["rows"] == 1526, (len(filed), len(changed))
+    for c in changed:
+        r = filed.pop((c["course_code"], c["kind"], link.replace("<page>", c["page"])))
+        assert (r["fingerprint"], r["read_run"]) == (c["md5 after"], run), c
+    assert not filed
+    new_text = {c["id"] for c in changed if c["md5 before"] != c["md5 after"]}
+    assert new_text == {w["id"] for w in rec["reworded"]} and len(new_text) == 6, new_text
+    assert all(load.fingerprint(w[side]["outcomes"]) == w[side]["md5"] for w in rec["reworded"] for side in ("before", "after"))
+    for path in (stem + ".sql", stem + "_rollback.sql"):
+        said = open(path, encoding="utf-8").read()
+        assert "-- declared-rows: public.course_outcomes 1526\n" in said, path
+        assert set(map(int, re.findall(r"^  \((\d+), '[0-9a-f]{32}', '", said, re.M))) >= {c["id"] for c in changed}, path
+
+
 # ── One outline for a family of courses (S881, 2026-12-31) ──────────────────────────────────────────────────
 # Chaffey's Active programs list GEOG 16A, GEOG 16B and GEOG 16C, and the college prints one outline for the three, as GEOG
 # 16ABC. 104 of its courses stood as lacking SLOs and objectives the college had written.
