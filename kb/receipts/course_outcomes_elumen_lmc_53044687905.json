@@ -1,0 +1,2424 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_lmc",
+ "load_run": "53044687905",
+ "reads": [
+  "kb/course_outcomes/elumen_lmc/read_53032948107_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 503,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "Los Medanos College",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ACS010",
+    "ADJUS 110",
+    "ADJUS 120",
+    "ADJUS 122",
+    "ADJUS 140",
+    "ADJUS 160",
+    "ADJUS 220",
+    "ADJUS005",
+    "ADJUS124",
+    "ADJUS200",
+    "ANTHR 8",
+    "ANTHR001",
+    "ANTHR004",
+    "ANTHR005",
+    "ANTHR006",
+    "ART 15",
+    "ART 20",
+    "ART 25",
+    "ART 250",
+    "ART 50",
+    "ART 54",
+    "ART 57",
+    "ART 58",
+    "ART 66",
+    "ART 72",
+    "ART 75",
+    "ART 87",
+    "ART004",
+    "ART005",
+    "ART006",
+    "ART008",
+    "ART009",
+    "ART010",
+    "ART011",
+    "ART012",
+    "ART014",
+    "ART016",
+    "ART017",
+    "ART018",
+    "ART019",
+    "ART021",
+    "ART030",
+    "ART032",
+    "ART033",
+    "ART034",
+    "ART035",
+    "ART038",
+    "ART040",
+    "ART041",
+    "ART042",
+    "ART043",
+    "ART047",
+    "ART060",
+    "ART061",
+    "ART062",
+    "ART063",
+    "ART064",
+    "ART065",
+    "ART067",
+    "ART074",
+    "ART084",
+    "ART085",
+    "ART086",
+    "ASTRO010",
+    "ASTRO011",
+    "AUTO010N",
+    "AUTO011N",
+    "AUTO045",
+    "AUTO111",
+    "AUTO112",
+    "AUTO113",
+    "AUTO120",
+    "AUTO121",
+    "AUTO122",
+    "AUTO130",
+    "AUTO132",
+    "AUTO133",
+    "AUTO142",
+    "AUTO150",
+    "BIOSC 020",
+    "BIOSC 021",
+    "BIOSC005",
+    "BIOSC007",
+    "BIOSC008",
+    "BIOSC010",
+    "BIOSC030",
+    "BIOSC040",
+    "BIOSC045",
+    "BIOSC050",
+    "BUS018",
+    "BUS027",
+    "BUS035",
+    "BUS035A",
+    "BUS035B",
+    "BUS035C",
+    "BUS058",
+    "BUS058N",
+    "BUS059",
+    "BUS059N",
+    "BUS091",
+    "BUS092",
+    "BUS093",
+    "BUS094",
+    "BUS095",
+    "BUS096",
+    "BUS097",
+    "BUS109",
+    "BUS160",
+    "BUS170",
+    "BUS185",
+    "BUS186",
+    "BUS187",
+    "BUS294",
+    "CHDEV010",
+    "CHDEV020",
+    "CHDEV050",
+    "CHEM 025",
+    "CHEM006",
+    "CHEM007",
+    "CHEM026",
+    "CHEM028",
+    "CHEM029",
+    "CNT 30",
+    "CNT 31",
+    "CNT 32",
+    "CNT010",
+    "CNT011",
+    "CNT012",
+    "CNT037",
+    "CNT040",
+    "CNT061",
+    "CNT120",
+    "CNT121",
+    "COMM 120",
+    "COMM130",
+    "COMM150",
+    "COMM160",
+    "COMMC1000",
+    "COMSC 122",
+    "COMSC 132",
+    "COMSC 142",
+    "COMSC 44",
+    "COMSC051",
+    "CONST010N",
+    "CONST012N",
+    "CONST015N",
+    "CONST016N",
+    "COUNS030N",
+    "COUNS032N",
+    "COUNS034N",
+    "COUNS035",
+    "COUNS036",
+    "COUNS038",
+    "DRAMA015",
+    "DRAMA016",
+    "DRAMA020",
+    "DRAMA021",
+    "DRAMA022",
+    "DRAMA023",
+    "DRAMA030",
+    "DRAMA040",
+    "DRAMA041",
+    "DRAMA050",
+    "DRAMA051",
+    "DRAMA061",
+    "DRAMA070",
+    "DRAMA098",
+    "DRONE010N",
+    "DRONE012N",
+    "ECE001",
+    "ECE010",
+    "ECE011",
+    "ECE020",
+    "ECE030",
+    "ECE031",
+    "ECE040",
+    "ECE041",
+    "ECE050",
+    "ECE055",
+    "ECE057",
+    "ECE062",
+    "ECE065",
+    "ECE090",
+    "ECE092",
+    "ECE095",
+    "ECE096",
+    "ECON005",
+    "ECONC2001",
+    "ECONC2002",
+    "EDUC100",
+    "EMS010",
+    "EMS013",
+    "ENGIN 20",
+    "ENGIN010",
+    "ENGIN022",
+    "ENGIN025",
+    "ENGIN030",
+    "ENGIN036",
+    "ENGIN038",
+    "ENGIN045",
+    "ENGIN046",
+    "ENGL 111",
+    "ENGL 113",
+    "ENGL 114",
+    "ENGL 115",
+    "ENGL 120",
+    "ENGL 121",
+    "ENGL 124",
+    "ENGL 127",
+    "ENGL 128",
+    "ENGL 129",
+    "ENGL 132",
+    "ENGL 133",
+    "ENGL 135",
+    "ENGL 136",
+    "ENGL 144",
+    "ENGL 146",
+    "ENGL 150",
+    "ENGL 180",
+    "ENGL 230",
+    "ENGL 240",
+    "ENGL 245",
+    "ENGL C1001",
+    "ENGLC1000",
+    "ENGLC1000E",
+    "ESLN 085WR",
+    "ESLN 095WR",
+    "ESLN001",
+    "ESLN002",
+    "ESLN003",
+    "ESLN065G",
+    "ESLN065PC",
+    "ESLN065W",
+    "ESLN075G",
+    "ESLN075PC",
+    "ESLN075W",
+    "ESLN085G",
+    "ESLN085SL",
+    "ESLN095G",
+    "ESLN095SL",
+    "ETEC009",
+    "ETEC010",
+    "ETEC012",
+    "ETEC020",
+    "ETEC022",
+    "ETEC024",
+    "ETEC030",
+    "ETEC032",
+    "ETEC034",
+    "ETEC040",
+    "ETEC042",
+    "ETEC044",
+    "ETEC046",
+    "ETEC050",
+    "ETEC052",
+    "ETEC056",
+    "ETEC058",
+    "ETEC059",
+    "ETHN 101",
+    "ETHN 102",
+    "ETHN 103",
+    "ETHN 110",
+    "ETHN 111",
+    "ETHN 112",
+    "ETHN 113",
+    "ETHN 120",
+    "ETHN 121",
+    "ETHN 122",
+    "ETHN 123",
+    "ETHN 45",
+    "FIRE 120",
+    "FIRE 170",
+    "FIRE101",
+    "FIRE102",
+    "FIRE103",
+    "FIRE104",
+    "FIRE105",
+    "FIRE106",
+    "FIRE107",
+    "FRNCH060",
+    "FRNCH061",
+    "HIST 37",
+    "HIST 47",
+    "HIST 52",
+    "HIST 54",
+    "HIST 56",
+    "HIST 57",
+    "HIST 60",
+    "HIST 61",
+    "HIST 65",
+    "HIST 66",
+    "HIST031",
+    "HIST034",
+    "HIST035",
+    "HIST038",
+    "HIST039",
+    "HIST040",
+    "HIST055",
+    "HIST062",
+    "HISTC1001",
+    "HISTC1002",
+    "HUMAN 20",
+    "HUMAN019",
+    "HUMAN021",
+    "HUMAN022",
+    "HUMAN023",
+    "HUMAN024",
+    "HUMAN030",
+    "HUMAN035",
+    "HUMAN040",
+    "HUMAN050",
+    "HUMAN060",
+    "ITAL060",
+    "ITAL061",
+    "JOURN 100",
+    "JOURN 110",
+    "JOURN 115A",
+    "JOURN 115B",
+    "JOURN 115C",
+    "JOURN 130",
+    "JOURN 131",
+    "JOURN 132",
+    "JOURN 160",
+    "KINES100",
+    "KINES105",
+    "KINES200",
+    "KINES203",
+    "KINES210",
+    "KNACT004A",
+    "KNACT004B",
+    "KNACT006",
+    "KNACT008A",
+    "KNACT008B",
+    "KNACT010A",
+    "KNACT010B",
+    "KNACT012",
+    "KNACT014A",
+    "KNACT014B",
+    "KNACT020",
+    "KNACT025",
+    "KNACT026A",
+    "KNACT026B",
+    "KNACT028A",
+    "KNACT030",
+    "KNACT033",
+    "KNACT042",
+    "KNACT046A",
+    "KNACT046B",
+    "KNACT057A",
+    "KNACT057B",
+    "KNACT110",
+    "KNACT120",
+    "KNACT130",
+    "KNACT140",
+    "KNDAN053",
+    "KNDAN054",
+    "MANGT050",
+    "MANGT060",
+    "MANGT065",
+    "MANGT070",
+    "MANGT075",
+    "MATH 160",
+    "MATH 210",
+    "MATH 220",
+    "MATH 230",
+    "MATH 240",
+    "MATH 250",
+    "MATH140",
+    "MATH155",
+    "MUSIC005",
+    "MUSIC006",
+    "MUSIC008",
+    "MUSIC010",
+    "MUSIC012",
+    "MUSIC013A",
+    "MUSIC013B",
+    "MUSIC014A",
+    "MUSIC014B",
+    "MUSIC015",
+    "MUSIC016",
+    "MUSIC017",
+    "MUSIC018",
+    "MUSIC019",
+    "MUSIC020",
+    "MUSIC031",
+    "MUSIC032",
+    "MUSIC033A",
+    "MUSIC033B",
+    "MUSIC037",
+    "MUSIC040",
+    "MUSIC052",
+    "MUSIC060",
+    "MUSIC066",
+    "MUSIC074",
+    "MUSIC077",
+    "MUSIC081",
+    "MUSIC082",
+    "NUTRI055",
+    "PHIL 100",
+    "PHIL 110",
+    "PHIL 120",
+    "PHIL 122",
+    "PHIL 130",
+    "PHIL 132",
+    "PHIL 133",
+    "PHIL 140",
+    "PHIL 150",
+    "PHIL 210",
+    "PHYS 040",
+    "PHYS015",
+    "PHYS035",
+    "PHYS036",
+    "PHYS041",
+    "PHYS042",
+    "PHYSC005",
+    "POLSC1000",
+    "PSYCC1000",
+    "PTEC006",
+    "PTEC007",
+    "PTEC009",
+    "PTEC010",
+    "PTEC012",
+    "PTEC015",
+    "PTEC024",
+    "PTEC025",
+    "PTEC027",
+    "PTEC035",
+    "PTEC044",
+    "PTEC045",
+    "PTEC048",
+    "PTEC060",
+    "RA010",
+    "RA012",
+    "RA015",
+    "RA020",
+    "RA021",
+    "RA025",
+    "RA030",
+    "RA032",
+    "RA035",
+    "RA040",
+    "RNURS022",
+    "RNURS023",
+    "RNURS024",
+    "RNURS026",
+    "RNURS027",
+    "RNURS028",
+    "RNURS030",
+    "RNURS031",
+    "RNURS033",
+    "RNURS034",
+    "RNURS036",
+    "RNURS038",
+    "RNURS039",
+    "SIGN050",
+    "SIGN051",
+    "SIGN052",
+    "SIGN053",
+    "SIGN070",
+    "SIGN071",
+    "SIGN072",
+    "SJS 110",
+    "SJS 136",
+    "SJS 150",
+    "SJS135",
+    "SOCIO012",
+    "SOCIO015",
+    "SOCIO016",
+    "SOCIO017",
+    "SPAN046",
+    "SPAN047",
+    "SPAN050",
+    "SPAN051",
+    "SPAN052",
+    "SPAN053",
+    "SPAN057",
+    "STAT C1000",
+    "VONUR004",
+    "VONUR005",
+    "VONUR006",
+    "VONUR007",
+    "VONUR010",
+    "VONUR011",
+    "VONUR012",
+    "VONUR013",
+    "VONUR014",
+    "VONUR016",
+    "VONUR017",
+    "VONUR018",
+    "VONUR019",
+    "VONUR021",
+    "WELD010",
+    "WELD011",
+    "WELD015",
+    "WELD016",
+    "WELD020",
+    "WELD021",
+    "WELD031",
+    "WELD033",
+    "WELD035",
+    "WELD040",
+    "WELD041",
+    "WELD043"
+   ]
+  }
+ ],
+ "statewide_gives_way": 11,
+ "statewide_gives_way_rows": [
+  {
+   "college": "Los Medanos College",
+   "course_code": "COMMC1000",
+   "kind": "objective",
+   "live_ids": [
+    215823
+   ]
+  },
+  {
+   "college": "Los Medanos College",
+   "course_code": "ECONC2001",
+   "kind": "objective",
+   "live_ids": [
+    215824
+   ]
+  },
+  {
+   "college": "Los Medanos College",
+   "course_code": "ECONC2002",
+   "kind": "objective",
+   "live_ids": [
+    215825
+   ]
+  },
+  {
+   "college": "Los Medanos College",
+   "course_code": "ENGL C1001",
+   "kind": "objective",
+   "live_ids": [
+    215828
+   ]
+  },
+  {
+   "college": "Los Medanos College",
+   "course_code": "ENGLC1000",
+   "kind": "objective",
+   "live_ids": [
+    215826
+   ]
+  },
+  {
+   "college": "Los Medanos College",
+   "course_code": "ENGLC1000E",
+   "kind": "objective",
+   "live_ids": [
+    215827
+   ]
+  },
+  {
+   "college": "Los Medanos College",
+   "course_code": "HISTC1001",
+   "kind": "objective",
+   "live_ids": [
+    215829
+   ]
+  },
+  {
+   "college": "Los Medanos College",
+   "course_code": "HISTC1002",
+   "kind": "objective",
+   "live_ids": [
+    215830
+   ]
+  },
+  {
+   "college": "Los Medanos College",
+   "course_code": "POLSC1000",
+   "kind": "objective",
+   "live_ids": [
+    215831
+   ]
+  },
+  {
+   "college": "Los Medanos College",
+   "course_code": "PSYCC1000",
+   "kind": "objective",
+   "live_ids": [
+    215832
+   ]
+  },
+  {
+   "college": "Los Medanos College",
+   "course_code": "STAT C1000",
+   "kind": "objective",
+   "live_ids": [
+    215833
+   ]
+  }
+ ],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 295,
+ "inserted": 295,
+ "kept": 0,
+ "skipped": 2,
+ "skipped_rows": [
+  {
+   "course_code": "CHEM 010",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "course_id": "0d215e30-d2a2-11ef-8d36-e5d7cdf3ae54",
+   "why": "the objective list held only its heading (Course Objectives)"
+  },
+  {
+   "course_code": "CHEM 011",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "course_id": "82ff5d87-cab8-4c2d-bbbe-490f88245cc1",
+   "why": "the objective list held only its heading (Course Objectives)"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 224923,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ADJUS 098"
+  },
+  {
+   "id": 224924,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ADJUS 170"
+  },
+  {
+   "id": 224925,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ADJUS 180"
+  },
+  {
+   "id": 224926,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AFS 143"
+  },
+  {
+   "id": 224927,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ANTHR 098"
+  },
+  {
+   "id": 224928,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ART 003"
+  },
+  {
+   "id": 224929,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ART 036"
+  },
+  {
+   "id": 224930,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ART 098"
+  },
+  {
+   "id": 224931,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ART 170"
+  },
+  {
+   "id": 224932,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ART 180"
+  },
+  {
+   "id": 224933,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ASAM 131"
+  },
+  {
+   "id": 224934,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ASTRO 098"
+  },
+  {
+   "id": 224935,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 057"
+  },
+  {
+   "id": 224936,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 098"
+  },
+  {
+   "id": 224937,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 100"
+  },
+  {
+   "id": 224938,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 110"
+  },
+  {
+   "id": 224939,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 124"
+  },
+  {
+   "id": 224940,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 131"
+  },
+  {
+   "id": 224941,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 140"
+  },
+  {
+   "id": 224942,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 141"
+  },
+  {
+   "id": 224943,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 143"
+  },
+  {
+   "id": 224944,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 151"
+  },
+  {
+   "id": 224945,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 170"
+  },
+  {
+   "id": 224946,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "AUTO 180"
+  },
+  {
+   "id": 224947,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "BIOSC 098"
+  },
+  {
+   "id": 224948,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "BUS 052"
+  },
+  {
+   "id": 224949,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "BUS 098"
+  },
+  {
+   "id": 224950,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "BUS 180"
+  },
+  {
+   "id": 224951,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "BUS 188"
+  },
+  {
+   "id": 224952,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "CHDEV 022"
+  },
+  {
+   "id": 224953,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "CHDEV 030"
+  },
+  {
+   "id": 224954,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "CHDEV 031"
+  },
+  {
+   "id": 224955,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "CHDEV 098"
+  },
+  {
+   "id": 224956,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "CHDEV 170"
+  },
+  {
+   "id": 224957,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "CHDEV 180"
+  },
+  {
+   "id": 224958,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "CHEM 010"
+  },
+  {
+   "id": 224959,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "CHEM 011"
+  },
+  {
+   "id": 224960,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "CHEM 098"
+  },
+  {
+   "id": 224961,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COMM 098"
+  },
+  {
+   "id": 224962,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "COMM 180"
+  },
+  {
+   "id": 224963,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COMM 180"
+  },
+  {
+   "id": 224964,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "COMMC1000"
+  },
+  {
+   "id": 224965,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COMSC 110"
+  },
+  {
+   "id": 224966,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COMSC 111"
+  },
+  {
+   "id": 224967,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COMSC 112"
+  },
+  {
+   "id": 224968,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COMSC 170"
+  },
+  {
+   "id": 224969,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COMSC 180"
+  },
+  {
+   "id": 224970,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COMSC 91"
+  },
+  {
+   "id": 224971,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "CONST016N"
+  },
+  {
+   "id": 224972,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COUNS 030"
+  },
+  {
+   "id": 224973,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COUNS 031"
+  },
+  {
+   "id": 224974,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COUNS 032"
+  },
+  {
+   "id": 224975,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COUNS 033"
+  },
+  {
+   "id": 224976,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "COUNS 034"
+  },
+  {
+   "id": 224977,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COUNS 034"
+  },
+  {
+   "id": 224978,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COUNS 045"
+  },
+  {
+   "id": 224979,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COUNS 098"
+  },
+  {
+   "id": 224980,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "COUNS 101"
+  },
+  {
+   "id": 224981,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "DRAMA 060"
+  },
+  {
+   "id": 224982,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "DRAMA 062"
+  },
+  {
+   "id": 224983,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "DRONE 014N"
+  },
+  {
+   "id": 224984,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ECE 022"
+  },
+  {
+   "id": 224985,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ECE 083"
+  },
+  {
+   "id": 224986,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ECE 180"
+  },
+  {
+   "id": 224987,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "ECE001"
+  },
+  {
+   "id": 224988,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "ECE090"
+  },
+  {
+   "id": 224989,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ECON 098"
+  },
+  {
+   "id": 224990,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "ECONC2001"
+  },
+  {
+   "id": 224991,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "ECONC2002"
+  },
+  {
+   "id": 224992,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "EMS 007"
+  },
+  {
+   "id": 224993,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "EMS 008"
+  },
+  {
+   "id": 224994,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "EMS 011"
+  },
+  {
+   "id": 224995,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "EMS 014"
+  },
+  {
+   "id": 224996,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "EMS 098"
+  },
+  {
+   "id": 224997,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "EMS 170"
+  },
+  {
+   "id": 224998,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "EMS 180"
+  },
+  {
+   "id": 224999,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "EMS009"
+  },
+  {
+   "id": 225000,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ENGIN 098"
+  },
+  {
+   "id": 225001,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ENGL 098"
+  },
+  {
+   "id": 225002,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ENGL 147"
+  },
+  {
+   "id": 225003,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 225004,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "ENGLC1000"
+  },
+  {
+   "id": 225005,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "ENGLC1000E"
+  },
+  {
+   "id": 225006,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 065G"
+  },
+  {
+   "id": 225007,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 065PC"
+  },
+  {
+   "id": 225008,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 065VR"
+  },
+  {
+   "id": 225009,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 065W"
+  },
+  {
+   "id": 225010,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 075G"
+  },
+  {
+   "id": 225011,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 075PC"
+  },
+  {
+   "id": 225012,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 075VR"
+  },
+  {
+   "id": 225013,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 075W"
+  },
+  {
+   "id": 225014,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 085G"
+  },
+  {
+   "id": 225015,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 085SL"
+  },
+  {
+   "id": 225016,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 085WR"
+  },
+  {
+   "id": 225017,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 095G"
+  },
+  {
+   "id": 225018,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 095SL"
+  },
+  {
+   "id": 225019,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL 095WR"
+  },
+  {
+   "id": 225020,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESL098"
+  },
+  {
+   "id": 225021,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESLN 065VR"
+  },
+  {
+   "id": 225022,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ESLN 075VR"
+  },
+  {
+   "id": 225023,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ETEC 004"
+  },
+  {
+   "id": 225024,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ETEC 098"
+  },
+  {
+   "id": 225025,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ETEC 100"
+  },
+  {
+   "id": 225026,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ETEC 170"
+  },
+  {
+   "id": 225027,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "ETEC 180"
+  },
+  {
+   "id": 225028,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "FIRE 098"
+  },
+  {
+   "id": 225029,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "FIRE 121"
+  },
+  {
+   "id": 225030,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "FIRE 123"
+  },
+  {
+   "id": 225031,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "FIRE 124"
+  },
+  {
+   "id": 225032,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "FIRE 125"
+  },
+  {
+   "id": 225033,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "FIRE 126"
+  },
+  {
+   "id": 225034,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "FIRE 127"
+  },
+  {
+   "id": 225035,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "FIRE 130"
+  },
+  {
+   "id": 225036,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "FIRE 180"
+  },
+  {
+   "id": 225037,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "HIST 098"
+  },
+  {
+   "id": 225038,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "HISTC1001"
+  },
+  {
+   "id": 225039,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "HISTC1002"
+  },
+  {
+   "id": 225040,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "HUMAN050"
+  },
+  {
+   "id": 225041,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "JOURN 098"
+  },
+  {
+   "id": 225042,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "JOURN 129"
+  },
+  {
+   "id": 225043,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "JOURN 170"
+  },
+  {
+   "id": 225044,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "JOURN 180"
+  },
+  {
+   "id": 225045,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KINES 098"
+  },
+  {
+   "id": 225046,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KINES105"
+  },
+  {
+   "id": 225047,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KINES200"
+  },
+  {
+   "id": 225048,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KINES203"
+  },
+  {
+   "id": 225049,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KINES210"
+  },
+  {
+   "id": 225050,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNACT 004C"
+  },
+  {
+   "id": 225051,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT 057C"
+  },
+  {
+   "id": 225052,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNACT 057C"
+  },
+  {
+   "id": 225053,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNACT002"
+  },
+  {
+   "id": 225054,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT004A"
+  },
+  {
+   "id": 225055,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT004B"
+  },
+  {
+   "id": 225056,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT006"
+  },
+  {
+   "id": 225057,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT008A"
+  },
+  {
+   "id": 225058,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT008B"
+  },
+  {
+   "id": 225059,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNACT009A"
+  },
+  {
+   "id": 225060,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNACT009B"
+  },
+  {
+   "id": 225061,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT010A"
+  },
+  {
+   "id": 225062,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT010B"
+  },
+  {
+   "id": 225063,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNACT011A"
+  },
+  {
+   "id": 225064,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNACT011B"
+  },
+  {
+   "id": 225065,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT012"
+  },
+  {
+   "id": 225066,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT014A"
+  },
+  {
+   "id": 225067,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT014B"
+  },
+  {
+   "id": 225068,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT020"
+  },
+  {
+   "id": 225069,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT026A"
+  },
+  {
+   "id": 225070,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT026B"
+  },
+  {
+   "id": 225071,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT030"
+  },
+  {
+   "id": 225072,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT033"
+  },
+  {
+   "id": 225073,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT042"
+  },
+  {
+   "id": 225074,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT046A"
+  },
+  {
+   "id": 225075,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT046B"
+  },
+  {
+   "id": 225076,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNACT049"
+  },
+  {
+   "id": 225077,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT057A"
+  },
+  {
+   "id": 225078,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNACT057B"
+  },
+  {
+   "id": 225079,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNACT058"
+  },
+  {
+   "id": 225080,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNDAN 055"
+  },
+  {
+   "id": 225081,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNDAN 055"
+  },
+  {
+   "id": 225082,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNDAN 056"
+  },
+  {
+   "id": 225083,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNDAN053"
+  },
+  {
+   "id": 225084,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNDAN054"
+  },
+  {
+   "id": 225085,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 006"
+  },
+  {
+   "id": 225086,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 006"
+  },
+  {
+   "id": 225087,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 014"
+  },
+  {
+   "id": 225088,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 014"
+  },
+  {
+   "id": 225089,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 026"
+  },
+  {
+   "id": 225090,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 026"
+  },
+  {
+   "id": 225091,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 027"
+  },
+  {
+   "id": 225092,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 027"
+  },
+  {
+   "id": 225093,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 028"
+  },
+  {
+   "id": 225094,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 028"
+  },
+  {
+   "id": 225095,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 046"
+  },
+  {
+   "id": 225096,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 046"
+  },
+  {
+   "id": 225097,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 062"
+  },
+  {
+   "id": 225098,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 062"
+  },
+  {
+   "id": 225099,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 066"
+  },
+  {
+   "id": 225100,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 066"
+  },
+  {
+   "id": 225101,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 076"
+  },
+  {
+   "id": 225102,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 076"
+  },
+  {
+   "id": 225103,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 077"
+  },
+  {
+   "id": 225104,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 077"
+  },
+  {
+   "id": 225105,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 079"
+  },
+  {
+   "id": 225106,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 079"
+  },
+  {
+   "id": 225107,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 081"
+  },
+  {
+   "id": 225108,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 081"
+  },
+  {
+   "id": 225109,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 089"
+  },
+  {
+   "id": 225110,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 089"
+  },
+  {
+   "id": 225111,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 090"
+  },
+  {
+   "id": 225112,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 090"
+  },
+  {
+   "id": 225113,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 092"
+  },
+  {
+   "id": 225114,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 092"
+  },
+  {
+   "id": 225115,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 098"
+  },
+  {
+   "id": 225116,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 100"
+  },
+  {
+   "id": 225117,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 100"
+  },
+  {
+   "id": 225118,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "KNICA 170"
+  },
+  {
+   "id": 225119,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MANGT 098"
+  },
+  {
+   "id": 225120,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MANGT 180"
+  },
+  {
+   "id": 225121,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH 009N"
+  },
+  {
+   "id": 225122,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH 030"
+  },
+  {
+   "id": 225123,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH 030"
+  },
+  {
+   "id": 225124,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH 090N"
+  },
+  {
+   "id": 225125,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH 098"
+  },
+  {
+   "id": 225126,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH 120"
+  },
+  {
+   "id": 225127,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH 120"
+  },
+  {
+   "id": 225128,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH 125"
+  },
+  {
+   "id": 225129,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH 125S"
+  },
+  {
+   "id": 225130,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH 140S"
+  },
+  {
+   "id": 225131,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH 140X"
+  },
+  {
+   "id": 225132,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH 155S"
+  },
+  {
+   "id": 225133,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH 210"
+  },
+  {
+   "id": 225134,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH 210S"
+  },
+  {
+   "id": 225135,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH 230"
+  },
+  {
+   "id": 225136,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH 240"
+  },
+  {
+   "id": 225137,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH 250"
+  },
+  {
+   "id": 225138,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH004N"
+  },
+  {
+   "id": 225139,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH004N"
+  },
+  {
+   "id": 225140,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH020N"
+  },
+  {
+   "id": 225141,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH025"
+  },
+  {
+   "id": 225142,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH025"
+  },
+  {
+   "id": 225143,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH025N"
+  },
+  {
+   "id": 225144,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH025N"
+  },
+  {
+   "id": 225145,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH026"
+  },
+  {
+   "id": 225146,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH026"
+  },
+  {
+   "id": 225147,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH027"
+  },
+  {
+   "id": 225148,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH029"
+  },
+  {
+   "id": 225149,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MATH029"
+  },
+  {
+   "id": 225150,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH140"
+  },
+  {
+   "id": 225151,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "MATH155"
+  },
+  {
+   "id": 225152,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 001"
+  },
+  {
+   "id": 225153,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 002"
+  },
+  {
+   "id": 225154,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 003"
+  },
+  {
+   "id": 225155,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 030"
+  },
+  {
+   "id": 225156,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 034"
+  },
+  {
+   "id": 225157,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 035"
+  },
+  {
+   "id": 225158,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 036"
+  },
+  {
+   "id": 225159,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 041"
+  },
+  {
+   "id": 225160,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 058"
+  },
+  {
+   "id": 225161,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 065"
+  },
+  {
+   "id": 225162,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 067"
+  },
+  {
+   "id": 225163,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 068"
+  },
+  {
+   "id": 225164,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 089"
+  },
+  {
+   "id": 225165,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 093"
+  },
+  {
+   "id": 225166,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 094"
+  },
+  {
+   "id": 225167,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "MUSIC 098"
+  },
+  {
+   "id": 225168,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "PHYS 037"
+  },
+  {
+   "id": 225169,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "PHYS 038"
+  },
+  {
+   "id": 225170,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "PHYS 098"
+  },
+  {
+   "id": 225171,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "PHYSC 098"
+  },
+  {
+   "id": 225172,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "POLS 098"
+  },
+  {
+   "id": 225173,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "POLS109"
+  },
+  {
+   "id": 225174,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "POLSC 160"
+  },
+  {
+   "id": 225175,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "POLSC 33"
+  },
+  {
+   "id": 225176,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "POLSC 40"
+  },
+  {
+   "id": 225177,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "POLSC 43"
+  },
+  {
+   "id": 225178,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "POLSC 50"
+  },
+  {
+   "id": 225179,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "POLSC1000"
+  },
+  {
+   "id": 225180,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "PSYCC1000"
+  },
+  {
+   "id": 225181,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "PSYCH 10"
+  },
+  {
+   "id": 225182,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "PSYCH 14"
+  },
+  {
+   "id": 225183,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "PSYCH 17"
+  },
+  {
+   "id": 225184,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "PTEC 100"
+  },
+  {
+   "id": 225185,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "PTEC 170"
+  },
+  {
+   "id": 225186,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "PTEC 180"
+  },
+  {
+   "id": 225187,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "PTEC006"
+  },
+  {
+   "id": 225188,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "RA 033"
+  },
+  {
+   "id": 225189,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "RA 170"
+  },
+  {
+   "id": 225190,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "RA 180"
+  },
+  {
+   "id": 225191,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "RNURS 001"
+  },
+  {
+   "id": 225192,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "RNURS 020"
+  },
+  {
+   "id": 225193,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "RNURS 098"
+  },
+  {
+   "id": 225194,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "SIGN 098"
+  },
+  {
+   "id": 225195,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "SOCIO 098"
+  },
+  {
+   "id": 225196,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "SPAN 048"
+  },
+  {
+   "id": 225197,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "SPAN 048"
+  },
+  {
+   "id": 225198,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "SPAN 060"
+  },
+  {
+   "id": 225199,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "SPAN 098"
+  },
+  {
+   "id": 225200,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "SPTUT 020N"
+  },
+  {
+   "id": 225201,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "STAT 1000S"
+  },
+  {
+   "id": 225202,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 225203,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "VONUR 008"
+  },
+  {
+   "id": 225204,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "VONUR 020"
+  },
+  {
+   "id": 225205,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "VONUR 030"
+  },
+  {
+   "id": 225206,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "VONUR 098"
+  },
+  {
+   "id": 225207,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "VONUR004"
+  },
+  {
+   "id": 225208,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "VONUR012"
+  },
+  {
+   "id": 225209,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "VONUR013"
+  },
+  {
+   "id": 225210,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "VONUR014"
+  },
+  {
+   "id": 225211,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "VONUR018"
+  },
+  {
+   "id": 225212,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "VONUR019"
+  },
+  {
+   "id": 225213,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "VONUR021"
+  },
+  {
+   "id": 225214,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "WELD 007"
+  },
+  {
+   "id": 225215,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "WELD 100"
+  },
+  {
+   "id": 225216,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "WRKX 170"
+  },
+  {
+   "id": 225217,
+   "kind": "slo",
+   "college": "Los Medanos College",
+   "course_code": "WRKX 180"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (224923, 224924, 224925, 224926, 224927, 224928, 224929, 224930, 224931, 224932, 224933, 224934, 224935, 224936, 224937, 224938, 224939, 224940, 224941, 224942, 224943, 224944, 224945, 224946, 224947, 224948, 224949, 224950, 224951, 224952, 224953, 224954, 224955, 224956, 224957, 224958, 224959, 224960, 224961, 224962, 224963, 224964, 224965, 224966, 224967, 224968, 224969, 224970, 224971, 224972, 224973, 224974, 224975, 224976, 224977, 224978, 224979, 224980, 224981, 224982, 224983, 224984, 224985, 224986, 224987, 224988, 224989, 224990, 224991, 224992, 224993, 224994, 224995, 224996, 224997, 224998, 224999, 225000, 225001, 225002, 225003, 225004, 225005, 225006, 225007, 225008, 225009, 225010, 225011, 225012, 225013, 225014, 225015, 225016, 225017, 225018, 225019, 225020, 225021, 225022, 225023, 225024, 225025, 225026, 225027, 225028, 225029, 225030, 225031, 225032, 225033, 225034, 225035, 225036, 225037, 225038, 225039, 225040, 225041, 225042, 225043, 225044, 225045, 225046, 225047, 225048, 225049, 225050, 225051, 225052, 225053, 225054, 225055, 225056, 225057, 225058, 225059, 225060, 225061, 225062, 225063, 225064, 225065, 225066, 225067, 225068, 225069, 225070, 225071, 225072, 225073, 225074, 225075, 225076, 225077, 225078, 225079, 225080, 225081, 225082, 225083, 225084, 225085, 225086, 225087, 225088, 225089, 225090, 225091, 225092, 225093, 225094, 225095, 225096, 225097, 225098, 225099, 225100, 225101, 225102, 225103, 225104, 225105, 225106, 225107, 225108, 225109, 225110, 225111, 225112, 225113, 225114, 225115, 225116, 225117, 225118, 225119, 225120, 225121, 225122, 225123, 225124, 225125, 225126, 225127, 225128, 225129, 225130, 225131, 225132, 225133, 225134, 225135, 225136, 225137, 225138, 225139, 225140, 225141, 225142, 225143, 225144, 225145, 225146, 225147, 225148, 225149, 225150, 225151, 225152, 225153, 225154, 225155, 225156, 225157, 225158, 225159, 225160, 225161, 225162, 225163, 225164, 225165, 225166, 225167, 225168, 225169, 225170, 225171, 225172, 225173, 225174, 225175, 225176, 225177, 225178, 225179, 225180, 225181, 225182, 225183, 225184, 225185, 225186, 225187, 225188, 225189, 225190, 225191, 225192, 225193, 225194, 225195, 225196, 225197, 225198, 225199, 225200, 225201, 225202, 225203, 225204, 225205, 225206, 225207, 225208, 225209, 225210, 225211, 225212, 225213, 225214, 225215, 225216, 225217);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
