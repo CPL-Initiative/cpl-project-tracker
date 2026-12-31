@@ -1327,6 +1327,37 @@ def _():
     assert want[1] in rows(old, one)[0], ("a read of objectives alone says nothing of the SLOs", rows(old, one))
 
 
+TOPIC_ROWS = os.path.join(ROOT, "kb", "migrations", "2026-12-31_s881_own_objectives")
+
+
+@check("the 28 objective rows that held a topic of the content (S881): each takes the list a load files from the two reads of "
+       "its page, no load files the older one, and each SQL file carries the receipt's lists")
+def _():
+    rec = json.load(open(TOPIC_ROWS + "_receipt.json", encoding="utf-8"))
+    changed, gone = rec["updated"], [e["row"] for e in rec["deleted"]]
+    assert len(changed) + len(gone) == rec["rows_read"] == 28, (len(changed), len(gone))
+    filed = {}
+    for college, host in rec["folders"].items():
+        runs = {e["before"]["read_run"] for e in changed if e["college"] == college} | {
+            str(r["read_run"]) for r in gone if r["college"] == college} | {r["run"] for r in rec["reads"] if r["college"] == college}
+        paths = [p for run in sorted(runs) for p in glob.glob(os.path.join(ROOT, "kb", "course_outcomes", host, "read_%s_p*.json" % run))]
+        assert len({os.path.basename(p).split("_")[1] for p in paths}) == len(runs), (college, runs)
+        for r in load.with_marks([x for x in load.rows_from(paths, host)[0] if x["kind"] == "objective"]):
+            filed.setdefault((r["college"], r["course_code"], r["source_url"]), []).append(r)
+    for e in changed:
+        page = filed.get((e["college"], e["course_code"], e["source_url"])) or []
+        assert [{k: r.get(k) for k in e["after"]} for r in page] == [e["after"]], (e["college"], e["course_code"])
+        assert e["before"]["fingerprint"] == load.fingerprint(e["before"]["outcomes"]), e["course_code"]
+    assert not [r["course_code"] for r in gone if filed.get((r["college"], r["course_code"], r["source_url"]))]
+    for path, side, other in ((TOPIC_ROWS + ".sql", "after", "before"), (TOPIC_ROWS + "_rollback.sql", "before", "after")):
+        said = open(path, encoding="utf-8").read()
+        lists = {r["id"]: r for r in json.loads(said.split("$j$")[1])}
+        assert {i: {k: r[k] for k in e[side]} for (i, r), e in zip(sorted(lists.items()), sorted(changed, key=lambda e: e["id"]))} == {
+            e["id"]: e[side] for e in changed}, path
+        assert all("(%d, " % e["id"] in said and e[other]["fingerprint"] in said for e in changed), path
+        assert "-- declared-rows: public.course_outcomes 28\n" in said, path
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):

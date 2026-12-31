@@ -1,0 +1,35 @@
+{
+ "_about": "Rio Hondo College: the 1 courses whose objectives the reader took from a topic of the course content, each at the address the site's own list gives it (S881). kb/_course_outcomes_read.py own_section reads them under the report's own words.",
+ "url": "https://riohondo.curriqunet.com/",
+ "client": null,
+ "report_title": "^Outline w/SLO$",
+ "report_ids": null,
+ "status_keep": "Active",
+ "host": "riohondo",
+ "source": [
+  "kb/course_outline_index/index_44882239715.json"
+ ],
+ "index": {
+  "THTR 231": [
+   {
+    "course_id": 3818,
+    "title": "Principles of Directing II",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3818?entityType=Course&reportId=358"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "THTR 231",
+   "title": "Principles of Directing II",
+   "course_id": 3818,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3818?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "_about": "Saddleback College: the 11 courses whose objectives the reader took from a topic of the course content, each at the address the site's own list gives it (S881). kb/_course_outcomes_read.py own_section reads them under the report's own words.",
+ "url": "https://saddleback.curriqunet.com/",
+ "client": "^Saddleback College$",
+ "report_title": "^Course Outline$",
+ "report_ids": null,
+ "status_keep": "Active \\(Fully Approved\\)",
+ "host": "saddleback",
+ "source": [
+  "kb/course_outline_index/index_44887971233.json"
+ ],
+ "index": {
+  "FASH 145": [
+   {
+    "course_id": 27838,
+    "title": "INTERNSHIP",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27838?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "GD 180WE": [
+   {
+    "course_id": 27572,
+    "title": "GRAPHICS WORK EXPERIENCE",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27572?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "HORT 180WE": [
+   {
+    "course_id": 30270,
+    "title": "HORTICULTURE AND LANDSCAPE DESIGN WORK EXPERIENCE",
+    "proposal_type": "Saddleback - SLO Revision",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/30270?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "TOUR 180WE": [
+   {
+    "course_id": 29231,
+    "title": "TRAVEL MANAGEMENT WORK EXPERIENCE",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29231?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "AUTO 180WE": [
+   {
+    "course_id": 27569,
+    "title": "AUTOMOTIVE WORK EXPERIENCE ",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27569?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "CUL 180WE": [
+   {
+    "course_id": 29215,
+    "title": "CULINARY ARTS WORK EXPERIENCE",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29215?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "ET 180WE": [
+   {
+    "course_id": 27577,
+    "title": "ELECTRONIC TECHNOLOGY WORK EXPERIENCE",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27577?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "ID 180WE": [
+   {
+    "course_id": 27873,
+    "title": "INTERIOR DESIGN WORK EXPERIENCE",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27873?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "NUTR 180WE": [
+   {
+    "course_id": 27993,
+    "title": "NUTRITION WORK EXPERIENCE",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27993?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "RE 195": [
+   {
+    "course_id": 26046,
+    "title": "PROPERTY MANAGEMENT",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/26046?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "TA 107": [
+   {
+    "course_id": 29709,
+    "title": "SCENE STUDY FOR AMERICAN MUSICAL THEATRE",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29709?entityType=Course&reportId=201"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "AUTO 180WE",
+   "title": "AUTOMOTIVE WORK EXPERIENCE ",
+   "course_id": 27569,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27569?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "CUL 180WE",
+   "title": "CULINARY ARTS WORK EXPERIENCE",
+   "course_id": 29215,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29215?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "ET 180WE",
+   "title": "ELECTRONIC TECHNOLOGY WORK EXPERIENCE",
+   "course_id": 27577,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27577?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "FASH 145",
+   "title": "INTERNSHIP",
+   "course_id": 27838,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27838?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "GD 180WE",
+   "title": "GRAPHICS WORK EXPERIENCE",
+   "course_id": 27572,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27572?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "HORT 180WE",
+   "title": "HORTICULTURE AND LANDSCAPE DESIGN WORK EXPERIENCE",
+   "course_id": 30270,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/30270?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "ID 180WE",
+   "title": "INTERIOR DESIGN WORK EXPERIENCE",
+   "course_id": 27873,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27873?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "NUTR 180WE",
+   "title": "NUTRITION WORK EXPERIENCE",
+   "course_id": 27993,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27993?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "RE 195",
+   "title": "PROPERTY MANAGEMENT",
+   "course_id": 26046,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/26046?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "TA 107",
+   "title": "SCENE STUDY FOR AMERICAN MUSICAL THEATRE",
+   "course_id": 29709,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29709?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "TOUR 180WE",
+   "title": "TRAVEL MANAGEMENT WORK EXPERIENCE",
+   "course_id": 29231,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29231?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  }
+ ]
+}
