@@ -955,7 +955,8 @@ def ca_rows(texts: list[str]) -> tuple[list[dict], dict]:
 #                in order. The paragraph is cut there, and only the mark between two outcomes falls away (;  and  2.)
 #   then         the start of the line printed after the last outcome, or null where the page ends with it
 #   programs     the record each list is for; the title, award and control number the page prints, in the lines named
-#                points to; and for a match that is not exact its rule and the reason
+#                points to; and for a match that is not exact its rule and the reason. page is the program's own page, where that page
+#                says that its outcomes stand on another (Long Beach City's Cal-GETC): named counts its lines
 #   without      the records that take nothing, each with its reason
 # A place is a line of the read, counted from 1 as the read printed it, blank lines too: "25-26" on a web page, "36:25-26"
 # on page 36 of a PDF, where the page stands once until another is named; "; " parts two items and " + " joins the two
@@ -963,7 +964,8 @@ def ca_rows(texts: list[str]) -> tuple[list[dict], dict]:
 # that also names staff) gives no page number: section_page in the file is the page the section starts on, and its lines are
 # counted from the section's first. Two catalogs print their outcomes in a tab of the page that the page's text leaves out
 # (Mt. San Antonio, West Valley): tab in the file is its label, or the labels its pages give it, and the label and the tab's
-# lines are counted on after the page's last line.
+# lines are counted on after the page's last line. A short page read without the capture's view prints its short lines joined by
+# a middle dot: each piece between two dots counts as a line (San Diego Mesa's and Taft's own pages of their programs).
 READ_SECTION = "--- the PDF's section the plan names ("
 LIGATURES = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl"})
 PLACE_MARK = re.compile(r"^(?:\d{1,2}[.)]|[•●])\s+")
@@ -1018,7 +1020,8 @@ def place_pages(doc: dict, texts: list[str]) -> dict[tuple, list[str]]:
         if facts["url"] != doc["source"]:
             tabs, named = tabs_of(part), doc.get("tab") or []
             tab = next(([k] + tabs[k] for k in ([named] if isinstance(named, str) else named) if tabs.get(k)), [])
-            out.setdefault((facts["url"], None), [clean(x) for x in captured(part) + tab])
+            shown = captured(part) if READ_WHOLE not in part else [C.cq_line(x) for x in re.split(r"\n| · ", part.split(READ_WHOLE, 1)[1].split("\n--- ", 1)[0])]
+            out.setdefault((facts["url"], None), [clean(x) for x in shown + tab])
             continue
         page = None
         for line in part.split("\n"):
@@ -1119,7 +1122,7 @@ def place_rows(slug: str, texts: list[str]) -> tuple[list[dict], dict]:
         address, page = place.get("address") or doc["source"], spans(place["heading"])[0][0][0]
         shown, lines, outcomes = place_list(doc, pages, words, place)
         for program in place["programs"]:
-            named = [pages[(address, p)][n - 1] for item in spans(program["named"]) for p, a, b in item for n in range(a, b + 1)]
+            named = [pages[(program.get("page") or address, p)][n - 1] for item in spans(program["named"]) for p, a, b in item for n in range(a, b + 1)]
             said = (" ".join(named), joined(named, words))      # a title the line's end breaks (Cal-/GETC) is joined as an outcome is
             absent = [k for k in ("title", "award", "control_number") if program.get(k) and not any(program[k] in x for x in said)]
             new = row(key=place_key(place, program), title=program["title"], award=program["award"], control_number=program.get("control_number"),
