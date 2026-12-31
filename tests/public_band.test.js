@@ -192,37 +192,46 @@ const unlike = (night, day) => [...new Set([...night.keys(), ...day.keys()])].fi
   // (6) The blue masthead. Sam, 2026-12-31, on a picture of the Credential Catalog: "mock looks good, but I prefer the blue masthead background we are using for
   // cobi front page rather than the white masthead with the CPL Initiative logo...just looks simpler and less distracting". A page takes it with two classes,
   // cpl-band-mast on its header and cpl-band-below on the band under it, and this reads every page that has either. A line at the join and a word's contrast
-  // need a painted page: `npm run a11y public-adopt public-library public-adopt-evidence` measures those.
+  // need a painted page: `npm run a11y public-adopt public-library public-adopt-evidence fact-sheet` measures those.
   const RULED = ["library/index.html", "library/adopt/index.html", "library/adopt/evidence/index.html"], CO = "https://www.cccco.edu/about-us/chancellors-office/divisions/educational-services-and-support/credit-for-prior-learning/";
   const htmls = [...new Set(RULED.concat(PAGES.map((p) => p.page).filter((f) => /\.html$/.test(f)), pieces.map((x) => "library/" + x + "/index.html")))];
   const classed = (f) => /class="[^"]*\bcpl-band-(?:mast|below)\b/.test(read(f)), masted = htmls.filter(classed);
-  check("(6) the Library's front page, the Catalog and its evidence page have the blue masthead", RULED.every((f) => masted.includes(f)), RULED.filter((f) => !masted.includes(f)));
+  const WEAR = RULED.concat("fact-sheet/index.html");   // the pages that bring it in their own markup; a Library piece takes it from piece_header.js
+  check("(6) the Library's front page, the Catalog, its evidence page and the Fact Sheet have the blue masthead", WEAR.every((f) => masted.includes(f)), WEAR.filter((f) => !masted.includes(f)));
   const LINKED = /<link rel="stylesheet" href="[^"]*public_band\.css">/, sheet = (text) => () => "<style>" + text + "</style>";
+  // A page with the sheets it links from this site written in where it links them, so what its own say of the masthead is read with the shared one.
+  const whole = (page, f) => page.replace(/<link rel="stylesheet" href="(\.[^"?#]+\.css)">/g, (all, href) => sheet(read(path.posix.join(path.posix.dirname(f), href)))());
   // library/piece_header.js adds two things to a page once it has loaded: cpl-band on a piece's own band, and for the team Back to Team Library, first at the right.
   const PIECE = read("library/piece_header.js"), [HEADS, ADDS, BACK_IS] = [/PIECE_HEAD = '([^']+)'/, /head\.classList\.add\(([^)]*)\)/, /a\.className = '([\w-]+)'/].map((re) => (re.exec(PIECE) || [])[1]);
   check("(6) piece_header.js still says where a piece's band is, what it adds there and how it names the team's link", !!HEADS && /'cpl-band'/.test(ADDS) && BACK_IS === "cplh-back" && /end\.insertBefore\(a, end\.firstChild\)/.test(PIECE), [HEADS, ADDS, BACK_IS]);
   masted.forEach((f) => {
-    const page = read(f), at = new JSDOM(page.replace(LINKED, sheet(css))).window.document, own = !at.querySelector(".cpl-band") && /sierra\/sidebar\.js/.test(page) && at.querySelector(HEADS); if (own) own.classList.add(...ADDS.match(/[\w-]+/g));
+    const page = read(f), at = new JSDOM(whole(page, f)).window.document, own = !at.querySelector(".cpl-band") && /sierra\/sidebar\.js/.test(page) && at.querySelector(HEADS); if (own) own.classList.add(...ADDS.match(/[\w-]+/g));
     const head = at.querySelector("header.cplh.cpl-band-mast"), band = at.querySelector(".cpl-band.cpl-band-below");
     check("⭐ (6) " + f + " has both, once each", !!head && !!band && at.querySelectorAll(".cpl-band-mast,.cpl-band-below").length === 2, [!!head, !!band]);
     const linked = LINKED.test(page.slice(0, page.indexOf("</head>"))); check("(6) " + f + " links the shared file in its head, so the masthead is blue from the first moment", linked, "no <link> to public_band.css there"); if (!head || !band || !linked) return;
     // The band is drawn over whatever stands before it, so nothing but the boxes it stands in may come between the two.
     const after = [...at.querySelectorAll("body *")].filter((el) => head.compareDocumentPosition(el) & 4 && !head.contains(el) && !el.closest("script,style,template,[hidden]")), between = after.slice(0, after.indexOf(band)).filter((el) => !el.contains(band));
     check("⭐ (6) " + f + ": the band is the first thing after the masthead", after.includes(band) && between.length === 0, between.slice(0, 3).map((el) => el.outerHTML.slice(0, 80)));
-    const list = head.querySelector(".cplh-panel"), name = head.querySelector("a.cplh-name"), mine = [...head.querySelectorAll("a,button,span,p,img,svg,picture")].filter((el) => !list.contains(el));
-    check("⭐ (6) " + f + ": no logo, and the name in words opens the page the logo opened", !mine.some((el) => /^(img|svg|picture)$/i.test(el.tagName)) && mine[0] === name && name.textContent.trim() === "Credit for Prior Learning Initiative" && name.href === CO && name.target === "_blank" && name.rel === "noopener", mine.slice(0, 2).map((el) => el.outerHTML.slice(0, 120)));
-    if (RULED.includes(f)) check("(6) " + f + ": then Resource Links, Theme, Light and Dark", mine.slice(1).map((el) => el.textContent.trim()).join(", ") === "Resource Links, Theme, Light, Dark", mine.map((el) => el.textContent.trim()));
-    check("⭐ (6) " + f + " draws none of it itself: the look is the shared file's", ![...page.matchAll(/<style[^>]*>([^]*?)<\/style>/g)].some((m) => /cpl-band-(?:mast|below)/.test(m[1])), "a rule in the page names cpl-band-mast or cpl-band-below");
-    const words = mine.filter((el) => /^(A|BUTTON)$/.test(el.tagName)); words.forEach((el) => el.hasAttribute("aria-pressed") && el.setAttribute("aria-pressed", el.dataset.cplhTheme === "light"));
+    const name = head.querySelector("a.cplh-name"), mine = [...head.querySelectorAll("a,button,summary,span,p,img,svg,picture")].filter((el) => !el.closest(".cplh-panel"));
+    // Every word a reader can press, and the Fact Sheet's date, which stands among them. Light is the chosen theme here.
+    const words = mine.filter((el) => /^(A|BUTTON|SUMMARY)$/.test(el.tagName) || el.closest("[role=status]") === el); words.forEach((el) => el.hasAttribute("aria-pressed") && el.setAttribute("aria-pressed", el.dataset.cplhTheme === "light"));
     const all = reach(at);
+    // A picture may stand in the markup for paper alone (the Fact Sheet prints the logo).
+    const pictures = mine.filter((el) => /^(img|svg|picture)$/i.test(el.tagName) && [1440, 390].some((px) => (part(given(all, px), el).display || {}).v !== "none"));
+    check("⭐ (6) " + f + ": no logo, and the name in words opens the page the logo opened", pictures.length === 0 && mine[0] === name && name.textContent.trim() === "Credit for Prior Learning Initiative" && name.href === CO && name.target === "_blank" && name.rel === "noopener", mine.slice(0, 2).map((el) => el.outerHTML.slice(0, 120)));
+    if (RULED.includes(f)) check("(6) " + f + ": then Resource Links, Theme, Light and Dark", mine.slice(1).map((el) => el.textContent.trim()).join(", ") === "Resource Links, Theme, Light, Dark", mine.map((el) => el.textContent.trim()));
+    // A page may say how tall its masthead stands, in the file's own names for it (the Fact Sheet's has a line for its tools), and never how it looks.
+    const draws = [], ask = (rules) => { for (const r of rules) if (r.selectorText) { if (/cpl-band-(?:mast|below)/.test(r.selectorText)) for (let i = 0; i < r.style.length; i++) if (!r.style[i].startsWith("--")) draws.push(r.selectorText + " " + r.style[i]); } else if (r.cssRules) ask(r.cssRules); };
+    [...at.styleSheets].filter((x) => x.ownerNode.textContent !== css).forEach((x) => ask(x.cssRules));
+    check("⭐ (6) " + f + " draws none of it itself: the look is the shared file's", draws.length === 0, draws);
     [1440, 1000, 390].forEach((px) => {
       const got = given(all, px), top = part(got, head), low = part(got, band), row = part(got, head.querySelector(".cplh-in")), v = (p, k) => p[k] ? said(got, p === low ? band : head, p[k].v).replace(/\s+/g, "") : "unset", tall = v(top, "--band-mast");
       check("⭐ (6) " + f + " at " + px + "px: the band reaches up by the masthead's own height and draws the one ground behind both", /^calc\(clamp\(/.test(tall) && v(low, "--band-mast") === tall && v(low, "margin-top") === "calc(-1*" + tall + ")" && v(low, "border-top") === tall + "solidtransparent" &&
         v(low, "background-origin") === "border-box" && v(row, "min-height") === tall && v(top, "position") === "static" && /^0(px)?$/.test(v(top, "border")) && v(top, "background") === inherited(got, band, "--band").replace(/\s+/g, ""), [tall, v(low, "--band-mast"), v(low, "margin-top"), v(low, "border-top"), v(low, "background-origin"), v(row, "min-height"), v(top, "position"), v(top, "border"), v(top, "background")]);
       const off = words.flatMap((el) => { const on = el.getAttribute("aria-pressed") === "true", p = part(got, el), line = last(p, ["text-decoration", "text-decoration-line"]), says = line ? said(got, el, line.v) : ""; return [
-        inherited(got, el, "color") !== WHITE && "is not white", parseFloat((p["min-height"] || {}).v) < 25 && "is under 25px", !(parseFloat((p["min-height"] || {}).v) > 0) && "has no floor", on ? says !== "underline 2px " + GOLD && "has no gold line" : !/^none/.test(says) && "has a line at rest",
+        inherited(got, el, "color") !== WHITE && "is not white", parseFloat((p["min-height"] || {}).v) < 25 && "is under 25px", !(parseFloat((p["min-height"] || {}).v) > 0) && "has no floor", on ? says !== "underline 2px " + GOLD && "has no gold line" : (line ? !/^none/.test(says) : el.tagName === "A") && "has a line at rest",
         ...drawn(got, el).filter((x) => !/underline/.test(x)).map((x) => x.replace(/^.* has /, "has ")) ].filter(Boolean).map((x) => el.textContent.trim() + " " + x); });
-      check("⭐ (6) " + f + " at " + px + "px: every word is white, 25px or taller, with no border or fill, and only the chosen theme has a line", words.length === 4 && off.length === 0, off);
+      check("⭐ (6) " + f + " at " + px + "px: every word is white, 25px or taller, with no border or fill, and only the chosen theme has a line", words.length >= 4 && off.length === 0, off);
     });
     // The team's link makes the row longer, so both boxes take two lines sooner, and three on a phone, where that link has a line of its own.
     const steps = () => { const got = given(reach(at), 1440); return [head, band].map((el) => ["--band-wide", "--band-slim"].map((k) => said(got, el, (part(got, el)[k] || { v: "unset" }).v)).join(" ")); }, alone = steps();

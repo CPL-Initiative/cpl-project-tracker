@@ -134,14 +134,15 @@
     if (!D) build();
     if (!D.open) from = by || document.activeElement;   // the window's own Common terms opens nothing new
     goal = part === "terms" ? "terms" : "cpl";
-    if (!frame.getAttribute("src")) frame.src = at("fact-sheet/") + "#what-is-cpl";
+    // On the Fact Sheet itself the frame's address differs by a word: a browser may leave a page out of a frame of its own.
+    if (!frame.getAttribute("src")) frame.src = at("fact-sheet/") + (location.href.split("#")[0] === at("fact-sheet/") ? "?window" : "") + "#what-is-cpl";
     if (!D.open) { if (D.showModal) D.showModal(); else D.setAttribute("open", ""); tone(); }
     seek();
     D.querySelector(goal === "terms" ? "#cpllk-terms" : "#cpllk-h").focus({ preventScroll: true });
   }
   function css() {
     if (document.getElementById("cpllk-css")) return;
-    var s = document.createElement("style"), bg = "var(--surface-opaque, var(--card, var(--surface, Canvas)))", ink = "var(--text-body, var(--ink, CanvasText))", strong = "var(--text-strong, var(--heading, CanvasText))", link = "var(--cobalt, var(--link, LinkText))", edge = "var(--border, var(--line, GrayText))";
+    var s = document.createElement("style"), bg = "var(--surface-opaque, var(--card, var(--surface, Canvas)))", ink = "var(--text-body, var(--ink, CanvasText))", strong = "var(--text-strong, var(--heading, var(--ink, CanvasText)))", link = "var(--cobalt, var(--link, LinkText))", edge = "var(--border, var(--line, GrayText))";
     s.id = "cpllk-css";
     s.textContent = [
       ".cpllk-vh { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",

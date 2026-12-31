@@ -154,6 +154,10 @@ seal"* (`r-funding-page-takes-the-blue-header-sam-2026-12-27`, #5595).
   three under 560px. A page's skip link needs a `z-index` over 50, or the masthead's
   words show through it. On paper the page's own header rules hold.
 - **On paper the header keeps its light ground,** where white words would vanish.
+- **A page with tools of its own gives them a second line** (the Fact Sheet, 2026-12-31:
+  its date, map link, *Collapse all* and *Print or save*). Its stylesheet says how tall
+  the masthead then stands, in `--band-mast` on the header and the band alike, and
+  nothing about its look. The Fact Sheet's saved PDF keeps the CPL Initiative logo.
 - **Live since December 27** on the funding page (#5595), 25 more public pages
   (#5609), Sierra's page while she arrives (#5623) and CPL Pathways' new front page
   (#5628). A page that comes next goes with a picture to Sam first. The list:
