@@ -284,6 +284,9 @@
     });
     return best ? best[1] : 0;
   }
+  /* A college's name as the college writes it. COCI's extract spells Cañada College in the wrong letters (CaÃ±ada College); the
+     live tables, and a link to the college's courses, hold the right name, so the wrong one found none of its outcomes. */
+  function collegeName(c) { return String(c || "").trim().replace(/Ã±/g, "ñ"); }
   function withOutcomes(college, subj, num, cb) {
     var codes = [subj + " " + num, subj + num, subj + "-" + num];
     var key = college + "|" + codes[0];
@@ -395,7 +398,9 @@
     fetch("kb/coci_not_applicable.json", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("kb/coci_not_applicable.json answered " + r.status); return r.json(); })
       .then(function (F) {
-        KEPT.na = { courses: F.courses || {}, cards: F.cards || {}, courseNotes: F._course_notes || {}, cardNotes: F._card_notes || {},
+        var courses = {};
+        Object.keys(F.courses || {}).forEach(function (k) { courses[collegeName(k)] = F.courses[k]; });
+        KEPT.na = { courses: courses, cards: F.cards || {}, courseNotes: F._course_notes || {}, cardNotes: F._card_notes || {},
           personNote: F._person_note || "" };
       }, function (e) { KEPT.error = String(e && e.message || e); })
       .then(function () { KEPT.loading = false; LIST.memo = null; if (state.view === "courses" && KEPT.na) mountList(); });
@@ -625,7 +630,7 @@
   function identityIndex(M) {
     var byKey = new Map(), byCn = new Map(), size = new Map();
     if (!M || !M.members) return null;
-    var names = (M.colleges || []).map(function (c) { return String(c || "").trim(); });
+    var names = (M.colleges || []).map(collegeName);
     Object.keys(M.members).forEach(function (id) {
       var list = M.members[id] || [];
       size.set(id, list.length);
@@ -645,7 +650,7 @@
   function listBuild() {
     var D = state.data, M = window.CPL_UC_MEMBERS || null, memo = LIST.memo;
     if (memo && memo.D === D && memo.M === M && memo.K === KEPT.na && memo.R === CLOSEST.f && memo.A === ASSIGN.rows) return memo;
-    var X = identityIndex(M), colleges = (D.colleges || []).map(function (c) { return String(c || "").trim(); });
+    var X = identityIndex(M), colleges = (D.colleges || []).map(collegeName);
     var n = { "": 0, mid: 0, nomid: 0, cid: 0, ccn: 0, any: 0, C: 0, N: 0, E: 0, kept: 0 }, moved = 0, mids = {};
     // How many courses each control number names: a number naming two cannot be assigned (the save could not say which).
     var named = {};
