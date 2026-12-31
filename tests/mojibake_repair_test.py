@@ -95,6 +95,33 @@ fixed, _ = gen._fix_text_encoding("IntroductionÃ‚Â ToÃ‚Â Poetry")
 fixed2, changed2 = gen._fix_text_encoding(fixed)
 check("repair is idempotent", (fixed2, changed2), (fixed, False))
 
+# The College Courses list (coci_lookup_data.js) is built by hand from the state's export, so its titles went out as the
+# export spells them ("Learnerâ€™s Permit", 396 of them), and 507 courses added to the export's rows never reached it
+# (S881, 2026-12-31). The list holds a row for every course the one reader gives, each title mended.
+import json  # noqa: E402
+import re  # noqa: E402
+import course_list  # noqa: E402
+with open(os.path.join(ROOT, "coci_lookup_data.js"), encoding="utf-8") as f:
+    built = f.read()
+listed = json.JSONDecoder().raw_decode(built, re.search(r'"rows":\s*\[', built).end() - 1)[0]
+odd = [r[4] for r in listed if norm.fix_mojibake(r[4]) != r[4]]
+check("no title in the College Courses list is garbled", odd[:3], [])
+want = {str(row[course_list.COLUMNS.index("CourseControlNumber")] or "").strip()
+        for row, _ in course_list.rows(os.path.join(ROOT, "kb", "reference", "coci_course_list.xlsx"))}
+missing = sorted(want - {r[1] for r in listed})
+check("every course the state's list or a program names is on the College Courses list (rebuild it: "
+      "python3 kb/_build_coci_lookup.py)", (len(missing), missing[:3]), (0, []))
+
+# The common course numbers' own titles: the state's summary misreads a dash in three, and the site showed them so (S881).
+with open(os.path.join(ROOT, "kb", "reference", "ccn_courses.json"), encoding="utf-8") as f:
+    raw = json.load(f)["courses"]
+shown = gen._ccn_reference_courses({"courses": raw})
+check("no common course number's title is garbled on the site",
+      [c["title"] for c in shown if norm.fix_mojibake(c.get("title") or "") != (c.get("title") or "")], [])
+check("a title with nothing to mend, and every other field, stays as the state prints it",
+      [c["ccn"] for c, r in zip(shown, raw) if {**c, "title": 0} != {**r, "title": 0}
+       or (norm.fix_mojibake(r.get("title") or "") == (r.get("title") or "") and c.get("title") != r.get("title"))], [])
+
 print()
 if failures:
     print(f"{len(failures)} FAILURE(S)")
