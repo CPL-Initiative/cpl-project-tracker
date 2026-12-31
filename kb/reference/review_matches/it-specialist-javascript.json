@@ -1,0 +1,272 @@
+{
+ "credential": "IT Specialist: JavaScript",
+ "issuer": "Certiport",
+ "k": "ce-a597254d-e1a5-4311-8373-0997e7c417d6",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "certiport|it specialist javascript", "commit": "23aff9b6138cb29c673bfe52284092ebb9221dcc", "url": "https://www.credly.com/org/certiport/badge/it-specialist-javascript"},
+ "also_read": "Certiport's own objectives for the JavaScript exam, as the filed comparison quotes them (kb/cpl_ai/hosted/shards/certiport15.json.gz): the lines Certiport lists for this credential are short, so the scores read the objectives behind them",
+ "skills": [
+  ["Recognize, write, and debug JavaScript code that will logically solve a problem", ""],
+  ["JavaScript", ""]
+ ],
+ "courses": [
+  {
+   "id": "GFCD M1001",
+   "title": "Web Programming: JavaScript",
+   "fits": "The JavaScript course for web pages.",
+   "on_file": ["Cerritos College", "College of the Canyons", "Cuyamaca College", "East Los Angeles College", "Gavilan College", "Las Positas College", "Los Angeles City College", "Los Angeles Mission College", "Los Angeles Pierce College", "Los Angeles Trade Technical College", "Mission College", "Moreno Valley College", "Norco College", "Riverside City College", "San Diego College of Continuing Education", "Santa Ana College", "Santa Barbara City College", "Southwestern College", "West Los Angeles College"],
+   "rows": [
+    {"says": "Student will design and code JavaScript programs utilizing sequence, selection, and iteration control structures.", "score": 100, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem", "JavaScript"], "why": "Covers decision statements and loops, objectives of the exam.",
+     "asked_by": [
+      {"college": "Southwestern College", "code": "CIS 165", "kind": "outcome", "read": "kb/course_outcomes/grok_southwestern/read_20261210185101_p1of1.json", "says": "Student will design and code JavaScript programs utilizing sequence, selection, and iteration control structures."},
+      {"college": "Cerritos College", "code": "CIS 164", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Program JavaScript using arithmetic, logic, and repetitive instructions"},
+      {"college": "College of the Canyons", "code": "CMPSCI 190", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Describe the basic control structures the JavaScript language implements.", "printed_code": "CMPSCI-190"},
+      {"college": "Cuyamaca College", "code": "CIS 215", "kind": "objective", "read": "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json", "says": "Use arrays and loops to work with data."},
+      {"college": "East Los Angeles College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p8of9.json", "says": "Analyze a problem and create a solution using JavaScript programming code that includes use of object, control structures, and functions."},
+      {"college": "Gavilan College", "code": "CSIS 84", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p4of4.json", "says": "Write programs that use nested IF statements and comparisons. Write programs that use FOR and WHILE loops and comparisons."},
+      {"college": "Los Angeles City College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Create conditional expressions,selection structures,iteration structures"},
+      {"college": "Los Angeles Mission College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Code conditional expressions,selection structures,iteration structures"},
+      {"college": "Los Angeles Trade Technical College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "6 - Demonstrate a program that calculates cumulative results using an iteration procedure."},
+      {"college": "Moreno Valley College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Create JavaScript programs that will run successfully in a browser using various data types, variables, operators, expressions, statements, decisions, loops, and functions."},
+      {"college": "Norco College", "code": "CSC 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Create JavaScript programs that will run successfully in a browser using various data types, variables, operators, expressions, statements, decisions, loops, and functions."},
+      {"college": "Riverside City College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Create JavaScript programs that will run successfully in a browser using various data types, variables, operators, expressions, statements, decisions, loops, and functions."},
+      {"college": "Santa Ana College", "code": "CMPR 118", "kind": "outcome", "read": "kb/course_outcomes/sac/read_43666467090_p3of4.json", "says": "Demonstrate how to use operators, variables, arrays, control structures and functions."},
+      {"college": "West Los Angeles College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "4 - Successful students will be able create code with conditional expressions, selection structures, iteration structures; evaluate different data types such as numbers, strings, dates and times; create and use an array, use web storage, regular expressions, expression patterns; identify closures, callbacks and how to use them; list JSON structure and use JSON in JavaScript."}
+     ]},
+    {"says": "Demonstrate how to use operators, variables, arrays, control structures and functions.", "score": 100, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem", "JavaScript"], "why": "Covers operators, variables, arrays, decisions, loops and functions, objectives of the exam.",
+     "asked_by": [
+      {"college": "Santa Ana College", "code": "CMPR 118", "kind": "outcome", "read": "kb/course_outcomes/sac/read_43666467090_p3of4.json", "says": "Demonstrate how to use operators, variables, arrays, control structures and functions."},
+      {"college": "Cuyamaca College", "code": "CIS 215", "kind": "objective", "read": "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json", "says": "Use functions and events to respond to and validate user input."},
+      {"college": "East Los Angeles College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p8of9.json", "says": "Analyze a problem and create a solution using JavaScript programming code that includes use of object, control structures, and functions."},
+      {"college": "Gavilan College", "code": "CSIS 84", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p4of4.json", "says": "Define and use simple user-defined objects. Define and use functions. Create prompts and alerts."},
+      {"college": "Las Positas College", "code": "CIS 59C", "kind": "objective", "read": "kb/course_outcomes/laspositas/read_43816095571_p1of3.json", "says": "Explain and implement document object model, event handlers, variables and functions, browser detection, forms validation, text and image rollovers"},
+      {"college": "Los Angeles City College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Create & use functions; Illustrate how to handle events"},
+      {"college": "Los Angeles Mission College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Create & use functions; Illustrate how to handle events"},
+      {"college": "Los Angeles Pierce College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Students will integrate JavaScript and HTML to form dynamic, data-driven and interactive web page content using JavaScript variables, arrays, flow control, and functions to create interactive web page content."},
+      {"college": "Los Angeles Trade Technical College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "5 - Analyze a program that calculates and displays results using built-in (library) functions."},
+      {"college": "Moreno Valley College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Create JavaScript programs that will run successfully in a browser using various data types, variables, operators, expressions, statements, decisions, loops, and functions."},
+      {"college": "Norco College", "code": "CSC 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Create JavaScript programs that will run successfully in a browser using various data types, variables, operators, expressions, statements, decisions, loops, and functions."},
+      {"college": "Riverside City College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Create JavaScript programs that will run successfully in a browser using various data types, variables, operators, expressions, statements, decisions, loops, and functions."},
+      {"college": "Southwestern College", "code": "CIS 165", "kind": "outcome", "read": "kb/course_outcomes/grok_southwestern/read_20261210185101_p1of1.json", "says": "Student will analyze business problems, write custom JavaScript functions and prepare at least one user's manual. (ISLO 5; CIS 165)"},
+      {"college": "West Los Angeles College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "3 - Successful students will be able to create programs that use functions; Illustrate how to handle events and test DOM scripting properties and methods, using them in script forms and controls adding new nodes to the DOM."}
+     ]},
+    {"says": "Use JavaScript to create interactive web pages and applications.", "score": 100, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem", "JavaScript"], "why": "Covers JavaScript that responds to a user and changes the page, objectives of the exam.",
+     "asked_by": [
+      {"college": "Mission College", "code": "GDS 89", "kind": "outcome", "read": "kb/course_outcomes/mission/read_42186782928_p1of2.json", "says": "Use JavaScript to create interactive web pages and applications.", "printed_code": "GDS 089"},
+      {"college": "Cerritos College", "code": "CIS 164", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Create interactive Web pages with jQuery"},
+      {"college": "College of the Canyons", "code": "CMPSCI 190", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Implement a web site that dynamically generates web pages using JavaScript.", "printed_code": "CMPSCI-190"},
+      {"college": "Cuyamaca College", "code": "CIS 215", "kind": "outcome", "read": "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json", "says": "Integrate JavaScript/JQuery with HTML and CSS to create a site that meets 80% of the technical, organizational, structural, and presentation requirements outlined in a detailed scoring rubric based on the course content and objectives."},
+      {"college": "Gavilan College", "code": "CSIS 84", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p4of4.json", "says": "Write code to implement select-and-go navigation. Write code for dynamic menus, tabs, and drop-downs."},
+      {"college": "Las Positas College", "code": "CIS 59C", "kind": "outcome", "read": "kb/course_outcomes/laspositas/read_43816095571_p1of3.json", "says": "Apply essential JavaScript syntax and logic to write scripts that enhance interactivity on web pages."},
+      {"college": "Los Angeles Mission College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Build dynamic web pages using JavaScript."},
+      {"college": "Los Angeles Pierce College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Students will integrate JavaScript and HTML to form dynamic, data-driven and interactive web page content using JavaScript variables, arrays, flow control, and functions to create interactive web page content."},
+      {"college": "Moreno Valley College", "code": "CIS 14A", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Effectively incorporate a variety of JavaScript features into a typical 5-10 page business Web site to enhance the site’s functionality, effectiveness, and interactivity."},
+      {"college": "Norco College", "code": "CSC 14A", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Effectively incorporate a variety of JavaScript features into a typical 5-10 page business Web site to enhance the site’s functionality, effectiveness, and interactivity."},
+      {"college": "Riverside City College", "code": "CIS 14A", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Effectively incorporate a variety of JavaScript features into a typical 5-10 page business Web site to enhance the site’s functionality, effectiveness, and interactivity."},
+      {"college": "San Diego College of Continuing Education", "code": "COMP 690", "kind": "objective", "read": "kb/course_outcomes/sdccd/read_45018663453_p1of1.json", "says": "Create events and event handlers to add interactivity to a web page."},
+      {"college": "Santa Ana College", "code": "CMPR 118", "kind": "outcome", "read": "kb/course_outcomes/sac/read_43666467090_p3of4.json", "says": "Demonstrate how to create dynamic websites."}
+     ]},
+    {"says": "Create & use functions; Illustrate how to handle events", "score": 100, "skills": ["JavaScript"], "why": "Covers functions, event handlers and event listeners, objectives of the exam.",
+     "asked_by": [
+      {"college": "Los Angeles City College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Create & use functions; Illustrate how to handle events"},
+      {"college": "College of the Canyons", "code": "CMPSCI 190", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Explain how to use cookies, animated graphics and event handling using JavaScript.", "printed_code": "CMPSCI-190"},
+      {"college": "Cuyamaca College", "code": "CIS 215", "kind": "objective", "read": "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json", "says": "Use functions and events to respond to and validate user input."},
+      {"college": "East Los Angeles College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p8of9.json", "says": "Create and use arrays and functions. Illustrate how to handle events."},
+      {"college": "Las Positas College", "code": "CIS 59C", "kind": "outcome", "read": "kb/course_outcomes/laspositas/read_43816095571_p1of3.json", "says": "Explain interactive elements, the document object model, event handlers, forms validation, and the creation of text and image rollovers, while emphasizing well-structured programming techniques and functional JavaScript commands for effective web page management."},
+      {"college": "Los Angeles Mission College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Create & use functions; Illustrate how to handle events"},
+      {"college": "Moreno Valley College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Write scripts that apply the usage of objects, properties, methods, and events of the Document Object Model (DOM) to provide real world web site features and enhancements."},
+      {"college": "Norco College", "code": "CSC 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Write scripts that apply the usage of objects, properties, methods, and events of the Document Object Model (DOM) to provide real world web site features and enhancements."},
+      {"college": "Riverside City College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Write scripts that apply the usage of objects, properties, methods, and events of the Document Object Model (DOM) to provide real world web site features and enhancements."},
+      {"college": "San Diego College of Continuing Education", "code": "COMP 690", "kind": "objective", "read": "kb/course_outcomes/sdccd/read_45018663453_p1of1.json", "says": "Create events and event handlers to add interactivity to a web page."},
+      {"college": "West Los Angeles College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "3 - Successful students will be able to create programs that use functions; Illustrate how to handle events and test DOM scripting properties and methods, using them in script forms and controls adding new nodes to the DOM."}
+     ]},
+    {"says": "Use JavaScript to interact with the Document Object Model (DOM) and access/modify HTML elements.", "score": 100, "skills": ["JavaScript"], "why": "Covers the Document Object Model and code that finds, changes and adds HTML elements, objectives of the exam.",
+     "asked_by": [
+      {"college": "Los Angeles City College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Use JavaScript to interact with the Document Object Model (DOM) and access/modify HTML elements."},
+      {"college": "Cuyamaca College", "code": "CIS 215", "kind": "objective", "read": "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json", "says": "Use DOM properties and methods to manipulate web page elements."},
+      {"college": "East Los Angeles College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p8of9.json", "says": "Test Document Object Model (DOM) scripting properties and methods. Use DOM methods in script forms and in controls. Add new nodes to the DOM."},
+      {"college": "Las Positas College", "code": "CIS 59C", "kind": "outcome", "read": "kb/course_outcomes/laspositas/read_43816095571_p1of3.json", "says": "Explain interactive elements, the document object model, event handlers, forms validation, and the creation of text and image rollovers, while emphasizing well-structured programming techniques and functional JavaScript commands for effective web page management."},
+      {"college": "Los Angeles Mission College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Test DOM scripting properties and methods using them in script forms and controls and add new nodes to the DOM"},
+      {"college": "Moreno Valley College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Write scripts that apply the usage of objects, properties, methods, and events of the Document Object Model (DOM) to provide real world web site features and enhancements."},
+      {"college": "Norco College", "code": "CSC 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Write scripts that apply the usage of objects, properties, methods, and events of the Document Object Model (DOM) to provide real world web site features and enhancements."},
+      {"college": "Riverside City College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Write scripts that apply the usage of objects, properties, methods, and events of the Document Object Model (DOM) to provide real world web site features and enhancements."},
+      {"college": "San Diego College of Continuing Education", "code": "COMP 690", "kind": "objective", "read": "kb/course_outcomes/sdccd/read_45018663453_p1of1.json", "says": "Retrieve and manipulate web page elements, otherwise known as DOM scripting."},
+      {"college": "West Los Angeles College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "3 - Successful students will be able to create programs that use functions; Illustrate how to handle events and test DOM scripting properties and methods, using them in script forms and controls adding new nodes to the DOM."}
+     ]},
+    {"says": "Analyze JavaScript source code, determine the errors, and revise the code so it is error free.", "score": 100, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem"], "why": "Covers debugging JavaScript code.",
+     "asked_by": [
+      {"college": "East Los Angeles College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p8of9.json", "says": "Analyze JavaScript source code, determine the errors, and revise the code so it is error free."},
+      {"college": "Cuyamaca College", "code": "CIS 215", "kind": "objective", "read": "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json", "says": "Use an IDE to code and debug JavaScript programs, including statements, expressions, variables, and operators."},
+      {"college": "Gavilan College", "code": "CSIS 84", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p4of4.json", "says": "Write code to add text to pages on the fly. Update HTML markup and CSS. Test and debug their own JavaScript applications."},
+      {"college": "Los Angeles City College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "8 - Create JavaScript programs and use tools of web browser to debug the code."},
+      {"college": "Los Angeles Mission College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "06-LAB: Create JavaScript programs and use tools of web browser to debug the code."},
+      {"college": "Mission College", "code": "GDS 89", "kind": "outcome", "read": "kb/course_outcomes/mission/read_42186782928_p1of2.json", "says": "Perform advanced debugging of JavaScript.", "printed_code": "GDS 089"},
+      {"college": "San Diego College of Continuing Education", "code": "COMP 690", "kind": "objective", "read": "kb/course_outcomes/sdccd/read_45018663453_p1of1.json", "says": "Properly debug and gracefully handle errors within a web page."},
+      {"college": "Santa Barbara City College", "code": "CS 115", "kind": "objective", "read": "kb/course_outcomes/sbcc/read_48525689418_p2of2.json", "says": "Analyze the correctness and debug programs written in JavaScript."},
+      {"college": "West Los Angeles College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Create JavaScript programs and use tools of web browser to debug the code."}
+     ]},
+    {"says": "Classify and utilize the standard JavaScript objects.", "score": 90, "skills": ["JavaScript"], "why": "Covers arrays and the Date, Math and browser objects; the other standard objects are not named.",
+     "asked_by": [
+      {"college": "Santa Barbara City College", "code": "CS 115", "kind": "outcome", "read": "kb/course_outcomes/sbcc/read_48525689418_p2of2.json", "says": "Classify and utilize the standard JavaScript objects."},
+      {"college": "East Los Angeles College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p8of9.json", "says": "Analyze a problem and create a solution using JavaScript programming code that includes use of object, control structures, and functions."},
+      {"college": "Gavilan College", "code": "CSIS 84", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p4of4.json", "says": "Define and use simple user-defined objects. Define and use functions. Create prompts and alerts."},
+      {"college": "Los Angeles Mission College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Use arrays, web storage, and JavaScript libraries. Create object-oriented JavaScript applications, that handle exceptions, and use regular expressions."},
+      {"college": "Moreno Valley College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Write effective scripts using JavaScript core objects, properties, and methods, including the Array, Math, String, and Date objects."},
+      {"college": "Norco College", "code": "CSC 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Write effective scripts using JavaScript core objects, properties, and methods, including the Array, Math, String, and Date objects."},
+      {"college": "Riverside City College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Write effective scripts using JavaScript core objects, properties, and methods, including the Array, Math, String, and Date objects."}
+     ]},
+    {"says": "Write scripts that effectively validate forms.", "score": 100, "skills": ["JavaScript"], "why": "Covers input validation and reading form values, objectives of the exam.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Write scripts that effectively validate forms."},
+      {"college": "Cerritos College", "code": "CIS 164", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Validate Web form input"},
+      {"college": "Cuyamaca College", "code": "CIS 215", "kind": "objective", "read": "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json", "says": "Use functions and events to respond to and validate user input."},
+      {"college": "Gavilan College", "code": "CSIS 84", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p4of4.json", "says": "Write JavaScript programs to validate input data. Write JavaScript programs to check the form for correctness."},
+      {"college": "Las Positas College", "code": "CIS 59C", "kind": "outcome", "read": "kb/course_outcomes/laspositas/read_43816095571_p1of3.json", "says": "Explain interactive elements, the document object model, event handlers, forms validation, and the creation of text and image rollovers, while emphasizing well-structured programming techniques and functional JavaScript commands for effective web page management."},
+      {"college": "Norco College", "code": "CSC 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Write scripts that effectively validate forms."},
+      {"college": "Riverside City College", "code": "CIS 14A", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Write scripts that effectively validate forms."}
+     ]},
+    {"says": "Create JavaScript applications that use cookies to track and save Web preferences.", "score": 0, "skills": [], "why": "Cookies and saved preferences are not among the exam's objectives.",
+     "asked_by": [
+      {"college": "Los Angeles City College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Create JavaScript applications that use cookies to track and save Web preferences."},
+      {"college": "College of the Canyons", "code": "CMPSCI 190", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Explain how to use cookies, animated graphics and event handling using JavaScript.", "printed_code": "CMPSCI-190"},
+      {"college": "East Los Angeles College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p8of9.json", "says": "Create and use an array. Use web storage."},
+      {"college": "Gavilan College", "code": "CSIS 84", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p4of4.json", "says": "Create, use, and delete cookies. Write code to use multiple cookies. Write code to create referrer pages."},
+      {"college": "Los Angeles Mission College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Use arrays, web storage, and JavaScript libraries. Create object-oriented JavaScript applications, that handle exceptions, and use regular expressions."},
+      {"college": "West Los Angeles College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "4 - Successful students will be able create code with conditional expressions, selection structures, iteration structures; evaluate different data types such as numbers, strings, dates and times; create and use an array, use web storage, regular expressions, expression patterns; identify closures, callbacks and how to use them; list JSON structure and use JSON in JavaScript."}
+     ]},
+    {"says": "Use JSON (JavaScript Object Notation) to transmit and store data.", "score": 0, "skills": [], "why": "JSON is not among the exam's objectives.",
+     "asked_by": [
+      {"college": "Los Angeles Mission College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Use JSON (JavaScript Object Notation) to transmit and store data."},
+      {"college": "East Los Angeles College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p8of9.json", "says": "Identify JavaScript Object Notation (JSON) structure. Use JSON structures in JavaScript code."},
+      {"college": "Los Angeles City College", "code": "CS 112", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "List JSON structure and use JSON in JavaScript"},
+      {"college": "San Diego College of Continuing Education", "code": "COMP 690", "kind": "objective", "read": "kb/course_outcomes/sdccd/read_45018663453_p1of1.json", "says": "Consume and display the content contained within a JSON file directly within a web page."},
+      {"college": "West Los Angeles College", "code": "CS 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "4 - Successful students will be able create code with conditional expressions, selection structures, iteration structures; evaluate different data types such as numbers, strings, dates and times; create and use an array, use web storage, regular expressions, expression patterns; identify closures, callbacks and how to use them; list JSON structure and use JSON in JavaScript."}
+     ]}
+   ]},
+  {
+   "id": "ITIS M1446",
+   "title": "JavaScript",
+   "fits": "A course on JavaScript alone.",
+   "on_file": ["Fresno City College", "Victor Valley College"],
+   "rows": [
+    {"says": "Design, code, document, debug, and test a program using JavaScript.", "score": 85, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem"], "why": "Covers writing, documenting and debugging JavaScript; testing is not named.",
+     "asked_by": [
+      {"college": "Fresno City College", "code": "CIT 93", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Design, code, document, debug, and test a program using JavaScript."},
+      {"college": "Victor Valley College", "code": "CIS 205", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Develop functional and correct JavaScript programs which demonstrate understanding of algorithm and program design."}
+     ]},
+    {"says": "Demonstrate understanding of the elements of the JavaScript language.", "score": 100, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem", "JavaScript"], "why": "Covers the elements of the language: data types, operators, functions, decisions and loops.",
+     "asked_by": [
+      {"college": "Victor Valley College", "code": "CIS 205", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Demonstrate understanding of the elements of the JavaScript language."},
+      {"college": "Fresno City College", "code": "CIT 93", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Logically organize functions, utilize appropriate variables, calculations, and operators."}
+     ]},
+    {"says": "Analyze a problem and use critical thinking skills to develop an appropriate JavaScript solution.", "score": 100, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem"], "why": "Covers JavaScript code that logically solves a problem.",
+     "asked_by": [
+      {"college": "Fresno City College", "code": "CIT 93", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Analyze a problem and use critical thinking skills to develop an appropriate JavaScript solution."},
+      {"college": "Victor Valley College", "code": "CIS 205", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Develop functional and correct JavaScript programs which demonstrate understanding of algorithm and program design."}
+     ]},
+    {"says": "Use events and data generated by forms to add interactivity to web pages.", "score": 100, "skills": ["JavaScript"], "why": "Covers form events and reading form values, objectives of the exam.",
+     "asked_by": [
+      {"college": "Fresno City College", "code": "CIT 93", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Use events and data generated by forms to add interactivity to web pages."},
+      {"college": "Victor Valley College", "code": "CIS 205", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Demonstrate understanding of event driven and asynchronous programming models utilized in JavaScript."}
+     ]},
+    {"says": "Demonstrate proper documentation of JavaScript programs.", "score": 100, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem", "JavaScript"], "why": "Covers well-formed, well-documented code, which Certiport expects of a candidate.",
+     "asked_by": [
+      {"college": "Victor Valley College", "code": "CIS 205", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Demonstrate proper documentation of JavaScript programs."},
+      {"college": "Fresno City College", "code": "CIT 93", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Design, code, document, debug, and test a program using JavaScript."}
+     ]},
+    {"says": "Demonstrate understanding of the use cases and environments for which JavaScript was designed.", "score": 20, "skills": ["JavaScript"], "why": "Covers when to use a script inside a page and when to link to one; the other uses of JavaScript and where it runs are not named.",
+     "asked_by": [
+      {"college": "Victor Valley College", "code": "CIS 205", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Demonstrate understanding of the use cases and environments for which JavaScript was designed."},
+      {"college": "Fresno City College", "code": "CIT 93", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Explain the relationship between JavaScript, the internet and the World Wide Web."}
+     ]},
+    {"says": "Use modular programming techniques, control statements, and loops.", "score": 90, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem", "JavaScript"], "why": "Covers functions that can be used again, decision statements and loops; modular programming is not named.",
+     "asked_by": [
+      {"college": "Fresno City College", "code": "CIT 93", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Use modular programming techniques, control statements, and loops."}
+     ]},
+    {"says": "Demonstrate understanding of the fundamentals of JavaScript syntax, structure and data types.", "score": 100, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem", "JavaScript"], "why": "Covers syntactically correct JavaScript and its data types, objectives of the exam.",
+     "asked_by": [
+      {"college": "Victor Valley College", "code": "CIS 205", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Demonstrate understanding of the fundamentals of JavaScript syntax, structure and data types."}
+     ]},
+    {"says": "Understand correct data transfer formats such as JSON and XML in the JavaScript programming environment.", "score": 0, "skills": [], "why": "JSON and XML are not among the exam's objectives.",
+     "asked_by": [
+      {"college": "Victor Valley College", "code": "CIS 205", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Understand correct data transfer formats such as JSON and XML in the JavaScript programming environment."}
+     ]},
+    {"says": "Describe the purpose, basic design, and function of the JavaScript scripting engine.", "score": 0, "skills": [], "why": "The JavaScript engine is not among the exam's objectives.",
+     "asked_by": [
+      {"college": "Victor Valley College", "code": "CIS 205", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Describe the purpose, basic design, and function of the JavaScript scripting engine."}
+     ]}
+   ]},
+  {
+   "id": "ITIS M1084",
+   "title": "Advanced Website Development Using JavaScript and Ajax",
+   "fits": "The JavaScript course that adds jQuery and Ajax.",
+   "on_file": ["City College of San Francisco", "College of San Mateo", "El Camino College", "Glendale Community College", "Los Angeles Pierce College", "Los Angeles Southwest College", "Saddleback College", "West Los Angeles College"],
+   "rows": [
+    {"says": "Employ Ajax technologies to fetch XML, RSS, or JSON data asynchronously from the server.", "score": 0, "skills": [], "why": "Ajax and fetching data from a server are not among the exam's objectives.",
+     "asked_by": [
+      {"college": "College of San Mateo", "code": "CIS 114", "kind": "outcome", "read": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json", "says": "Employ Ajax technologies to fetch XML, RSS, or JSON data asynchronously from the server."},
+      {"college": "City College of San Francisco", "code": "CNIT 133", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p1of4.json", "says": "Code interactive web pages in HTML and CSS using JavaScript, ECMAScript, jQuery, and AJAX."},
+      {"college": "El Camino College", "code": "CIS 133", "kind": "outcome", "read": "kb/course_outcomes/grok_el_camino/read_20261210194601_p1of1.json", "says": "Students will demonstrate their ability to incorporate client side data storage and transmission techniques using cookies, hidden form fields, querystrings, eXtensible Markup language (XML), JavaScript Object Notation (JSON), and Asynchronous JavaScript and XML (AJAX)."},
+      {"college": "Los Angeles Southwest College", "code": "CIS 150", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Develop knowledge and skills to build dynamic, interactive web pages using jQuery, advanced JavaScript and AJAX."},
+      {"college": "Saddleback College", "code": "CIMW 160", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p2of2.json", "says": "Analyze web page development using AJAX mashups."}
+     ]},
+    {"says": "Develop knowledge and skill to personalize web pages using advanced JavaScript and jQuery.", "score": 40, "skills": ["JavaScript"], "why": "Covers JavaScript that changes a page; jQuery and advanced JavaScript are not named.",
+     "asked_by": [
+      {"college": "Los Angeles Southwest College", "code": "CIS 150", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Develop knowledge and skill to personalize web pages using advanced JavaScript and jQuery."},
+      {"college": "City College of San Francisco", "code": "CNIT 133", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p1of4.json", "says": "Code interactive web pages in HTML and CSS using JavaScript, ECMAScript, jQuery, and AJAX."},
+      {"college": "El Camino College", "code": "CIS 133", "kind": "outcome", "read": "kb/course_outcomes/grok_el_camino/read_20261210194601_p1of1.json", "says": "Students will demonstrate their ability to bring excitement to web pages using the fundamental components in the JavaScript programming language, including form data validation techniques, event handling using functions, timers, and control structures, repetitive programming methods, objects and object models, and the jQuery library."},
+      {"college": "Glendale Community College", "code": "CS/IS 262", "kind": "objective", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Explain and use JavaScript and JQuery;"},
+      {"college": "Saddleback College", "code": "CIMW 160", "kind": "outcome", "read": "kb/course_outcomes/saddleback/read_44892658073_p2of2.json", "says": "Demonstrated sizzle selection using the jQuery object."}
+     ]},
+    {"says": "Create dynamic web pages and validate web page forms.", "score": 100, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem", "JavaScript"], "why": "Covers input validation and code that changes the page, objectives of the exam.",
+     "asked_by": [
+      {"college": "Los Angeles Southwest College", "code": "CIS 150", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Create dynamic web pages and validate web page forms."},
+      {"college": "El Camino College", "code": "CIS 133", "kind": "outcome", "read": "kb/course_outcomes/grok_el_camino/read_20261210194601_p1of1.json", "says": "Students will demonstrate their ability to bring excitement to web pages using the fundamental components in the JavaScript programming language, including form data validation techniques, event handling using functions, timers, and control structures, repetitive programming methods, objects and object models, and the jQuery library."},
+      {"college": "Glendale Community College", "code": "CS/IS 262", "kind": "objective", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "use data validation scripts;"},
+      {"college": "Saddleback College", "code": "CIMW 160", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p2of2.json", "says": "Compose client-side scripting to handle events, JavaScript form validation and user interface special effects."}
+     ]},
+    {"says": "Develop interactive Web applications that integrate client- and server-side programming using JavaScript and a server-side language.", "score": 0, "skills": [], "why": "Programming on the server is not among the exam's objectives.",
+     "asked_by": [
+      {"college": "College of San Mateo", "code": "CIS 114", "kind": "outcome", "read": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json", "says": "Develop interactive Web applications that integrate client- and server-side programming using JavaScript and a server-side language."},
+      {"college": "El Camino College", "code": "CIS 133", "kind": "outcome", "read": "kb/course_outcomes/grok_el_camino/read_20261210194601_p1of1.json", "says": "Students will demonstrate the ability to create an e-commerce website that includes a fully functioning shopping cart and checkout/payment process, using a web development approach that incorporates planning, designing, coding, testing, and publishing to a web server."},
+      {"college": "Los Angeles Pierce College", "code": "CIS 150", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p2of9.json", "says": "Create a meaningful CRUD (Create, Retrieve, Update and Delete) website utilizing the web development latest technologies"},
+      {"college": "West Los Angeles College", "code": "CIS 150", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p3of9.json", "says": "Describe the Server-side web language."}
+     ]},
+    {"says": "Develop interactive Web applications that integrate HTML5 with JavaScript using event handlers.", "score": 100, "skills": ["JavaScript"], "why": "Covers event handlers and code that changes HTML elements, objectives of the exam.",
+     "asked_by": [
+      {"college": "College of San Mateo", "code": "CIS 114", "kind": "outcome", "read": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json", "says": "Develop interactive Web applications that integrate HTML5 with JavaScript using event handlers."},
+      {"college": "City College of San Francisco", "code": "CNIT 133", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p1of4.json", "says": "Code interactive web pages in HTML and CSS using JavaScript, ECMAScript, jQuery, and AJAX."},
+      {"college": "Los Angeles Southwest College", "code": "CIS 150", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Develop knowledge and skills to build dynamic, interactive web pages using jQuery, advanced JavaScript and AJAX."}
+     ]},
+    {"says": "Identify and debug all syntax and logic errors in a JavaScript, ECMAScript program.", "score": 100, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem"], "why": "Covers debugging JavaScript and writing it with correct syntax and logic.",
+     "asked_by": [
+      {"college": "City College of San Francisco", "code": "CNIT 133", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p1of4.json", "says": "Identify and debug all syntax and logic errors in a JavaScript, ECMAScript program."},
+      {"college": "El Camino College", "code": "CIS 133", "kind": "objective", "read": "kb/course_outcomes/grok_el_camino/read_20261210194601_p1of1.json", "says": "Assess programs using logic and syntax verification, testing and debugging techniques."},
+      {"college": "Saddleback College", "code": "CIMW 160", "kind": "outcome", "read": "kb/course_outcomes/saddleback/read_44892658073_p2of2.json", "says": "Students who complete course will be able to explain browser specific debugging tools and general fundamental debugging techniques to fix JavaScript errors."}
+     ]},
+    {"says": "Describe the notion of objects, properties, and methods of the Document Object Model (DOM).", "score": 100, "skills": ["JavaScript"], "why": "Covers the Document Object Model, its objects and their methods, objectives of the exam.",
+     "asked_by": [
+      {"college": "City College of San Francisco", "code": "CNIT 133", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p1of4.json", "says": "Describe the notion of objects, properties, and methods of the Document Object Model (DOM)."},
+      {"college": "College of San Mateo", "code": "CIS 114", "kind": "outcome", "read": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json", "says": "Explain object-based programming and the Document Object Model (DOM)."},
+      {"college": "Glendale Community College", "code": "CS/IS 262", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Describe Document Object Model (DOM) methods"}
+     ]},
+    {"says": "Students who complete the course will be able to compose basic JavaScript programs including data types, control structures, functions, operators, and events.", "score": 100, "skills": ["Recognize, write, and debug JavaScript code that will logically solve a problem", "JavaScript"], "why": "Covers data types, decisions, loops, functions, operators and events, objectives of the exam.",
+     "asked_by": [
+      {"college": "Saddleback College", "code": "CIMW 160", "kind": "outcome", "read": "kb/course_outcomes/saddleback/read_44892658073_p2of2.json", "says": "Students who complete the course will be able to compose basic JavaScript programs including data types, control structures, functions, operators, and events."},
+      {"college": "El Camino College", "code": "CIS 133", "kind": "outcome", "read": "kb/course_outcomes/grok_el_camino/read_20261210194601_p1of1.json", "says": "Students will demonstrate their ability to bring excitement to web pages using the fundamental components in the JavaScript programming language, including form data validation techniques, event handling using functions, timers, and control structures, repetitive programming methods, objects and object models, and the jQuery library."},
+      {"college": "Glendale Community College", "code": "CS/IS 262", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Describe string, date, and numeric data and their functions;"}
+     ]},
+    {"says": "Identify different ways of using JavaScript, ECMAScript, jQuery and AJAX in response to differences of browsers and platforms.", "score": 0, "skills": [], "why": "The differences among browsers and platforms are not among the exam's objectives.",
+     "asked_by": [
+      {"college": "City College of San Francisco", "code": "CNIT 133", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p1of4.json", "says": "Identify different ways of using JavaScript, ECMAScript, jQuery and AJAX in response to differences of browsers and platforms."},
+      {"college": "Los Angeles Southwest College", "code": "CIS 150", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Develop and apply measures to prevent browser-compatibility problems."}
+     ]},
+    {"says": "Explain JavaScript design patterns and illustrate how they are used to create various applications.", "score": 0, "skills": [], "why": "Design patterns are not among the exam's objectives.",
+     "asked_by": [
+      {"college": "College of San Mateo", "code": "CIS 114", "kind": "outcome", "read": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json", "says": "Explain JavaScript design patterns and illustrate how they are used to create various applications."}
+     ]}
+   ]}
+ ]
+}

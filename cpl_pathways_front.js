@@ -28,7 +28,7 @@
   var PARTNERS = [
     ["Adult schools and ROPs", [["Your school\u2019s classes", { college: "", site: "*" }], ["Certifications with no CPL yet", { college: "", lens: "creds", f: "no-credit" }]]],
     ["Workforce boards and EDD", [["Training by region", ADULT_ED], ["All credentials", { college: "", lens: "creds" }]]],
-    ["Unions and apprenticeships", [["Apprenticeship programs", { college: "", words: "apprenticeship" }], ["Credentials to request", CATALOG]]],
+    ["Unions and apprenticeships", [["Cal-JAC firefighters", { college: "", partner: "cal-jac" }], ["Apprenticeship programs", { college: "", words: "apprenticeship" }], ["Credentials to request", CATALOG]]],
     ["Employers and associations", [["Programs by career", { college: "", list: true }], ["Credential Catalog", CATALOG]]]
   ];
   var IN = "#tab-cpl-pathways .cplpf-front", BAND = "#tab-cpl-pathways .cplpf-band";

@@ -19,6 +19,8 @@
  *     under the pointer and at keyboard focus (Sam, 2026-12-27: "take off the underlines on the links and just rely on
  *     the blue to indicate clickable"). A chosen tab, sort or theme and an open menu keep their line: there it marks a
  *     state. A page whose markup carries cpl-band has the same rule in its own styles.
+ *   - A piece's row of figures stands open, as on COBI's opening page: no box, border or shadow, two even columns on a
+ *     phone. A figure that opens something still answers anywhere on it. Paper keeps the boxes.
  *
  * Tests: tests/library_piece_header.test.js, tests/public_band.test.js, tests/public_links_rest_plain.test.js.
  */
@@ -35,6 +37,7 @@
   var PIECE_HEAD = '.hero, main > header.top';
   // A clickable word at rest: not under the pointer, not at keyboard focus, and not marking a state. :not(#_) outranks a rule a page keys to an id.
   var SORTED = ':is([aria-sort="ascending"],[aria-sort="descending"])';
+  var FIGS = ':root[data-piece-links] [role="list"]:has(> :is(.fact,.fig))', FIG = ':root[data-piece-links] [role="list"] > ';
   var PLAIN = ':root[data-piece-links]:not(#_) :is(a,button,summary):not(:hover,:focus-visible,[aria-pressed="true"],[aria-selected="true"],[aria-current],' +
     '.cplh-word[aria-expanded="true"],' + SORTED + ' *)';
 
@@ -65,7 +68,14 @@
     // The program map page draws the line under a word as its bottom border. At rest that border is clear, so nothing moves; it returns under the
     // pointer and at keyboard focus, and the word whose panel is open keeps it, bold.
     ':root[data-piece-links] :is(.chips > .chip:not(.cplchip,.dim,[aria-expanded="true"]),#barClose){color:var(--link,var(--cobalt));border-bottom-color:transparent}' +
-    ':root[data-piece-links] :is(.chips > .chip:not(.cplchip,.dim),#barClose):is(:hover,:focus-visible){border-bottom-color:currentcolor}}';
+    ':root[data-piece-links] :is(.chips > .chip:not(.cplchip,.dim),#barClose):is(:hover,:focus-visible){border-bottom-color:currentcolor}' +
+    // Open figures. A .fact holds its number and its name in one line; a .fig holds the number alone, so its name below it takes the label's look and line.
+    FIGS + '{gap:26px 34px;align-items:start}' +
+    FIG + ':is(.fact,.fig){gap:5px;padding:0;background:none;border:0;border-radius:0;box-shadow:none}' +
+    FIG + '.fig > b{font-size:clamp(1.9rem,2.6vw,2.6rem);line-height:1;font-variant-numeric:lining-nums}' +
+    FIG + '.fig > span{color:var(--ink);font-weight:600;line-height:1.3}' +
+    FIG + '.fig:has(a:is(:hover,:focus-visible)) > span{text-decoration:underline;text-underline-offset:3px}}' +
+    '@media screen and (max-width:560px){' + FIGS + '{gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}}';
 
   function isTeam() {
     try { return !!window.localStorage.getItem(TEAM_KEY); } catch (e) { return false; }

@@ -906,7 +906,14 @@
      r-microcopy-minimal-labels-sam-2026-12-29). `on` is the scope the face keeps. */
   function figureCell(attrs, kids, on, how) {
     var said = [on, how].filter(Boolean).join(" ");
-    return el("div", Object.assign({ cls: "eta-cell", title: how ? said : null }, attrs || {}), kids.concat([on ? el("p", { cls: "eta-note", text: on }) : null, how ? el("p", { cls: "eta-vh", text: how }) : null]));
+    return el(attrs && attrs.href ? "a" : "div", Object.assign({ cls: "eta-cell", title: how ? said : null }, attrs || {}), kids.concat([on ? el("p", { cls: "eta-note s", text: on }) : null, how ? el("p", { cls: "eta-vh", text: how }) : null]));
+  }
+  /* The figure itself, in the open style every COBI view shares (cpl-figs in commons_look.js): "118 of 118" stands as a large 118, a date or
+     words stand smaller, and a list of counts ([[2, "strong"], ...]) stands as a row of them. */
+  function figureValue(v) {
+    if (typeof v !== "string") return el("p", { cls: "eta-v cpl-figs" }, v.reduce(function (a, x, i) { return a.concat(i ? [" "] : [], [el("span", null, [el("b", { text: fmt(x[0]) }), " ", el("span", { text: x[1] })])]); }, []));
+    var m = /^(\S+)( of .+)$/.exec(v);
+    return el("p", { cls: "eta-v cpl-fig-n" + (/[a-z]{3}/i.test(v) && !m && v !== "TBA" ? " cpl-fig-date" : "") }, m ? [m[1], el("small", { text: m[2] })] : [v]);
   }
   /* ── the full clock ── */
   function full(B, S, M, redraw) {
@@ -921,8 +928,8 @@
     sec.appendChild(el("p", { cls: "eta-callout" }, [el("strong", { text: "Projections, not partner commitments. " }), S.phase === "1"
       ? "The Phase 1 date is the latest of programs and requirements, course SLOs, and course objectives." + outSentence(B)
       : "No partner or college feed has a start date yet, so this phase is not dated."]));
-    var grid = el("div", { cls: "eta-grid" });
-    function cell(h, v, d, key) { grid.appendChild(figureCell({ "data-cell": key }, [el("h4", { text: h }), el("p", { cls: "eta-v", text: v })], "", d)); }
+    var grid = el("div", { cls: "eta-grid cpl-figs cpl-figs-grid" });
+    function cell(h, v, d, key) { grid.appendChild(figureCell({ "data-cell": key }, [figureValue(v), el("h4", { cls: "cpl-fig-l", text: h })], "", d)); }
     if (S.phase === "1") {
       var other = freshState(); other.mode = S.mode === "soonest" ? "latest" : "soonest"; other.on = S.on; other.factors = S.factors; other.start = S.start; other.twoReads = S.twoReads;
       var Q = phase1(B, other, null), soon = S.mode === "soonest" ? P : Q, late = S.mode === "soonest" ? Q : P;
@@ -960,15 +967,16 @@
     var ov = (((M && M.overall) || {}).statewide || {}).mean, integ = {};
     ((ST.integ && ST.integ.integrations) || []).forEach(function (x) { integ[x.status] = (integ[x.status] || 0) + 1; });
     var tiles = [
-      [fmt(st.harvested) + " of " + fmt(st.colleges), "Colleges collected", "", "Program records are on file."],
+      [fmt(st.harvested) + " of " + fmt(st.colleges), "Colleges collected", "", "Program records are on file.", st.harvested ? "#collect/collected" : null],
       [fmt(st.passing) + " of " + fmt(st.programs), "Program requirements passing", "Active, Teachout and Approved programs", "The dates use programs active in COCI only (" + fmt(B.complete) + " of " + fmt(B.active) + ")."],
-      [typeof ov === "number" ? (Math.round(ov * 1000) / 10) + "%" : "TBA", "Overall completeness", "", "Average of catalog source, program requirements and learning outcomes."],
+      [typeof ov === "number" ? (Math.round(ov * 1000) / 10) + "%" : "TBA", "Overall completeness", "", "Average of catalog source, program requirements and learning outcomes.", typeof ov === "number" ? "#collect/overall" : null],
       [fmt(B.slo.have) + " of " + fmt(B.slo.universe), "Course student learning outcomes (SLOs)", "Courses on programs active in COCI", "As of " + liveDay(B) + "."],
-      [fmt(conf.strong || 0) + " strong, " + fmt(conf.partial || 0) + " partial, " + fmt(conf.limited || 0) + " limited", "Confidence", "", ((M && M.rule) || {}).confidence_card || ""],
-      [fmt(fr.fresh) + " fresh, " + fmt(fr.recent) + " recent, " + fmt(fr.stale) + " stale", "Collection freshness", "", "Fresh within " + rule.fresh + " days, recent within " + rule.recent + ", stale after."],
-      [["live", "in progress", "proposed", "not started"].map(function (k) { return fmt(integ[k] || 0) + " " + k; }).join(", "), "Integrations", "", ""]];
-    var g = el("div", { cls: "eta-tiles" });
-    tiles.forEach(function (t) { g.appendChild(figureCell(null, [el("p", { cls: "eta-v", text: t[0] }), el("h5", { text: t[1] })], t[2], t[3])); });
+      [["strong", "partial", "limited"].map(function (k) { return [conf[k] || 0, k]; }), "Confidence", "", ((M && M.rule) || {}).confidence_card || ""],
+      [["fresh", "recent", "stale"].map(function (k) { return [fr[k], k]; }), "Collection freshness", "", "Fresh within " + rule.fresh + " days, recent within " + rule.recent + ", stale after."],
+      [["live", "in progress", "proposed", "not started"].map(function (k) { return [integ[k] || 0, k]; }), "Integrations", "", ""]];
+    /* A figure College Data Collection opens as a list of colleges is the link to that list; the rest are sums over many and stay plain. */
+    var g = el("div", { cls: "eta-tiles cpl-figs cpl-figs-grid" });
+    tiles.forEach(function (t) { g.appendChild(figureCell(t[4] ? { href: t[4] } : null, [figureValue(t[0]), el("h5", { cls: "cpl-fig-l", text: t[1] })], t[2], t[3])); });
     var cost = st.cost_usd && st.passed_at_read ? "Read cost: " + usd(st.cost_usd / st.passed_at_read) + " a passing program (" + usd(st.cost_usd) + " over " + fmt(st.passed_at_read) + " programs at " + fmt(st.cost_receipts) + " colleges)." : "";
     return el("section", { cls: "eta-sub", "aria-labelledby": "eta-prog-h" }, [el("h4", { id: "eta-prog-h", text: "Progress so far" }), g,
       cost ? el("p", { cls: "eta-note", text: cost }) : null]);
@@ -1216,15 +1224,18 @@
     ".eta-p { margin:0; color:var(--cmn-ink); max-width:var(--cpl-measure,none); }",
     ".eta-phases { display:flex; flex-wrap:wrap; gap:6px 14px; }",
     ".eta-callout { margin:0; padding:8px 12px; border-left:3px solid var(--cmn-accent); background:var(--cmn-page); color:var(--cmn-ink); max-width:var(--cpl-measure,none); }",
-    ".eta-grid, .eta-tiles, .eta-strip { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; }",
-    ".eta-cell { position:relative; display:grid; gap:2px; align-content:start; padding:8px 10px; border:1px solid var(--cmn-line-soft); border-radius:8px; }",
-    ".eta-cell h4, .eta-cell h5 { font-size:.86rem; }",
-    ".eta-cell p { margin:0; }",
-    ".eta-v { font-family:var(--cmn-serif); font-size:1.15rem; color:var(--cmn-title); }",
+    ".eta-strip { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; }",
+    ".eta-grid.cpl-figs, .eta-tiles.cpl-figs { margin:8px 0 4px; }",
+    ".eta-cell { position:relative; }",
+    ".eta-strip h4 { font-size:.86rem; }",
+    ".eta-cell :is(p, h4, h5) { margin:0; }",
+    ".eta-v.cpl-figs { display:flex; gap:10px 18px; }",
+    ".eta-v.cpl-figs > * { padding-bottom:0; }",
+    ".eta-cell:has(> .cpl-figs > :nth-child(4)) { grid-column:1 / -1; max-width:none; }",
     ".eta-sub { display:grid; gap:8px; }",
     ".eta-lever { display:grid; gap:2px; padding-top:6px; border-top:1px dashed var(--cmn-line-soft); }",
     ".eta-links { margin:0; padding-left:20px; }",
-    "@media (max-width:560px) { .eta-band, .eta-full { padding:10px; } .eta-grid, .eta-tiles, .eta-strip { grid-template-columns:1fr; } }",
+    "@media (max-width:560px) { .eta-band, .eta-full { padding:10px; } .eta-strip { grid-template-columns:1fr; } .eta-cell:has(> .cpl-figs) { grid-column:1 / -1; } }",
     "@media (prefers-reduced-motion: reduce) { .eta * { transition:none !important; scroll-behavior:auto !important; } }"
   ].join("\n");
   function ensureCss() {

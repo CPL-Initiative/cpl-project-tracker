@@ -7,7 +7,9 @@
 //   (4) First Light's roles map onto the palette in light mode only (dark keeps First Light's roles, whose values the
 //       palette already is, so a remap there would be a cycle);
 //   (5) each tab paints an opaque page (it covers the painting) and sets its headings in the Commons serif;
-//   (6) installing twice adds one style.
+//   (6) installing twice adds one style;
+//   (7) the open figures every COBI view shares (December 31, 2026): no box at rest, tokens only, a bar and aria-pressed for
+//       the one in use, the label underlined on hover and focus, and two even columns on a phone.
 // Run from repo root: `npm test` (or `node tests/commons_look.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -39,6 +41,13 @@ check("(5) glass reads as a plain surface", /\.glass \{ background:var\(--cmn-su
 check("(5) no raw hex outside the palette", !/#[0-9a-fA-F]{3,8}\b/.test(css.split(L.LIGHT).join("").replace(/#tab-[a-z0-9-]+/g, "")));
 L.install(); L.install();
 check("(6) installing twice adds one style", dom.window.document.querySelectorAll("#cmn-look").length === 1);
+const figs = L.FIGS, rest = /\.cpl-figs > \* \{ ([^}]*) \}/.exec(figs)[1];
+check("(7) ⭐ a figure at rest draws no box: no border, background or shadow", /border:0;/.test(rest) && /border-bottom:3px solid transparent/.test(rest) && /background:none/.test(rest) && /box-shadow:none/.test(rest), rest);
+check("(7) the one style is added once, with tokens and no raw hex", dom.window.document.querySelectorAll("#cpl-figs-css").length === 1 && dom.window.document.getElementById("cpl-figs-css").textContent === figs && !/#[0-9a-fA-F]{3,8}\b/.test(figs.replace(/#tab-[a-z0-9-]+/g, "")));
+check("(7) ⭐ the figure in use keeps a bar under it, keyed on aria-pressed", /\.cpl-figs > \[aria-pressed="true"\] \{ border-bottom-color:var\(--fig-act\); \}/.test(figs));
+check("(7) a figure that acts takes the link color, and its label an underline on hover and focus", /\.cpl-figs > :is\(a, button\) > :is\(b, \.n, \.cpl-fig-n\) \{ color:var\(--fig-act\); \}/.test(figs)
+  && /\.cpl-figs > :is\(a, button\):is\(:hover, :focus-visible\) > :is\(\.l, \.cpl-fig-l, b \+ span\) \{ text-decoration:underline;/.test(figs));
+check("(7) two even columns on a phone", /@media \(max-width: 560px\) \{ \.cpl-figs \{ display:grid; grid-template-columns:minmax\(0, 1fr\) minmax\(0, 1fr\);/.test(figs));
 
 let pass = 0;
 results.forEach(([n, ok, why]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok || !why ? "" : "\n     " + why)); if (ok) pass++; });

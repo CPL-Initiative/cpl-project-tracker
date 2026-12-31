@@ -186,7 +186,6 @@
     {"says": "Students demonstrate proper techniques for writing policies and procedures.", "score": 15, "skills": ["6. General Office Policies and Procedures"], "why": "Covers following office policies and procedures; writing them is left out.",
      "asked_by": [
       {"college": "Cerritos College", "code": "MA 67", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Students demonstrate proper techniques for writing policies and procedures."},
-      {"college": "Clovis Community College", "code": "HCA 103", "kind": "objective", "read": "kb/course_outcomes/clovis/read_49963280626_p1of2.json", "says": "Understanding supervision and human resource management."},
       {"college": "Palomar College", "code": "BUS 88", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p1of4.json", "says": "Identify and apply human resource management techniques to the medical office including management styles; components of the employee selection process; development and maintenance of office procedure manuals; maintenance of employee records; employee discipline and termination; and, labor laws and legal issues related to human resources;"}
      ]},
     {"says": "Students to prepare a resume and cover sheet.", "score": 0, "skills": [], "why": "Resumes are not among the tasks NHA lists.",
@@ -276,8 +275,7 @@
      ]},
     {"says": "The student will demonstrate the principles of customer service in scenario-based problem-solving", "score": 45, "skills": ["Greet patients upon arrival", "Apply telephone etiquette"], "why": "Covers greeting patients and telephone etiquette; solving a customer's problem is not named.",
      "asked_by": [
-      {"college": "Coalinga College", "code": "HS 82", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "The student will demonstrate the principles of customer service in scenario-based problem-solving", "printed_code": "HS 082"},
-      {"college": "Mt. San Jacinto College", "code": "MA 772", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "The student will communicate effectively and respectfully in culturally diverse healthcare environments, demonstrating inclusivity and professionalism."}
+      {"college": "Coalinga College", "code": "HS 82", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "The student will demonstrate the principles of customer service in scenario-based problem-solving", "printed_code": "HS 082"}
      ]}
    ]}
  ]

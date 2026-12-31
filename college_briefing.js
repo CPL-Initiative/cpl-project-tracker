@@ -701,13 +701,13 @@
       ".cb-note{font-size:.78rem;color:var(--text-muted);margin-top:18px;line-height:1.5;}",
       // ── Rework 2026-08-11: steps first, then data, advice last ──
       ".cb-h{margin:26px 0 10px;font-size:1.02rem;color:var(--text-strong);}",
-      ".cb-stand{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;}",
-      ".cb-box{border:1px solid var(--border);border-radius:9px;padding:14px 15px;background:var(--surface);display:flex;flex-direction:column;gap:7px;}",
-      ".cb-box.lead{border-color:var(--mustard-fill,#E3B341);border-width:1.5px;}",
-      ".cb-big{font-size:1.45rem;font-weight:700;color:var(--text-strong);line-height:1.1;}",
-      ".cb-of{font-size:.83rem;color:var(--text-muted);}",
+      // Open figures (cpl-figs, the look every COBI view shares, commons_look.js), each above its bar and its own
+      // paragraph, so on a phone they stand one under another.
+      ".cb-stand{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:26px 30px;padding-top:16px;}",
+      ".cb-box{display:flex;flex-direction:column;gap:7px;min-width:0;}",
+      ".cb-box .cpl-figs{display:block;margin:0;}",
       ".cb-lab{font-size:.82rem;color:var(--text-body);line-height:1.45;}",
-      ".cb-box .cb-bar{height:6px;border-radius:3px;background:var(--surface-muted,#ECE9E2);overflow:hidden;padding:0;border:0;min-width:0;}",
+      ".cb-box .cb-bar{height:6px;margin:0 0 4px;border-radius:3px;background:var(--border);overflow:hidden;padding:0;border:0;min-width:0;}",
       ".cb-box .cb-bar i{display:block;height:100%;background:var(--mustard-fill,#E3B341);border-radius:3px;}",
       ".cb-floor{margin-top:0;margin-bottom:12px;border-left:3px solid var(--crimson,#920000);padding-left:10px;}",
       ".cb-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px;}",
@@ -942,11 +942,7 @@
       ".cb-assist-d .cplchat:not(.cplchat-full)>.cplchat-dockbar{position:absolute;top:0;right:0;margin:0;}",
 
       /* ── The roll-up (district / statewide) ─────────────────────────────── */
-      ".cb-roll{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px;}",
-      ".cb-roll-c{flex:1 1 170px;padding:11px 14px;border:1px solid var(--border,#d8dde6);"
-        + "border-radius:10px;background:var(--surface-opaque,#fff);}",
-      ".cb-roll-n{font-size:1.3rem;font-weight:650;color:var(--text-strong);letter-spacing:-.01em;}",
-      ".cb-roll-l{font-size:.76rem;color:var(--text-muted);margin-top:2px;line-height:1.35;}",
+      ".cb-roll.cpl-figs{margin:16px 0 18px;}",
 
       /* ── Print: the briefing ────────────────────────────────────────────
          The Report button expands every section and prints. Everything outside
@@ -2691,10 +2687,11 @@
              updated: row.last_updated_on || null };
   }
 
-  function standBox(big, of, lab, frac, cls) {
-    var w = (frac == null) ? null : Math.max(0, Math.min(1, frac));
-    return '<div class="cb-box' + (cls ? " " + cls : "") + '">'
-      + '<div><span class="cb-big">' + esc(big) + '</span> <span class="cb-of">' + esc(of) + '</span></div>'
+  // goto: the section of this page that holds what the figure counts, when there is one; the figure opens it.
+  function standBox(big, of, lab, frac, goto) {
+    var w = (frac == null) ? null : Math.max(0, Math.min(1, frac)), tag = goto ? "button" : "div";
+    return '<div class="cb-box"><div class="cpl-figs"><' + tag + (goto ? ' type="button" data-goto="' + esc(goto) + '"' : "") + ">"
+      + '<span class="n">' + esc(big) + '</span> <span class="l">' + esc(of) + "</span></" + tag + "></div>"
       + (w == null ? "" : '<div class="cb-bar"><i style="width:' + (w * 100).toFixed(1) + '%"></i></div>')
       + '<div class="cb-lab">' + lab + '</div></div>';
   }
@@ -2707,36 +2704,38 @@
    * ⚠ A NULL FIGURE ON A PUBLISHED ROW IS WITHHELD, NEVER ZERO (2026-09-30).
    * The summary now suppresses each figure on the students behind it, so a
    * college above the 10-student floor can still carry a withheld transcribed
-   * or applied figure. It renders as withheld, with the reason. */
-  function standSection(st, summary) {
+   * or applied figure. It renders as withheld, with the reason.
+   *
+   * brokenOut: the page also draws the section that breaks out the waiting units, so that figure opens it. */
+  function standSection(st, summary, brokenOut) {
     if (summary && summary.suppressed) {
       return { summary: "Withheld", body: '<div class="cb-note">This college has fewer than 10 CPL students, so its figures are withheld. '
         + 'Activity exists — the numbers are not published at that size, to protect student privacy.</div>' };
     }
     if (!st || (st.eligible == null && st.articulatedWaiting == null && st.applied == null
         && st.transcribed == null && st.students == null)) return null;
-    function box(v, of, lab, frac, cls) {
-      if (v == null) return standBox("<10", "students behind this figure", lab + " " + esc(WITHHELD_NOTE), null, cls);
-      return standBox(fmt(v), of, lab, frac, cls);
+    function box(v, of, lab, frac, goto) {
+      if (v == null) return standBox("<10", "students behind this figure", lab + " " + esc(WITHHELD_NOTE), null);
+      return standBox(fmt(v), of, lab, frac, goto);
     }
     var hasElig = st.eligible != null && st.eligible > 0;
     var pctApplied = hasElig && st.applied != null ? (st.applied / st.eligible) : null;
     var body = '<div class="cb-stand">';
     body += box(st.articulatedWaiting, st.eligible != null ? "of " + fmt(st.eligible) + " units" : "units",
       "<b>Already articulated, waiting on a decision.</b> The agreement exists and the credit is mapped — only the award is missing. This is the cheapest credit you will ever give a student.",
-      hasElig && st.articulatedWaiting != null ? st.articulatedWaiting / st.eligible : null, "lead");
+      hasElig && st.articulatedWaiting != null ? st.articulatedWaiting / st.eligible : null, brokenOut ? "waiting" : "");
     body += box(st.applied, "units applied",
       "Credit you have put on a student record — the measure the funding formula rewards.",
-      pctApplied, "");
+      pctApplied);
     body += box(st.transcribed, "units marked transcribed",
       "Marked as transcribed <b>in MAP</b> — your record-keeping step, not the posting itself. You forward the "
       + "student's CPL plan to Admissions &amp; Records, who enter the credit in your own student system; there is "
       + "no automatic link between MAP and that system. <b>Never compare this across colleges</b> — some batch-upload "
       + "credit that was already posted (AP/IB/CLEP), so it reflects record-keeping practice as much as outcomes.",
-      hasElig && st.transcribed != null ? st.transcribed / st.eligible : null, "");
+      hasElig && st.transcribed != null ? st.transcribed / st.eligible : null);
     body += box(st.students, "CPL students",
       "Students at this college with prior learning in MAP. Their credit is what every number here is made of.",
-      null, "");
+      null);
     body += "</div>";
     var head = (st.articulatedWaiting != null ? fmt(st.articulatedWaiting) + " units waiting" : "Units waiting: <10 students")
       + " · " + fmt(st.students) + " CPL students";
@@ -2789,8 +2788,8 @@
     var shownWaiting = 0, shownStudents = 0, withheld = 0, absent = 0, counted = 0;
     var rows = group.slice().sort().map(function (n) {
       var s = byName[n];
-      if (!s) { absent++; return { n: n, waiting: "—", stu: "—" }; }
-      if (s.suppressed) { withheld++; return { n: n, waiting: "withheld", stu: "&lt;10" }; }
+      if (!s) { absent++; return { n: n, waiting: "—", stu: "—", k: "" }; }
+      if (s.suppressed) { withheld++; return { n: n, waiting: "withheld", stu: "&lt;10", k: "" }; }
       counted++;
       // A college above the floor can still withhold its waiting figure (fewer
       // than 10 students behind it, 2026-09-30): it adds nothing to the total
@@ -2798,26 +2797,31 @@
       var w = numN(s.articulated_waiting);
       shownWaiting += w || 0;
       shownStudents += num(s.students) || 0;
-      return { n: n, waiting: w == null ? "&lt;10 students" : fmt(w), stu: fmt(num(s.students)) };
+      return { n: n, waiting: w == null ? "&lt;10 students" : fmt(w), stu: fmt(num(s.students)),
+               k: "c" + (w > 0 ? "w" : "") + (num(s.students) > 0 ? "s" : "") };
     });
+    /* An open figure (cpl-figs, commons_look.js). Where the colleges behind a total are some of the list, never all or
+       none, the figure is a button that lists just those; pressed again, it lets go. */
+    function total(k, big, lab) {
+      var n = rows.filter(function (r) { return r.k.indexOf(k) >= 0; }).length, tag = n && n < rows.length ? "button" : "div";
+      return "<" + tag + ' class="cb-roll-c"' + (tag === "button" ? ' type="button" aria-pressed="false" data-k="' + k + '"' : "") + ">"
+        + '<span class="n cb-roll-n">' + big + '</span> <span class="l cb-roll-l">' + lab + "</span></" + tag + ">";
+    }
 
     var title = state.scope === "district" ? state.district
               : state.scope === "swp" ? swpName(state.swpRegion)
               : "All colleges";
     var h = '<h3 class="cb-h">' + esc(title) + " — " + group.length
       + (group.length === 1 ? " college" : " colleges") + "</h3>";
-    h += '<div class="cb-roll">'
-      + '<div class="cb-roll-c"><div class="cb-roll-n">' + fmt(shownWaiting) + "</div>"
-      + '<div class="cb-roll-l">units already articulated and waiting</div></div>'
-      + '<div class="cb-roll-c"><div class="cb-roll-n">' + fmt(shownStudents) + "</div>"
-      + '<div class="cb-roll-l">CPL students</div></div>'
-      + '<div class="cb-roll-c"><div class="cb-roll-n">' + counted + " of " + group.length + "</div>"
-      + '<div class="cb-roll-l">colleges in these totals</div></div>'
+    h += '<div class="cb-roll cpl-figs">'
+      + total("w", fmt(shownWaiting), "units already articulated and waiting")
+      + total("s", fmt(shownStudents), "CPL students")
+      + total("c", counted + " of " + group.length, "colleges in these totals")
       + "</div>";
     h += '<table class="cb-dist"><colgroup><col style="width:52%"><col style="width:24%"><col style="width:24%"></colgroup>'
       + "<thead><tr><th>College</th><th>Articulated, waiting</th><th>CPL students</th></tr></thead><tbody>"
       + rows.map(function (r) {
-          return '<tr><td><button type="button" class="cb-pick" data-college="' + esc(r.n) + '">'
+          return '<tr data-k="' + r.k + '"><td><button type="button" class="cb-pick" data-college="' + esc(r.n) + '">'
             + esc(r.n) + "</button></td>"
             + '<td class="n">' + r.waiting + '</td><td class="n">' + r.stu + "</td></tr>";
         }).join("")
@@ -3385,20 +3389,20 @@
         tierBody);
     }
 
-    var stand = standSection(st, summary);
+    var wb = waitingBreakdown(state.detail, summary);
+    var stand = standSection(st, summary, !!wb);
     if (stand) h += sec("stand", "Where you stand", stand.summary, stand.body);
 
     // ── What the waiting credit is ────────────────────────────────────────
     // Explains the lead figure directly above it. Placed here, not lower down,
     // because "63,991 units already articulated" invites a coordinator to
     // imagine 300 judgment calls when it is very nearly one repeated decision.
-    var wb = waitingBreakdown(state.detail, summary);
     var waitBody = "", waitSum = "";
     if (wb && !wb.suppressed && !wb.empty && !wb.unmeasured) {
       waitSum = fmt(Math.round(wb.total)) + " units"
         + (wb.militaryShare >= 1 ? " · all basic military service" : "");
       waitBody += '<div class="cb-note" style="margin-top:0">These add up to the <b>' + fmt(Math.round(wb.total))
-        + " units</b> in the first box above — same credit, broken out by what it would count toward.</div>";
+        + " units</b> in the first figure above — same credit, broken out by what it would count toward.</div>";
       waitBody += '<div class="cb-wait">';
       wb.groups.forEach(function (g) {
         var p = safePct(g.share, 1);
@@ -4171,6 +4175,27 @@
     wireOpps(root);
     Array.prototype.forEach.call(root.querySelectorAll(".cb-pick"), function (b) {
       b.onclick = function () { selectCollege(b.getAttribute("data-college"), root); };
+    });
+    // A figure opens the section that breaks it out.
+    Array.prototype.forEach.call(root.querySelectorAll("[data-goto]"), function (b) {
+      b.onclick = function () {
+        var d = root.querySelector('details[data-sec="' + b.getAttribute("data-goto") + '"]');
+        if (!d) return;
+        d.open = true;
+        if (typeof d.scrollIntoView === "function") d.scrollIntoView({ block: "start" });
+        d.querySelector("summary").focus({ preventScroll: true });
+      };
+    });
+    // A roll-up total lists the colleges behind it; pressed again, it lets go.
+    var totals = root.querySelectorAll(".cb-roll > button");
+    Array.prototype.forEach.call(totals, function (b) {
+      b.onclick = function () {
+        var on = b.getAttribute("aria-pressed") !== "true", k = b.getAttribute("data-k");
+        Array.prototype.forEach.call(totals, function (x) { x.setAttribute("aria-pressed", String(on && x === b)); });
+        Array.prototype.forEach.call(root.querySelectorAll(".cb-roll ~ .cb-dist tbody tr"), function (tr) {
+          tr.hidden = on && tr.getAttribute("data-k").indexOf(k) < 0;
+        });
+      };
     });
     // The suggested questions are the assistant's own chips now, so this wires
     // only the FALLBACK cluster fallbackAsks() renders when cpl_chat.js did not

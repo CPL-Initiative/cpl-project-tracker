@@ -60,7 +60,7 @@ function rowsOf(w) {
   });
 }
 function statOf(w, label) {
-  const box = Array.from(w.document.querySelectorAll(".mapu-stat .box")).find(function (b) {
+  const box = Array.from(w.document.querySelectorAll(".cpl-figs > *")).find(function (b) {
     return b.querySelector(".l").textContent === label;
   });
   return box ? box.querySelector(".n").textContent : null;
@@ -99,6 +99,14 @@ function setFilter(w, v) {
   rows = rowsOf(w);
   check("(d) Everything but a match hides the match", rows.length === 2 && !rows.some((r) => r[0] === "Alpha College"));
   setFilter(w, "all"); await tick();
+  // Open figures (December 31, 2026): each finding is its own filter, one with the list beside the search box.
+  const fig = (l) => [...w.document.querySelectorAll(".cpl-figs > *")].find((f) => f.querySelector(".l").textContent === l), pick = () => w.document.querySelector("[data-coord-filter]").value;
+  const LO = "Landing page only", first = fig(LO).getAttribute("aria-pressed");
+  fig(LO).click();
+  check("figures: ⭐ a finding lists its colleges, says it is in use, and the list beside it agrees", first === "false" && fig(LO).getAttribute("aria-pressed") === "true"
+    && pick() === "landing_only" && rowsOf(w).map((r) => r[0]).join() === "Madera College" && w.document.activeElement === fig(LO));
+  fig(LO).click();
+  check("figures: ⭐ a second press lets go; a finding no college has stays text", pick() === "all" && rowsOf(w).length === 3 && fig("Neither").tagName === "DIV" && !!fig("Neither").title);
   const csv = T._coordCompareCsv();
   check("(e) the export carries the asked-for columns",
     /"College","CPL Coordinator \(MAP College Contacts\)"/.test(csv) && /"CPL Assistant email"/.test(csv)

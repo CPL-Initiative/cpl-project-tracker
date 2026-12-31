@@ -139,7 +139,7 @@ t("an Approved COCI noncredit program is listed and its page row joins it (Mt. S
   await new Promise((r) => setTimeout(r, 300));
   const seg = d.getElementById("seg");
   assert.ok(seg, "no who-teaches-it picker");
-  assert.deepStrictEqual([...seg.options].map((o) => o.value), ["", "ae", "rop", "nc"]);
+  assert.deepStrictEqual([...seg.options].map((o) => o.value), ["", "ae", "rop", "nc", "nccpl"]);
   seg.value = "nc"; seg.dispatchEvent(new w.Event("change"));
   assert.match(d.getElementById("rnote").textContent, new RegExp("of " + core.fams.length + " credentials match"));
   const fig = d.querySelector('.card button.fig[data-list="cc"]');

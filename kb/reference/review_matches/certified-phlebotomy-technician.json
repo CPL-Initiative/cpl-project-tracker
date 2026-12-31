@@ -71,7 +71,7 @@
   {
    "id": "HTEC M1086",
    "title": "Phlebotomy",
-   "fits": "The phlebotomy course more colleges teach than any other.",
+   "fits": "The phlebotomy course: drawing blood, and handling the sample afterward.",
    "on_file": ["Bakersfield College", "Cabrillo College", "College of the Canyons", "Cuesta College", "Saddleback College", "Santa Ana College"],
    "rows": [
     {"says": "Perform venipuncture and capillary puncture techniques to obtain blood specimens from a patient by using the accepted phlebotomy methods.", "score": 100, "skills": ["Select and assemble equipment (e.g., evacuated tube system, syringe, winged collection set) needed for blood collection(s).", "Follow standard tourniquet application and removal procedures.", "Apply antiseptic agent to blood collection site.", "Insert venipuncture device.", "Remove venipuncture device.", "Perform dermal puncture for capillary collection based on patient age and condition."], "why": "Covers venipuncture and capillary puncture from equipment to post-puncture care.",

@@ -117,7 +117,7 @@
 
   /* The view a sign-in link returns to (cpl_session.js viewAddress); the address applyArrival() below opens.
      Each section has its own row of filter words, and their words never overlap, so the address is a set of words,
-     one per section off its default, in any order: nc-learning-partners/outreach (an opportunity kind) ·
+     one per section off its default, in any order: nc-learning-partners/outreach (an opportunity kind, or open) ·
      nc-learning-partners/tier-1 (a use-case tier) · nc-learning-partners/needs-research or /all-questions (the open
      questions; Needs Input is the default) · combined, nc-learning-partners/outreach/tier-1/needs-research. The bare
      tab is every default. One word covers the usual case, a single filter, and no word can name the wrong section. */
@@ -149,7 +149,7 @@
     var w = pendingWords;
     pendingWords = null;
     if (!w || !d) return;
-    var kinds = {};
+    var kinds = { open: true };
     (d.opportunities || []).forEach(function (o) { kinds[o.kind] = true; });
     var opp = "all", uc = "all", q = "open", hit = false;
     w.forEach(function (x) {
@@ -260,13 +260,6 @@
       "white-space:nowrap;border:0;background:none;color:var(--cobalt);text-decoration:underline;",
       "text-decoration-thickness:1px;text-underline-offset:3px;}",
       R + " .nclp-btn:hover{text-decoration-thickness:2px;}",
-      // stats
-      R + " .nclp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:.6rem;margin:0 0 1.2rem;}",
-      R + " .nclp-stat{background:var(--surface-opaque);border:1px solid var(--border);border-radius:8px;padding:.7rem .8rem;}",
-      R + " .nclp-stat .n{font-size:1.5rem;font-weight:700;color:var(--text-strong);font-variant-numeric:tabular-nums;line-height:1.1;}",
-      R + " .nclp-stat .n.flag{color:var(--crimson);}",
-      R + " .nclp-stat .n.go{color:var(--hunter);}",
-      R + " .nclp-stat .l{font-size:.75rem;color:var(--text-muted);margin-top:.15rem;line-height:1.35;}",
       // collapsible sections
       R + " details.nclp-sec{margin:0 0 .8rem;border:1px solid var(--border);border-radius:8px;",
       "background:var(--surface-subtle);overflow:hidden;}",
@@ -894,6 +887,7 @@
     opts.forEach(function (o) {
       var b = el("button", null, o.label);
       b.type = "button";
+      b.setAttribute("data-k", o.key);
       b.addEventListener("click", function () { set(o.key); sync(); paint(); });
       bar.appendChild(b);
     });
@@ -901,6 +895,8 @@
       Array.prototype.forEach.call(bar.children, function (b, i) {
         b.setAttribute("aria-pressed", String(opts[i].key === get()));
       });
+      var fig = document.querySelector("#" + ROOT_ID + " .cpl-figs [aria-pressed]");
+      if (fig) fig.setAttribute("aria-pressed", String(state.opp === "open"));
     }
     sync();
     mount.appendChild(bar);
@@ -944,14 +940,14 @@
   function buildOpp(mount, d) {
     mount.appendChild(el("p", "nclp-sub",
       "The actionable worklists. Ranked by value over effort — the top item is data entry that unblocks every partner-recognition mechanism."));
-    var kinds = [{ key: "all", label: "All" }], seen = {};
+    var kinds = [{ key: "all", label: "All" }, { key: "open", label: "Open" }], seen = {};
     d.opportunities.forEach(function (o) {
       if (!seen[o.kind]) { seen[o.kind] = 1; kinds.push({ key: o.kind, label: o.kind }); }
     });
     var body = el("div");
     function paint() {
       body.textContent = "";
-      d.opportunities.filter(function (o) { return state.opp === "all" || o.kind === state.opp; })
+      d.opportunities.filter(function (o) { return state.opp === "all" || (state.opp === "open" ? o.status : o.kind) === state.opp; })
         .forEach(function (o) { body.appendChild(oppCard(o)); });
     }
     filterBar(mount, kinds, function () { return state.opp; }, function (k) { state.opp = k; }, paint);
@@ -1389,23 +1385,40 @@
     return jump;
   }
 
+  /* A figure opens the section that holds what it counts, on the filter word that lists just that. The register opens on
+     All, so its figure is a filter of its own: it says when it is in use, and a second press goes back to All. */
+  function openFigure(fig, sec, key) {
+    var box = document.getElementById(sec), off = fig.getAttribute("aria-pressed") === "true";
+    if (!box) return;
+    box.open = true;
+    var word = box.querySelector('.nclp-filters [data-k="' + (off ? "all" : key) + '"]');
+    if (word) word.click();
+    if (off) return;
+    if (box.scrollIntoView) box.scrollIntoView();
+    box.querySelector("summary").focus({ preventScroll: true });
+  }
+
+  /* The figures stand open on the page: cpl-figs, the look every COBI view shares (commons_look.js). */
   function statsRow(root, d, dorm) {
-    var m = el("div", "nclp-stats");
+    var m = el("div", "cpl-figs");
     var slots = dorm ? dorm.reduce(function (a, r) { return a + r.n; }, 0) : 0;
     var needsInput = d.questions.filter(function (q) { return q.status === "open"; }).length;
     var oppOpen = d.opportunities.filter(function (o) { return o.status === "open"; }).length;
     var rows = [];
     if (dorm) {
-      rows.push([dorm.length, "dormant statewide exhibits", "flag"]);
-      rows.push([num(slots), "college-slots, zero transcriptions", "flag"]);
+      rows.push([dorm.length, "dormant statewide exhibits", "nclp-sec-dorm"]);
+      rows.push([num(slots), "college-slots, zero transcriptions", "nclp-sec-dorm"]);
     }
-    rows.push([oppOpen, "opportunities open", "go"]);
-    rows.push([d.use_cases.length, "use cases mapped", ""]);
-    rows.push([needsInput, "questions need input", ""]);
+    rows.push([oppOpen, "opportunities open", "nclp-sec-opp", "open"]);
+    rows.push([d.use_cases.length, "use cases mapped", "nclp-sec-tax", "all"]);
+    rows.push([needsInput, "questions need input", "nclp-sec-q", "open"]);
     rows.forEach(function (s) {
-      var c = el("div", "nclp-stat");
-      c.appendChild(el("div", "n" + (s[2] ? " " + s[2] : ""), s[0]));
-      c.appendChild(el("div", "l", s[1]));
+      var c = el("button");
+      c.type = "button";
+      c.appendChild(el("span", "n", s[0]));
+      c.appendChild(el("span", "l", s[1]));
+      if (s[2] === "nclp-sec-opp") c.setAttribute("aria-pressed", String(state.opp === "open"));
+      c.addEventListener("click", function () { openFigure(c, s[2], s[3]); });
       m.appendChild(c);
     });
     root.appendChild(m);

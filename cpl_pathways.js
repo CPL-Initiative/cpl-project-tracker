@@ -4960,17 +4960,18 @@
     if (name === "front") return window.CPL_PATHWAYS_FRONT || null;
     if (name === "guide") return window.CPL_PATHWAYS_GUIDE || null;
     // Both draw their rows with the search's file, in the pathway page's words.
-    if (!/^(search|college|credential|school|requests)$/.test(name) || !window.CPL_PATHWAYS_WAY || !window.CPL_PATHWAYS_SEARCH || !window.CPL_PATHWAYS_COLLEGE) return null;
+    if (!/^(search|college|credential|school|requests|partner)$/.test(name) || !window.CPL_PATHWAYS_WAY || !window.CPL_PATHWAYS_SEARCH || !window.CPL_PATHWAYS_COLLEGE) return null;
     if (name === "credential") return window.CPL_PATHWAYS_CREDENTIAL || null;
     if (name === "school") return window.CPL_PATHWAYS_CREDENTIAL && window.CPL_PATHWAYS_SCHOOL || null;   // it borrows the credential page's table
     if (name === "requests") return window.CPL_PATHWAYS_CREDENTIAL && window.CPL_PATHWAYS_REQUESTS || null;   // and so does this
+    if (name === "partner") return window.CPL_PATHWAYS_CREDENTIAL && window.CPL_PATHWAYS_PARTNER || null;   // and this
     return name === "search" ? window.CPL_PATHWAYS_SEARCH : window.CPL_PATHWAYS_COLLEGE;
   }
   // The view on screen, "" where it is a List or a pathway, which this file draws.
   function viewUp() {
     var L = listMem.college === pickedCollege ? listMem.L : {};
     if (wantPath || shownIdent && shownIdent !== "none") return "";
-    var name = !pickedCollege && spot !== "list" ? spot : L.asked ? "requests" : L.site ? "school" : L.cred ? "credential" : L.list ? "" : L.found ? "search" : pickedCollege ? "college" : "";
+    var name = !pickedCollege && spot !== "list" ? spot : L.partner ? "partner" : L.asked ? "requests" : L.site ? "school" : L.cred ? "credential" : L.list ? "" : L.found ? "search" : pickedCollege ? "college" : "";
     return viewOf(name) ? name : "";
   }
   // What a view is handed. A general education pattern is no program (Sam, 2026-11-28), so it comes apart from the rows.
@@ -5006,7 +5007,7 @@
       review: roepSession() && pickedCollege ? collegeReview(pickedCollege) : null,
       again: function () { calmly(function () { var R = lastRender; if (R && viewUp()) render(R.root, R.data, R.live, R.dir, R.liveNote); }); }
     };
-    return up === "credential" ? credentialCtx(ctx, L.cred, L.school) : up === "school" ? schoolCtx(ctx, L.site) : up === "requests" ? requestsCtx(ctx) : ctx;
+    return up === "credential" ? credentialCtx(ctx, L.cred, L.school) : up === "school" ? schoolCtx(ctx, L.site) : up === "requests" ? requestsCtx(ctx) : up === "partner" ? partnerCtx(ctx, L.partner) : ctx;
   }
   /* One credential's page (cpl_pathways_credential.js; Sam, 2026-12-30: "one pathway looks like the right idea"), from what
      the lists read: the Credential Catalog's file, the Adult Ed page's, and the issuers' skills. Its bars open below it. */
@@ -5053,6 +5054,13 @@
       collegeName: function (k) { return (D.colleges[k] || [])[0] || ""; },
       seat: function (host) { getBar.closed = null; getBar.opener = null; getBar.host = host; },
       request: function (c, by, at) { T.request(c, { college: at || "", bar: openGetCreditBar }, by); } });
+  }
+  /* A partner's own path, an apprenticeship committee's (cpl_pathways_partner.js): the Credential Catalog's file, by issuer. */
+  function partnerCtx(ctx, name) {
+    var D = adoptState.data;
+    if (!D && !adoptState.error) loadAdopt().then(ctx.again, ctx.again);
+    if (!window.CPL_STATEWIDE_RECS && window.CPL_TABS && window.CPL_TABS.loadScript) window.CPL_TABS.loadScript("fact-sheet/statewide_recs.js", "CPL_STATEWIDE_RECS", ctx.again);
+    return Object.assign(ctx, { partner: name, statewide: window.CPL_STATEWIDE_RECS || null, data: D, failed: !!adoptState.error, collegeName: function (k) { return (D.colleges[k] || [])[0] || ""; } });
   }
   /* What people have asked colleges to give credit for, as the CPL team reads it (cpl_pathways_requests.js). */
   function requestsCtx(ctx) {
@@ -5238,7 +5246,7 @@
   function openList(college, to, keep) {
     var words = String(to.words || "").replace(/\s+/g, " ").trim(), L = listMem.L, list = !!(to.list || to.f || to.lens);
     if (keep && listMem.college === college && (L.found ? L.q : "") === words && filterOn(L) === (to.f || "") && (to.lens === undefined || (L.lens || "programs") === (to.lens || "programs")) && (!viewOf("college") || !!L.list === list) && (L.cred || "") === (to.cred || "") && (L.school || "") === (to.school || "") && (L.site || "") === (to.site || "")) return;
-    listMem = { college: college, L: { f: to.lens === "creds" ? "" : to.f || "", q: words, found: !!words, lens: to.lens || null, list: list, cred: to.cred || "", school: to.cred && to.school || "", site: to.site || "", asked: !!to.asked } };
+    listMem = { college: college, L: { f: to.lens === "creds" ? "" : to.f || "", q: words, found: !!words, lens: to.lens || null, list: list, cred: to.cred || "", school: to.cred && to.school || "", site: to.site || "", asked: !!to.asked, partner: to.partner || "" } };
     if (to.lens === "creds") listMem.L.credL = { f: to.f || "" };
     if (college && to.lens === "creds" && !words) listMem.L.credL.sort = [{ col: 4, dir: -1 }];   // what earns credit here first
   }
@@ -5247,7 +5255,7 @@
   var through = null;
   function cameBy() {
     var L = listMem.L;
-    return listMem.college === "" && spot === "list" ? { words: L.found ? L.q : "", f: filterOn(L), lens: L.lens === "programs" ? "" : L.lens || "", list: !!L.list, cred: L.cred || "", school: L.school || "", site: L.site || "", asked: !!L.asked } : through;
+    return listMem.college === "" && spot === "list" ? { words: L.found ? L.q : "", f: filterOn(L), lens: L.lens === "programs" ? "" : L.lens || "", list: !!L.list, cred: L.cred || "", school: L.school || "", site: L.site || "", asked: !!L.asked, partner: L.partner || "" } : through;
   }
   /* Every way from one view to another: a step in the browser's history, its address, and the top of the page.
      to: { view: "front" | "guide" }, or { college, id | control }, or { college, words, f, lens, list } for a search, a
@@ -5344,11 +5352,12 @@
     countsRead[k].catch(function () { delete countsRead[k]; });
     return countsRead[k];
   }
-  /* A sentence typed at a step goes to her with the page it was asked on. What the reader says of themselves (a certificate
+  /* A sentence typed at a step goes to her word for word, with the page it was asked on beside it, never inside it (Sam,
+     2026-12-31: "it added a whole sentence with Murrietta that I never typed"). What the reader says of themselves (a certificate
      they hold, a college, where they are headed) moves the page too (follow); a question leaves it, and her line offers
      the page that fits, one press away. */
   function askHere(text, from) {
-    askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
+    askSierra(text, from, hereWords().replace(/\.$/, ""));
     readHere(text);
   }
   // heard: typed in her own panel. One that names nothing there goes on with what was asked before, so the line stays.
@@ -5472,17 +5481,18 @@
       goTo({ college: a.college, words: words }); a.key = hereKey(); sierraBeside();
     } };
   }
-  function hereKey() { var L = listMem.L || {}; return [viewUp(), pickedCollege, L.found ? L.q : "", L.lens, L.f, L.cred, L.school, L.site, L.asked, shownIdent].join("|"); }
+  function partnerName(p) { var P = window.CPL_PATHWAYS_PARTNER; return P && P.PATHS[p] ? P.PATHS[p].name : p; }
+  function hereKey() { var L = listMem.L || {}; return [viewUp(), pickedCollege, L.found ? L.q : "", L.lens, L.f, L.cred, L.school, L.site, L.asked, L.partner, shownIdent].join("|"); }
   function hereWords() {
     var L = listMem.L || {}, it = shownIdent !== "none" ? shownItem : null, at = pickedCollege ? " at " + pickedCollege : "";
     var p = it && (it.prog || it);
-    return "I am looking at " + (p ? shownTitle(p.title || p.name || "this pathway") + (p.award ? " (" + awardShort(p.award) + ")" : "") + (p.college ? " at " + p.college : at) : L.asked ? "the credit requests" : L.site ? (L.site === "*" ? "the adult schools and college noncredit programs whose classes lead to a certification" : "the classes " + L.site + " teaches and the certifications they lead to") : L.cred ? "the credential \u201C" + L.cred + "\u201D" + (L.school ? ", which " + L.school + " teaches toward," : "") + at : L.found ? "the pathways for \u201C" + L.q + "\u201D" + at : pickedCollege ? "the pathways" + at : "the pathways of every California community college") + ".";
+    return (p ? shownTitle(p.title || p.name || "this pathway") + (p.award ? " (" + awardShort(p.award) + ")" : "") + (p.college ? " at " + p.college : at) : L.partner ? "the " + partnerName(L.partner) + " path, from its academy to a college degree" : L.asked ? "the credit requests" : L.site ? (L.site === "*" ? "the adult schools and college noncredit programs whose classes lead to a certification" : "the classes of " + L.site + ", an adult school or college noncredit program, and the certifications they lead to") : L.cred ? "the credential \u201C" + L.cred + "\u201D" + (L.school ? ", which " + L.school + " teaches toward," : "") + at : L.found ? "the pathways for \u201C" + L.q + "\u201D" + at : pickedCollege ? "the pathways" + at : "the pathways of every California community college") + ".";
   }
   function askBeside() { return !window.matchMedia || window.matchMedia("(min-width:1100px)").matches; }
-  function askSierra(question, from) {
+  function askSierra(question, from, page) {
     var B = window.CPL_SIERRA_BAR;
     sentToHer.push(plainWords(question));
-    if (B && typeof B.ask === "function") { B.ask(question, from); return true; }
+    if (B && typeof B.ask === "function") { B.ask(question, from, page); return true; }
     window.open("sierra/?ask=" + encodeURIComponent(question), "_blank", "noopener");
     return false;
   }
@@ -5493,14 +5503,14 @@
     function add(words, to) { trail.push([words, function () { goTo(Object.assign({ keep: true }, to)); }]); }
     function steps(college, L, past) {
       var to = { college: college, words: L.words, f: L.f, lens: L.lens, list: L.list };
-      if (L.asked) add("Requests", { college: "", asked: true }); else if (L.site) { add("Schools", { college: "", site: "*" }); if (L.site !== "*") add(L.site, { college: "", site: L.site }); } else if (L.cred) { if (!past || !college) { add(L.cred, { college: college, cred: L.cred }); if (L.school) add(L.school, { college: college, cred: L.cred, school: L.school }); } } else if (L.words) {
+      if (L.partner) add(partnerName(L.partner), { college: "", partner: L.partner }); else if (L.asked) add("Requests", { college: "", asked: true }); else if (L.site) { add("Schools", { college: "", site: "*" }); if (L.site !== "*") add(L.site, { college: "", site: L.site }); } else if (L.cred) { if (!past || !college) { add(L.cred, { college: college, cred: L.cred }); if (L.school) add(L.school, { college: college, cred: L.cred, school: L.school }); } } else if (L.words) {
         add(sentence(L.words), past ? to : { college: college, words: L.words });
         if (!past && L.list && viewOf("search")) add(L.lens === "creds" ? "Credentials" : "Programs", to);
       } else if (!college || L.list && viewOf("college")) add(listTitle(L), to);
     }
     if (by) steps("", by, true);
     if (pickedCollege) add(pickedCollege, { college: pickedCollege });
-    if (!by || listMem.college) steps(pickedCollege, { words: L.found ? L.q : "", f: filterOn(L), lens: L.lens === "programs" ? "" : L.lens || "", list: !!L.list, cred: L.cred || "", school: L.school || "", site: L.site || "", asked: !!L.asked }, open);
+    if (!by || listMem.college) steps(pickedCollege, { words: L.found ? L.q : "", f: filterOn(L), lens: L.lens === "programs" ? "" : L.lens || "", list: !!L.list, cred: L.cred || "", school: L.school || "", site: L.site || "", asked: !!L.asked, partner: L.partner || "" }, open);
     return trail;
   }
   // A List by what it shows.
@@ -5555,6 +5565,7 @@
        and /colleges, the lists of the whole state; /search/<words>, a search, and /search/<words>/programs or /credentials, its lists;
        /schools and /schools/<School>, the schools and one school's classes (cpl_pathways_school.js),
        /requests, what people have asked colleges for, for the CPL team (cpl_pathways_requests.js),
+       /partner/cal-jac, a partner's own path (cpl_pathways_partner.js),
        /credential/<title>, one credential, every college's or, after a college, that college's (cpl_pathways_credential.js),
        and after it /class/<school>, the route from that school's own class;
        /college/<name>, the college's page, and
@@ -5569,6 +5580,7 @@
      open, and the Student side. curate: the CCR and membership views' college side. mine: the My College section open. */
   function listParts() {
     var L = listMem.college === pickedCollege ? listMem.L : {}, q = L.found ? String(L.q || "").trim() : "";
+    if (L.partner) return ["partner", L.partner];
     if (L.asked) return ["requests"];
     if (L.site) return ["schools"].concat(L.site === "*" ? [] : L.site);
     if (L.cred) return ["credential", L.cred].concat(L.school ? ["class", L.school] : []);
@@ -5671,6 +5683,7 @@
       if (w === "class" && v && plan.credential) { plan.school = v; i++; continue; }
       if (w === "schools" && !plan.any) { plan.site = v || "*"; plan.any = true; i++; continue; }
       if (w === "requests" && !plan.any) { plan.asked = plan.any = true; continue; }
+      if (w === "partner" && v && !plan.any) { plan.partner = v; plan.any = true; i++; continue; }
       if (plan.record || plan.pathway) {
         if (w === "course" && v) { plan.course = v; i++; continue; }
         if (/^(credit|list|adopt|sent)$/.test(w)) plan[w] = true;
@@ -5708,7 +5721,7 @@
     wantPath = plan.words.none ? { none: true } : plan.pathway ? { id: plan.pathway } : plan.record ? { control: plan.record } : null;
     // The step it returns to keeps the search it was opened from; an address on its own has none.
     try { through = pickedCollege && window.history && history.state && history.state.through || null; } catch (e) { through = null; }
-    if (!plan.words.guide) openList(pickedCollege, { words: plan.search, f: plan.f, lens: plan.words.credentials ? "creds" : plan.words.colleges ? "colleges" : "", cred: plan.credential, school: plan.school, site: plan.site, asked: plan.asked, list: !!plan.words.programs }, true);
+    if (!plan.words.guide) openList(pickedCollege, { words: plan.search, f: plan.f, lens: plan.words.credentials ? "creds" : plan.words.colleges ? "colleges" : "", cred: plan.credential, school: plan.school, site: plan.site, asked: plan.asked, partner: plan.partner, list: !!plan.words.programs }, true);
     roepView.lay = plan.words.term ? "term" : "req";
     roepView.who = plan.words.public ? "public" : "college";
     if (came && plan.record) sideNamed = plan.words.public ? "student" : "college";
@@ -6713,6 +6726,7 @@
       window.CPL_TABS.loadScript("cpl_pathways_credential.js", "CPL_PATHWAYS_CREDENTIAL", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_school.js", "CPL_PATHWAYS_SCHOOL", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_requests.js", "CPL_PATHWAYS_REQUESTS", pageLanded);
+      window.CPL_TABS.loadScript("cpl_pathways_partner_facts.js", "CPL_PARTNER_PATHS", function () { window.CPL_TABS.loadScript("cpl_pathways_partner.js", "CPL_PATHWAYS_PARTNER", pageLanded); });
       window.CPL_TABS.loadScript("cpl_pathways_course.js", "CPL_PATHWAYS_COURSE", landed);
       window.CPL_TABS.loadScript("cpl_pathways_list.js", "CPL_PATHWAYS_LIST", landed);
       window.CPL_TABS.loadScript("cpl_pathways_sent.js", "CPL_PATHWAYS_SENT", landed);

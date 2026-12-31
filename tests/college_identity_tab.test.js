@@ -99,6 +99,25 @@ block("(2)", function () {
     "[] would render as 'nothing outstanding' for a read that never happened");
 });
 
+// ── Open figures: what each lists, the state it says, and the second press ────────
+block("figures", function () {
+  const { w, M, root } = loadModule();
+  M._state.live = COLLEGES; M._state.contacts = null; M._state.loading = false;
+  M._render(root);
+  const figs = () => [...root.querySelectorAll(".cpl-figs > *")], rows = () => [...root.querySelectorAll(".cid-t tbody tr")].filter((tr) => tr.cells.length > 1).length;
+  const said = () => figs().map((f) => f.getAttribute("aria-pressed") || "-").join();
+  check("figures: open, no box; the whole counts are text and none is in use", figs().map((f) => f.tagName).join() === "DIV,BUTTON,BUTTON,DIV" && said() === "-,false,false,-"
+    && figs()[1].textContent === "2 of 4 carry name variants" && !/cid-stats?[ .{]/.test(SRC), figs().map((f) => f.textContent).join(" | "));
+  figs()[1].click();
+  check("figures: ⭐ one press lists the entities it counts, says it is in use and keeps the focus", said() === "-,true,false,-" && rows() === 2 && w.document.activeElement === figs()[1], rows());
+  figs()[2].click();
+  check("figures: another takes over", said() === "-,false,true,-" && rows() === 3, rows());
+  figs()[2].click();
+  check("figures: ⭐ a second press lets go", said() === "-,false,false,-" && rows() === 4, rows());
+  figs()[1].click(); w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab: "dashboard" } })); M._render(root);
+  check("figures: the filter lasts the visit, no longer", rows() === 4, rows());
+});
+
 // ── (3) Render: absence is visible, and a failed read is not a zero ────────
 block("(3)", function () {
   const { M, root, w } = loadModule();

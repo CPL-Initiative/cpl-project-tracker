@@ -1,0 +1,179 @@
+{
+ "credential": "Machining Level I Credential- Milling I",
+ "issuer": "National Institute for Metalworking Skills  (NIMS)",
+ "k": "ce-4663bd2e-9d14-4858-9200-e8e3e27eee19",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "national institute for metalworking skills nims|machining level i credential milling i", "commit": "367621fc2f82200cd0d1d9605844ac875a3aa104", "url": "https://credentialengineregistry.org/resources/ce-4663bd2e-9d14-4858-9200-e8e3e27eee19"},
+ "skills": [
+  ["Applied mathematics", ""],
+  ["Cutting tool assembly", ""],
+  ["Cutting tool selection", ""],
+  ["Geometrical dimensioning and tolerancing (GD&T)", ""],
+  ["Inspection", ""],
+  ["Machine maintenance", ""],
+  ["Machine safety", ""],
+  ["Machining applications", ""],
+  ["Material preparation", ""],
+  ["Measurements", ""],
+  ["Operations", ""],
+  ["Print reading", ""],
+  ["Process planning", ""],
+  ["Setup", ""],
+  ["Shop safety", ""]
+ ],
+ "courses": [
+  {
+   "id": "MACH M1048",
+   "title": "Introduction to Manual Machining",
+   "fits": "The first course on manual machines, where milling is half of the shop work.",
+   "on_file": ["Modesto Junior College", "Shasta College"],
+   "rows": [
+    {"says": "Manufacture and dimensionally inspect a three dimensional part produced on a standard 3 axis vertical milling machine.", "score": 90, "skills": ["Inspection", "Machining applications", "Measurements", "Operations"], "why": "Covers milling operations, measurement and inspection; a three-axis vertical mill is not named.",
+     "asked_by": [
+      {"college": "Modesto Junior College", "code": "MACH 200D", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p3of3.json", "says": "Manufacture and dimensionally inspect a three dimensional part produced on a standard 3 axis vertical milling machine."}
+     ]},
+    {"says": "Manufacture and dimensionally inspect a cylindrical part produced on a standard 2 axis engine lathe.", "score": 20, "skills": ["Inspection", "Measurements"], "why": "Covers measurement and inspection; the lathe is left out.",
+     "asked_by": [
+      {"college": "Modesto Junior College", "code": "MACH 200D", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p3of3.json", "says": "Manufacture and dimensionally inspect a cylindrical part produced on a standard 2 axis engine lathe."}
+     ]},
+    {"says": "Students will be able to interpret blueprints and use precision measurements to correctly lay out a project.", "score": 85, "skills": ["Measurements", "Print reading"], "why": "Covers print reading and measurement; layout is not named.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "INDE 45", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Students will be able to interpret blueprints and use precision measurements to correctly lay out a project."}
+     ]},
+    {"says": "Students will safely use manual machine tools to produce a part within specified tolerances.", "score": 55, "skills": ["Machine safety", "Measurements", "Operations"], "why": "Covers safe milling, measurement and operations; the other machine tools are left out.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "INDE 45", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Students will safely use manual machine tools to produce a part within specified tolerances."}
+     ]},
+    {"says": "Describe and apply basic shop safety procedures.", "score": 100, "skills": ["Machine safety", "Shop safety"], "why": "Covers shop safety and machine safety.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "INDE 45", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Describe and apply basic shop safety procedures."}
+     ]},
+    {"says": "Demonstrate proper work-holding device alignment and machine setup.", "score": 80, "skills": ["Setup"], "why": "Covers machine setup; aligning the work-holding device is not named.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "INDE 45", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Demonstrate proper work-holding device alignment and machine setup."}
+     ]},
+    {"says": "Identify proper tooling.", "score": 100, "skills": ["Cutting tool assembly", "Cutting tool selection"], "why": "Covers selecting and assembling cutting tools.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "INDE 45", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Identify proper tooling."}
+     ]},
+    {"says": "Perform basic equipment maintenance.", "score": 100, "skills": ["Machine maintenance"], "why": "Covers machine maintenance.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "INDE 45", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Perform basic equipment maintenance."}
+     ]},
+    {"says": "Apply quality control methods.", "score": 60, "skills": ["Inspection", "Measurements"], "why": "Covers inspection and measurement; other quality control methods are not named.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "INDE 45", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Apply quality control methods."}
+     ]},
+    {"says": "Describe material characteristics.", "score": 15, "skills": ["Material preparation"], "why": "Covers preparing material; what each material is like is not named.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "INDE 45", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Describe material characteristics."}
+     ]}
+   ]},
+  {
+   "id": "MACH M1039",
+   "title": "Machine Technology 1",
+   "fits": "The first course of the machinist sequence, with milling among its machines.",
+   "on_file": ["College of Marin", "Glendale Community College", "Laney College", "Napa Valley College"],
+   "rows": [
+    {"says": "Identify and use common shop safety practices and equipment to complete required tasks and assignments", "score": 100, "skills": ["Machine safety", "Shop safety"], "why": "Covers shop safety and machine safety.",
+     "asked_by": [
+      {"college": "College of Marin", "code": "MACH 120", "kind": "outcome", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Identify and use common shop safety practices and equipment to complete required tasks and assignments", "printed_code": "MACH120"},
+      {"college": "Glendale Community College", "code": "MACH 101", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Practice machine safety procedures consistently."},
+      {"college": "Laney College", "code": "MACH 210", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Demonstrate basic shop safety and attitudes in all class activities, including referring to MSDS, daily maintenance on equipment, and safe machine tool operation."},
+      {"college": "Napa Valley College", "code": "MACH 110", "kind": "outcome", "read": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json", "says": "Apply safe work practices while operating hand tools and machine tools in a manufacturing environment."}
+     ]},
+    {"says": "Use precision measuring tools and perform basic shop math to inspect machined parts and verify tolerances.", "score": 100, "skills": ["Applied mathematics", "Inspection", "Measurements"], "why": "Covers shop math, measurement and inspection.",
+     "asked_by": [
+      {"college": "Napa Valley College", "code": "MACH 110", "kind": "outcome", "read": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json", "says": "Use precision measuring tools and perform basic shop math to inspect machined parts and verify tolerances."},
+      {"college": "Glendale Community College", "code": "MACH 101", "kind": "objective", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Use precision inspection equipment."},
+      {"college": "Laney College", "code": "MACH 210", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Demonstrate proficiency with a wide range of precision measuring instruments for use in part inspection"}
+     ]},
+    {"says": "Perform foundational machining operations on the engine lathe, milling machine, drill press, surface grinder, and horizontal mill.", "score": 30, "skills": ["Machining applications", "Operations"], "why": "Covers milling; the lathe, drill press and grinder are left out.",
+     "asked_by": [
+      {"college": "Napa Valley College", "code": "MACH 110", "kind": "outcome", "read": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json", "says": "Perform foundational machining operations on the engine lathe, milling machine, drill press, surface grinder, and horizontal mill."},
+      {"college": "Glendale Community College", "code": "MACH 101", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Complete assignments utilizing knowledge of lathes, milling machines, drill presses and grinders."},
+      {"college": "Laney College", "code": "MACH 210", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Set-up and operate precision machine tools of various types"}
+     ]},
+    {"says": "Interpret engineering drawings to determine materials, dimensions and tolerances", "score": 95, "skills": ["Geometrical dimensioning and tolerancing (GD&T)", "Print reading"], "why": "Covers print reading with geometric dimensions and tolerances; materials on the drawing are not named.",
+     "asked_by": [
+      {"college": "Laney College", "code": "MACH 210", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Interpret engineering drawings to determine materials, dimensions and tolerances"},
+      {"college": "Napa Valley College", "code": "MACH 110", "kind": "outcome", "read": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json", "says": "Interpret technical drawings to plan and execute basic machining processes, including layout, setup, and heat-treatment operations."}
+     ]},
+    {"says": "Plan and machine parts meeting all specifications as outlined in engineering drawings", "score": 80, "skills": ["Operations", "Print reading", "Process planning"], "why": "Covers print reading, process planning and milling; parts made on other machines are left out.",
+     "asked_by": [
+      {"college": "Laney College", "code": "MACH 210", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Plan and machine parts meeting all specifications as outlined in engineering drawings"},
+      {"college": "Napa Valley College", "code": "MACH 110", "kind": "outcome", "read": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json", "says": "Interpret technical drawings to plan and execute basic machining processes, including layout, setup, and heat-treatment operations."}
+     ]},
+    {"says": "Select from different tools and tooling for manufacturing a part.", "score": 85, "skills": ["Cutting tool assembly", "Cutting tool selection"], "why": "Covers choosing and assembling cutting tools; tooling for other machines is left out.",
+     "asked_by": [
+      {"college": "Napa Valley College", "code": "MACH 110", "kind": "objective", "read": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json", "says": "Select from different tools and tooling for manufacturing a part."},
+      {"college": "College of Marin", "code": "MACH 120", "kind": "outcome", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Locate appropriate tools in shop and use them to complete assigned projects", "printed_code": "MACH120"}
+     ]},
+    {"says": "Demonstrate the setup and utilization of various lathe and milling operations and procedures.", "score": 50, "skills": ["Operations", "Setup"], "why": "Covers setting up and running a mill; the lathe is left out.",
+     "asked_by": [
+      {"college": "Glendale Community College", "code": "MACH 101", "kind": "objective", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Demonstrate the setup and utilization of various lathe and milling operations and procedures."},
+      {"college": "Laney College", "code": "MACH 210", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Set-up and operate precision machine tools of various types"}
+     ]},
+    {"says": "Calculate cutting speeds and feeds for a variety of machining processes.", "score": 50, "skills": ["Applied mathematics"], "why": "Covers applied mathematics; cutting speeds and feeds are not named.",
+     "asked_by": [
+      {"college": "College of Marin", "code": "MACH 120", "kind": "outcome", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Calculate cutting speeds and feeds for a variety of machining processes.", "printed_code": "MACH120"},
+      {"college": "Laney College", "code": "MACH 210", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Calculate speeds and feeds based on material, tooling, operations, and machining conditions"}
+     ]},
+    {"says": "Demonstrate drilling, reaming, tapping and knurling procedures.", "score": 0, "skills": [], "why": "Drilling, reaming, tapping and knurling are not among the skills NIMS lists.",
+     "asked_by": [
+      {"college": "Glendale Community College", "code": "MACH 101", "kind": "objective", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Demonstrate drilling, reaming, tapping and knurling procedures."}
+     ]},
+    {"says": "Generate standard screw threads by single pointing cutting on a lathe", "score": 0, "skills": [], "why": "Threading on a lathe is not among the skills NIMS lists.",
+     "asked_by": [
+      {"college": "Laney College", "code": "MACH 210", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Generate standard screw threads by single pointing cutting on a lathe"}
+     ]}
+   ]},
+  {
+   "id": "MACH M1020",
+   "title": "Conventional and CNC Milling",
+   "fits": "The milling course itself, which also teaches computer-controlled mills.",
+   "on_file": ["El Camino College", "Sierra College"],
+   "rows": [
+    {"says": "Demonstrate safety standards for both a learning lab environment and worksite environment of a CNC Machine Shop lab.", "score": 85, "skills": ["Machine safety", "Shop safety"], "why": "Covers shop safety and machine safety; computer-controlled machines are not named.",
+     "asked_by": [
+      {"college": "Sierra College", "code": "ADVM 0005C", "kind": "outcome", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Demonstrate safety standards for both a learning lab environment and worksite environment of a CNC Machine Shop lab."},
+      {"college": "El Camino College", "code": "MTT 105", "kind": "objective", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Correctly apply machine shop safety practices with 100% accuracy."}
+     ]},
+    {"says": "Set up and operate CNC vertical milling machines to produce assigned work within the tolerances specified on engineering drawings.", "score": 0, "skills": [], "why": "Computer-controlled mills are not among the skills NIMS lists for Milling I.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "MTT 105", "kind": "objective", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Set up and operate CNC vertical milling machines to produce assigned work within the tolerances specified on engineering drawings."},
+      {"college": "Sierra College", "code": "ADVM 0005C", "kind": "outcome", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Use CNC machine for the the assigned project(s)."}
+     ]},
+    {"says": "Set up and operate vertical and horizontal milling machines to square stock, mill flat surfaces, face mill, side mill, end mill, fly cut, slit, and slot to produce assigned work within the tolerances specified on engineering drawings.", "score": 80, "skills": ["Cutting tool assembly", "Operations", "Print reading", "Setup"], "why": "Covers setup, milling operations and print reading; horizontal mills and each kind of cut are not named.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "MTT 105", "kind": "objective", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Set up and operate vertical and horizontal milling machines to square stock, mill flat surfaces, face mill, side mill, end mill, fly cut, slit, and slot to produce assigned work within the tolerances specified on engineering drawings."}
+     ]},
+    {"says": "Given a rough-cut aluminum block, square the block using a milling machine, cutters and measurement tools.", "score": 90, "skills": ["Cutting tool selection", "Material preparation", "Measurements", "Operations"], "why": "Covers preparing the material, choosing cutters, milling and measuring; squaring a block is not named.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "MTT 105", "kind": "outcome", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Given a rough-cut aluminum block, square the block using a milling machine, cutters and measurement tools."}
+     ]},
+    {"says": "Read, de-bug and edit CNC vertical milling machine word address programs to produce assigned work within the tolerances specified on engineering drawings.", "score": 0, "skills": [], "why": "Reading and editing a machine program is not among the skills NIMS lists for Milling I.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "MTT 105", "kind": "objective", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Read, de-bug and edit CNC vertical milling machine word address programs to produce assigned work within the tolerances specified on engineering drawings."}
+     ]},
+    {"says": "Apply the terms used in this industry: X-Y-Z Axis, tool offsets, work offsets, linear interpolation motion, circular interpolation motion, cutter compensation, toolpath, and dryrun operation.", "score": 0, "skills": [], "why": "The terms of computer-controlled machining are not among the skills NIMS lists for Milling I.",
+     "asked_by": [
+      {"college": "Sierra College", "code": "ADVM 0005C", "kind": "outcome", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Apply the terms used in this industry: X-Y-Z Axis, tool offsets, work offsets, linear interpolation motion, circular interpolation motion, cutter compensation, toolpath, and dryrun operation."}
+     ]},
+    {"says": "Set up and operate rotary tables, indexing and dividing heads to produce assigned work within the tolerances specified on engineering drawings.", "score": 25, "skills": ["Print reading", "Setup"], "why": "Covers setup and print reading; rotary tables, indexing and dividing heads are not named.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "MTT 105", "kind": "objective", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Set up and operate rotary tables, indexing and dividing heads to produce assigned work within the tolerances specified on engineering drawings."}
+     ]},
+    {"says": "Solve shop mathematics problems involving trigonometry and its application to rotary tables, indexing and dividing heads, dovetails, compound angles, speeds and feeds, blueprint interpretation and calculations relating to the milling machine.", "score": 45, "skills": ["Applied mathematics", "Print reading"], "why": "Covers applied mathematics and print reading; trigonometry, speeds and feeds are not named.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "MTT 105", "kind": "objective", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Solve shop mathematics problems involving trigonometry and its application to rotary tables, indexing and dividing heads, dovetails, compound angles, speeds and feeds, blueprint interpretation and calculations relating to the milling machine."}
+     ]},
+    {"says": "Correctly use hand tools, measuring tools, power saws, engine lathes, drilling machines and grinding machines to perform supplemental machine tool operations on assigned work within the tolerances specified on engineering drawings.", "score": 15, "skills": ["Measurements", "Print reading"], "why": "Covers measuring tools and print reading; saws, lathes, drills and grinders are left out.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "MTT 105", "kind": "objective", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Correctly use hand tools, measuring tools, power saws, engine lathes, drilling machines and grinding machines to perform supplemental machine tool operations on assigned work within the tolerances specified on engineering drawings."}
+     ]}
+   ]}
+ ]
+}

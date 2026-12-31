@@ -1444,17 +1444,13 @@
       "#" + ROOT_ID + " .cst-head h2{margin:4px 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--lib-hero-title);" +
         "font-size:clamp(2.6rem,1.6rem + 3.4vw,4.1rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance;}",
       ".cst-sub{margin:4px 0 0;color:var(--cst-muted);font-size:.9rem;max-width:var(--cpl-measure,none);}",
-      ".cst-headr{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:stretch;}",
+      ".cst-headr{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:stretch;}",
       // Add a story: the next step, the view's one filled button (Sam, 2026-12-13: typical buttons for the next step).
       ".cst-add{font:inherit;font-size:1.05rem;font-weight:700;color:var(--cst-surface);background:var(--cst-link);border:1px solid var(--cst-link);border-radius:8px;padding:0 22px;min-height:48px;cursor:pointer;align-self:center;}",
       ".cst-add:hover{background:var(--cst-link-on);border-color:var(--cst-link-on);}",
-      ".cst-cards{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;}",
-      ".cst-card{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:88px;min-height:56px;padding:6px 10px;border:1px solid var(--cst-line);border-radius:8px;background:var(--cst-surface);color:var(--cst-muted);cursor:pointer;text-align:left;}",
-      ".cst-card b{font-size:1.4rem;line-height:1.1;color:var(--cst-heading);}",
-      ".cst-card span{font-size:.8rem;text-decoration:underline;text-underline-offset:3px;}",
-      ".cst-card[aria-pressed='true']{border:2px solid var(--cst-link);color:var(--cst-link-on);}",
-      ".cst-card[aria-pressed='true'] span{font-weight:700;}",
-      "@media (max-width:560px){.cst-headr{width:100%;}.cst-add{width:100%;}.cst-card{flex:1 1 40%;}}",
+      // The open figures every COBI view shares (cpl-figs, commons_look.js), in this view's own colors.
+      ".cst-cards.cpl-figs{--fig-act:var(--cst-link);--fig-ink:var(--cst-heading);--fig-soft:var(--cst-muted);margin:0;}",
+      "@media (max-width:560px){.cst-headr,.cst-cards{width:100%;}.cst-add{width:100%;}}",
       ".cst-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 0;}",
       ".cst-find{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;padding:12px 0 6px;}",
       ".cst-find label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600;color:var(--cst-muted);}",
@@ -1695,9 +1691,9 @@
       '<div class="cst-head"><div><h2>My CPL Stories</h2>' +
       '<p class="cst-sub">Every student story in one place: edit the words once and see the story as a reader will. Owner: CPL curator. Team only.</p></div>' +
       (pool ? '<div class="cst-headr"><button type="button" class="cst-add" data-act="add" aria-expanded="' + !!state.addOpen + '">+ Add a story</button>' +
-        '<div class="cst-cards" role="group" aria-label="Show stories">' + FILTERS.map(function (f) {
-          return '<button type="button" class="cst-card" data-filter="' + f[0] + '" aria-pressed="' + (state.filter === f[0]) + '"><b>' +
-            pool.filter(f[2]).length + "</b><span>" + esc(f[1]) + "</span></button>";
+        '<div class="cst-cards cpl-figs" role="group" aria-label="Show stories">' + FILTERS.map(function (f) {
+          return '<button type="button" id="cst-f-' + f[0] + '" data-filter="' + f[0] + '" aria-pressed="' + (state.filter === f[0]) + '"><b>' +
+            pool.filter(f[2]).length + "</b> <span>" + esc(f[1]) + "</span></button>";
         }).join("") + "</div></div>" : "") + "</div>";
   }
   // Choose your Organization (F), above the list as on the Team Library: CPL Initiative each visit; the counts, the
@@ -2578,7 +2574,8 @@
     root.addEventListener("click", function (e) {
       var t = e.target && e.target.closest ? e.target.closest("button") : null;
       if (!t || !root.contains(t) || t.disabled) return;
-      if (t.hasAttribute("data-filter")) { state.filter = t.getAttribute("data-filter"); render(); return; }
+      // A second press on the figure in use shows every story again.
+      if (t.hasAttribute("data-filter")) { var fk = t.getAttribute("data-filter"); state.filter = state.filter === fk ? "all" : fk; render(); return; }
       if (t.hasAttribute("data-sort")) {
         var key = t.getAttribute("data-sort"), cur = state.sort;
         // Three presses a column (Sam, 2026-12-16): high to low, low to high, then no sort (the list's own order).

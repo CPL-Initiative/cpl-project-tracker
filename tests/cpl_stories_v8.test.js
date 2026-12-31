@@ -75,6 +75,10 @@ function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEv
     const names = Array.from(m.doc.querySelectorAll(".cst-t tbody [data-open]")).map((b) => b.textContent);
     check("H3: a card filters the list and shows itself pressed", names.join() === "Ana R." &&
       m.doc.querySelector('.cst-cards [data-filter="draft"]').getAttribute("aria-pressed") === "true", names.join());
+    const draft = () => m.doc.querySelector('.cst-cards [data-filter="draft"]');
+    draft().focus(); click(m, '.cst-cards [data-filter="draft"]'); await settle();
+    check("H3: ⭐ a second press shows every story again, and the focus stays on the figure", draft().getAttribute("aria-pressed") === "false" &&
+      m.doc.querySelector('.cst-cards [data-filter="all"]').getAttribute("aria-pressed") === "true" && m.doc.querySelectorAll(".cst-t tbody tr").length === 2 && m.doc.activeElement === draft());
     const va = m.doc.querySelector('[aria-label="View as"]'), deck = m.doc.querySelector('[data-act="deck"]');
     check("H4: ⭐ View as is List | Cards; Set order of appearance and Add stories or photos from a deck stand outside it",
       Array.from(va.querySelectorAll("button")).map((b) => b.textContent).join("|") === "List|Cards" && !!deck &&
@@ -84,7 +88,7 @@ function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEv
 
   // ── C. the header's summary cards and the Cards gallery do not share class names (COBIx, 2026-12-18) ──
   check("C1: ⭐ the gallery's grid rule is its own: .cst-gallery/.cst-gcard, and .cst-cards stays the header's flex row",
-    /\.cst-gallery\{display:grid;/.test(SRC) && !/\.cst-cards\{display:grid/.test(SRC) && /\.cst-cards\{display:flex;flex-wrap:wrap;/.test(SRC) &&
+    /\.cst-gallery\{display:grid;/.test(SRC) && !/\.cst-cards\{display:grid/.test(SRC) && /class="cst-cards cpl-figs"/.test(SRC) &&
     /<ul class="cst-gallery" id="cst-list"/.test(SRC) && /<li class="cst-gcard"/.test(SRC) && !/\.cst-card\{border:1px solid var\(--cst-line\);border-radius:12px/.test(SRC));
 
   // ── K. the lens, and the panel's order and words (Sam, 2026-12-18, on #5045, items A to E) ──

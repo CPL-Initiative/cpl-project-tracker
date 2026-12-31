@@ -193,10 +193,12 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
     check("(L) ⭐ the site publishes its file", new RegExp("^publish " + SEAL.file.replace(".", "\\.") + "$", "m").test(src(".github/pages_allowlist.txt")));
     const W = "--on-seal-blue", seen = { title: low(W, LIGHT.band, 1, 1128, 217, [32, 30, 372, 70]), subtitle: low(W, LIGHT.band, 1, 1128, 217, [32, 80, 560, 100]),
       phoneTitle: low(W, LIGHT.band, 0.5, 362, 250, [16, 24, 250, 56]), phoneSubtitle: low(W, LIGHT.band, 0.5, 362, 250, [16, 62, 350, 102]),
-      card: low("--seal-blue", LIGHT.card, 1, 213, 93, [16, 18, 190, 40]), cardLine: low("--cmn-ink-2", LIGHT.card, 1, 213, 93, [16, 45, 165, 62]), assist: low("--seal-blue", LIGHT.assist, 1, 88, 34, [0, 0, 88, 34]) };
+      /* A chosen list, an open figure since December 31, 2026: its count, its name and its line, at 1440 and at 390 wide. */
+      count: low("--cmn-link", LIGHT.card, 1, 264, 130, [12, 6, 140, 55]), card: low("--cmn-heading", LIGHT.card, 1, 264, 130, [12, 53, 160, 75]), cardLine: low("--cmn-ink-2", LIGHT.card, 1, 264, 130, [12, 86, 252, 104]),
+      phoneCount: low("--cmn-link", LIGHT.card, 1, 171, 137, [8, 4, 105, 45]), phoneCard: low("--cmn-heading", LIGHT.card, 1, 171, 137, [8, 44, 150, 66]), phoneLine: low("--cmn-ink-2", LIGHT.card, 1, 171, 137, [8, 77, 163, 113]), assist: low("--seal-blue", LIGHT.assist, 1, 88, 34, [0, 0, 88, 34]) };
     check("(L) ⭐ every word stays readable over it: 3 to 1 for the large title, 4.5 to 1 for the rest", seen.title >= 3 && Object.keys(seen).every((k) => k === "title" || seen[k] >= 4.5), seen);
-    const night = DARK.map((l) => { first = l + ";--seal-blue-text:" + INKS[INKS.length - 1]; const r = low("--seal-blue-text", LIGHT.card, 1, 213, 93, [16, 18, 90, 40]); first = ""; return r; });
-    check("(L) ⭐ in both dark rules the chosen card's title keeps 4.5 to 1 over its deeper gold", night.length === 2 && night.every((r) => r >= 4.5), night);
+    const night = DARK.map((l) => { first = l + ";--seal-blue-text:" + INKS[INKS.length - 1]; const r = low("--seal-blue-text", LIGHT.card, 1, 264, 130, [12, 6, 140, 55]); first = ""; return r; });
+    check("(L) ⭐ in both dark rules the chosen card's count keeps 4.5 to 1 over its deeper gold", night.length === 2 && night.every((r) => r >= 4.5), night);
     const at = (x, y) => lum(ground(LIGHT.band, 1, 1128, 217, x, y));
     check("(L) ⭐ it falls from the title's corner, and the CO blue is itself again across the band", at(12, 6) > 2 * at(564, 60) && at(564, 60) > at(1080, 110) && ratio(ground(LIGHT.band, 1, 1128, 217, 1080, 110), ink("--seal-blue")) < 1.1, [at(12, 6), at(564, 60), at(1080, 110)]);
     check("(L) ⭐ every ray starts above and to the left of what it lights", Object.keys(LIGHT).every((k) => LIGHT[k].at[0] < 0 && LIGHT[k].at[1] < 0), Object.keys(LIGHT).map((k) => LIGHT[k].at));

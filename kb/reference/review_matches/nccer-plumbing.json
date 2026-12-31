@@ -1,0 +1,261 @@
+{
+ "credential": "NCCER Plumbing",
+ "issuer": "National Center for Construction Education and Research (NCCER)",
+ "k": "ce-56cd3ca4-1ea8-42a2-b239-d25bafbdc86c",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "national center for construction education and research nccer|nccer plumbing", "commit": "367621fc2f82200cd0d1d9605844ac875a3aa104", "url": "https://www.credly.com/org/national-center-for-construction-education-research/badge/nccer-plumbing"},
+ "skills": [
+  ["Familiar with plumbing tools, math, drawings, codes, and safety considerations", ""],
+  ["Identify types of pipe materials and fittings, valves, and fixtures", ""],
+  ["Describe DWV and water distribution systems and know how to size, install, and test DWV and water supply piping", ""],
+  ["Understand compressed air systems, hydronic and solar heating systems, medical gas and vacuum systems, and private well and sewage systems", ""],
+  ["Troubleshoot and repair plumbing problems", ""],
+  ["Introduced to the plumbing profession", ""],
+  ["Understand the safety hazards of the trade and applicable precautions", ""],
+  ["Know how to use tools of the trade, and can explain how basic math is used by plumbers", ""],
+  ["Understand how to read and interpret plumbing drawings", ""],
+  ["Introduced to plastic pipe and fittings as well as copper tube, cast iron pipe, and steel pipe", ""],
+  ["Familiar with common plumbing fixtures, DWV systems, and water distribution systems", ""],
+  ["Have knowledge of basic plumbing math and reading and interpreting commercial drawings", ""],
+  ["Understand structural penetration, insulation, firestopping, valves, basic electricity, and fuel gas and fuel oil systems", ""],
+  ["Know how to install and testing DWV piping, roof, floor and area drains, water supply piping, fixtures, valves, and water heaters", ""],
+  ["Have knowledge of simple machine mechanics, techniques for sizing water supply systems, and the conversion of English and metric weights and measures", ""],
+  ["Measure area and volume and size DWV and storm drainage systems", ""],
+  ["Install reverse-osmosis systems and various types of vents, as well as troubleshoot backflow prevention devices and sump pumps", ""],
+  ["Disinfect, filter, and soften water supply systems", ""],
+  ["Have obtained business and leadership skills and an awareness of codes", ""],
+  ["Describe water pressure booster and recirculation systems and hydronic and solar heating systems", ""],
+  ["Know how to handle indirect and special waste", ""],
+  ["Understand private well and waste disposal systems", ""],
+  ["Explain plumbing systems used for pools and hot tubs", ""],
+  ["Lay out plumbing systems for mobile homes and travel trailer parks", ""],
+  ["Introduced to medical gas and vacuum systems", ""],
+  ["Codes", ""],
+  ["Compressed Air", ""],
+  ["DWV Systems", ""],
+  ["Fixtures and Valves", ""],
+  ["Hydronic Systems", ""],
+  ["Medical Gas", ""],
+  ["Pipe and Fittings", ""],
+  ["Plumbing Drawings", ""],
+  ["Plumbing Math", ""],
+  ["Plumbing Tools", ""],
+  ["Pools/Hot Tubs", ""],
+  ["Potable Water Supply", ""],
+  ["Private Well Systems", ""],
+  ["Water Distribution Systems", ""],
+  ["Water Heaters", ""],
+  ["Cast-Iron Pipe/Fittings", ""],
+  ["Copper Tube/Fittings", ""],
+  ["Plastic Pipe/Fittings", ""],
+  ["Plumbing Fixtures", ""],
+  ["Plumbing Safety", ""],
+  ["Steel Pipe/Fittings", ""],
+  ["The Plumbing Profession", ""],
+  ["Tools of the Trade", ""],
+  ["Cutting Structural Members", ""],
+  ["Electrical Safety", ""],
+  ["Install DWV System", ""],
+  ["Install Drains", ""],
+  ["Install Fuel Gas System", ""],
+  ["Install Water Closets", ""],
+  ["Install Water Heater", ""],
+  ["Install Water Line", ""],
+  ["Interpreting Site Plan", ""],
+  ["Problem Solving", ""],
+  ["Service Valves", ""],
+  ["Test Water System", ""],
+  ["Backflow Preventer Installation", ""],
+  ["Compressed Air Systems Design", ""],
+  ["Fixture and Valve Repair", ""],
+  ["Flushing Out Systems", ""],
+  ["Reverse-Osmosis System Installation", ""],
+  ["Sizing DWV Systems", ""],
+  ["Sizing Roof Drainage Systems", ""],
+  ["Solving Water Quality Problems", ""],
+  ["Sump Pump Installation", ""],
+  ["Sump Pump Troubleshooting", ""],
+  ["Vent Installation", ""],
+  ["Waste Piping Connection", ""],
+  ["Water Heater Repair", ""],
+  ["Water Supply System Repair", ""],
+  ["Business Principles", ""],
+  ["Crew Leadership", ""],
+  ["Hot Tubs/Spas", ""],
+  ["Indirect/Special Waste", ""],
+  ["Medical Gas Systems", ""],
+  ["Mobile Home Plumbing", ""],
+  ["Plumbing Codes", ""],
+  ["Private Sewage Systems", ""],
+  ["Recirculation Systems", ""],
+  ["Solar Heating Systems", ""],
+  ["Swimming Pools", ""],
+  ["Vacuum Systems", ""],
+  ["Water Pressure Booster", ""]
+ ],
+ "courses": [
+  {
+   "id": "PLMB M1028",
+   "title": "Introduction to Plumbing",
+   "fits": "The first plumbing course: tools, materials, safety and drain and water systems.",
+   "on_file": ["Cuesta College", "Los Angeles Trade Technical College", "San Joaquin Delta College"],
+   "rows": [
+    {"says": "Identify hazards and safety precautions associated with plumbing activities.", "score": 100, "skills": ["Understand the safety hazards of the trade and applicable precautions", "Plumbing Safety"], "why": "Covers the safety hazards of the trade and the precautions.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "CTCH 228", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Identify hazards and safety precautions associated with plumbing activities."},
+      {"college": "Los Angeles Trade Technical College", "code": "PLUMBNG 111", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "-Describe the common unsafe acts and unsafe conditions that cause accidents. 2. Describe how to handle unsafe acts and unsafe conditions. 3. Explain how the cost of accidents and illnesses affects everyone on site. 4. Demonstrate the use and care of appropriate personal protective equipment. 5. Identify job-site hazardous work specific to plumbers. 6. Demonstrate the proper use of ladders. 7. Demonstrate how to maintain power tools safely. 8. Explain how to work safely in and around a trench. 9. Describe and demonstrate the lockout/tagout process."},
+      {"college": "San Joaquin Delta College", "code": "A CON 87A", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Demonstrate the proper use of safety equipment.", "printed_code": "A-CON 87A"}
+     ]},
+    {"says": "Demonstrate the application of materials used in pipefitting and plumbing.", "score": 90, "skills": ["Identify types of pipe materials and fittings, valves, and fixtures", "Introduced to plastic pipe and fittings as well as copper tube, cast iron pipe, and steel pipe", "Pipe and Fittings"], "why": "Covers pipe, fittings, valves and fixtures; pipefitting beyond plumbing is not named.",
+     "asked_by": [
+      {"college": "San Joaquin Delta College", "code": "A CON 87A", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Demonstrate the application of materials used in pipefitting and plumbing.", "printed_code": "A-CON 87A"},
+      {"college": "Cuesta College", "code": "CTCH 228", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Calculate/measure quantities and types of materials to properly install plumbing systems"},
+      {"college": "Los Angeles Trade Technical College", "code": "PLUMBNG 111", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "-Select correct types of materials for plastic piping systems. 2 Identify types of fittings and valves and their uses. 3 Select the appropriate personal protective equipment for working with plastic piping. 4 Properly measure, cut, and join plastic piping. 5 Select the correct hanger or support for the application."}
+     ]},
+    {"says": "Demonstrate proficiency in measuring, cutting, joining, and supporting the various plumbing materials and fixtures with the appropriate tools.", "score": 75, "skills": ["Identify types of pipe materials and fittings, valves, and fixtures", "Know how to use tools of the trade, and can explain how basic math is used by plumbers", "Know how to install and testing DWV piping, roof, floor and area drains, water supply piping, fixtures, valves, and water heaters"], "why": "Covers pipe, fixtures and the tools to install them; measuring, cutting and supporting pipe are not named.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "CTCH 228", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Demonstrate proficiency in measuring, cutting, joining, and supporting the various plumbing materials and fixtures with the appropriate tools."},
+      {"college": "San Joaquin Delta College", "code": "A CON 87A", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Demonstrate the proper use of tools used in the plumbing trades.", "printed_code": "A-CON 87A"}
+     ]},
+    {"says": "Describe the plumbing profession", "score": 100, "skills": ["Introduced to the plumbing profession", "The Plumbing Profession"], "why": "Covers an introduction to the plumbing profession.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "CTCH 228", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Describe the plumbing profession"},
+      {"college": "Los Angeles Trade Technical College", "code": "PLUMBNG 111", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "-Describe the history and structure of the plumbing profession and industry. 2. Describe the fixtures and faucets of the past , and their operation. 3.Describe the Pipes and fittings of the past, and their installation. 4..Describe the tools of the past, and their proper use."}
+     ]},
+    {"says": "Describe drain, waste, and vent (DWV) systems", "score": 100, "skills": ["Describe DWV and water distribution systems and know how to size, install, and test DWV and water supply piping", "Familiar with common plumbing fixtures, DWV systems, and water distribution systems", "DWV Systems"], "why": "Covers drain, waste and vent systems, with sizing, installing and testing.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "CTCH 228", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Describe drain, waste, and vent (DWV) systems"}
+     ]},
+    {"says": "Describe water distribution systems", "score": 100, "skills": ["Describe DWV and water distribution systems and know how to size, install, and test DWV and water supply piping", "Familiar with common plumbing fixtures, DWV systems, and water distribution systems", "Water Distribution Systems"], "why": "Covers water distribution systems, with sizing, installing and testing.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "CTCH 228", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Describe water distribution systems"}
+     ]},
+    {"says": "Acquire the skills to install common plumbing systems.", "score": 100, "skills": ["Know how to install and testing DWV piping, roof, floor and area drains, water supply piping, fixtures, valves, and water heaters", "Install DWV System", "Install Water Line"], "why": "Covers installing drain and water piping, fixtures, valves and water heaters.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "CTCH 228", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Acquire the skills to install common plumbing systems."}
+     ]},
+    {"says": "Interpret plumbing drawings", "score": 100, "skills": ["Understand how to read and interpret plumbing drawings", "Have knowledge of basic plumbing math and reading and interpreting commercial drawings", "Plumbing Drawings"], "why": "Covers reading and interpreting plumbing drawings.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "CTCH 228", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Interpret plumbing drawings"}
+     ]},
+    {"says": "Calculate/measure quantities and types of materials to properly install plumbing systems", "score": 50, "skills": ["Identify types of pipe materials and fittings, valves, and fixtures", "Have knowledge of basic plumbing math and reading and interpreting commercial drawings", "Plumbing Math"], "why": "Covers plumbing math and pipe materials; working out quantities is not named.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "CTCH 228", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Calculate/measure quantities and types of materials to properly install plumbing systems"}
+     ]},
+    {"says": "Use common Plumbing power tools, such as the Milwaukee Sawzall and Hole Hawg to prepare structure for installation of a basic plumbing system.", "score": 85, "skills": ["Know how to use tools of the trade, and can explain how basic math is used by plumbers", "Understand structural penetration, insulation, firestopping, valves, basic electricity, and fuel gas and fuel oil systems", "Cutting Structural Members"], "why": "Covers the tools of the trade and cutting structural members; power tools are not named.",
+     "asked_by": [
+      {"college": "Los Angeles Trade Technical College", "code": "PLUMBNG 111", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Use common Plumbing power tools, such as the Milwaukee Sawzall and Hole Hawg to prepare structure for installation of a basic plumbing system."}
+     ]}
+   ]},
+  {
+   "id": "PLMB M1020",
+   "title": "Plumbing 1",
+   "fits": "The first course of the plumbing trade sequence: systems, sizing, gas and code.",
+   "on_file": ["Bakersfield College", "Foothill College", "Orange Coast College"],
+   "rows": [
+    {"says": "A student will be able to apply all trade related plumbing codes to all plumbing applications, using the (UPC California Plumbing Code) as reference materials.", "score": 35, "skills": ["Have obtained business and leadership skills and an awareness of codes", "Codes", "Plumbing Codes"], "why": "Covers an awareness of plumbing codes; applying the California Plumbing Code is not named.",
+     "asked_by": [
+      {"college": "Foothill College", "code": "APPT 163", "kind": "outcome", "read": "kb/course_outcomes/foothill/read_47078468453_p2of4.json", "says": "A student will be able to apply all trade related plumbing codes to all plumbing applications, using the (UPC California Plumbing Code) as reference materials."},
+      {"college": "Bakersfield College", "code": "CNST B8", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "Interpret, translate, and implement code requirements in a plumbing supply system."},
+      {"college": "Orange Coast College", "code": "CNST A265", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p4of4.json", "says": "Interpret, translate, and implement code requirements in a sanitary plumbing drainage system."}
+     ]},
+    {"says": "Size, design and assemble/install the different types of gas appliance supply systems to meet the mechanical and plumbing code requirements.", "score": 60, "skills": ["Understand structural penetration, insulation, firestopping, valves, basic electricity, and fuel gas and fuel oil systems", "Install Fuel Gas System"], "why": "Covers installing fuel gas systems; sizing and designing them to code is not named.",
+     "asked_by": [
+      {"college": "Orange Coast College", "code": "CNST A265", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_42585338847_p4of4.json", "says": "Size, design and assemble/install the different types of gas appliance supply systems to meet the mechanical and plumbing code requirements."},
+      {"college": "Bakersfield College", "code": "CNST B8", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "size, design and assemble/install the different types of gas appliance supply systems to meet the mechanical and plumbing code requirements."},
+      {"college": "Foothill College", "code": "APPT 163", "kind": "outcome", "read": "kb/course_outcomes/foothill/read_47078468453_p2of4.json", "says": "A student will be able to apply UPC to all gas pipe sizing."}
+     ]},
+    {"says": "Assemble the design of a properly sized hot and cold water supply system.", "score": 85, "skills": ["Describe DWV and water distribution systems and know how to size, install, and test DWV and water supply piping", "Have knowledge of simple machine mechanics, techniques for sizing water supply systems, and the conversion of English and metric weights and measures", "Install Water Heater"], "why": "Covers sizing and installing water supply piping and water heaters; drawing up the design is not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "CNST B8", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "Assemble the design of a properly sized hot and cold water supply system."},
+      {"college": "Foothill College", "code": "APPT 163", "kind": "outcome", "read": "kb/course_outcomes/foothill/read_47078468453_p2of4.json", "says": "A student will be able to apply UPC to all water pipe sizing."},
+      {"college": "Orange Coast College", "code": "CNST A265", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p4of4.json", "says": "Assemble the design of a properly sized hot and cold water supply system."}
+     ]},
+    {"says": "Size, design and assemble/install the different types of household sanitary plumbing drainage system and water supply systems to meet the plumbing code requirements.", "score": 85, "skills": ["Describe DWV and water distribution systems and know how to size, install, and test DWV and water supply piping", "Know how to install and testing DWV piping, roof, floor and area drains, water supply piping, fixtures, valves, and water heaters", "Measure area and volume and size DWV and storm drainage systems"], "why": "Covers sizing, installing and testing drain and water systems; designing them to code is not named.",
+     "asked_by": [
+      {"college": "Orange Coast College", "code": "CNST A265", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_42585338847_p4of4.json", "says": "Size, design and assemble/install the different types of household sanitary plumbing drainage system and water supply systems to meet the plumbing code requirements."},
+      {"college": "Bakersfield College", "code": "CNST B8", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "size, design and assemble/install the different types of household sanitary plumbing drainage system and water supply systems to meet the plumbing code requirements."}
+     ]},
+    {"says": "Demonstrate competency when using the hand tools, power tools, and special trade tools of the plumbing industry.", "score": 100, "skills": ["Know how to use tools of the trade, and can explain how basic math is used by plumbers", "Plumbing Tools", "Tools of the Trade"], "why": "Covers using the tools of the trade.",
+     "asked_by": [
+      {"college": "Orange Coast College", "code": "CNST A265", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_42585338847_p4of4.json", "says": "Demonstrate competency when using the hand tools, power tools, and special trade tools of the plumbing industry."},
+      {"college": "Bakersfield College", "code": "CNST B8", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "demonstrate competency when using the hand tools, power tools, and special trade tools of the plumbing industry."}
+     ]},
+    {"says": "Interpret and apply basic plumbing mathematical calculations.", "score": 100, "skills": ["Know how to use tools of the trade, and can explain how basic math is used by plumbers", "Have knowledge of basic plumbing math and reading and interpreting commercial drawings", "Plumbing Math"], "why": "Covers plumbing math.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "CNST B8", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "Interpret and apply basic plumbing mathematical calculations."},
+      {"college": "Orange Coast College", "code": "CNST A265", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p4of4.json", "says": "Interpret and apply basic plumbing mathematical calculations."}
+     ]},
+    {"says": "Recognize and understand different types of sewage disposal systems.", "score": 100, "skills": ["Understand compressed air systems, hydronic and solar heating systems, medical gas and vacuum systems, and private well and sewage systems", "Understand private well and waste disposal systems", "Private Sewage Systems"], "why": "Covers private sewage and waste disposal systems.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "CNST B8", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "Recognize and understand different types of sewage disposal systems."},
+      {"college": "Orange Coast College", "code": "CNST A265", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p4of4.json", "says": "Recognize and understand different types of sewage disposal systems."}
+     ]},
+    {"says": "Recognize the general nature and application of all gases used in plumbing.", "score": 70, "skills": ["Understand compressed air systems, hydronic and solar heating systems, medical gas and vacuum systems, and private well and sewage systems", "Understand structural penetration, insulation, firestopping, valves, basic electricity, and fuel gas and fuel oil systems", "Introduced to medical gas and vacuum systems"], "why": "Covers fuel gas, medical gas and compressed air; the nature of each gas is not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "CNST B8", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "Recognize the general nature and application of all gases used in plumbing."},
+      {"college": "Orange Coast College", "code": "CNST A265", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p4of4.json", "says": "Recognize the general nature and application of all gases used in plumbing, especially Southern California natural gas."}
+     ]},
+    {"says": "Interpret basic fundamental blueprints and prepare materials lists from self produced piping system design sketches.", "score": 60, "skills": ["Understand how to read and interpret plumbing drawings", "Have knowledge of basic plumbing math and reading and interpreting commercial drawings", "Plumbing Drawings"], "why": "Covers reading plumbing drawings; sketching a design and listing its materials are not named.",
+     "asked_by": [
+      {"college": "Orange Coast College", "code": "CNST A265", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p4of4.json", "says": "Interpret basic fundamental blueprints and prepare materials lists from self produced piping system design sketches."},
+      {"college": "Bakersfield College", "code": "CNST B8", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "Interpret basic fundamental blueprints and prepare materials lists from self-produced piping system design sketches"}
+     ]},
+    {"says": "Recognize and use isometric graphing systems", "score": 35, "skills": ["Understand how to read and interpret plumbing drawings", "Plumbing Drawings"], "why": "Covers reading plumbing drawings; isometric drawing is not named.",
+     "asked_by": [
+      {"college": "Foothill College", "code": "APPT 163", "kind": "objective", "read": "kb/course_outcomes/foothill/read_47078468453_p2of4.json", "says": "Recognize and use isometric graphing systems"}
+     ]}
+   ]},
+  {
+   "id": "CNST M1077",
+   "title": "Fundamentals of Plumbing",
+   "fits": "The plumbing course for students in the construction trades.",
+   "on_file": ["College of the Desert", "Long Beach City College", "Los Angeles Trade Technical College"],
+   "rows": [
+    {"says": "Calculate, design, size, and install residential sanitary drainage systems to meet code requirements.", "score": 85, "skills": ["Know how to install and testing DWV piping, roof, floor and area drains, water supply piping, fixtures, valves, and water heaters", "Measure area and volume and size DWV and storm drainage systems", "Sizing DWV Systems"], "why": "Covers sizing and installing drainage systems; designing them to code is not named.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "CONST 220", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p2of4.json", "says": "Calculate, design, size, and install residential sanitary drainage systems to meet code requirements."},
+      {"college": "Los Angeles Trade Technical College", "code": "PLUMBNG 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Calculate the total fall of building sewer, and the depth to dig at point of connection, in order to properly install a building sewer.The student will be able to calculate grade and fall of drainage and building drain to sewer."}
+     ]},
+    {"says": "Calculate, design, size, and install residential water supply systems to meet code requirements.", "score": 85, "skills": ["Describe DWV and water distribution systems and know how to size, install, and test DWV and water supply piping", "Know how to install and testing DWV piping, roof, floor and area drains, water supply piping, fixtures, valves, and water heaters", "Have knowledge of simple machine mechanics, techniques for sizing water supply systems, and the conversion of English and metric weights and measures"], "why": "Covers sizing and installing water supply piping; designing it to code is not named.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "CONST 220", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p2of4.json", "says": "Calculate, design, size, and install residential water supply systems to meet code requirements."}
+     ]},
+    {"says": "Demonstrate competency using hand and power tools, along with specialty tools, utilized within the plumbing trade.", "score": 100, "skills": ["Know how to use tools of the trade, and can explain how basic math is used by plumbers", "Tools of the Trade"], "why": "Covers using the tools of the trade.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "CONST 220", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p2of4.json", "says": "Demonstrate competency using hand and power tools, along with specialty tools, utilized within the plumbing trade."}
+     ]},
+    {"says": "Outline the safety procedures for hand and power tools used in plumbing application.", "score": 90, "skills": ["Familiar with plumbing tools, math, drawings, codes, and safety considerations", "Understand the safety hazards of the trade and applicable precautions", "Plumbing Safety"], "why": "Covers the hazards and precautions of the trade; tool safety is not named by itself.",
+     "asked_by": [
+      {"college": "College of the Desert", "code": "ACT 330", "kind": "outcome", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Outline the safety procedures for hand and power tools used in plumbing application."},
+      {"college": "College of the Desert", "code": "ACT 30", "kind": "objective", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Identify the hazards and safety precautions associated with copper piping.", "printed_code": "ACT 030"}
+     ]},
+    {"says": "Recognize the various types of drain, waste, and vent fittings and describe their application.", "score": 100, "skills": ["Identify types of pipe materials and fittings, valves, and fixtures", "Introduced to plastic pipe and fittings as well as copper tube, cast iron pipe, and steel pipe", "Familiar with common plumbing fixtures, DWV systems, and water distribution systems"], "why": "Covers types of fittings and the drain, waste and vent systems that use them.",
+     "asked_by": [
+      {"college": "College of the Desert", "code": "ACT 330", "kind": "outcome", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Recognize the various types of drain, waste, and vent fittings and describe their application."}
+     ]},
+    {"says": "Demonstrate the procedure for installing rough plumbing and finish fixtures.", "score": 100, "skills": ["Know how to install and testing DWV piping, roof, floor and area drains, water supply piping, fixtures, valves, and water heaters", "Install DWV System", "Install Water Line"], "why": "Covers installing drain and water piping, fixtures and valves.",
+     "asked_by": [
+      {"college": "College of the Desert", "code": "ACT 30", "kind": "outcome", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Demonstrate the procedure for installing rough plumbing and finish fixtures.", "printed_code": "ACT 030"}
+     ]},
+    {"says": "Explain the proper procedure for pressure testing plastic pipes.", "score": 80, "skills": ["Describe DWV and water distribution systems and know how to size, install, and test DWV and water supply piping", "Introduced to plastic pipe and fittings as well as copper tube, cast iron pipe, and steel pipe", "Know how to install and testing DWV piping, roof, floor and area drains, water supply piping, fixtures, valves, and water heaters"], "why": "Covers testing drain and water piping, and plastic pipe; pressure testing is not named.",
+     "asked_by": [
+      {"college": "College of the Desert", "code": "ACT 30", "kind": "objective", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Explain the proper procedure for pressure testing plastic pipes.", "printed_code": "ACT 030"}
+     ]},
+    {"says": "Describe the proper procedure for measuring, reaming, cutting, and joining copper piping.", "score": 65, "skills": ["Know how to use tools of the trade, and can explain how basic math is used by plumbers", "Introduced to plastic pipe and fittings as well as copper tube, cast iron pipe, and steel pipe", "Copper Tube/Fittings"], "why": "Covers copper tube, its fittings and the tools; the steps of joining it are not named.",
+     "asked_by": [
+      {"college": "College of the Desert", "code": "ACT 30", "kind": "objective", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Describe the proper procedure for measuring, reaming, cutting, and joining copper piping.", "printed_code": "ACT 030"}
+     ]},
+    {"says": "Calculate the total fall of building sewer, and the depth to dig at point of connection, in order to properly install a building sewer.", "score": 45, "skills": ["Have knowledge of basic plumbing math and reading and interpreting commercial drawings", "Measure area and volume and size DWV and storm drainage systems", "Plumbing Math"], "why": "Covers plumbing math and sizing drains; the fall and depth of a building sewer are not named.",
+     "asked_by": [
+      {"college": "Los Angeles Trade Technical College", "code": "PLUMBNG 112", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Calculate the total fall of building sewer, and the depth to dig at point of connection, in order to properly install a building sewer."}
+     ]},
+    {"says": "Identify significant code and health issues, violations, and consequences related to DWV systems.", "score": 30, "skills": ["Familiar with common plumbing fixtures, DWV systems, and water distribution systems", "Have obtained business and leadership skills and an awareness of codes"], "why": "Covers drain, waste and vent systems and an awareness of codes; health risks and violations are not named.",
+     "asked_by": [
+      {"college": "College of the Desert", "code": "ACT 30", "kind": "objective", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Identify significant code and health issues, violations, and consequences related to DWV systems.", "printed_code": "ACT 030"}
+     ]}
+   ]}
+ ]
+}

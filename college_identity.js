@@ -54,7 +54,12 @@
   var REST = (window.CPL_SUPABASE_URL || "https://hvuwhnbuahrtptokpqfh.supabase.co") + "/rest/v1";
   var state = { live: null, contacts: null, error: null, loading: false, expanded: {}, q: "",
     // The short-name editor (S545): the live table public.college_short_names, keyed by its canonical name.
-    shorts: null, shortsError: null, shortEdit: null, shortDraft: "", shortBusy: false, shortNote: "" };
+    shorts: null, shortsError: null, shortEdit: null, shortDraft: "", shortBusy: false, shortNote: "",
+    fig: null };   // the figure whose entities alone are listed: a key of HAS
+  var HAS = {
+    variants: function (c) { return (c.variants || []).length > 0; },
+    district: function (c) { return !!c.district; }
+  };
 
   function snap() { return window.CPL_COLLEGE_IDENTITY || null; }
   function esc(s) {
@@ -177,11 +182,6 @@
       "#college-identity-root { text-align:left; }",
       ".cid-h { font-size:1.05rem; margin:0 0 4px; color:var(--text-body, #1c2433); }",
       ".cid-sub { font-size:.86rem; color:var(--text-muted, #5a6478); max-width:var(--cpl-measure,none); margin:0 0 14px; }",
-      ".cid-stats { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 16px; }",
-      ".cid-stat { flex:1 1 150px; border:1px solid var(--border, #d8dde6); border-radius:10px; padding:10px 12px; background:var(--surface-opaque, #fff); }",
-      ".cid-stat b { display:block; font-size:1.35rem; line-height:1.15; color:var(--text-body, #1c2433); }",
-      ".cid-stat span { font-size:.76rem; color:var(--text-muted, #5a6478); }",
-      ".cid-stat.warn { border-color:var(--crimson, #920000); }",
       ".cid-note { font-size:.82rem; color:var(--text-muted, #5a6478); margin:8px 0; max-width:var(--cpl-measure,none); }",
       ".cid-flag { border-left:3px solid var(--crimson, #920000); padding:8px 11px; margin:10px 0; background:var(--surface-subtle, #f2f6fb); font-size:.85rem; }",
       ".cid-sec { margin:20px 0 0; }",
@@ -224,7 +224,7 @@
        * line. Below 560px each entity is a block of labeled lines, the
        * program_requirements.js pattern; the header row stays for a screen
        * reader, out of sight. */
-      "@media (max-width:560px) { .cid-stat { flex:1 1 100%; }"
+      "@media (max-width:560px) {"
         + " .cid-t thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }"
         + " .cid-t, .cid-t tbody, .cid-t tr { display:block; width:100%; }"
         + " .cid-t tbody tr { border-bottom:1px solid var(--border, #d8dde6); padding:4px 0; }"
@@ -251,8 +251,12 @@
     });
   }
 
-  function stat(v, label, warn) {
-    return '<div class="cid-stat' + (warn ? " warn" : "") + '"><b>' + esc(v) + "</b><span>" + esc(label) + "</span></div>";
+  /* An open figure (cpl-figs, the look every COBI view shares, commons_look.js): "118 of 128" filters the roster to those
+   * 118 and lets go on a second press. A whole count, or none, is text. */
+  function stat(n, of, label, key) {
+    var on = key && n > 0 && n < of, tag = on ? "button" : "div";
+    return "<" + tag + (on ? ' type="button" data-fig="' + key + '" aria-pressed="' + (state.fig === key) + '"' : "") + "><b>" + num(n)
+      + (key ? " <small>of " + num(of) + "</small>" : "") + "</b> <span>" + esc(label) + "</span></" + tag + ">";
   }
 
   function render(root) {
@@ -274,15 +278,15 @@
     if (state.loading) h += '<p class="cid-note">Reading map_colleges&hellip;</p>';
 
     if (live) {
-      var withVar = live.filter(function (c) { return (c.variants || []).length; }).length;
-      var withDist = live.filter(function (c) { return c.district; }).length;
+      var withVar = live.filter(HAS.variants).length;
+      var withDist = live.filter(HAS.district).length;
       var dists = {};
       live.forEach(function (c) { if (c.district) dists[c.district] = 1; });
-      h += '<div class="cid-stats">'
-        + stat(num(live.length), "entities in map_colleges")
-        + stat(num(withVar) + " of " + num(live.length), "carry name variants", withVar === 0)
-        + stat(num(withDist) + " of " + num(live.length), "carry a district", withDist === 0)
-        + stat(num(Object.keys(dists).length), "distinct districts")
+      h += '<div class="cpl-figs">'
+        + stat(live.length, 0, "entities in map_colleges")
+        + stat(withVar, live.length, "carry name variants", "variants")
+        + stat(withDist, live.length, "carry a district", "district")
+        + stat(Object.keys(dists).length, 0, "distinct districts")
         + "</div>";
 
       // ⭐ The tab checks its own snapshot.
@@ -420,6 +424,7 @@
     if (live) {
       var q = (state.q || "").toLowerCase();
       var rows = live.filter(function (c) {
+        if (state.fig && !HAS[state.fig](c)) return false;
         if (!q) return true;
         if (String(c.college_name).toLowerCase().indexOf(q) >= 0) return true;
         if (String(c.district || "").toLowerCase().indexOf(q) >= 0) return true;
@@ -541,6 +546,15 @@
     }
 
     wireShorts(root);
+
+    Array.prototype.forEach.call(root.querySelectorAll("[data-fig]"), function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-fig");
+        state.fig = state.fig === k ? null : k;
+        render(root);
+        root.querySelector('[data-fig="' + k + '"]').focus({ preventScroll: true });
+      });
+    });
 
     var qEl = root.querySelector("#cid-q");
     if (qEl) {
@@ -711,6 +725,6 @@
    * listener never fires and the tab would render only via the boot block's
    * explicit activate(), which works right up until someone removes it. */
   window.addEventListener("cpl-tab-activated", function (e) {
-    if (e && e.detail && e.detail.tab === "college-identity") activate();
+    if (e && e.detail && e.detail.tab === "college-identity") activate(); else state.fig = null;
   });
 })();
