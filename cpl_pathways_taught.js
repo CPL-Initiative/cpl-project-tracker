@@ -368,5 +368,18 @@
     ].join("\n") }));
   }
 
-  window.CPL_PATHWAYS_TAUGHT = { read: read, of: of, join: join, opensAt: opensAt };
+  /* Related credit, for a certification no college credits yet: the Catalog's own course credentials in the same work, picked by
+     reading each course's outcomes (2026-12-30). The college, courses and units are read from the Catalog, so they follow MAP. */
+  var RELATED = {
+    "Medical assistant (CCMA)": ["Medical Assisting Administrative Procedures", "Medical Assisting Clinical Procedures", "Medical Assisting Laboratory Procedures", "Medical Assisting Practicum", "Medical Terminology"],
+    "Medical administrative and office assistant": ["Medical Assisting Administrative Procedures", "Medical Insurance Billing and Coding"],
+    "Phlebotomy technician (CPT1)": ["Medical Assisting Laboratory Procedures"],
+    "Dental assistant (RDA)": ["Basic Dental Sciences", "Oral Radiology", "Dental Office Procedures", "Dental Assisting Orientation"],
+    "Veterinary assistant": ["Introduction to Veterinary Technology", "Preparation for Veterinary Surgical and Dental Assistance", "Veterinary Assistance and Nursing: Animal Handling", "Veterinary Assistance and Nursing: Emergency Procedures", "Veterinary Equipment, Operation, Instrumentation and Safety", "Veterinary Laboratory Procedures", "Veterinary Medical Office Procedures"],
+    "Landscaping contractor (C-27)": ["Landscape Installation and Maintenance 1", "Landscape Irrigation Systems", "Landscape and Turfgrass Management", "Landscape Design"],
+    "Forklift operator": ["Forklift Fundamentals", "Apprenticeship Forklift Orientation Initial"],
+    "Radiologic and X-ray technician": ["Introduction to Radiologic Technology", "Fundamentals of Radiologic Technology"],
+    "Physical therapy aide": ["Preparing for Careers in Physical Therapy"]
+  };
+  window.CPL_PATHWAYS_TAUGHT = { read: read, of: of, join: join, opensAt: opensAt, RELATED: RELATED };
 })();

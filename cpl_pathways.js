@@ -4975,7 +4975,8 @@
         bar({ what: c.t, exhibits: (r || {}).ex || [], opener: by, listTitle: "Exhibits for this credential" });
       },
       adopt: function (c, by) { requestAdopt(pickedCollege, (credSet(pickedCollege).could || []).filter(function (x) { return x.t === c.t; })[0] || { t: c.t }, by); },
-      request: function (c, by) { taught().request(c, { college: pickedCollege, bar: openGetCreditBar }, by); },
+      request: function (c, by, at) { taught().request(c, { college: at || pickedCollege, bar: openGetCreditBar }, by); },
+      teaches: function (t) { return askClasses().then(function () { var S = window.CPL_PATHWAYS_SCHOOL; return S ? S.teaches(t, pickedCollege || school) : []; }); },
       evidence: function (c, course, by) {
         bar({ what: c.t, opener: by, heading: "Evidence", via: course + " at " + pickedCollege, frameTitle: "Evidence for " + c.t,
           url: "library/adopt/evidence/?" + [["credential", c.t], ["issuer", c.i], ["college", pickedCollege], ["course", course]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&") });
@@ -4988,7 +4989,7 @@
     return Object.assign(ctx, { site: site === "*" ? "" : site, rows: T, data: D, failed: !!adoptState.error || taughtState.read && !T,
       collegeName: function (k) { return (D.colleges[k] || [])[0] || ""; },
       seat: function (host) { getBar.closed = null; getBar.opener = null; getBar.host = host; },
-      request: function (c, by) { T.request(c, { college: "", bar: openGetCreditBar }, by); } });
+      request: function (c, by, at) { T.request(c, { college: at || "", bar: openGetCreditBar }, by); } });
   }
   /* An address can name a group of the Adult Ed page (EMT certification), as that page's own links do: the credential it
      stands for takes the address's place, or the list of the several it stands for (cpl_pathways_taught.js, page). */
