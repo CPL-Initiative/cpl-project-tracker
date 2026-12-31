@@ -28,7 +28,8 @@
     IN + " .cplpys-form .cpladp-row label { font-weight:400; }",
     IN + " .cplpys-form a { text-decoration:none; text-underline-offset:3px; }",   // map_links.js draws its line at rest
     IN + " .cplpys-form a:hover, " + IN + " .cplpys-form a:focus-visible { text-decoration:underline; }",
-    IN + " .cplpys dl { display:grid; grid-template-columns:max-content minmax(0, 1fr); gap:6px 26px; margin:10px 0 28px; }",
+    IN + " .cplpys dl { display:grid; grid-template-columns:max-content minmax(0, 1fr); gap:6px 26px; margin:10px 0 18px; }",
+    IN + " .cplpys .cplpys-next { margin:0 0 30px; }",
     IN + " .cplpys dt { color: var(--text-muted); }",
     IN + " .cplpys dd { margin:0; color: var(--text-strong); overflow-wrap:anywhere; }",
     IN + " .cplpys dd span { display:block; }",
@@ -79,7 +80,8 @@
     row("Course", [code + (title ? ", " + title : "")]);
     row(got.exhibits.length === 1 ? "Exhibit" : "Exhibits", got.exhibits.map(window.CPL_PATHWAYS_COURSE.plain));
     row("College", [got.college]);
-    return [t.el("h3", "cplpf-h2", "Your request"), t.el("dl", null, rows)];
+    var write = t.opens(t.F.next("Draft letter", function () { letter(t, code, write); }));
+    return [t.el("h3", "cplpf-h2", "Your request"), t.el("dl", null, rows), t.el("p", "cplpys-next", [t.named(write, "Draft letter to " + got.college)])];
   }
   // The other courses in one sentence, each the word that opens its own form.
   function courses(t, rest) {
@@ -118,8 +120,6 @@
     box.setAttribute("aria-label", "Request recorded");
     function toPathway() { t.k.openPart({}); }
     if (rest.length) cards.appendChild(t.F.card([t.named(t.F.word(name.spell(rest.length) + " more " + (rest.length === 1 ? "course" : "courses"), toPathway), name.spell(rest.length) + " more " + (rest.length === 1 ? "course" : "courses") + " on this pathway"), courses(t, rest)]));
-    var say = t.opens(t.F.word("Letter", function () { letter(t, code, say); }));
-    cards.insertBefore(t.F.card([t.named(say, "Letter to " + of(rec, code).college), t.el("p", null, "Ready for you to send.")]), cards.firstChild);
     cards.appendChild(t.F.card([t.out(PLAN + encodeURIComponent(rec.college), "College CPL Plan"), t.el("p", null, "One page to share.")]));
     // The Catalog's own list for the college, once it is read. With none, or none to read, the card is left out.
     t.P.adoptFirst(rec.college).then(function (recs) {
