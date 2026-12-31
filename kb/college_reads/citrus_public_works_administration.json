@@ -1,0 +1,19 @@
+{
+ "_readme": "S881, 2026-12-30: Citrus College's Public Works Administration certificate (11244). Its record was read from the discipline page and holds no course; the plan of S739 (s739a_citrus_pages.json) had named its own page. No model call.",
+ "college": "Citrus College",
+ "questions": {
+  "own_page": "The program's own page: its heading, its award, its course list and its total."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "pages": [
+  {
+   "url": "https://catalog.citruscollege.edu/disciplines/public-works/public-works-administration-certificate-achievement/",
+   "answers": [
+    "own_page"
+   ],
+   "expand": true
+  }
+ ]
+}

@@ -4,93 +4,61 @@
  "shape": "certificate",
  "title": "Public Works Administration",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://catalog.citruscollege.edu/disciplines/public-works/",
+ "source_url": "https://catalog.citruscollege.edu/disciplines/public-works/public-works-administration-certificate-achievement/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 8787,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 8787,
-    "output_tokens": 1191,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1191,
-  "output_tokens_details": {
-   "thinking_tokens": 319
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.05897,
- "ms": 11440,
- "seconds": 12.4,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 4,
    "listed": 9,
-   "share": 0.0,
+   "share": 0.444,
    "missing": [
     "ITIS130",
     "MATH150",
-    "PUB155",
     "PUB159",
     "PUB160",
-    "PUB161",
-    "PUB164",
-    "PUB165",
-    "PUB166"
+    "PUB165"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 2,
+   "codes": [
+    "PUB151",
+    "PUB157"
+   ],
+   "flagged": [
+    "PUB151",
+    "PUB157"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    18.0,
+    18.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 7,
+   "program": 9,
    "courses": 0,
-   "count": 7,
+   "count": 9,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
@@ -105,15 +73,15 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Courses",
+   "section_heading": "Certificate in Public Works Administration",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 18,
+    "max": 18
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -131,62 +99,127 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Describe and explain the fundamentals of street maintenance.",
-    "Describe and explain the ability to read and interpret plans.",
-    "Properly demonstrate a clear understanding of inspection records, duties, and job diary techniques.",
-    "Demonstrate a clear understanding of codes and ordinances.",
-    "Explain how to effectively use resources to administer infrastructure maintenance.",
-    "Demonstrate knowledge of equipment and techniques used for street maintenance.",
-    "Explain preventative methods and materials, emphasizing the importance of the need for longevity, in street construction and maintenance."
+    "Demonstrate effective communication, both orally and in writing.",
+    "Demonstrate the ability to estimate quantities and costs for the bidding process in a public works construction project.",
+    "Explain how to effectively use resources to deliver Public Works capital construction and/or infrastructure maintenance projects.",
+    "Demonstrate the ability to use current technology related to the construction and maintenance process.",
+    "Interpret construction documents (contracts, specifications, and drawings) requirements applied in public works construction projects.",
+    "Recognize basic construction means, methods, materials and equipment employed in public works construction and maintenance.",
+    "Understand the quality assurance & control measures employed in public works, emphasizing the importance of the need for quality and longevity of capital construction and maintenance projects",
+    "Recognize basic safety hazards on a construction site and standard prevention measures.",
+    "Discuss basic principles of ethics in Public Works."
    ],
    "careers": []
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "PUB 151",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PUB 155",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PUB 157",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PUB 161",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PUB 164",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PUB 166",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "ITIS 130",
-    "why": "not in the text; no requirements section for this award"
+    "code": "MATH150",
+    "why": "not printed on the program's page"
    },
    {
-    "code": "MATH 150",
-    "why": "not in the text; no requirements section for this award"
+    "code": "PUB160",
+    "why": "not printed on the program's page"
    },
    {
-    "code": "PUB 155",
-    "why": "appears only in the course descriptions; no requirements section for this award"
+    "code": "ITIS130",
+    "why": "not printed on the program's page"
    },
    {
-    "code": "PUB 159",
-    "why": "appears only in the course descriptions; no requirements section for this award"
+    "code": "PUB159",
+    "why": "not printed on the program's page"
    },
    {
-    "code": "PUB 160",
-    "why": "appears only in the course descriptions; no requirements section for this award"
-   },
-   {
-    "code": "PUB 161",
-    "why": "appears only in the course descriptions; no requirements section for this award"
-   },
-   {
-    "code": "PUB 164",
-    "why": "appears only in the course descriptions; no requirements section for this award"
-   },
-   {
-    "code": "PUB 165",
-    "why": "appears only in the course descriptions; no requirements section for this award"
-   },
-   {
-    "code": "PUB 166",
-    "why": "appears only in the course descriptions; no requirements section for this award"
+    "code": "PUB165",
+    "why": "not printed on the program's page"
    }
   ],
   "notes": [
-   "The supplied text has no requirements section for the Public Works Administration Certificate of Achievement. It holds only the discipline page footer, the Courses tab with course descriptions, and the outcomes tab. No blocks or totals could be recorded. A reviewer should fetch the program requirements tab or page.",
-   "The outcomes recorded are the discipline-level list ('This discipline prepares students to do the following:') from the Public Works discipline page. They are recorded on the assumption that this award shares them. Verify whether the certificate has its own outcomes.",
-   "No careers were recorded. The only career mentions appear in course descriptions, such as PUB 150 and PUB 155, not in a program section.",
-   "section_heading is the 'Courses' tab, because the text prints no heading for this award."
+   "The page prints one list, 'Required courses', and 'Total Units 18'. The state's list names nine courses: four of these six, and five the page does not print.",
+   "The page names no career: 'There are a variety of careers you can do with this major.'"
   ]
  },
- "extracted_run": "39726639865"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52838713431",
+ "hand_filed": {
+  "batch": "reread_20261230_citrus",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.citruscollege.edu/disciplines/public-works/public-works-administration-certificate-achievement/",
+  "retrieved": "2026-12-30 12:46 to 13:06 PT",
+  "match_confidence": 98,
+  "match_why": "the page is headed with the state's title and award, and prints four of the nine courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/citrus-cal-getc-page-s881",
+   "by": "S881, the page reader's runs of 2026-12-30",
+   "filed_by": "S881, 2026-12-30"
+  },
+  "staged_sha256": "02e55db0ee85a41486a0b0916f733bac2da0cd0758113bea0a178126950fd9c8",
+  "parser_notes": [
+   "the Requirements and Learning Outcomes sections, which the page keeps folded"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (9 listed)"
+ }
 }

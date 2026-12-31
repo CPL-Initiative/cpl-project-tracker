@@ -36,6 +36,11 @@ Occupational Safety (39074) and AAG Automotive Technician (45735), cited the cat
 title, which asks for the same courses and units, and held that program's outcomes. No rule named them, since each placed
 every course the state lists. Each now holds its own entry. Its guard is tests/missing_records_s880w_test.py.
 
+THE CITRUS BATCH, reread_20261230_citrus (apply DIR --batch reread_20261230_citrus). Two records at Citrus held no course.
+Cal-GETC (45031) had been read from the associate degree's own pattern, Option I, and its note named the right page, Option
+II. Public Works Administration (11244) had been read from its discipline's page. The first batch had left both as closed to
+the reader, which the college's catalog is not. Each now holds its own page. Its guard is tests/citrus_records_s881_test.py.
+
 THE SECOND BATCH, reread_20261229_wrong_page_1 (apply DIR --batch reread_20261229_wrong_page_1). 59 records at 30 colleges
 looked wrong on the live pages the same day: another program's page or courses, or letters a PDF's font had broken. Each has one
 verdict in its manifest:
@@ -114,6 +119,7 @@ AREA_CHOICE = "reread_20261230_area_choice"
 OWN_ENTRY = "reread_20261230_own_entry"
 WRONG_PAGE = "reread_20261229_wrong_page_1"
 WRONG_PAGE_2 = "reread_20261230_wrong_page_2"
+CITRUS = "reread_20261230_citrus"
 # Each batch's own words. The first keeps its names, which its test and the scripts that read its manifest use.
 BATCHES = {
     BATCH: {"what": WHAT, "handoff": HANDOFF, "verdicts": VERDICTS, "was": WAS},
@@ -128,6 +134,12 @@ BATCHES = {
         "handoff": {"branch": "claude/missing-records-21-s880", "by": "S880, the page reader's runs of 2026-12-30", "filed_by": "S880, 2026-12-30"},
         "verdicts": {"filed": "the current catalog prints the program, and the new record stands in the old one's place"},
         "was": {"another_page": "the record cites another program's entry, with the same courses, and holds that program's outcomes"},
+    },
+    CITRUS: {
+        "what": "A new catalog read in place of two Citrus College records that cited another page and held no course",
+        "handoff": {"branch": "claude/citrus-cal-getc-page-s881", "by": "S881, the page reader's runs of 2026-12-30", "filed_by": "S881, 2026-12-30"},
+        "verdicts": {"filed": "the current catalog prints the program, and the new record stands in the old one's place"},
+        "was": {"another_page": "the record cites a page that is not the program's own, and holds no course"},
     },
     WRONG_PAGE: {
         "what": "One verdict for each of 59 program records that looked wrong, and a new record where one was",

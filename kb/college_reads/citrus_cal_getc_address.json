@@ -1,0 +1,28 @@
+{
+ "_readme": "S881, 2026-12-30 (Sam: \"shouldn't we list the course cards from coci but note that they aren't matched with the catalog yet?\"): Citrus College's Cal-GETC (45031) was read from the page of its Option I pattern, so its record holds no course. This read finds the address of the page that prints Cal-GETC. No model call.",
+ "college": "Citrus College",
+ "questions": {
+  "address": "The address of the catalog page that prints the Cal-GETC pattern."
+ },
+ "keywords": [
+  "getc"
+ ],
+ "pages": [
+  {
+   "url": "https://catalog.citruscollege.edu/programs-study/graduation-requirements-associate-degree/",
+   "answers": [
+    "address"
+   ],
+   "links": "citruscollege\\.edu/.*(general|getc|transfer|option)",
+   "links_cap": 80
+  },
+  {
+   "url": "https://catalog.citruscollege.edu/programs-study/",
+   "answers": [
+    "address"
+   ],
+   "links": "citruscollege\\.edu/.*(general|getc|transfer|certificate-achievement)",
+   "links_cap": 120
+  }
+ ]
+}

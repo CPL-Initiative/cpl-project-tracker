@@ -1,0 +1,19 @@
+{
+ "_readme": "S881, 2026-12-30: the page Citrus College's Certificate in Cal-GETC (45031) names for its courses: General Education Requirements for Transfer to CSU or UC (Cal-GETC): Option II. The record on file was read from Option I. The address stands in the menu of the certificate's own page (run 52837609159). No model call.",
+ "college": "Citrus College",
+ "questions": {
+  "pattern": "The Cal-GETC areas, each with its rule and its courses."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "pages": [
+  {
+   "url": "https://catalog.citruscollege.edu/programs-study/graduation-requirements-associate-degree/general-education-requirements-transfer-calgetc-option-ii/",
+   "answers": [
+    "pattern"
+   ],
+   "expand": true
+  }
+ ]
+}
