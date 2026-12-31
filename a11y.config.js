@@ -583,6 +583,18 @@ const EMT_PROGRAMS = [["30144", "Early Childhood Education", "A.S. Degree", "KIN
   ["30164", "Kinesiology, Health and Wellness", "A.A. Degree", "KIN-30"], ["37440", "Kinesiology", "A.A- T Degree", "KIN-30"], ["40586", "Fitness Professionals", "Certificate of Achievement", "KIN-30"],
   ["41544", "Emergency Management and Homeland Security - Emergency Medical Services", "A.S. Degree", "EMS-50 EMS-51"], ["41738", "Emergency Management and Homeland Security", "Certificate of Achievement", "EMS-50 EMS-51"],
   ["41743", "Emergency Management and Homeland Security", "A.S. Degree", "EMS-50 EMS-51"], ["41752", "Emergency Management and Homeland Security - Emergency Medical Services", "Certificate of Achievement", "EMS-50 EMS-51"]];
+/* A certification no college gives credit for yet: the colleges that teach it, and credit in the same work. The class list
+   says which certifications those are (it is built again every night), so this opens one of them, phlebotomy while it is one. */
+const CPLPW_TEACH = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "library/adult-ed-cpl-starting-points/classes_by_credential.json"), "utf8")).teach || {};
+const CPLPW_NONE = CPLPW_TEACH["Phlebotomy technician (CPT1)"] ? "Phlebotomy technician (CPT1)" : Object.keys(CPLPW_TEACH)[0];
+const CPLPW_NONE_AT = "cpl-pathways/credential/" + encodeURIComponent(CPLPW_NONE);
+async function seedNoCredit(page, theme) {
+  await cplpwAt(page, CPLPW_NONE_AT);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, ".cplpcr-teach tbody tr");
+  await closeGreeting(page);
+  await page.waitForTimeout(400);
+}
 async function seedCredential(page, theme, at) {
   await page.route(/program_requirement_records\?select=control_number,program_title,award,courses/, (r) => r.fulfill({ json: EMT_PROGRAMS.map((x) => ({ control_number: x[0], program_title: x[1], award: x[2],
     courses: Object.fromEntries(x[3].split(" ").map((c) => [c, { here: { exhibits: [{ credential: "Emergency Medical Technician" }] } }])) })) }));
@@ -5628,6 +5640,23 @@ module.exports = {
     routes: [{ hash: CPLPW_CRED, name: "credential-dark" }],
     widths: [390, 1440],
     seed: (page) => seedCredential(page, "dark", CPLPW_CRED),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // A certification no college gives credit for yet: the colleges that teach it, each with its Request (2026-12-30).
+  "cpl-pathways-credential-no-credit": {
+    file: "index.html",
+    title: "CPL Pathways: a certification no college gives credit for, and the colleges that teach it",
+    routes: [{ hash: CPLPW_NONE_AT, name: "credential-no-credit" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedNoCredit(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-credential-no-credit-dark": {
+    file: "index.html",
+    title: "CPL Pathways: a certification no college gives credit for, dark",
+    routes: [{ hash: CPLPW_NONE_AT, name: "credential-no-credit-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedNoCredit(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   // A course beside its program's page, Get credit below it, and the list to take along (2026-12-27).

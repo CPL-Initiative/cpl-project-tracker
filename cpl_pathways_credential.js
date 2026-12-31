@@ -43,6 +43,19 @@
   }
   /* What the page says, from the records alone. here: the picked college's own credit; could: the courses it teaches that
      the credential fits; credit: every college that gives credit, the picked one first, then its region, then by units. */
+  // Where no college credits it yet: the colleges that credit course credentials in the same work, the most of them first.
+  function related(ctx, title, region) {
+    var list = ((window.CPL_PATHWAYS_TAUGHT || {}).RELATED || {})[title] || [], by = {}, out = [];
+    list.forEach(function (t) {
+      var x = ctx.credential(t);
+      ((x && x.a) || []).forEach(function (a) {
+        var n = ctx.collegeName(a[0]);
+        if (!by[n]) out.push(by[n] = { college: n, titles: [], units: 0, near: !!region && ctx.region(n) === region, here: !!ctx.college && ctx.same(n, ctx.college) });
+        by[n].titles.push(t); by[n].units += Number(a[1]) || 0;
+      });
+    });
+    return out.sort(function (x, y) { return y.here - x.here || y.titles.length - x.titles.length || y.near - x.near || y.units - x.units || x.college.localeCompare(y.college); });
+  }
   function model(ctx, c) {
     var t = ctx.classes(c.t), all = (t && t.programs) || [], own = ctx.school ? all.filter(function (p) { return p.school === ctx.school || ctx.same(p.school, ctx.school); }) : [], rows;
     var region = ctx.college ? ctx.region(ctx.college) : own.length ? own[0].region : "";
@@ -52,7 +65,7 @@
     programs.sort(function (x, y) { return y.own - x.own || y.near - x.near || y.adult - x.adult || x.school.localeCompare(y.school) || x.name.localeCompare(y.name); });
     var fits = (c.c || []).map(function (x) { var n = ctx.collegeName(x[0]); return { college: n, codes: codes(x[1]), near: !!region && ctx.region(n) === region, here: !!ctx.college && ctx.same(n, ctx.college) }; });
     fits.sort(function (x, y) { return y.here - x.here || y.near - x.near || x.college.localeCompare(y.college); });
-    return { title: c.t, issuer: c.i || "", ask: c.ask || null, region: region, school: own.length ? programs[0] : null, credit: rows, here: rows[0] && rows[0].here ? rows[0] : null, fits: fits, could: fits[0] && fits[0].here ? fits[0].codes : [],
+    return { title: c.t, issuer: c.i || "", ask: c.ask || null, region: region, school: own.length ? programs[0] : null, credit: rows, related: rows.length ? [] : related(ctx, c.t, region), here: rows[0] && rows[0].here ? rows[0] : null, fits: fits, could: fits[0] && fits[0].here ? fits[0].codes : [],
       classes: programs, adult: programs.filter(function (p) { return p.adult; }).length, regions: regionsOf(ctx, rows, fits, programs, region) };
   }
   // Each region with a class, a college that gives credit or one that could: how many of each, the picked college's first.
@@ -147,6 +160,19 @@
   function td(k, label) { var x = el("td", null, k); x.setAttribute("data-l", label); return x; }
   function th(k) { var x = el("th", null, k); x.setAttribute("scope", "row"); return x; }
 
+  // The colleges that already teach toward it, for credit: each can be asked. The list comes with the classes' own file.
+  function paintTeaches(m, ctx, c) {
+    var host = el("div", "cplpcr-teach"), ask = m.ask && !m.ask.review;
+    ctx.teaches(m.title).then(function (list) {
+      if (now !== ctx || !list || !list.length) return;
+      R().fill(host, [el("h4", "cplpf-h3", "Colleges that teach it")].concat(table("Colleges that teach toward " + m.title, ["College", "Courses"].concat(ask ? ["Request"] : []), list, FEW, function (r) {
+        var b = ask ? F().word("Request", function () { ctx.request(c, b, r.college); }) : null;
+        if (b) b.setAttribute("aria-label", "Request: " + m.title + " at " + r.college);
+        return [th([F().word(r.college, function () { ctx.go({ college: r.college, cred: m.title }); })]), td(W().said(few(r.codes)), "Courses")].concat(b ? [td([b], "Request")] : []);
+      })));
+    }, function () {});
+    return host;
+  }
   function paintCredit(m, ctx, c) {
     var kids = [R().heading("Credit")], b, e, w = W();
     if (m.here) {
@@ -168,6 +194,10 @@
         return [th([F().word(r.college, function () { ctx.go({ college: r.college, cred: m.title }); })]), td(r.codes.length ? w.said(r.codes) : "", "Courses")].concat(units ? [td(r.units ? w.amount(r.units, null, "units") : "TBA", "Units")] : []);
       });
     }
+    if (!m.credit.length && ctx.teaches) kids.push(paintTeaches(m, ctx, c));
+    if (m.related.length) kids = kids.concat([el("h4", "cplpf-h3", "Related credit")], table("Credit related to " + m.title, ["College", "Courses", "Units"], m.related, FEW, function (r) {
+      return [th(r.college), td(r.titles.map(function (t) { return el("div", null, [F().word(t, function () { ctx.go({ college: ctx.college, cred: t }); })]); }), "Courses"), td(r.units ? w.amount(r.units, null, "units") : "", "Units")];
+    }));
     if (m.credit.length) kids = kids.concat([el("h4", "cplpf-h3", "Colleges that give credit")], rows("Colleges that give credit for " + m.title, m.credit, true));
     if (m.fits.length) kids.push(el("div", "cplpcr-could", [el("h4", "cplpf-h3", "Colleges that could adopt it")].concat(rows("Colleges that could adopt " + m.title, m.fits, false))));
     R().fill(V.credit, kids);
@@ -260,5 +290,5 @@
     ].join("\n");
     document.head.appendChild(s);
   }
-  window.CPL_PATHWAYS_CREDENTIAL = { draw: draw, page: function () { return V && V.page; }, model: model, codes: codes, reach: reach, table: table, td: td, th: th, share: share, css: ensureCss };
+  window.CPL_PATHWAYS_CREDENTIAL = { few: few, draw: draw, page: function () { return V && V.page; }, model: model, codes: codes, reach: reach, table: table, td: td, th: th, share: share, css: ensureCss };
 })();

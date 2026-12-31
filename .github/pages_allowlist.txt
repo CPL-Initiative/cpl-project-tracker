@@ -68,6 +68,7 @@ withhold kb/reference/apprenticeship_sprint_goals.json
 withhold kb/reference/outline_partial.json
 withhold kb/reference/elumen_renamed_course_pages.json
 withhold kb/reference/outline_reads_on_branches.json
+withhold kb/reference/certification_course_words.json
 withhold kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv
 withhold kb/reference/courses_rulings_2026-12-26_folds.csv
 withhold kb/reference/courses_rulings_2026-12-26_subjects.csv
