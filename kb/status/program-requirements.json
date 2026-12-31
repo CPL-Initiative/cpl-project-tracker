@@ -2183,10 +2183,10 @@
     {
       "day": "2026-12-31",
       "active": 20282,
-      "complete": 16179,
+      "complete": 16163,
       "colleges": 118,
-      "gaps_noted": 3058,
-      "set_aside": 948,
+      "gaps_noted": 3047,
+      "set_aside": 974,
       "duplicate_in_coci": 26,
       "tail": 97
     }
