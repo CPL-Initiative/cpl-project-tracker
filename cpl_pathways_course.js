@@ -210,7 +210,7 @@
       if (!college) return li;
       if (kind || e.exhibit) li.appendChild(t.el("span", "k", [kind, e.exhibit && "MAP exhibit " + e.exhibit].filter(Boolean).join(" · ") + (through ? ", through " + through + ", the credit version of this course" : "")));
       if (!e.exhibit) return li;
-      if (!X.opens(e)) { li.appendChild(t.el("span", "k", "Find it on the college’s credit page.")); return li; }
+      if (!X.opens(e)) { li.appendChild(t.el("span", "k", "Find it on the college’s CPL page.")); return li; }
       var go = t.named(t.el("button", "cplpw-rgo", "Get credit"), "Get credit on MAP exhibit " + e.exhibit);
       go.type = "button";
       t.opens(go, true);
@@ -305,13 +305,13 @@
      picked a college yet, and says so. */
   function steps(t, url) {
     var c = t.rec.college, short = t.plain.short, kids = [t.h3(t.k.student ? "Your next step" : "A student’s next step")], go;
-    if (url === undefined) kids.push(t.quiet("Reading the college’s credit page…"));
+    if (url === undefined) kids.push(t.quiet("Reading the college’s CPL page…"));
     else if (url) {
       go = t.named(t.out(url, "Request credit"), "Request credit at " + c + " (opens in a new tab)");
       go.className = "cplpf-go";
       kids.push(t.el("p", "cplpyc-go", [go]), t.el("p", null, "Find your class or certificate, then press Request CPL. The college decides."));
-    } else kids.push(t.el("p", null, (url === null ? c + "’s credit page did not load." : c + " has no credit page on file.") + " Ask through Credit for Being You, below."));
-    kids.push(t.h3("Not enrolled yet?"), t.el("p", null, ["Credit goes on an enrolled student’s record. ", t.out(APPLY, "Apply through CCCApply"), ", free."]));
+    } else kids.push(t.el("p", null, (url === null ? c + "’s CPL page did not load." : c + " has no CPL page on file.") + " Ask through Credit for Being You, below."));
+    kids.push(t.h3("Not enrolled yet?"), t.el("p", null, ["CPL goes on an enrolled student’s record. ", t.out(APPLY, "Apply through CCCApply"), ", free."]));
     if (url || url === undefined) kids.push(t.h3("Still choosing?"), t.el("p", null, ["Compare every college at ", t.out(PORTAL, "Credit for Being You"), "."]));
     else kids.push(t.h3("Ask here"), t.el("p", null, [t.out(PORTAL, "Credit for Being You"), ". Choose " + short + " there."]));
     return t.el("div", "steps", kids);
@@ -369,8 +369,8 @@
   function credit(t, code, opener) {
     ensureCss();
     var k = t.k, info = code ? t.info(code) : {}, ex = opensOn(t, code, info), fits = ex.filter(t.P.exhibit.opens).length <= t.P.exhibit.most, back = !k.part.card && code ? { course: code } : {}, list = toBring(t, code, info, ex), next = steps(t);
-    var bar = t.P.bar({ college: t.rec.college, what: code ? "for " + code : "", exhibits: fits ? ex : [], opener: opener, via: t.plain.of(t.rec.college) + " credit page, all courses",
-      says: k.student ? t.plain.of(t.rec.college) + " credit page" : "",
+    var bar = t.P.bar({ college: t.rec.college, what: code ? "for " + code : "", exhibits: fits ? ex : [], opener: opener, via: t.plain.of(t.rec.college) + " CPL page, all courses",
+      says: k.student ? t.plain.of(t.rec.college) + " CPL page" : "",
       before: [list, next], landed: function (url) { var is = steps(t, url); next.parentNode.replaceChild(is, next); next = is; }, cls: "cplpyc-bar", quiet: !opener, closed: function () { k.closePart(back); } });
     if (bar) bar._paint = function () { var is = toBring(t, code, info, ex); list.parentNode.replaceChild(is, list); list = is; };
     return bar;

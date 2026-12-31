@@ -97,7 +97,7 @@
         if (i) p.appendChild(document.createTextNode(i === words.length - 1 ? " and " : ", "));
         p.appendChild(w);
       });
-      p.appendChild(document.createTextNode(also ? " could take another credential." : " could take a credential another college credits."));
+      p.appendChild(document.createTextNode(also ? " could take another credential." : " could take a credential that earns CPL at another college."));
     }
     say(false);
     return p;

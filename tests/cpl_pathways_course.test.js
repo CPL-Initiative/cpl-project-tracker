@@ -187,7 +187,7 @@ const collected = /collected/i;
   p.w.close();
   p = await open("", { hash: at(NORCO, "50001", "/course/RIG%201") });
   s = [...panel(p).querySelectorAll(".cplpw-rhere li")];
-  check("⭐ (c) a college reads each one's type and exhibit, and where to find one MAP cannot open", s.length === 3 && txt(s[0]) === "Rigging CardIndustry certification · MAP exhibit MAPX-R&G-1-001Find it on the college’s credit page." && txt(s[1]) === "Rigging ExamCredit by exam · MAP exhibit MAPX-RIG-1-001Get credit" && txt(s[2]) === "Rigging PortfolioPortfolio review", s.map(txt));
+  check("⭐ (c) a college reads each one's type and exhibit, and where to find one MAP cannot open", s.length === 3 && txt(s[0]) === "Rigging CardIndustry certification · MAP exhibit MAPX-R&G-1-001Find it on the college’s CPL page." && txt(s[1]) === "Rigging ExamCredit by exam · MAP exhibit MAPX-RIG-1-001Get credit" && txt(s[2]) === "Rigging PortfolioPortfolio review", s.map(txt));
   check("(c) and its button says which exhibit to a screen reader", word(s[1], "Get credit").getAttribute("aria-label") === "Get credit on MAP exhibit MAPX-RIG-1-001", s[1].innerHTML);
   await click(p, word(s[1], "Get credit"));
   check("(c) one exhibit opens the page on itself", src(p) === LANDING + "?Exhibit=MAPX-RIG-1-001", src(p));
@@ -195,7 +195,7 @@ const collected = /collected/i;
   s = panel(p).querySelector(".cplpw-rhere");
   check("(c) five of a long list show, and one word opens the rest", s.querySelectorAll("li:not([hidden])").length === 5 && !!word(s, "See all 11 credentials"));
   await click(p, card(p, "TEN 1").querySelector(".cplpw-rcpl"));
-  check("⭐ (c) more exhibits than MAP opens at once still open the page, on every course, and the line says so", src(p) === LANDING && txt(bar(p).querySelector(".via")) === "Norco College’s credit page, all courses" && bar(p).querySelectorAll(".list li").length === 11, [src(p), txt(bar(p).querySelector(".via"))]);
+  check("⭐ (c) more exhibits than MAP opens at once still open the page, on every course, and the line says so", src(p) === LANDING && txt(bar(p).querySelector(".via")) === "Norco College’s CPL page, all courses" && bar(p).querySelectorAll(".list li").length === 11, [src(p), txt(bar(p).querySelector(".via"))]);
   p.w.close();
 
   // ── (d) the same course at other colleges ──
@@ -262,7 +262,7 @@ const collected = /collected/i;
   s = bar(p);
   check("⭐ (a) Get credit takes the panel's place, below the page, at its own address", !panel(p) && !!s && p.at() === iron(COURSE + "/credit/public") && txt(s.querySelector(".cplpw-gbar-top h3")) + " " + txt(s.querySelector(".what")) === "Get credit at Cerritos College for IWAP 40.63", p.at());
   check("(c) the list to bring, the next step, and the college's own page", heads(s).join("|") === "Your list to bring|Your next step|Not enrolled yet?|Still choosing?" && s.querySelectorAll(".list li").length === 3 && src(p) === LANDING + "?Exhibit=MAPCXA-ILH-1-001,MAPICA-RA4P3-1-001,MAPICA-SA4P3-1-001", [heads(s), src(p)]);
-  check("(c) a student's line on the page holds no code", txt(s.querySelector(".via")) === "Cerritos College’s credit page", txt(s.querySelector(".via")));
+  check("(c) a student's line on the page holds no code", txt(s.querySelector(".via")) === "Cerritos College’s CPL page", txt(s.querySelector(".via")));
   // Sam, 2026-12-29: "it's not really clear from a student point of view what to do--go to cfby.org or go to the college landing page."
   check("⭐ (c) one filled button, the college's own page, opened on what earns the course", s.querySelectorAll(".steps .cplpf-go").length === 1 && /^Request credit ?\(opens in a new tab\)$/.test(txt(s.querySelector(".steps .cplpf-go"))) && s.querySelector(".steps .cplpf-go").getAttribute("aria-label") === "Request credit at Cerritos College (opens in a new tab)" && s.querySelector(".steps .cplpf-go").href === src(p), txt(s.querySelector(".steps")));
   check("⭐ (c) the statewide site is a quiet word, for a student who has not picked a college", word(s, /^Credit for Being You/).href === "https://creditforbeingyou.org/main/student" && !word(s, /^Credit for Being You/).classList.contains("cplpf-go") &&

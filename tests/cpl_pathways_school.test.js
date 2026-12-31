@@ -28,7 +28,7 @@ const CLASSES = { regions: ["Inland Empire/Desert", "Los Angeles"], colleges: { 
   // ── (a) the stop ──
   p = await V.open({ hash: at(NORCO, "50003"), records: RECORDS, classes: CLASSES });
   let s = parts(p).stops[0];
-  check("⭐ (a) a pathway that gives credit for a certification taught nearby opens on Before college", names(p)[0] === "Before college" && /Adult school and noncredit/.test(txt(s)) && /OSHA 30/.test(txt(s)) && /Credit for 2 courses/.test(txt(s)), names(p).concat(s && txt(s)));
+  check("⭐ (a) a pathway that gives credit for a certification taught nearby opens on Before college", names(p)[0] === "Before college" && /Adult school and noncredit/.test(txt(s)) && /OSHA 30/.test(txt(s)) && /CPL for 2 courses/.test(txt(s)), names(p).concat(s && txt(s)));
   p = await V.open({ hash: at(SANTA, "04207"), records: RECORDS, classes: CLASSES });
   check("⭐ (a) a college whose region has no such class shows no stop", names(p).indexOf("Before college") < 0, names(p));
   p = await V.open({ hash: at(NORCO, "50003"), records: RECORDS });
@@ -38,7 +38,7 @@ const CLASSES = { regions: ["Inland Empire/Desert", "Los Angeles"], colleges: { 
   p = await V.open({ hash: at(NORCO, "50003", "/before/public"), records: RECORDS, classes: CLASSES });
   li = p.root.querySelector(".cplpy-main .cplpy-schools > li");
   check("⭐ (b) the certification, and what it earns at this college", li && txt(li.querySelector("h4")) === "OSHA 30" && /^Earns up to 6 units: WEL 10 and WEL 20\.$/.test(txt(li.querySelector(".sum"))), li && txt(li));
-  check("(b) the page says in one line what the classes are for", parts(p).heading === "Before college" && parts(p).says === "A certification from these classes earns credit at Norco College.", [parts(p).heading, parts(p).says]);
+  check("(b) the page says in one line what the classes are for", parts(p).heading === "Before college" && parts(p).says === "A certification from these classes earns CPL at Norco College.", [parts(p).heading, parts(p).says]);
   let rows = li ? [...li.querySelectorAll("ul.cplpy-near > li")] : [];
   check("⭐ (b) adult schools of the college's own region come first, by name, three of them", rows.map((x) => txt(x.querySelector("button, a"))).join() === "Alvord Adult School,Moreno Adult School,Perris Adult School", rows.map(txt));
   check("(b) a school with two such classes stands once, with the second counted", /^Alvord Adult School/.test(txt(rows[0])) && /OSHA 30 Class and 1 more class$/.test(txt(rows[0])), rows.map(txt));
@@ -111,7 +111,7 @@ const CLASSES = { regions: ["Inland Empire/Desert", "Los Angeles"], colleges: { 
   const S2 = q2.w.CPL_PATHWAYS_SCHOOL, asked = []; await S2.load();
   check("⭐ (i) the closest college that teaches it comes first, or the reader's own", S2.teaches("Forklift operator", "Norco Adult School").map((x) => x.college).join() === "Chaffey College,Foothill College" && S2.teaches("Forklift operator", "Foothill College")[0].college === "Foothill College", S2.teaches("Forklift operator", "Norco Adult School"));
   check("(i) a certification with no such course, and a name that is no certification, find none", S2.teaches("Notary public", "").length === 0 && S2.teaches("constructor", "").length === 0);
-  const pg = S2.draw(Object.assign(sctx("Norco Adult School"), { request: (c, by, at) => asked.push([c.t, at]) })), row = [...pg.querySelectorAll("table")].find((t) => /no college gives credit/.test(t.caption.textContent));
+  const pg = S2.draw(Object.assign(sctx("Norco Adult School"), { request: (c, by, at) => asked.push([c.t, at]) })), row = [...pg.querySelectorAll("table")].find((t) => /no CPL yet/.test(t.caption.textContent));
   check("⭐ (i) the school's page names that college and its courses", [...row.tBodies[0].rows].map((r) => [...r.cells].map(txt).join(" / ")).join() === "Forklift operator / Forklift / Chaffey CollegeWHSE 10 and WHSE 11 / Request" && txt(row.tHead).includes("Taught at"), txt(row));
   const ask = [...row.querySelectorAll("button")].find((b) => txt(b) === "Request"); ask.click();
   check("⭐ (i) Request goes to that college, and says so", JSON.stringify(asked) === JSON.stringify([["Forklift operator", "Chaffey College"]]) && ask.getAttribute("aria-label") === "Request: Forklift operator at Chaffey College", [asked, ask.getAttribute("aria-label")]);

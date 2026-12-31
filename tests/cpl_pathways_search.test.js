@@ -23,7 +23,7 @@ function check(name, ok, why) { results.push([name, !!ok, why]); }
 const at = (words, more) => "#cpl-pathways/search/" + encodeURIComponent(words) + (more || "");
 const box = (p, i) => p.root.querySelectorAll(".cplps > .cplpf-box")[i];
 const lines = (n) => [...n.querySelectorAll(".cplps-rows > li")].map(txt);
-const CAREERS = "Pathways to this career", CREDS = "Credentials that earn credit";
+const CAREERS = "Pathways to this career", CREDS = "Credentials that earn CPL";
 
 (async () => {
   // ── (a) and (b) on the real file: every program of every college, once ──
@@ -62,8 +62,8 @@ const CAREERS = "Pathways to this career", CREDS = "Credentials that earn credit
   check("(b) the title is the search, and its line counts the colleges in the rows", p.title() === "Ironworker" && p.lead() === "2 colleges offer it. CPL counts at both.", [p.title(), p.lead()]);
   check("⭐ (b) the pathway that names it only among its careers comes second, under its own heading, with the career that says so", p.ways(p.part(CAREERS)).join() === "Welding" && /Careers: Structural Ironworker\./.test(txt(p.part(CAREERS))), p.part(CAREERS) && txt(p.part(CAREERS)));
   const first = lines(box(p, 0));
-  check("⭐ (c) a row prints one program's figure", /All 24 courses earn credit/.test(first[0]) && /3 of 12 courses earn credit/.test(first[1]), first);
-  check("⭐ (c) a program nobody has counted says so, never zero", /Credit not counted yet/.test(first[2]) && !/\b0 of/.test(first[2]), first[2]);
+  check("⭐ (c) a row prints one program's figure", /All 24 courses have CPL/.test(first[0]) && /3 of 12 courses have CPL/.test(first[1]), first);
+  check("⭐ (c) a program nobody has counted says so, never zero", /CPL not counted yet/.test(first[2]) && !/\b0 of/.test(first[2]), first[2]);
   check("(c) a pathway says what it holds, and which of its programs carries the name", /Norco College\. A certificate, an associate degree and a bachelor’s degree, Ironworking Fundamentals among them\./.test(first[1]), first[1]);
   check("(c) the first row names its stops, and it alone", box(p, 0).querySelectorAll(".cplps-tags").length === 1 && [...box(p, 0).querySelectorAll("li:first-child .cplps-tags li")].map(txt).join() === "Associate degree,Bachelor’s degree, Spring 2027", [...box(p, 0).querySelectorAll(".cplps-tags li")].map(txt));
   check("(c) and carries the page's one filled button", p.root.querySelectorAll(".cplps .cplpf-go:not(.second)").length === 1 && box(p, 0).querySelector("li").contains(p.root.querySelector(".cplps .cplpf-go:not(.second)")));
@@ -73,7 +73,7 @@ const CAREERS = "Pathways to this career", CREDS = "Credentials that earn credit
   check("⭐ (c) of a pathway's programs that share courses, the figure is the longest one that counts, never a sum", R.counts(w1, "here") === 5 && R.figure(w1, "here").courses === 40 && R.counts(w1, "adopt") === 9, [R.figure(w1, "here"), R.figure(w1, "adopt")]);
   await p.press("College");
   const asCollege = lines(box(p, 0));
-  check("⭐ (c) as a college, the courses that could take a credential", /3 of 24 courses could take another credential/.test(asCollege[0]) && /6 of 12 courses could take credit/.test(asCollege[1]), asCollege);
+  check("⭐ (c) as a college, the courses that could take a credential", /3 of 24 courses could take another credential/.test(asCollege[0]) && /6 of 12 courses could take CPL/.test(asCollege[1]), asCollege);
   await p.press("Student");
   // Each row opens its own pathway, and Back is the search again.
   await p.press("Construction Technology");
@@ -138,7 +138,7 @@ const CAREERS = "Pathways to this career", CREDS = "Credentials that earn credit
   // ── (g) a credential ──
   p = await V.open({ hash: at("osha 30") });
   const cred = p.part(CREDS), see = [...cred.querySelectorAll("button")].find((b) => txt(b) === "See the colleges");
-  check("⭐ (g) a credential typed in is found by its name, with the colleges that award it counted", p.ways(cred).join() === "OSHA 30" && [...cred.querySelectorAll("li p")].map(txt).join("|").startsWith("OSHA|2 colleges award credit.") && p.lead() === "1 credential by that name earns credit.", [txt(cred), p.lead()]);
+  check("⭐ (g) a credential typed in is found by its name, with the colleges that award it counted", p.ways(cred).join() === "OSHA 30" && [...cred.querySelectorAll("li p")].map(txt).join("|").startsWith("OSHA|2 colleges give CPL.") && p.lead() === "1 credential by that name earns CPL.", [txt(cred), p.lead()]);
   check("(g) the first line says that no program has the name, and points to it", /No program is named “osha 30”\. Credentials carry that name\./.test(txt(box(p, 0))), txt(box(p, 0)));
   see.click(); await p.settle();
   const by = cred.querySelector(".cplps-names");

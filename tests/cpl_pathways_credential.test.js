@@ -43,7 +43,7 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
   check("(b) with no college picked, no program is claimed", part(page, 1).hidden && !/Get credit|Request/.test(txt(page)), txt(part(page, 1)));
 
   c = ctxOf(p, { college: "Moreno Valley College" }); page = C.draw(c); await tick(); m = C.model(c, EMT);
-  check("⭐ (b) a college that gives credit reads first, with its courses and Get credit", /^CreditUp to [\d.]+ units at Moreno Valley College: /.test(txt(part(page, 0))) && txt(body(page, 0)[0]).startsWith("Moreno Valley College") && !!m.here, txt(part(page, 0)).slice(0, 160));
+  check("⭐ (b) a college that gives credit reads first, with its courses and Get credit", /^CPLUp to [\d.]+ units at Moreno Valley College: /.test(txt(part(page, 0))) && txt(body(page, 0)[0]).startsWith("Moreno Valley College") && !!m.here, txt(part(page, 0)).slice(0, 160));
   press(page, "Get credit"); check("(b) and Get credit opens it", c.went[0][0] === "credit", c.went);
   check("(b) the programs its credit counts in, each a way in", /Counts in 1 program at Moreno Valley College\./.test(txt(part(page, 1))) && (press(page, "Emergency Medical Services"), c.went[1][1].control === "1"), txt(part(page, 1)));
   check("⭐ (c) an adult school in the college's region leads the classes, then the region's noncredit, then the rest", body(page, 2).map((r) => txt(r.cells[0])).join() === "Chino Valley Adult School,Chaffey College,Fresno Adult School", body(page, 2).map((r) => txt(r.cells[0])));
@@ -57,7 +57,7 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
     teaches: () => Promise.resolve([{ college: "Chaffey College", codes: ["WHSE 10"] }, { college: "Norco College", codes: ["A 1", "A 2", "A 3", "A 4", "A 5"] }]), request: (x, by, at) => askedOf.push([x.t, at]) });
   page = C.draw(c); await tick(); await tick();
   const heads = [...part(page, 0).querySelectorAll("h4")].map(txt);
-  check("⭐ (g) the colleges that teach it stand first, then related credit", heads.join() === "Colleges that teach it,Related credit", heads);
+  check("⭐ (g) the colleges that teach it stand first, then related credit", heads.join() === "Colleges that teach it,Related CPL", heads);
   check("(g) each with its courses, three and a count where there are many", body(page, 0).map((r) => [...r.cells].map(txt).join(" / ")).join(" | ") === "Chaffey College / WHSE 10 / Request | Norco College / A 1, A 2, A 3 and 2 more / Request", body(page, 0).map(txt));
   body(page, 0)[1].querySelector("td button").click();
   check("⭐ (g) and its own Request, spoken with the college", JSON.stringify(askedOf) === JSON.stringify([["Forklift operator", "Norco College"]]) && body(page, 0)[1].querySelector("td button").getAttribute("aria-label") === "Request: Forklift operator at Norco College", askedOf);
@@ -66,13 +66,13 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
   for (const [name, teaches, want] of [["could not be read", () => Promise.resolve(null), true], ["was refused", () => Promise.reject(new Error("no file")), true], ["names no college", () => Promise.resolve([]), false]]) {
     page = C.draw(Object.assign(ctxOf(p, c), { name: NONE.t, college: "Norco College " + name, teaches })); await tick(); await tick();
     const said = /Colleges that teach it ?The colleges did not load\. Reload to try again\./.test(txt(part(page, 0)));
-    check("⭐ (g) a list whose file " + name + (want ? " says so under its heading" : " leaves no heading and no message"), said === want && /Colleges that teach it/.test(txt(part(page, 0))) === want && /Related credit/.test(txt(part(page, 0))), txt(part(page, 0)).slice(0, 220));
+    check("⭐ (g) a list whose file " + name + (want ? " says so under its heading" : " leaves no heading and no message"), said === want && /Colleges that teach it/.test(txt(part(page, 0))) === want && /Related CPL/.test(txt(part(page, 0))), txt(part(page, 0)).slice(0, 220));
   }
   m = C.model(ctxOf(p), EMT); check("(g) a credential with credit has no related list", m.related.length === 0);
 
   const could = EMT.c.find((x) => name(x[0]) === "Crafton Hills College");
   c = ctxOf(p, { college: "Crafton Hills College", skills: () => Promise.reject(new Error("no file")) }); page = C.draw(c); await tick();
-  check("⭐ (b) a college that gives none is told so, with the course it teaches", !!could && /Crafton Hills College gives no credit for it yet\. It teaches /.test(txt(part(page, 0))) && C.codes(could[1]).every((x) => txt(part(page, 0)).includes(x)), txt(part(page, 0)).slice(0, 160));
+  check("⭐ (b) a college that gives none is told so, with the course it teaches", !!could && /Crafton Hills College gives no CPL for it yet\. It teaches /.test(txt(part(page, 0))) && C.codes(could[1]).every((x) => txt(part(page, 0)).includes(x)), txt(part(page, 0)).slice(0, 160));
   check("(b) a student is not shown the evidence, which is the college's", ![...page.querySelectorAll("button")].some((b) => txt(b) === "Evidence"));
   p.w.CPL_PATHWAYS_FRAME.say.view = "college"; page = C.draw(c); await tick();
   press(page, "Request Adopt"); press(page, "Evidence"); p.w.CPL_PATHWAYS_FRAME.say.view = "student";
@@ -90,10 +90,10 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
   check("⭐ (f) the credit leads to the program nearest its name, from its certificate, and on to the bachelor's its pathway reaches", far.program.control === "41752" && far.top.level === "bachelor" && far.top.control === "46215", far && [far.program.control, far.top && far.top.control]);
   check("(f) a program the file does not hold leads nowhere it cannot show", C.reach(FILE, MVC, [of("1", "A New One", "A.S. Degree", two)], EMT.t).top === null && C.reach(null, MVC, LIST, EMT.t).top === null && C.reach(FILE, MVC, [], EMT.t) === null);
   c = ctxOf(p, { college: MVC, file: () => Promise.resolve(FILE), countsIn: () => Promise.resolve(LIST) }); page = C.draw(c); await tick(); await tick();
-  check("⭐ (f) the route reads Class, Certification, Credit, Program, Degree, each with what stands there", stops(page).map((t) => (/^(Class|Certification|Credit|Program|Degree)/.exec(t) || [])[1]).join() === "Class,Certification,Credit,Program,Degree" && /Chino Valley Adult School/.test(stops(page)[0]) && /^CreditUp to 9 units/.test(stops(page)[2]) && /Certificate, then the associate degree$/.test(stops(page)[3]) && /^DegreeEmergency ManagementBachelor/.test(stops(page)[4]), stops(page));
+  check("⭐ (f) the route reads Class, Certification, Credit, Program, Degree, each with what stands there", stops(page).map((t) => (/^(Class|Certification|CPL|Program|Degree)/.exec(t) || [])[1]).join() === "Class,Certification,CPL,Program,Degree" && /Chino Valley Adult School/.test(stops(page)[0]) && /^CPLUp to 9 units/.test(stops(page)[2]) && /Certificate, then the associate degree$/.test(stops(page)[3]) && /^DegreeEmergency ManagementBachelor/.test(stops(page)[4]), stops(page));
   page.querySelectorAll(".cplpcr-route button")[3].click(); check("(f) and a stop opens what it names", c.went.pop()[1].control === "46215", c.went);
   c = ctxOf(p); page = C.draw(c); await tick();
-  check("(f) with no college picked, the route asks for one and names no degree", stops(page).length === 4 && /^Credit37 colleges/.test(stops(page)[2]) && /^ProgramPick a college/.test(stops(page)[3]), stops(page));
+  check("(f) with no college picked, the route asks for one and names no degree", stops(page).length === 4 && /^CPL37 colleges/.test(stops(page)[2]) && /^ProgramPick a college/.test(stops(page)[3]), stops(page));
 
   // ── (g) a school's own route: its name first, on the page and on paper; a school that does not teach it changes nothing ──
   c = ctxOf(p, { school: "Fresno Adult School" }); page = C.draw(c); await tick();

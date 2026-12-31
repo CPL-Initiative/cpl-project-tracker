@@ -844,7 +844,7 @@ async function seedFound(page, theme, at, view, press, reviewer) {
       if (b && b.getAttribute("aria-pressed") !== "true") b.click();
       return !!b;
     }, w, { timeout: 60000, polling: 200 });
-    if (w === "College") await page.waitForFunction(() => /Credentials (to adopt first|that earn credit)/.test(document.querySelector("#cpl-pathways-root").textContent), null, { timeout: 60000 });
+    if (w === "College") await page.waitForFunction(() => /Credentials (to adopt first|that earn CPL)/.test(document.querySelector("#cpl-pathways-root").textContent), null, { timeout: 60000 });
   }
   await page.waitForTimeout(500);
 }
