@@ -1,11 +1,11 @@
 {
  "run": "53002974932",
- "at": "2026-12-31T16:56:46Z",
+ "at": "2026-12-31T16:58:13Z",
  "tenants": [
   {
-   "tenant": "mission",
+   "tenant": "lmc",
    "signed_in": true,
-   "departments": 60,
+   "departments": 55,
    "listed": 4,
    "deactivated": 0,
    "read": 3,
