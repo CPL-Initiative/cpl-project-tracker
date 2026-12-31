@@ -48,7 +48,7 @@ const txt = (n) => ((n || {}).textContent || "").replace(/\s+/g, " ").trim();
 (async () => {
   const m = mount({}, { course_slos: 1234, program_plos: 567 });
   await m.go("course_slos");
-  const cards = m.$$(".ccol-lc").map((n) => n.getAttribute("data-list")), names = m.$$(".ccol-lc .ccol-tab > span:first-child").map(txt);
+  const cards = m.$$(".ccol-lc").map((n) => n.getAttribute("data-list")), names = m.$$(".ccol-lc .ccol-tab > .ccol-name").map(txt);
   check("(C) ⭐ thirteen cards, one named SLOs and one named PLOs, and none for a unique list",
     cards.length === 13 && names.filter((n) => n === "SLOs").length === 1 && names.filter((n) => n === "PLOs").length === 1 && !names.some((n) => /Unique|Course SLOs|Program PLOs/.test(n)), names);
 
