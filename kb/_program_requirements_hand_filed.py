@@ -338,13 +338,15 @@ def sha(obj) -> str:
 
 def before_outcomes(slug: str, rec: dict) -> dict:
     """A record file as it stood before printed program outcomes were added to it (its plo_handover block, S819 and
-    S880). A manifest pins the record as filed, and a hand-over of outcomes only adds. At a college of S880's rounds only
-    what the round's own receipt says it added comes off (before_round in kb/_program_outcomes_add.py)."""
+    S880). A manifest pins the record as filed, and a hand-over of outcomes only adds. The block's own batch says which
+    hand-over it was, since Taft has both: S819's says what the record held; for any other, only what the round's own
+    receipt says it added comes off (before_round in kb/_program_outcomes_add.py)."""
     h = rec.get("plo_handover")
     if not isinstance(h, dict):
         return rec
-    import _program_outcomes_add as O
-    if slug in O.COLLEGES:
+    import _taft_plo_handover_s819 as T
+    if h.get("batch") != T.BATCH:
+        import _program_outcomes_add as O
         return O.before_round(slug, rec)
     out = json.loads(json.dumps(rec))
     del out["plo_handover"]

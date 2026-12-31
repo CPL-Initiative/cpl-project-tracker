@@ -348,7 +348,8 @@ CATALOG_LEFT = {
     },
 }
 
-# Read live on 2026-12-27 at 21:40 UTC; MiraCosta and Los Angeles Trade-Technical on 2026-12-30 at 11:02 UTC.
+# Read live on 2026-12-27 at 21:40 UTC; MiraCosta and Los Angeles Trade-Technical on 2026-12-30 at 11:02 UTC; round 7's six on
+# 2026-12-31 at 03:07 UTC, and their 32 rows by number at 03:09 UTC.
 LIVE_LACKS = {"antelope_valley": {"35818"}, "merced": {"40858"}, "miracosta": {"05143", "07862", "46055"},
               # Round 7: 32 records with no course and no outcome.
               "mt_san_antonio": {"38084", "39517"}, "berkeley_city": {"19976"}, "skyline": {"32964", "45267"},

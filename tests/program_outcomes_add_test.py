@@ -209,10 +209,11 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
           "round %d appends to rows that hold none, all %d or none, and does nothing else" % (rnd, total))
     check(all("(%s, %s, " % (A._q(c), A._q(n)) in code for c, n in cns) and len(set(cns)) == total,
           "round %d names each record once" % rnd)
-    check(all("t.checks->'plo_handover'->>'batch' = '%s'" % A.batch_of(s) in undo for s in slugs)
-          and undo.count("t.record->'program'->'outcomes' = v.after") == len(slugs) == undo.count("::int::text::json")
+    given = {A.COLLEGES[s]["college"] for s in slugs} & {c for c, _n in cns}
+    check(all(("t.checks->'plo_handover'->>'batch' = '%s'" % A.batch_of(s) in undo) == (A.COLLEGES[s]["college"] in given) for s in slugs)
+          and undo.count("t.record->'program'->'outcomes' = v.after") == len(given) == undo.count("::int::text::json")
           and all("(%s, " % A._q(n) in undo for _c, n in cns),
-          "round %d: one undo statement a college, by its batch, only while the row is as the load left it" % rnd)
+          "round %d: one undo statement for each college that took a row, by its batch, only while the row is as the load left it" % rnd)
 
 # ── a record as it stood before its round: what a test that pins it to an older receipt compares ──
 def less(x):
