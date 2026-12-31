@@ -153,7 +153,7 @@ rule("Santa Ana's bachelor's in Automotive Technology (46284) fills its adult st
 rule("a class in another region fills nothing", same(RULES.auto_far, []), "auto_far");
 rule("a college with no region on the class list takes no class from it", same(RULES.auto_no_region, []), "auto_no_region");
 rule("a high school's class counts on the pathway's own course", same(RULES.auto_high, ["Auto LMR I & II (UC) -Rancho Alamitos High School \u2192 AUTO 102"]), "auto_high");
-rule("and not where the college gives credit for it on a course outside the pathway", same(RULES.auto_elsewhere, []), "auto_elsewhere");
+rule("and not where the college gives CPL for it on a course outside the pathway", same(RULES.auto_elsewhere, []), "auto_elsewhere");
 rule("early childhood education is built on its own subject, and a first aid course on its list of choices is not in its field", same(RULES.child_subjects, ["EAR"]), "child_subjects");
 rule("so Riverside's early childhood pathway (04492) holds no school stage through KIN 30", same(RULES.child, []), "child");
 rule("while the same classes count in a pathway built on emergency medical services", RULES.rescue.length === 3 && RULES.rescue.every((t) => / \u2192 EMS-50$/.test(t)), "rescue");
