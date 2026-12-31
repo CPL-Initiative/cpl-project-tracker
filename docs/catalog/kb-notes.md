@@ -294,7 +294,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A test file is a memory budget, and the process boundary is the only allocator](../kb-notes/methodology-a-test-file-is-a-memory-budget.md) | methodology | published | 2026-08-20 | 2026-08-20 |
 | [A test must not take its own rule as the truth](../kb-notes/methodology-a-test-must-not-take-its-rule-as-the-truth.md) | methodology | published | 2026-11-14 | 2026-11-24 |
 | [A test must report a missing thing, not dereference it](../kb-notes/methodology-a-test-must-report-a-missing-thing-not-dereference-it.md) | methodology | published | 2026-08-25 | 2026-08-25 |
-| [A test that only fails under load is racing a timer the product owns](../kb-notes/methodology-a-test-that-only-fails-under-load-is-racing-a-timer.md) | methodology | published | 2026-09-06 | 2026-09-06 |
+| [A test that only fails under load is racing a timer the product owns](../kb-notes/methodology-a-test-that-only-fails-under-load-is-racing-a-timer.md) | methodology | published | 2026-09-06 | 2026-12-31 |
 | [A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect](../kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md) | methodology | published | 2026-09-17 | 2026-12-28 |
 | [A test that writes to the queue it monitors — CI noise is indistinguishable from user signal](../kb-notes/methodology-a-test-that-writes-to-the-queue-it-monitors.md) | methodology | published | 2026-08-07 | 2026-08-07 |
 | [A text measure must agree with what sits beside it](../kb-notes/methodology-a-text-measure-must-agree-with-what-sits-beside-it.md) | methodology | published | 2026-08-22 | 2026-08-22 |
@@ -559,7 +559,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [When a corpus does not fit, its order is the selection](../kb-notes/methodology-when-a-corpus-does-not-fit-the-order-is-the-selection.md) | methodology | published | 2026-08-26 | 2026-08-26 |
 | [When a page and an assistant show the same facts, build them once](../kb-notes/methodology-one-build-two-readers.md) | methodology | published | 2026-10-04 | 2026-10-04 |
 | [When an authoritative identity key exists, use it before you score strings](../kb-notes/methodology-use-the-identity-key-before-you-score-strings.md) | methodology | published | 2026-08-13 | 2026-08-13 |
-| [When every merge conflicts a generated file, land the work as one wave pull request, not a chain](../kb-notes/methodology-chain-prs-when-every-merge-conflicts-a-generated-file.md) | methodology | published | 2026-11-18 | 2026-12-01 |
+| [When every merge conflicts a generated file, land the work as one wave pull request, not a chain](../kb-notes/methodology-chain-prs-when-every-merge-conflicts-a-generated-file.md) | methodology | published | 2026-11-18 | 2026-12-31 |
 | [When the workaround is the keyboard, suspect the event model](../kb-notes/methodology-when-the-workaround-is-the-keyboard-suspect-the-event-model.md) | methodology | published | 2026-08-28 | 2026-08-28 |
 | [When two implementations agree on your live data, your test is not distinguishing them](../kb-notes/methodology-when-two-implementations-agree-on-live-data-your-test-proves-nothing.md) | methodology | published | 2026-08-28 | 2026-08-28 |
 | [When two source tabs disagree, neither is authoritative — get the certified value](../kb-notes/methodology-conflicting-source-tabs-use-certified-value.md) | methodology | published | 2026-07-15 |  |
@@ -569,7 +569,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Write a model's rule as the sentence you want the reader to leave with, because the model will say it](../kb-notes/methodology-write-the-rule-as-the-sentence-you-want-said.md) | methodology | published | 2026-10-03 | 2026-10-03 |
 | [Write the dependency-free output first](../kb-notes/methodology-write-the-dependency-free-output-first.md) | methodology | published | 2026-09-17 | 2026-09-17 |
 | [A decision sheet takes its replies on the page, and the session reads them from the store](../kb-notes/playbook-decision-sheet-replies.md) | playbook | published | 2026-09-05 | 2026-09-05 |
-| [A declared table must exist before the migration file runs](../kb-notes/playbook-a-declared-table-must-exist-before-the-file-runs.md) | playbook | published | 2026-12-10 | 2026-12-10 |
+| [A declared table must exist before the migration file runs](../kb-notes/playbook-a-declared-table-must-exist-before-the-file-runs.md) | playbook | published | 2026-12-10 | 2026-12-31 |
 | [Answering a vulnerability notice about a host we link to](../kb-notes/playbook-answering-a-vulnerability-notice-about-a-host-we-link-to.md) | playbook | published | 2026-09-11 | 2026-09-11 |
 | [Curate-editable overlay for a standalone static page](../kb-notes/playbook-curate-editable-standalone-page.md) | playbook | published | 2026-06-28 | 2026-06-28 |
 | [Deploy a Supabase Edge Function from the runner, not by hand](../kb-notes/playbook-deploy-an-edge-function-from-the-runner.md) | playbook | published | 2026-08-07 | 2026-08-07 |
