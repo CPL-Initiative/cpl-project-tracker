@@ -107,8 +107,11 @@ check(not _nc, "a noncredit program of this batch with a total counts it in hour
 # batch's record, by the digest pinned here, as what it replaced (kb/_program_records_read_again.py, S880).
 import _program_records_read_again as RA  # noqa: E402
 later = {(s, r["control_number"]) for s, r in recs if (RA.replaced(s, r["control_number"]) or {}).get("filed_sha256") == r["sha256"]}
-check(later == {("sierra", "10808"), ("sierra", "12059"), ("el_camino", "02483"), ("sierra", "37742"), ("foothill", "06103")},
-      "a later read stands in place of five records of this batch: 02483 and 37742 held another program's page, and 06103 each list of a choice as required: %r" % sorted(later))
+# S881 (reread_20261231_namesake) found eight more on the page of the program beside them: the bare Child Development at City College of San
+# Francisco, six at College of Marin, and the intermediate certificate in ESL at Los Angeles Trade Technical.
+neighbors = {("city_of_san_francisco", "22731"), ("los_angeles_trade_technical", "44055")} | {("college_of_marin", cn) for cn in ("03375", "12469", "12470", "21947", "21948", "21961")}
+check(later == {("sierra", "10808"), ("sierra", "12059"), ("el_camino", "02483"), ("sierra", "37742"), ("foothill", "06103")} | neighbors,
+      "a later read stands in place of 13 records of this batch: 02483, 37742 and the eight held another program's page, and 06103 each list of a choice as required: %r" % sorted(later))
 posted = 0
 for slug, col in man["colleges"].items():
     rows, skipped = C.load_rows(col["college"])

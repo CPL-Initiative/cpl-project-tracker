@@ -161,6 +161,13 @@ REVIEWED = REVIEWED | {("allan_hancock", "43479"), ("fresno_city", "30874")}
 NEWER = {("berkeley_city", "41778"), ("irvine_valley", "30627"), ("saddleback", "31469"), ("san_diego_city", "32691"),
          ("san_diego_miramar", "32568")}
 REVIEWED = REVIEWED | NEWER
+# S881 (2026-12-31): seven more, the same way (wrong_page_round_s881b_2026-12-31.json). The newer version's own record prints 7 of
+# 10, 17 of 21 and 12 of 15 of the courses the state lists for the first three below, so the change admits none of them. It prints
+# every course the state lists for the other four, so the change would admit the newer version's entry for each: the courses do not
+# part the two versions there, and the answer on file does. A capture that files one of the four again is held to that answer first.
+NEWER_S881 = {("imperial_valley", "31457"): (7, 10), ("irvine_valley", "31974"): (17, 21), ("palomar", "32058"): (12, 15),
+              ("allan_hancock", "31828"): (9, 9), ("cuesta", "31857"): (13, 13), ("cuesta", "32153"): (2, 2), ("riverside_city", "32745"): (7, 7)}
+REVIEWED = REVIEWED | set(NEWER_S881)
 marked = with_page = by_heading = catalogs = 0
 reach = []
 reached = set()
@@ -199,6 +206,18 @@ with open(os.path.join(ROOT, "kb", "reference", "programs", "wrong_page_round_s8
 short = {k: tuple(int(x) for x in said[k].groups()) for k in NEWER if said.get(k)}
 check(set(short) == NEWER and all(n < RC.OWN_REST_SHARE * of for n, of in short.values()),
       "rule B's change would admit the entry of a newer version for an older degree, or its count is not on file: %r" % short)
+
+with open(os.path.join(ROOT, "kb", "reference", "programs", "wrong_page_round_s881b_2026-12-31.json"), encoding="utf-8") as fh:
+    said7 = {(p["slug"], p["cn"]): p for p in json.load(fh)["programs"]}
+counts7 = {}
+for k in NEWER_S881:
+    m = re.search(r" prints (?:(\d+) of the|all) (\d+) courses the state lists for this one", said7[k]["evidence"]) if k in said7 else None
+    counts7[k] = m and (int(m.group(1) or m.group(2)), int(m.group(2)))
+admitted7 = {k for k, c in counts7.items() if c and c[0] >= RC.OWN_REST_SHARE * c[1]}
+emptied7 = {k for k in NEWER_S881 if k[1] in RC.places_none_filed(os.path.join(BASE, k[0]))}
+check(counts7 == NEWER_S881 and len(admitted7) == 4 and all(said7[k]["recommendation"] == "D" for k in NEWER_S881) and emptied7 == set(NEWER_S881),
+      "S881's seven older degrees: the counts on file, the four that only the answer on file parts from the newer version, or their "
+      "emptied records moved: %r, admitted %r" % (counts7, sorted(admitted7)))
 
 # What the rule admits, on the four entries' held text (college-page-read 45954122786): each entry's title, the
 # courses its Requirements page prints, and a Courses page of descriptions; each program's title, award and the

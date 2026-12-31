@@ -132,7 +132,15 @@ gp = res["ge_units_precision"]
 check(set(gp) >= {"says_none", "prints_figure", "silent"}, "the precision measure has its three counts")
 check(len(NG.HELD_GE_FIGURE) == 21 and not keys & NG.HELD_GE_FIGURE,
       "the 21 records the second reader found printing a GE figure are held out of the plan")
-check(gp["hand_held_flagged_by_ge_claim"] >= 20 and gp["hand_held_prints_figure"] == 21,
+# S881 emptied one of the 21 (the batch reread_20261231_namesake): Berkeley City 31835, the older transfer degree in elementary
+# teacher education, held the page of the newer one, 46229, which prints the figure. The catalog prints the newer one alone.
+HELD_EMPTIED = {("Berkeley City College", "31835")}
+for college, cn in sorted(HELD_EMPTIED):
+    with open(os.path.join(ROOT, "kb", "program_requirements_college", C.slug_of(college), "records", cn + ".json"), encoding="utf-8") as fh:
+        filed = json.load(fh)
+    check((college, cn) in NG.HELD_GE_FIGURE and filed["record"]["blocks"] == [] and NG.ge_claim(filed) != "prints_figure",
+          "%s %s: the emptied record is one of the 21, and prints no figure now" % (college, cn))
+check(gp["hand_held_flagged_by_ge_claim"] >= 20 - len(HELD_EMPTIED) and gp["hand_held_prints_figure"] == 21,
       "ge_claim alone reads a printed figure on %d of the 21 hand-held records" % gp["hand_held_flagged_by_ge_claim"])
 pp = plan["ge_units_precision"]
 check(pp["says_none"] + pp["silent"] - len(pp["hand_held_not_flagged"]) == len(keys),
