@@ -86,9 +86,11 @@
   function sky(stops) { return "linear-gradient(180deg," + stops.map(function (s, i) { return "var(--front-sky-" + (s[1] == null ? i : s[1]) + ") " + s[0]; }).join(",") + ")"; }
 
   /* Views that open with a header of their own (2026-12-31). COBI's header leaves the page there, and the view's back
-     path begins with FRONT.begun(): COBI's own page, or the view the visit came from. */
-  var BARE = { "cpl-pathways": true };
-  var F = "html.cfr-on ", H = F + ".header", IN = "html.cfr-on[data-cfr-state=inside] ";
+     path begins with FRONT.begun(): COBI's own page, or the view the visit came from. CPL Pathways draws its whole header.
+     A view named here in words has a band and no way back on it, so COBI keeps one row over that band: the way back to the
+     name, Resource Links and the account. The band slides up under the row, which is --cfr-row high, and the two read as one. */
+  var BARE = { "cpl-pathways": true, "commons": "College Collections" };
+  var F = "html.cfr-on ", H = F + ".header", IN = "html.cfr-on[data-cfr-state=inside] ", ROW = "html.cfr-on[data-cfr-state=inside][data-cfr-bare=row] ";
   var CSS = [
     /* the ground: plain paper, and the whole width of the window now that no menu stands beside the view */
     "html.cfr-on{--cfr-edge:clamp(18px,3.6vw,56px);--cfr-show:'Playfair Display',Georgia,serif;--cfr-text:'Source Sans 3',system-ui,sans-serif;background:var(--surface-opaque)!important}",
@@ -239,7 +241,7 @@
       F + ".cfr-warm{left:-38px;top:-26px}" + F + ".cfr-veil{background:" + sky([["0", 0], ["12%", 0], ["46%", 1], ["66%", 2], ["82%", 3], ["100%", 4]]) + "}" + IN + ".cfr-veil{background:" + sky([["0", 0], ["40%", 0], ["100%", 2]]) + "}",
       F + ".cfr-lead{grid-template-columns:1fr;gap:16px;width:auto;padding:18px var(--cfr-edge) 0}" + F + ".cfr-lead .cfr-lg{display:none}",
       F + ".cfr-fig{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}" + F + ".cfr-big{font-size:2.625rem}" + F + ".cfr-say{margin:0;font-size:1.03125rem}" + F + ":is(.cfr-way,.cfr-to,.cfr-under){grid-column:1/-1}" + F + ".cfr-way{margin:9px 0 7px!important}" + F + ":is(.cfr-to,.cfr-per){font-size:.9375rem}" + F + ".cfr-under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}" + F + ".cfr-per{position:static}" + F + ".cfr-yr{margin-top:0!important}",
-      F + ".cfr-panel{position:fixed;top:0;bottom:0;z-index:20;max-height:none;padding:22px var(--cfr-edge) 90px}" + F + ".cfr-close{display:block;float:right;margin-left:20px;font-weight:600}" + F + ".cfr-panel :is(.cfr-site,.cfr-more){display:block;margin:0 0 18px;font-weight:600}",
+      F + ".cfr-panel{position:fixed;top:0;bottom:0;z-index:20;max-height:none;padding:22px var(--cfr-edge) 90px}" + F + ".cfr-panel .cfr-close{display:block;float:right;margin-left:20px;font-weight:600}" + F + ".cfr-panel :is(.cfr-site,.cfr-more){display:block;margin:0 0 18px;font-weight:600}",
       F + ".cfr-figs{grid-template-columns:1fr 1fr}" + F + ".cfr-week{grid-template-columns:1fr}" + F + ".cfr-also{flex-direction:column}",
       F + ".cfr-hang .cfr-side{grid-column:span 6}" + F + ".cfr-hang :is(.cfr-large,.cfr-side:nth-child(2):last-child){grid-column:1/-1;grid-row:auto}" + F + ".cfr-hang figure:nth-child(n) .cfr-pic{flex:none;aspect-ratio:16/9.4}",
       F + ".cfr-dock{position:fixed;left:0;right:0;bottom:0;z-index:151;display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--front-line);background:var(--surface-opaque)}" + F + ".cfr-dock .cfr-w{padding:11px 14px;font:600 1.0625rem/1.5 var(--cfr-text)}",
@@ -253,6 +255,16 @@
     "@media(max-width:560px){" + F + ".cfr-table :is(th,td){padding-right:6px;font-size:.9375rem;overflow-wrap:anywhere}" + F + ".cfr-table :is(th,td):first-child{width:32%}}",
     "@media(max-width:400px){" + F + ".cfr-figs{column-gap:18px}" + F + ".cfr-dock .cfr-w{padding:11px 6px}}",
     "@media(prefers-reduced-motion:reduce){" + F + ":is(.cfr-ridge,.cfr-rise,.cfr-tag,.cfr-pic img){transition:none!important}}",
+    /* a view with a header of its own (BARE). A phone's words still open COBI's panels over it; the search box is off the page, so its word is too */
+    F + ".cfr-over,html.cfr-on[data-cfr-bare] :is(.header>:not(.cobi-brand,.cfr-over,.cfr-nav),.cfr-menu,.cfr-dock [data-cfr-search]){display:none}html.cfr-on.cfr-up[data-cfr-bare] .header{display:block;height:0;min-height:0;padding:0}",
+    /* the one row over a view's own band. The header is an ordinary blue block here, so the band, which comes after it, slides up over its
+       blue, and the words stand on both: the light in the band's corner falls behind them and no edge shows. The wash keeps the way back
+       clear of that light, as on CPL Pathways */
+    "html.cfr-on[data-cfr-bare=row]{--cfr-row:48px}" + ROW + ".header{--cfr-edge:32px;display:block;position:static;isolation:auto;height:auto;min-height:var(--cfr-row);padding:0;background:var(--seal-blue)!important}",
+    ROW + ":is(.cfr-over,.cfr-nav){position:relative;z-index:150}html.cfr-on.cfr-up" + ROW.slice(11) + ":is(.cfr-over,.cfr-nav){z-index:9500}" + ROW + ".cfr-panel{top:0}",
+    ROW + ".cfr-over{display:flex;align-items:center;gap:0 28px;padding:12px var(--cfr-edge);color:var(--on-seal-blue);font:600 1rem/1.5 var(--cfr-text)}" + ROW + ".cfr-over .cfr-w{color:inherit}" + ROW + ".cfr-over>.cfr-w{flex:none}" + ROW + ".cfr-over :focus-visible{outline-color:var(--on-seal-blue)}",
+    ROW + ".cfr-over nav{min-width:0;margin:0 auto 0 -12px;padding:0 12px;border-radius:13px;background:" + mix("--seal-blue", 38) + "}" + ROW + ".cfr-over ol{display:flex;flex-wrap:wrap;gap:0 8px;margin:0;padding:0;list-style:none}" + ROW + ".cfr-over li{display:flex;gap:8px;min-width:0;overflow-wrap:anywhere}" + ROW + ".cfr-over li+li::before{content:'/';font-weight:400}",
+    "@media(max-width:900px){" + ROW + ".header{--cfr-edge:16px}" + ROW + ".cfr-over>.cfr-me{display:none}}@media print{html.cfr-on{--cfr-row:0px!important}" + ROW + ".header{display:none}}",
     /* on paper the band keeps its blue, or the white words and the logo would be lost */
     "@media print{" + H + "{height:auto;min-height:0;padding:0 0 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}" + F + ":is(.cfr-range,.cfr-menu,.cfr-shelf,.cfr-panel,.cfr-dock,.cfr-skip,.cfr-more,.cfr-yr,.cfr-cap,.cfr-wall,.cfr-bar>.cfr-me,.cfr-bar #cobiQsSlot){display:none!important}" + F + ".cfr-per{position:static}}"
   ].join("\n");
@@ -261,12 +273,16 @@
   sheet.textContent = CSS;
   document.head.appendChild(sheet);
   root.classList.add("cfr-on");
+  /* the view an address opens; #collect is an older address of College Collections (FOLDED in tabs.js) */
+  function tabOf(hash, plain) { var t = (hash || "").replace(/^#/, "").split("/")[0]; return t === "collect" ? "commons" : t || (plain ? "" : "dashboard"); }
+  /* COBI's header leaves the page, or leaves its one row, or stands whole */
+  function undress(tab) { if (BARE[tab]) root.setAttribute("data-cfr-bare", BARE[tab] === true ? "" : "row"); else root.removeAttribute("data-cfr-bare"); }
   /* the band's height is settled before anything paints: a tall one for Today, a short one for a view */
   (function () {
-    var tab = (location.hash || "").replace(/^#/, "").split("/")[0], site = /[?&]org=([^&#]+)/.exec(location.search);
+    var tab = tabOf(location.hash, true), site = /[?&]org=([^&#]+)/.exec(location.search);
     try { site = site ? decodeURIComponent(site[1]).toLowerCase() : localStorage.getItem("cplOrg.v1"); } catch (e) { site = null; }
     root.setAttribute("data-cfr-state", (tab ? tab === "dashboard" : !site || site === "cpl") ? "home" : "inside");
-    root.toggleAttribute("data-cfr-bare", !!BARE[tab]);
+    undress(tab);
   })();
   var skylines = get("cobi_front/ridges.json");
   skylines.catch(function () { /* the sky stands without them; draw() is never called */ });
@@ -363,7 +379,7 @@
   }
 
   /* ---------- what stands in the band ---------- */
-  var band, main, pane, bar, nav, shelf, here, lead, how, range, panels = {}, dock, foot;
+  var band, main, pane, bar, over, nav, shelf, here, lead, how, range, panels = {}, dock, foot;
   function word(open, label, cls) { return '<button type="button" class="cfr-w' + (cls ? " " + cls : "") + '" data-cfr-open="' + esc(open) + '" aria-expanded="false" aria-controls="cfr-panel-' + (/^(site|me|links)$/.test(open) ? open : "views") + '">' + label + "</button>"; }
   function choice(k, label, on) { return '<button type="button" class="cfr-w" data-cfr-how="' + k + '" data-word="' + label + '" aria-pressed="' + !!on + '">' + label + "</button>"; }
   function panel(id, title) {
@@ -379,6 +395,7 @@
     if (!band || !main || !pane || !$("nav.cpl-tabs")) throw new Error("the page has no header, menu or views to stand on");
     band.appendChild(make(SKY));
     bar = band.appendChild(make('<div class="cfr-bar"><a class="cfr-mark" href="#" data-cfr-home aria-label="COBI, today">' + LOGO + "</a>" + word("site", "", "cfr-site") + word("me", "", "cfr-me") + "</div>"));
+    over = band.appendChild(make('<div class="cfr-over"><nav aria-label="The way here"><ol></ol></nav>' + word("links", "Resource Links") + word("me", "", "cfr-me") + "</div>"));
     var wrap = band.appendChild(make('<div class="cfr-nav"></div>'));
     nav = wrap.appendChild(make('<nav class="cfr-menu" aria-label="Main"></nav>'));
     wrap.appendChild(panel("views", "Views")); wrap.appendChild(panel("site", "Sites")); wrap.appendChild(panel("me", "Your account")); wrap.appendChild(panel("links", "Resource Links"));
@@ -413,10 +430,12 @@
   }
   function putBack() {
     while (undo.length) undo.pop()();
-    $$(".cfr,.cfr-sky,.cfr-bar,.cfr-nav,.cfr-shelf,.cfr-lead,.cfr-how,.cfr-range,.cfr-skip").forEach(function (n) { n.remove(); });
+    $$(".cfr,.cfr-sky,.cfr-bar,.cfr-over,.cfr-nav,.cfr-shelf,.cfr-lead,.cfr-how,.cfr-range,.cfr-skip").forEach(function (n) { n.remove(); });
     ["data-cfr-state", "data-cfr-bare", "data-cfr-year", "data-cfr-ridge", "data-cfr-look"].forEach(function (n) { root.removeAttribute(n); });
     root.classList.remove("cfr-on", "cfr-ready", "cfr-up");
     if (!root.className) root.removeAttribute("class");
+    root.style.removeProperty("--cfr-row");
+    if (!root.style.length) root.removeAttribute("style");
     sheet.remove(); under.remove();
   }
   function moveControls() {
@@ -453,14 +472,14 @@
     if (openKey && !/^(me|site|links)$/.test(openKey)) fill(openKey);
     mark();
     /* a figure and a picture link only to a view this menu holds */
-    drawAlso(); drawWall();
+    drawAlso(); drawWall(); drawWay();
     if (filled) drawFigures();
   }
   function drawWords() {
-    var O = window.CPL_ORGS, site = O && O.current ? O.current() : null, I = window.COBI_IDENTITY, a = $(".cfr-me", bar);
+    var O = window.CPL_ORGS, site = O && O.current ? O.current() : null, I = window.COBI_IDENTITY;
     var name = site ? site.full || site.label : "Credit for Prior Learning Initiative", who = I && I.greeting ? I.greeting().short : "Account";
     $$(".cfr-site", band).forEach(function (s) { if (s.textContent !== name) s.textContent = name; });
-    if (a.textContent !== who) a.textContent = who;
+    $$(".cfr-me", band).forEach(function (a) { if (a.textContent !== who) a.textContent = who; });
   }
   /* the rule the site filter itself uses: where Admin has said which sites hold a view, that wins over the code */
   function holds(site, b) {
@@ -534,9 +553,15 @@
     here.innerHTML = tab === "dashboard" ? "" : parts.filter(function (s) { return document.getElementById(s.id); }).map(function (s) { return '<a class="cfr-w" href="#' + esc(tab + "/" + s.slug) + '" data-cfr-tab="' + esc(tab) + '" data-cfr-part="' + esc(s.slug) + '">' + esc(s.label) + "</a>"; }).join("");
   }
   /* where a visit to a view with its own header began: COBI's own page, then the view open before it, or the page of
-     this site whose link was followed. Kept in memory for the visit; nothing is stored. */
-  var seen = null;
-  function tabOf(hash) { return (hash || "").replace(/^#/, "").split("/")[0] || "dashboard"; }
+     this site whose link was followed. Kept in memory for the visit; nothing is stored. A view under COBI's header starts the
+     way again, and a view already on the way is gone back to, never added twice. */
+  var steps = [];
+  function step(tab) {
+    var at = steps.map(function (v) { return v.tab; }).indexOf(tab), now = { tab: tab, hash: tabOf(location.hash) === tab ? location.hash || "#" + tab : "#" + tab };
+    steps = BARE[tab] ? steps.slice(0, at < 0 ? steps.length : at).concat(now) : [now];
+  }
+  /* the place left inside a view, which its address may have reached without a word to anyone */
+  function leave(hash) { var v = steps[steps.length - 1]; if (v && tabOf(hash) === v.tab) v.hash = hash; }
   function outside() {
     var from, here = new URL(".", location.href);
     try { from = new URL(document.referrer); } catch (e) { return null; }
@@ -546,24 +571,33 @@
     return hit ? [hit.view.name, from.href] : /^library\//.test(rest) ? ["CPL Library", new URL("library/", here).href] : null;
   }
   FRONT.begun = function () {
+    var last = steps[steps.length - 1], seen = last && BARE[last.tab] ? steps[steps.length - 2] : last;
     var at = seen && viewOf(seen.tab), old = seen && $('nav.cpl-tabs .cpl-tab[data-tab="' + seen.tab + '"]');
     var before = !seen ? outside() : seen.tab === "dashboard" ? null : at ? [at.view.name, seen.hash] : old ? [readItem(old).name, seen.hash] : null;
     return [["COBI", "#dashboard"]].concat(before ? [before] : []);
   };
+  /* the row's way back: where the visit began, then the view. The same words stay on the page under a finger or the keyboard */
+  var wayDrawn = "";
+  function drawWay() {
+    var name = BARE[current()], now = typeof name === "string" ? FRONT.begun().map(function (t) { return '<li><a class="cfr-w" href="' + esc(t[1]) + '" data-cfr-way>' + esc(t[0]) + "</a></li>"; }).join("") + '<li><span aria-current="page">' + esc(name) + "</span></li>" : wayDrawn;
+    if (now !== wayDrawn) $("ol", over).innerHTML = wayDrawn = now;
+  }
+  /* how high the row stands, for the band that slides up under it: more than one line where a phone breaks a long way back */
+  function rowHigh() { var h = over.getBoundingClientRect().height; if (h) root.style.setProperty("--cfr-row", h.toFixed(2) + "px"); }
   function sync() {
-    var tab = current(), was = home(), now = tab === "dashboard";
-    if (!BARE[tab]) seen = { tab: tab, hash: tabOf(location.hash) === tab ? location.hash || "#" + tab : "#" + tab };
-    root.toggleAttribute("data-cfr-bare", !!BARE[tab]);
+    var tab = current(), was = home(), now = tab === "dashboard", bare = root.getAttribute("data-cfr-bare");
+    step(tab); undress(tab);
+    if (root.getAttribute("data-cfr-bare") !== bare) shut(false);   /* what stood open hung from a header that has changed */
     root.setAttribute("data-cfr-state", now ? "home" : "inside");
     range.setAttribute("tabindex", now ? "0" : "-1");
     if (now) range.removeAttribute("aria-hidden"); else range.setAttribute("aria-hidden", "true");
-    mark(); drawWords();
+    mark(); drawWords(); drawWay(); rowHigh();
     if (now) { fillHome(); unfold((location.hash || "").replace(/^#/, "").split("/")[1]); }
     if (was !== now) { at = -1; drawRange(); }
   }
   function toMain() { main.focus({ preventScroll: true }); }
   function go(tab, part) {
-    shut(false);
+    shut(false); leave(location.hash);
     var old = $('nav.cpl-tabs .cpl-tab[data-tab="' + tab + '"]');
     if (part && tabs().navigate) tabs().navigate(tab, part); else if (old) old.click(); else if (tabs().navigate) tabs().navigate(tab);
     if (part && tab === "dashboard") { var h = $("h2,#caTitle", document.getElementById((PARTS[part] || {}).id)); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); return; } }
@@ -1199,6 +1233,7 @@
       if (a("home") != null) { e.preventDefault(); return goHome(); }
       if (a("tab")) { e.preventDefault(); return go(a("tab"), a("part")); }
       if (a("open")) return open(a("open"), b);
+      if (a("way") != null) { shut(false); if (b.getAttribute("href").charAt(0) === "#") toMain(); return; }   /* the link itself goes there; its row is about to leave */
       if (a("close") != null) return shut(true);
       if (a("site")) { var sel = $(".cobi-orgswitch-sel"); shut(false); if (sel) { sel.value = a("site"); sel.dispatchEvent(new Event("change", { bubbles: true })); } return toMain(); }
       if (a("search") != null) { shut(false); window.scrollTo(0, 0); var box = $("#qs-input"); if (box) box.focus(); return; }
@@ -1211,15 +1246,13 @@
     }));
     document.addEventListener("keydown", live(function (e) { if (e.key === "Escape") { if (openKey) shut(true); else if (at >= 0) drop(); } }));
     window.addEventListener("cpl-tab-activated", live(sync));
-    window.addEventListener("hashchange", live(function (e) {
-      var was = "#" + (String(e.oldURL || "").split("#")[1] || "");
-      if (seen && tabOf(was) === seen.tab) seen.hash = was;
-    }));
+    /* before the router hears of it, so the way back already names the place left */
+    window.addEventListener("hashchange", live(function (e) { leave("#" + (String(e.oldURL || "").split("#")[1] || "")); }), true);
     ["cpl-session-changed", "cpl-auth-change", "cpl-team-pass-unlocked", "focus", "storage"].forEach(function (n) { window.addEventListener(n, live(drawWords)); });
     /* the foot of the band moves when the page scrolls, when the window changes, and when a view changes the band's height */
     document.head.appendChild(under); underBand();
     ["scroll", "resize"].forEach(function (n) { window.addEventListener(n, live(underBand), { passive: true }); });
-    if (window.ResizeObserver) new ResizeObserver(live(underBand)).observe(band);
+    if (window.ResizeObserver) { new ResizeObserver(live(underBand)).observe(band); new ResizeObserver(live(rowHigh)).observe(over); }
     /* the old menu is the source: a site picked, an arrangement arriving from Admin or a view hidden shows here at once */
     if (window.MutationObserver) new MutationObserver(live(function () { drawMenu(); drawWords(); })).observe($("nav.cpl-tabs"), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["style", "href", "data-org-hidden", "data-nav-hidden"] });
     /* what hangs on the wall comes with that arrangement, and again when Admin saves another */

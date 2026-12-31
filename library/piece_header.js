@@ -1,20 +1,25 @@
 /*
- * The header row of a Library piece page (library/<slug>/), for the team (Sam, 2026-12-12: "all team library
- * materials should have a back to team library button and the cccco logo should be left aligned").
+ * The header row of a Library piece page (library/<slug>/): COBI's blue masthead, and for the team Back to Team Library
+ * (Sam, 2026-12-12: "all team library materials should have a back to team library button").
  *
  * Every piece carries the public header (CPLBrain public-header/apply.py writes it into the page) and loads
  * sierra/sidebar.js, which loads this script on a piece page, so no published page is edited.
  *
- *   - The logo sits on the page's own left edge: where the page sets its content gutter (--gutter-l and
- *     --gutter-r, as the public Library's pieces do), the header row drops its centered 1080px column and takes
- *     that gutter, so the logo lines up with the content's outer edge.
+ *   - The public header is COBI's blue masthead, with plain words in place of the logo (Sam, 2026-12-31: "I prefer the
+ *     blue masthead background we are using for cobi front page rather than the white masthead with the CPL Initiative
+ *     logo...just looks simpler and less distracting"; the look is public_band.css, cpl-band-mast). The logo's own link
+ *     keeps its address and takes the words. Where the piece's own header is the next thing on the page, edge to edge,
+ *     it runs up under the masthead as one blue; a page that leaves room there, or has no header of its own, keeps that
+ *     room under a plain blue masthead. Paper shows the words dark on white.
+ *   - Its words sit on the page's own left edge: where the page sets its content gutter (--gutter-l and --gutter-r, as
+ *     the public Library's pieces do), the header row drops its centered 1080px column and takes that gutter.
  *   - For the team, the header row leads with Back to Team Library, a blue word that opens the Library tab
  *     (#library). The team is a reader whose browser holds the team phrase (cpl_team_pass, the Library tab's own
  *     key, on the same site); the public copy keeps its public header and shows no such link.
  *   - The piece's own header stands on the College Collections blue, with its light and the seal (public_band.css; Sam,
  *     2026-12-27: "a new standard for all of our public views"). Every word, card and field stays where it was; only the
- *     ground and the colors of what stands on it change. A piece with no header of its own, or one whose markup already
- *     carries cpl-band, is left alone, and paper keeps the light ground.
+ *     ground and the colors of what stands on it change. A header whose markup already carries cpl-band is left alone,
+ *     and paper keeps the light ground.
  *   - On every piece, with a header of its own or none, a clickable word is blue with no line at rest; the line returns
  *     under the pointer and at keyboard focus (Sam, 2026-12-27: "take off the underlines on the links and just rely on
  *     the blue to indicate clickable"). A chosen tab, sort or theme and an open menu keep their line: there it marks a
@@ -35,6 +40,7 @@
   var LIBRARY = new URL('../#library', HERE).href;
   var BAND = new URL('./public_band.css', HERE).href;
   var PIECE_HEAD = '.hero, main > header.top';
+  var NAME = 'Credit for Prior Learning Initiative';
   // A clickable word at rest: not under the pointer, not at keyboard focus, and not marking a state. :not(#_) outranks a rule a page keys to an id.
   var SORTED = ':is([aria-sort="ascending"],[aria-sort="descending"])';
   var FIGS = ':root[data-piece-links] [role="list"]:has(> :is(.fact,.fig))', FIG = ':root[data-piece-links] [role="list"] > ';
@@ -42,6 +48,9 @@
     '.cplh-word[aria-expanded="true"],' + SORTED + ' *)';
 
   var CSS = '.cplh-in.cplh-flush{max-width:none;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}' +
+    '.cplh a.cplh-name{display:inline-flex;align-items:center;min-height:25px;color:var(--cplh-strong,var(--ink));font-size:1.0625rem;text-decoration:none}' +
+    // Over the masthead's words, which stand at 50: a piece's Skip link opens on top of them.
+    ':root :is(.skip,.skip-link):focus{z-index:60}' +
     '.cplh-back{display:inline-flex;align-items:center;min-height:25px;min-width:25px;padding:0 2px;font-weight:600;' +
     'color:var(--cplh-link);text-decoration:none;text-underline-offset:3px}' +
     '.cplh-back:is(:hover,:focus-visible){text-decoration-line:underline}' +
@@ -50,8 +59,9 @@
     // whose markup carries cpl-band (the Credential Catalog, My CPL Story) colors its own words, some of them on a white chip.
     '@media screen{.cpl-band[data-piece-band] :is(h1,p,label,.eyebrow,.note){color:var(--on-band)}' +
     '.cpl-band[data-piece-band] :is(.title-accent,.rule){background:var(--band-gold)}' +
-    // A header with no ground of its own (header.top) reaches the page's edges and the logo row; its words do not move.
+    // A header with no ground of its own (header.top) reaches the page's edges and the masthead; its words do not move.
     'main > header.top[data-piece-band]{--pad:clamp(1.5rem,4vw,3rem);margin:calc(-1*var(--pad)) calc(50% - 50vw) -1rem;padding:var(--pad) calc(50vw - 50%) 1rem}' +
+    'main > header.top[data-piece-band].cpl-band-below{margin-top:calc(-1*var(--pad) - var(--band-mast))}' +
     'body:has(> main > header.top[data-piece-band]){overflow-x:clip}}' +
     // Where a piece's small first line stands in the light's brightest corner, a 38 percent shade of the band behind it.
     '@media screen and (min-width:1181px){.hero[data-piece-band] .top > .eyebrow,header.hero[data-piece-band] > .eyebrow{--shade:color-mix(in srgb,var(--band) 38%,transparent);' +
@@ -85,25 +95,54 @@
     return Array.prototype.some.call(document.querySelectorAll('style'), function (s) { return /--gutter-l\s*:/.test(s.textContent || ''); });
   }
 
-  // The class goes on once the stylesheet is in, so the white words and the blue under them arrive together.
-  function band() {
-    var head = document.querySelector(PIECE_HEAD);
-    if (!head) return;
-    var link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = BAND;
-    link.onload = function () { head.setAttribute('data-piece-band', ''); head.classList.add('cpl-band', 'cpl-band-words'); };
-    document.head.appendChild(link);
+  // Whether the blue's stylesheet is in: a word of its class reads one of its colors.
+  function inYet() {
+    var word = document.createElement('i'), color;
+    word.className = 'cpl-band';
+    document.head.appendChild(word);
+    color = getComputedStyle(word).getPropertyValue('--band-beam');
+    document.head.removeChild(word);
+    return !!color;
+  }
+  // The classes go on once it is in, so the white words and the blue under them arrive together. sidebar.js asks for it beside this script, and it may come first.
+  function withBand(dress) {
+    if (inYet()) { dress(); return; }
+    var link = document.querySelector('link[rel="stylesheet"][href$="public_band.css"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = BAND;
+      document.head.appendChild(link);
+    }
+    link.addEventListener('load', dress);
+  }
+  // The piece's own header is the next thing under the public one, as wide as it is (beside Ask Sierra's bar both are narrower than the window).
+  function meets(header, head) {
+    var a = header.getBoundingClientRect(), b = head.getBoundingClientRect();
+    return Math.abs(b.top - a.bottom) < 1 && b.left < a.left + 1 && b.right > a.right - 1;
+  }
+  function dress(header, head) {
+    var logo = header.querySelector('.cplh-logo');
+    if (head) {
+      head.setAttribute('data-piece-band', '');
+      head.classList.add('cpl-band', 'cpl-band-words');
+      if (meets(header, head)) head.classList.add('cpl-band-below');
+    }
+    if (logo) { logo.className = 'cplh-name'; logo.textContent = NAME; }
+    header.classList.add('cpl-band-mast');
   }
 
   function run() {
-    var row = document.querySelector('header.cplh .cplh-in');
+    var header = document.querySelector('header.cplh');
+    var row = header && header.querySelector('.cplh-in');
     if (!row) return;
     var style = document.createElement('style');
     style.setAttribute('data-piece-header', '');
     style.textContent = CSS;
     document.head.appendChild(style);
-    if (!document.querySelector('.cpl-band')) { document.documentElement.setAttribute('data-piece-links', ''); band(); }
+    var own = document.querySelector('.cpl-band');
+    if (!own) document.documentElement.setAttribute('data-piece-links', '');
+    withBand(function () { dress(header, own ? null : document.querySelector(PIECE_HEAD)); });
     if (hasGutter()) row.classList.add('cplh-flush');
     if (!isTeam() || row.querySelector('.cplh-back')) return;
     var end = row.querySelector('.cplh-end');
