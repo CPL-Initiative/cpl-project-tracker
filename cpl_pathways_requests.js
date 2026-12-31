@@ -108,7 +108,9 @@
     var i = el("input"), l = el("label", null, "Team phrase"), b = F().next("Open"), f = el("form", "cplprq-shut", [l, i, b]);
     i.type = "password"; i.id = "cplprq-phrase"; i.autocomplete = "current-password"; l.setAttribute("for", i.id); b.type = "submit";
     f.addEventListener("submit", function (e) { e.preventDefault(); if (i.value.trim()) load(ctx, i.value.trim()); });
-    return [el("p", "cplpf-big", "Requests name the people who asked, so the list opens with the team phrase or a reviewer\u2019s sign-in."), f];
+    // COBI's sign-in stands in its header, which is off here: the words lead to it, open.
+    var sign = F().word("a reviewer\u2019s sign-in", function () { var I = window.COBI_IDENTITY; if (I) I._setOpen(true); location.hash = "#dashboard"; if (I) I.renderAll(); });
+    return [el("p", "cplpf-big", ["Requests name the people who asked, so the list opens with the team phrase or ", sign, "."]), f];
   }
   function paint(ctx) {
     var list = (rows || []).filter(function (r) { return !which || (which === "map") === done(r); }), say = el("p", "cplprq-say");
@@ -138,7 +140,7 @@
     s.id = "cplprq-css";
     s.textContent = [
       IN + ".cplprq-list { list-style:none; margin:0; padding:0; } " + IN + ".cplprq-note { margin:4px 0 0; color:var(--text-muted); } " + IN + "td a { display:inline-block; min-height:24px; line-height:24px; }",
-      IN + ".cplprq-shut { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:14px 0; } " + IN + ".cplprq-shut label { font-weight:600; } " + IN + ".cplprq-shut input { flex:0 1 280px; min-width:0; min-height:36px; padding:6px 10px; font:inherit; color:var(--text-primary); background:var(--surface-card); border:1px solid var(--border-control); border-radius:8px; }",
+      IN + ".cplprq-shut { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:14px 0; } " + IN + ".cplprq-shut label { font-weight:600; } " + IN + ".cplprq-shut input { flex:0 1 280px; min-width:0; min-height:36px; padding:6px 10px; font:inherit; color:var(--text-body); background:var(--surface); border:1px solid var(--text-muted); border-radius:8px; }",
       IN + ".cplprq-pick { display:flex; flex-wrap:wrap; gap:4px 18px; margin:0 0 12px; } " + IN + ".cplprq-pick [aria-pressed=true] { text-decoration:underline; text-underline-offset:4px; } " + IN + ".cplprq-say:empty { display:none; }"
     ].join("\n");
     document.head.appendChild(s);
