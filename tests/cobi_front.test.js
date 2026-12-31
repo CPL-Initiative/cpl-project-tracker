@@ -691,6 +691,21 @@ async function looks() {
   check("G no word is set in capitals, and none is underlined at rest", !/text-transform/.test(css) && /\.cfr-w\{[^}]*text-decoration:none/.test(css));
   check("G it stands still for a reader who asked for less motion", /@media\(prefers-reduced-motion:reduce\)\{[^}]*transition:none!important/.test(css));
 
+  await (async () => {
+    // ── a view with a header of its own: COBI's leaves the page, and the view's back path begins where the visit did ──
+    const go = async (p, hash) => { p.w.location.hash = hash; await wait(30); if (p.w.CPL_TABS && p.w.CPL_TABS.activate) p.w.CPL_TABS.activate(hash.slice(1).split("/")[0]); await wait(40); };
+    const bare = (p) => p.d.documentElement.hasAttribute("data-cfr-bare"), from = (u) => (w) => Object.defineProperty(w.document, "referrer", { value: u, configurable: true });
+    const direct = await open({ at: "#cpl-pathways" }), begun = (p) => p.F.begun().map((x) => x.join(" ")).join(" / ");
+    check("B2 CPL Pathways opens with COBI's header off the page", bare(direct) && /html\.cfr-on\[data-cfr-bare\] \.header\{display:none\}/.test(direct.$("#cobi-front-css").textContent));
+    check("B2 opened by its own link, the way there begins with COBI alone", begun(direct) === "COBI #dashboard", begun(direct));
+    await go(direct, "#dashboard");
+    check("B2 COBI's header is back on its own page", !bare(direct));
+    await go(direct, "#college-briefing/actions"); await go(direct, "#cpl-pathways");
+    check("B2 reached from another view, that view stands after COBI, at the place the reader left", bare(direct) && /^COBI #dashboard \/ \S.* #college-briefing\/actions$/.test(begun(direct)), begun(direct));
+    const lib = await open({ at: "#cpl-pathways", before: from("https://example.org/library/adult-ed/") }), own = await open({ at: "#cpl-pathways", before: from("https://example.org/index.html") }), out = await open({ at: "#cpl-pathways", before: from("https://elsewhere.org/library/adopt/") });
+    check("B2 a link from the site's library leads back to the library; COBI's own page and another site add nothing", begun(lib) === "COBI #dashboard / CPL Library https://example.org/library/" && begun(own) === "COBI #dashboard" && begun(out) === "COBI #dashboard", [begun(lib), begun(own), begun(out)].join(" · "));
+  })();
+
   await looks();
 
   let failedCount = 0;

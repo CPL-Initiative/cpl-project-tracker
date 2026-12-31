@@ -5,7 +5,8 @@
 // Loaded by cpl_pathways.js with the two views that open the tab, cpl_pathways_front.js and cpl_pathways_guide.js. It
 // draws nothing by itself. A view names itself with set(), hands over its page with seat(), and builds its page from the
 // shared parts:
-//   set(o)       the blue header: o.trail [[words, open], ...], the last being where the reader is; o.title; o.lead,
+//   set(o)       the blue header: o.trail [[words, open], ...], the last being where the reader is, after where the visit
+//                began when COBI's front tells it (COBI_FRONT.begun, Sam, 2026-12-31); o.title; o.lead,
 //                words, or a list of words and figures, a figure being [words, open, name], the word that opens the rows it
 //                counts; o.shape, "tall" (the front page, with a story beside the title), "small" (a view whose first box
 //                lifts over the header's foot), "flat" (a title with the page below it) or "slim" (the trail alone, above a
@@ -85,7 +86,8 @@
     /* The front page's header: the title and a story, in the shared story header (library/story_hero.js). */
     BAND + ".is-tall > .cplpf-head { box-sizing:border-box; min-height:clamp(440px, 33vw, 540px); }",   // the story's own height, held while it is read
     BAND + ".is-tall .cplpf-bar { position:absolute; left:0; top:0; z-index:4; padding-top:20px; }",
-    BAND + ".is-tall .cplpf-way { display:none; }",
+    BAND + ".is-tall:not(.has-start) .cplpf-way { display:none; }",
+    BAND + " .cplpf-page { position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",
     BAND + ".is-tall .cplpf-who { margin-left:0; transform:translateX(-12px); }",
     BAND + ".is-tall .cplpf-head { padding:clamp(56px, 5vw, 72px) 24px 0 var(--cplpf-side); }",
     BAND + ".is-tall .cplpf-title { font-size:clamp(2.3rem, min(1.2rem + 3vw, 1.2rem + 3.73cqi), 3.9rem); line-height:1.02; }",
@@ -229,7 +231,8 @@
     P.lead = el("p", "cplpf-lead");
     P.tools = null;
     P.head = el("div", "cplpf-head", [P.title, P.lead]);
-    P.band = el("div", "cplpf-band cpl-band", [P.bar, P.head]);
+    P.page = el("h1", "cplpf-page"); P.page.hidden = true;
+    P.band = el("div", "cplpf-band cpl-band", [P.page, P.bar, P.head]);
     P.hero = null;
     return P;
   }
@@ -265,19 +268,27 @@
     var p = parts(), was = now;
     ensureCss();
     now = o;
-    var words = o.trail.map(function (t) { return t[0]; }), same = was && was.trail.map(function (t) { return t[0]; }).join("\n") === words.join("\n");
+    // Inside COBI, whose own header is off this page, the way here begins with COBI and the view the reader came from.
+    var from = window.COBI_FRONT && window.COBI_FRONT.begun ? window.COBI_FRONT.begun() : [];
+    var words = from.concat(o.trail).map(function (t) { return t[0]; }), same = was && was.said === words.join("\n");
+    now.said = words.join("\n");
     // The same way here keeps its words on the page, so a redraw never takes one from under a finger or the keyboard.
     if (!same) {
       clear(p.trail);
       words.forEach(function (t, i) {
-        var last = i === words.length - 1, at = last ? el("span", null, t) : word(t, function () { now.trail[i][1](); });
+        var last = i === words.length - 1, start = i < from.length;
+        var at = last ? el("span", null, t) : start ? el("a", "cplpf-word", t) : word(t, function () { now.trail[i - from.length][1](); });
+        if (start) at.href = from[i][1];
         if (last) at.setAttribute("aria-current", "page");
         p.trail.appendChild(el("li", null, [at]));
       });
     }
     // The standard's shade lies under a line of words that crosses the light on the header's floor; a story stands on the light itself.
     var tall = o.shape === "tall";
-    p.band.className = "cplpf-band cpl-band " + (tall ? "" : "cpl-band-words ") + "is-" + o.shape + (tall && o.hero === false ? " no-story" : "");
+    p.band.className = "cplpf-band cpl-band " + (tall ? "" : "cpl-band-words ") + "is-" + o.shape + (tall && o.hero === false ? " no-story" : "") + (from.length ? " has-start" : "");
+    // COBI's header held the page's first heading. With it off the page, a reader who listens hears the view's name there.
+    p.page.hidden = !from.length;
+    if (from.length) p.page.textContent = o.title === "CPL Pathways" ? "Credit for Prior Learning Initiative" : "CPL Pathways";
     seatHero(o.shape === "tall" ? o.hero || null : null);
     p.head.hidden = !o.title;
     if (p.title.textContent !== (o.title || "")) p.title.textContent = o.title || "";
@@ -291,6 +302,8 @@
     }
     paint();
   }
+  // A reader who comes back from another view of COBI finds that view on the way here, before anything else is drawn.
+  if (window.addEventListener) window.addEventListener("cpl-tab-activated", function () { if (now && window.COBI_FRONT && parts().band.isConnected) set(now); });
   // A figure already on the page keeps its word under a finger or the keyboard, and opens what the newest lead opens.
   function paintLead(lead) {
     var p = parts(), said = JSON.stringify(lead.map(function (x) { return typeof x === "string" ? x : [x[0], x[2] || ""]; }));
