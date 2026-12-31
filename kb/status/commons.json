@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-31T08:03:41Z",
+ "written_at": "2026-12-31T08:29:23Z",
  "rows": [
   {
    "key": "requirements",
@@ -764,9 +764,9 @@
    ],
    "pair": [
     {
-     "n": 145740,
+     "n": 145751,
      "of": null,
-     "words": "outcomes read from 88,294 courses at 104 colleges",
+     "words": "outcomes read from 88,298 courses at 104 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -774,8 +774,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 145740,
-    "courses": 88294,
+    "outcomes": 145751,
+    "courses": 88298,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -882,11 +882,11 @@
      "woodland_community",
      "yuba"
     ],
-    "reads": 216
+    "reads": 217
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-29T16:43:58Z",
+    "at": "2026-12-31T07:31:53Z",
     "every_hours": null
    },
    "sources": [
