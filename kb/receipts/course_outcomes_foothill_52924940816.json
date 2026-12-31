@@ -1871,5 +1871,21 @@
  ],
  "rollback": "delete from public.course_outcomes where id in (218682, 218683, 218684, 218685, 218686, 218687, 218688, 218689);",
  "rollback_by_key_if_error": null,
- "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "at": "2026-12-31 07:42:36+00",
+  "by": "S882n",
+  "sql": "select count(*), kind, course_code from course_outcomes where id in (218682, 218683, 218684, 218685, 218686, 218687, 218688, 218689) group by 2, 3",
+  "rows": 8,
+  "slo_rows": 4,
+  "objective_rows": 4,
+  "college": "Foothill College",
+  "read_run": "52922608470",
+  "courses": [
+   "CNSL 3",
+   "CNSL 3H",
+   "ETHN 7",
+   "ETHN 8"
+  ]
+ }
 }
