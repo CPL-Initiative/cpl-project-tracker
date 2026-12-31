@@ -10,29 +10,23 @@
    ],
    "never": [
     "did not load"
-   ]
-  },
-  {
-   "name": "Round 24: Modesto Junior College 06692",
-   "at": "#cpl-pathways/college/Modesto Junior College/record/06692",
-   "must": [
-    "Learning outcomes|outcomes"
    ],
-   "never": [
-    "did not load"
+   "steps": [
+    "Program learning outcomes"
    ]
   },
   {
-   "name": "The statewide objectives on a course: Citrus College BIOL C1000",
+   "name": "The statewide objectives on a course: Citrus College ECON C2002H",
    "at": "#cpl-pathways/college/Citrus College/record/45031",
    "must": [
-    "Apply\\ the\\ scientific\\ method,\\ including\\ recognizi"
+    "Course objectives",
+    "Interpret and analyze domestic and international"
    ],
    "never": [
     "did not load"
    ],
    "steps": [
-    "BIOL C1000"
+    "ECON C2002H"
    ]
   }
  ]
