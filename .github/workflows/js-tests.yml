@@ -2184,7 +2184,12 @@ jobs:
       # figure from the page's own data. Needs node (the JS data file).
       - name: ROEP display (page and Sierra agree, figure recomputes)
         if: matrix.shard == 6 && (needs.gate.outputs.decision == 'run')
-        run: python3 tests/roep_display_test.py
+        run: |
+          source scripts/test_group.sh
+          # A record that holds outcomes shows no note that its page prints none (S881).
+          python3 tests/reader_notes_test.py
+          python3 tests/roep_display_test.py
+          test_group_end
       # The MAP Custom Report loader's guard (S317). The nightly load runs it
       # before every load, so a PR that breaks it used to surface only as a
       # red cron that night. Its section 10 checks the read-back after a

@@ -1,0 +1,276 @@
+{
+ "college": "Los Angeles Trade Technical College",
+ "reread_run": "52975573064",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52639257898",
+ "at": "2026-12-31T13:46:20Z",
+ "posted": 2,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 2,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "38910",
+  "44055"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 1,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Los Angeles Trade Technical College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52639257898;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.S. T Degree",
+   "checks": {
+    "listed": 12,
+    "placed": 8,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "REQUIRED CORE",
+      "rule": "all",
+      "stated": {
+       "max": 19,
+       "min": 19
+      },
+      "courses": [
+       {
+        "code": "ACCTG 001",
+        "units": 5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ACCTG 002",
+        "units": 5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "BUS 005",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECON C2001",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ECON C2002",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "STAT C1000",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "STAT C1000E",
+          "units": 4,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "MATH 235",
+        "units": 5,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "MATH 236",
+          "units": 5,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "BUS 001",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [
+      "business"
+     ],
+     "measure": "units",
+     "ge_units": {
+      "max": 36,
+      "min": 36
+     },
+     "outcomes": [
+      "Demonstrate a productive working knowledge of the basic functions of a business enterprise, including accounting, entrepreneurship, economics, business law, finance, human resource management, ethics and marketing.",
+      "Demonstrate an understanding of the communication process in a business and professional setting, including written, oral, non-verbal, electronic, and active listening."
+     ],
+     "ge_pattern": "Cal-GETC",
+     "total_units": {
+      "max": 31,
+      "min": 31
+     },
+     "degree_total": {
+      "max": 60,
+      "min": 60
+     },
+     "section_heading": "BUSINESS ADMINISTRATION 2.0 Associate in Science for Transfer",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": true
+    }
+   },
+   "measure": "units",
+   "total_max": 31,
+   "total_min": 31,
+   "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=104",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39054673977,
+   "program_title": "Business Administration",
+   "control_number": "38910"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     },
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 3,
+    "placed": 0,
+    "coverage": false,
+    "invented": false,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 50
+    },
+    "confidence_bar": {
+     "value": 0,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 100,
+      "course_list_match": 0
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "_sel": null,
+      "name": "REQUIRED COURSES",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "ESL NC 006 CE",
+        "units": 0,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESL NC 007 CE",
+        "units": 0,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESL NC 050 CE",
+        "units": 0,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Comprehend spoken English at the beginning level to meet basic needs at home and in the community and to advance employment and academic goals.",
+      "Read and comprehend written English at the beginning level to meet basic needs at home and in the community and to advance employment and academic goals.",
+      "Communicate orally at a beginning level to meet basic needs at home and in the community and to advance employment and academic goals."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "English As A Second Language: Beginning",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 0.0,
+   "total_min": 0.0,
+   "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=228",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "English as a Second Language (ESL): Intermediate",
+   "control_number": "44055"
+  }
+ ]
+}
