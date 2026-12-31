@@ -4,113 +4,65 @@
  "shape": "adt",
  "title": "Physics",
  "award": "A.S. T Degree",
- "source_url": "https://catalog.valleycollege.edu/degree-certificate-program-index/physics/physics-ast-degree/",
+ "source_url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7890,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7890,
-    "output_tokens": 1365,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1365,
-  "output_tokens_details": {
-   "thinking_tokens": 331
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.05886,
- "ms": 10894,
- "seconds": 11.2,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 6,
+   "placed": 0,
    "listed": 6,
-   "share": 1.0,
-   "missing": [],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "share": 0.0,
+   "missing": [
+    "MATH252",
+    "MATHC2210",
+    "MATHC2220",
+    "PHYSIC202",
+    "PHYSIC203",
+    "PHYSIC204"
+   ],
+   "unexplained": [
+    "MATH252",
+    "MATHC2210",
+    "MATHC2220",
+    "PHYSIC202",
+    "PHYSIC203",
+    "PHYSIC204"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 3,
-   "codes": [
-    "CS190",
-    "MATH265",
-    "MATH266"
-   ],
-   "flagged": [
-    "CS190",
-    "MATH265",
-    "MATH266"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    37.0,
-    37.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    37.0,
-    37.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     73.0,
-     73.0
-    ],
-    "stated": [
-     66.0,
-     66.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "overlap": true
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 3,
+   "program": 0,
    "courses": 0,
-   "count": 3,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -120,126 +72,67 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Physics 2.0 Associate in Science for Transfer Degree",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 37,
-    "max": 37
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
-    "min": 2,
-    "max": 2
+    "min": null,
+    "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 66,
-    "max": 66
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Demonstrate general knowledge of physical concepts and principles appropriate for lower division courses in physics.",
-    "Apply critical thinking skills and physical methods in solving problems appropriate for lower division physics courses.",
-    "Demonstrate standard laboratory skills and techniques appropriate for lower division courses in physics, as well as communicate concepts and results through well-organized lab reports."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Courses:",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CS 190",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MATH C2210",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH C2220",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 252",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 265",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MATH 266",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PHYSIC 202",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYSIC 203",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYSIC 204",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Section heading taken from the catalog navigation entry 'Physics 2.0 Associate in Science for Transfer Degree'; the extracted text prints no separate page heading. The URL names 'physics-ast-degree'.",
-   "The text alternately calls this degree AS-T and 'AA-T' ('The Associate in Science for Transfer (AA-T) degree', 'To earn this Physics AA-T degree'); read as the AS-T.",
-   "Summary table: Major Total Units 37, Total Double-Counted Units 7, General Education (Cal-GETC) Units 34, Elective Units 2, Total Units (Maximum) 66. The 66 is recorded as degree_total; the 2 elective units as degree_elective_units. The text also states a minimum of 60 transferable units.",
-   "The program learning outcomes come from the page's outcomes tab and are recorded as this award's outcomes.",
-   "No careers are named in the text."
+   "The 2026-27 catalog prints Physics 2.0 in its place.",
+   "The catalog's list of programs prints one degree for transfer in physics, 'Physics 2.0 Associate in Science for Transfer Degree'. That is 45758, which holds its own record and prints all 6 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "38748858322"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52884639652",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+  "retrieved": "2026-12-30 18:13-18:33 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "19fc234ed400bcc01df58dcf4d9b4b3621bb54c67b14745e2082ae025a3bdde1",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
+ }
 }

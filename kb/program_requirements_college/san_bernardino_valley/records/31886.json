@@ -4,130 +4,73 @@
  "shape": "adt",
  "title": "Communication Studies",
  "award": "A.A- T Degree",
- "source_url": "https://catalog.valleycollege.edu/degree-certificate-program-index/communication-studies/communication-studies-aat-degree/",
+ "source_url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 8281,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 8281,
-    "output_tokens": 2336,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2336,
-  "output_tokens_details": {
-   "thinking_tokens": 832
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.07984,
- "ms": 18874,
- "seconds": 19.2,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 10,
+   "placed": 0,
    "listed": 10,
-   "share": 1.0,
-   "missing": [],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "share": 0.0,
+   "missing": [
+    "ANTHRO102",
+    "ANTHRO102H",
+    "COMMC1000",
+    "COMMC1000H",
+    "ENGLC1001",
+    "ENGLC1001H",
+    "PSYCC1000",
+    "PSYCC1000H",
+    "SOCIC1000",
+    "SOCIC1000H"
+   ],
+   "unexplained": [
+    "ANTHRO102",
+    "ANTHRO102H",
+    "COMMC1000",
+    "COMMC1000H",
+    "ENGLC1001",
+    "ENGLC1001H",
+    "PSYCC1000",
+    "PSYCC1000H",
+    "SOCIC1000",
+    "SOCIC1000H"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 10,
-   "codes": [
-    "COMM125",
-    "COMM135",
-    "COMM140",
-    "COMM140H",
-    "COMM174",
-    "COMM176",
-    "COMMC1004",
-    "COMMC1004H",
-    "ENGLC1002",
-    "ENGLC1002H"
-   ],
-   "flagged": [
-    "COMM125",
-    "COMM135",
-    "COMM140",
-    "COMM140H",
-    "COMM174",
-    "COMM176",
-    "COMMC1004",
-    "COMMC1004H",
-    "ENGLC1002",
-    "ENGLC1002H"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": false,
-   "status": "unequal",
+   "status": "incomplete",
    "computed": [
-    21.0,
-    23.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    18.0,
-    19.0
-   ],
-   "against": "program",
+   "stated": null,
+   "against": null,
    "why": [
-    "the blocks sum to 21.0-23.0; the catalog states 18.0-19.0"
-   ],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     74.0,
-     77.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "overlap": true
-   }
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 2,
+   "program": 0,
    "courses": 0,
-   "count": 2,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -137,222 +80,67 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
   "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Associate in Arts for Transfer (AA-T) in Communication Studies 2.0",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 18,
-    "max": 19
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
-    "min": 19,
-    "max": 20
+    "min": null,
+    "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Demonstrate an understanding of the various forms of human communication evaluated by written or oral assessments.",
-    "Assess situations and identify the appropriate communication skills to utilize according to the context they are in, which will be evaluated by written or objective assessments."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Courses:",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "COMM C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "COMM C1000H",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM C1004",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "COMM C1004H",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "List A - Three courses from the following:",
-    "rule": "choose_courses",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": 6,
-     "max": 6
-    },
-    "courses": [
-     {
-      "code": "COMM 125",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "COMM 135",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "COMM 140",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "COMM 140H",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "COMM 174",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL C1001",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ENGL C1001H",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "List B - One course from the following (or any course not used from List A):",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 6,
-     "max": 7
-    },
-    "courses": [
-     {
-      "code": "ANTH 102",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ANTH 102H",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM 176",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL C1002",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ENGL C1002H",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "PSYC C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "PSYC C1000H",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOCI C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "SOCI C1000H",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Section heading taken from the description sentence; the page prints no separate program heading in the extracted text.",
-   "List A heading says 'Three courses' but prints 6 units (3-4 unit courses); List B says 'One course' but prints 6-7 units. Heading counts and printed unit totals conflict (Major Total 18-19 is consistent with two List A courses and one List B course); reviewer should check.",
-   "List B also accepts any course not used from List A.",
-   "Catalog prints ANTH 102/102H; matched to closed-list ANTHRO 102/102H (same number and title), so not flagged as additions.",
-   "Catalog prints SOCI C1000/C1000H; matched to closed-list SOCIC1000/SOCIC1000H.",
-   "Honors alternatives print no units beside them; units left null.",
-   "Page prints Major Total Units 18-19, Total Double-Counted Units 12, Cal-GETC 34, Elective Units 19-20, Total Units 60.",
-   "Program learning outcomes are printed on the page's outcomes tab for this program."
+   "The 2026-27 catalog prints Communication Studies 2.0 in its place.",
+   "The catalog's list of programs prints one degree for transfer in communication studies, 'Communication Studies 2.0 Associate in Arts for Transfer Degree'. That is 43049, which holds its own record and prints 8 of the 18 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "44481529632",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52884639652",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+  "retrieved": "2026-12-30 18:13-18:33 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "4e231cea57f2015fb70f9a5156751bc4fa1ba72c28ecda8bf90002db0b0a11be",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (18 listed)"
+ }
 }

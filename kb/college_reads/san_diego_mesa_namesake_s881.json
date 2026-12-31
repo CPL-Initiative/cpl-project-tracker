@@ -1,0 +1,56 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 05338, 12098. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego Mesa College",
+ "questions": {
+  "index": "Which of the program's titles the catalog's own list of programs names, with its award.",
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=17541",
+   "why": "05338, 12098: the catalog's entries and their numbers",
+   "capture_view": true,
+   "part": {
+    "break": "\\{\"id\":",
+    "only": "\"text\":\"[^\"]*(?:spanish|child development)",
+    "width": 260
+   }
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17720",
+   "why": "05338",
+   "cq_view": true,
+   "cq_catalog": 70,
+   "part": {
+    "from": "^Spanish",
+    "to": "^(?:courses|contact|faculty)$",
+    "lines": 200
+   }
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17725",
+   "why": "12098",
+   "cq_view": true,
+   "cq_catalog": 70,
+   "part": {
+    "from": "^Child Development",
+    "to": "^(?:courses|contact|faculty)$",
+    "lines": 200
+   }
+  }
+ ]
+}

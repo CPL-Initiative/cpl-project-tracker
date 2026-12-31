@@ -73,6 +73,15 @@ kb/reference/programs/wrong_page_round_s881_2026-12-30.json. Closed is said only
 day and refused, or that a standing rule keeps the reader away from: Cypress, Fullerton and North Orange, closed in the first
 batch, opened for every page.
 
+THE FIFTH BATCH, reread_20261231_namesake (apply DIR --batch reread_20261231_namesake). On December 30, 2026 a check of
+every live record named 125 at 61 colleges whose page is another program's: its heading is the exact title of a second program
+of the college, or its courses are a second program's. 72 are older transfer degrees whose page prints the newer version. Each
+that no earlier round had answered has one verdict in its manifest: right, filed, not_in_catalog and closed, as above, and the
+emptied ones are in kb/reference/programs/wrong_page_round_s881b_2026-12-31.json. With it comes one more word of proof:
+  closed           from this batch on, its why quotes the answer the catalog gave, the day it was asked and the run that asked:
+                   asked 2026-12-31, run 52864650359: "403 Forbidden". apply refuses one that does not. On December 30 eight
+                   colleges were called closed, and one page read showed that the catalog of one of them, Citrus, was open.
+
 THE LIVE ROWS. This script reads and writes files only: no network, no database. Each college's row in the manifest has
 the one line that puts its records in place, for the session that holds the go:
     gh workflow run program-requirements-college.yml -f step=reread -f college="<college>" -f force=<run>
@@ -91,7 +100,8 @@ receipt of the re-read or the load.
     python3 kb/_program_records_read_again.py apply DIR [--batch BATCH]   # file the staged records, write the manifest
     python3 kb/_program_records_read_again.py --check     # each record on file is the one its batch's manifest names
 Guards: tests/program_records_read_again_test.py, tests/program_records_wrong_page_test.py for the second batch,
-tests/program_records_wrong_page_2_test.py for the third, and tests/program_records_no_course_test.py for the fourth.
+tests/program_records_wrong_page_2_test.py for the third, tests/program_records_no_course_test.py for the fourth, and
+tests/program_records_namesake_test.py for the fifth.
 """
 from __future__ import annotations
 
@@ -130,6 +140,7 @@ OWN_ENTRY = "reread_20261230_own_entry"
 WRONG_PAGE = "reread_20261229_wrong_page_1"
 WRONG_PAGE_2 = "reread_20261230_wrong_page_2"
 CITRUS = "reread_20261230_citrus"
+NAMESAKE = "reread_20261231_namesake"
 # Each batch's own words. The first keeps its names, which its test and the scripts that read its manifest use.
 BATCHES = {
     BATCH: {"what": WHAT, "handoff": HANDOFF, "verdicts": VERDICTS, "was": WAS},
@@ -197,7 +208,24 @@ BATCHES = {
                 "another_page": "the record names another program's page and holds no course",
                 "no_live_record": "the program has no live record, and the read on file for it is of another program's page"},
     },
+    NAMESAKE: {
+        "what": "One verdict for each of the program records that had been read from another program's page, and a new record where one was",
+        "handoff": {"branch": "claude/namesake-pages-s881", "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+                    "filed_by": "S881, 2026-12-31"},
+        "verdicts": {
+            "right": "the record is the program's own, and it stays as it is",
+            "filed": "the current catalog prints the program, and the new record stands in the old one's place",
+            "not_in_catalog": "the current catalog prints no such program: the new record holds no course, and its round says why",
+            "closed": "the catalog is closed to the page reader, so the record stays as it is until a person looks",
+        },
+        "was": {"another_program": "the record holds another program's courses",
+                "another_page": "the record names another program's page and holds no course",
+                "own_page": "the record holds its own page"},
+    },
 }
+# The batches filed before December 31, 2026 say closed in their own words. Every batch after them quotes the catalog's answer.
+CLOSED_IN_WORDS = (BATCH, AREA_CHOICE, OWN_ENTRY, CITRUS, WRONG_PAGE, WRONG_PAGE_2, NO_COURSE)
+CLOSED_ANSWER = re.compile(r'\basked (20\d\d-[01]\d-[0-3]\d), run (\d{11}): "([^"]*[^"\s][^"]*)"')
 NEW_RECORD = ("filed", "letters_mended", "not_in_catalog")     # the verdicts that write a record
 REREAD = 'gh workflow run program-requirements-college.yml -f step=reread -f college="%s" -f force=%s'
 LOAD = 'gh workflow run program-requirements-college.yml -f step=load -f college="%s" -f only=%s'
@@ -285,6 +313,9 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print, batch: str = BATCH) -> d
     for v in verdicts:
         if v["verdict"] not in own["verdicts"] or v["was"] not in own["was"] or not v.get("why"):
             raise ValueError("%s %s: verdict %r, was %r, why %r" % (v["slug"], v["control_number"], v["verdict"], v["was"], v.get("why")))
+        if v["verdict"] == "closed" and batch not in CLOSED_IN_WORDS and not CLOSED_ANSWER.search(v["why"]):
+            raise ValueError("%s %s: closed, and its why quotes no answer of the catalog with its day and its run, as in "
+                             "asked 2026-12-31, run 52864650359: \"403 Forbidden\"" % (v["slug"], v["control_number"]))
         plan.setdefault(v["slug"], []).append(v)
     for slug, vs in plan.items():
         staged = {v["control_number"]: _json(os.path.join(src, slug, "%s.json" % v["control_number"])) for v in vs if v["verdict"] in NEW_RECORD}

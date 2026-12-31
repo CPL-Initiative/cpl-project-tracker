@@ -4,106 +4,83 @@
  "shape": "adt",
  "title": "Business Administration",
  "award": "A.S. T Degree",
- "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5910",
- "record_shape": 3,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 5507,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 5507,
-    "output_tokens": 2474,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2474,
-  "output_tokens_details": {
-   "thinking_tokens": 835
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.07151,
- "ms": 20351,
- "seconds": 20.8,
+ "source_url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+ "record_shape": 6,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 13,
+   "placed": 0,
    "listed": 15,
-   "share": 0.867,
+   "share": 0.0,
    "missing": [
+    "ACC1A",
+    "ACC1B",
+    "BUS10",
+    "BUS10H",
+    "BUS18A",
+    "BUS24",
     "CIS1A",
-    "PSYC48"
+    "ECO7",
+    "ECO8",
+    "ECONC2001H",
+    "ECONC2002H",
+    "MATH5",
+    "PSYC48",
+    "STATC1000",
+    "STATC1000H"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "course_id": [
-    {
-     "printed": "ECONC2001",
-     "listed": "ECO8",
-     "matched_by": "course_id"
-    },
-    {
-     "printed": "ECONC2002",
-     "listed": "ECO7",
-     "matched_by": "course_id"
-    }
+   "unexplained": [
+    "ACC1A",
+    "ACC1B",
+    "BUS10",
+    "BUS10H",
+    "BUS18A",
+    "BUS24",
+    "CIS1A",
+    "ECO7",
+    "ECO8",
+    "ECONC2001H",
+    "ECONC2002H",
+    "MATH5",
+    "PSYC48",
+    "STATC1000",
+    "STATC1000H"
    ],
-   "pass": true
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "MATHC2210",
-    "MATHC2210H"
-   ],
-   "flagged": [
-    "MATHC2210",
-    "MATHC2210H"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    26.0,
-    26.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    26.0,
-    26.0
-   ],
-   "against": "program",
-   "why": []
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 3,
+   "program": 0,
    "courses": 0,
-   "count": 3,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -118,230 +95,62 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Business Administration 2.0 - Associate in Science for Transfer (ADT) - AS1002 (CalGETC)",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 26,
-    "max": 26
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
-   "ge_pattern": "Cal-GETC",
-   "outcomes": [
-    "Demonstrate use of technology and application software to analyze and solve business decisions.",
-    "Demonstrate mathematical and accounting procedures used for business specific calculations and decisions.",
-    "Demonstrate the application of economic and business theories to develop effective business processes."
-   ]
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "ACC-1A",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ACC-1B",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS-18A",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Select one of the following:",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "ECON-C2001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON-C2001H",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Select one of the following:",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "ECON-C2002",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON-C2002H",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Select one of the following:",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 4,
-     "max": 4
-    },
-    "courses": [
-     {
-      "code": "STAT-C1000",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "STAT-C1000H",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Select one of the following:",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 4,
-     "max": 4
-    },
-    "courses": [
-     {
-      "code": "MATH-C2210",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MATH-C2210H",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MATH-5",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Select one of the following:",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "BUS-10H",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS-10",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS-24",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "CIS 1A",
-    "why": "not in the text"
-   },
-   {
-    "code": "ECO 7",
-    "why": "not in the text; catalog lists ECON-C2002 instead"
-   },
-   {
-    "code": "ECO 8",
-    "why": "not in the text; catalog lists ECON-C2001 instead"
-   },
-   {
-    "code": "PSYC48",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The page repeats the heading; a third heading reads 'AS1001 (CSUGE)/AS1002 (IGETC)', but the degree award paragraph names Cal-GETC, so ge_pattern is Cal-GETC.",
-   "'Required Courses Units: 26.00' is the total for the whole major, not for the three always-required courses, so the 'all' block has no stated total.",
-   "Honors twins (ECON-C2001H, ECON-C2002H, STAT-C1000H, MATH-C2210H, BUS-10H) are listed as separate options inside their 'Select one of the following' blocks rather than as alternatives, because each block already offers a choice of one course.",
-   "The catalog marks ACC-1A, ACC-1B and BUS-18A as '( Historical )'. Check that they are still current.",
-   "ECON-C2001, ECON-C2002, MATH-C2210 and MATH-C2210H are not in the closed list. The closed list has ECO 7 and ECO 8 instead, which appear to be the older numbering."
+   "The 2026-27 catalog prints Business Administration 2.0 in its place.",
+   "The catalog's list of 229 programs prints one degree for transfer in business administration, 'Business Administration 2.0 - Associate in Science for Transfer (ADT) - AS1002 (CalGETC)'. That is 41364, which holds its own record and prints 13 of the 16 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": 43693827797,
- "read_run": 43605883626
+ "catalog_year": "2026-2027",
+ "extracted_run": "52621629279",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+  "retrieved": "2026-12-29 13:52-14:14 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "ddc550000bbb6b4f08ef5414abf2d097f79ab39e1054a7fe4b3fbef9882b4a07",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (16 listed)"
+ }
 }

@@ -4,43 +4,9 @@
  "shape": "adt",
  "title": "Mathematics 2.0",
  "award": "A.S. T Degree",
- "source_url": "https://catalog.evc.edu/degrees-certificates/mathematics/mathematics-associate-science-transfer/",
+ "source_url": "https://catalog.evc.edu/degrees-certificates/mathematics/mathematics-2.0-associate-science-transfer/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7401,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7401,
-    "output_tokens": 1853,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1853,
-  "output_tokens_details": {
-   "thinking_tokens": 498
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.06666,
- "ms": 15135,
- "seconds": 15.4,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -54,71 +20,47 @@
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "MATH70",
-    "STATC1000"
-   ],
-   "flagged": [
-    "MATH70",
-    "STATC1000"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": true,
    "status": "equal",
    "computed": [
-    19.0,
-    22.0
+    23.0,
+    26.0
    ],
    "stated": [
-    19.0,
-    23.0
+    60.0,
+    60.0
    ],
-   "against": "program",
+   "against": "degree",
+   "ge": null,
    "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     53.0,
-     56.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "fill": [
-     4.0,
-     7.0
-    ]
-   },
-   "short_high": true,
-   "rescored": "Sam's ruling of 2026-11-17, short high end"
+   "transfer": true,
+   "fill": [
+    34.0,
+    37.0
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 3,
+   "program": 0,
    "courses": 0,
-   "count": 3,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 6,
+   "count": 0,
    "not_verbatim": [],
    "pass": true
   },
@@ -129,40 +71,29 @@
  },
  "record": {
   "program": {
-   "section_heading": "MATHEMATICS - ASSOCIATE IN SCIENCE FOR TRANSFER",
+   "section_heading": "Mathematics 2.0 - Associate in Science for Transfer",
    "measure": "units",
    "total_units": {
-    "min": 19,
-    "max": 23
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
     "min": 60,
     "max": 60
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
-   "electives_fill_degree": true,
-   "outcomes": [
-    "Develop creative and logical solutions to various abstract and practical problems.",
-    "Use mathematics to model and solve applied problems in engineering and science.",
-    "Demonstrate didactic reasoning to construct elementary proofs to theorems."
-   ],
-   "careers": [
-    "computer programmers",
-    "actuaries",
-    "data analysts",
-    "financial analysts",
-    "operations researchers",
-    "educators"
-   ]
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
   },
   "blocks": [
    {
@@ -192,6 +123,20 @@
      {
       "code": "MATH 073",
       "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 078",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 079",
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -228,29 +173,17 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "List A: Select one course from the following",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
+     },
      {
       "code": "MATH 078",
-      "units": null,
+      "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "MATH 079",
-      "units": null,
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -258,13 +191,13 @@
     ]
    },
    {
-    "name": "List B: Select one course from the following",
+    "name": "List A",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
     "stated": {
      "min": 3,
-     "max": 3
+     "max": 4
     },
     "courses": [
      {
@@ -282,25 +215,11 @@
       "catalog_addition": false
      },
      {
-      "code": "MATH 070",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
       "code": "PHYS 007A",
       "units": null,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "STAT C1000",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      }
     ]
    }
@@ -308,14 +227,29 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Catalog prints codes with leading zeros (MATH 071, COMSC 041); matched to closed-list codes MATH 71, COMSC 41 etc.",
-   "List A and List B print no units beside individual courses, only a block total of 3; course units left null.",
-   "MATH 070 (Discrete Mathematics) and STAT C1000 (Introduction to Statistics) appear in List B but are not in the closed list; recorded as catalog additions.",
-   "Major total 19-23 taken from the Total Requirements table ('Major Requirements 19-23'); the sentence requiring a minimum of 18 semester units in the major is a generic ADT rule and was not used as the total.",
-   "Total Units 60 recorded as degree_total; Cal-GETC 34 as ge_units; transferable electives 'as needed to complete 60 units' with no units printed, so electives_fill_degree is true.",
-   "Outcomes taken from the page's Program Learning Outcomes tab."
+   "This page's outcomes, and the total it gives for the major, have not been read yet."
   ]
  },
- "extracted_run": "38748875071",
- "catalog_year": "2025-2026"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52914381649",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://catalog.evc.edu/degrees-certificates/mathematics/mathematics-2.0-associate-science-transfer/",
+  "retrieved": "2026-12-30 22:15-22:17 PT",
+  "match_confidence": 95,
+  "match_why": "the mathematics page names the program with its title and award and links this page, which prints all 10 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "7323f9f5feaf964e6bc84f6fa19a3f8a02fef53cb85ee0deba314f355fdcf458",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (10 listed)"
+ }
 }

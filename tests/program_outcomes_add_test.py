@@ -543,11 +543,12 @@ def one_section(a, b):
 
 # Each was read from a page that prints another program, which holds the page's list on a record of its own: a second certificate of one
 # title, a degree the college prints under a new name, and the older of two versions. The first two stood in this round until it was checked.
+# S881 took the page off the last two (the batch reread_20261231_namesake), because their catalogs print the newer version alone.
 owned = {"los_angeles_trade_technical": ("10405", "31059", 3), "santa_rosa_junior": ("32298", "46305", 3), "cosumnes_river": ("30720", "42792", 5)}
 for slug, (cn, owner, n) in owned.items():
-    why = left6[slug][cn]
-    check(owner in why and A.recheck_reason(slug, cn, why) == "only_another_programs_set_is_printed" and not A.held(on_file(slug, cn))
-          and len(A.held(on_file(slug, owner))) == n and one_section(on_file(slug, cn), on_file(slug, owner)),
+    why, now = left6[slug][cn], on_file(slug, cn)
+    check(owner in why and A.recheck_reason(slug, cn, why) == "only_another_programs_set_is_printed" and not A.held(now)
+          and len(A.held(on_file(slug, owner))) == n and (one_section(now, on_file(slug, owner)) if cn == "10405" else bool(A.read_again(slug, cn)) and not now["record"]["blocks"]),
           "%s: %s was read from the section of %s and takes nothing from it" % (slug, cn, owner), why)
 shared = [(slug, cn, n) for slug, rows6 in got6.items() for recs6 in (A.records(slug),) for cn in rows6 for n, x in recs6.items()
           if n not in (cn, owned.get(slug, [""])[0]) and x.get("record") and one_section(recs6[cn], x)]
@@ -614,12 +615,13 @@ shared = {(slug, cn, n) for slug, rows in got7.items() for recs in (A.records(sl
           if n != cn and x.get("record") and one_section(recs[cn], x)}
 options = [("18608", "18612"), ("18609", "18613"), ("18611", "18615"), ("18682", "18683")]
 check(shared == {("skyline", *pair) for a, b in options for pair in ((a, b), (b, a))} | {
-    ("college_of_the_desert", "35372", "45014"), ("college_of_the_desert", "37209", "45692"), ("porterville", "43487", "39837"), ("porterville", "35388", "43139")}
+    ("college_of_the_desert", "35372", "45014"), ("college_of_the_desert", "37209", "45692")}
+      and all(A.read_again("porterville", cn) and not on_file("porterville", cn)["record"]["blocks"] for cn in ("39837", "43139"))
       and all(text7["skyline"][a] == text7["skyline"][b] and got7["skyline"][a]["rule"] == "own_page_set_of_the_program" for a, b in options)
       and all(got7["college_of_the_desert"][cn]["confidence"] == 65 for cn in ("35372", "37209"))
       and "2.0" in page7["porterville"]["43487"]["title"] and page7["porterville"]["35388"]["title"] == "Public Safety",
       "no program of the round was read from the section of another with its kind of award, but for the options of Skyline's four degrees, two degrees of College of "
-      "the Desert that the state lists twice, and two sections of Porterville that a second record was read from and that print the first one's name", shared)
+      "the Desert that the state lists twice. Two sections of Porterville print the name of the one that took them; S881 took them off the second record that had been read from each", shared)
 tab = page7["mt_san_antonio"]["11595"]
 check(tab["lines"][0] == "Program Learning Outcomes" and len(text7["mt_san_antonio"]["11595"]) == 3 and got7["mt_san_antonio"]["24107"]["confidence"] == 95
       and not any("Review Student Learning Outcomes" in x for p in page7["mt_san_antonio"].values() for x in p["lines"])
@@ -1234,7 +1236,7 @@ for name in A.ROUNDS[5]:
 
 # ── a record filed by hand from a catalog that prints no outcomes for it keeps a row for the next catalog (COBIx, #5722) ──
 with open(A.LEADS, encoding="utf-8") as fh:
-    waiting = [r for r in json.load(fh)["rechecks"] if r["reason"] == A.CATALOG_NONE[0]]
+    waiting = [r for r in json.load(fh)["rechecks"] if (r["reason"], r["why"]) in (A.CATALOG_NONE, A.READ_IN_PART)]
 batches = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(A.COLLEGE_DIR, "hand_filed_*_missing*.json"))}
 check(len(batches) >= 5 and batches == set(A.BY_HAND) and len(A.BY_HAND) == len(batches),
       "every batch of the missing-records rounds is read for its records without outcomes, by its manifest in the folder", batches ^ set(A.BY_HAND))
@@ -1245,8 +1247,11 @@ for batch in sorted(batches | set(A.READ_AGAIN.BATCHES)):
             none.update({(slug, r["control_number"]): re.sub(r"^(?:hand_filed|reread)_(\d{4})(\d\d)(\d\d)_.*$", r"\1-\2-\3", batch) for r in c["records"] if not r["outcomes"] and r.get("verdict") != "not_in_catalog"})
 SD_13 = {"24082", "24085", "24309", "30382", "30383", "31485", "33870", "33949", "35140", "35141", "35222", "35839", "39774"}
 check(waiting == A.by_hand() and {(r["slug"], r["control_number"]): r["looked"] for r in waiting} == none and len(waiting) == len(none)
-      and {cn for slug, cn in none if slug == A.SD} == SD_13 and all(r["look_again"] == A.NEXT_CATALOG for r in waiting),
+      and {cn for slug, cn in none if slug == A.SD} == SD_13 and all(r["look_again"] == (A.NEXT_CATALOG if r["reason"] == A.CATALOG_NONE[0] else A.THIS_CATALOG) for r in waiting),
       "each record of those batches that holds no outcome has one row, for the 2027-28 catalog: San Diego's 13 and %d more" % (len(none) - 13))
+half = {(r["slug"], r["control_number"]) for r in waiting if (r["reason"], r["why"]) == A.READ_IN_PART}
+check(half == {("evergreen_valley", "46457"), ("mt_san_antonio", "42022")} and all("have not been read yet." in " ".join(A._json(os.path.join(A.COLLEGE_DIR, slug, "records", cn + ".json"))["record"]["notes"]) for slug, cn in half),
+      "a record whose page was read for its courses alone says so, and its row asks for this year's catalog", half)
 real = A._json
 A._json = lambda path: {**real(path), "record": {"program": {"outcomes": ["Read a pattern."]}}} if path.endswith("24082.json") else real(path)
 try:

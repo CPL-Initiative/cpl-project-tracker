@@ -1,0 +1,31 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 09907, 42020. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Cerritos College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/real-estate-certificate-achievement/",
+   "why": "09907",
+   "capture_view": true,
+   "part": [
+    {
+     "from": "^(Real Estate[^\\n]*)\\n\\1$",
+     "to": "^© 2026"
+    },
+    {
+     "from": "^\\[Tab: "
+    }
+   ]
+  }
+ ]
+}

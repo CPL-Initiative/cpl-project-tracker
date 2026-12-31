@@ -1,0 +1,38 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 30659. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Sacramento City College",
+ "questions": {
+  "index": "Which of the program's titles the catalog's own list of programs names, with its award."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+   "why": "30659: the lists and the department's own",
+   "hand_filed": true,
+   "part": [
+    {
+     "span": [
+      96,
+      101
+     ],
+     "only": "communication"
+    },
+    {
+     "span": [
+      247,
+      248
+     ],
+     "only": "^A\\.A\\.(?:-T\\.)? in"
+    }
+   ]
+  }
+ ]
+}

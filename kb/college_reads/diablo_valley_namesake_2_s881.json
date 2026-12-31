@@ -1,0 +1,30 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page, the second read (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 12142. The first read, run 52912168106, printed too little of these pages. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Diablo Valley College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "elumenapp.com": "Diablo Valley College's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,program,certificate-of-achievement-in-web-design-fall-2023?tenant=dvc.elumenapp.com",
+   "why": "12142: the content call its public page draws",
+   "capture_view": true,
+   "part": {
+    "from": "^Certificate of Achievement in Web Design\\n",
+    "to": "^(?:contact|faculty|counsel)",
+    "lines": 120
+   }
+  }
+ ]
+}

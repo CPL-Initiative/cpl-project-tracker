@@ -4,9 +4,9 @@
  "shape": "certificate",
  "title": "Child Development",
  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
- "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=190",
+ "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=432",
  "record_shape": 6,
- "model": "none (deterministic layout-aware parse of the 2026-27 catalog PDF section, staged 2026-12-14; not an extraction run)",
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -24,44 +24,32 @@
    "pass": false
   },
   "invented": {
-   "count": 7,
-   "codes": [
-    "CDEV105",
-    "CDEV53",
-    "CDEV65",
-    "CDEV66",
-    "CDEV67",
-    "CDEV90",
-    "CDEV91"
-   ],
+   "count": 0,
+   "codes": [],
    "flagged": [],
-   "pass": false
+   "pass": true
   },
   "arithmetic": {
    "pass": true,
-   "status": "equal",
-   "computed": [
-    20.0,
-    20.0
-   ],
-   "stated": [
-    20.0,
-    20.0
-   ],
-   "against": "program",
-   "why": []
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the catalog prints no total, no hours and no units"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 4,
+   "program": 0,
    "courses": 0,
-   "count": 4,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -77,11 +65,11 @@
  },
  "record": {
   "program": {
-   "section_heading": "Child Development: Administration – Certificate of Achievement",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 20,
-    "max": 20
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -98,106 +86,37 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Differentiate and describe stages of child growth and development.",
-    "Examine the role of families and communities in the lives of children and youth.",
-    "Distinguish developmentally appropriate practice and diverse philosophical approaches in a range of settings for children and youth.",
-    "Identify the general competencies and regulatory requirements needed to administer a child development"
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CDEV 53",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CDEV 65",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CDEV 66",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CDEV 67",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CDEV 90",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CDEV 91",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CDEV 105",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
   "missing_explained": [],
-  "notes": []
+  "notes": [
+   "The 2026-27 catalog does not print this program, so the record holds no course.",
+   "The catalog's list of programs prints three certificates of achievement in child development, 'Child Development: Administration', 'Child Development: Infant/Toddler Care' and 'Child Development: School Age Care' (PDF p.432), and none of the bare name. The first is 12357, which holds its own record. The state lists no course for this one."
+  ]
  },
- "extracted_run": "20261216",
  "catalog_year": "2026-2027",
+ "extracted_run": "52912168106",
  "hand_filed": {
-  "batch": "hand_filed_20261214_rounds",
-  "confidence": 80,
-  "public": true,
-  "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=190",
-  "retrieved": "2026-12-14 17:20 PT",
-  "match_confidence": 80,
-  "match_why": "one title contains the other (Child Development vs Child Development: Administration)",
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=432",
+  "retrieved": "2026-12-30 21:57-22:06 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
   "machine_bar": 0,
-  "flags": [
-   "no_state_course_list",
-   "course_added"
-  ],
+  "flags": [],
   "parser_issues": [],
   "handoff": {
-   "branch": "cobix/handoff-20261215-commons-cards",
-   "commit": "339688851d",
-   "folder": "handoffs/20261215/staged-446",
-   "note": "FOR_SKY.md",
-   "by": "COBIx's Programs bot (cobi-cto)",
-   "filed_by": "S819"
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
   },
-  "staged_sha256": "b34bff1db54970f31412795b86724fd2bd9cd046884cb128850d98d521178ba6",
-  "closed_list": "none: the state Program Course File lists no course for this program"
+  "staged_sha256": "267c337429f9e754d48d0aec013253edb92c106f4e3340fda099fd04e64e6587",
+  "parser_notes": [],
+  "closed_list": "none: the state's Program Course File lists no course for this program"
  }
 }

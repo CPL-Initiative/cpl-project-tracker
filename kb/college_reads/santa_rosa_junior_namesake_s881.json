@@ -1,0 +1,37 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 30816, 32298, 44902. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santa Rosa Junior College",
+ "questions": {
+  "index": "Which of the program's titles the catalog's own list of programs names, with its award."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
+   "why": "30816, 32298, 44902: the lists of degrees and certificates",
+   "part": [
+    {
+     "span": [
+      100,
+      102
+     ],
+     "only": "communication|elementary"
+    },
+    {
+     "span": [
+      216,
+      220
+     ],
+     "only": "hospitality|event"
+    }
+   ]
+  }
+ ]
+}

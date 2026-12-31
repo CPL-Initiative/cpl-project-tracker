@@ -4,130 +4,65 @@
  "shape": "adt",
  "title": "Physics",
  "award": "A.S. T Degree",
- "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=311",
+ "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=24",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 11470,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 11470,
-    "output_tokens": 1839,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1839,
-  "output_tokens_details": {
-   "thinking_tokens": 594
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.08266,
- "ms": 15177,
- "seconds": 15.8,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 6,
+   "placed": 0,
    "listed": 6,
-   "share": 1.0,
-   "missing": [],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "share": 0.0,
+   "missing": [
+    "MATH261",
+    "MATH262",
+    "MATH263",
+    "PHYSICS101",
+    "PHYSICS102",
+    "PHYSICS103"
+   ],
+   "unexplained": [
+    "MATH261",
+    "MATH262",
+    "MATH263",
+    "PHYSICS101",
+    "PHYSICS102",
+    "PHYSICS103"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 11,
-   "codes": [
-    "CS111",
-    "CS113",
-    "CS116",
-    "CS119",
-    "CS136",
-    "CS216",
-    "ENGGEN121",
-    "ENGGEN122",
-    "MATH261S",
-    "MATH270",
-    "MATH275"
-   ],
-   "flagged": [
-    "CS111",
-    "CS113",
-    "CS116",
-    "CS119",
-    "CS136",
-    "CS216",
-    "ENGGEN121",
-    "ENGGEN122",
-    "MATH261S",
-    "MATH270",
-    "MATH275"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    39.0,
-    39.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    39.0,
-    39.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     73.0,
-     73.0
-    ],
-    "stated": [
-     66.0,
-     66.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "overlap": true
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 2,
+   "program": 0,
    "courses": 0,
-   "count": 2,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -137,167 +72,67 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Associate in Science in Physics 2.0 for Transfer",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 39,
-    "max": 39
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 66,
-    "max": 66
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Apply knowledge of physics principles, concepts and equations to solve a wide variety of problems in physics including mechanics, thermodynamics, waves, optics, electricity, magnetism & modern physics using calculus.",
-    "Demonstrate an ability to effectively collect, record and analyze data, as well as to express their findings in written form."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Core Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "PHYSICS 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYSICS 102",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYSICS 103",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 261",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "MATH 261S",
-        "units": 5,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 262",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 263",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 275",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MATH 270",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CS 113",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "CS 116",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
-        "code": "CS 111",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
-        "code": "CS 119",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
-        "code": "CS 136",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
-        "code": "CS 216",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
-        "code": "ENG GEN 121",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
-        "code": "ENG GEN 122",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "TOTAL UNITS FOR MAJOR 39 recorded as total_units; 'Total 66' printed below the Cal-GETC line recorded as degree_total.",
-   "The 'Cal-GETC GE Pattern' line prints no units; ge_units of 34 comes from the general ADT requirements paragraph ('34 semester/45 quarter units'). Major 39 + GE 34 exceeds 66, presumably due to double counting of physics/math courses in Cal-GETC.",
-   "The programming course requirement is printed as a chain of OR options (CS 113, CS 116, CS 111, CS 119, CS 136, CS 216, ENG GEN 121, ENG GEN 122), recorded as one entry with alternatives; the chain spans a page break (pages 311-312).",
-   "The general ADT text states a minimum of 18 major units; that is not the program's total.",
-   "This 'Physics 2.0 for Transfer' ADT replaces the previous Physics ADT; students with prior catalog rights follow the earlier catalog."
+   "The 2026-27 catalog prints Physics 2.0 in its place.",
+   "The catalog's list of programs prints one degree for transfer in physics, 'Physics 2.0 for Transfer' (PDF p.24). That is 46348, which holds its own record and prints all 6 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "39063389278"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52685684387",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=24",
+  "retrieved": "2026-12-29 21:18-21:28 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "1580d1439b93e2df1918344225c8752f4094859ed3ac9f624d71a1b21c675e1a",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
+ }
 }

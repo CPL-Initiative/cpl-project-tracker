@@ -6,112 +6,69 @@
  "award": "A.S. T Degree",
  "source_url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=70",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9921,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9921,
-    "output_tokens": 1549,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1549,
-  "output_tokens_details": {
-   "thinking_tokens": 419
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.07066,
- "ms": 12289,
- "seconds": 12.6,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 8,
+   "placed": 0,
    "listed": 9,
-   "share": 0.889,
+   "share": 0.0,
    "missing": [
-    "CBIS1"
+    "ACCT1",
+    "ACCT4",
+    "BADM1",
+    "BADM5",
+    "BADM6",
+    "CBIS1",
+    "ECONC2001",
+    "ECONC2002",
+    "STATC1000"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "ACCT1",
+    "ACCT4",
+    "BADM1",
+    "BADM5",
+    "BADM6",
+    "CBIS1",
+    "ECONC2001",
+    "ECONC2002",
+    "STATC1000"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "MATH3",
-    "MATH4D"
-   ],
-   "flagged": [
-    "MATH3",
-    "MATH4D"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    26.0,
-    26.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    26.0,
-    26.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     66.0,
-     66.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "overlap": true
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 3,
+   "program": 0,
    "courses": 0,
-   "count": 3,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -121,161 +78,67 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Associate of Science Degree for Transfer, Business Administration 2.0",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 26,
-    "max": 26
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
-    "min": 6,
-    "max": 6
+    "min": null,
+    "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Evaluate the performance business environments and their impact on organizational growth.",
-    "Demonstrate a basic understanding of monetary and legal aspects of the business environment.",
-    "Analyze the functions of businesses and their impact on organizational performance."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Core Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 19,
-     "max": 19
-    },
-    "courses": [
-     {
-      "code": "ACCT 1",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ACCT 4",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BADM 1",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECON C2002",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECON C2001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "STAT C1000",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Choose any 1 course from the following",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 4,
-     "max": 4
-    },
-    "courses": [
-     {
-      "code": "MATH 4D",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MATH 3",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Choose any 1 course from the following",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "BADM 5",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BADM 6",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "CBIS 1",
-    "why": "not in the Business Administration 2.0 for Transfer section; named only in the A.S. Accounting and A.S. Warehousing and Logistics sections"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "Major Units Required 26.0, Cal-GETC 34.0, Transferable Electives Required 6.0, Total Units Required 60.0 as printed; the 6 transferable elective units are recorded as degree_elective_units since they lie outside the major.",
-   "The second choice block (BADM 5 / BADM 6) spans the page break between pages 70 and 71.",
-   "The description names degree areas at CSU (accounting, finance, human resources management, international business, management, operations management, marketing) as fields of further study, not careers; careers left empty.",
-   "The section heading says 'Business Administration 2.0'; the description sometimes omits '2.0'."
+   "The 2026-27 catalog prints Business Administration 2.0 in its place.",
+   "The catalog prints one degree for transfer in business administration, 'Associate of Science Degree for Transfer, Business Administration 2.0' (PDF p.70). That is 41556, which holds its own record and prints 8 of the 9 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "39006332820"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52884639652",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=70",
+  "retrieved": "2026-12-30 18:13-18:33 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "9dd0b1eab0961c162ee541a94296417768abef8875ff3d180af6c8d5b235865c",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (9 listed)"
+ }
 }

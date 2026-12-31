@@ -63,6 +63,10 @@ S721 = load("program_requirements_lever_pins_s721.json.gz")
 S727 = load("program_requirements_elumen_sister_award_s727.json.gz")
 OPENINGS = {u: p["text"] for u, p in S721["recall"]["pages"].items()}
 HAND = {e["control_number"]: e["own_url"] for e in S721["recall"]["programs"]}
+# Two older transfer degrees whose filed page, in the fixture, is the newer degree's. S881 emptied both records (the batch
+# reread_20261231_namesake), because the catalogs print the newer degree alone: the capture marks them now, as it marks every
+# record that places none of its courses, and a marked program is read only from a page that prints its own title.
+LET_GO = {("Antelope Valley College", "43964"): "elementary-teacher-education-integrated-programs", ("Lemoore College", "32933"): "elementary-teacher-education-integrated-programs"}
 
 
 def page(url, h1, body, title=None):
@@ -224,6 +228,9 @@ for college, part in sorted(S727["colleges"].items()):
         else:
             mine = [pg["url"] for pg in pages if kind in bare_awards(pg["url"]) and C.label_score(pg, p)[1] == 1.0]
             own = mine[0] if len(mine) == 1 else None
+        if (college, cn) in LET_GO:
+            tally["let go"] += LET_GO[(college, cn)] in filed[cn] and not any(run[(True, k)][cn] for k in (0, 1))
+            continue
         if own is None or own not in part["pages"]:
             tally["own page unknown"] += 1
             continue
@@ -235,6 +242,8 @@ for college, part in sorted(S727["colleges"].items()):
 print("self-recall:", dict(sorted(tally.items())))
 print("moved by the reading:", {k: len(v) for k, v in moved.items() if v})
 print("order-dependent binds (reading off, on):", {k: v for k, v in order_dep.items() if any(v)})
+check(tally["let go"] == len(LET_GO), "4 the older degrees in elementary teacher education at Antelope Valley and Lemoore, whose records S881 emptied, "
+      "are held to a page that prints their own title, so neither binds the newer degree's page (%d of %d)" % (tally["let go"], len(LET_GO)))
 known = tally["filed right"] + tally["filed wrong"] + tally["filed none"]
 check(known >= 1000 and tally["after right"] == 2 * known,
       "4 after the fix each of the %d programs whose own page is held binds it in either page order (%d right, %d "

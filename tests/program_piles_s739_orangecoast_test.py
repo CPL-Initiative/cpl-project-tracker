@@ -119,6 +119,11 @@ for cn, mate in (("43362", "08663"), ("41373", "32086")):
         continue
     check(B.shape_note_quotes(f, M.REVIEWED.get(cn) or M.ROLLED_BACK[cn]) and W.shared_with(cn) == [mate],
           "%s: its note quotes both figures" % cn)
+    if (g.get("hand_filed") or {}).get("batch") == "reread_20261231_namesake":
+        # S881: the catalog prints Business Administration 2.0, 41373, alone, so the older degree holds no page of it now.
+        check(mate == "32086" and g["record"]["blocks"] == [] and not g["record"]["program"]["section_heading"],
+              "%s let go of %s's page: its record holds no heading and no course" % (mate, cn))
+        continue
     check(g["record"]["program"]["section_heading"] == f["record"]["program"]["section_heading"]
           and W.own(g, {"gap": "noted_figures_differ", "own_heading": g["record"]["program"]["section_heading"]}) is None,
           "%s carries %s's heading and does not own it" % (mate, cn))

@@ -4,111 +4,71 @@
  "shape": "adt",
  "title": "Communication Studies",
  "award": "A.A- T Degree",
- "source_url": "https://catalog.msjc.edu/instructional-programs/communication-studies/communication-studies-aat/",
+ "source_url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9381,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9381,
-    "output_tokens": 2252,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2252,
-  "output_tokens_details": {
-   "thinking_tokens": 823
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.08256,
- "ms": 18619,
- "seconds": 19.1,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 15,
+   "placed": 0,
    "listed": 15,
-   "share": 1.0,
-   "missing": [],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "share": 0.0,
+   "missing": [
+    "COMM104",
+    "COMM104H",
+    "COMM106",
+    "COMM108",
+    "COMM108H",
+    "COMM113",
+    "COMM115",
+    "COMM117",
+    "COMM120",
+    "COMM201",
+    "COMMC1000",
+    "COMMC1000H",
+    "COMMC1004",
+    "COMMC1004H",
+    "THA113"
+   ],
+   "unexplained": [
+    "COMM104",
+    "COMM104H",
+    "COMM106",
+    "COMM108",
+    "COMM108H",
+    "COMM113",
+    "COMM115",
+    "COMM117",
+    "COMM120",
+    "COMM201",
+    "COMMC1000",
+    "COMMC1000H",
+    "COMMC1004",
+    "COMMC1004H",
+    "THA113"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 6,
-   "codes": [
-    "COMM111",
-    "COMM150",
-    "COMM160",
-    "COMM516",
-    "JOUR111",
-    "JOUR150"
-   ],
-   "flagged": [
-    "COMM111",
-    "COMM150",
-    "COMM160",
-    "COMM516",
-    "JOUR111",
-    "JOUR150"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    18.0,
-    19.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    18.0,
-    19.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     52.0,
-     53.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "fill": [
-     7.0,
-     8.0
-    ]
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
@@ -130,282 +90,67 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Communication Studies 2.0, A.A.-T",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 18,
-    "max": 19
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
-   "electives_fill_degree": true,
-   "outcomes": [
-    "Recognize and discuss the ways in which communication, both verbal and nonverbal, affects lives in various social contexts (e.g., intrapersonal, interpersonal, intercultural, group, organizational, mass, and mediated communication among others).",
-    "Locate, read, and critically evaluate research (traditional and electronic), comparing and contrasting research methodologies used in the discipline.",
-    "Construct and responsibly present different types of speeches both individually and group, demonstrating effective communication practices (e.g., active listening, self-presentation).",
-    "Explore, compare and evaluate the basic communication theories of small group, public, organizational and mass communication, the ways in which technology affects communication, as well as the rhetorical foundations of the field of Communication Studies."
-   ],
+   "electives_fill_degree": false,
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Core Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "COMM-C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "COMM-C1000H",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM-C1004",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "COMM-C1004H",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "List A: Select three",
-    "rule": "choose_courses",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": 9,
-     "max": 10
-    },
-    "courses": [
-     {
-      "code": "COMM-104",
-      "units": null,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "COMM-104H",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM-106",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM-108",
-      "units": null,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "COMM-108H",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM-113",
-      "units": null,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "THA-113",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM-115",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM-120",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM-160",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "COMM-201",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "JOUR-111",
-      "units": null,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "COMM-111",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "List B: Select one",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "COMM-117",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM-516",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "JOUR-150",
-      "units": null,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "COMM-150",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "List A is headed 'Select three' but the line reads 'Select three to four of the following: 9-10'; recorded as choose 3 courses with stated 9-10 (COMM-160 appears to be variable-unit, 1-4 in the program map, which may require a fourth course).",
-   "List B also allows 'Any List A course not used above'; only the extra List B courses are listed in that block.",
-   "Cross-listed codes COMM/THA-113, JOUR/COMM-111 and JOUR/COMM-150 recorded as one entry with the other subject as an alternative.",
-   "Units are printed only on the core rows and block totals; individual List A/B course units are not printed in the Requirements tab.",
-   "Degree total 60 units with Cal-GETC 34; page notes possible double counting of 3 units and transferable electives as needed to reach 60.",
-   "The Program Map tab is a recommended sequence (63-66 units) including GE courses; it was not used for blocks.",
-   "No program learning outcomes or careers appear in the provided text; the Career Exploration tab content was not included."
+   "The 2026-27 catalog prints Communication Studies 2.0 in its place.",
+   "The catalog's list of awards prints one degree for transfer in communication studies, 'Communication Studies 2.0, A.A.-T'. That is 43000, which holds its own record and prints 16 of the 21 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "39779328144",
- "plo_handover": {
-  "session": "S880",
-  "batch": "plo_mt_san_jacinto_20261227",
-  "flag": "outcomes_set_by_the_department",
-  "confidence": 50,
-  "application": "department_set",
-  "action": "add_outcomes_to_existing_record",
-  "rule": "department_set",
-  "why": "the college puts it in the department Communication Studies, as Communication Studies 2.0",
-  "source": {
-   "address": "https://catalog.msjc.edu/instructional-programs/communication-studies/",
-   "heading": "Program Learning Outcomes",
-   "printed_title": "Communication Studies",
-   "printed_award": null,
-   "printed_control_number": null,
-   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
-   "key": "communication-studies"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52912168106",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+  "retrieved": "2026-12-30 21:57-22:06 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
   },
-  "before": {
-   "outcomes": []
-  },
-  "added": [
-   {
-    "seq": 1,
-    "text": "Recognize and discuss the ways in which communication, both verbal and nonverbal, affects lives in various social contexts (e.g., intrapersonal, interpersonal, intercultural, group, organizational, mass, and mediated communication among others).",
-    "lines": [
-     2
-    ]
-   },
-   {
-    "seq": 2,
-    "text": "Locate, read, and critically evaluate research (traditional and electronic), comparing and contrasting research methodologies used in the discipline.",
-    "lines": [
-     3
-    ]
-   },
-   {
-    "seq": 3,
-    "text": "Construct and responsibly present different types of speeches both individually and group, demonstrating effective communication practices (e.g., active listening, self-presentation).",
-    "lines": [
-     4
-    ]
-   },
-   {
-    "seq": 4,
-    "text": "Explore, compare and evaluate the basic communication theories of small group, public, organizational and mass communication, the ways in which technology affects communication, as well as the rhetorical foundations of the field of Communication Studies.",
-    "lines": [
-     5
-    ]
-   }
-  ]
+  "staged_sha256": "4c9e47871e9b69affedf5e8d72efc91c2dd524551cb6848ecf2d954df3298c77",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (21 listed)"
  }
 }

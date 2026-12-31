@@ -6,53 +6,52 @@
  "award": "A.A- T Degree",
  "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=316",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 10320,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 10320,
-    "output_tokens": 2031,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2031,
-  "output_tokens_details": {
-   "thinking_tokens": 562
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.0819,
- "ms": 26042,
- "seconds": 26.4,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 16,
+   "placed": 0,
    "listed": 16,
-   "share": 1.0,
-   "missing": [],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "share": 0.0,
+   "missing": [
+    "ARTH300",
+    "BIOLC1001",
+    "BIOLC1001L",
+    "COMMC1000",
+    "ECE312",
+    "ECE350",
+    "ENGLC1000",
+    "ENGLC1000H",
+    "GEOL305",
+    "GEOL306",
+    "HIST307",
+    "HISTC1001",
+    "MUFHL300",
+    "POLSC1000",
+    "POLSC1000H",
+    "TA300"
+   ],
+   "unexplained": [
+    "ARTH300",
+    "BIOLC1001",
+    "BIOLC1001L",
+    "COMMC1000",
+    "ECE312",
+    "ECE350",
+    "ENGLC1000",
+    "ENGLC1000H",
+    "GEOL305",
+    "GEOL306",
+    "HIST307",
+    "HISTC1001",
+    "MUFHL300",
+    "POLSC1000",
+    "POLSC1000H",
+    "TA300"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
    "count": 0,
@@ -64,228 +63,96 @@
    "pass": false,
    "status": "incomplete",
    "computed": [
-    32.0,
-    32.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    60.0,
-    60.0
-   ],
-   "against": "degree",
-   "ge": null,
+   "stated": null,
+   "against": null,
    "why": [
-    "the record names the degree total and the Cal-GETC pattern, but no units for it"
-   ],
-   "major": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     32.0,
-     32.0
-    ],
-    "stated": [
-     32.0,
-     32.0
-    ],
-    "against": "program",
-    "why": []
-   }
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 9,
+   "program": 0,
    "courses": 0,
-   "count": 9,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 4,
+   "count": 0,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
   "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "A.A.-T. in Elementary Teacher Education: Integrated Programs",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 32,
-    "max": 32
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": null,
+    "max": null
    },
    "ge_units": {
     "min": null,
     "max": null
    },
-   "electives_fill_degree": true,
-   "outcomes": [
-    "Apply knowledge and skills gained in various disciplines to ensure transfer to a CSU campus in preparation for successful completion of upper division coursework after transfer (PSLO #1)",
-    "Use the scientific methods of inquiry, data collection, quantitative reasoning, and basic mathematical concepts to analyze information in appropriate disciplines",
-    "Apply analytical reading and writing, research, and critical thinking essential for completing assigned tasks",
-    "Describe the nature of American government and compare and contrast local, state and national political institutions",
-    "Write and speak effectively, demonstrating the ability to evaluate audience and appeal to it persuasively",
-    "Apply knowledge of world history and cultures to identify the values of a culture and work with others of a diverse culture",
-    "Compare and contrast various forms and styles of music, artworks, and theatrical performances",
-    "Evaluate attitudes, actions, and behaviors indicative of a professional educator (PSLO #2)",
-    "Apply knowledge of developmental theories to assess teaching practices and learning conditions in children and classroom situations. (PSLO #3)"
-   ],
-   "careers": [
-    "Teacher, primary grades",
-    "Teacher, intermediate grades",
-    "Teacher, private school",
-    "Instructional Assistant"
-   ]
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
   },
-  "blocks": [
-   {
-    "name": "Degree Requirements",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 32,
-     "max": 32
-    },
-    "courses": [
-     {
-      "code": "ECE 312",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECE 350",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST 307",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST C1001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ENGL C1000H",
-        "units": 3,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOL 305",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOL 306",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL C1001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL C1001L",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ARTH 300",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "MUFHL 300",
-        "units": 3,
-        "catalog_addition": false
-       },
-       {
-        "code": "TA 300",
-        "units": 3,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "POLS C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "POLS C1000H",
-        "units": 3,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The Degree Requirements table spans pages 316-317; the ARTH 300 / MUFHL 300 / TA 300 alternatives continue across the page break.",
-   "degree_total 60 taken from the section's statement that this AA-T may be obtained by completion of 60 transferable semester units including the major and Cal-GETC; reviewer may wish to confirm this is treated as the award's own total rather than a generic ADT rule.",
-   "The description names the pattern as 'CalGETC' and later as 'Cal-GETC'; no units are printed for the GE pattern.",
-   "Electives to reach 60 units are described without printed units, so electives_fill_degree is true.",
-   "The careers listed are stated for students who have earned BA degrees in Elementary Teacher Education."
+   "The 2026-27 catalog prints Elementary Teacher Education: Integrated Programs in its place.",
+   "The catalog prints one degree for transfer in elementary teacher education, 'A.A.-T. in Elementary Teacher Education: Integrated Programs' (PDF p.316). That is 46419, which holds its own record and prints all 16 courses the state lists for this one. Its lists keep a shorter name, 'AA-T in Elementary Teacher Education for Transfer' (PDF pp.97 and 106), and no page prints a second list of courses for it. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "39047009824"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52912168106",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=316",
+  "retrieved": "2026-12-30 21:57-22:06 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "4573bb20637fe653f13a962105a4593b09299d7d49b1b006142121dcccd729df",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (16 listed)"
+ }
 }
