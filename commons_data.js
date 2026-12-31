@@ -1750,7 +1750,7 @@
     var onHunt = b.colleges.filter(function (c) { return c.hunt_row != null ? c.hunt_row : !c.filed && listed && !c.hunted; });
     if (onHunt.length) sec.appendChild(el("p", { cls: "cdd-src", "data-todo-hunts": "" }, [(onHunt.length === 1 ? "This college's" : "These colleges'")
       + " blocked outlines are rows on the Collect hunt list, ranked below the catalog and program hunts, with an owner and a recheck date: "
-      + onHunt.map(function (c) { return c.college; }).join(", ") + ". ", el("a", { href: "#collect/hunts", text: "Sources COBI cannot read" }), "."]));
+      + onHunt.map(function (c) { return c.college; }).join(", ") + ". ", el("a", { href: "#collect/hunts", text: "Sources COBI cannot read yet" }), "."]));
     if (!listed) sec.appendChild(el("p", { cls: "cdd-src", text: "The course-by-course list, still-taught courses first: TBA until the hunt list is filed with the courses." }));
     return sec;
   }

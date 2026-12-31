@@ -157,7 +157,9 @@ def loaded_colleges(root):
 
 def reopen(doc, root):
     """Take done_at and done_in off each job ruling ended because its college's hunt key was missing from a build, while
-    the live counts show nothing loaded there. An unreadable count reopens nothing. Returns the entries reopened."""
+    the live counts show nothing loaded there. It matches one shape only, "hunt row <kind>|<college> closed"
+    (KEY_CLOSED_RE), so an entry that a merged pull request or a person closed stays closed. An unreadable count reopens
+    nothing. Returns the entries reopened."""
     loaded, out = None, []
     for e in (doc.get("rulings") or []):
         if not isinstance(e, dict) or e.get("field") != JOB_RULING or not e.get("done_at"):
