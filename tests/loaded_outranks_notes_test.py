@@ -175,6 +175,27 @@ check("⭐ the live read: Diablo Valley's five Active courses stay five; SLOs on
 check("the statewide sum carries the credited counts, so the figure can be taken out again",
       L.statewide(dblock["colleges"])["outcomes"]["slo_renamed_credited"] == 2, L.statewide(dblock["colleges"]).get("outcomes"))
 
+# (2d) one outline for a family of courses (Chaffey's GEOG 16ABC is the outline of GEOG 16A, 16B and 16C; S881). The loader
+# files it under each (tests/course_outcomes_load_test.py); the rule that says which is here.
+MTN = "Field Geography: Mountains"
+FAM = {"GEOG16A": {MTN}, "GEOG16B": {"Field geography - mountains"}, "GEOG16C": {MTN}}
+check("⭐ a family code names its courses as it spells them, and only for letters in alphabetical order after the number",
+      CK.family_members("GEOG 16ABC") == ["GEOG 16A", "GEOG 16B", "GEOG 16C"]
+      and CK.family_members("danc 287abcd") == ["DANC 287A", "DANC 287B", "DANC 287C", "DANC 287D"]
+      and CK.family_members("MATH 003BC") == ["MATH 003B", "MATH 003C"]
+      and not any(CK.family_members(c) for c in ("GEOG 16A", "ANTH C1200HL", "GEOG 16AC", "GEOG 16BA", "ABC", "", None)))
+check("⭐ GUARD: a family outline is for a course only under the same title, word for word: three field courses take it, a "
+      "calculus supplement is never the outline of the course it supplements, and a blank title is no title",
+      CK.family_names("GEOG 16ABC", MTN, FAM) == (["GEOG 16A", "GEOG 16B", "GEOG 16C"], [])
+      and CK.family_names("PHYS 108BC", "General Physics II (Calculus Supplement)", {"PHYS108B": {"General Physics II"}})
+      == ([], ["PHYS 108B"])
+      and CK.family_names("GEOG 16ABC", MTN, dict(FAM, GEOG16B={"Field Geography: Coasts"}))
+      == (["GEOG 16A", "GEOG 16C"], ["GEOG 16B"])
+      and CK.family_names("GEOG 16ABC", "", {"GEOG16A": {""}}) == ([], ["GEOG 16A"]))
+check("⭐ GUARD: a joined code that is itself a course on an Active program is no family, and a course on none is not named",
+      CK.family_names("PE 106ABC", "Softball Team", {"PE106ABC": {"Softball Team"}, "PE106A": {"Softball Team"}}) == ([], [])
+      and CK.family_names("GEOG 16ABC", MTN, {"GEOG16A": {MTN}}) == (["GEOG 16A"], []) and CK.family_names("GEOG 16ABC", MTN, {}) == ([], []))
+
 # (3) precedence and dated notes
 check("⭐ state: a held note with loaded courses is progress; held with 0 loaded is stuck; all loaded is done",
       LO.state([612, 613], 620, "held") == "progress" and LO.state([0, 0], 620, "held") == "stuck"

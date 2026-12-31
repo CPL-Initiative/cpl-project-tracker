@@ -1190,6 +1190,105 @@ def _():
         load.code_moves = saved
 
 
+# ── One outline for a family of courses (S881, 2026-12-31) ──────────────────────────────────────────────────
+# Chaffey's Active programs list GEOG 16A, GEOG 16B and GEOG 16C, and the college prints one outline for the three, as GEOG
+# 16ABC. 104 of its courses stood as lacking SLOs and objectives the college had written.
+def _filed(host, code):
+    """The rows a load files for one code of a host's filed reads, with their marks."""
+    return load.with_marks([r for r in load.rows_from(load.read_files(host), host)[0] if r["course_code"] == code])
+
+
+@check("⭐ Chaffey's GEOG 16ABC outline also loads for GEOG 16A, 16B and 16C, in its printed words, flagged family_outline at 85")
+def _():
+    own = _filed("chaffey", "GEOG 16ABC")
+    assert sorted(r["kind"] for r in own) == ["objective", "slo"], own
+    rows, other = load.family_rows(own)
+    assert other == [] and sorted((r["course_code"], r["kind"]) for r in rows) == [
+        (c, k) for c in ("GEOG 16A", "GEOG 16B", "GEOG 16C") for k in ("objective", "slo")], (rows, other)
+    for r in rows:
+        mine = next(x for x in own if x["kind"] == r["kind"])
+        assert r["confidence"] == 85 and r["flags"][-1] == load.FAMILY_OUTLINE and not set(r["flags"]) & {
+            "title_unchecked", "title_differs", load.NOT_IN_RECORDS}, r
+        assert {k: v for k, v in r.items() if k not in ("course_code", "confidence", "flags")} == {
+            k: v for k, v in mine.items() if k not in ("course_code", "confidence", "flags")}, "only the code and the marks change"
+    slo = next(r for r in rows if (r["course_code"], r["kind"]) == ("GEOG 16B", "slo"))
+    assert slo["outcomes"][1] == ("Identify interactions within each of Earth\u2019s spheres and the connections between the "
+                                  "spheres.") and len(slo["outcomes"]) == 3, slo["outcomes"]
+    assert slo["source_url"].endswith("/8005?entityType=Course&reportId=225") and slo["college"] == "Chaffey College", slo
+    assert [r["course_code"] for r in own] == ["GEOG 16ABC"] * 2 and all(load.FAMILY_OUTLINE not in r["flags"] for r in own), own
+
+
+@check("GUARD: an outline under another title gives the course nothing and the log names it: West Valley's MATH 003BC, a "
+       "support course, for MATH 3B, and Marin's PHYS 108BC, a calculus supplement, for PHYS 108B")
+def _():
+    for host, code, course, title in (
+            ("elumen_westvalley", "MATH 003BC", "MATH 003B", "Calculus and Analytical Geometry"),
+            ("elumen_marin", "PHYS 108BC", "PHYS 108B", "General Physics II")):
+        rows, other = load.family_rows(_filed(host, code))
+        assert rows == [] and {(x["course_code"], x["outline"], tuple(x["state_titles"])) for x in other} == {
+            (course, code, (title,))}, (rows, other)
+        text = "\n".join(load.family_lines([], other))
+        assert course in text and code in text and title in text, text
+
+
+@check("GUARD: one course whose own code ends in a run of letters is no family (El Camino's PE 105ABC and COMS 292ABCD, four "
+       "letters), and a misfiled outline is given to no course")
+def _():
+    active = load._active_titles()["El Camino College"]
+    assert "PE105ABC" in active and "COMS292ABCD" in active, "both are courses on an Active program"
+    for code in ("PE 105ABC", "COMS 292ABCD"):
+        own = _filed("el_camino", code)
+        assert own and load.family_rows(own) == ([], []), code
+    stray = [dict(r, flags=["tenant_college_differs"]) for r in _filed("chaffey", "GEOG 16ABC")]
+    assert load.family_rows(stray) == ([], []), "another college's outline"
+
+
+def _family_case():
+    """That folder with a read of one family outline, ART 5ABC, whose three courses are on the college's Active programs."""
+    tmp = _held_case()
+    path = os.path.join(tmp, "course_outcomes", "hx", "read_2_p1of1.json")
+    d = json.load(open(path))
+    d["rows"] = [dict(d["rows"][1], code="ART 5ABC", title="Life Drawing")]
+    json.dump(d, open(path, "w"))
+    os.remove(path.replace("read_2", "read_1"))
+    return tmp
+
+
+@check("GUARD: a course the table holds an outline of its own for keeps it, for every kind= load; the receipt says what the "
+       "family gave, what it held, and the undo names every row")
+def _():
+    saved = load._active_titles
+    load._active_titles = lambda: {"Hx College": {"ART5A": {"Life Drawing"}, "ART5B": {"Life Drawing"}, "ART5C": {"Life drawing"}}}
+    own = {"id": 700, "college": "Hx College", "course_code": "ART 05B", "kind": "slo", "read_run": "1", "source_url": "u",
+           "loaded_at": "2026-10-14T00:00:00+00:00", "fingerprint": "own", "outcomes": ["x"], "flags": []}
+    try:
+        for argv, objectives in (([], 4), (["--kind", "missing"], 4), (["--kind", "slo"], 0)):
+            table = [dict(own)]
+            code, rec, text, _ = _held_load(_family_case(), "21", table, *argv)
+            got = sorted((k["course_code"], k["kind"]) for k in rec["inserted_keys"])
+            assert code == 0 and got == sorted([("ART 5A", "slo"), ("ART 5C", "slo"), ("ART 5ABC", "slo")] + [
+                (c, "objective") for c in ("ART 5A", "ART 5B", "ART 5C", "ART 5ABC")[:objectives]]), (argv, got)
+            fam = rec["family_outlines"]
+            assert fam["posted"] == len(got) - (2 if objectives else 1) and fam["other_title"] == [], (argv, fam)
+            assert [(h["course_code"], h["kind"]) for h in fam["held"]] == [("ART 5B", "slo")], (argv, fam)
+            assert "family outline held, the course has an outline of its own: Hx College ART 5B (slo)" in text, text
+            assert rec["rollback"].count(",") == len(got) - 1, rec["rollback"]
+            assert all(r["confidence"] == 85 for r in table if load.FAMILY_OUTLINE in (r.get("flags") or [])), table
+    finally:
+        load._active_titles = saved
+
+
+@check("GUARD: a family's newer read takes the place of its older one; only an outline of the course's own holds it")
+def _():
+    row = {"college": "Hx College", "course_code": "ART 5A", "kind": "slo", "flags": [load.FAMILY_OUTLINE]}
+    key = ("Hx College", "ART 5A", "slo")
+    assert load.family_split([row], {key: [{"flags": [load.FAMILY_OUTLINE]}]}) == ([row], []), "the family's older read"
+    assert load.family_split([row], {key: [{"flags": []}]}) == ([], [row]), "an outline of its own"
+    assert load.family_split([row], {key: [{"flags": ["statewide_template"]}]}) == ([row], []), "a substitute is not its own"
+    plain = dict(row, flags=[])
+    assert load.family_split([plain], {key: [{"flags": []}]}) == ([plain], []), "only family rows are held here"
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):
