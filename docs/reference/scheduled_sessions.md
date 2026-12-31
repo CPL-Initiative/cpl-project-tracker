@@ -477,8 +477,9 @@ one batched fetch (#3543), so the size check needs nothing more.
      `none` whose pages mostly answered other than HTTP 200 is a hunt row instead (the run, the status counts, recheck
      the next night), never a `queue.json` verdict. Outcomes the reader missed: a `parser` row with a recheck date,
      and the fix is a lane item, tested on the filed pages (`--reparse`). A curriQunet host whose index read another
-     report while it lists *All Fields* gets one more index run with `report=^All Fields$` first (SDCCD printed its
-     SLOs only there).
+     report while it lists *All Fields*, and marks it public, gets one more index run with `report=^All Fields$` first
+     (SDCCD printed its SLOs only there). Only a report the host's own list marks public is ever asked for (S881,
+     `kb/public_outline_reports.py`): where none is, the queue's row waits on the college.
    - **Then the next, once a UTC day: at most one full read and one preparation run** (a trial or an index), on two
      hosts, never two runs on one host. On a funded night (S680, 2026-11-18, the conductor's decision under Sam's
      *"my priority is completion"*) the limit is one full read per host instead of one a UTC day, since a read costs

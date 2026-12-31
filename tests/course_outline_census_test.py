@@ -212,11 +212,12 @@ import tempfile as _tempfile
 
 _idx = _tempfile.mkdtemp()
 _VV = "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/%d?entityType=Course&reportId=270"
+_PUBLIC = lambda i: [{"id": i, "title": "Course Outline", "public": True, "read": True}]  # the host's own mark (S881)
 with open(os.path.join(_idx, "index_1.json"), "w") as _fh:
-    _json.dump({"url": "https://victorvalley.curriqunet.com/", "at": "2026-12-01T00:00:00Z",
+    _json.dump({"url": "https://victorvalley.curriqunet.com/", "at": "2026-12-01T00:00:00Z", "report_titles": _PUBLIC(270),
                 "index": {"ACCT 1": [{"course_id": 9, "reports": [_VV % 9]}]}}, _fh)
 with open(os.path.join(_idx, "index_2.json"), "w") as _fh:
-    _json.dump({"url": "https://victorvalley.curriqunet.com/", "at": "2026-12-17T00:00:00Z",
+    _json.dump({"url": "https://victorvalley.curriqunet.com/", "at": "2026-12-17T00:00:00Z", "report_titles": _PUBLIC(270),
                 "index": {"WELD 5": [{"course_id": 5, "reports": [_VV % 5]}], "AJ 1": [{"course_id": 3, "reports": []}],
                           "BIOL 1": [{"course_id": 4, "reports": ["https://other.example/x", _VV % 4]}]}}, _fh)
 with open(os.path.join(_idx, "index_3.json"), "w") as _fh:
@@ -282,11 +283,11 @@ try:
     # outline, and a sign-in form opened only by a page on the same host.
     _W = "https://wide.curriqunet.com/DynamicReports/AllFieldsReportByEntity/%d?entityType=Course&reportId=4"
     with open(os.path.join(_idx, "index_5.json"), "w") as _fh:
-        _json.dump({"url": "https://wide.curriqunet.com/", "at": "2026-11-01T00:00:00Z",
+        _json.dump({"url": "https://wide.curriqunet.com/", "at": "2026-11-01T00:00:00Z", "report_titles": _PUBLIC(4),
                     "index": {"A 1": [{"reports": [_W % 1]}], "B 1": [{"reports": [_W % 2]}],
                               "C 1": [{"reports": [_W % 3]}], "D 1": [{"reports": [_W % 4]}]}}, _fh)
     with open(os.path.join(_idx, "index_6.json"), "w") as _fh:
-        _json.dump({"url": "https://wide.curriqunet.com/", "at": "2026-12-17T00:00:00Z",
+        _json.dump({"url": "https://wide.curriqunet.com/", "at": "2026-12-17T00:00:00Z", "report_titles": _PUBLIC(4),
                     "index": {"Z 9": [{"reports": [_W % 9]}]}}, _fh)
     check("10 a host's widest index is read, never a newer one that lists fewer courses (Saddleback's Irvine-only run)",
           cor.index_report("https://wide.curriqunet.com/", _idx) == (_W % 1, "index_5.json")

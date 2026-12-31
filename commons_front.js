@@ -714,7 +714,8 @@
     outline_reread: ["outline site with no reread to offer", "outline sites with no reread to offer"],
     outline_read_fault: ["outline read with a fault", "outline reads with a fault"],
     outline_verdict: ["outline site held by a verdict", "outline sites held by a verdict"],
-    outline_index: ["public outline site awaiting its course index", "public outline sites awaiting their course index"] };
+    outline_index: ["public outline site awaiting its course index", "public outline sites awaiting their course index"],
+    outline_not_public: ["outline report not public", "outline reports not public"] };
   function huntBreakdown(rows) {
     var n = {};
     rows.forEach(function (r) { n[r.kind] = (n[r.kind] || 0) + 1; });

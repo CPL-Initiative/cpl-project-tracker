@@ -70,6 +70,13 @@ answered HTTP 200 or 404, by the parser as it stands, within SETTLED_DAYS, leave
 how many and by which run. Foothill's reread of 2026-12-31 asked 126 pages to find 4 with outcomes; the other 122 were
 94 pages that print objectives alone and 28 that answer 404. A parser change, a failed page or the 30 days reopen it.
 
+ONLY A REPORT THE HOST MARKS PUBLIC IS ASKED FOR (S881; kb/public_outline_reports.py). A curriQunet or CurricUNET host's
+own list marks each report of a course public or not. Every index here passes through that rule first, so a report
+marked otherwise is never offered, whatever its title. Where a college's index lists an outline report and none is
+public, its row waits on the college (waits_on "college") and says so. An index filed before the rule holds the marks
+of its first row alone: where no filed index of the host marks a report, the row offers a fresh index, which files
+them. A run that asked for another report and found it not public never stands in for the index that lists a public one.
+
 Each college gets one state, in this order: done, gap (loaded, Active courses left), a verdict
 from queue.json (no read filed), load (a complete read is filed and not loaded), reading (part
 of a read is filed), reindex, read, trial, index, or skip with the census's reason. The read
@@ -103,6 +110,11 @@ ACTIONS = ("load", "reading", "reindex", "read", "trial", "index", "gap")
 VERDICTS = {"none", "held", "parser"}
 HUNT_AFTER = 3              # rereads in a row that found nothing new before the row asks for a source hunt
 CCCD = "catalog.cccd.edu"
+
+
+_spec = importlib.util.spec_from_file_location("public_outline_reports", os.path.join(KB, "public_outline_reports.py"))
+PUBLIC = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(PUBLIC)
 
 
 def _json(path):
@@ -405,18 +417,26 @@ def indexes(root=KB):
     newest index on that host. One host can hold several colleges' indexes, each built with its own client and report
     (saddleback.curriqunet.com: Saddleback's and Irvine Valley's; sac.curriqunet.com: Santa Ana's and Santiago
     Canyon's), so the host's newest file alone hid the colleges it does not name (S854). Each entry keeps what a fresh
-    index of it needs: the report pattern, the status words and the client it was built with."""
-    out = {}
-    for path in sorted(glob.glob(os.path.join(root, "course_outline_index", "index_*.json")), key=_run_of):
-        d = _json(path)
+    index of it needs: the report pattern, the status words and the client it was built with. Each entry counts its
+    course codes by what the host lets anyone read (PUBLIC.standing: public, not_public, no_mark), and an index that
+    asked for a report the host marks not public never replaces one that lists a public report."""
+    out, filed = {}, {}
+    paths = sorted(glob.glob(os.path.join(root, "course_outline_index", "index_*.json")), key=_run_of)
+    docs = [(path, _json(path)) for path in paths]
+    for _path, d in docs:
+        filed.setdefault(PUBLIC.host_of(d), []).append(d)
+    for path, d in docs:
         host = urllib.parse.urlparse(d.get("url") or "").netloc
         one = {"path": os.path.relpath(path, os.path.dirname(root)), "coverage": d.get("coverage") or {},
                "report_titles": d.get("report_titles") or [],
                "wanted_with_outline": d.get("wanted_with_outline"), "run": str(d.get("run") or _run_of(path)),
                "at": d.get("at") or "", "report_title": d.get("report_title"), "status": d.get("status_keep"),
-               "client": d.get("client")}
+               "client": d.get("client"), "marks": PUBLIC.marks_of(d),
+               **PUBLIC.standing(PUBLIC.public_only(d, filed[PUBLIC.host_of(d)]))}
         by_slug = dict((out.get(host) or {}).get("by_slug") or {})
         for s in one["coverage"]:
+            if one["not_public"] and not one["public"] and (by_slug.get(s) or {}).get("public"):
+                continue
             by_slug[s] = one
         out[host] = dict(one, by_slug=by_slug)
     return out
@@ -476,17 +496,28 @@ def opened_since(root, folder, slug, since, void):
 def reread_asks(root=KB):
     """A function (slug, index path) -> {wanted, held, asks, opened}: the courses a new-only reread of slug on that filed index
     would ask for, counted by the reader's own rule. wanted: the courses the loaded records name that the index holds
-    an outline for; held: those a complete filed read under the host's folder already printed SLOs for; asks: the
+    a public outline for; held: those a complete filed read under the host's folder already printed SLOs for; asks: the
     rest. A reread that asks 0 reads nothing (S854: Palomar led the queue with 0 to ask, the night after read
     50750366432 took its last 10), so the queue offers a fresh index instead. opened: {run: how many of the asks a
-    complete read has opened since the index was filed}, empty on a catalog route, which has no filed index."""
+    complete read has opened since the index was filed}, empty on a catalog route, which has no filed index.
+    unmarked and closed appear only where the public rule leaves out courses that hold no SLOs yet: unmarked, those
+    whose outline report no filed index marks; closed, those whose outline report the host marks not public."""
     state, cache = {}, {}
+
+    def host_indexes(host):
+        """Every filed index of a host, read once."""
+        if "filed" not in state:
+            state["filed"] = {}
+            for d in PUBLIC.filed_indexes(os.path.join(root, "course_outline_index")):
+                state["filed"].setdefault(PUBLIC.host_of(d), []).append(d)
+        return state["filed"].get(host, [])
 
     def asks(slug, index_rel=None):
         """index_rel None: a catalog route, counted over the index the read builds from the records (S855)."""
         if (slug, index_rel) not in cache:
             rd = state.get("rd") or state.setdefault("rd", _reader(root))
-            index = rd.catalog_index(slug) if index_rel is None else _json(os.path.join(os.path.dirname(root), index_rel))
+            filed_index = rd.catalog_index(slug) if index_rel is None else _json(os.path.join(os.path.dirname(root), index_rel))
+            index = PUBLIC.public_only(filed_index, host_indexes(PUBLIC.host_of(filed_index))) if index_rel else filed_index
             courses = rd.wanted_courses(index, [slug])
             folder, void = index.get("host") or rd.host_slug(index["url"]), {str(k) for k in never_load(root)}
             have = rd.held_outcomes(os.path.join(root, "course_outcomes"), folder, index.get("url") or "", [slug], void)
@@ -503,6 +534,14 @@ def reread_asks(root=KB):
             cache[(slug, index_rel)] = {"wanted": n["wanted_all"], "held": n["already_read"], "asks": n["asked"],
                                         "folder": folder, "opened": opened, "aside": n["opened_with_nothing"],
                                         "aside_runs": n["opened_runs"]}
+            if index is not filed_index:
+                # The courses the public rule leaves out, less those that hold SLOs already.
+                why = {x["code"]: x["why"] for x in rd.not_public_unread(index, [slug])}
+                listed = rd.wanted_courses(filed_index, [slug])
+                for name, words in (("closed", PUBLIC.WHYS[0]), ("unmarked", PUBLIC.WHYS[1])):
+                    short = len(rd.new_only([c for c in listed if why.get(c["code"]) == words], have, aside)[0])
+                    if short:
+                        cache[(slug, index_rel)][name] = short
         return cache[(slug, index_rel)]
     return asks
 
@@ -617,6 +656,20 @@ def route_of(name, folder, cen, routes=None):
     if outline in ("sign_in", "refused", "unreached") or access in ("sign_in", "refused", "unreached"):
         return None, "the census recorded %s at %s" % (outline or access, cq or system)
     return None, "the read has no reader for %s (%s)" % (system, outline)
+
+
+def waits_words(host, have):
+    """The words of a college whose host marks no outline report public: its outlines wait on the college."""
+    return ("waits on the college: %s marks no outline report public (index %s of %s: %d courses list one, none public), "
+            "and a report marked otherwise is never asked for" % (
+                host, have["run"], (have["at"] or "undated")[:10], have["not_public"]))
+
+
+def public_words(a):
+    """The words for the courses the public rule leaves out of a reread ("" for none)."""
+    return "".join("; %d more %s" % (a[k], w) for k, w in (
+        ("closed", "wait on the college: the host marks no outline report of theirs public"),
+        ("unmarked", "list an outline report no filed index marks public, and a fresh index files the mark")) if a.get(k))
 
 
 def title_pattern(title):
@@ -737,6 +790,22 @@ def queue(root=KB):
                         else:
                             row["why"] += ("; no reread to offer: a new-only reread would ask for 0 courses (%s); the gap "
                                            "is courses the records do not name or a code the two spell apart" % said)
+                elif have and have["not_public"] and not have["public"]:
+                    row["waits_on"] = "college"
+                    row["why"] += "; no reread to offer: " + waits_words(where, have)
+                elif have and have["no_mark"] and not have["public"]:
+                    # Filed before an index kept the host's marks: one page load and its search file them.
+                    row["prep"] = True
+                    row["index_lacks"] = asks(slug, have["path"]).get("unmarked", 0)
+                    row["trigger"] = trigger("index", ",".join(sorted(have["coverage"])), 0, host=where,
+                                             report=have["report_title"], client=have["client"],
+                                             status=have["status"] if have["status"] != "Active" else None)
+                    row["why"] += ("; a fresh index first (the preparation run), then the reread: index %s of %s was filed "
+                                   "before an index kept the host's marks, so it does not say which outline reports %s "
+                                   "marks public (%d of its record courses hold no SLOs yet)" % (
+                                       have["run"], (have["at"] or "undated")[:10], where, row["index_lacks"]))
+                    if census_says:
+                        row["census_set_aside"] = census_says
                 elif have:
                     a = asks(slug, have["path"])
                     newest = ((gains.get(slug) or {}).get("reads") or [{}])[-1]
@@ -744,7 +813,7 @@ def queue(root=KB):
                         have["run"], (have["at"] or "undated")[:10], a["wanted"], where, a["held"])
                     under_half = a["held"] * 2 < a["wanted"] or not a["wanted"]
                     if not under_half:
-                        said += aside_words(a)
+                        said += aside_words(a) + public_words(a)
                     if under_half:
                         row["why"] += "; no reread to offer: %s%s, under half, so a reread there would find few SLOs" % (
                             census_says + "; " if census_says else "", said)
@@ -756,11 +825,11 @@ def queue(root=KB):
                             again = ("a read has opened every one of those outlines since the index was filed, and none "
                                      "printed an SLO for the college (%s); it ranks behind the colleges with an outline "
                                      "not opened yet" % ", ".join("run %s: %d" % x for x in sorted(a["opened"].items())))
-                    elif a["aside"] and a["held"] + a["aside"] == a["wanted"]:
+                    elif a["aside"] and a["held"] + a["aside"] == a["wanted"] and not a.get("unmarked"):
                         # Every course left was opened by today's parser and printed none: a fresh index adds nothing
                         # to that, so no preparation run is offered for it either.
                         row["why"] += "; no reread to offer: a new-only reread would ask for 0 courses (%s)" % said
-                    elif have["at"] and newest.get("at") and have["at"] > newest["at"]:
+                    elif have["at"] and newest.get("at") and have["at"] > newest["at"] and not a.get("unmarked"):
                         row["why"] += ("; no reread to offer: %s, and the index is newer than the newest read (run %s), so "
                                        "a fresh index has nothing to add yet" % (said, newest.get("run")))
                     else:
@@ -771,12 +840,13 @@ def queue(root=KB):
                         # live gap does not measure it (second reader on #5227: San Jose City's gap of 327 is a
                         # spelling mismatch in its program-course rows, and its index lacks 45).
                         cov = have["coverage"].get(slug) or {}
-                        row["index_lacks"] = max(0, int(cov.get("courses") or 0) - int(cov.get("with_outline") or 0))
+                        row["index_lacks"] = (max(0, int(cov.get("courses") or 0) - int(cov.get("with_outline") or 0))
+                                              + a.get("unmarked", 0))
                         row["trigger"] = trigger("index", ",".join(sorted(have["coverage"])), 0, host=where,
                                                  report=have["report_title"], client=have["client"],
                                                  status=have["status"] if have["status"] != "Active" else None)
                         row["why"] += ("; a new-only reread would ask for 0 courses (%s): a fresh index first (the "
-                                       "preparation run; the filed index holds no outline for %d of its record "
+                                       "preparation run; the filed index holds no public outline for %d of its record "
                                        "courses), then the reread" % (said, row["index_lacks"]))
                     if census_says and row["trigger"]:
                         row["census_set_aside"] = census_says
@@ -833,10 +903,22 @@ def queue(root=KB):
                 row.update(state="index", why="no course index for %s names it" % where,
                            trigger=trigger("index", slug, 0, host=where))
                 continue
+            if have["not_public"] and not have["public"]:
+                # No trial, no read and no other report: the row waits on the college, and the hunt list shows it.
+                row.update(waits_on="college", why=waits_words(where, have))
+                continue
+            if have["no_mark"] and not have["public"]:
+                row.update(state="reindex", why="index %s of %s was filed before an index kept the host's marks, so it does "
+                           "not say which outline reports %s marks public" % (have["run"], (have["at"] or "undated")[:10], where),
+                           trigger=trigger("index", ",".join(sorted(have["coverage"])), 0, host=where,
+                                           report=have["report_title"], client=have["client"],
+                                           status=have["status"] if have["status"] != "Active" else None))
+                continue
             index_file = have["path"]
             want = report_id((cen.get(name) or {}).get("cor_outline_url"))
             chosen = [t for t in have["report_titles"] if t.get("read")]
-            listed = [t for t in have["report_titles"] if t.get("id") == want and not t.get("comparison")]
+            listed = [t for t in have["report_titles"] if t.get("id") == want and not t.get("comparison")
+                      and have["marks"].get(want) is not False]
             if want and listed and want not in [t.get("id") for t in chosen]:
                 row.update(state="reindex", why="the index read report %s; the census found SLOs on report %s (%s)"
                            % ([t.get("id") for t in chosen], want, listed[0].get("title")),

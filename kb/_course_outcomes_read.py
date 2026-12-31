@@ -61,6 +61,7 @@ def _load(name: str, file: str):
 census = _load("program_source_census", "_program_source_census.py")
 cor = _load("course_outline_census", "_course_outline_census.py")
 index_mod = _load("course_outline_index", "_course_outline_index.py")
+public_reports = index_mod.public_reports  # which reports a host marks public: the only ones a read asks for (S881)
 routes_mod = _load("cor_route_templates", "cor_route_templates.py")
 # Santa Rosa Junior College's SRweb portal: its outline's parser, the courses to ask for, and its gate (S880).
 srweb = _load("course_outcomes_srweb", "_course_outcomes_srweb.py")
@@ -1273,6 +1274,24 @@ def folded_unread(index: dict, slugs: list[str]) -> list[dict]:
             if why:
                 out.append({"college": slug, "code": code, "why": why,
                             "courses": [{"course_id": e.get("course_id"), "title": e.get("title")} for e in entries]})
+    return out
+
+
+def not_public_unread(index: dict, slugs: list[str]) -> list[dict]:
+    """Each (college, code) its records name whose outline has no report the host marks public (S881): never asked for,
+    and named in the read's not_read with the reason, so the course is counted as waiting and never dropped in silence.
+    On a shared-code host only the college's own rows count."""
+    pats = SHARED_CODE_HOSTS.get(urllib.parse.urlparse(index.get("url") or "").netloc.lower())
+    held = index.get("index") or {}
+    out = []
+    for slug, codes in index_mod.record_codes(slugs, index_mod.index_decimals(index),
+                                              index_mod.index_subjects(index)).items():
+        for code in sorted({index_mod.index_key(x, held, index.get("url")) for x in codes}):
+            entries = [e for e in held.get(code) or []
+                       if not pats or re.search(pats.get(slug) or r"(?!)", e.get("proposal_type") or "")]
+            why = public_reports.why_held(entries)
+            if why:
+                out.append({"college": slug, "code": code, "why": why})
     return out
 
 
@@ -4066,7 +4085,12 @@ def main(argv=None) -> int:
     if a.catalog:
         index, a.slugs = catalog_index(a.catalog), a.catalog
     elif a.index:
-        index = json.load(open(a.index))
+        # Only the addresses of reports the host marks public (kb/public_outline_reports.py): a report marked otherwise is
+        # never asked for, and an index that lists no public report starts no read.
+        index = public_reports.open_index(a.index)
+        nothing = public_reports.none_public(index)
+        if nothing:
+            raise SystemExit("%s: no read. %s." % (os.path.relpath(a.index, os.path.dirname(HERE)), nothing))
     else:
         ap.error("--index FILE or --catalog SLUG (or --reparse FOLDER)")
     if outcomes_only(index["url"]) and not a.trial:
@@ -4155,8 +4179,15 @@ def main(argv=None) -> int:
             # And what a college's own lists hold that its route leaves unread, each with its reason (left_out, S880).
             "not_read": (shared_code_unread(index, [s for s in a.slugs.split(",") if s])
                          + folded_unread(index, [s for s in a.slugs.split(",") if s]) + renamed_unread(index)
+                         # And the courses whose outline the host marks not public (not_public_unread, S881).
+                         + (not_public_unread(index, [s for s in a.slugs.split(",") if s])
+                            if public_reports.lists_reports(index) else [])
                          # And the State's courses that share one pointless code with a course asked for (S880).
                          + (index.get("listed_left") or []) + list(index.get("left_out") or []))}
+    waits = [x for x in head["not_read"] if x["why"] in public_reports.WHYS]
+    if waits:
+        print("not asked for, with no report the host marks public: %d courses (%s)" % (
+            len(waits), ", ".join(sorted({"%s %s" % (x["college"], x["code"]) for x in waits})[:12])), flush=True)
     if skipped:
         # A reread that asked only for the courses no filed read holds SLOs for; "wanted" above counts those asked.
         head["new_only"] = skipped

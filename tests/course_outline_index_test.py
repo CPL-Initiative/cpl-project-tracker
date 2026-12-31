@@ -50,12 +50,12 @@ check("4 the captured search body takes this page's size and number, the rest ke
       and idx.with_page("options[pagesize]=25&options[page]=0", 50, 1) == "options[pagesize]=50&options[page]=1")
 rows = [
     {"CourseId": 1, "SubjectCode": "ACC", "CourseNumber": "1A", "Title": "Principles of Accounting I",
-     "StatusTitle": "Historical", "ProposalTypeTitle": "New Course", "MetaReports": [{"Id": 97, "Title": "Course Outline"}]},
+     "StatusTitle": "Historical", "ProposalTypeTitle": "New Course", "MetaReports": [{"Id": 97, "Title": "Course Outline", "IsPublicReport": True}]},
     {"CourseId": 3794, "SubjectCode": "ACC", "CourseNumber": "1A", "Title": "Principles of Accounting I",
      "StatusTitle": "Active", "ProposalTypeTitle": "Course Minor Modification",
-     "MetaReports": [{"Id": 97, "Title": "Course Outline"}, {"Id": 12, "Title": "Impact Report"}]},
+     "MetaReports": [{"Id": 97, "Title": "Course Outline", "IsPublicReport": True}, {"Id": 12, "Title": "Impact Report", "IsPublicReport": True}]},
     {"CourseId": 3800, "SubjectCode": "ACC", "CourseNumber": "1ADE", "Title": "Principles of Accounting I",
-     "StatusTitle": "Active", "ProposalTypeTitle": "Distance Education Proposal", "MetaReports": [{"Id": 97, "Title": "Course Outline"}]},
+     "StatusTitle": "Active", "ProposalTypeTitle": "Distance Education Proposal", "MetaReports": [{"Id": 97, "Title": "Course Outline", "IsPublicReport": True}]},
     {"CourseId": 9001, "SubjectCode": "KIN", "CourseNumber": "A11", "Title": "Yoga", "StatusTitle": "Active",
      "ProposalTypeTitle": "New Course", "MetaReports": []},
 ]
@@ -70,7 +70,7 @@ check("4 a course's outline address is its CourseId with the report titled for t
 sd = "https://sdccd.curriqunet.com/"
 sd_rows = [{"CourseId": 18607, "SubjectCode": "AAPI", "CourseNumber": "103", "Title": "Introduction to Pacific Islander Studies",
             "StatusTitle": "Active", "ProposalTypeTitle": "New Credit Course",
-            "MetaReports": [{"Id": 4, "Title": "All Fields"}, {"Id": 493, "Title": "Course Outline Report"}]}]
+            "MetaReports": [{"Id": 4, "Title": "All Fields", "IsPublicReport": True}, {"Id": 493, "Title": "Course Outline Report", "IsPublicReport": True}]}]
 sd_links = [sd + "#", sd + "DynamicReports/AllFieldsReportByEntity/18607?entityType=Course&reportId=4",
             sd + "DynamicReports/AllFieldsReportByEntity/18607?entityType=Course&reportId=493"]
 form = idx.report_form(sd_links, sd_rows, sd)
@@ -81,13 +81,13 @@ check("5 an SDCCD outline address is the dynamic report, the All Fields report l
       sd_ix["AAPI 103"][0]["reports"] == [sd + "DynamicReports/AllFieldsReportByEntity/18607?entityType=Course&reportId=493"],
       sd_ix)
 rev = dict(sd_rows[0], CourseId=20839, SubjectCode="AAPI", CourseNumber="124", MetaReports=[
-    {"Id": 43, "Title": "Course Outline Comparison Report",
+    {"Id": 43, "Title": "Course Outline Comparison Report", "IsPublicReport": True,
      "Url": '<a class="dropdown-item comparison-report-link" data-report-id="43" href="#">'},
-    {"Id": 1, "Title": "All Fields Comparison Report"}, {"Id": 4, "Title": "All Fields"},
-    {"Id": 493, "Title": "Course Outline Report"}])
+    {"Id": 1, "Title": "All Fields Comparison Report", "IsPublicReport": True}, {"Id": 4, "Title": "All Fields", "IsPublicReport": True},
+    {"Id": 493, "Title": "Course Outline Report", "IsPublicReport": True}])
 check("5 a comparison report is no outline: a revision reads its Course Outline Report only",
       idx.outline_reports(rev, sd, form) == [sd + "DynamicReports/AllFieldsReportByEntity/20839?entityType=Course&reportId=493"]
-      and idx.outline_reports(dict(rev, MetaReports=[{"Id": 43, "Title": "Outline", "Url": 'class="comparison-report-link"'}]),
+      and idx.outline_reports(dict(rev, MetaReports=[{"Id": 43, "Title": "Outline", "IsPublicReport": True, "Url": 'class="comparison-report-link"'}]),
                               sd, form) == [])
 titles = {(t["id"], t["read"]) for t in idx.report_titles(sd_rows + [rev])}
 check("5 the run lists every report by id and title, and which one it reads",
@@ -142,12 +142,12 @@ check("3 the index reads public pages only and never addresses the database (no 
 # that posts no search until its Search button is pressed.
 socccd = [
     {"CourseId": 16961, "SubjectCode": "ACCT", "CourseNumber": "1A", "StatusTitle": "Archive",
-     "ProposalTypeTitle": "Saddleback - New Course", "MetaReports": [{"Id": 201, "Title": "Course Outline", "ClientId": 2}]},
+     "ProposalTypeTitle": "Saddleback - New Course", "MetaReports": [{"Id": 201, "Title": "Course Outline", "IsPublicReport": True, "ClientId": 2}]},
     {"CourseId": 20001, "SubjectCode": "ACCT", "CourseNumber": "1A", "StatusTitle": "Approved",
-     "ProposalTypeTitle": "Saddleback - Course Modification", "MetaReports": [{"Id": 201, "Title": "Course Outline", "ClientId": 2}]},
+     "ProposalTypeTitle": "Saddleback - Course Modification", "MetaReports": [{"Id": 201, "Title": "Course Outline", "IsPublicReport": True, "ClientId": 2}]},
     {"CourseId": 30001, "SubjectCode": "ACCT", "CourseNumber": "1A", "StatusTitle": "Approved",
      "ProposalTypeTitle": "IVC - Course Modification",
-     "MetaReports": [{"Id": 198, "Title": "Official Course Outline of Record", "ClientId": 3}]},
+     "MetaReports": [{"Id": 198, "Title": "Official Course Outline of Record", "IsPublicReport": True, "ClientId": 3}]},
 ]
 base_s = "https://saddleback.curriqunet.com/"
 check("7 the default keeps Active rows only, so a host's Approved rows wait on its own status words",
@@ -276,20 +276,20 @@ IVC_STATUS, IVC_CLIENT, IVC_REPORT = r"Active \(Fully Approved\)", r"^Irvine Val
 ivc_rows = [
     {"CourseId": 41001, "SubjectCode": "ACCT", "CourseNumber": "1A", "StatusTitle": "Active (Fully Approved)",
      "ClientTitle": "Irvine Valley College", "ProposalTypeTitle": "Course Modification",
-     "MetaReports": [{"Id": 198, "Title": "Official Course Outline of Record", "ClientId": 3},
-                     {"Id": 310, "Title": "Course Outcome Report", "ClientId": 3}]},
+     "MetaReports": [{"Id": 198, "Title": "Official Course Outline of Record", "IsPublicReport": True, "ClientId": 3},
+                     {"Id": 310, "Title": "Course Outcome Report", "IsPublicReport": True, "ClientId": 3}]},
     {"CourseId": 41002, "SubjectCode": "ACCT", "CourseNumber": "1A", "StatusTitle": "Archive",
      "ClientTitle": "Irvine Valley College", "ProposalTypeTitle": "Course Modification",
-     "MetaReports": [{"Id": 198, "Title": "Official Course Outline of Record", "ClientId": 3}]},
+     "MetaReports": [{"Id": 198, "Title": "Official Course Outline of Record", "IsPublicReport": True, "ClientId": 3}]},
     {"CourseId": 41003, "SubjectCode": "BIO", "CourseNumber": "1", "StatusTitle": "Obsolete",
      "ClientTitle": "Irvine Valley College", "ProposalTypeTitle": "New Course",
-     "MetaReports": [{"Id": 198, "Title": "Official Course Outline of Record", "ClientId": 3}]},
+     "MetaReports": [{"Id": 198, "Title": "Official Course Outline of Record", "IsPublicReport": True, "ClientId": 3}]},
     {"CourseId": 21001, "SubjectCode": "ACCT", "CourseNumber": "1A", "StatusTitle": "Active (Fully Approved)",
      "ClientTitle": "Saddleback College", "ProposalTypeTitle": "Saddleback - Course Modification",
-     "MetaReports": [{"Id": 201, "Title": "Course Outline", "ClientId": 2}]},
+     "MetaReports": [{"Id": 201, "Title": "Course Outline", "IsPublicReport": True, "ClientId": 2}]},
     {"CourseId": 21002, "SubjectCode": "MATH", "CourseNumber": "3", "StatusTitle": "Active (Fully Approved)",
      "ClientTitle": "Saddleback College", "ProposalTypeTitle": "Saddleback - New Course",
-     "MetaReports": [{"Id": 201, "Title": "Course Outline", "ClientId": 2}]},
+     "MetaReports": [{"Id": 201, "Title": "Course Outline", "IsPublicReport": True, "ClientId": 2}]},
 ]
 ivc_idx = idx.build_index(ivc_rows, base_s, idx.LEGACY_FORM, IVC_REPORT, None, IVC_STATUS, IVC_CLIENT)
 check("8 GUARD: Irvine Valley's client filter keeps only Irvine Valley's rows on the shared host: no Saddleback row "
@@ -302,7 +302,7 @@ check("8 GUARD: Irvine Valley's status words keep a current outline and drop a r
 check("8 Irvine Valley's report pattern reads its Official Course Outline of Record (198) alone, never its Course "
       "Outcome Report (310) or Saddleback's Course Outline (201)",
       [u.rsplit("=", 1)[1] for u in ivc_idx["ACCT 1A"][0]["reports"]] == ["198"]
-      and not idx.reads({"Id": 201, "Title": "Course Outline"}, IVC_REPORT), ivc_idx)
+      and not idx.reads({"Id": 201, "Title": "Course Outline", "IsPublicReport": True}, IVC_REPORT), ivc_idx)
 check("8 Saddleback's own filter on the same rows keeps its two and none of Irvine Valley's",
       sorted(idx.build_index(ivc_rows, base_s, idx.LEGACY_FORM, idx.REPORT_TITLE, None, IVC_STATUS,
                              r"^Saddleback College$")) == ["ACCT 1A", "MATH 3"]
@@ -374,7 +374,7 @@ check("11 decimals=False reads a code as an index filed before S853 holds it",
       and idx.code_suffix("HOND 045-1") == "1")
 dec_rows = [{"CourseId": 7267 + i, "SubjectCode": "AUTO", "CourseNumber": n, "Title": "Course %s" % n,
              "StatusTitle": "Active", "ProposalTypeTitle": "New Course",
-             "MetaReports": [{"Id": 97, "Title": "Course Outline"}]} for i, n in enumerate(["79", "79.1", "79.2", "79.3"])]
+             "MetaReports": [{"Id": 97, "Title": "Course Outline", "IsPublicReport": True}]} for i, n in enumerate(["79", "79.1", "79.2", "79.3"])]
 dec_index = idx.build_index(dec_rows, "https://example.curriqunet.com/")
 check("11 the host's four AUTO 79 rows build four codes, one course each",
       sorted(dec_index) == ["AUTO 79", "AUTO 79.1", "AUTO 79.2", "AUTO 79.3"]
