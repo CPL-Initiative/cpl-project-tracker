@@ -151,7 +151,7 @@
     F + ".cfr-panel ul{columns:3 300px;column-gap:44px;margin:0;padding:0;list-style:none}html.cfr-on .cfr-panel li{break-inside:avoid;padding:0 0 15px}",
     F + ".cfr-panel li .cfr-w{font-weight:600}html.cfr-on .cfr-panel li span,html.cfr-on .cfr-note{display:block;color:var(--text-muted);font-size:.96875rem;line-height:1.35}",
     F + ".cfr-panel li .cfr-vh,html.cfr-on .cfr-shelf .cfr-vh{position:absolute}",
-    F + ":is(.cfr-close,.cfr-panel .cfr-site){display:none}",
+    F + ":is(.cfr-close,.cfr-panel .cfr-site,.cfr-panel .cfr-more){display:none}",
     /* the account: the page's own controls, each on a line with what it does */
     F + ".cfr-panel .cobi-utility{display:grid;justify-self:stretch;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:0 44px;align-items:start;color:var(--text-body)}html.cfr-on .cfr-row{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:0 0 15px}html.cfr-on .cfr-row>:is(.cobi-ident,.cobi-about){display:contents}html.cfr-on .cfr-row .cfr-note{order:1}",
     F + ".cfr-row :is(.cobi-ident-btn,#cobiAboutBtn,#cobiPaintingLink,#refreshBtn){display:inline-flex!important;width:auto;min-height:24px;padding:0!important;color:var(--cobalt)!important;font:600 1.0625rem/1.5 var(--cfr-text)!important;text-decoration:none!important}",
@@ -239,7 +239,7 @@
       F + ".cfr-warm{left:-38px;top:-26px}" + F + ".cfr-veil{background:" + sky([["0", 0], ["12%", 0], ["46%", 1], ["66%", 2], ["82%", 3], ["100%", 4]]) + "}" + IN + ".cfr-veil{background:" + sky([["0", 0], ["40%", 0], ["100%", 2]]) + "}",
       F + ".cfr-lead{grid-template-columns:1fr;gap:16px;width:auto;padding:18px var(--cfr-edge) 0}" + F + ".cfr-lead .cfr-lg{display:none}",
       F + ".cfr-fig{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}" + F + ".cfr-big{font-size:2.625rem}" + F + ".cfr-say{margin:0;font-size:1.03125rem}" + F + ":is(.cfr-way,.cfr-to,.cfr-under){grid-column:1/-1}" + F + ".cfr-way{margin:9px 0 7px!important}" + F + ":is(.cfr-to,.cfr-per){font-size:.9375rem}" + F + ".cfr-under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}" + F + ".cfr-per{position:static}" + F + ".cfr-yr{margin-top:0!important}",
-      F + ".cfr-panel{position:fixed;top:0;bottom:0;z-index:20;max-height:none;padding:22px var(--cfr-edge) 90px}" + F + ".cfr-close{display:block;float:right;margin-left:20px;font-weight:600}" + F + ".cfr-panel .cfr-site{display:block;margin:0 0 18px;font-weight:600}",
+      F + ".cfr-panel{position:fixed;top:0;bottom:0;z-index:20;max-height:none;padding:22px var(--cfr-edge) 90px}" + F + ".cfr-close{display:block;float:right;margin-left:20px;font-weight:600}" + F + ".cfr-panel :is(.cfr-site,.cfr-more){display:block;margin:0 0 18px;font-weight:600}",
       F + ".cfr-figs{grid-template-columns:1fr 1fr}" + F + ".cfr-week{grid-template-columns:1fr}" + F + ".cfr-also{flex-direction:column}",
       F + ".cfr-hang .cfr-side{grid-column:span 6}" + F + ".cfr-hang :is(.cfr-large,.cfr-side:nth-child(2):last-child){grid-column:1/-1;grid-row:auto}" + F + ".cfr-hang figure:nth-child(n) .cfr-pic{flex:none;aspect-ratio:16/9.4}",
       F + ".cfr-dock{position:fixed;left:0;right:0;bottom:0;z-index:151;display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--front-line);background:var(--surface-opaque)}" + F + ".cfr-dock .cfr-w{padding:11px 14px;font:600 1.0625rem/1.5 var(--cfr-text)}",
@@ -364,10 +364,10 @@
 
   /* ---------- what stands in the band ---------- */
   var band, main, pane, bar, nav, shelf, here, lead, how, range, panels = {}, dock, foot;
-  function word(open, label, cls) { return '<button type="button" class="cfr-w' + (cls ? " " + cls : "") + '" data-cfr-open="' + esc(open) + '" aria-expanded="false" aria-controls="cfr-panel-' + (open === "site" || open === "me" ? open : "views") + '">' + label + "</button>"; }
+  function word(open, label, cls) { return '<button type="button" class="cfr-w' + (cls ? " " + cls : "") + '" data-cfr-open="' + esc(open) + '" aria-expanded="false" aria-controls="cfr-panel-' + (/^(site|me|links)$/.test(open) ? open : "views") + '">' + label + "</button>"; }
   function choice(k, label, on) { return '<button type="button" class="cfr-w" data-cfr-how="' + k + '" data-word="' + label + '" aria-pressed="' + !!on + '">' + label + "</button>"; }
   function panel(id, title) {
-    var p = make('<div class="cfr-panel" id="cfr-panel-' + id + '" role="region" aria-label="' + title + '" hidden><button type="button" class="cfr-w cfr-close" data-cfr-close>Close</button>' + (id === "views" ? word("site", "", "cfr-site") : "") + '<div class="cfr-in"></div></div>');
+    var p = make('<div class="cfr-panel" id="cfr-panel-' + id + '" role="region" aria-label="' + title + '" hidden><button type="button" class="cfr-w cfr-close" data-cfr-close>Close</button>' + (id === "views" ? word("site", "", "cfr-site") + word("links", "Resource Links", "cfr-more") : "") + '<div class="cfr-in"></div></div>');
     panels[id] = p;
     return p;
   }
@@ -381,7 +381,7 @@
     bar = band.appendChild(make('<div class="cfr-bar"><a class="cfr-mark" href="#" data-cfr-home aria-label="COBI, today">' + LOGO + "</a>" + word("site", "", "cfr-site") + word("me", "", "cfr-me") + "</div>"));
     var wrap = band.appendChild(make('<div class="cfr-nav"></div>'));
     nav = wrap.appendChild(make('<nav class="cfr-menu" aria-label="Main"></nav>'));
-    wrap.appendChild(panel("views", "Views")); wrap.appendChild(panel("site", "Sites")); wrap.appendChild(panel("me", "Your account"));
+    wrap.appendChild(panel("views", "Views")); wrap.appendChild(panel("site", "Sites")); wrap.appendChild(panel("me", "Your account")); wrap.appendChild(panel("links", "Resource Links"));
     shelf = band.appendChild(make('<nav class="cfr-shelf" aria-label="Views beside this one"></nav>'));
     lead = band.appendChild(make('<div class="cfr-lead"></div>'));
     how = band.appendChild(make('<div class="cfr-how" hidden>' + choice("names", "College names") + '<div role="group" aria-label="Show colleges as">' + choice("mountains", "Mountains", true) + choice("bars", "Bars") + "</div></div>"));
@@ -447,10 +447,10 @@
     if (now === drawn) return;
     drawn = now; menu = m;
     var held = nav.contains(was) ? was.getAttribute("data-cfr-open") || "today" : null;
-    nav.innerHTML = (m.today ? '<a class="cfr-w" href="#dashboard" data-cfr-tab="dashboard">Today</a>' : "") + m.groups.map(function (g) { return word(g.id, esc(g.word)); }).join("") + word("all", "All views", "cfr-all");
+    nav.innerHTML = (m.today ? '<a class="cfr-w" href="#dashboard" data-cfr-tab="dashboard">Today</a>' : "") + m.groups.map(function (g) { return word(g.id, esc(g.word)); }).join("") + word("links", "Resource Links", "cfr-all") + word("all", "All views");
     if (held) { var again = held === "today" ? $("a", nav) : $('[data-cfr-open="' + held + '"]', nav); if (again) again.focus(); }
     $$("[data-cfr-home]", dock).forEach(function (a) { a.hidden = !m.today; });
-    if (openKey && openKey !== "me" && openKey !== "site") fill(openKey);
+    if (openKey && !/^(me|site|links)$/.test(openKey)) fill(openKey);
     mark();
     /* a figure and a picture link only to a view this menu holds */
     drawAlso(); drawWall();
@@ -473,6 +473,14 @@
       var has = o.tabs ? old.filter(function (b) { return holds(o, b); }).map(text) : [];
       return '<li><button type="button" class="cfr-w" data-cfr-site="' + esc(o.id) + '"' + (o.id === cur ? ' aria-current="true"' : "") + ">" + esc(o.full || o.label) + "</button><span>" + (o.id === cur ? "You are here" : has.length ? esc(list(has)) : "Every view") + "</span></li>";
     }).join("") + "</ul>";
+  }
+
+  /* Resource Links: What is CPL?, the common terms, and the public header's list (resource_links.js). */
+  function links() {
+    var L = window.CPL_LINKS, box = $(".cfr-in", panels.links);
+    if (L || !tabs().loadScript) { box.innerHTML = '<h2 tabindex="-1">Resource Links</h2>' + (L ? "<ul>" + L.list("cfr-w") + "</ul>" : "<p>The list did not load. Reload to try again.</p>"); return; }
+    box.innerHTML = '<h2 tabindex="-1">Resource Links</h2>';
+    tabs().loadScript("resource_links.js", "CPL_LINKS", function () { if (window.CPL_LINKS && openKey === "links") { links(); $("h2", box).focus({ preventScroll: true }); } });
   }
 
   /* ---------- opening and closing ---------- */
@@ -498,7 +506,7 @@
     /* a panel opened from inside another goes back to the word that opened the first */
     var from = by && by.closest(".cfr-panel") ? opener : by, p = panels[k] || panels.views;
     shut(false);
-    if (k === "site") sites(); else if (k !== "me") fill(k);
+    if (k === "site") sites(); else if (k === "links") links(); else if (k !== "me") fill(k);
     openKey = k; opener = from || null;
     $$('[data-cfr-open="' + k + '"]').forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
     p.hidden = false; p.scrollTop = 0; root.classList.add("cfr-up");

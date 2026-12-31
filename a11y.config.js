@@ -296,6 +296,14 @@ async function closeGreeting(page) {
 /* COBI on its front (cobi_front.js): the theme, then the panel named, by the word that opens it (the words across the
    header, or the bar at the foot of a phone), or the controls by the range that are named. A page that opens on any other
    front stops the run. */
+// Presses each named word in turn, the first one a reader can see (COBI's Resource Links and its window).
+async function pressWords(page, words) {
+  for (const w of words) {
+    await page.evaluate((t) => { const b = Array.from(document.querySelectorAll("button, a")).find((x) => x.textContent.trim() === t && x.offsetParent); if (!b) throw new Error("no word: " + t); b.click(); }, w);
+    await page.waitForTimeout(900);
+  }
+}
+
 async function seedFront(page, theme, panel, look) {
   await closeGreeting(page);
   await page.waitForSelector("html.cfr-ready .cfr-range svg path", { state: "attached", timeout: 15000 }).catch(() => {});
@@ -3347,6 +3355,46 @@ module.exports = {
      What COBI opens with, and what every target here that opens COBI measures its view under. These measure the front
      itself: Today with its parts open, and two views under the short band. Below 900px the words of the header give way
      to the four at the foot of the window, which open the same panels. */
+  "cobi-links": {
+    file: "index.html",
+    title: "COBI's header: Resource Links, open",
+    routes: [{ hash: "dashboard/figures", name: "links" }],
+    widths: [1024, 1440],
+    settle: 1200,
+    routeSettle: 400,
+    seed: async (page) => { await seedFront(page, "light"); await pressWords(page, ["Resource Links"]); },
+    mayHideBelow: FRONT_HIDES,
+  },
+  "cobi-what-is-cpl": {
+    file: "index.html",
+    title: "COBI's header: What is CPL? and the common terms",
+    routes: [{ hash: "dashboard/figures", name: "links" }],
+    widths: [1024, 1440],
+    settle: 1200,
+    routeSettle: 400,
+    seed: async (page) => { await seedFront(page, "light"); await pressWords(page, ["Resource Links", "What is CPL?"]); },
+    mayHideBelow: FRONT_HIDES,
+  },
+  "cobi-what-is-cpl-dark": {
+    file: "index.html",
+    title: "COBI's header: What is CPL?, dark",
+    routes: [{ hash: "dashboard/figures", name: "links" }],
+    widths: [1440],
+    settle: 1200,
+    routeSettle: 400,
+    seed: async (page) => { await seedFront(page, "dark"); await pressWords(page, ["Resource Links", "What is CPL?"]); },
+    mayHideBelow: FRONT_HIDES,
+  },
+  "cobi-what-is-cpl-phone": {
+    file: "index.html",
+    title: "COBI on a phone: What is CPL? and the common terms",
+    routes: [{ hash: "dashboard/figures", name: "links" }],
+    widths: [320, 390],
+    settle: 1200,
+    routeSettle: 400,
+    seed: async (page) => { await page.setViewportSize({ width: 390, height: 844 }); await seedFront(page, "light"); await pressWords(page, ["Views", "Resource Links", "Common terms"]); },
+    mayHideBelow: FRONT_HIDES,
+  },
   "cobi-front": {
     file: "index.html",
     title: "COBI's front: the sky, the menu and Today",
