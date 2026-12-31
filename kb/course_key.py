@@ -44,6 +44,17 @@ none is typed here and none comes from a title match. renamed_credits() credits 
 It credits; it moves nothing: the Active course list keeps both codes, so the count of Active courses is unchanged,
 and a college's count of courses with SLOs on file (off the Active list) is unchanged too. RENAMED_SQL mirrors it.
 
+A FAMILY OUTLINE (S881, 2026-12-31). A college can write one outline for a family of courses and print their letters
+together: Chaffey's GEOG 16ABC, Field Geography: Mountains, is the outline of GEOG 16A, GEOG 16B and GEOG 16C, which its
+Active programs list one by one. family_names() says which courses such an outline is for, each of these holding:
+  - the code ends in two or more letters in alphabetical order, right after the number (AB, BC, ABCD);
+  - the joined code is not itself a course on an Active program (El Camino's PE 106ABC is one course);
+  - the course is on one of the college's Active programs;
+  - its title in the state's file is the outline's own, word for word. West Valley's MATH 003BC, Just-in-Time Support
+    for Calculus and Analytical Geometry II, is not the outline of MATH 3B, Calculus and Analytical Geometry.
+It is a rule, not a count: kb/_course_outcomes_load.py files the outline under each such course (family_rows), so the
+counts, the queue and every page find it by the course's own code, and nothing here needs a second key for it.
+
 Guard: tests/loaded_outranks_notes_test.py, and tests/queue_status_test.py for the SQL.
 """
 from __future__ import annotations
@@ -127,6 +138,35 @@ def prefix_aliases(names, courses: set, outlines: set) -> dict:
     for rest in out.values():
         landed[rest] = landed.get(rest, 0) + 1
     return {k: rest for k, rest in out.items() if landed[rest] == 1}
+
+
+# The letters a family outline's code ends in (see the docstring).
+FAMILY_RE = re.compile(r"^(.*[0-9])([A-Z]{2,8})$")
+
+
+def family_members(code) -> list:
+    """The courses a family code names, spelled as the code is: "GEOG 16ABC" gives GEOG 16A, GEOG 16B and GEOG 16C.
+    Empty for any other code, one whose last letters are not in alphabetical order among them (ANTH C1200HL)."""
+    m = FAMILY_RE.match(str(code or "").strip().upper())
+    if not m or any(ord(b) - ord(a) != 1 for a, b in zip(m[2], m[2][1:])):
+        return []
+    return [m[1] + letter for letter in m[2]]
+
+
+def same_title(a, b) -> bool:
+    """The same words in the same order, capitals and punctuation aside ("&" reads as "and")."""
+    x, y = (re.findall(r"[a-z0-9]+", str(t or "").lower().replace("&", " and ")) for t in (a, b))
+    return bool(x) and x == y
+
+
+def family_names(code, title, active: dict) -> tuple[list, list]:
+    """(the courses a family outline is for, the courses it names whose title is another one), at one college.
+
+    active: {course key: the state's titles for it} of the courses on the college's Active programs. A course the letters
+    name that is on no Active program is in neither list."""
+    named = [] if fold(raw_key(code)) in active else [c for c in family_members(code) if fold(raw_key(c)) in active]
+    same = [c for c in named if any(same_title(title, t) for t in active[fold(raw_key(c))])]
+    return same, [c for c in named if c not in same]
 
 
 def _prefix_values() -> str:

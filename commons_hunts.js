@@ -13,7 +13,7 @@
 
   var FILE = "kb/status/collect_hunts.json";
   var VIEW_KEY = "hunts";
-  var TITLE = "Sources COBI cannot read";
+  var TITLE = "Sources COBI cannot read yet";
   var KIND = {
     outline_source: "No machine route to its course outlines",
     outline_source_found: "A source found, its outlines not loaded yet",
@@ -113,13 +113,13 @@
     var t = today(), rows = D.rows || [];
     var dueRows = rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; }), due = dueRows.length;
     var moved = rows.filter(function (r) { return r.recheck_was; });
-    sec.appendChild(el("p", { cls: "cdd-src", text: plural(rows.length, "source", "sources") + " COBI cannot read; reading them frees "
+    sec.appendChild(el("p", { cls: "cdd-src", text: plural(rows.length, "source", "sources") + " COBI cannot read yet; reading them frees "
       + plural((D.totals || {}).frees || 0, "course", "courses") + unitsTail(D) + ". " + plural(due, "row is", "rows are") + " due for a recheck"
       + (due ? " (" + breakdown(dueRows) + ")" : "") + "."
       + (moved.length ? " " + plural(moved.length, "row's", "rows'") + " recheck passed with no outcome recorded (" + breakdown(moved) + ")." : "") }));
     sec.appendChild(el("p", { cls: "cdd-of", text: "To clear a row, add its URL, a contact, \"needs a sign-in\" or \"no source\" to this job's note." }));
     var table = el("table", { cls: "cdd-table hunt-table", id: "hunt-table" }, [
-      el("caption", { cls: "cdd-sr", text: "Each source COBI cannot read: the college, what it holds, the reason, the date found, the recheck date and what reading it frees" }),
+      el("caption", { cls: "cdd-sr", text: "Each source COBI cannot read yet: the college, what it holds, the reason, the date found, the recheck date and what reading it frees" }),
       el("colgroup", null, ["hunt-c-college", "hunt-c-kind", "hunt-c-reason", "hunt-c-date", "hunt-c-date", "hunt-c-frees"].map(function (c) { return el("col", { cls: c }); })),
       el("thead", null, [el("tr", null, ["College", "Missing item", "Reason", "Found", "Recheck", "Frees"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
       el("tbody", null, rows.map(function (r) {

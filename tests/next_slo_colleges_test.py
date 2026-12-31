@@ -484,6 +484,78 @@ with tempfile.TemporaryDirectory() as root:
     check("(S854) the count is the reader's own: asked plus held is the wanted courses",
           M.reread_asks(root)("shared_two", "%s/course_outline_index/index_600.json" % kbdir) == {"wanted": 6, "held": 3, "asks": 3, "folder": "sh", "opened": {}, "aside": 0, "aside_runs": {}})
 
+# S881 (hunt-courses-census-outline-verdict-withholds-reread-s852): the census opens one outline of a host. Where that page
+# printed no SLO heading, five loaded colleges read "no reread to offer" for 524 courses. The failures this guards: one
+# page closing a host whose other outlines nobody opened; a reread offered there with no index or no trial first; a read
+# under an outside reader's folder not counted for the host it asked; a trial of another host taken for this one's.
+def sampled(root, slug, name, host, run, index=True, trial=None, folder=None, asked=None, held=4, n=6):
+    """A loaded college with n - held courses left, whose census page at host.curriqunet.com printed no SLO heading.
+    Its own read is filed under folder and asked another site (asked), as Fresno City's class syllabi are."""
+    row = indexed(root, slug, name, host, held, "2026-11-01T00:00:00Z", "2026-11-02T00:00:00Z", run, outline="outline", n=n)
+    read = os.path.join(root, "course_outcomes", host, "read_%d_p1of1.json" % (run + 1))
+    d = json.load(open(read))
+    os.remove(read)
+    d["host"] = asked or "https://%s.example.com/" % host
+    write(root, "course_outcomes/%s/read_%d_p1of1.json" % (folder or host + "_syllabus", run + 1), d)
+    if not index:
+        os.remove(os.path.join(root, "course_outline_index", "index_%d.json" % run))
+    for k, (site, shapes) in enumerate(trial or [], 3):
+        write(root, "course_outcomes/trial_%d/read.json" % (run + k), {
+            "run": str(run + k), "index": "kb/course_outline_index/index_%d.json" % run, "slugs": slug, "complete": True,
+            "host": site, "rows": [{"status": 200, "shape": x} for x in shapes]})
+    return row
+
+
+with tempfile.TemporaryDirectory() as root:
+    names = ["Unlisted", "Listed", "Tried", "Few Printed", "Dropped", "Other Trial"]
+    write(root, "exhibits_adoption.json", {"colleges": names, "credentials": {
+        "Cred %d" % k: {"a": {str(i): [1.0, []] for i in range(6) if k < 6 - i}} for k in range(6)}})
+    site = "https://%s.curriqunet.com/"
+    cen = [sampled(root, "unlisted", "Unlisted", "ul", 1100, index=False),
+           sampled(root, "listed", "Listed", "li", 1200),
+           sampled(root, "tried", "Tried", "tr", 1300, trial=[(site % "tr", ["list"] * 10 + ["none"] * 2)]),
+           sampled(root, "few_printed", "Few Printed", "fp", 1400, trial=[(site % "fp", ["list"] * 2 + ["none"] * 10)]),
+           sampled(root, "dropped", "Dropped", "dr", 1500, folder="grok_dropped", asked=site % "dr"),
+           sampled(root, "other_trial", "Other Trial", "ot", 1600, trial=[("https://catalog.example.edu/", ["list"] * 12)])]
+    write(root, "course_outline_census/census_1.json", {"rows": cen})
+    live(root, {k: (6, 4, 0) for k in ("unlisted", "listed", "tried", "few_printed", "dropped", "other_trial")})
+    q, _ = M.queue(root)
+    by = {r["college"]: r for r in q}
+    above = os.path.basename(root)
+    ul = by["Unlisted"]
+    check("(S881) one page with no SLO heading, no index of the host: the index comes first, and the reread is not refused",
+          ul["state"] == "gap" and ul.get("prep") is True and ul["trigger"] == ("kb/course_outline_index/.run", [
+              "run=<today's date>", "discover=", "index=https://ul.curriqunet.com/", "slugs=unlisted", "report="])
+          and "no reread to offer" not in ul["why"] and "printed no SLO heading" in ul["census_set_aside"], ul)
+    li = by["Listed"]
+    check("(S881) an index and no read of its own from that host: a trial of 12 pages, never a full read on trust",
+          li.get("prep") is True and li["trigger"] == ("kb/course_outcomes/.run", [
+              "index=%s/course_outline_index/index_1200.json" % above, "slugs=listed", "trial=12"])
+          and "no reread to offer" not in li["why"], li)
+    tr = by["Tried"]
+    check("(S881) a trial that parsed SLOs opens the reread, for every course the index lists and no read of the host holds",
+          tr.get("asks") == 6 and not tr.get("prep") and tr["trigger"] == ("kb/course_outcomes/.run", [
+              "index=%s/course_outline_index/index_1300.json" % above, "slugs=tried", "parts=1", "new_only=1"])
+          and "10 of the 12 pages" in tr["why"], tr)
+    fp = by["Few Printed"]
+    check("(S881) a trial that parsed few leaves the census's verdict standing, and the row says both",
+          fp["trigger"] is None and "no reread to offer" in fp["why"] and "2 of the 12 pages" in fp["why"]
+          and "printed no SLO heading" in fp["why"], fp)
+    dr = by["Dropped"]
+    check("(S881) a read under an outside reader's folder counts for the host it asked: the reread asks for what it lacks",
+          dr.get("asks") == 2 and dr["trigger"][1][-1] == "new_only=1" and "outrank the census" in dr["why"], dr)
+    ot = by["Other Trial"]
+    check("(S881) a trial of another site is not this host's trial",
+          ot.get("prep") is True and ot["trigger"][1][-1] == "trial=12", ot)
+    check("(S881) the steps rank as the night's preparation run, behind the rereads",
+          [bool(r.get("prep")) for r in M.todo(q) if r["trigger"]] == [False, False, True, True, True],
+          [(r["college"], r.get("prep")) for r in M.todo(q)])
+    check("(S881) only a public curriQunet or CurricUNET page is set aside; a sign-in, a refusal or another system stays",
+          M.sampled_host(cen[0]) == "ul.curriqunet.com"
+          and not any(M.sampled_host(dict(cen[0], **c)) for c in (
+              {"cor_access": "sign_in"}, {"cor_outline": "refused"}, {"cor_outline": "outline_with_slos"},
+              {"cor_url": "https://north.elumenapp.com/catalog"})) and M.sampled_host(None) is None)
+
 # S855 (handoff 855, item 4; hunt-courses-elumen-guest-colleges-new-only-reread-asks-whole-catalog-s854): the queue
 # counts a catalog-route reread by the reader's own rule, in place of the live gap. The failures this guards: a reread
 # ranked by a gap it does not ask for (Diablo Valley: gap 102, 39 to ask); a catalog reread offered to a college whose

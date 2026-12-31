@@ -498,8 +498,10 @@ one batched fetch (#3543), so the size check needs nothing more.
    **The order** is the helper's: the canonical credentials each college articulates (`kb/exhibits_adoption.json`),
    most first, skipping the colleges a load receipt names, the verdicts in `queue.json` until their recheck dates, and
    the hosts the census
-   (`kb/course_outline_census/`) found printing none: no outline system, a sign-in, a refusal, or a curriQunet outline
-   with no SLO heading (Chaffey's; Cerritos, Long Beach City and Mt. San Antonio's CourseLeaf entries print none).
+   (`kb/course_outline_census/`) found printing none: no outline system, a sign-in, a refusal, or, at a college with
+   nothing loaded, a curriQunet outline with no SLO heading (Cerritos, Long Beach City and Mt. San Antonio's CourseLeaf
+   entries print none). At a loaded college with courses left that one page closes nothing (S881): the queue offers an
+   index of the host, a trial of 12 pages, then the new-only reread.
    First five on 2026-11-01: Santa Ana 216 (index), Las Positas 177 (index), Columbia 113 (trial), Golden West 87
    (read), Lake Tahoe 85 (trial). The Coast district files every college under `cccd`, so a later college's load
    re-posts an earlier one's slices when their part counts differ; they come back `kept`, never twice.

@@ -387,10 +387,11 @@ function audit(x, where, bad, seen) {
       DATA.live.state !== "read" || (rows.length === held.length && held.length > 0 && JSON.stringify(rows) === JSON.stringify(held.map((c) => c.name).sort())
         && new RegExp(" " + (DATA.colleges.length - held.length) + " are not read yet\\.").test(txt(sv.d.querySelector("#cdd-slos-sum")))),
       [rows.length, held.length]);
-    const np = held.filter((c) => c.objectives_printed === false).map((c) => c.name).sort();
+    /* A college whose first read printed none and whose later read brought some has them (Columbia and four more, December 31). */
+    const np = held.filter((c) => c.objectives_printed === false && !((LV[String(c.id)] || {}).outcomes || {}).objective_courses).map((c) => c.name).sort();
     const npRows = Array.from(sv.d.querySelectorAll('#cdd-slos-table td[data-noobj]')).map((td) => td.closest("tr").getAttribute("data-slos-row")).sort();
     check("slos 1b: a college whose course outlines print no objectives says so in words, never a missing figure",
-      JSON.stringify(np) === JSON.stringify(npRows) && /print no objectives/.test(txt(sv.d.querySelector("#cdd-slos-sum"))) === (np.length > 0), [np, npRows]);
+      JSON.stringify(np) === JSON.stringify(npRows) && ((txt(sv.d.querySelector("#cdd-slos-sum")).match(/(\d+) prints? no objectives\./) || [])[1] || "0") === String(np.length), [np, npRows]);
     const cu = DATA.colleges.filter((c) => c.name === "Cuesta College")[0];
     if (cu && held.indexOf(cu) >= 0) {
       sv.d.querySelector('#cdd-slos-table button[data-slos-college="cuesta-college"]').click(); await settle();

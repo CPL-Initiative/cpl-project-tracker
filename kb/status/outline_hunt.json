@@ -8,16 +8,16 @@
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
-  "listed": 33,
-  "mids": 29,
-  "candidate_mids": 29,
+  "listed": 27,
+  "mids": 23,
+  "candidate_mids": 23,
   "skipped": {
    "not an M-ID": 563,
    "not CTE": 40416,
    "not credit": 1325,
    "shell title": 16,
    "few districts": 5975,
-   "already comparable": 1124
+   "already comparable": 1130
   }
  },
  "courses": [
@@ -87,22 +87,6 @@
   },
   {
    "rank": 5,
-   "college": "City College of San Francisco",
-   "college_read": true,
-   "code": "EMT 5005",
-   "course_title": "EMT Refresher",
-   "units": 0,
-   "mid": "EMST M1065",
-   "mid_title": "EMT Refresher",
-   "discipline": "Emergency Medical Technologies",
-   "districts": 6,
-   "members": 8,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 6,
    "college": "American River College",
    "college_read": true,
    "code": "FFS 1562",
@@ -118,7 +102,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 7,
+   "rank": 6,
    "college": "Cerro Coso Community College",
    "college_read": true,
    "code": "FFT C054",
@@ -134,7 +118,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 8,
+   "rank": 7,
    "college": "Foothill College",
    "college_read": true,
    "code": "C S 030A",
@@ -150,7 +134,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 9,
+   "rank": 8,
    "college": "Rio Hondo College",
    "college_read": true,
    "code": "RDIO 104",
@@ -166,23 +150,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 10,
-   "college": "Cañada College",
-   "college_read": true,
-   "code": "CBOT 472",
-   "course_title": "Beginning Word Processing",
-   "units": 1.5,
-   "mid": "BSOT M1079",
-   "mid_title": "Beginning Word Processing",
-   "discipline": "Office Technologies",
-   "districts": 5,
-   "members": 7,
-   "districts_with_text": 1,
-   "class_now": "Confirmed",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 11,
+   "rank": 9,
    "college": "Moorpark College",
    "college_read": true,
    "code": "CD M25",
@@ -198,7 +166,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 12,
+   "rank": 10,
    "college": "Compton College",
    "college_read": true,
    "code": "ACR 125",
@@ -214,7 +182,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 13,
+   "rank": 11,
    "college": "Lassen College",
    "college_read": true,
    "code": "AJ 65",
@@ -230,7 +198,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 14,
+   "rank": 12,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 159",
@@ -246,7 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 15,
+   "rank": 13,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 155S",
@@ -262,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
+   "rank": 14,
    "college": "Chabot College",
    "college_read": true,
    "code": "DHYG 40",
@@ -278,23 +246,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 17,
-   "college": "Cabrillo College",
-   "college_read": true,
-   "code": "FT 160",
-   "course_title": "Fire Management I",
-   "units": 2.5,
-   "mid": "FIRE M1009",
-   "mid_title": "Fire Management 1",
-   "discipline": "Fire Technology",
-   "districts": 5,
-   "members": 6,
-   "districts_with_text": 1,
-   "class_now": "Confirmed",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 18,
+   "rank": 15,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "FIRET 31",
@@ -310,7 +262,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 19,
+   "rank": 16,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FT 332",
@@ -326,7 +278,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 20,
+   "rank": 17,
    "college": "American River College",
    "college_read": true,
    "code": "FFS 1510",
@@ -342,7 +294,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 21,
+   "rank": 18,
    "college": "Compton College",
    "college_read": true,
    "code": "CIS 140",
@@ -358,55 +310,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 22,
-   "college": "Ohlone College",
-   "college_read": true,
-   "code": "BSM 910E",
-   "course_title": "Managing Organizational Change",
-   "units": 0,
-   "mid": "MGMT M1011",
-   "mid_title": "Managing Organizational Change",
-   "discipline": "Management",
-   "districts": 5,
-   "members": 5,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 23,
-   "college": "Clovis Community College",
-   "college_read": true,
-   "code": "ART 42B",
-   "course_title": "Intermediate 3D Animation",
-   "units": 3,
-   "mid": "MULT M1014",
-   "mid_title": "Intermediate 3D Animation",
-   "discipline": "Multimedia",
-   "districts": 5,
-   "members": 5,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 24,
-   "college": "Cypress College",
-   "college_read": true,
-   "code": "MAD 136 C",
-   "course_title": "Digital Imaging II",
-   "units": 3,
-   "mid": "MULT M1097",
-   "mid_title": "Digital Imaging 2",
-   "discipline": "Multimedia",
-   "districts": 5,
-   "members": 6,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 25,
+   "rank": 19,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 14",
@@ -422,7 +326,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 26,
+   "rank": 20,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 205",
@@ -438,7 +342,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 27,
+   "rank": 21,
    "college": "Hartnell College",
    "college_read": true,
    "code": "JFS 700",
@@ -454,7 +358,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 28,
+   "rank": 22,
    "college": "Cypress College",
    "college_read": true,
    "code": "AT 130 C",
@@ -470,7 +374,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 29,
+   "rank": 23,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 40",
@@ -486,7 +390,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 30,
+   "rank": 24,
    "college": "Chabot College",
    "college_read": true,
    "code": "ADMJ 9954",
@@ -502,7 +406,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 31,
+   "rank": 25,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 135",
@@ -518,7 +422,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 32,
+   "rank": 26,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1102",
@@ -534,7 +438,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 33,
+   "rank": 27,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "FIRE 9007",

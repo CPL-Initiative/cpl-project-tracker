@@ -92,6 +92,42 @@ async function resourceLinksChecks(page) {
   out.push({ name: "Escape shuts the list and hands focus back to Resource Links", ok: !s.open && s.onWord && s.expanded === "false", detail: JSON.stringify(s) });
   return out;
 }
+/* The blue masthead (library/public_band.css, cpl-band-mast), measured from its pixels, since its ground is a light no computed color shows. At five widths:
+   room over and under its words, no line where it meets the band under it, every word at 4.5 to 1 on what lies behind it, and a word at rest with no line, border or fill but the gold one
+   under the chosen theme. Then the line under the pointer and at keyboard focus, the skip link over the words, and the list that Resource Links opens. */
+async function mastheadChecks(page) {
+  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) }), WORDS = ".cpl-band-mast .cplh-in :is(a,button,.cplh-theme>span):not(.cplh-panel *)";
+  for (const width of [1440, 1024, 800, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 }); await page.mouse.move(width / 2, 890); await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await page.waitForTimeout(150);
+    const words = await page.evaluate((q) => Array.from(document.querySelectorAll(q)).filter((e) => e.getClientRects().length).map((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(), on = e.getAttribute("aria-pressed") === "true";
+      const line = c.textDecorationLine + (c.textDecorationLine === "none" ? "" : " " + c.textDecorationColor), gold = getComputedStyle(document.querySelector(".cpl-band-mast")).getPropertyValue("--band-gold").trim();
+      const probe = document.createElement("i"); probe.style.color = gold; document.body.appendChild(probe); const want = on ? "underline " + getComputedStyle(probe).color : "none"; probe.remove();
+      return { says: e.textContent.trim(), ink: c.color.match(/[\d.]+/g).slice(0, 3).map(Number), x: r.left, y: r.top, w: r.width, h: r.height, plain: line === want && parseFloat(c.borderTopWidth) === 0 && parseFloat(c.borderBottomWidth) === 0 && /^rgba\(0, 0, 0, 0\)$/.test(c.backgroundColor), act: /^(A|BUTTON)$/.test(e.tagName) }; }), WORDS);
+    const join = await page.evaluate(() => document.querySelector(".cpl-band-mast").getBoundingClientRect().bottom), reach = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".cpl-band-below")).borderTopWidth));
+    const room = { masthead: join, "the band behind it": reach, over: Math.min(...words.map((w) => w.y)), under: join - Math.max(...words.map((w) => w.y + w.h)) };
+    say(width + "px: the band reaches up by the masthead's whole height, and there is room over and under the words", Math.abs(join - reach) < 0.5 && room.over >= 8 && room.under >= 8, room);
+    const bare = await page.addStyleTag({ content: ".cpl-band-mast *,.cpl-band-below *{visibility:hidden!important}.cpl-band-mast .cplh-name::before{visibility:visible!important}" });
+    const shot = (await page.screenshot({ clip: { x: 0, y: 0, width, height: Math.ceil(join) + 30 } })).toString("base64"); await bare.evaluate((e) => e.remove());
+    const read = await page.evaluate(async ([png, all, at]) => {
+      const img = new Image(); img.src = "data:image/png;base64," + png; await img.decode(); const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d"); g.drawImage(img, 0, 0);
+      const W = img.width, d = g.getImageData(0, 0, W, img.height).data, lin = (v) => (v /= 255) <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4), lum = (r, gr, b) => 0.2126 * lin(r) + 0.7152 * lin(gr) + 0.0722 * lin(b);
+      const low = all.map((w) => { const ink = lum(...w.ink); let min = 99; for (let y = Math.floor(w.y); y < w.y + w.h; y++) for (let x = Math.floor(w.x); x < w.x + w.w; x++) { const i = (y * W + x) * 4, on = lum(d[i], d[i + 1], d[i + 2]); min = Math.min(min, (Math.max(ink, on) + 0.05) / (Math.min(ink, on) + 0.05)); } return { says: w.says, ratio: +min.toFixed(2) }; }).sort((a, b) => a.ratio - b.ratio)[0];
+      // How far a row stands from the rows two above and two below it, over the whole width: a line crosses all of it, the seal's drawing only a part.
+      const step = (y) => { let sum = 0; for (let x = 0; x < W; x++) { let far = 0; for (let k = 0; k < 3; k++) far = Math.max(far, Math.abs(d[(y * W + x) * 4 + k] - (d[((y - 2) * W + x) * 4 + k] + d[((y + 2) * W + x) * 4 + k]) / 2)); sum += far; } return sum / W; };
+      const y = Math.round(at), here = Math.max(...[-2, -1, 0, 1, 2].map((o) => step(y + o))), near = []; for (let o = 4; o < 25; o++) near.push(step(y - o), step(y + o)); return { low, here: +here.toFixed(2), near: +Math.max(...near).toFixed(2) };
+    }, [shot, words, join]);
+    say(width + "px: the masthead and the band under it are one blue, with no line between them", read.here <= read.near + 0.5, { join: read.here, "rows near it": read.near });
+    say(width + "px: every word in it stands at 4.5 to 1 on what lies behind it", words.length >= 5 && read.low.ratio >= 4.5, { words: words.length, lowest: read.low });
+    const odd = words.filter((w) => !w.plain || (w.act && w.h < 24)).map((w) => w.says); say(width + "px: a word at rest is a word alone, 24px tall, with gold under the chosen theme", odd.length === 0, odd);
+  }
+  const line = (q) => page.evaluate((q) => getComputedStyle(document.querySelector(q)).textDecorationLine, q), DARK = '.cpl-band-mast [data-cplh-theme]:not([aria-pressed="true"])';
+  await page.setViewportSize({ width: 1280, height: 900 }); await page.hover(DARK); const over = await line(DARK); await page.mouse.move(640, 890);
+  await page.evaluate(() => { document.activeElement.blur(); }); await page.focus(".cpl-band-mast .cplh-name"); await page.keyboard.press("Tab"); const ring = await page.evaluate(() => { const c = getComputedStyle(document.activeElement); return [document.activeElement.matches(".cpl-band-mast .cplh-end :is(a,button)"), c.textDecorationLine, c.outlineStyle !== "none" && parseFloat(c.outlineWidth) >= 2]; });
+  say("a word takes a line under the pointer, and a line and a ring at keyboard focus", over === "underline" && ring[0] && ring[1] === "underline" && ring[2], { pointer: over, focus: ring });
+  await page.focus('body a[href^="#"]'); const skip = await page.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(); return [0.1, 0.5, 0.9].map((k) => { const on = document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2); return on === e ? "itself" : on && on.textContent.trim().slice(0, 30); }); });
+  say("the skip link stands over the masthead's words when the keyboard reaches it", skip.every((x) => x === "itself"), skip);
+  return out.concat(await resourceLinksChecks(page));
+}
 // A page whose Ask Sierra is the bar's own chip (the funding page since 2026-10-26, Sam: "Add
 // the Ask Sierra chip in the lower right corner"): open her as the chip does.
 async function seedSierraFromChip(page, theme) {
@@ -3697,6 +3733,7 @@ module.exports = {
     file: "library/index.html",
     title: "CPL Library (public)",
     seed: seedPublicLibrary,
+    keyboard: mastheadChecks,
   },
   "public-library-dark": {
     file: "library/index.html",
@@ -3887,6 +3924,7 @@ module.exports = {
     query: "?college=Norco%20College",
     title: "Credential Catalog (public)",
     seed: (page) => page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 }),
+    keyboard: mastheadChecks,
   },
   "public-adopt-dark": {
     file: "library/adopt/index.html",
@@ -3897,6 +3935,20 @@ module.exports = {
       await page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 });
       await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
     },
+    keyboard: mastheadChecks,
+  },
+  // The Catalog as the team sees it: library/piece_header.js puts Back to Team Library first at the right, so the masthead's words take more lines. The phrase
+  // that says so is taken back out of the browser once the link stands.
+  "public-adopt-team": {
+    file: "library/adopt/index.html",
+    query: "?college=Norco%20College",
+    title: "Credential Catalog, the team's header (public)",
+    seed: async (page) => {
+      await page.evaluate(() => localStorage.setItem("cpl_team_pass", "seed")); await page.reload({ waitUntil: "load" });
+      await page.waitForSelector(".cpl-band-mast .cplh-back", { timeout: 20000 }); await page.evaluate(() => localStorage.removeItem("cpl_team_pass"));
+      await page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 });
+    },
+    keyboard: mastheadChecks,
   },
   // What is CPL? on the Catalog, in dark, where the window's ground comes from the page's own --surface. The header's list shuts
   // when the window takes the focus, so every way out lands on the word that opens the list.
@@ -3977,6 +4029,7 @@ module.exports = {
     query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
     title: "A request's evidence (public)",
     seed: (page) => page.waitForSelector("#ev-rows-h", { timeout: 20000 }),
+    keyboard: mastheadChecks,
   },
   // credit MAP holds at this college already: said first, with no letter, draft or decision after it. The Catalog's nightly file
   // decides which of the two forms this address shows, so the target asks for either.
@@ -5582,7 +5635,7 @@ module.exports = {
   /* S763: the Collect hunt rows, every source COBI cannot read (commons_hunts.js; Sam, 2026-12-02). */
   "commons-data-hunts": {
     file: "index.html",
-    title: "CPL Commons: the data dashboard, sources COBI cannot read",
+    title: "CPL Commons: the data dashboard, sources COBI cannot read yet",
     routes: [{ hash: "collect/hunts", name: "data-hunts" }],
     widths: [320, 390, 768, 1440],
     seed: (page) => seedCommonsDataView(page, "light", "hunts"),

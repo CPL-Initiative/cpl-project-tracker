@@ -1082,7 +1082,7 @@
         (HU.moved ? "; " + fmt(HU.moved) + " whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (" + HU.movedBy + ")" : ""),
       /* The counts alone, one to a line, for AI Assist: the prompt and the view name every reason. */
       metricLines: [plural(HU.rows, "source", "sources"), fmt(HU.due) + " due for a recheck"].concat(HU.moved ? [plural(HU.moved, "recheck", "rechecks") + " passed with no outcome recorded"] : []),
-      counted: "kb/status/collect_hunts.json (kb/_collect_hunts.py): one row per source COBI cannot read, each with its reason, the date found and a recheck date; the rows name " + plural(HU.frees, "course", "courses") + " in all, and a course two sources hold is named twice",
+      counted: "kb/status/collect_hunts.json (kb/_collect_hunts.py): one row per source COBI cannot read yet, each with its reason, the date found and a recheck date; the rows name " + plural(HU.frees, "course", "courses") + " in all, and a course two sources hold is named twice",
       first: HU.first ? HU.first.college + ": " + HU.first.reason + "." : "The first row on the view.",
       rule: "Per source: paste a URL, name a contact, say it needs a sign-in, or say there is no source.",
       holds: "A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI." });
@@ -2489,9 +2489,9 @@
     return [at ? p(["Opened at one row, marked below: " + (at.college || "Statewide") + ", " + String(at.kind || "a hunt").replace(/_/g, " ")
         + (at.found_on ? ", found " + longDay(at.found_on) : "") + ". ", a("#commons/bar/sources", "Show every row")], "cmf-hunt-at-line") : null,
       barHead("sources", fmt(H.rows.length), [" sources COBI cannot read yet"]),
-      HU ? p(["Reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck. ", el("a", { href: toBar("#collect/hunts"), "aria-label": "See full list of sources COBI cannot read", text: "See full list" })]) : null,
+      HU ? p(["Reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck. ", el("a", { href: toBar("#collect/hunts"), "aria-label": "See full list of sources COBI cannot read yet", text: "See full list" })]) : null,
       pick ? p([fmt(rows.length) + " at " + pick.name + "."]) : null,
-      rows.length ? barTable("Sources COBI cannot read yet", [["College", "20%"], ["Reason", "40%"], ["Owner", "24%"], ["Recheck", "16%"]],
+      rows.length ? barTable(JOB_NAMES["#collect/hunts"], [["College", "20%"], ["Reason", "40%"], ["Owner", "24%"], ["Recheck", "16%"]],
         rows.map(function (r) {
           var here = r === at;
           return el("tr", { id: huntRowId(r.key), "data-hunt": r.key || null, "aria-current": here ? "true" : null, cls: here ? "cmf-hunt-at" : null }, [

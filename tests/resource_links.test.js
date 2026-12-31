@@ -66,7 +66,7 @@ const wait = () => new Promise((r) => setTimeout(r, 40));
 
   // ── (f) the way out: the focus comes back to a word the reader can see ──
   // The public header itself, from a page that has it: its list shuts as soon as the focus leaves it for the window.
-  const CAT = fs.readFileSync("library/adopt/index.html", "utf8"), top = CAT.slice(CAT.indexOf('<header class="cplh"'), CAT.indexOf("<!-- cpl-public-header:end -->"));
+  const CAT = fs.readFileSync("library/adopt/index.html", "utf8"), top = CAT.slice(CAT.indexOf('<header class="cplh'), CAT.indexOf("<!-- cpl-public-header:end -->"));
   let v = page(top.replace(/<script>[\s\S]*<\/script>/, "")); v.eval(top.match(/<script>([\s\S]*)<\/script>/)[1]); await wait();
   const word = v.document.querySelector("[data-cplh-links]"), shelf = v.document.getElementById(word.getAttribute("aria-controls")), ask = shelf.querySelector('[data-cpllk="cpl"]');
   let heard = 0; v.document.addEventListener("keydown", () => { heard++; });

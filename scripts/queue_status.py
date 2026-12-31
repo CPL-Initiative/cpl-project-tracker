@@ -290,7 +290,7 @@ select (select count(*) from act) active, (select count(*) from c) complete,
 # the college (S761, superseding d-course-key-normalized-s648: Solano's ACCT 1 and its outline's ACCT 001 are
 # one course; where two distinct codes in one source fold to one key, both keep the raw key). The Commons data
 # dashboard (kb/_commons_data_live.py) and the SLO scheduler's gap read the same key. An empty key is no course.
-# An outline row flagged misfiled (tenant_college_differs, control_number_conflict; kb/loaded_outranks_notes.py)
+# An outline row flagged misfiled (control_number_conflict; kb/loaded_outranks_notes.py)
 # never counts as an SLO.
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import course_key as CK  # noqa: E402  (the one course key, S761)

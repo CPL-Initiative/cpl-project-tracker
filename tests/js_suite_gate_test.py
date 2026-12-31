@@ -183,6 +183,8 @@ check("the lints run only in full mode", lints is not None and "if: needs.gate.o
 check("a `fast` job runs only in fast mode", fast is not None and "if: needs.gate.outputs.mode == 'fast'" in fast)
 check("the fast job picks its tests with scripts/ci_fast_select.py and runs the data checks",
       fast is not None and "scripts/ci_fast_select.py" in fast and "scripts/check_generated.sh" in fast)
+check("the fast job runs the selected Python tests through scripts/ci_fast_py.py",
+      fast is not None and "scripts/ci_fast_py.py" in fast)
 check("the gate names a mode and carries a main-only merge through scripts/pr_change_same.py",
       "mode: ${{ steps.gate.outputs.mode }}" in yaml_only and "scripts/pr_change_same.py" in yaml_only)
 check("the fan-in reads the mode and the fast job's result, and a full run still needs the lints",

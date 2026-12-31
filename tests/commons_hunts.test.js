@@ -24,6 +24,10 @@ check("(1) the committed file holds hunt rows", rows.length > 0, rows.length);
 check("(1) every row has a source, a reason, a recheck date or none with no found date, what it frees and its quick actions",
   rows.every((r) => r.source && r.reason && (r.recheck_on || !r.found_on) && r.frees && typeof r.frees.n === "number"
     && Array.isArray(r.actions) && r.actions.length > 0));
+// A seed row that leans on a derived row of the same college and kind goes bare the day that row leaves (Madera, 2026-12-31).
+const SEEDS = JSON.parse(fs.readFileSync("kb/reference/area_hunt_seeds.json", "utf8")).rows;
+check("(1) every seed row brings its own quick action", SEEDS.length > 0 && SEEDS.every((r) => Array.isArray(r.actions) && r.actions.length > 0),
+  SEEDS.filter((r) => !(r.actions || []).length).map((r) => r.id || r.key));
 check("(1) a derived row offers the four quick actions (a seed row brings its own)",
   rows.filter((r) => !r.area).every((r) => JSON.stringify(r.actions) === JSON.stringify(["Paste a URL", "Name a contact", "Needs a sign-in", "No source"])));
 check("(1) every row names its owner and carries up to three examples",
@@ -102,7 +106,7 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
   check("(2) a future recheck date is not due", trs[2].getAttribute("data-due") === "no" && txt(trs[2]).includes("2999-01-08"), txt(trs[2]));
   check("(2) every header cell is scoped and the table sits in a labeled region",
     Array.from(a.sec.querySelectorAll("th")).every((th) => th.getAttribute("scope")) && a.sec.querySelector('[role="region"][aria-label]'));
-  check("(2) the lede counts the rows, what they free and the due rows", /3 sources COBI cannot read; reading them frees 30 courses, and 4 credentials\. 2 rows are due/.test(txt(a.sec)), txt(a.sec).slice(0, 160));
+  check("(2) the lede counts the rows, what they free and the due rows", /3 sources COBI cannot read yet; reading them frees 30 courses, and 4 credentials\. 2 rows are due/.test(txt(a.sec)), txt(a.sec).slice(0, 160));
   check("(2) the due count names its sources by kind (COBIx, 2026-12-02: \"86 due for a recheck\" named none)",
     /2 rows are due for a recheck \(1 outlines to find by hand; 1 no machine route to its course outlines\)/.test(txt(a.sec)), txt(a.sec).slice(0, 260));
   const moved = await draw({ totals: { rows: 1, frees: 9 }, rows: [{ key: "outline_source|M", kind: "outline_source", college: "M College", source: "Course outlines",
@@ -119,6 +123,16 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
   check("(3) commons_data.js loads commons_hunts.js", data.includes('["commons_hunts.js", "CPL_COLLECT_HUNTS"]'));
   check("(3) the front page reads the hunt file and names the job",
     front.includes('hunts: "kb/status/collect_hunts.json"') && front.includes('"#collect/hunts": "Sources COBI cannot read yet"') && /key: "hunts", pillar: "Collect"/.test(front));
+
+  // COBIx on #6015: the links said "yet" and the view they open did not. One name, wherever a page prints it.
+  const hunts = fs.readFileSync("commons_hunts.js", "utf8");
+  const name = (hunts.match(/var TITLE = "([^"]+)";/) || [])[1];
+  const goal = (JSON.stringify(JSON.parse(fs.readFileSync("kb/reference/commons_card_goals.json", "utf8"))).match(/\{"job":"hunts","name":"([^"]+)"/) || [])[1];
+  check("(3) ⭐ the view, its links and its job carry one name",
+    !!name && name === goal && front.includes('"#collect/hunts": "' + name + '"') && data.includes('href: "#collect/hunts", text: "' + name + '"'), [name, goal]);
+  const said = [["commons_front.js", front], ["commons_data.js", data], ["commons_hunts.js", hunts]]
+    .flatMap(([f, s]) => (s.replace(/\/\*[\s\S]*?\*\//g, "").match(/"[^"\n]*COBI cannot read(?! yet)[^"\n]*"/g) || []).map((t) => f + ": " + t.slice(0, 90)));
+  check("(3) ⭐ no page text drops the name's last word, the spoken names included", said.length === 0, said);
 
   let built = "";
   try { built = execFileSync("python3", ["kb/_collect_hunts.py", "--check"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }

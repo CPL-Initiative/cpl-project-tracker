@@ -137,13 +137,16 @@ block("(2c)", function () {
 });
 
 // ── (2d) The public header (Sam, 2026-10-21) ───────────────────────────
+// Its logo went on 2026-12-31, on Sam's words for the Credential Catalog: "I prefer the blue masthead background we are using for cobi front page rather
+// than the white masthead with the CPL Initiative logo...just looks simpler and less distracting". The name stands there in words and opens the same page.
+// tests/public_band.test.js (6) holds the masthead on every page that has it.
 block("(2d)", function () {
-  check("(2d) the CPL Initiative logo opens the Chancellor's Office CPL page",
-    /class="cplh-logo" href="https:\/\/www\.cccco\.edu\/about-us\/chancellors-office\/divisions\/educational-services-and-support\/credit-for-prior-learning\/"/.test(PAGE));
+  check("(2d) the name in words opens the Chancellor's Office CPL page, where the logo did",
+    /<a class="cplh-name" href="https:\/\/www\.cccco\.edu\/about-us\/chancellors-office\/divisions\/educational-services-and-support\/credit-for-prior-learning\/" target="_blank" rel="noopener">Credit for Prior Learning Initiative<\/a>/.test(PAGE));
   ["fact-sheet/", "https://map.rccd.edu/\"", "map.rccd.edu/cpllandingpages/", "insights/dashboard", "creditforbeingyou.org"].forEach(function (u) {
     check("(2d) the header links " + u, PAGE.indexOf(u.replace(/\\/g, "")) >= 0);
   });
-  check("(2d) both logos carry alt text, one per theme", (PAGE.match(/<img class="cplh-(light|dark)" src="[^"]+" alt="[^"]{20,}"/g) || []).length === 2);
+  check("(2d) no logo stands in the header, in either theme", !/<img|cplh-logo|cplh-(light|dark)\b/.test((PAGE.match(/<!-- cpl-public-header:start[\s\S]*?<!-- cpl-public-header:end -->/) || ["<img"])[0]));
   check("(2d) a light and a dark control, sharing COBI's cpl_theme", /data-cplh-theme="light"/.test(PAGE) && /data-cplh-theme="dark"/.test(PAGE) && /var KEY = "cpl_theme"/.test(PAGE));
   // The links behind one Links word, each with a line in gray saying what it is (Sam, 2026-10-26:
   // "so new-to-CPL users will not be immediately lost in our acronyms"). Driven on the header alone.
@@ -164,7 +167,7 @@ block("(2d)", function () {
   // Every public page with the header leads its links with the CPL Initiative overview (Sam, 2026-11-05).
   const lacking = fs.readdirSync("library").map(function (d) { return path.join("library", d, "index.html"); })
     .concat(["library/index.html"]).filter(function (f) { return fs.existsSync(f); })
-    .filter(function (f) { const h = fs.readFileSync(f, "utf8"); return /class="cplh"/.test(h) && !/library\/cpl-initiative-overview\/" [^>]*aria-describedby="cplh-d-about">The CPL Initiative</.test(h); });
+    .filter(function (f) { const h = fs.readFileSync(f, "utf8"); return /class="cplh[ "]/.test(h) && !/library\/cpl-initiative-overview\/" [^>]*aria-describedby="cplh-d-about">The CPL Initiative</.test(h); });
   check("(2d) every public page's header links the CPL Initiative overview", lacking.length === 0, lacking.join(", "));
   const bad = links.filter(function (a) {
     const el = d.getElementById(a.getAttribute("aria-describedby") || "");
