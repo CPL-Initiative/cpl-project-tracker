@@ -166,7 +166,9 @@ with tempfile.TemporaryDirectory() as tmp:
                  old_index(100, {"WELD 10": (501, [71, 72]), "WELD 11": (502, [71])}, [CLOSED, OPEN]))
     shut = write(kb, "course_outline_index_shut/index_100.json", old_index(100, {"WELD 10": (501, [71]), "WELD 11": (502, [71])}, [CLOSED]))
     bare = write(kb, "course_outline_index_bare/index_100.json", old_index(100, {"WELD 10": (501, [71]), "WELD 11": (502, [71])}, []))
+    # The read's own folder is the fixture's, so a reader that passes the stop leaves nothing in the repository.
     keep, READ.index_mod.HERE = READ.index_mod.HERE, kb
+    out, READ.OUT_DIR = READ.OUT_DIR, os.path.join(kb, "course_outcomes")
     try:
         named = READ.index_mod.record_codes(["north"])
         asked = READ.wanted_courses(PUB.open_index(path), ["north"])
@@ -182,7 +184,7 @@ with tempfile.TemporaryDirectory() as tmp:
             except ImportError as e:
                 stops[name] = "reached the browser: %s" % e
     finally:
-        READ.index_mod.HERE = keep
+        READ.index_mod.HERE, READ.OUT_DIR = keep, out
 check("3 the fixture's records name both courses", sorted(named["north"]) == ["WELD 10", "WELD 11"], named)
 check("3 the read asks for the public report's address alone", [(c["code"], c["report"]) for c in asked] == [("WELD 10", address(501, 72))], asked)
 check("3 the course with no public report is named in not_read with the reason",
