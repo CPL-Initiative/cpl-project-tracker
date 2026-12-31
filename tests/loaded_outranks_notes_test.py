@@ -187,6 +187,22 @@ check("⭐ Riverside City's AHS 1 and MAT 1A are credited with the rows under AR
       "crosswalk could not match, is not, and Reedley's ANTHRO 2 is credited at Reedley alone",
       RC({"AHS1", "MAT1A", "FITC30"}, {"ARTHC1100", "MATHC2210"}, names=(RCC,)) == {"AHS1", "MAT1A"}
       and RC({"ANTHRO2"}, {"ANTH2"}, names=(REE,)) == {"ANTHRO2"} and RC({"ANTHRO2"}, {"ANTH2"}, names=(NCO,)) == set())
+# Coastline's own course pages are the third file (S881): a lecture and its laboratory joined into one course.
+COA = "Coastline Community College"
+check("⭐ Coastline's CHEM C180 and CHEM C180L are both credited with the rows under CHEM C180C, its ART C101 with those under "
+      "ARTH C1200, and ART C100, whose page prints no old code, with none",
+      RC({"CHEMC180", "CHEMC180L", "CHEMC185", "ARTC100", "ARTC101"}, {"CHEMC180C", "ARTHC1100", "ARTHC1200"}, names=(COA,))
+      == {"CHEMC180", "CHEMC180L", "ARTC101"} and RC({"CHEMC180"}, {"CHEMC180C"}, names=(DVC,)) == set())
+check("⭐ every row of that file names the page it was read on", all(
+    r["source_url"].startswith("https://catalog.cccd.edu/coastline/courses/") and "prints Formerly" in r["source_note"]
+    and r["old_code"] in r["source_note"] for r in json.load(open(CK.RENAMED_COASTLINE))["rows"]))
+# The same pairs the other way round, for the load: the codes a new code is also listed by, as the file prints them.
+LA = CK.listed_as()
+check("⭐ listed_as: CHEM C180C is listed as CHEM C180 and CHEM C180L at Coastline, ECON C2002 as ECO 7 at Moreno Valley, and "
+      "every pair stands in both directions",
+      LA[COA]["CHEMC180C"] == ["CHEM C180", "CHEM C180L"] and "ECO 7" in LA["Moreno Valley College"]["ECONC2002"]
+      and {(c, CK.fold(CK.raw_key(o)), n) for c, by in LA.items() for n, os_ in by.items() for o in os_}
+      == {(c, CK.fold(o), CK.fold(n)) for c, by in RP.items() for o, ns in by.items() for n in ns}, LA.get(COA))
 with tempfile.TemporaryDirectory() as _d:
     _one = os.path.join(_d, "pairs.json")
     def _pairs_of(doc):

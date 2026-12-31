@@ -38,6 +38,10 @@ One outline for a family of courses (Chaffey's GEOG 16ABC) also loads under each
 flagged family_outline (family_rows, S881). A course with an outline of its own keeps that one. The receipt's
 family_outlines says how many rows this gave, which ones were held, and which courses stand under another title.
 
+A renamed course (Moreno Valley's ECO 7 is ECON C2002) keeps its old code on the state's list of an Active program, so
+its outline also loads under that code, flagged renamed_course (renamed_rows, S881). The pairs are the files
+kb/course_key.py names (RENAMED_FILES), each backed by a public page. A course with an outline of its own keeps that one.
+
 Before it posts, the load reads the table for the read runs it carries and holds a re-parsed block: one whose
 college, course, kind, page and read run are live under another text that this load no longer files (S866n,
 2026-12-23). The receipt names each one with the live ids (reparsed_held_rows); replacing the old text is a guarded
@@ -75,7 +79,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, SHORT, TOPIC, other_course_marks,  # noqa: E402
                                        settle_lists, slos_from_list_marks)
 from _outcome_read_order import _NEVER, _when, read_ranks  # noqa: E402
-from course_key import family_members, family_names, fold, raw_key  # noqa: E402
+from course_key import family_members, family_names, fold, listed_as, raw_key  # noqa: E402
 from loaded_outranks_notes import STAND_IN_FLAGS, counts_toward_loaded  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -548,14 +552,53 @@ def family_rows(rows: list[dict]) -> tuple[list[dict], list[dict]]:
     return out, other
 
 
+# A renamed course (S881, 2026-12-31). The state's list of an Active program names the course by the code it had before a
+# catalog year renamed it, and the outline prints the new one: Moreno Valley's ECO 7 is ECON C2002, Diablo Valley's BIOSC
+# 116 is BIOL 116. Its text loaded under the new code alone, so a reader who opens ECO 7 found none, and the course counted
+# as lacking both kinds. The outline loads under its own code as before, and also under each old code a file pairs it
+# with (listed_as in kb/course_key.py). 90: a public page of the college or its district shows the rename.
+RENAMED_COURSE = "renamed_course"
+RENAMED_CONFIDENCE = 90
+SECOND_CODE_FLAGS = {FAMILY_OUTLINE, RENAMED_COURSE}      # a row filed under a code its outline does not print alone
+
+
+def renamed_rows(rows: list[dict]) -> list[dict]:
+    """A row under each old code of every renamed course whose outline is in `rows`. Asked where family_rows is. A course
+    with a row of its own in the same read gets none, and neither does any course from a misfiled outline."""
+    own = {_posted_key(r["college"], r["course_code"], r["kind"]) for r in rows if counts_toward_loaded(r.get("flags"))}
+    pairs, out = listed_as(), []
+    about_the_code = _state_file()[0].SCORING_FLAGS | {NOT_IN_RECORDS}       # said of the new code, not of the old one
+    for r in rows:
+        if not counts_toward_loaded(r.get("flags")):
+            continue
+        for old in (pairs.get(r["college"]) or {}).get(fold(raw_key(r["course_code"]) or ""), ()):
+            key = _posted_key(r["college"], old, r["kind"])
+            if key not in own:
+                own.add(key)
+                out.append(dict(r, course_code=old, confidence=RENAMED_CONFIDENCE, flags=[
+                    f for f in r.get("flags") or [] if f not in about_the_code] + [RENAMED_COURSE]))
+    return out
+
+
+def renamed_lines(rows: list[dict]) -> list[str]:
+    """What the log says of the renamed courses among the rows."""
+    mine = [r for r in rows if RENAMED_COURSE in (r.get("flags") or [])]
+    if not mine:
+        return []
+    return ["renamed courses: %d row(s) for %d course(s) the state still lists by an earlier code (flag %s, confidence %d): %s"
+            % (len(mine), len({(r["college"], r["course_code"]) for r in mine}), RENAMED_COURSE, RENAMED_CONFIDENCE,
+               ", ".join(sorted({"%s %s" % (r["college"], r["course_code"]) for r in mine})))]
+
+
 def family_split(rows: list[dict], live: dict[tuple, list[dict]]) -> tuple[list[dict], list[dict]]:
-    """(the rows to post, the family rows held): a course the table holds an outline of its own for keeps that one. A
-    live family row is not one, so a family's newer read takes the place of its older one like any other read's."""
+    """(the rows to post, the rows held of a family's or a renamed course's second code): a course the table holds an
+    outline of its own for keeps that one. A live row under a second code is not one, so an outline's newer read takes
+    the place of its older one like any other read's."""
     own = {_posted_key(*k) for k, there in live.items() if any(
-        counts_toward_loaded(x.get("flags")) and FAMILY_OUTLINE not in (x.get("flags") or []) for x in there)}
+        counts_toward_loaded(x.get("flags")) and not SECOND_CODE_FLAGS & set(x.get("flags") or []) for x in there)}
     post, held = [], []
     for r in rows:
-        keeps = FAMILY_OUTLINE in (r.get("flags") or []) and _posted_key(r["college"], r["course_code"], r["kind"]) in own
+        keeps = SECOND_CODE_FLAGS & set(r.get("flags") or []) and _posted_key(r["college"], r["course_code"], r["kind"]) in own
         (held if keeps else post).append(r)
     return post, held
 
@@ -1537,12 +1580,13 @@ def receipt_of(host: str, run: str, paths: list[str], rows: list[dict], skipped:
                sent: list[dict] | None = None, reparsed: list[dict] | None = None,
                older_held: list[dict] | None = None, beside: list[dict] | None = None,
                unposted: list[dict] | None = None, left: list[dict] | None = None,
-               under: list[dict] | None = None, family: dict | None = None) -> dict:
+               under: list[dict] | None = None, family: dict | None = None, renamed: dict | None = None) -> dict:
     """sent: the rows in batches actually posted (a batch that raised is counted: it may have committed).
     Default every row. reparsed: the blocks reparsed_split held, each named with the live ids it would have stood
     beside. unposted: the held-back rows for a course the table holds no row of that kind for (never_posted). left:
     the rows a kind=missing load skipped (missing_only). under: the statewide substitutes its rows take the place of.
-    family: the rows family outlines gave the courses they are for, the ones held, and the courses under another title."""
+    family: the rows family outlines gave the courses they are for, the ones held, and the courses under another title.
+    renamed: the rows renamed courses gave the codes the state still lists, and the ones held."""
     sent = rows if sent is None else sent
     ids = [k["id"] for res in results for k in res.get("inserted_keys") or []]
     return {
@@ -1554,6 +1598,7 @@ def receipt_of(host: str, run: str, paths: list[str], rows: list[dict], skipped:
         "left_rows": left_rows(left or []),
         "statewide_gives_way": len(under or []), "statewide_gives_way_rows": under or [],
         "family_outlines": family or {"posted": 0, "held": [], "other_title": []},
+        "renamed_courses": renamed or {"posted": 0, "held": []},
         "reparsed_held": len(reparsed or []), "reparsed_held_rows": reparsed or [],
         # other_read_split: a block of an older read not posted on top of a newer read's row, and each block posted
         # beside another read's row (it becomes the course's current block).
@@ -1606,7 +1651,7 @@ def main(argv=None) -> int:
     rows, held_back = only_kind(every, a.kind)
     with_marks(rows)
     family, other_title = family_rows(rows)
-    rows = rows + family
+    rows = rows + family + renamed_rows(rows)
     held_rows = [r for r in every if a.kind in ONE_KIND and r["kind"] != a.kind]
     if a.kind != "all" and not rows:
         # A kind= line left in .load must never turn a later ordinary load into a silent no-op.
@@ -1625,7 +1670,7 @@ def main(argv=None) -> int:
           % (ROWS_IN["rows"], len(rows), sum(len(r["outcomes"]) for r in rows), len(skipped),
              "".join("; %s %d" % (f, n) for f, n in sorted(flag_counts(rows).items()))))
     print(confidence_line(rows))
-    for line in family_lines(rows, other_title):
+    for line in family_lines(rows, other_title) + renamed_lines(rows):
         print(line)
     if COPIED["rows"]:
         print("SLO rows copied from the outline's objectives (%s): %d"
@@ -1665,10 +1710,11 @@ def main(argv=None) -> int:
         print(line)
     try:
         live = live_courses(rows + held_rows, key)
-        rows, family_held = family_split(rows, live)
-        for r in family_held:
-            print("  family outline held, the course has an outline of its own: %s %s (%s)"
-                  % (r["college"], r["course_code"], r["kind"]))
+        rows, second_held = family_split(rows, live)
+        for r in second_held:
+            print("  %s held, the course has an outline of its own: %s %s (%s)"
+                  % ("renamed course" if RENAMED_COURSE in r["flags"] else "family outline", r["college"],
+                     r["course_code"], r["kind"]))
         left = []
         if a.kind == "missing":
             rows, left = missing_only(rows, a.host, own_keys(live))
@@ -1707,11 +1753,12 @@ def main(argv=None) -> int:
         except Exception as exc:  # the receipt still files what loaded before it
             error = "batch %d: %s" % (i // BATCH + 1, (str(exc).splitlines() or [type(exc).__name__])[0][:300])
             break
+    second = {f: {"posted": sum(1 for r in sent if f in (r.get("flags") or [])),
+                  "held": [{k: r[k] for k in ("college", "course_code", "kind", "source_url")} for r in second_held if f in r["flags"]]}
+              for f in SECOND_CODE_FLAGS}
     receipt = receipt_of(a.host, a.run, paths, rows, skipped, results, error, a.kind, held_back, sent, reparsed,
-                         older_held, beside, unposted, left, under, {
-                             "posted": sum(1 for r in sent if FAMILY_OUTLINE in (r.get("flags") or [])),
-                             "held": [{k: r[k] for k in ("college", "course_code", "kind", "source_url")} for r in family_held],
-                             "other_title": other_title})
+                         older_held, beside, unposted, left, under, dict(second[FAMILY_OUTLINE], other_title=other_title),
+                         second[RENAMED_COURSE])
     os.makedirs(RECEIPTS, exist_ok=True)
     path = os.path.join(RECEIPTS, "course_outcomes_%s_%s.json" % (a.host, a.run))
     with open(path, "w") as f:

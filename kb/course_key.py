@@ -36,16 +36,21 @@ A RENAMED COURSE (S878n, 2026-12-25; hunt-courses-active-programs-name-renumbere
 a course (Diablo Valley's 2026-2027 catalog moved BIOSC 116 to BIOL 116 and ECON 220 to ECON C2002) while the state's
 course list for an Active program still names the old code. The outline, and its SLOs, are on file under the new
 code, so the old code counted as lacking them (live read 2026-12-25T09:42Z: 20 at Diablo Valley). The pairs come from
-two files, and none is typed here or comes from a title match:
+three files, and none is typed here or comes from a title match:
   - kb/reference/elumen_renamed_course_pages.json, each read from the college's own course page ("Formerly BIOSC-116");
   - kb/reference/renamed_course_codes_rccd_reedley.json, whose matched rows each name the district's or the college's
-    public page that shows the rename (Riverside City, Moreno Valley, Norco and Reedley, 99 rows; AHS 1 is ARTH C1100).
+    public page that shows the rename (Riverside City, Moreno Valley, Norco and Reedley, 99 rows; AHS 1 is ARTH C1100);
+  - kb/reference/renamed_course_codes_coastline.json, in the same form, from Coastline's course pages (CHEM C180 and its
+    laboratory CHEM C180L are CHEM C180C).
 renamed_credits() credits an Active-program course when:
   - a file lists it as an old code at that college (the rule is the college's, never statewide);
   - it holds no row of that kind under its own code;
   - a row of that kind is on file under the new code the file pairs it with.
 It credits; it moves nothing: the Active course list keeps both codes, so the count of Active courses is unchanged,
 and a college's count of courses with SLOs on file (off the Active list) is unchanged too. RENAMED_SQL mirrors it.
+A credit leaves the course's own page empty, for a page finds the text by the code it prints. So a load also files the
+new code's outline under each old code (listed_as() below, renamed_rows in kb/_course_outcomes_load.py, S881), and a
+course that holds its own row needs no credit.
 
 A FAMILY OUTLINE (S881, 2026-12-31). A college can write one outline for a family of courses and print their letters
 together: Chaffey's GEOG 16ABC, Field Geography: Mountains, is the outline of GEOG 16A, GEOG 16B and GEOG 16C, which its
@@ -201,7 +206,8 @@ crk as materialized (select c.college, coalesce(a.rest, c.code_key) code_key fro
 _REFERENCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reference")
 RENAMED_PAGES = os.path.join(_REFERENCE, "elumen_renamed_course_pages.json")
 RENAMED_CROSSWALK = os.path.join(_REFERENCE, "renamed_course_codes_rccd_reedley.json")
-RENAMED_FILES = (RENAMED_PAGES, RENAMED_CROSSWALK)
+RENAMED_COASTLINE = os.path.join(_REFERENCE, "renamed_course_codes_coastline.json")
+RENAMED_FILES = (RENAMED_PAGES, RENAMED_CROSSWALK, RENAMED_COASTLINE)
 
 
 def _variants(code) -> tuple:
@@ -224,11 +230,10 @@ def _crosswalk_pairs(doc: dict):
             yield r.get("college"), r.get("old_code"), r.get("new_code")
 
 
-def renamed_pairs(path: str = "") -> dict:
-    """{college name: {old key: {new keys}}} from the files of renamed courses, each code under its raw and folded key.
-    path reads one file alone. A row with no college or no new code gives no pair. Each file must parse and have a
-    form this module knows: a broken file fails here, it never reads as no pairs."""
-    out: dict[str, dict[str, set]] = {}
+def _renamed_rows(path: str = ""):
+    """(college, old code, new code), as printed, from every file of renamed courses, or from path alone. A row with no
+    college or no new code gives none. Each file must parse and have a form this module knows: a broken file fails
+    here, it never reads as no pairs."""
     for one in (path,) if path else RENAMED_FILES:
         with open(one, encoding="utf-8") as f:
             doc = json.load(f)
@@ -236,10 +241,32 @@ def renamed_pairs(path: str = "") -> dict:
         if form is None:
             raise ValueError("%s holds neither course pages nor a crosswalk" % one)
         for name, old, new in form(doc):
-            name, news = (name or "").strip(), _variants(new)
-            for o in _variants(old) if name and news else ():
-                if o not in news:
-                    out.setdefault(name, {}).setdefault(o, set()).update(news)
+            if (name or "").strip() and _variants(old) and _variants(new):
+                yield name.strip(), old, new
+
+
+def renamed_pairs(path: str = "") -> dict:
+    """{college name: {old key: {new keys}}} from the files of renamed courses, each code under its raw and folded key.
+    path reads one file alone."""
+    out: dict[str, dict[str, set]] = {}
+    for name, old, new in _renamed_rows(path):
+        news = _variants(new)
+        for o in _variants(old):
+            if o not in news:
+                out.setdefault(name, {}).setdefault(o, set()).update(news)
+    return out
+
+
+def listed_as(path: str = "") -> dict:
+    """{college name: {new code's folded key: [the old codes a file pairs with it, as printed]}}: renamed_pairs() the other
+    way round, for the load. One outline can stand for two old codes: Coastline's CHEM C180C, General Chemistry A, is
+    the lecture CHEM C180 and its laboratory CHEM C180L."""
+    out: dict[str, dict[str, list]] = {}
+    for name, old, new in _renamed_rows(path):
+        if fold(raw_key(old)) != fold(raw_key(new)):
+            codes = out.setdefault(name, {}).setdefault(fold(raw_key(new)), [])
+            if fold(raw_key(old)) not in {fold(raw_key(c)) for c in codes}:
+                codes.append(old.strip())
     return out
 
 

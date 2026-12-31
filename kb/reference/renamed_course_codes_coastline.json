@@ -1,0 +1,65 @@
+{
+ "_what": "Courses of Coastline Community College that its 2026-2027 catalog prints under a new code, each from the course's own page, which prints the old code after Formerly (pages opened 2026-12-31 in the reviewing bot's sweep of the sources list). The state's list of an Active program still names the old code. The form is that of renamed_course_codes_rccd_reedley.json, and kb/course_key.py reads both (RENAMED_FILES): the counts credit the old code with the rows on file under the new one, and a load files the new code's outline under the old code. ART C100 is not here: ARTH C1100 is close to it in title, and its page prints no Formerly line. Built for outline_read_fault|Coastline Community College.",
+ "rows": [
+  {
+   "college": "Coastline Community College",
+   "old_code": "CHEM C180",
+   "old_title": "General Chemistry A",
+   "course_control_number": "CCC000098240",
+   "new_code": "CHEM C180C",
+   "new_title": "General Chemistry A",
+   "source_url": "https://catalog.cccd.edu/coastline/courses/chem-c180c/",
+   "source_note": "The page prints Formerly CHEM C180 and CHEM C180L. The college joined the lecture and its laboratory into one course; its program pages print CHEM C180C, 5 units, where the state's list has the two (program records 33112 and 45622).",
+   "unmatched_reason": null,
+   "status": "matched"
+  },
+  {
+   "college": "Coastline Community College",
+   "old_code": "CHEM C180L",
+   "old_title": "General Chemistry A Lab",
+   "course_control_number": "CCC000132415",
+   "new_code": "CHEM C180C",
+   "new_title": "General Chemistry A",
+   "source_url": "https://catalog.cccd.edu/coastline/courses/chem-c180c/",
+   "source_note": "The page prints Formerly CHEM C180 and CHEM C180L. The college joined the lecture and its laboratory into one course; its program pages print CHEM C180C, 5 units, where the state's list has the two (program records 33112 and 45622).",
+   "unmatched_reason": null,
+   "status": "matched"
+  },
+  {
+   "college": "Coastline Community College",
+   "old_code": "CHEM C185",
+   "old_title": "General Chemistry B",
+   "course_control_number": "CCC000313837",
+   "new_code": "CHEM C185C",
+   "new_title": "General Chemistry B",
+   "source_url": "https://catalog.cccd.edu/coastline/courses/chem-c185c/",
+   "source_note": "The page prints Formerly CHEM C185 and CHEM C185L. The college joined the lecture and its laboratory into one course; its program pages print CHEM C185C, 5 units, where the state's list has the two (program records 17983 and 18055).",
+   "unmatched_reason": null,
+   "status": "matched"
+  },
+  {
+   "college": "Coastline Community College",
+   "old_code": "CHEM C185L",
+   "old_title": "General Chemistry B Lab",
+   "course_control_number": "CCC000019321",
+   "new_code": "CHEM C185C",
+   "new_title": "General Chemistry B",
+   "source_url": "https://catalog.cccd.edu/coastline/courses/chem-c185c/",
+   "source_note": "The page prints Formerly CHEM C185 and CHEM C185L. The college joined the lecture and its laboratory into one course; its program pages print CHEM C185C, 5 units, where the state's list has the two (program records 17983 and 18055).",
+   "unmatched_reason": null,
+   "status": "matched"
+  },
+  {
+   "college": "Coastline Community College",
+   "old_code": "ART C101",
+   "old_title": "Survey of Art: Renaissance to Contemporary",
+   "course_control_number": "CCC000165242",
+   "new_code": "ARTH C1200",
+   "new_title": null,
+   "source_url": "https://catalog.cccd.edu/coastline/courses/arth-c1200/",
+   "source_note": "The page prints Formerly ART C101. No outline of ARTH C1200 is on file yet: two reads asked the catalog's older address, which answered 404.",
+   "unmatched_reason": null,
+   "status": "matched"
+  }
+ ]
+}
