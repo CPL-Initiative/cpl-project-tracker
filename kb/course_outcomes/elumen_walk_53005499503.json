@@ -1,14 +1,14 @@
 {
  "run": "53005499503",
- "at": "2026-12-31T18:16:47Z",
+ "at": "2026-12-31T18:45:58Z",
  "tenants": [
   {
-   "tenant": "mjc",
+   "tenant": "ltcc",
    "signed_in": true,
-   "departments": 131,
-   "listed": 1311,
+   "departments": 62,
+   "listed": 940,
    "deactivated": 0,
-   "read": 1311,
+   "read": 940,
    "unread": 0,
    "stopped": null
   }
