@@ -364,8 +364,8 @@
      The CPL coordinator's address comes from the college contacts, read the first time the letter opens. */
   function coordinator(college) {
     return json(REST + "/map_college_contacts_pub?select=college,cpl_coordinator_email", { headers: { apikey: ANON, Authorization: "Bearer " + ANON } }).then(function (rows) {
-      var hit = rows.filter(function (r) { return same(r.college, college); })[0], mail = String((hit && hit.cpl_coordinator_email) || "").trim();
-      return { email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? mail : "" };
+      var hit = rows.filter(function (r) { return same(r.college, college); })[0];
+      return { email: (hit && hit.cpl_coordinator_email) || "" };   // the cell as it stands: the letter reads every address in it
     }, function () { return null; });
   }
   function letter(m, url, go, room) {
