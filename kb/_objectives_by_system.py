@@ -25,7 +25,8 @@ OBJECTIVES_BY_SYSTEM = {
 
 # A report whose template prints no Course Objectives section, though other reports of its system do. Keyed by the
 # report's host and reportId (report_key) and read by the SLO reader, which files no objectives from such a report: a
-# line inside another field that reads "Course Objectives" is that field's content, never the section (S689).
+# line inside another field that reads "Course Objectives" is that field's content, never the section (S689). This table is
+# part of every host's parser fingerprint, so a new entry stales every recall gate (S788n).
 REPORTS_WITHOUT_OBJECTIVES = {
     "frc.curriqunet.com/485": "Feather River's All Fields report prints five sections (Cover, Grading Method, Course "
                               "Content/Topics, Student Learning Outcomes, Methods of Evaluation) on 12 of 12 pages of "
@@ -36,18 +37,12 @@ REPORTS_WITHOUT_OBJECTIVES = {
                               "(S690).",
 }
 
-# The same record for a report added after the base parser's fingerprint was pinned by other hosts' recall counts
-# (S788n). The table above is part of every host's parser fingerprint, so a new entry there stales every recall gate;
-# an entry here joins its own host's fingerprint alone (kb/_course_outcomes_read.py parser_fingerprint), by the rule
-# that keeps Peralta's section parts in Peralta's fingerprint (d-lan-parse-parts-in-lan-fingerprint-only-s703).
-REPORTS_WITHOUT_OBJECTIVES_BY_HOST = {
-    "sjcc.curriqunet.com/352": "San Jose City College's Course Outline of Record prints Student Learning Outcomes, "
-                               "then Course Lecture Content and Course Lab Content, and no objectives heading, on 5 "
-                               "of 5 pages of trials 48524033829 and 48525417151 (no page's text holds the word "
-                               "objective). The full read 48526216401 filed a Course Objectives heading on 77 of "
-                               "603 pages, with up to 181 lines under it; where that heading sits on the page is "
-                               "not known (a full read files no page text), so those lines are not loaded "
-                               "(hunt-courses-sjcc-objectives-heading-on-77-pages).",
+# A report that prints its objectives on some outlines only, so an outline with outcomes and no objectives is no failed
+# read (S881).
+OBJECTIVES_ON_SOME_OUTLINES = {
+    "sjcc.curriqunet.com/352": "San Jose City College's Course Outline of Record prints Course Objectives on 75 of the "
+                               "603 outlines of read 48526216401, between Student Learning Outcomes and Course Lecture "
+                               "Content, and on none of the five outlines of trials 48524033829 and 48525417151.",
 }
 
 
@@ -65,7 +60,14 @@ OWN_OBJECTIVES_HEADING = {
     "victorvalley.curriqunet.com/270": "Instructional Objectives",             # 841, and 5 (ENGL C1001)
     "riohondo.curriqunet.com/358": "Course Objectives",                        # 875, and 1 (THTR 231)
     "delta.curricunet.com/248": "Course Objectives",                           # 971, and 2 (ECE 32B, AJ 30)
+    "sjcc.curriqunet.com/352": "Course Objectives",                            # 75, and 2 (AIRC 141, MACH 153A)
 }
+
+# The heading a report prints right after its objectives, where the lines of the next section were read as objectives
+# too (S881). San Jose City's outline prints them between Student Learning Outcomes and Course Lecture Content, and read
+# 48526216401 filed the content after them (BUS 068: 10 objectives, then 29 more lines). A list ends at that heading.
+# One that never reaches it was not read whole: ARTH C1200's holds one word.
+OBJECTIVES_END_HEADING = {"sjcc.curriqunet.com/352": "Course Lecture Content:"}
 
 
 def report_key(url):
@@ -78,12 +80,20 @@ def report_key(url):
 
 
 def prints_objectives(url) -> bool:
-    """False for a report REPORTS_WITHOUT_OBJECTIVES or REPORTS_WITHOUT_OBJECTIVES_BY_HOST names; True otherwise, and
-    the system's own record decides."""
-    key = report_key(url)
-    return key not in REPORTS_WITHOUT_OBJECTIVES and key not in REPORTS_WITHOUT_OBJECTIVES_BY_HOST
+    """False for a report REPORTS_WITHOUT_OBJECTIVES names; True otherwise, and the system's own record decides."""
+    return report_key(url) not in REPORTS_WITHOUT_OBJECTIVES
+
+
+def prints_on_each(url) -> bool:
+    """False too for a report that prints its objectives on some outlines only (OBJECTIVES_ON_SOME_OUTLINES)."""
+    return prints_objectives(url) and report_key(url) not in OBJECTIVES_ON_SOME_OUTLINES
 
 
 def own_heading(url):
     """The words this report prints over its objectives (OWN_OBJECTIVES_HEADING), or None where none are recorded."""
     return OWN_OBJECTIVES_HEADING.get(report_key(url))
+
+
+def end_heading(url):
+    """The heading this report prints right after its objectives (OBJECTIVES_END_HEADING), or None."""
+    return OBJECTIVES_END_HEADING.get(report_key(url))

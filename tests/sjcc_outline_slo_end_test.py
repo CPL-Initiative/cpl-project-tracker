@@ -7,11 +7,12 @@ outcomes, because the base parser's stop list does not name "Course Lecture Cont
 PHOTO 009: 171 filed, 4 printed). The pages are the five that trial filed (kb/course_outcomes/trial_48524033829/), and
 each count below was read off the page by eye, one outcome per printed line. Also guards: the cut is San Jose City's
 alone (a row from another host keeps a "Course Lecture Content:" line), and it moves no other host's parser
-fingerprint, so no other self-recall gate goes stale.
+fingerprint, so no other self-recall gate goes stale. Its objectives end at the same heading (S881).
 No network. Run from the repo root: python3 tests/sjcc_outline_slo_end_test.py
 """
 import gzip
 import importlib.util
+import json
 import os
 import sys
 
@@ -71,12 +72,34 @@ check("the cut joins San Jose City's fingerprint alone: every other host keeps t
       R.parser_fingerprint("https://sjcc.curriqunet.com/") != base_fp
       and all(R.parser_fingerprint(h) == base_fp for h in ("https://butte.curriqunet.com/", "https://reedley.curriqunet.com/",
                                                            "https://sdccd.curriqunet.com/", None)))
-check("report 352 is recorded as printing no objectives, in the host's own record: the shared record, which every "
+# Its objectives (S881). 75 of the 603 outlines of read 48526216401 print them, between the SLOs and the content, and the
+# read filed the content after them. Each count was read off the filed list: the objectives, then the content's heading.
+FILED = os.path.join(ROOT, "kb", "course_outcomes", "sjcc", "read_48526216401_p1of1.json")
+filed = {r["code"]: r for r in json.load(open(FILED, encoding="utf-8"))["rows"] if r.get("objectives")}
+end = R._OBJ_RECORD.OBJECTIVES_END_HEADING["sjcc.curriqunet.com/352"]
+settled = {code: R.settle_lists(r) for code, r in filed.items()}
+check("report 352 prints objectives: 77 outlines hold a list, 75 under its own heading; the shared record, which every "
       "host's fingerprint holds, is as it was",
-      not R.prints_objectives(REPORT) and R.prints_objectives(REPORT.replace("sjcc.", "butte."))
-      and "sjcc.curriqunet.com/352" in R._OBJ_RECORD.REPORTS_WITHOUT_OBJECTIVES_BY_HOST
-      and sorted(R._OBJ_RECORD.REPORTS_WITHOUT_OBJECTIVES) == ["ccsf.curricunet.com/28", "frc.curriqunet.com/485"])
-check("no trial page's text holds the word objective, so the record matches the pages",
+      R.prints_objectives(REPORT) and not R._OBJ_RECORD.prints_on_each(REPORT) and len(filed) == 77
+      and sorted(R._OBJ_RECORD.REPORTS_WITHOUT_OBJECTIVES) == ["ccsf.curricunet.com/28", "frc.curriqunet.com/485"]
+      and sum(r["objectives_heading"] == R._OBJ_RECORD.OWN_OBJECTIVES_HEADING["sjcc.curriqunet.com/352"] for r in filed.values()) == 75)
+kept = {code: r["objectives"] for code, r in settled.items() if r["objectives"]}
+check("74 lists end where Course Lecture Content begins, and none keeps a line of it",
+      len(kept) == 74 and all(filed[c]["objectives"].index(end) >= len(x) and end not in x for c, x in kept.items()), len(kept))
+business = kept.get("BUS 068") or []
+check("BUS 068 keeps its 10 objectives as printed, and its record keeps the 29 lines that left",
+      len(business) == 10 and business[0] == "Describe the characteristics of entrepreneurship."
+      and business[-1] == "Present a business plan to an audience."
+      and settled["BUS 068"]["objectives_fingerprint"] == R.fingerprint(business)
+      and settled["BUS 068"]["page_words"]["objective"]["section"] == filed["BUS 068"]["objectives"][10:]
+      and len(filed["BUS 068"]["objectives"]) == 39, business)
+check("three lists leave whole: two topics of the content, and one word of ARTH C1200's",
+      {c: list(r["page_words"]["objective"]) for c, r in settled.items() if not r["objectives"]}
+      == {"AIRC 141": ["content_topic"], "MACH 153A": ["content_topic"], "ARTH C1200": ["cut_short"]})
+check("a list ended once stays as it is, and another report's list keeps such a line",
+      all(R.settle_lists(r) == r for r in settled.values())
+      and end in R.settle_lists({**filed["BUS 068"], "report": REPORT.replace("352", "353")})["objectives"])
+check("no trial page's text holds the word objective: most of its outlines print none",
       not [c for c in EYE if "objective" in open(os.path.join(TRIAL, c.replace(" ", "_") + ".txt"),
                                                  encoding="utf-8").read().lower()])
 src = open(os.path.join(ROOT, "kb", "_course_outcomes_read.py"), encoding="utf-8").read()

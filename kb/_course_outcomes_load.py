@@ -72,7 +72,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, TOPIC, other_course_marks,  # noqa: E402
+from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, SHORT, TOPIC, other_course_marks,  # noqa: E402
                                        settle_lists, slos_from_list_marks)
 from _outcome_read_order import _when, read_ranks  # noqa: E402
 from course_key import family_members, family_names, fold, raw_key  # noqa: E402
@@ -924,7 +924,8 @@ def held_only(block: dict, kind: str) -> str | None:
     words = (block.get("page_words") or {}).get(kind) or {}
     held = (("its heading", (block.get("heading_rule") or {}).get(kind) or []),
             ("a topic of the course content", words.get(TOPIC) or []),
-            ("the page's own words", [x for why, lines in words.items() if why != TOPIC for x in lines]))
+            ("lines that stop before the outline's next section", words.get(SHORT) or []),
+            ("the page's own words", [x for why, lines in words.items() if why not in (TOPIC, SHORT) for x in lines]))
 
     def shown(lines, most=4, wide=80):
         first = ", ".join(x if len(x) <= wide else x[:wide].rstrip() + " ..." for x in lines[:most])
