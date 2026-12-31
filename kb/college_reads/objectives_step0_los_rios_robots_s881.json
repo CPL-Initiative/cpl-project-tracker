@@ -1,0 +1,23 @@
+{
+ "_readme": "S881, 2026-12-31, step 0 of docs/plans/objectives_slos_push_plan.md (course objectives and SLOs, the next Collect push). The four Los Rios colleges publish their course outlines on one district host, cor.losrios.edu, which robots.txt was recorded as closing on 2026-12-08. This read asks that host for its robots.txt once and for nothing else (\"robots\": true), and prints its lines, so the plan and the district's letter quote the rule as it stands today. No page of the host is loaded, whatever the file says.",
+ "college": "American River College",
+ "questions": {
+  "robots": "Which rules cor.losrios.edu/robots.txt prints today, and whether they close the outline pages to every automated reader or to some."
+ },
+ "keywords": [
+  "Disallow",
+  "Allow",
+  "User-agent"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://cor.losrios.edu/robots.txt",
+   "answers": [
+    "robots"
+   ],
+   "why": "the district's outline host, for American River, Cosumnes River, Folsom Lake and Sacramento City: 4,249 courses on Active programs",
+   "robots": true
+  }
+ ]
+}
