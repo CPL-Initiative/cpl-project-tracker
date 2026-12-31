@@ -6,11 +6,11 @@ The 46 local subjects behind the stray M-ID codes whose common subject scores un
 |---|---|---|---|---|---|---|
 | 76 | Mt. San Antonio College | AIRT | Air Traffic Control | 1 | Enroute Radar Laboratory | AVIA Aviation |
 | 72 | Santa Monica College | IXD | Interaction Design | 1 | Product Design | ARTS Art |
-| 70 | Cosumnes River College | ENGWR | English - Writing | 1 | Introduction to Technical and Professional Writing | ENGL English |
-| 64 | Palomar College | GCIP | Graphic Communications - Imaging and Publishing | 1 | PAGE LAYOUT AND DESIGN I | ARTS Art |
+| 71 | Cosumnes River College | ENGWR | English - Writing | 1 | Introduction to Technical and Professional Writing | ENGL English |
+| 63 | Palomar College | GCIP | Graphic Communications - Imaging and Publishing | 1 | PAGE LAYOUT AND DESIGN I | ARTS Art |
 | 62 | Santa Ana College | INFO | Information Studies | 4 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
 | 62 | Santiago Canyon College | INFO | Information Studies | 5 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
-| 61 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
+| 60 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
 | 59 | San Joaquin Delta College | DMEDIA | Digital Media | 1 | Fundamentals of Audio Production | FTVE Film and Media Studies |
 | 57 | Sierra College | SKDV | Skill Development | 1 | Information Literacy and Research Skills | LSKL Learning Assistance or Learning Skills |
 | 54 | Contra Costa College | LIBST | Library Studies | 1 | Finding Information on Line and in Print | LIBR Library Science |
@@ -28,7 +28,7 @@ The 46 local subjects behind the stray M-ID codes whose common subject scores un
 | 42 | Chabot College | LIBS | Library Studies | 1 | Library Research and Information Literacy Skills via Popular Culture | LIBR Library Science |
 | 37 | Monterey Peninsula College | ARTV | Art - Video | 1 | Introduction to Film/Video | FTVE Film and Media Studies |
 | 31 | Las Positas College | NAVI | Noncredit Aviation | 2 | FAA Remote Pilot Certificate Exam Preparation; Orientation to Drones and Unoccupied Aerial | AVIA Aviation |
-| 29 | Orange Coast College | ARLN | Airline and Travel Careers | 2 | Airline Service Excellence; Operations, Terminology & Safety | CULN Culinary Arts/Food Technology |
+| 30 | Orange Coast College | ARLN | Airline and Travel Careers | 2 | Airline Service Excellence; Operations, Terminology & Safety | CULN Culinary Arts/Food Technology |
 | 20 | Grossmont College | TELE | (none) | 1 | FILM ADAPTATIONS OF LITERATURE | ENGL English |
 | 18 | Bakersfield College | OFFT | Office Technology | 1 | Product Design | VOCE Vocational |
 | 17 | College of the Sequoias | CINA | Cinema Arts | 2 | Film Appreciation-American; Film Appreciation-International | FTVE Film and Media Studies |
