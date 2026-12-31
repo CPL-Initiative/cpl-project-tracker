@@ -368,6 +368,11 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The extracted text begins on page 352 mid-section: the program heading, description and learning outcomes 1-3 are on the previous page and not in the text.": "The extracted text begins on page 352 mid-section: the program heading and description are on the previous page and not in the text.",
+   "Only outcomes 4-7 are recorded;": "",
+   "reviewer should check page 351 for outcomes 1-3 and any careers named in the program description.": "reviewer should check page 351 for any careers named in the program description."
+  }
  }
 }

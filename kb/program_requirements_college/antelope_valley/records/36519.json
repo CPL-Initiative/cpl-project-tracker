@@ -354,6 +354,10 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The outcomes text is cut off: a second outcome begins 'Design and perform tests/experiments, analyze and interpret data, and prepare tec' and was not recorded because it is truncated;": "",
+   "further outcomes may follow.": ""
+  }
  }
 }

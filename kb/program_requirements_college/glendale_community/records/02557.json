@@ -299,6 +299,12 @@
   ],
   "not_printed": [
    "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; and research and explain the historical influences of dominant communication technologies on society, culture and human behavior."
-  ]
+  ],
+  "notes_answered": {
+   "The outcomes are printed as one sentence joining two clauses with ';": "",
+   "and'.": "",
+   "They are recorded as a single entry so the sentence is not split.": "",
+   "PDF ligature artifacts ('diﬀ erentiate', 'inﬂ uences') are normalized to 'differentiate' and 'influences'.": ""
+  }
  }
 }

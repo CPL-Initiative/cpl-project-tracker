@@ -334,6 +334,10 @@
   ],
   "not_printed": [
    "schedule appointments, perform medical office duties, handle financial matters including medical insurance collection, manage electronic health records and other ancillary medical records, and to complete the insurance and reimbursement process."
-  ]
+  ],
+  "notes_answered": {
+   "Outcome text was normalized for PDF extraction artifacts (ligature splits such as 'oﬃ ce', 'ﬁ nancial matt ers', and line-break hyphen 'insur-ance').": "",
+   "The following sentence about the required internship was treated as description, not an outcome.": ""
+  }
  }
 }

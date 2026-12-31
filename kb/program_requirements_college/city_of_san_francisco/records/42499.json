@@ -267,6 +267,10 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "the section heading, program description and learning outcome 1 are on the previous page and not in the text.": "the section heading and program description are on the previous page and not in the text.",
+   "Only outcomes 2 and 3 were recorded;": ""
+  }
  }
 }

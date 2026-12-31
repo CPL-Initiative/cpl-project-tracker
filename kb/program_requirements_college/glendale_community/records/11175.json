@@ -324,6 +324,11 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The program learning outcomes are printed as a single sentence with four semicolon-separated clauses;": "",
+   "recorded as one entry exactly as printed (after the lead-in 'Upon completion of this program, student will be able to').": "",
+   "Reviewer may prefer four separate outcomes.": ""
+  }
  }
 }

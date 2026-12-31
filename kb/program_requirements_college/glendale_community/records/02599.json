@@ -364,6 +364,11 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The outcomes are printed as one paragraph for the Child Development program as a whole (shared by all degree/certificate options), with items separated by semicolons;": "",
+   "recorded one entry per semicolon-separated item with the lead-in 'Upon completion of this program, students will' and the connecting 'and' before the last item removed.": "",
+   "Reviewer may prefer a single entry.": ""
+  }
  }
 }

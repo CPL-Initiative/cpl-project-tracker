@@ -1496,14 +1496,15 @@ def partial_block(slug: str, x: dict) -> dict:
                                                        "keep": "flag_only"}[x["verdict"]]}
     if x["verdict"] == "keep":
         return {**out, "why": x["why"]}
-    r = x["printed"]
+    r, answered = x["printed"], partial_pairs()[slug][x["cn"]].get("notes_answered")
     return {**out, "rule": x["rule"], **({"why": x["why"]} if x["why"] else {}),
             "source": {"address": r["address"], "heading": r["heading"], "printed_title": r["title"], "printed_award": r["award"],
                        "printed_control_number": r["control_number"], **({"printed_sets": r["sets"]} if r.get("sets") else {}),
                        "filed_in": "kb/program_outcomes_printed/%s.json" % x["file"], "key": r["key"],
                        "read_date": printed(x["file"]).get("read_date")},
             "before": {"outcomes": x["was"]}, "after": x["after"],
-            "not_printed": [b["text"] for b in x["beside"] if b["is"] == "not_printed"]}
+            "not_printed": [b["text"] for b in x["beside"] if b["is"] == "not_printed"],
+            **({"notes_answered": answered} if answered else {})}
 
 
 def partial_built(slug: str) -> tuple[list[dict], list[dict], dict[str, dict]]:

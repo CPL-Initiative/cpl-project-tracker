@@ -292,6 +292,9 @@
   ],
   "not_printed": [
    "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedure"
-  ]
+  ],
+  "notes_answered": {
+   "The second program outcome ends without a period ('color matching procedure') and may be truncated in the source text.": ""
+  }
  }
 }

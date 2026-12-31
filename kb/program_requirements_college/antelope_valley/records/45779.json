@@ -231,6 +231,9 @@
   ],
   "not_printed": [
    "Students will be able to demonstrate competency in Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW)b"
-  ]
+  ],
+  "notes_answered": {
+   "The single program outcome ends in a stray 'b' ('(SMAW)b'), copied as printed.": ""
+  }
  }
 }

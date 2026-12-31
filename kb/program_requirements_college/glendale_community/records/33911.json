@@ -335,6 +335,11 @@
   ],
   "not_printed": [
    "Upon completion of this program students gain competencies in the application of biomedical knowledge and legal, ethical, and medical standards, the communication and analysis of statistical data and in planning and implementation of clinical informational and data systems."
-  ]
+  ],
+  "notes_answered": {
+   "Only the first sentence after 'Program Learning Outcomes:' was recorded as an outcome;": "",
+   "the following sentences ('Coders ensure...', 'They facilitate...', 'Students will be able to prepare for national AAPC ...": "",
+   "exam...') read as description but may be intended as outcomes.": ""
+  }
  }
 }

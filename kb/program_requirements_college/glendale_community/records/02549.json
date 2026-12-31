@@ -358,6 +358,11 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The program learning outcomes are printed as a single sentence with three semicolon-separated clauses;": "",
+   "recorded as one entry to avoid splitting.": "",
+   "The PDF text shows a ligature artifact ('ﬁ nance'), rendered here as 'finance'.": ""
+  }
  }
 }

@@ -370,6 +370,13 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The outcomes paragraph is printed once for the Child Development program as a whole (all options);": "",
+   "the Infant/Toddler award shares it.": "",
+   "It is printed as a single run-on sentence with semicolon-separated clauses and is recorded as one entry;": "",
+   "the lead-in 'Upon completion of this program, students will' was dropped.": "",
+   "Line-break hyphenation and ligature artifacts (e.g., 'inﬂ uences', 'beneﬁ ts') were normalized.": ""
+  }
  }
 }

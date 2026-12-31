@@ -316,6 +316,10 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The outcome is printed as one sentence joining two abilities with 'and'.": "",
+   "It is recorded as one entry, without the lead-in 'Upon completion of this program, the student will'.": ""
+  }
  }
 }

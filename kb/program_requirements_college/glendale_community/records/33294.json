@@ -450,6 +450,14 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The program learning outcomes are printed as one sentence with three semicolon-separated clauses (identify...;": "",
+   "apply...;": "",
+   "and gain...);": "",
+   "recorded as a single entry to avoid splitting the printed text.": "",
+   "The lead-in 'Upon completion of this program, students will be able to' was omitted.": "",
+   "A reviewer may wish to split it into three outcomes.": ""
+  }
  }
 }

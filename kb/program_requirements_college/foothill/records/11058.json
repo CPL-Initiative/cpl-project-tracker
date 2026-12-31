@@ -610,6 +610,11 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The catalog text begins mid-outcome ('m troubleshooting.');": "",
+   "the first outcome(s) are cut off and were not recorded.": "",
+   "Only the two complete outcomes are recorded;": ""
+  }
  }
 }

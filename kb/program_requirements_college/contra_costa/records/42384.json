@@ -242,6 +242,11 @@
    "Demonstrate Project Management practices, tools, and concepts.",
    "Demonstrate the ability to use easily available software to manage a project, create presentations, and documents.",
    "Learn the aspects of Project Management, including scheduling, presentation, charting, and planning."
-  ]
+  ],
+  "notes_answered": {
+   "Outcomes are printed inline in the program description after 'Students completing this program will be able to:';": "",
+   "the first outcome ends with a comma in the text (dropped as a separator).": "",
+   "A reviewer may want to check the split.": ""
+  }
  }
 }

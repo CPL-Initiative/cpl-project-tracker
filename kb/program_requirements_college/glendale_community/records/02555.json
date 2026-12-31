@@ -395,6 +395,11 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The two program learning outcomes are printed as one sentence joined by ';": "",
+   "and'.": "",
+   "They are recorded as one entry to avoid splitting the printed text.": ""
+  }
  }
 }

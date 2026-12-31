@@ -439,6 +439,10 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "Program Outcomes list is cut off: outcome 3 is truncated after 'De' and is not recorded;": "",
+   "further outcomes may be missing.": ""
+  }
  }
 }

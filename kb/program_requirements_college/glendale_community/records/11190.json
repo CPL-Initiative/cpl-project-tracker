@@ -378,6 +378,10 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "Program learning outcomes are printed once for the Child Development program as a whole (shared by all options) as a single semicolon-separated paragraph after the lead-in 'Upon completion of this program, students will';": "",
+   "they were split at semicolons, the final list conjunction 'and' was dropped, and line-break hyphenation and ligatures were rejoined.": ""
+  }
  }
 }

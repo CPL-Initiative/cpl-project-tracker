@@ -400,6 +400,10 @@
   ],
   "not_printed": [
    "analyze simple business or technical problems relevant to programming, and prepare solutions to them; implement a program in either C/C++ or Java, using objects; and demonstrate an understanding of the operations and processes of a computer relevant to programming."
-  ]
+  ],
+  "notes_answered": {
+   "The program learning outcome is printed as a single sentence with a lead-in ('Upon completion of this program, the student will').": "",
+   "It is recorded as one entry without the lead-in.": ""
+  }
  }
 }

@@ -403,6 +403,9 @@
   ],
   "not_printed": [
    "the student will analyze simple business or technical problems relevant to programming, and prepare solutions to them; implement a program in either C/C++ or Java, using objects; and demonstrate an understanding of the operations and processes of a computer relevant to programming."
-  ]
+  ],
+  "notes_answered": {
+   "The catalog prints the program learning outcomes as one sentence with semicolons, so it is recorded as one entry without splitting.": ""
+  }
  }
 }

@@ -320,6 +320,10 @@
   ],
   "not_printed": [
    "the student will write a computer program using either C/C++, Java, or Visual Basic; and demonstrate the ability to independently create, save, modify and print a document using a word processing program and appropriate assistive technology."
-  ]
+  ],
+  "notes_answered": {
+   "The outcome is printed as a single sentence and is recorded whole.": "",
+   "The lead-in 'Upon completion of this program,' is omitted.": ""
+  }
  }
 }

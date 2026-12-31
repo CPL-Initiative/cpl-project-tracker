@@ -1,102 +1,186 @@
 {
- "_readme": "Program records that hold some of the learning outcomes their program prints, each read beside the printed set, 2026-12-31; read by kb/_program_outcomes_add.py --partial. verdict: complete (the printed set takes the place of the shorter list), split (one entry holds several printed outcomes word for word and comes apart into them), keep (the record's list stands), differs (the printed set is another program's or award's, and the record's list stands). why: the reason for keep and differs. takes and leaves: the named sets of the public view that are the program's own, and those that are not. live_only: a live row with no committed record, and what it held when it was read.",
+ "_readme": "Program records that hold some of the learning outcomes their program prints, each read beside the printed set, 2026-12-31; read by kb/_program_outcomes_add.py --partial. verdict: complete (the printed set takes the place of the shorter list), split (one entry holds several printed outcomes word for word and comes apart into them), keep (the record's list stands), differs (the printed set is another program's or award's, and the record's list stands). why: the reason for keep and differs. takes and leaves: the named sets of the public view that are the program's own, and those that are not. live_only: a live row with no committed record, and what it held when it was read. note: what the record held instead. notes_answered: the clauses of the reader's notes that the completed list answers, word for word, each with what stays of it on the page (empty: nothing).",
  "read_date": "2026-12-31",
  "pairs": {
   "antelope_valley": {
    "02139": {
     "title": "General Business",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program outcome 4 is cut off in the source text ('...legal and social envi');": "",
+     "recorded as printed, not completed.": "",
+     "The outcomes list may continue beyond the truncation.": ""
+    }
    },
    "02147": {
     "title": "Mechanical Engineering",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Catalog text ends with a stray 'T', suggesting the page may be cut off after the outcomes.": ""
+    }
    },
    "02150": {
     "title": "Air Conditioning & Refrigeration Specialist",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes section ('Air Conditioning Specialist AS') is cut off: outcome 2 begins 'Analyze loa' and the text ends there.": "",
+     "Only the complete first outcome was recorded;": "",
+     "remaining outcomes should be checked against the source.": ""
+    }
    },
    "02152": {
     "title": "Automotive Collision Repair Specialist",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program Outcomes text is cut off mid-word in both outcomes ('personal protective equipmen', 'automobile body c');": "",
+     "recorded as printed without completing them.": "",
+     "Further outcomes may exist beyond the truncation.": ""
+    }
    },
    "02182": {
     "title": "Administration of Justice",
     "award": "A.A. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program outcomes list contains a single outcome under 'Program Outcomes Administration of Justice AA'.": ""
+    }
    },
    "10234": {
     "title": "Refrigeration Specialist",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes list is cut off mid-way through item 4 ('Analyze prints a');": "",
+     "only the three complete outcomes are recorded.": "",
+     "Further outcomes may exist beyond the cut.": ""
+    }
    },
    "10235": {
     "title": "Air Conditioning Specialist",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes section is cut off mid-sentence in outcome 2;": "",
+     "it is recorded exactly as printed and not completed.": "",
+     "Any further outcomes are missing from the text.": ""
+    }
    },
    "10237": {
     "title": "Automotive Refinishing Specialist",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program outcomes appear truncated in the source (outcome 1 ends 'equipmen', outcome 3 ends 'paint coating');": "",
+     "copied as printed.": ""
+    }
    },
    "10238": {
     "title": "Automotive Collision Repair and Refinishing Specialist",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program Outcomes list is cut off mid-sentence in outcome 2 ('...configurations common');": "",
+     "recorded as printed and further outcomes may be missing.": ""
+    }
    },
    "16508": {
     "title": "Wildland Fire Technology",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The third program outcome is cut off mid-sentence in the source text ('...apparatus, and personal');": "",
+     "recorded as printed without completion.": "",
+     "Further outcomes may be missing.": ""
+    }
    },
    "16569": {
     "title": "Wildland Fire Technology",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Third program outcome is printed without a closing period;": "",
+     "copied as printed.": ""
+    }
    },
    "16876": {
     "title": "Respiratory Care/Therapy",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Outcomes are taken from 'Program Goals and Objectives' (objectives 1a-1c).": "",
+     "Line breaks inside them are read as spaces.": ""
+    }
    },
    "17571": {
     "title": "Firefighter I Academy",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The second program outcome is cut off mid-word ('operat') in the source text;": "",
+     "recorded as printed without completing it.": "",
+     "The outcomes list may continue beyond the cut.": ""
+    }
    },
    "19463": {
     "title": "Deaf Studies: American Sign Language",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes section is cut off mid-word ('...the role of diversity in th');": "",
+     "the single outcome is recorded exactly as printed, truncated.": "",
+     "Additional outcomes may follow in the full page — reviewer should check the source.": ""
+    }
    },
    "20148": {
     "title": "General Business",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program Outcomes list is cut off: outcome 4 ends mid-sentence ('Demonstrate an understanding of the legal and social') and was not recorded;": "",
+     "any further outcomes are missing from the text.": ""
+    }
    },
    "20165": {
     "title": "Air Conditioning Specialist",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Outcomes taken from the 'Program Outcomes' section (Air Conditioning Spec Cert).": ""
+    }
    },
    "20168": {
     "title": "Refrigeration Specialist",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The catalog text is cut off inside Program Outcomes.": "",
+     "Outcome 2 is truncated ('...to a refrigeration industry e') and was not recorded, so as not to complete it.": "",
+     "Further outcomes may be missing.": "",
+     "A reviewer should check the full page.": "",
+     "Only the 'Program Outcomes' list was used.": ""
+    }
    },
    "20171": {
     "title": "Automotive Collision Repair Specialist",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The text's Program Outcomes list is cut off partway through outcome 2 ('...in a variety of joints/configurations common to');": "",
+     "only the complete outcome 1 is recorded.": "",
+     "Further outcomes may be missing.": ""
+    }
    },
    "20172": {
     "title": "Automotive Refinishing Specialist",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The second program outcome ends without a period ('color matching procedure') and may be truncated in the source text.": ""
+    }
    },
    "20174": {
     "title": "Automotive Collision Repair and Refinishing Specialist",
@@ -108,52 +192,97 @@
     "leaves": {
      "Automotive Collision Repair Specialist Cert": "another certificate's set",
      "Automotive Refinishing Specialist Cert": "another certificate's set"
+    },
+    "notes_answered": {
+     "The Program Outcomes list is cut off mid-sentence in outcome 2 ('...to join automotive shee');": "",
+     "only the complete outcome 1 is recorded.": "",
+     "Further outcomes may exist beyond the cut.": ""
     }
    },
    "20186": {
     "title": "Welding",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The 'Program Outcomes' list is cut off at the end of the text: outcome 4 ends mid-sentence ('...proper use of personal protective').": "",
+     "It is recorded as printed;": "",
+     "there may be further outcomes not captured.": ""
+    }
    },
    "20198": {
     "title": "Child and Family Education",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes text is cut off: outcome 2 appears to end mid-sentence ('...support learning through developmental') and outcome 3 ends mid-word ('that suppo').": "",
+     "They are recorded as printed;": "",
+     "a reviewer should check the full outcomes on the source page.": ""
+    }
    },
    "20202": {
     "title": "School-Aged Child Care",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes list is cut off: a third outcome begins with 'Stude' and is truncated, so only the first two complete outcomes are recorded.": ""
+    }
    },
    "32805": {
     "title": "Psychology",
     "award": "A.A- T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program Outcomes list is cut off: outcome 2 is truncated ('Critically evaluate the design, methodology, findi...') and was not recorded;": "",
+     "further outcomes may be missing.": ""
+    }
    },
    "32844": {
     "title": "Administration of Justice",
     "award": "A.S. T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes section is cut off mid-sentence;": "",
+     "the single outcome is recorded only as far as printed and is incomplete.": "",
+     "Further outcomes may exist.": ""
+    }
    },
    "32859": {
     "title": "Anthropology",
     "award": "A.A- T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program Outcomes list is cut off: outcome 3 is truncated after 'De' and is not recorded;": "",
+     "further outcomes may be missing.": ""
+    }
    },
    "33006": {
     "title": "English",
     "award": "A.A- T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "A third program outcome is cut off in the text ('Students in program courses will develop both an awareness of different audiences and the persuasive skills needed to deliver effective written arguments a...');": "",
+     "it was not recorded because it is incomplete.": "",
+     "Reviewer should check the full page.": ""
+    }
    },
    "34002": {
     "title": "Airframe Manufacturing Technology",
     "award": "Baccalaureate of Science (B.S.) Degree.",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Outcomes recorded are the four numbered items under 'Program Goals and Objectives' ('graduates will be able to:').": "",
+     "A separate 'Program Outcomes' section at the end is cut off mid-sentence ('1.Students will be able to apply knowledge, techniqu') and was not recorded;": "",
+     "a reviewer should check the full page.": ""
+    }
    },
    "36519": {
     "title": "Electrical Engineering",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The outcomes text is cut off: a second outcome begins 'Design and perform tests/experiments, analyze and interpret data, and prepare tec' and was not recorded because it is truncated;": "",
+     "further outcomes may follow.": ""
+    }
    },
    "38016": {
     "title": "Nursing Skills Lab",
@@ -164,7 +293,12 @@
    "39337": {
     "title": "Business Information Professional",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes list is cut off mid-sentence in the third outcome ('...into forms and rep');": "",
+     "only the two complete outcomes were recorded.": "",
+     "The third and any later outcomes need checking against the live page.": ""
+    }
    },
    "41303": {
     "title": "Business Administration 2.0",
@@ -172,12 +306,24 @@
     "verdict": "complete",
     "takes": [
      "Business Administration AS-T"
-    ]
+    ],
+    "notes_answered": {
+     "Program Outcomes section is headed 'Business Administration AS-T' (not 2.0) and the text is cut off during outcome 2;": "",
+     "only the complete outcome 1 was recorded.": "",
+     "Reviewer should check the full outcomes list.": ""
+    }
    },
    "41820": {
     "title": "Metrology Sciences for Aerospace Manufacturing",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The catalog text is cut off partway through Program Outcome 2 ('...for i').": "",
+     "Only outcome 1 was recorded, and outcome 2 was not completed.": "",
+     "A reviewer should get the full text of outcome 2 and any later outcomes from the source.": "",
+     "The Program Outcomes heading reads 'Metrology Sciences for Aerospace Manufacturing (MSAM)', which looks like a program-wide list.": "",
+     "It was taken as applying to this certificate.": ""
+    }
    },
    "41924": {
     "title": "Advanced ESL",
@@ -188,22 +334,40 @@
     ],
     "leaves": {
      "High Intermediate ESL Cert": "another certificate's set; it has its own record (35323)"
+    },
+    "notes_answered": {
+     "The Program Outcomes list is cut off: the second outcome reads 'Produce written and/or oral discourse using proper grammar and parts of speech, demonstrating literacy sk' and ends mid-word;": "",
+     "it was not recorded because it is incomplete, and further outcomes may be missing.": ""
     }
    },
    "43686": {
     "title": "Chicana and Chicano Studies",
     "award": "A.A. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes list is cut off mid-sentence at outcome 2 ('Apply theory and knowledge produced by Chicana, Chicano, Latina, and Latino A...');": "",
+     "only outcome 1 is recorded, outcome 2 and any later outcomes need review against the full page.": ""
+    }
    },
    "43840": {
     "title": "Child and Family Education Specialization with Core 8 Option (24 Unit)",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program Outcomes list is cut off mid-word in the third outcome ('...deepen underst');": "",
+     "only the two complete outcomes were recorded.": "",
+     "Reviewer should check the full list.": ""
+    }
    },
    "43841": {
     "title": "Child and Family Education Associate Teacher (12 Unit)",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes list is cut off mid-word in the third outcome ('3.": "",
+     "Practical Application: Graduates will showcase their abilit');": "",
+     "only the two complete outcomes are recorded and any later outcomes are not in the text.": ""
+    }
    },
    "43842": {
     "title": "Skilled Parenting",
@@ -214,42 +378,77 @@
    "44641": {
     "title": "Computational Biology",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes list is cut off: outcome 2 ends mid-word ('...that enable success in th').": "",
+     "It was not recorded, to avoid completing it;": "",
+     "a reviewer should check the full text.": ""
+    }
    },
    "44644": {
     "title": "Geology Fundamentals",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes list is cut off: a third outcome begins with 'S' and the text ends there.": "",
+     "Only the two complete outcomes are recorded.": ""
+    }
    },
    "44647": {
     "title": "Case Management Work Readiness",
     "award": "Noncredit program",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes list is cut off: a third outcome begins 'Complete a standar' and ends there.": "",
+     "It was not recorded because its full text is not printed;": "",
+     "a reviewer should check the source page.": ""
+    }
    },
    "45773": {
     "title": "AI Strategies for Entrepreneurs, Small Business Owners, and Employees",
     "award": "Noncredit program",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes text is cut off: the second outcome reads only '2.": "",
+     "Apply AI to workf'.": "",
+     "Only the first, complete outcome is recorded.": "",
+     "Later outcomes may be missing.": ""
+    }
    },
    "45775": {
     "title": "Artificial Intelligence Education",
     "award": "Noncredit program",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Outcomes are taken from the 'Objectives' list under 'Program Goals and Objectives' (learners will be able to:);": "",
+     "The text is cut off mid-word in a fifth objective ('Us'), which was not recorded;": "",
+     "reviewer should check the full list.": ""
+    }
    },
    "45779": {
     "title": "Structural Steel Welding Performance",
     "award": "Noncredit program",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The single program outcome ends in a stray 'b' ('(SMAW)b'), copied as printed.": ""
+    }
    },
    "45923": {
     "title": "General Engineering",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program outcomes taken from the 'Upon successful completion of this program' list;": ""
+    }
    },
    "46295": {
     "title": "Physics 2.0",
     "award": "A.S. T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes list is cut off: outcome 2 ends mid-word ('Students will competently apply this knowledge and analyz'), so only outcome 1 is recorded;": "",
+     "further outcomes may be missing.": ""
+    }
    }
   },
   "ca_ada": {
@@ -276,7 +475,12 @@
    "11818": {
     "title": "Web Application Programming",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The extracted text begins on page 352 mid-section: the program heading, description and learning outcomes 1-3 are on the previous page and not in the text.": "The extracted text begins on page 352 mid-section: the program heading and description are on the previous page and not in the text.",
+     "Only outcomes 4-7 are recorded;": "",
+     "reviewer should check page 351 for outcomes 1-3 and any careers named in the program description.": "reviewer should check page 351 for any careers named in the program description."
+    }
    },
    "36979": {
     "title": "ESL Pre-Academic",
@@ -286,70 +490,128 @@
    "37731": {
     "title": "Fire Protection",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "the section heading, program summary and learning outcomes 1-3 appear to be on page 249, which is not in the text.": "the section heading and program summary appear to be on page 249, which is not in the text.",
+     "Only learning outcome 4 is visible;": "",
+     "outcomes 1-3 are cut off and were not recorded.": ""
+    }
    },
    "42499": {
     "title": "Nurse Assistant/Home Health Aide",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "the section heading, program description and learning outcome 1 are on the previous page and not in the text.": "the section heading and program description are on the previous page and not in the text.",
+     "Only outcomes 2 and 3 were recorded;": ""
+    }
    }
   },
   "contra_costa": {
    "01393": {
     "title": "Engineering",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program Outcomes: the second outcome is cut off in the text ('Apply scientific, mathematical, economic, social, and practical knowledge in order to design and build struct');": "",
+     "it was not recorded because it is incomplete.": "",
+     "Reviewer should check the source for the full text and any further outcomes.": ""
+    }
    },
    "01434": {
     "title": "Psychology",
     "award": "A.A. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The third program outcome is cut off in the text ('...ethical principles in psychological');": "",
+     "recorded as printed without completion.": "",
+     "Further outcomes may be missing.": ""
+    }
    },
    "07613": {
     "title": "Medical Assisting",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program Outcomes list is cut off: the fourth outcome ends at 'Demonstrate functional knowled' and was not recorded;": "",
+     "further outcomes may be missing.": ""
+    }
    },
    "32819": {
     "title": "English",
     "award": "A.A- T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The second program outcome appears cut off at the end of the text ('Further, students will have gained knowledge of major writers');": "",
+     "copied as printed.": ""
+    }
    },
    "32921": {
     "title": "Political Science",
     "award": "A.A- T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The fifth program outcome is cut off in the text ('Students will develop basic know') and was not recorded;": "",
+     "further outcomes may follow.": ""
+    }
    },
    "33097": {
     "title": "Early Childhood Education",
     "award": "A.S. T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes list is cut off: a fourth outcome begins with 'Asse' and is truncated in the text.": "",
+     "It was not recorded;": "",
+     "a reviewer should check the full page for it and any further outcomes.": ""
+    }
    },
    "33209": {
     "title": "Journalism",
     "award": "A.A- T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program Outcomes list is cut off mid-sentence in the third outcome ('Students will be able to produce (write, photograph, video');": "",
+     "the truncated outcome was not recorded.": "",
+     "Further outcomes may exist.": ""
+    }
    },
    "35126": {
     "title": "Automotive Service Technician",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The Program Outcomes list is cut off: the second outcome reads only 'demonstrate familiarity with major concepts in: nat' and was not recorded because it is incomplete;": "",
+     "further outcomes may be missing.": ""
+    }
    },
    "37157": {
     "title": "Social Justice: Latino and Chicano Studies",
     "award": "A.A- T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The third program outcome is cut off in the source text ('...including those of women and Les');": "",
+     "it is copied as printed and any further outcomes are missing.": ""
+    }
    },
    "41346": {
     "title": "Business Administration 2.0",
     "award": "A.S. T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Program Outcomes list is cut off: a fourth outcome begins 'Determine, based on the context of business situations, the gen' and is truncated;": "",
+     "it was not recorded.": ""
+    }
    },
    "42384": {
     "title": "Project Management",
     "award": "Noncredit program",
     "verdict": "complete",
-    "note": "the record held four sentences of the program's description"
+    "note": "the record held four sentences of the program's description",
+    "notes_answered": {
+     "Outcomes are printed inline in the program description after 'Students completing this program will be able to:';": "",
+     "the first outcome ends with a comma in the text (dropped as a separator).": "",
+     "A reviewer may want to check the split.": ""
+    }
    },
    "45537": {
     "title": "Communication Studies 2.0",
@@ -358,135 +620,257 @@
     "takes": [
      "Contra Costa College Communication Studies",
      "Communications Studies - A.A.-T"
-    ]
+    ],
+    "notes_answered": {
+     "Outcomes recorded are those printed under 'Contra Costa College Communication Studies', a discipline-wide list the award appears to share.": "",
+     "A separate list headed 'Communications Studies - A.A.-T' is cut off after a partial first outcome ('Have self-confidence and self-awareness when prese');": "",
+     "it was not recorded because the text is truncated.": ""
+    }
    }
   },
   "de_anza": {
    "31820": {
     "title": "Political Science",
     "award": "A.A- T Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The PSLO text is cut off: the third outcome ('Demonstrate the capaci...') is truncated and was not recorded.": "",
+     "Only the two complete outcomes were recorded.": ""
+    }
    },
    "46315": {
     "title": "Statistics",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The PSLO list is cut off: a sixth outcome begins 'Communicate statis' and is truncated, so it was not recorded.": ""
+    }
    }
   },
   "foothill": {
    "06016": {
     "title": "Business Administration",
     "award": "A.A. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The text begins mid-way through the outcomes list: the first visible outcome is cut off ('ropriate use of business terms and concepts across a standard breadth of business functions...'), so it was not recorded;": "",
+     "earlier outcomes may also be missing.": ""
+    }
    },
    "11058": {
     "title": "Music Technology",
     "award": "A.A. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The catalog text begins mid-outcome ('m troubleshooting.');": "",
+     "the first outcome(s) are cut off and were not recorded.": "",
+     "Only the two complete outcomes are recorded;": ""
+    }
    },
    "19477": {
     "title": "Accounting",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The catalog text begins mid-page: only one outcome line is visible ('demonstrate the ability to use methods and/or procedures to solve accounting problems.');": "",
+     "earlier outcomes and the lead-in appear cut off.": "",
+     "reviewer should check the full outcomes list.": ""
+    }
    },
    "20087": {
     "title": "Music Technology",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The text begins mid-way through the first outcome ('usic theory, computer literacy, and team collaboration...');": "",
+     "that truncated outcome is omitted and should be checked against the full page.": ""
+    }
    },
    "36426": {
     "title": "Game Audio II",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The excerpt begins mid-outcome ('y with audio-video equipment, including live content acquisition...');": "",
+     "that truncated first outcome (and any earlier ones) was cut off and not recorded.": ""
+    }
    },
    "37177": {
     "title": "Makerspace Coordinator",
     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
     "verdict": "complete",
-    "note": "the record held five outcomes of STEAM Instructional Leadership (40841), a certificate on the same page"
+    "note": "the record held five outcomes of STEAM Instructional Leadership (40841), a certificate on the same page",
+    "notes_answered": {
+     "The outcomes list is printed once for the whole Learning in New Media Classrooms page, not specifically under this certificate;": "",
+     "recorded on the assumption this award shares it.": "",
+     "The text is cut off at the start, so the first outcome ('...ill be able to identify emerging STEAM fields that will influence instruction and workforce development.') is truncated and was not recorded.": "",
+     "The outcomes are STEAM-focused and may belong to the STEAM Instructional Leadership certificate;": "",
+     "reviewer should check.": ""
+    }
    },
    "40360": {
     "title": "Audio Post Production",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The outcomes list is printed once for the Music Technology program as a whole and is assumed shared by this certificate.": "",
+     "The text begins mid-outcome (first outcome truncated: '...g live content acquisition, microphones, ...');": "",
+     "that truncated outcome was not recorded and should be checked against the full page.": ""
+    }
    },
    "40363": {
     "title": "Electronic Music",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The program learning outcomes are printed once for the Music Technology program as a whole and the excerpt begins mid-list (first outcome cut off at 'orkflows.');": "",
+     "only the three complete outcomes were recorded, assumed shared by this certificate.": "",
+     "Reviewer should check the full list.": ""
+    }
    },
    "40369": {
     "title": "Game Audio I",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The text begins mid-outcome ('y with audio-video equipment, ...'), so that first, truncated outcome and any outcomes before it were not recorded;": "",
+     "a reviewer should check the full list.": ""
+    }
    },
    "40841": {
     "title": "STEAM Instructional Leadership",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The text begins mid-way through an outcomes list;": "",
+     "the first STEAM outcome is cut off ('...eers/staff to incorporate STEAM into all subject areas.') and was not recorded.": "",
+     "The four complete STEAM outcomes were recorded on the assumption they belong to this certificate (they name STEAM, but their heading is not in the excerpt);": "",
+     "reviewer should verify.": ""
+    }
    },
    "42517": {
     "title": "Financial Accounting",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The catalog text begins mid-list: only the last program learning outcome survives ('demonstrate the ability to use methods and/or procedures to solve accounting problems.');": "",
+     "earlier outcomes and the lead-in are cut off.": "",
+     "It appears to be the single outcomes list for the Accounting page as a whole, shared by this certificate;": "",
+     "reviewer should check the full outcomes list.": ""
+    }
    },
    "42519": {
     "title": "CPA Exam Preparation - Business Environment and Concepts",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The text begins mid-way through a program learning outcomes list that appears to be shared by all accounting awards on the page;": "",
+     "only the last outcome is visible and earlier outcomes are cut off.": "",
+     "It was recorded as the shared program outcome;": "",
+     "reviewer should check the full list.": ""
+    }
    },
    "42521": {
     "title": "Bookkeeping",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The catalog text begins mid-way through a program learning outcomes list for the Accounting program page as a whole;": "",
+     "only the final outcome is visible and its lead-in and earlier outcomes are cut off.": "",
+     "This shared program-wide outcome was recorded for the Bookkeeping certificate;": "",
+     "a reviewer should check the full list on the source page.": ""
+    }
    },
    "42901": {
     "title": "Tax Specialist",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The catalog text begins mid-way through a program-wide outcomes list for Accounting;": "",
+     "only one outcome survives the cut and it is shared by all accounting awards, not printed specifically for the Tax Specialist certificate.": "",
+     "Reviewer should check the full outcomes list on the page.": ""
+    }
    },
    "42902": {
     "title": "CPA Exam Preparation - Financial Accounting Reporting",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The catalog text begins mid-way through the outcomes list: only one outcome fragment is visible ('demonstrate the ability to use methods and/or procedures to solve accounting problems.'), without its lead-in;": "",
+     "earlier outcomes may have been cut off.": "",
+     "reviewer should check the full list.": ""
+    }
    },
    "44600": {
     "title": "Business and Marketing",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "the excerpt begins mid-list, so the first visible outcome is truncated ('...ropriate use of business terms and concepts...') and was not recorded.": "",
+     "Earlier outcomes may be missing from the text.": ""
+    }
    }
   },
   "glendale_community": {
    "02549": {
     "title": "Business Administration",
     "award": "A.A. Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "The program learning outcomes are printed as a single sentence with three semicolon-separated clauses;": "",
+     "recorded as one entry to avoid splitting.": "",
+     "The PDF text shows a ligature artifact ('ﬁ nance'), rendered here as 'finance'.": ""
+    }
    },
    "02555": {
     "title": "Real Estate Broker",
     "award": "A.S. Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "The two program learning outcomes are printed as one sentence joined by ';": "",
+     "and'.": "",
+     "They are recorded as one entry to avoid splitting the printed text.": ""
+    }
    },
    "02557": {
     "title": "Mass Communications",
     "award": "A.A. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The outcomes are printed as one sentence joining two clauses with ';": "",
+     "and'.": "",
+     "They are recorded as a single entry so the sentence is not split.": "",
+     "PDF ligature artifacts ('diﬀ erentiate', 'inﬂ uences') are normalized to 'differentiate' and 'influences'.": ""
+    }
    },
    "02598": {
     "title": "Administration of Justice",
     "award": "A.S. Degree",
     "verdict": "complete",
-    "note": "the record held the three outcomes of the transfer degree (32168)"
+    "note": "the record held the three outcomes of the transfer degree (32168)",
+    "notes_answered": {
+     "The outcomes are printed as one run-in paragraph after the lead-in 'Upon completion of the program, students will be able to'.": "",
+     "They are split into three entries at their sentence boundaries, keeping the catalog's capitalization.": "",
+     "Ligature spacing ('ﬁ eld') and line-break hyphenation ('theoreti-cal') from PDF extraction were normalized.": ""
+    }
    },
    "02599": {
     "title": "Child Development: Teacher",
     "award": "A.S. Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "The outcomes are printed as one paragraph for the Child Development program as a whole (shared by all degree/certificate options), with items separated by semicolons;": "",
+     "recorded one entry per semicolon-separated item with the lead-in 'Upon completion of this program, students will' and the connecting 'and' before the last item removed.": "",
+     "Reviewer may prefer a single entry.": ""
+    }
    },
    "10055": {
     "title": "Choreographic Studies & Dance Technique",
     "award": "A.A. Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "The program learning outcome is printed as one sentence and recorded as one entry;": ""
+    }
    },
    "11155": {
     "title": "Mass Communications",
@@ -502,37 +886,71 @@
    "11161": {
     "title": "Computer Programmer",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The outcome is printed as a single sentence and is recorded whole.": "",
+     "The lead-in 'Upon completion of this program,' is omitted.": ""
+    }
    },
    "11162": {
     "title": "Computer Software Technician",
     "award": "A.S. Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "The outcome is printed as one sentence joining two abilities with 'and'.": "",
+     "It is recorded as one entry, without the lead-in 'Upon completion of this program, the student will'.": ""
+    }
    },
    "11175": {
     "title": "Ceramics",
     "award": "A.S. Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "The program learning outcomes are printed as a single sentence with four semicolon-separated clauses;": "",
+     "recorded as one entry exactly as printed (after the lead-in 'Upon completion of this program, student will be able to').": "",
+     "Reviewer may prefer four separate outcomes.": ""
+    }
    },
    "11177": {
     "title": "Choreographic Studies & Dance Technique",
     "award": "A.S. Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "recorded as one outcome since it is printed as one sentence.": ""
+    }
    },
    "11189": {
     "title": "Child Development: Infant/Toddler",
     "award": "A.S. Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "The outcomes paragraph is printed once for the Child Development program as a whole (all options);": "",
+     "the Infant/Toddler award shares it.": "",
+     "It is printed as a single run-on sentence with semicolon-separated clauses and is recorded as one entry;": "",
+     "the lead-in 'Upon completion of this program, students will' was dropped.": "",
+     "Line-break hyphenation and ligature artifacts (e.g., 'inﬂ uences', 'beneﬁ ts') were normalized.": ""
+    }
    },
    "11190": {
     "title": "Child Development: School-Age Care",
     "award": "A.S. Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "Program learning outcomes are printed once for the Child Development program as a whole (shared by all options) as a single semicolon-separated paragraph after the lead-in 'Upon completion of this program, students will';": "",
+     "they were split at semicolons, the final list conjunction 'and' was dropped, and line-break hyphenation and ligatures were rejoined.": ""
+    }
    },
    "11191": {
     "title": "Child Development: Master Teacher",
     "award": "A.S. Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "Program Learning Outcomes are printed once for the whole Child Development page as one run-on sentence with semicolon-separated clauses after the lead-in 'Upon completion of this program, students will';": "",
+     "the Master Teacher award shares it.": "",
+     "Recorded as six outcomes split at the semicolons, with the connecting 'and' before the last clause omitted;": "",
+     "hyphenation and ligature breaks in the PDF text were rejoined.": "",
+     "Reviewer may prefer a single entry.": ""
+    }
    },
    "17645": {
     "title": "Web Development",
@@ -542,7 +960,11 @@
    "19111": {
     "title": "Dance Teaching",
     "award": "A.S. Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "The outcomes are printed as a single run-on sentence after the lead-in 'Upon completion of this program, students will be able to';": "",
+     "recorded as one entry without splitting.": ""
+    }
    },
    "19546": {
     "title": "Medical Front Office",
@@ -601,37 +1023,70 @@
    "21305": {
     "title": "Computer Information Systems",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The program learning outcome is printed as a single sentence with a lead-in ('Upon completion of this program, the student will').": "",
+     "It is recorded as one entry without the lead-in.": ""
+    }
    },
    "21317": {
     "title": "Choreographic Studies & Dance Technique",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "recorded as a single outcome.": ""
+    }
    },
    "33294": {
     "title": "Art History",
     "award": "A.A- T Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "The program learning outcomes are printed as one sentence with three semicolon-separated clauses (identify...;": "",
+     "apply...;": "",
+     "and gain...);": "",
+     "recorded as a single entry to avoid splitting the printed text.": "",
+     "The lead-in 'Upon completion of this program, students will be able to' was omitted.": "",
+     "A reviewer may wish to split it into three outcomes.": ""
+    }
    },
    "33911": {
     "title": "Medical Coding Specialist",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Only the first sentence after 'Program Learning Outcomes:' was recorded as an outcome;": "",
+     "the following sentences ('Coders ensure...', 'They facilitate...', 'Students will be able to prepare for national AAPC ...": "",
+     "exam...') read as description but may be intended as outcomes.": ""
+    }
    },
    "35628": {
     "title": "Administrative Medical Assistant",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "Outcome text was normalized for PDF extraction artifacts (ligature splits such as 'oﬃ ce', 'ﬁ nancial matt ers', and line-break hyphen 'insur-ance').": "",
+     "The following sentence about the required internship was treated as description, not an outcome.": ""
+    }
    },
    "37960": {
     "title": "Computer Information Systems",
     "award": "A.S. Degree",
-    "verdict": "complete"
+    "verdict": "complete",
+    "notes_answered": {
+     "The catalog prints the program learning outcomes as one sentence with semicolons, so it is recorded as one entry without splitting.": ""
+    }
    },
    "43038": {
     "title": "Business Administration 2.0",
     "award": "A.S. T Degree",
-    "verdict": "split"
+    "verdict": "split",
+    "notes_answered": {
+     "Program learning outcomes are printed as one run-on sentence with semicolon-separated clauses after the lead-in 'Upon completion of this program, students will be able to';": "",
+     "recorded as one entry to avoid splitting.": "",
+     "Ligature spacing in 'ﬁ nance' normalized to 'finance'.": "",
+     "Reviewer may wish to split into three outcomes.": ""
+    }
    }
   },
   "mt_san_jacinto": {

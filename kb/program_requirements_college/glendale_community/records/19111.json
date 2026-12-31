@@ -579,6 +579,10 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The outcomes are printed as a single run-on sentence after the lead-in 'Upon completion of this program, students will be able to';": "",
+   "recorded as one entry without splitting.": ""
+  }
  }
 }

@@ -333,6 +333,12 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "Program learning outcomes are printed as one run-on sentence with semicolon-separated clauses after the lead-in 'Upon completion of this program, students will be able to';": "",
+   "recorded as one entry to avoid splitting.": "",
+   "Ligature spacing in 'ﬁ nance' normalized to 'finance'.": "",
+   "Reviewer may wish to split into three outcomes.": ""
+  }
  }
 }

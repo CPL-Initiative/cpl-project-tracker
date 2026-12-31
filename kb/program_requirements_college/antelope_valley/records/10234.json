@@ -288,6 +288,11 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The Program Outcomes list is cut off mid-way through item 4 ('Analyze prints a');": "",
+   "only the three complete outcomes are recorded.": "",
+   "Further outcomes may exist beyond the cut.": ""
+  }
  }
 }

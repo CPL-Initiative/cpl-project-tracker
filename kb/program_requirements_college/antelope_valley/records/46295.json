@@ -335,6 +335,10 @@
     ]
    }
   ],
-  "not_printed": []
+  "not_printed": [],
+  "notes_answered": {
+   "The Program Outcomes list is cut off: outcome 2 ends mid-word ('Students will competently apply this knowledge and analyz'), so only outcome 1 is recorded;": "",
+   "further outcomes may be missing.": ""
+  }
  }
 }
