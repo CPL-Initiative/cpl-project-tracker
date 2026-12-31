@@ -29,6 +29,7 @@ def _load(name: str, file: str):
 
 
 course_key = _load("course_key", "course_key.py")
+course_list = _load("course_list", "course_list.py")
 
 
 def key(code: str | None) -> str:
@@ -104,7 +105,10 @@ def listed_courses(slug: str, college: str, mis: str, record_codes, root: str = 
     MUSC181, the record's MUSC 18.1), asked_as names the twin, whose page the read opens."""
     named = {key(c) for c in record_codes}
     twins = {k.replace(".", ""): c for c in record_codes for k in [key(c)] if "." in k}
-    spelled = subject_list(slug, root)
+    # An added course (kb/reference/course_list_additions.csv) carries the State's own spelling, so it says nothing of how
+    # the college writes the code: Santa Rosa's site prints APED 221.2 where the added course reads APED 2212 (S881).
+    added = {r["CourseControlNumber"] for r in course_list.additions(os.path.join(root, "reference", "course_list_additions.csv"))}
+    spelled = {c: v for c, v in subject_list(slug, root).items() if course_list.control(c) not in added}
     list_title = {key(code): title for code, title in spelled.values()}
     rows = []
     for control, (state_code, title) in state_courses(mis, root).items():
