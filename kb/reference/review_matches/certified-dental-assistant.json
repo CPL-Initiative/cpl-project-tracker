@@ -1,0 +1,298 @@
+{
+ "credential": "Certified Dental Assistant (CDA)",
+ "issuer": "Dental Assisting National Board (DANB)",
+ "k": "ce-721de5bb-c472-4389-8cb0-7cc482cd1539",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "dental assisting national board danb|certified dental assistant cda", "commit": "23aff9b6138cb29c673bfe52284092ebb9221dcc", "url": "https://www.credly.com/org/danb/badge/certified-dental-assistant"},
+ "skills": [
+  ["Administrative Duties", ""],
+  ["Chairside Assisting", ""],
+  ["Dental Charting", ""],
+  ["Dental Infection Control", ""],
+  ["Dental Instruments", ""],
+  ["Dental Materials", ""],
+  ["Dental Radiography", ""],
+  ["Diagnostic Procedures", ""],
+  ["Expose and Evaluate", ""],
+  ["Four-Handed Dentistry", ""],
+  ["Instrument Processing", ""],
+  ["Lab Procedures", ""],
+  ["Occupational Safety", ""],
+  ["Patient Communication", ""],
+  ["Patient Documentation", ""],
+  ["Patient Management", ""],
+  ["Patient Preparation", ""],
+  ["Prepare Treatment Room", ""],
+  ["Preventing Disease Transmission", ""],
+  ["Prevention of Cross-Contamination", ""],
+  ["Quality Assurance", ""],
+  ["Radiation Safety", ""],
+  ["Radiographic Regulations", ""]
+ ],
+ "courses": [
+  {
+   "id": "DENT M1083",
+   "title": "Beginning Radiology for Dental Assisting",
+   "fits": "The dental radiology course; radiation safety and dental radiography are topics of the certification.",
+   "on_file": ["Cabrillo College", "Cerritos College", "Citrus College", "College of Alameda", "College of Marin", "Fresno City College", "Lake Tahoe Community College", "Long Beach City College", "Oxnard College", "Sacramento City College", "Santa Rosa Junior College", "West Los Angeles College"],
+   "rows": [
+    {"says": "Demonstrate knowledge and competency in radiation protection for the operator and the patient.", "score": 100, "skills": ["Radiation Safety"], "why": "Covers radiation safety.",
+     "asked_by": [
+      {"college": "Fresno City College", "code": "DA 3", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Demonstrate knowledge and competency in radiation protection for the operator and the patient."},
+      {"college": "Cerritos College", "code": "DH 312", "kind": "outcome", "read": "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json", "says": "Explain the proper radiation safety techniques."},
+      {"college": "Citrus College", "code": "DENT 201", "kind": "objective", "read": "kb/course_outcomes/citruscollege/read_48075657356_p2of3.json", "says": "produce all radiographs necessary to meet state criteria while maintaining safety and infections control precautions for patient, operator and other dental personnel"},
+      {"college": "College of Alameda", "code": "DENTL 224A", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p1of5.json", "says": "Demonstrate knowledge of radiation safety procedures established by the California radiation safety protocol while exposing radiographs on training manikins and human subjects."},
+      {"college": "College of Marin", "code": "DENT 182", "kind": "outcome", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Integrating theory with practice, apply appropriate infection control standards within current legal and ethical guidelines for personal, professional, and community safety while exposing and processing radiographs."},
+      {"college": "Oxnard College", "code": "DA R011", "kind": "objective", "read": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json", "says": "Employ the rules of radiation safety for the protection of both patient and operator"},
+      {"college": "Sacramento City College", "code": "DAST 107", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "demonstrate acceptable practices of health and safety, including infection control, in relation to exposing and processing radiographs."},
+      {"college": "Santa Rosa Junior College", "code": "DE 55A", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Explain the principles of radiation, infection control, safety and quality assurance, as they apply to dental radiography."},
+      {"college": "West Los Angeles College", "code": "DEN AST 8", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "Demonstrate the principles and techniques of exposing and processing dental radiographs. Have awareness and apply radiation safety and protection techniques. Describe the basic principle and concepts of radiation in general and x-radiation in particular.", "printed_code": "DEN AST 008"}
+     ]},
+    {"says": "Produce diagnostically acceptable radiographic images utilizing bite-wing, parallel and bisecting techniques.", "score": 75, "skills": ["Dental Radiography", "Expose and Evaluate", "Quality Assurance"], "why": "Covers exposing and evaluating dental images; the bite-wing, parallel and bisecting techniques are not named.",
+     "asked_by": [
+      {"college": "Santa Rosa Junior College", "code": "DE 55A", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Produce diagnostically acceptable radiographic images utilizing bite-wing, parallel and bisecting techniques."},
+      {"college": "Cerritos College", "code": "DH 312", "kind": "outcome", "read": "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json", "says": "Determine the proper exposure, processing and mounting of bite-wing, full-mouth, occlusal and digital radiographic series that are both diagnostic and technically acceptable."},
+      {"college": "Citrus College", "code": "DENT 201", "kind": "objective", "read": "kb/course_outcomes/citruscollege/read_48075657356_p2of3.json", "says": "produce all radiographs necessary to meet state criteria while maintaining safety and infections control precautions for patient, operator and other dental personnel"},
+      {"college": "College of Marin", "code": "DENT 182", "kind": "objective", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Follow appropriate exposure guidelines and techniques required for safe diagnostic quality dental radiographs."},
+      {"college": "Fresno City College", "code": "DA 3L", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Operate wall mounted and handheld x-radiation equipment according to safety standards to produce a diagnostic intraoral image on a DXTTR manikin and on a patient.."},
+      {"college": "Oxnard College", "code": "DA R011", "kind": "objective", "read": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json", "says": "Produce diagnostic full mouth dental x-rays surveys that include bitewing radiographs on a Dental X-ray Teaching Training Replica (DXTTR) and patients using digital sensors."},
+      {"college": "Sacramento City College", "code": "DAST 107", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "employ appropriate methods for intra-oral radiography and be capable of modifying techniques to adjust to specific patient needs."},
+      {"college": "West Los Angeles College", "code": "DEN AST 8", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "At the end of the course, a successful student will be able to follow proper technique for taking bitewings (BWX) radiographs on a manikin.", "printed_code": "DEN AST 008"}
+     ]},
+    {"says": "Distinguish measure and critique errors during film interpretation; demonstrate the knowledge necessary to correct errors", "score": 85, "skills": ["Expose and Evaluate", "Quality Assurance"], "why": "Covers evaluating an image and quality assurance; correcting errors on film is not named.",
+     "asked_by": [
+      {"college": "College of Alameda", "code": "DENTL 224A", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p1of5.json", "says": "Distinguish measure and critique errors during film interpretation; demonstrate the knowledge necessary to correct errors"},
+      {"college": "Cerritos College", "code": "DH 312", "kind": "objective", "read": "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json", "says": "Given the following assignments, the student will expose and mount each, achieving a radiographic series which is both technical and diagnostically acceptable. (SLO 1,2,3,4)"},
+      {"college": "Citrus College", "code": "DENT 201", "kind": "objective", "read": "kb/course_outcomes/citruscollege/read_48075657356_p2of3.json", "says": "demonstrate the process of mounting, evaluating, and modification necessary to render diagnostic radiographs"},
+      {"college": "Fresno City College", "code": "DA 3", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Critique radiographs for technique inaccuracies, processing errors, anatomical features, and pathology."},
+      {"college": "Oxnard College", "code": "DA R011", "kind": "outcome", "read": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json", "says": "List five factors that contribute to the diagnostic quality radiographs."},
+      {"college": "Sacramento City College", "code": "DAST 107", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "relate basic principles of radiographic theory to the production of diagnostically acceptable radiographs."},
+      {"college": "Santa Rosa Junior College", "code": "DE 55A", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Explain the principles of radiation, infection control, safety and quality assurance, as they apply to dental radiography."},
+      {"college": "West Los Angeles College", "code": "DEN AST 8", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "Explain factors affecting the quality of the x-ray beam and the radiographic image.", "printed_code": "DEN AST 008"}
+     ]},
+    {"says": "facilitate infection control techniques and procedure during radiological exposure", "score": 100, "skills": ["Dental Infection Control", "Prevention of Cross-Contamination"], "why": "Covers dental infection control and preventing cross-contamination.",
+     "asked_by": [
+      {"college": "College of Alameda", "code": "DENTL 224A", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p1of5.json", "says": "facilitate infection control techniques and procedure during radiological exposure"},
+      {"college": "Citrus College", "code": "DENT 201", "kind": "objective", "read": "kb/course_outcomes/citruscollege/read_48075657356_p2of3.json", "says": "produce all radiographs necessary to meet state criteria while maintaining safety and infections control precautions for patient, operator and other dental personnel"},
+      {"college": "College of Marin", "code": "DENT 182", "kind": "outcome", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Integrating theory with practice, apply appropriate infection control standards within current legal and ethical guidelines for personal, professional, and community safety while exposing and processing radiographs."},
+      {"college": "Fresno City College", "code": "DA 3L", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Demonstrate appropriate infection control standards within legal and ethical guidelines for personal, professional, and community safety while exposing and processing dental radiographs."},
+      {"college": "Lake Tahoe Community College", "code": "HEA 147A", "kind": "outcome", "read": "kb/course_outcomes/ltcc/read_42346413202_p2of2.json", "says": "Demonstrate application of OSHA regulations for dental office settings including the maintenance and sterilization of instruments and related safety procedures."},
+      {"college": "Sacramento City College", "code": "DAST 107", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "demonstrate acceptable practices of health and safety, including infection control, in relation to exposing and processing radiographs."},
+      {"college": "Santa Rosa Junior College", "code": "DE 55A", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Explain the principles of radiation, infection control, safety and quality assurance, as they apply to dental radiography."},
+      {"college": "West Los Angeles College", "code": "DEN AST 8", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "Students will demonstrate proper technique in infection control, exposing bitewing radiographs, processing and correctly mounting of radiographs on a mount.", "printed_code": "DEN AST 008"}
+     ]},
+    {"says": "identify anatomical landmarks and visible dental materials radiographically.", "score": 35, "skills": ["Dental Radiography", "Expose and Evaluate"], "why": "Covers evaluating an image in general; anatomical landmarks are not named.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "DAST 107", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "identify anatomical landmarks and visible dental materials radiographically."},
+      {"college": "Cerritos College", "code": "DH 312", "kind": "outcome", "read": "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json", "says": "Compare between normal anatomy, anomalies, radiolucencies, radiopacities and periodontal conditions that are seen in dental radiographs."},
+      {"college": "College of Alameda", "code": "DENTL 224A", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p1of5.json", "says": "Identify human anatomy and facial structures through radiographic interpretation"},
+      {"college": "College of Marin", "code": "DENT 182", "kind": "objective", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Identify normal radiographic head and neck anatomy, anatomical landmarks, and pathology."},
+      {"college": "Fresno City College", "code": "DA 3", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Critique radiographs for technique inaccuracies, processing errors, anatomical features, and pathology."},
+      {"college": "Lake Tahoe Community College", "code": "HEA 147A", "kind": "outcome", "read": "kb/course_outcomes/ltcc/read_42346413202_p2of2.json", "says": "Describe dental anatomy and common landmarks."},
+      {"college": "Oxnard College", "code": "DA R011", "kind": "objective", "read": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json", "says": "Identify anatomical landmarks, anomalies, restorations, caries, periapical lesions, and other possible pathological defects in a formal written critique of each full mouth survey of radiographs"}
+     ]},
+    {"says": "Identify the components of the x-ray machine and their individual functions.", "score": 40, "skills": ["Dental Radiography"], "why": "Covers dental radiography as a topic; the parts of the x-ray machine are not named.",
+     "asked_by": [
+      {"college": "Oxnard College", "code": "DA R011", "kind": "outcome", "read": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json", "says": "Identify the components of the x-ray machine and their individual functions."},
+      {"college": "Cerritos College", "code": "DH 312", "kind": "objective", "read": "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json", "says": "Identify the component parts of the x-ray machine (SLO 1,4)"},
+      {"college": "College of Marin", "code": "DENT 182", "kind": "objective", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Identify equipment, structural, chemical, digital, and film components and mechanisms related to dental radiographic exposure and processing procedures."},
+      {"college": "Fresno City College", "code": "DA 3", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Identify the components of the x-radiation tube head and the function of each component in the creation of ionizing radiation."},
+      {"college": "Sacramento City College", "code": "DAST 107", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "describe the production of dental x-rays, the components of dental radiology equipment, film, and processing."},
+      {"college": "Santa Rosa Junior College", "code": "DE 55A", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "List the component parts and functions of the dental X-ray machine and describe the production of X-rays."},
+      {"college": "West Los Angeles College", "code": "DEN AST 8", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "List the component parts and workings of the dental x-ray machine and the production of x-rays.", "printed_code": "DEN AST 008"}
+     ]},
+    {"says": "Describe the process by which x-rays are produced.", "score": 40, "skills": ["Dental Radiography"], "why": "Covers dental radiography as a topic; how x-rays are produced is not named.",
+     "asked_by": [
+      {"college": "Oxnard College", "code": "DA R011", "kind": "outcome", "read": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json", "says": "Describe the process by which x-rays are produced."},
+      {"college": "Cerritos College", "code": "DH 312", "kind": "outcome", "read": "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json", "says": "Analyze the processes necessary to produce radiation."},
+      {"college": "College of Marin", "code": "DENT 182", "kind": "objective", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Trace dental radiation history and progress to present day radiographic procedures including physics, characteristics, biology, and standard precautions for minimization of radiation exposure."},
+      {"college": "Fresno City College", "code": "DA 3", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Assess the fundamental physics of ionizing radiation and its effects on reproductive and somatic cells."},
+      {"college": "Sacramento City College", "code": "DAST 107", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "describe the production of dental x-rays, the components of dental radiology equipment, film, and processing."},
+      {"college": "Santa Rosa Junior College", "code": "DE 55A", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "List the component parts and functions of the dental X-ray machine and describe the production of X-rays."},
+      {"college": "West Los Angeles College", "code": "DEN AST 8", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "List the component parts and workings of the dental x-ray machine and the production of x-rays.", "printed_code": "DEN AST 008"}
+     ]},
+    {"says": "implement proper film processing protocol.", "score": 50, "skills": ["Dental Radiography"], "why": "Covers dental radiography as a topic; processing film is not named.",
+     "asked_by": [
+      {"college": "West Los Angeles College", "code": "DEN AST 8", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "implement proper film processing protocol.", "printed_code": "DEN AST 008"},
+      {"college": "Cerritos College", "code": "DH 312", "kind": "outcome", "read": "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json", "says": "Determine the proper exposure, processing and mounting of bite-wing, full-mouth, occlusal and digital radiographic series that are both diagnostic and technically acceptable."},
+      {"college": "Santa Rosa Junior College", "code": "DE 55A", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Explain the techniques of proper film handling, manual and automatic processing, and mounting of radiographs."},
+      {"college": "College of Marin", "code": "DENT 182", "kind": "outcome", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Apply at a preclinical level of competency, appropriate knowledge and skills for safe patient care practices and processing procedures during the exposure of dental radiographs; measured by written examination and objective clinical evaluation criteria."},
+      {"college": "Fresno City College", "code": "DA 3L", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Demonstrate knowledge of appropriate patient care skills, proper infection control, and safe practices and processing procedures relating to dental xray equipment for digital and panoramic radiographic exposure."},
+      {"college": "Sacramento City College", "code": "DAST 107", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "describe the production of dental x-rays, the components of dental radiology equipment, film, and processing."}
+     ]},
+    {"says": "identify the state and federal agencies that regulate operator licensure, equipment safety, and exposure guidelines for dental radiology.", "score": 90, "skills": ["Radiographic Regulations"], "why": "Covers the regulations for dental radiography; the agencies behind them are not named.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "DAST 107", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "identify the state and federal agencies that regulate operator licensure, equipment safety, and exposure guidelines for dental radiology."},
+      {"college": "West Los Angeles College", "code": "DEN AST 8", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "Discuss legal issues related to dental radiography.", "printed_code": "DEN AST 008"}
+     ]},
+    {"says": "Demonstrate supplemental imaging techniques of occlusal, buccal object, distal-oblique third molar, vertical bitewings and pedontic bitewings utilizing correct positioning and exposure settings.", "score": 50, "skills": ["Dental Radiography", "Expose and Evaluate"], "why": "Covers exposing dental images in general; occlusal and other supplemental views are not named.",
+     "asked_by": [
+      {"college": "Santa Rosa Junior College", "code": "DE 55A", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Demonstrate supplemental imaging techniques of occlusal, buccal object, distal-oblique third molar, vertical bitewings and pedontic bitewings utilizing correct positioning and exposure settings."},
+      {"college": "Cerritos College", "code": "DH 312", "kind": "outcome", "read": "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json", "says": "Determine the proper exposure, processing and mounting of bite-wing, full-mouth, occlusal and digital radiographic series that are both diagnostic and technically acceptable."},
+      {"college": "Fresno City College", "code": "DA 3L", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Demonstrate knowledge of appropriate patient care skills, proper infection control, and safe practices and processing procedures relating to dental xray equipment for digital and panoramic radiographic exposure."},
+      {"college": "Sacramento City College", "code": "DAST 107", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "interpret basic caries, periodontal and periapical disease processes on intra-oral and panoramic dental radiographs with beginning level competence."},
+      {"college": "West Los Angeles College", "code": "DEN AST 8", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "Describe intraoral techniques for bitewings, occlusal films and periapicals including currently accepted methods, but emphasizing the paralleling technique for periapicals.", "printed_code": "DEN AST 008"}
+     ]}
+   ]},
+  {
+   "id": "DENT M1020",
+   "title": "Clinical Chairside Assisting",
+   "fits": "The chairside course: the daily work the certification is named for.",
+   "on_file": ["Chaffey College", "Citrus College", "College of Marin", "Monterey Peninsula College", "Orange Coast College", "Sacramento City College"],
+   "rows": [
+    {"says": "Develop safety and infection control practices consistent with state and federal guidelines.", "score": 90, "skills": ["Dental Infection Control", "Instrument Processing", "Occupational Safety", "Preventing Disease Transmission"], "why": "Covers infection control, instrument processing and occupational safety; state guidelines are not named.",
+     "asked_by": [
+      {"college": "Chaffey College", "code": "DENTAL 415", "kind": "outcome", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Develop safety and infection control practices consistent with state and federal guidelines."},
+      {"college": "Citrus College", "code": "DENT 104", "kind": "objective", "read": "kb/course_outcomes/citruscollege/read_48075657356_p3of3.json", "says": "demonstrate and apply knowledge of infection control, sterilization and safety standards"},
+      {"college": "College of Marin", "code": "DENT 180", "kind": "objective", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Integrating theory with practice, apply appropriate infection control standards within current legal and ethical guidelines for personal, professional, and community safety."},
+      {"college": "Monterey Peninsula College", "code": "DNTL 102", "kind": "outcome", "read": "kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json", "says": "Apply knowledge of infection control standard of practice in the dental office setting, such as disinfection, sterilization, use of barrier techniques and protective attire."},
+      {"college": "Orange Coast College", "code": "DA A110", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_42585338847_p2of4.json", "says": "Describe and demonstrate restorative dentistry principles while utilizing four-handed, sit-down applications, implementing appropriate patient care and specific infection control procedures in dentistry as mandated by OSHA."},
+      {"college": "Sacramento City College", "code": "DAST 102", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "describe and demonstrate the appropriate methods for maintenance of dental operatories and equipment including appropriate infection control measures."}
+     ]},
+    {"says": "identify instruments, materials, and techniques used in all aspects of dentistry.", "score": 90, "skills": ["Chairside Assisting", "Dental Instruments", "Dental Materials"], "why": "Covers dental instruments, dental materials and chairside assisting; every branch of dentistry is not named.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "DAST 102", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "identify instruments, materials, and techniques used in all aspects of dentistry."},
+      {"college": "Citrus College", "code": "DENT 104", "kind": "objective", "read": "kb/course_outcomes/citruscollege/read_48075657356_p3of3.json", "says": "demonstrate knowledge of and ability to identify instruments and set up instruments trays and commonly used in restorative dentistry"},
+      {"college": "College of Marin", "code": "DENT 180", "kind": "objective", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Determine the identification, use, and care of dental equipment and hand and rotary instruments."},
+      {"college": "Monterey Peninsula College", "code": "DNTL 102", "kind": "objective", "read": "kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json", "says": "Explain and apply the uses of the basic tray set-up, mouth mirror, explorer, cotton forceps, periodontal probe, cotton rolls, gauze squares, saliva ejector, high volume evacuator, and dental floss"}
+     ]},
+    {"says": "identify, manipulate and maintain all types of dental operating equipment", "score": 35, "skills": ["Prepare Treatment Room"], "why": "Covers preparing the treatment room; using and maintaining the equipment is not named.",
+     "asked_by": [
+      {"college": "Citrus College", "code": "DENT 104", "kind": "objective", "read": "kb/course_outcomes/citruscollege/read_48075657356_p3of3.json", "says": "identify, manipulate and maintain all types of dental operating equipment"},
+      {"college": "College of Marin", "code": "DENT 180", "kind": "objective", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Determine the identification, use, and care of dental equipment and hand and rotary instruments."},
+      {"college": "Orange Coast College", "code": "DA A110", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p2of4.json", "says": "Identify the principles and demonstrate the operation, use and maintenance of dental equipment routinely used in general practice in accordance with the manufacturer?s direction."},
+      {"college": "Sacramento City College", "code": "DAST 102", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "describe and demonstrate the appropriate methods for maintenance of dental operatories and equipment including appropriate infection control measures."}
+     ]},
+    {"says": "Distinguish the dental assistant's role in four-handed dentistry to state and national industry standards; measured by written examination.", "score": 100, "skills": ["Four-Handed Dentistry"], "why": "Covers four-handed dentistry.",
+     "asked_by": [
+      {"college": "College of Marin", "code": "DENT 180", "kind": "outcome", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Distinguish the dental assistant's role in four-handed dentistry to state and national industry standards; measured by written examination."},
+      {"college": "Monterey Peninsula College", "code": "DNTL 102", "kind": "outcome", "read": "kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json", "says": "Apply knowledge of the principle of four-handed sit-down dentistry, including patient, operator and assistant positions for access to all areas of the mouth, zones of activity, tray set-ups, principles of instrument exchange and oral examination techniques."},
+      {"college": "Orange Coast College", "code": "DA A110", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_42585338847_p2of4.json", "says": "Describe and demonstrate restorative dentistry principles while utilizing four-handed, sit-down applications, implementing appropriate patient care and specific infection control procedures in dentistry as mandated by OSHA."},
+      {"college": "Sacramento City College", "code": "DAST 102", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "demonstrate the ability to properly exchange instruments from prepared tray set-ups to dental operator."}
+     ]},
+    {"says": "Recognize, use and interpret commonly used charting symbols on a patient's record.", "score": 100, "skills": ["Dental Charting", "Patient Documentation"], "why": "Covers dental charting and patient documentation.",
+     "asked_by": [
+      {"college": "Chaffey College", "code": "DENTAL 415", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Recognize, use and interpret commonly used charting symbols on a patient's record."},
+      {"college": "Citrus College", "code": "DENT 104", "kind": "objective", "read": "kb/course_outcomes/citruscollege/read_48075657356_p3of3.json", "says": "record dictated diagnosis and treatment (in a patient chart) in a manner consistent with current standards"},
+      {"college": "Monterey Peninsula College", "code": "DNTL 102", "kind": "outcome", "read": "kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json", "says": "Perform an extraoral and intraoral examination using inspection/palpation methods and record the findings on the patient's treatment record."},
+      {"college": "Orange Coast College", "code": "DA A110", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p2of4.json", "says": "Given a patient, recognize and chart obvious carious lesions, missing teeth, and existing restorations."}
+     ]},
+    {"says": "apply and adapt various isolation devices.", "score": 35, "skills": ["Chairside Assisting"], "why": "Covers chairside assisting in general; isolation devices are not named.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "DAST 102", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "apply and adapt various isolation devices."},
+      {"college": "Monterey Peninsula College", "code": "DNTL 102", "kind": "objective", "read": "kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json", "says": "Explain and apply the uses of the basic tray set-up, mouth mirror, explorer, cotton forceps, periodontal probe, cotton rolls, gauze squares, saliva ejector, high volume evacuator, and dental floss"}
+     ]},
+    {"says": "Demonstrate knowledge of the state dental practice act and scope of practice", "score": 0, "skills": [], "why": "The state's dental practice act is not among the topics DANB lists.",
+     "asked_by": [
+      {"college": "Orange Coast College", "code": "DA A110", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p2of4.json", "says": "Demonstrate knowledge of the state dental practice act and scope of practice"},
+      {"college": "Monterey Peninsula College", "code": "DNTL 102", "kind": "objective", "read": "kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json", "says": "Explain the position of the state Dental Practice Act with regard to the dental assistant’s duties, specifically those performed in this course."}
+     ]},
+    {"says": "Develop entry-level knowledge and skill to successfully assist the dentist at chairside and perform the duties of a dental assistant.", "score": 100, "skills": ["Chairside Assisting"], "why": "Covers chairside assisting.",
+     "asked_by": [
+      {"college": "Chaffey College", "code": "DENTAL 415", "kind": "outcome", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Develop entry-level knowledge and skill to successfully assist the dentist at chairside and perform the duties of a dental assistant."},
+      {"college": "College of Marin", "code": "DENT 180", "kind": "outcome", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Integrating theory and lab from sequential coursework with preclinical practice experiences, students will be able to function as a chairside dental assistant to clinical level competency in preparation for external rotation experiences; measured by objective evaluation criteria."},
+      {"college": "Citrus College", "code": "DENT 104", "kind": "objective", "read": "kb/course_outcomes/citruscollege/read_48075657356_p3of3.json", "says": "demonstrate knowledge of and ability to perform all duties relative to chairside assisting"}
+     ]},
+    {"says": "accurately acquire patient vital signs while demonstrating appropriate and compassionate communication with patients.", "score": 40, "skills": ["Patient Communication"], "why": "Covers communication with patients; taking vital signs is not named.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "DAST 102", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "accurately acquire patient vital signs while demonstrating appropriate and compassionate communication with patients."},
+      {"college": "Monterey Peninsula College", "code": "DNTL 102", "kind": "outcome", "read": "kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json", "says": "Describe the steps in obtaining the baseline vital signs on a patient to include radial and carotid pulse, respiration, oral temperature, blood pressure and the palpatory step to obtain blood pressure."}
+     ]},
+    {"says": "demonstrate the ability to take accurate impressions and pour and trim models.", "score": 50, "skills": ["Dental Materials", "Lab Procedures"], "why": "Covers dental materials and laboratory procedures; taking an impression is not named.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "DAST 102", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "demonstrate the ability to take accurate impressions and pour and trim models."},
+      {"college": "Monterey Peninsula College", "code": "DNTL 102", "kind": "outcome", "read": "kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json", "says": "Create and evaluate an alginate impression for the construction of a diagnostic model."}
+     ]}
+   ]},
+  {
+   "id": "DENT M1079",
+   "title": "Dental Materials",
+   "fits": "The dental materials course; dental materials and laboratory procedures are topics of the certification.",
+   "on_file": ["Cabrillo College", "Cerritos College", "Chabot College", "Chaffey College", "College of Marin", "Fresno City College", "Los Angeles City College", "Palomar College", "Sacramento City College", "San Diego Mesa College", "Shasta College", "Southwestern College"],
+   "rows": [
+    {"says": "Describe the properties of dental materials.", "score": 65, "skills": ["Dental Materials"], "why": "Covers dental materials as a topic; their properties are not named.",
+     "asked_by": [
+      {"college": "San Diego Mesa College", "code": "DENA 118", "kind": "outcome", "read": "kb/course_outcomes/sdccd/read_43566273142_p1of4.json", "says": "Describe the properties of dental materials."},
+      {"college": "Cerritos College", "code": "DH 232L", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Students identify and describe the use, properties and manipulation of dental materials used in the dental environment."},
+      {"college": "Chabot College", "code": "DHYG 55A", "kind": "outcome", "read": "kb/course_outcomes/chabot/read_44472580748_p3of3.json", "says": "Distinguish and discuss the properties related to dental materials"},
+      {"college": "Chaffey College", "code": "DENTAL 425", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Discuss direct restorative and esthetic materials to include the following: properties of amalgam, properties of composite resin, properties of glass ionomers, properties of temporary restorative materials."},
+      {"college": "College of Marin", "code": "DENT 174", "kind": "objective", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Identify properties of dental materials as they relate to four-handed dentistry and RDA roles and responsibilities."},
+      {"college": "Fresno City College", "code": "DH 2", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Identify the composition, properties, and uses of dental materials."},
+      {"college": "Palomar College", "code": "DA 60", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p2of4.json", "says": "Explain the physical structures and properties of dental materials."},
+      {"college": "Sacramento City College", "code": "DHYG 127", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "recognize, list, and describe properties and procedures that affect the manipulation, placement, and effectiveness of dental materials."},
+      {"college": "Shasta College", "code": "DNTL 32", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Examine the concepts of restorative cements, bases, and liners to determine their functional and working properties."}
+     ]},
+    {"says": "Identify various dental materials including their utilization in dentistry.", "score": 75, "skills": ["Dental Materials"], "why": "Covers dental materials as a topic; the use of each one is not named.",
+     "asked_by": [
+      {"college": "San Diego Mesa College", "code": "DENA 118", "kind": "outcome", "read": "kb/course_outcomes/sdccd/read_43566273142_p1of4.json", "says": "Identify various dental materials including their utilization in dentistry."},
+      {"college": "Cerritos College", "code": "DH 232L", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Students identify and describe the use, properties and manipulation of dental materials used in the dental environment."},
+      {"college": "Fresno City College", "code": "DH 2", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Identify the composition, properties, and uses of dental materials."},
+      {"college": "Los Angeles City College", "code": "DEN TEK 106", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Demonstrate the knowledge and ability to select the appropriate dental materials and follow the dentist case prescription instructions, for the fabrication of fixed prosthodontic restorations according to established clinical standards"},
+      {"college": "Palomar College", "code": "DA 60", "kind": "outcome", "read": "kb/course_outcomes/palomar/read_44695267546_p2of4.json", "says": "Upon course completion students will identify and describe applications for dental materials used in the laboratory portion of this class."},
+      {"college": "Sacramento City College", "code": "DHYG 127", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "define and describe the use of dental amalgam and composite restorations."},
+      {"college": "Shasta College", "code": "DNTL 32", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Distinguish the use of restorative cements, bases, and liners."},
+      {"college": "Southwestern College", "code": "DH 116", "kind": "outcome", "read": "kb/course_outcomes/grok_southwestern/read_20261210185101_p1of1.json", "says": "Differentiate Dental Materials and procedures from a scientific and clinical understanding so that as a Dental Hygienist they can relate and evaluate the material's applications to the patient's periodontal health. (DH 116; ISLO 5)"},
+      {"college": "Chabot College", "code": "DHYG 55A", "kind": "objective", "read": "kb/course_outcomes/chabot/read_44472580748_p3of3.json", "says": "distinguish the properties and uses of the following dental materials:"}
+     ]},
+    {"says": "Demonstrate taking an alginate impression, and pouring and trimming the associated model", "score": 50, "skills": ["Dental Materials", "Lab Procedures"], "why": "Covers dental materials and laboratory procedures; taking an alginate impression is not named.",
+     "asked_by": [
+      {"college": "Chabot College", "code": "DHYG 55A", "kind": "outcome", "read": "kb/course_outcomes/chabot/read_44472580748_p3of3.json", "says": "Demonstrate taking an alginate impression, and pouring and trimming the associated model"},
+      {"college": "Cerritos College", "code": "DH 232L", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Students demonstrate the manipulation of materials in the laboratory setting such as alginates, sealants and bleaching materials, etc."},
+      {"college": "Fresno City College", "code": "DH 2", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Take impressions and construct models of the human dentition."},
+      {"college": "Sacramento City College", "code": "DHYG 127", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "describe and demonstrate the appropriate method for taking, pouring, and trimming alginate impressions for study casts, opposing models, and bleaching trays."}
+     ]},
+    {"says": "Demonstrate knowledge of the safety precautions and infection control standards associated with manipulation and care of laboratory equipment.", "score": 85, "skills": ["Dental Infection Control", "Lab Procedures", "Occupational Safety"], "why": "Covers infection control, occupational safety and laboratory procedures; care of laboratory equipment is not named.",
+     "asked_by": [
+      {"college": "Chaffey College", "code": "DENTAL 425", "kind": "outcome", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Demonstrate knowledge of the safety precautions and infection control standards associated with manipulation and care of laboratory equipment."},
+      {"college": "College of Marin", "code": "DENT 174", "kind": "outcome", "read": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json", "says": "Integrating theory and practice, students will demonstrate to entry level competency, safe appropriate four-handed dental materials application within the RDA scope of practice; measured by predetermined objective evaluation criteria."},
+      {"college": "Fresno City College", "code": "DH 709", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Interpret the composition, properties, and uses of dental materials through Safety Data Sheets."},
+      {"college": "Palomar College", "code": "DA 60", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p2of4.json", "says": "Describe the steps for safety, storing, handling and disposal of hazardous materials."},
+      {"college": "San Diego Mesa College", "code": "DENA 118", "kind": "outcome", "read": "kb/course_outcomes/sdccd/read_43566273142_p1of4.json", "says": "Match safety requirements to various dental materials."}
+     ]},
+    {"says": "recognize, list, and describe properties and procedures that affect the manipulation, placement, and effectiveness of dental materials.", "score": 50, "skills": ["Chairside Assisting", "Dental Materials"], "why": "Covers dental materials and chairside assisting; mixing and placing a material are not named.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "DHYG 127", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "recognize, list, and describe properties and procedures that affect the manipulation, placement, and effectiveness of dental materials."},
+      {"college": "Cerritos College", "code": "DH 232L", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Students identify and describe the use, properties and manipulation of dental materials used in the dental environment."},
+      {"college": "Palomar College", "code": "DA 60", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p2of4.json", "says": "Describe variables in the manipulation of a dental material."},
+      {"college": "San Diego Mesa College", "code": "DENA 118", "kind": "objective", "read": "kb/course_outcomes/sdccd/read_43566273142_p1of4.json", "says": "List the physical properties, composition, mixing time, working time, and setting reactions of dental materials."},
+      {"college": "Shasta College", "code": "DNTL 32", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Integrate the concepts concerning gypsum products used in dentistry into the handling and manipulating of the material (study models)."}
+     ]},
+    {"says": "define and describe the use of dental amalgam and composite restorations.", "score": 50, "skills": ["Dental Materials"], "why": "Covers dental materials as a topic; amalgam and composite are not named.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "DHYG 127", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "define and describe the use of dental amalgam and composite restorations."},
+      {"college": "Chaffey College", "code": "DENTAL 425", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Discuss direct restorative and esthetic materials to include the following: properties of amalgam, properties of composite resin, properties of glass ionomers, properties of temporary restorative materials."},
+      {"college": "Palomar College", "code": "DA 60", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p2of4.json", "says": "Identify the considerations that are involved in the proper selection of restorative materials."},
+      {"college": "San Diego Mesa College", "code": "DENA 118", "kind": "objective", "read": "kb/course_outcomes/sdccd/read_43566273142_p1of4.json", "says": "List at least three of the biological, physical and general considerations the dentist takes into account when selecting a restorative material for the oral environment."}
+     ]},
+    {"says": "Fabricate a bleaching tray and/or mouthguard", "score": 30, "skills": ["Lab Procedures"], "why": "Covers laboratory procedures as a topic; bleaching trays and mouthguards are not named.",
+     "asked_by": [
+      {"college": "Chabot College", "code": "DHYG 55A", "kind": "outcome", "read": "kb/course_outcomes/chabot/read_44472580748_p3of3.json", "says": "Fabricate a bleaching tray and/or mouthguard"}
+     ]},
+    {"says": "Describe materials used in provisional restorations.", "score": 50, "skills": ["Dental Materials"], "why": "Covers dental materials as a topic; provisional restorations are not named.",
+     "asked_by": [
+      {"college": "Palomar College", "code": "DA 60", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p2of4.json", "says": "Describe materials used in provisional restorations."},
+      {"college": "Chabot College", "code": "DHYG 55A", "kind": "outcome", "read": "kb/course_outcomes/chabot/read_44472580748_p3of3.json", "says": "Demonstrate placement of : Tofflemire matrix, IRM temporary restoration, rubber dam, dental sealant, and periodontal dressing to competency"},
+      {"college": "Chaffey College", "code": "DENTAL 425", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Discuss direct restorative and esthetic materials to include the following: properties of amalgam, properties of composite resin, properties of glass ionomers, properties of temporary restorative materials."},
+      {"college": "Fresno City College", "code": "DH 2", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Prepare, place and finish a Direct Provisional Restoration on an artificial tooth."},
+      {"college": "Shasta College", "code": "DNTL 32", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Consider the unique abilities and limitations of using temporary."}
+     ]},
+    {"says": "Compare and contrast impression materials in terms of their composition characteristics and application in dentistry.", "score": 50, "skills": ["Dental Materials"], "why": "Covers dental materials as a topic; impression materials are not named.",
+     "asked_by": [
+      {"college": "Palomar College", "code": "DA 60", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p2of4.json", "says": "Compare and contrast impression materials in terms of their composition characteristics and application in dentistry."},
+      {"college": "Chaffey College", "code": "DENTAL 425", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Discuss elastomeric and hydrocolloid impression materials, use, mixing techniques and application."},
+      {"college": "Los Angeles City College", "code": "DEN TEK 106", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Impression Materials Define and describe Purpose of Impression Materials Define and describe Desirable Qualities Define and describe Alginate Hydrocolloids Define and describe Agar Hydrocolloids Define and describe Elasomeric Impression Materials Define and describe Occlusal Registration Materials Define and describe Impression Trays Define and describe Die, Cast and Model Materials."},
+      {"college": "Shasta College", "code": "DNTL 32", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Describe the unique characteristics of alginate impression materials."}
+     ]},
+    {"says": "Compare the types of various cements, bases and liners common to dentistry.", "score": 50, "skills": ["Dental Materials"], "why": "Covers dental materials as a topic; cements, bases and liners are not named.",
+     "asked_by": [
+      {"college": "Chaffey College", "code": "DENTAL 425", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Compare the types of various cements, bases and liners common to dentistry."},
+      {"college": "Shasta College", "code": "DNTL 32", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Examine the concepts of restorative cements, bases, and liners to determine their functional and working properties."},
+      {"college": "Shasta College", "code": "DNTL 32", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Distinguish the use of restorative cements, bases, and liners."},
+      {"college": "Palomar College", "code": "DA 60", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p2of4.json", "says": "Properly mix dental luting cements, bases and liners."},
+      {"college": "San Diego Mesa College", "code": "DENA 118", "kind": "objective", "read": "kb/course_outcomes/sdccd/read_43566273142_p1of4.json", "says": "Differentiate between a variety of dental cements for temporary restorations, luting, lining and bases, and list chemical content and handling."}
+     ]}
+   ]}
+ ]
+}

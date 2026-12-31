@@ -1,0 +1,246 @@
+{
+ "credential": "Ducks Unlimited Ecology Conservation & Management Certification",
+ "issuer": "Ducks Unlimited",
+ "k": "ce-fdc975b0-6f14-4057-b865-171318775137",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "ducks unlimited|ducks unlimited ecology conservation and management certification", "commit": "23aff9b6138cb29c673bfe52284092ebb9221dcc", "url": "https://www.credly.com/org/ducks-unlimited/badge/ducks-unlimited-ecology-conservation-management-certification"},
+ "skills": [
+  ["Conservation Biology", ""],
+  ["Ecological Principles", ""],
+  ["Ecological Systems", ""],
+  ["Ecology", ""],
+  ["Ecosystem", ""],
+  ["Forestry", ""],
+  ["Game & Upland Birds", ""],
+  ["Habitat Conservation & Management", ""],
+  ["Species Identification", ""],
+  ["Sustainability", ""],
+  ["Waterfowl", ""],
+  ["Wetland Conservation", ""],
+  ["Wildlife Biology", ""],
+  ["Wildlife Conservation", ""],
+  ["Wildlife Habitats", ""],
+  ["Wildlife Management", ""],
+  ["Habitat, forest, grasslands, wetlands and waterfowl conservation and management", ""]
+ ],
+ "courses": [
+  {
+   "id": "AGRI M1127",
+   "title": "Introduction to Wildlife Ecology and Management",
+   "fits": "The wildlife management course: wildlife, their habitats and how both are managed.",
+   "on_file": ["American River College", "Bakersfield College", "Butte College", "Citrus College", "College of the Desert", "College of the Redwoods", "Feather River College", "Madera College", "Moorpark College", "Reedley College", "Santa Rosa Junior College", "Shasta College", "Victor Valley College"],
+   "rows": [
+    {"says": "identify several wildlife management concepts and techniques", "score": 100, "skills": ["Wildlife Management"], "why": "Covers wildlife management.",
+     "asked_by": [
+      {"college": "Reedley College", "code": "FOR 14", "kind": "outcome", "read": "kb/course_outcomes/reedley/read_47617130972_p1of2.json", "says": "identify several wildlife management concepts and techniques"},
+      {"college": "Bakersfield College", "code": "FORE B3", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "classify multiple use wildlife management including new and reintroduced populations, slow growth, stable/cyclic/irruptive populations and a \"harvestable surplus.\"", "printed_code": "FOREB3"},
+      {"college": "Butte College", "code": "NR 55", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Evaluate various wildlife management techniques used in habitat modification and population estimation."},
+      {"college": "College of the Desert", "code": "NR 3", "kind": "outcome", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Examine the basic skills and techniques involved in wildlife management.", "printed_code": "NR 003"},
+      {"college": "Feather River College", "code": "ENVR 240", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Distinguish between the various wildlife management techniques and apply appropriate approaches to specific situations."},
+      {"college": "Madera College", "code": "NR 14", "kind": "outcome", "read": "kb/course_outcomes/madera/read_52119799261_p1of1.json", "says": "Differentiate several wildlife management concepts and select an appropriate one when given a set of criteria."},
+      {"college": "Santa Rosa Junior College", "code": "NRM 84", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Compare and contrast fish and wildlife conservation management principles and practices."},
+      {"college": "Shasta College", "code": "AGNR 70", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Wildlife Management Solutions: Given a specific management concern, the student will be able to apply wildlife management principles and techniques to evaluate possible solutions."},
+      {"college": "Victor Valley College", "code": "AGNR 177", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Evaluate the principles that support effective wildlife management."}
+     ]},
+    {"says": "Describe the basic habitat requirements of North American fish and wildlife.", "score": 85, "skills": ["Wildlife Habitats"], "why": "Covers wildlife habitats; the needs of fish are not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "NR 55", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Describe the basic habitat requirements of North American fish and wildlife."},
+      {"college": "American River College", "code": "NATR 302", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "assess species-specific aspects of life history and natural history, including movements, behavior, reproduction, and habitat requirements."},
+      {"college": "College of the Redwoods", "code": "FNR 87", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "(LEC) Describe and analyze the factors affecting wildlife populations including habitat relationships, species ecology, and human impacts."},
+      {"college": "Madera College", "code": "NR 14", "kind": "outcome", "read": "kb/course_outcomes/madera/read_52119799261_p1of1.json", "says": "Identify western mammals, birds, and fish and discuss the basic habitat requirements."},
+      {"college": "Shasta College", "code": "AGNR 70", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Identification of Animal Habitats: Given a species of bird or mammal, the student will be able to identify the animal and explain its habitat requirements while discussing human impacts affecting its survival."}
+     ]},
+    {"says": "Evaluate ecological relationships and population dynamics within and among wildlife populations.", "score": 75, "skills": ["Ecological Principles", "Ecology", "Wildlife Biology"], "why": "Covers ecology and wildlife biology; how a population grows and shrinks is not named.",
+     "asked_by": [
+      {"college": "Feather River College", "code": "ENVR 240", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Evaluate ecological relationships and population dynamics within and among wildlife populations."},
+      {"college": "American River College", "code": "NATR 302", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "evaluate ecological relationships within and among wildlife populations."},
+      {"college": "Citrus College", "code": "FOR 106", "kind": "objective", "read": "kb/course_outcomes/citruscollege/read_48075657356_p3of3.json", "says": "identify ecological factors which effect diversity and stability of wildlife populations"},
+      {"college": "College of the Desert", "code": "NR 3", "kind": "objective", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Explain basic ecological concepts.", "printed_code": "NR 003"},
+      {"college": "College of the Redwoods", "code": "FNR 87", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "(LEC) Describe and analyze the factors affecting wildlife populations including habitat relationships, species ecology, and human impacts."},
+      {"college": "Madera College", "code": "NR 14", "kind": "objective", "read": "kb/course_outcomes/madera/read_52119799261_p1of1.json", "says": "Describe ecological principles important to wildlife management."},
+      {"college": "Moorpark College", "code": "ANCT M08", "kind": "outcome", "read": "kb/course_outcomes/vcccd_moorpark/read_52129237815_p1of1.json", "says": "explain the interdependence of living species in the natural world."},
+      {"college": "Reedley College", "code": "FOR 14", "kind": "objective", "read": "kb/course_outcomes/reedley/read_47617130972_p1of2.json", "says": "Describe ecological principles important to wildlife management."}
+     ]},
+    {"says": "Conduct population estimates of birds and small mammals.", "score": 35, "skills": ["Wildlife Biology", "Wildlife Management"], "why": "Covers wildlife biology and management as topics; estimating a population is not named.",
+     "asked_by": [
+      {"college": "Madera College", "code": "NR 14", "kind": "outcome", "read": "kb/course_outcomes/madera/read_52119799261_p1of1.json", "says": "Conduct population estimates of birds and small mammals."},
+      {"college": "American River College", "code": "NATR 302", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "analyze the physical environment and apply wildlife inventory techniques."},
+      {"college": "Butte College", "code": "NR 55", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Evaluate various wildlife management techniques used in habitat modification and population estimation."},
+      {"college": "Reedley College", "code": "FOR 14", "kind": "outcome", "read": "kb/course_outcomes/reedley/read_47617130972_p1of2.json", "says": "demonstrate field protocols for estimating bird and mammal populations using appropriate techniques"},
+      {"college": "Santa Rosa Junior College", "code": "NRM 84", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Demonstrate knowledge of local and regional wildlife species using common field techniques including population estimation."},
+      {"college": "Shasta College", "code": "AGNR 70", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Assess the use of various wildlife management techniques involved in habitat modification and population estimation."},
+      {"college": "Victor Valley College", "code": "AGNR 177", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Evaluate specific tools to determine fish and wildlife population numbers."}
+     ]},
+    {"says": "Analyze human impact on wildlife populations and habitat.", "score": 40, "skills": ["Sustainability", "Wildlife Conservation"], "why": "Covers sustainability and wildlife conservation; the effect of people on wildlife is not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "NR 55", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Analyze human impact on wildlife populations and habitat."},
+      {"college": "College of the Redwoods", "code": "FNR 87", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "(LEC) Describe and analyze the factors affecting wildlife populations including habitat relationships, species ecology, and human impacts."},
+      {"college": "Madera College", "code": "NR 14", "kind": "objective", "read": "kb/course_outcomes/madera/read_52119799261_p1of1.json", "says": "Evaluate the role of human's impact on wildlife management."},
+      {"college": "Reedley College", "code": "FOR 14", "kind": "objective", "read": "kb/course_outcomes/reedley/read_47617130972_p1of2.json", "says": "Evaluate the role of human's impact on wildlife management."},
+      {"college": "Santa Rosa Junior College", "code": "NRM 84", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Evaluate the impact of human beings on wildlife management."},
+      {"college": "Shasta College", "code": "AGNR 70", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Evaluate the role of the human impact in wildlife management."}
+     ]},
+    {"says": "Identify common North American wildlife species using keys and reference books and describe the natural history of those species.", "score": 80, "skills": ["Species Identification", "Wildlife Biology"], "why": "Covers species identification and wildlife biology; using keys, and natural history, are not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "NR 55", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Identify common North American wildlife species using keys and reference books and describe the natural history of those species."},
+      {"college": "Madera College", "code": "NR 14", "kind": "outcome", "read": "kb/course_outcomes/madera/read_52119799261_p1of1.json", "says": "Identify western mammals, birds, and fish and discuss the basic habitat requirements."},
+      {"college": "Santa Rosa Junior College", "code": "NRM 84", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Demonstrate knowledge of local and regional wildlife species using common field techniques including population estimation."},
+      {"college": "Shasta College", "code": "AGNR 70", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Identification of Animal Habitats: Given a species of bird or mammal, the student will be able to identify the animal and explain its habitat requirements while discussing human impacts affecting its survival."},
+      {"college": "Victor Valley College", "code": "AGNR 177", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Identify the common wildlife using keys, field guides and reference books."}
+     ]},
+    {"says": "Evaluate the role of wildlife management in endangered species recovery.", "score": 60, "skills": ["Wildlife Conservation", "Wildlife Management"], "why": "Covers wildlife conservation and management; endangered species are not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "NR 55", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Evaluate the role of wildlife management in endangered species recovery."},
+      {"college": "Madera College", "code": "NR 14", "kind": "objective", "read": "kb/course_outcomes/madera/read_52119799261_p1of1.json", "says": "Evaluate the role of wildlife management in endangered species recovery."},
+      {"college": "Reedley College", "code": "FOR 14", "kind": "objective", "read": "kb/course_outcomes/reedley/read_47617130972_p1of2.json", "says": "Evaluate the role of wildlife management in endangered species recovery."},
+      {"college": "Shasta College", "code": "AGNR 70", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Evaluate the role of wildlife management in endangered species recovery."},
+      {"college": "Victor Valley College", "code": "AGNR 177", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Evaluate the role of wildlife management in endangered species recovery"}
+     ]},
+    {"says": "assess species-specific aspects of life history and natural history, including movements, behavior, reproduction, and habitat requirements.", "score": 60, "skills": ["Wildlife Biology", "Wildlife Habitats"], "why": "Covers wildlife biology and habitats; movements, behavior and reproduction are not named.",
+     "asked_by": [
+      {"college": "American River College", "code": "NATR 302", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "assess species-specific aspects of life history and natural history, including movements, behavior, reproduction, and habitat requirements."},
+      {"college": "Butte College", "code": "NR 55", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Identify common North American wildlife species using keys and reference books and describe the natural history of those species."},
+      {"college": "Madera College", "code": "NR 14", "kind": "objective", "read": "kb/course_outcomes/madera/read_52119799261_p1of1.json", "says": "Describe life history of wildlife species."},
+      {"college": "Santa Rosa Junior College", "code": "NRM 84", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Describe the life histories of several wildlife species."},
+      {"college": "Victor Valley College", "code": "AGNR 177", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Prepare and present a quality report or power point presentation about the life history of an assigned wildlife species."}
+     ]},
+    {"says": "Explain foundational laws and policies impacting wildlife conservation and management.", "score": 0, "skills": [], "why": "Wildlife laws and policies are not among the topics Ducks Unlimited lists.",
+     "asked_by": [
+      {"college": "Feather River College", "code": "ENVR 240", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Explain foundational laws and policies impacting wildlife conservation and management."},
+      {"college": "College of the Desert", "code": "NR 3", "kind": "objective", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Demonstrate an understanding of major game laws and regulations.", "printed_code": "NR 003"},
+      {"college": "College of the Redwoods", "code": "FNR 87", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "(LEC) Discuss the impacts of forest management, agriculture, and other human endeavors, including policy decisions, on wildlife."},
+      {"college": "Victor Valley College", "code": "AGNR 177", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Apply scientific knowledge, natural resource policy, and sustainable practice to the management of wildlife resources."}
+     ]},
+    {"says": "Discuss and analyze techniques and issues relating to habitat management.", "score": 100, "skills": ["Habitat Conservation & Management"], "why": "Covers habitat conservation and management.",
+     "asked_by": [
+      {"college": "Santa Rosa Junior College", "code": "NRM 84", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Discuss and analyze techniques and issues relating to habitat management."},
+      {"college": "Bakersfield College", "code": "FORE B3", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "Understand how wildlife populations can be managed using disturbance and succession to control habitat quality for wildlife.", "printed_code": "FOREB3"},
+      {"college": "Butte College", "code": "NR 55", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Evaluate various wildlife management techniques used in habitat modification and population estimation."},
+      {"college": "Moorpark College", "code": "ANCT M08", "kind": "objective", "read": "kb/course_outcomes/vcccd_moorpark/read_52129237815_p1of1.json", "says": "define the problems encountered in preserving the habitats of wildlife species."},
+      {"college": "Reedley College", "code": "FOR 14", "kind": "objective", "read": "kb/course_outcomes/reedley/read_47617130972_p1of2.json", "says": "Evaluate the use of various wildlife management techniques involved in habitat modification and population estimation."},
+      {"college": "Shasta College", "code": "AGNR 70", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Assess the use of various wildlife management techniques involved in habitat modification and population estimation."}
+     ]}
+   ]},
+  {
+   "id": "BIOL M1136",
+   "title": "Wildlife Biology",
+   "fits": "The wildlife biology course; wildlife biology is a topic of the certification.",
+   "on_file": ["College of San Mateo", "Evergreen Valley College", "Long Beach City College"],
+   "rows": [
+    {"says": "Explain the concepts of wildlife, wildlife management, and sustainable use of natural resources.", "score": 100, "skills": ["Sustainability", "Wildlife Biology", "Wildlife Management"], "why": "Covers wildlife biology, wildlife management and sustainability.",
+     "asked_by": [
+      {"college": "College of San Mateo", "code": "BIOL 184", "kind": "outcome", "read": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json", "says": "Explain the concepts of wildlife, wildlife management, and sustainable use of natural resources."}
+     ]},
+    {"says": "Demonstrate knowledge of wildlife diversity and conservation.", "score": 90, "skills": ["Species Identification", "Wildlife Biology", "Wildlife Conservation"], "why": "Covers species identification, wildlife biology and wildlife conservation; diversity is not named.",
+     "asked_by": [
+      {"college": "College of San Mateo", "code": "BIOL 184", "kind": "outcome", "read": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json", "says": "Demonstrate knowledge of wildlife diversity and conservation."}
+     ]},
+    {"says": "Apply ecological principles to evaluate the role of human impact on ecosystems.", "score": 60, "skills": ["Ecological Principles", "Ecological Systems", "Ecosystem"], "why": "Covers ecological principles and ecosystems; the effect of people is not named.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "BIO 30", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p1of4.json", "says": "Apply ecological principles to evaluate the role of human impact on ecosystems."},
+      {"college": "Evergreen Valley College", "code": "BIOL 65", "kind": "objective", "read": "kb/course_outcomes/grok_evergreen_valley/read_20261205122401_p1of1.json", "says": "Analyze biological scenarios involving wildlife to demonstrate understanding of population dynamics, community interactions, and energy transfer within ecosystems.", "printed_code": "BIOL 065"},
+      {"college": "College of San Mateo", "code": "BIOL 184", "kind": "objective", "read": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json", "says": "To introduce the characteristics, life histories, abundance, distribution, biology, ecology, economic importance and habitat interrelationships of the most common of the wildlife species of North America, with emphasis upon those vertebrates of the Pacific states, mainly the mammals and selected birds."}
+     ]},
+    {"says": "Explain scientific and biological principles as they pertain to wildlife.", "score": 80, "skills": ["Ecological Principles", "Wildlife Biology"], "why": "Covers wildlife biology and ecological principles; the scientific principles behind them are not named.",
+     "asked_by": [
+      {"college": "College of San Mateo", "code": "BIOL 184", "kind": "outcome", "read": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json", "says": "Explain scientific and biological principles as they pertain to wildlife."},
+      {"college": "Evergreen Valley College", "code": "BIOL 65", "kind": "outcome", "read": "kb/course_outcomes/grok_evergreen_valley/read_20261205122401_p1of1.json", "says": "Apply foundational biological theories, including evolution by natural selection, population ecology, and ecosystem dynamics, to explain patterns observed in wildlife systems.", "printed_code": "BIOL 065"}
+     ]},
+    {"says": "Explain the interactions of humans and wildlife.", "score": 25, "skills": ["Wildlife Management"], "why": "Covers wildlife management as a topic; how people and wildlife affect each other is not named.",
+     "asked_by": [
+      {"college": "College of San Mateo", "code": "BIOL 184", "kind": "outcome", "read": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json", "says": "Explain the interactions of humans and wildlife."},
+      {"college": "Evergreen Valley College", "code": "BIOL 65", "kind": "objective", "read": "kb/course_outcomes/grok_evergreen_valley/read_20261205122401_p1of1.json", "says": "Discuss ethical considerations associated with biological research, conservation practices, and human interactions with wildlife.", "printed_code": "BIOL 065"}
+     ]},
+    {"says": "Apply taxonomic principles to the identification of unknown organisms in a field setting.", "score": 70, "skills": ["Species Identification"], "why": "Covers species identification; taxonomy and practice in the field are not named.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "BIO 30", "kind": "objective", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p1of4.json", "says": "Apply taxonomic principles to the identification of unknown organisms in a field setting."}
+     ]},
+    {"says": "Compare the adaptations and distribution of terrestrial and marine organisms with biotic and abiotic factors of the environment.", "score": 40, "skills": ["Ecology", "Wildlife Habitats"], "why": "Covers ecology and wildlife habitats; adaptations and marine life are not named.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "BIO 30", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p1of4.json", "says": "Compare the adaptations and distribution of terrestrial and marine organisms with biotic and abiotic factors of the environment."},
+      {"college": "College of San Mateo", "code": "BIOL 184", "kind": "objective", "read": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json", "says": "To introduce the characteristics, life histories, abundance, distribution, biology, ecology, economic importance and habitat interrelationships of the most common of the wildlife species of North America, with emphasis upon those vertebrates of the Pacific states, mainly the mammals and selected birds."}
+     ]},
+    {"says": "Explain how scientific knowledge in biology is generated through observation, hypothesis formulation, testing, evidence-based reasoning, and revision.", "score": 0, "skills": [], "why": "The scientific method is not among the topics Ducks Unlimited lists.",
+     "asked_by": [
+      {"college": "Evergreen Valley College", "code": "BIOL 65", "kind": "outcome", "read": "kb/course_outcomes/grok_evergreen_valley/read_20261205122401_p1of1.json", "says": "Explain how scientific knowledge in biology is generated through observation, hypothesis formulation, testing, evidence-based reasoning, and revision.", "printed_code": "BIOL 065"}
+     ]}
+   ]},
+  {
+   "id": "BIOL M1070",
+   "title": "Conservation Biology",
+   "fits": "The conservation biology course; conservation biology is a topic of the certification.",
+   "on_file": ["American River College", "City College of San Francisco", "Cosumnes River College", "Fresno City College", "Glendale Community College", "Mt. San Antonio College", "Mt. San Jacinto College", "Sacramento City College", "Sierra College"],
+   "rows": [
+    {"says": "explain the basic concepts of population, community, and ecosystem ecology, and apply these to the understanding of conservation issues.", "score": 85, "skills": ["Conservation Biology", "Ecological Principles", "Ecology", "Ecosystem"], "why": "Covers ecology, ecosystems and conservation biology; population and community ecology are not named.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "explain the basic concepts of population, community, and ecosystem ecology, and apply these to the understanding of conservation issues."},
+      {"college": "American River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "apply fundamental biological and ecological terms, concepts, and principles to the critical analysis of conservation issues."},
+      {"college": "Cosumnes River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Explain the basic concepts of population, community, and ecosystem ecology and apply these to the analysis of conservation issues."},
+      {"college": "Fresno City College", "code": "BIOL 14", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Apply ecological principles to issues related to biological diversity."},
+      {"college": "Mt. San Antonio College", "code": "BIOL 25", "kind": "outcome", "read": "kb/course_outcomes/mtsac/read_44710704435_p2of5.json", "says": "Integrate principles of ecology to explain relationships between habitat loss and extinction."}
+     ]},
+    {"says": "Explain the importance of biological diversity to ecosystem function and society.", "score": 50, "skills": ["Conservation Biology", "Ecosystem"], "why": "Covers conservation biology and ecosystems as topics; biological diversity is not named.",
+     "asked_by": [
+      {"college": "Fresno City College", "code": "BIOL 14", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Explain the importance of biological diversity to ecosystem function and society."},
+      {"college": "American River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "examine biodiversity in terms of biological structure, composition, and function at the genetic, species, ecosystem, and landscape levels."},
+      {"college": "City College of San Francisco", "code": "BIO 33", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p2of4.json", "says": "Evaluate the ecological and economic impacts of biodiversity conservation and loss."},
+      {"college": "Cosumnes River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "EXAMINE BIODIVERSITY IN TERMS OF THE STRUCTURE AND FUNCTION OF BIOLOGICAL SYSTEMS. THIS INCLUDES THE ABILITY TO..."},
+      {"college": "Mt. San Antonio College", "code": "BIOL 25", "kind": "outcome", "read": "kb/course_outcomes/mtsac/read_44710704435_p2of5.json", "says": "Analyze the significance of biodiversity to ecological function."},
+      {"college": "Sacramento City College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "examine biodiversity in terms of the structure and function of biological systems."}
+     ]},
+    {"says": "Investigate human impacts on species, genetic variation, and ecosystems.", "score": 35, "skills": ["Conservation Biology", "Ecosystem"], "why": "Covers conservation biology and ecosystems as topics; the effect of people is not named.",
+     "asked_by": [
+      {"college": "City College of San Francisco", "code": "BIO 33", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p2of4.json", "says": "Investigate human impacts on species, genetic variation, and ecosystems."},
+      {"college": "Cosumnes River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Appraise the most common human impacts on species, communities and ecosystems."},
+      {"college": "Fresno City College", "code": "BIOL 14", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Articulate how human actions directly impact biodiversity and ecosystem health."},
+      {"college": "Glendale Community College", "code": "BIOL 124", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Describe the major threats to global biodiversity based on human activity."},
+      {"college": "Sacramento City College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "analyze the relationship between the impact of human populations and ecosystem health as it applies to threats on biodiversity."},
+      {"college": "Sierra College", "code": "BIOL 14", "kind": "outcome", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Evaluate the impacts of humans on the environment.", "printed_code": "BIOL 0014"}
+     ]},
+    {"says": "evaluate the effectiveness of conservation strategies.", "score": 70, "skills": ["Habitat Conservation & Management", "Wetland Conservation", "Wildlife Conservation", "Habitat, forest, grasslands, wetlands and waterfowl conservation and management"], "why": "Covers conserving habitats, wetlands, forests and wildlife; judging how well a strategy works is not named.",
+     "asked_by": [
+      {"college": "American River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "evaluate the effectiveness of conservation strategies."},
+      {"college": "City College of San Francisco", "code": "BIO 33", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p2of4.json", "says": "Appraise practical approaches to prevent species' extinction, maintain genetic diversity, protect and restore biological communities and associated ecosystem function."},
+      {"college": "Cosumnes River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Analyze conservation case studies and evaluate the effectiveness of conservation strategies."},
+      {"college": "Fresno City College", "code": "BIOL 14", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Apply critical thinking skills to evaluate conservation challenges and solutions."},
+      {"college": "Glendale Community College", "code": "BIOL 124", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Compare strategies for the conservation of biodiversity."},
+      {"college": "Sacramento City College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "analyze conservation case studies and evaluate the effectiveness of conservation strategies."}
+     ]},
+    {"says": "apply the scientific process to conservation problem solving and personal decision making.", "score": 0, "skills": [], "why": "The scientific method is not among the topics Ducks Unlimited lists.",
+     "asked_by": [
+      {"college": "American River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "apply the scientific process to conservation problem solving and personal decision making."},
+      {"college": "City College of San Francisco", "code": "BIO 33", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p2of4.json", "says": "Summarize how conservation biologists apply various experimental methods to generate data and form conclusions."},
+      {"college": "Cosumnes River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "USE THE SCIENTIFIC METHOD TO POSE QUESTIONS, ANALYZE INFORMATION AND INTERPRET SCIENTIFIC DATA AS APPLIED TO ENVIRONMENTAL PROBLEMS. THIS INCLUDES THE ABILITY TO..."},
+      {"college": "Mt. San Jacinto College", "code": "BIOL 117", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "The student will demonstrate the ability to use the scientific method and to evaluate data with regards to conservation biology."},
+      {"college": "Sacramento City College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "discriminate and interpret scientific data using the scientific method to develop questions and reach reasoned conclusions in biological conservation."}
+     ]},
+    {"says": "Apply the basic concepts of population genetics and natural selection to the analysis of conservation issues.", "score": 0, "skills": [], "why": "Genetics and natural selection are not among the topics Ducks Unlimited lists.",
+     "asked_by": [
+      {"college": "Cosumnes River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Apply the basic concepts of population genetics and natural selection to the analysis of conservation issues."},
+      {"college": "Mt. San Antonio College", "code": "BIOL 25", "kind": "outcome", "read": "kb/course_outcomes/mtsac/read_44710704435_p2of5.json", "says": "Apply current theories of genetics to illustrate problems with inbreeding and small population sizes."},
+      {"college": "Sacramento City College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "demonstrate basic principles of ecology, population genetics, and evolution/natural selection to the analysis of conservation issues."},
+      {"college": "Sierra College", "code": "BIOL 14", "kind": "outcome", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Justify the role that evolution plays in the natural history and conservation of organisms.", "printed_code": "BIOL 0014"}
+     ]},
+    {"says": "evaluate the use of protected areas and ex situ conservation strategies in species conservation.", "score": 35, "skills": ["Habitat Conservation & Management", "Wildlife Conservation"], "why": "Covers conserving habitats and wildlife as topics; protected areas are not named.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "evaluate the use of protected areas and ex situ conservation strategies in species conservation."},
+      {"college": "Cosumnes River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Evaluate the use of protected areas and ex situ conservation strategies in species conservation."},
+      {"college": "Mt. San Antonio College", "code": "BIOL 25", "kind": "outcome", "read": "kb/course_outcomes/mtsac/read_44710704435_p2of5.json", "says": "Differentiate between biosphere reserves, national parks, Bureau of Land Management (BLM) lands, national forest lands, and national wildlife refuges in terms of management philosophies and objectives."}
+     ]},
+    {"says": "explain aspects of economics, law, and resource consumption as they relate to impacts on conservation.", "score": 0, "skills": [], "why": "Economics and law are not among the topics Ducks Unlimited lists.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "explain aspects of economics, law, and resource consumption as they relate to impacts on conservation."},
+      {"college": "Cosumnes River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Discuss aspects of economics, law, and resource consumption as these relate to impacts on conservation."},
+      {"college": "Mt. San Antonio College", "code": "BIOL 25", "kind": "outcome", "read": "kb/course_outcomes/mtsac/read_44710704435_p2of5.json", "says": "Compare and contrast similarities and differences between laws that apply to national parks and laws that apply to multiple use public lands."}
+     ]},
+    {"says": "appraise patterns of community diversity and community stability.", "score": 30, "skills": ["Ecology", "Ecosystem"], "why": "Covers ecology and ecosystems as topics; the diversity and stability of a community are not named.",
+     "asked_by": [
+      {"college": "Sacramento City College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json", "says": "appraise patterns of community diversity and community stability."},
+      {"college": "American River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "examine biodiversity in terms of biological structure, composition, and function at the genetic, species, ecosystem, and landscape levels."},
+      {"college": "Cosumnes River College", "code": "BIOL 352", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Appraise patterns of community diversity and community stability."}
+     ]}
+   ]}
+ ]
+}
