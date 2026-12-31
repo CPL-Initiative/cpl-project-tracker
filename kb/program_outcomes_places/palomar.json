@@ -6,7 +6,8 @@
  "read_date": "2026-12-31",
  "read_runs": [
   "52884192024",
-  "52642965300"
+  "52642965300",
+  "52886993463"
  ],
  "lists": [
   {
@@ -39,23 +40,23 @@
   "22528": "its catalog page says that the college does not assess program outcomes for this apprenticeship, and prints none",
   "10883": "its catalog page says that the college does not assess program outcomes for this apprenticeship, and prints none",
   "22537": "its catalog page says that the college does not assess program outcomes for this apprenticeship, and prints none",
-  "05169": "its catalog page prints no outcomes",
-  "05196": "its catalog page prints no outcomes",
-  "15493": "its catalog page prints no outcomes",
-  "16889": "its catalog page prints no outcomes",
-  "16969": "its catalog page prints no outcomes",
-  "17591": "its catalog page prints no outcomes",
-  "22530": "its catalog page prints no outcomes",
-  "22533": "its catalog page prints no outcomes",
-  "22538": "its catalog page prints no outcomes",
-  "22539": "its catalog page prints no outcomes",
-  "22546": "its catalog page prints no outcomes",
   "32940": "its catalog page prints no outcomes",
-  "33736": "its catalog page prints no outcomes",
-  "36764": "its catalog page prints no outcomes",
-  "36765": "its catalog page prints no outcomes",
-  "36802": "its catalog page prints no outcomes",
-  "40572": "its catalog page prints no outcomes"
+  "05169": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "05196": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "15493": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "16889": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "16969": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "17591": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "22530": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "22533": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "22538": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "22539": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "22546": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "33736": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "36764": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "36765": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "36802": "neither its catalog page nor its entry in the printed catalog prints outcomes",
+  "40572": "neither its catalog page nor its entry in the printed catalog prints outcomes"
  },
  "outside": {
   "10888": "the state lists the program as active for teach-out only, not active"

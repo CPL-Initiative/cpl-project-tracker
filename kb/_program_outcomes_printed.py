@@ -962,8 +962,8 @@ def ca_rows(texts: list[str]) -> tuple[list[dict], dict]:
 # places of an item that a page's end breaks. A read that prints one section of a PDF alone (pdf_section in its plan, for a page
 # that also names staff) gives no page number: section_page in the file is the page the section starts on, and its lines are
 # counted from the section's first. Two catalogs print their outcomes in a tab of the page that the page's text leaves out
-# (Mt. San Antonio, West Valley): tab in the file is its label, and the label and the tab's lines are counted on after the
-# page's last line.
+# (Mt. San Antonio, West Valley): tab in the file is its label, or the labels its pages give it, and the label and the tab's
+# lines are counted on after the page's last line.
 READ_SECTION = "--- the PDF's section the plan names ("
 LIGATURES = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl"})
 PLACE_MARK = re.compile(r"^(?:\d{1,2}[.)]|[•●])\s+")
@@ -1016,8 +1016,9 @@ def place_pages(doc: dict, texts: list[str]) -> dict[tuple, list[str]]:
 
     for facts, part in read_parts(texts):
         if facts["url"] != doc["source"]:
-            tab = tabs_of(part).get(doc.get("tab"))
-            out.setdefault((facts["url"], None), [clean(x) for x in captured(part) + ([doc["tab"]] + tab if tab else [])])
+            tabs, named = tabs_of(part), doc.get("tab") or []
+            tab = next(([k] + tabs[k] for k in ([named] if isinstance(named, str) else named) if tabs.get(k)), [])
+            out.setdefault((facts["url"], None), [clean(x) for x in captured(part) + tab])
             continue
         page = None
         for line in part.split("\n"):

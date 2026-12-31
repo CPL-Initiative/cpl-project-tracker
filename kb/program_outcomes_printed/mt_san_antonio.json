@@ -1,0 +1,100 @@
+{
+ "_readme": "The learning outcomes Mt. San Antonio College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Mt. San Antonio College",
+ "slug": "mt_san_antonio",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52156348010",
+  "52390356886",
+  "52501038755",
+  "52884192024",
+  "52886993463"
+ ],
+ "places": "kb/program_outcomes_places/mt_san_antonio.json",
+ "counts": {
+  "programs": 3,
+  "with_outcomes": 3,
+  "with_control_number": 1,
+  "outcomes": 9
+ },
+ "programs": [
+  {
+   "key": "Business: Small Business Management - Level II – Certificate N0475",
+   "title": "Business: Small Business Management - Level II",
+   "award": "Certificate N0475",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.mtsac.edu/programs/programsaz/business/business-small-business-management-level-ii-certificate/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon successful completion of this program, a student will be able to:",
+    "Define organizational culture, socialization, and mentoring.",
+    "Apply management concepts and functions.",
+    "Explain theory and practical application of Equal Employment Opportunity current employment laws."
+   ],
+   "outcomes": [
+    "Define organizational culture, socialization, and mentoring.",
+    "Apply management concepts and functions.",
+    "Explain theory and practical application of Equal Employment Opportunity current employment laws."
+   ],
+   "named": [
+    "Business: Small Business Management - Level II (Certificate N0475)"
+   ],
+   "page_sha256": "25bce8d21a84a25946c1cdbc812203852c11c5cd7b1bcf7cd844630b7218412c"
+  },
+  {
+   "key": "Business: Small Business Management - Level III – Certificate N0647",
+   "title": "Business: Small Business Management - Level III",
+   "award": "Certificate N0647",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.mtsac.edu/programs/programsaz/business/business-small-business-management-level-iii-certificate/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon successful completion of this program, a students will be able to:",
+    "I am able to describe the basic accounting system and how it is used to serve business needs.",
+    "I am able to define and outline the key principles of continuous quality management.",
+    "I am able to contrast quality management theory and previous management thought."
+   ],
+   "outcomes": [
+    "I am able to describe the basic accounting system and how it is used to serve business needs.",
+    "I am able to define and outline the key principles of continuous quality management.",
+    "I am able to contrast quality management theory and previous management thought."
+   ],
+   "named": [
+    "Business: Small Business Management - Level III (Certificate N0647)"
+   ],
+   "page_sha256": "c2782b304b7f1e76cc9d79af737b3012fa6c913645916c928f2c148eb827a71f"
+  },
+  {
+   "key": "International Business – Level 1 – Certificate of Completion",
+   "title": "International Business – Level 1",
+   "award": "Certificate of Completion",
+   "control_number": "24107",
+   "department": null,
+   "address": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-international-business/international-business-level-1/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will identify how governments influence trade.",
+    "Students will list and explain the foundations upon which business is built and the economic challenges facing the United States.",
+    "Students will develop a working knowledge of marketing terminology."
+   ],
+   "outcomes": [
+    "Students will identify how governments influence trade.",
+    "Students will list and explain the foundations upon which business is built and the economic challenges facing the United States.",
+    "Students will develop a working knowledge of marketing terminology."
+   ],
+   "named": [
+    "International Business – Level 1",
+    "Certificate of Completion",
+    "#24107"
+   ],
+   "page_sha256": "3b532c9534654894ed58862ad931402ea577f91a41b89fa4e3011a1b3a31dd70"
+  }
+ ]
+}
