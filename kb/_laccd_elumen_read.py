@@ -14,8 +14,8 @@ fullCourseInfo, so paging the list reads every outline (the conductor's live rea
 at 25, 395 pages). This road needs no sign-in and sends no token (JsonReader._guard holds it to the district's
 public host).
 
-Road 2 (--road guest, below): the eLumen public view of eighteen other colleges, through its guest sign-in, which
-Sam authorized as his delegate on 2026-11-29 (r-elumen-guest-access-as-delegate-sam-2026-11-29).
+Road 2 (--road guest, below): the eLumen public view of the other colleges in GUEST_TENANTS, through its guest sign-in,
+which Sam authorized as his delegate on 2026-11-29 (r-elumen-guest-access-as-delegate-sam-2026-11-29).
 
 Outline records name curriculum staff (authors[], facultyLoad and others). The reader keeps a whitelist (KEPT):
 the course identity (college, subject, number, title, units, id, control number, status, approval date), the
@@ -815,7 +815,12 @@ GUEST_TENANTS = {"bakersfield": "bakersfield", "westvalley": "west_valley", "dea
                  # Palo Verde (S880, 2026-12-27): Sam found its public page, pvc.elumenapp.com/public/?orgEntityId=13, on
                  # 2026-12-08; its accreditation page lists outcomes under older codes only.
                  "pvc": "palo_verde",
-                 "yc": "yuba", "canyons": "college_of_the_canyons"}
+                 "yc": "yuba", "canyons": "college_of_the_canyons",
+                 # The seven whose catalogs print SLOs and no objectives (S881, 2026-12-31, the objectives and SLOs push,
+                 # r-objectives-and-slos-next-collect-push-sam-2026-12-31): their loaded SLOs came from the catalog pages of
+                 # the same tenants (kb/course_outcomes/<tenant>). The outline in the public view holds both lists.
+                 "cabrillo": "cabrillo", "dvc": "diablo_valley", "mjc": "modesto_junior", "mission": "mission",
+                 "lmc": "los_medanos", "ltcc": "lake_tahoe_community", "gocolumbia": "columbia"}
 GUEST_KEPT = ("course_id", "control_number", "tenant", "code_printed", "title", "units", "units_max",
               "credit_status", "start_term", "end_term", "description")
 

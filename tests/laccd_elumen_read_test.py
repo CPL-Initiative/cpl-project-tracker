@@ -8,6 +8,7 @@ its flags; a code join that reads the wrong confidence; two versions of one cour
 but the two public APIs; and a read the load cannot take. Every record here is made up. No network. Pure-stdlib
 python.
 """
+import glob
 import importlib.util
 import json
 import os
@@ -640,6 +641,19 @@ def _():
         assert os.path.isdir(os.path.join(ROOT, "kb", "program_requirements_college", slug, "records")), (t, slug)
     src = open(os.path.join(ROOT, "kb", "_laccd_elumen_read.py")).read()
     assert not re.search(r"open\([^)]*token|print\([^)]*_token", src), "the token reaches a file or a log"
+
+
+@check("a guest tenant whose catalog pages are filed is the college those pages belong to (S881, the seven)")
+def _():
+    seen = {}
+    for t, slug in R.GUEST_TENANTS.items():
+        for path in glob.glob(os.path.join(ROOT, "kb", "course_outcomes", t, "read_*_p*of*.json")):
+            doc = json.load(open(path))
+            assert slug in str(doc["slugs"]).split(","), "%s names %s, and %s holds %s" % (t, slug, path, doc["slugs"])
+            asked = {m.group(1) for r in doc["rows"] for m in [re.search(r"[?&]tenant=([^&]+)", r.get("report") or "")] if m}
+            assert asked <= {t + ".elumenapp.com"}, (path, asked)
+            seen[t] = slug
+    assert {"cabrillo", "dvc", "mjc", "mission", "lmc", "ltcc", "gocolumbia"} <= set(seen), sorted(seen)
 
 
 def _two_colleges():
