@@ -1068,7 +1068,8 @@ def place_list(doc: dict, pages: dict, words: set[str], place: dict) -> tuple[li
         raise SystemExit("%s, the list at %s %s: %s" % (doc["slug"], address, place["heading"], why))
 
     def line(at: tuple) -> str:
-        return pages[(address, at[0])][at[1] - 1]
+        page = pages.get((address, at[0]), [])
+        return page[at[1] - 1] if at[1] <= len(page) else stop("the read has no line %d there" % at[1])
 
     def lines_of(field: str) -> list[list[tuple]]:
         return [[(p, n) for p, a, b in item for n in range(a, b + 1)] for item in spans(place.get(field))]

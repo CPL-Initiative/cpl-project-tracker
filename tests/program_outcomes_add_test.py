@@ -969,12 +969,60 @@ STOPS = {
 missed = {k: str(said)[:160] for k, (said, want) in STOPS.items() if not isinstance(said, str) or want not in said}
 check(not missed, "each thing the college's file says is held to the page, or the build stops: %s" % ", ".join(STOPS), missed)
 
+# Round 7: outcomes set as one paragraph, a lead-in that shares its line with the first of them, a college's own label, and a tab that
+# the page's text leaves out.
+PARAGRAPH = """##### PAGE 1 · answers: outcomes
+url: https://x.edu/catalog.pdf
+access: ok
+[pdf page 3]
+SEWING
+Certificate of Achievement
+Program Learning Outcomes
+In PATT 1, students will be able to: Cut a pattern; and
+In PATT 1, students will be able to: sew a long
+seam. 3) Press a hem.
+Careers
+##### PAGE 2 · answers: outcomes
+url: https://x.edu/milling
+access: ok
+h1: Milling
+%sMilling
+Certificate of Achievement
+(blank)
+Outcomes
+--- a tab panel the capture leaves out: Outcomes ---
+Outcomes
+Students will be able to: Mill a plate.
+EPSLOs #2: Read a drawing.
+--- a tab panel the capture leaves out: Courses ---
+MILL 1
+""" % P.READ_TEXT
+OPENS = {"slug": "x", "source": "https://x.edu/catalog.pdf", "read_date": "2026-12-31", "read_runs": ["1"], "lists": [
+    {"heading": "3:3", "lead": "3:4", "outcomes": "3:4-6", "opens": ["Cut a pattern", "sew a long seam", "Press a hem"], "then": "Careers",
+     "programs": [{"record": "1", "title": "SEWING", "award": "Certificate of Achievement", "named": "3:1-2"}]}]}
+TABBED = {**OPENS, "tab": "Outcomes", "lead_in_ends": "able to: ", "lists": [
+    {"address": "https://x.edu/milling", "heading": "6", "lead": "7", "outcomes": "7; 8", "then": None,
+     "programs": [{"record": "2", "title": "Milling", "award": "Certificate of Achievement", "named": "1-2"}]}]}
+got = by_place(OPENS, PARAGRAPH)
+check([r["outcomes"] for r in got] == [["Cut a pattern", "sew a long seam.", "Press a hem."]] and got[0]["lines"][1] == "In PATT 1, students will be able to:",
+      "a paragraph is cut where each outcome opens: a mark, a number and the lead-in printed again between two of them are in neither", got)
+got = by_place(TABBED, PARAGRAPH)
+check([(r["lines"][:2], r["outcomes"]) for r in got] == [(["Outcomes", "Students will be able to:"], ["Mill a plate.", "Read a drawing."])],
+      "a tab the page's text leaves out is counted on after the page's lines; its lead-in shares a line with the first outcome, and EPSLOs #2: is a label", got)
+STOPS = {
+    "words that are not there": (by_place(OPENS, PARAGRAPH, opens=["Cut a pattern", "Hem a skirt"]), "does not hold the words its outcomes open with"),
+    "words before the first outcome": (by_place(OPENS, PARAGRAPH, lead=None), "opens after words in none of its fields"),
+    "another tab": (by_place({**TABBED, "tab": "Results"}, PARAGRAPH), "the read has no line 6 there"),
+}
+missed = {k: str(said)[:160] for k, (said, want) in STOPS.items() if not isinstance(said, str) or want not in said}
+check(not missed, "and each of these stops the build: %s" % ", ".join(STOPS), missed)
 
-def place_match(told=None, number=None, title="Welding", others=(), also=None):
+
+def place_match(told=None, number=None, title="Welding", others=(), also=None, outside=None):
     """The rule a page's list gets for record 1, Welding, A.S. Degree; or the words the build stops with. others are more records of its
-    title and award, also those of its award and a title each."""
+    title and award, also those of its award and a title each. outside is the file's own field."""
     program = {"record": "1", "title": title, "award": "Associate in Science", "control_number": number, **({"rule": told, "why": "read side by side"} if told else {})}
-    doc = {"lists": [{"heading": "7:3", "programs": [program]}], "without": {"9": "its catalog page prints no outcomes"}}
+    doc = {"lists": [{"heading": "7:3", "programs": [program]}], "without": {"9": "its catalog page prints no outcomes"}, **({"outside": outside} if outside else {})}
     row = P.row(key=P.place_key(doc["lists"][0], program), title=title, award=program["award"], control_number=number, address="https://x.edu/catalog.pdf#page=7",
                 outcomes=["Weld."], lines=["Weld."])
     recs = {cn: {"title": t, "award": "A.S. Degree"} for cn, t in {**dict.fromkeys(("1", *others), "Welding"), **(also or {})}.items()}
@@ -1006,6 +1054,14 @@ check(all("prints this list for 2, " in place_match(told, **x) for told, x in (
       == ["own_page_other_number", "own_page_set_of_the_program"],
       "a list the page prints for another record, by its title and award or by its number, stops the build under every rule but that of a set for all of a program's "
       "options; a number the page mistypes does not")
+inactive = "the state lists the program as inactive, not active"
+check([place_match("own_page_by_course")[0], place_match("own_page_of_the_active_version", others=("2",))[0]] == ["own_page_by_course", "own_page_of_the_active_version"]
+      and place_match(outside={"8": inactive}, also={"8": "Painting"}) == ("own_page", {**none9, "8": A.OUTSIDE + inactive})
+      and A.recheck_reason("x", "8", A.OUTSIDE + inactive) is None,
+      "a list printed by course, and a page of the version the state lists as active, each keep a rule of their own; a record outside the round is named with its reason "
+      "and takes no row in the rechecks")
+check([sorted(A.page_kinds(x, "")) for x in ("Associates in Science Degrees", "Certificates of Achievement", "Certificates of Competency")]
+      == [["AS"], ["CERTIFICATE"], ["NONCREDIT"]], "an award a page names in the plural is that award")
 
 # ── a page a runner read: its own title and award decide whose set it prints ─
 PAGES = [P.row(**r) for r in (
