@@ -97,6 +97,40 @@ def _():
 SD_TRIAL = os.path.join(ROOT, "kb", "course_outcomes", "trial_38350787486", "read.json")
 
 
+@check("GUARD: a character the database refuses (U+0000, half of a surrogate pair) leaves every text of a row before it is "
+       "posted, with each fingerprint taken again and the row named; Mission's load stopped at batch 3 on one (S881)")
+def _():
+    d = json.load(open(TRIAL))
+    cis = [r for r in d["rows"] if r["code"] == "CIS 11"][0]
+    assert cis["objectives"] and (cis["outcomes"] or cis["groups"])
+    bad = json.loads(json.dumps(cis))
+    bad["title"] = "Java\ud83d " + bad["title"]
+    blocks = [(bad, "objectives", "objectives_fingerprint")] + (
+        [(bad, "outcomes", "fingerprint")] if bad.get("outcomes") else [(g, "outcomes", "fingerprint") for g in bad["groups"]])
+    for block, items, fp in blocks:
+        block[items][0] = "\x00" + block[items][0]
+        block[fp] = load.fingerprint(block[items])   # as the reader files it
+    with tempfile.TemporaryDirectory() as tmp:
+        def rows_of(row):
+            path = os.path.join(tmp, "read.json")
+            json.dump(dict(d, rows=[row]), open(path, "w"))
+            return load.rows_from([path], "rccd")[0]
+        want, got = rows_of(cis), rows_of(bad)
+        assert load.TAKEN_OUT == [(cis["code"], "Java " + cis["title"], len(blocks) + 1)], load.TAKEN_OUT
+        assert load.taken_out_line()[0].endswith("CIS 11 Java " + cis["title"]), load.taken_out_line()
+        assert len(got) == len(want) > 1 and not load.REFUSED.search(json.dumps(got, ensure_ascii=False))
+        for g, w in zip(got, want):
+            assert (g["outcomes"], g["fingerprint"]) == (w["outcomes"], w["fingerprint"]), "the text changed: %s" % g["outcomes"][:1]
+        assert rows_of(cis) == want and load.TAKEN_OUT == [] == load.taken_out_line(), "a clean row was named"
+        assert load.storable(cis) is cis, "a clean row was rebuilt"
+        try:
+            load.storable({**bad, "objectives_fingerprint": "0" * 32})
+        except SystemExit as e:
+            assert "does not match" in str(e), e
+        else:
+            raise AssertionError("a list that does not match its filed fingerprint went on")
+
+
 @check("GUARD: every row a load posts carries a flag and a confidence: 90 where the title the college lists agrees with the "
        "state's, 70 with the reason where it differs or the state's file has none; a row's own marks stay; rows_from, "
        "which the re-key plans and the fixes compare with live rows, adds none (S881)")
