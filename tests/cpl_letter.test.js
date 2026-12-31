@@ -33,6 +33,8 @@ const at = (...names) => ({ credentials: [{ name: "EMT", at: names }] });
   const say = (o) => paras({ evidence: Object.assign({}, EV, o) })[2].split("\n")[0];
   check("⭐ (a) no confidence is claimed where the page gives none", say({ confidence: null }) === "The page below compares the two, skill area by skill area, and drafts the exhibit for the MAP platform.", say({ confidence: null }));
   check("(a) a confidence of zero is still a confidence", /confidence of 0 out of 100/.test(say({ confidence: 0 })), say({ confidence: 0 }));
+  check("⭐ (a) where MAP holds an exhibit already, the page links it, and no draft is promised", say({ adopt: true }) === "The page below compares the two, skill area by skill area, with an overall confidence of 82 out of 100, and links the exhibit the MAP platform already holds.", say({ adopt: true }));
+  check("⭐ (a) a college that gives the credit in another course is told so first", / at Moreno Valley College\. Moreno Valley College gives credit for it today in EMS 50\. It already earns credit at Chaffey College\.$/.test(paras({ credentials: [{ name: "EMT", at: ["Moreno Valley College", "Chaffey College"], here: "EMS 50" }] })[1]), paras({ credentials: [{ name: "EMT", at: ["Chaffey College"], here: "EMS 50" }] })[1]);
   check("⭐ (a) a pair nobody compared stands side by side, and no comparison is claimed", say({ compared: false, confidence: null }) === "The page below sets the two side by side and drafts the exhibit for the MAP platform." &&
     say({ compared: false, confidence: null, draft: false }) === "The page below sets the two side by side.", say({ compared: false, confidence: null }));
   check("(a) a page that drafts no exhibit is not said to", !/exhibit/.test(say({ draft: false })), say({ draft: false }));
@@ -70,6 +72,10 @@ const at = (...names) => ({ credentials: [{ name: "EMT", at: names }] });
   check("(b) two letters on a page keep their own names", new Set([...d.querySelectorAll("textarea")].map((x) => x.id)).size === 3);
   const open = (a) => { const u = a.href, q = new URLSearchParams(u.split("?")[1]); return [decodeURIComponent(u.split("?")[0]), q.get("subject"), q.get("body").replace(/\r\n/g, "\n")]; };
   check("⭐ (b) Open in email carries the address, the subject and every word", JSON.stringify(open(mail)) === JSON.stringify(["mailto:cpl@example.edu", ask().subject, ask().body]), open(mail));
+  const two = draw({ email: "one@example.edu,\ntwo@example.edu, one@example.edu" });
+  check("⭐ (b) a college that names several coordinators: each one on To, once, and each one in the email", /To: CPL coordinators at Moreno Valley College, one@example\.edu, two@example\.edu(?!,)/.test(facts(two))
+    && two.querySelector("a").href.startsWith("mailto:one@example.edu,two@example.edu?subject="), facts(two));
+  check("(b) words that are no address are none on file", /No email on file\./.test(facts(draw({ email: "see the CPL page" }))) && /, cpl@example\.edu/.test(facts(draw({ email: "CPL Office <cpl@example.edu>" }))));
   check("(b) and with no address it opens with none", draw({ email: "" }).querySelector("a").href.startsWith("mailto:?subject=") && draw({ email: "a&b?c@example.edu" }).querySelector("a").href.startsWith("mailto:a%26b%3Fc@example.edu?subject="));
   box.value += "\nPat"; box.dispatchEvent(new w.Event("input"));
   let took = "";

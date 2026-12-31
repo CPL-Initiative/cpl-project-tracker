@@ -2,16 +2,16 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 325,
-    "frees": 21378,
+    "rows": 326,
+    "frees": 21358,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 21378,
+      "courses": 21358,
       "credentials": 847,
       "other": 5003,
-      "programs": 2363
+      "programs": 2364
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -28,7 +28,7 @@
       },
       "outline_source": {
         "rows": 12,
-        "frees": 9324
+        "frees": 9304
       },
       "programs_tool_gap": {
         "rows": 6,
@@ -295,8 +295,8 @@
         "frees": 4
       },
       "programs_page_unread": {
-        "rows": 5,
-        "frees": 6
+        "rows": 6,
+        "frees": 7
       },
       "programs_wrong_section": {
         "rows": 7,
@@ -627,7 +627,7 @@
       "found_on": "2026-12-27",
       "path_state": "sam_hunting",
       "frees": {
-        "n": 1142,
+        "n": 1139,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -707,34 +707,6 @@
       "recheck_note": "S854 (2026-12-21): the queue now counts a new-only reread by the reader's own rule and lets a college's filed reads outrank the census on a curriQunet or CurricUNET host (scripts/next_slo_colleges.py, with tests). Of the ten: Berkeley City (2 courses to ask), Chabot (1) and College of Alameda (25) are offered a reread; Victor Valley and Merritt are offered a fresh index, since a reread on the filed one asks for nothing; Butte (0 of 619) and Irvine Valley (18 of 877) are shown not to print SLOs on the indexed report, so their loaded SLOs came from another source and no reread is offered there. Fresno City (233), Chaffey (160) and Evergreen Valley (13) were read by a route with no filed index and are not covered: 406 courses still wait, so the row stays. S872n, 2026-12-24 (the 11:12Z firing): unchanged for the three colleges the S854 change does not cover (outline queue of 11:13Z, live count 2026-12-24T09:25Z): Fresno City 889 of 1,122 (233 left), Chaffey 727 of 887 (160 left), Evergreen Valley 390 of 403 (13 left), each with no reread offered on the census verdict. 406 courses still wait. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged for the three colleges the S854 change does not cover: Fresno City 889 of 1,122 (233 left), Chaffey 727 of 887 (160), Evergreen Valley 390 of 403 (13), each with no reread offered on the census verdict. 406 courses still wait."
     },
     {
-      "kind": "outline_source",
-      "college": "Skyline College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "the census found no course outline system",
-      "found_on": "2026-12-27",
-      "path_state": "none_found",
-      "frees": {
-        "n": 700,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt: nothing public found yet)",
-      "pillar": "Collect",
-      "examples": [
-        "ACTG 100",
-        "ACTG 121",
-        "ACTG 131"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Skyline College"
-    },
-    {
       "area": "courses",
       "id": "hunt-courses-rccd-gap-after-two-complete-reads",
       "key": "hunt-courses-rccd-gap-after-two-complete-reads",
@@ -766,13 +738,41 @@
     },
     {
       "kind": "outline_source",
+      "college": "Skyline College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "the census found no course outline system",
+      "found_on": "2026-12-27",
+      "path_state": "none_found",
+      "frees": {
+        "n": 698,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt: nothing public found yet)",
+      "pillar": "Collect",
+      "examples": [
+        "ACTG 100",
+        "ACTG 121",
+        "ACTG 131"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_source|Skyline College"
+    },
+    {
+      "kind": "outline_source",
       "college": "Ohlone College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "the census recorded unreached at www.curricunet.com",
       "found_on": "2026-12-27",
       "path_state": "blocked",
       "frees": {
-        "n": 687,
+        "n": 683,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -908,7 +908,7 @@
       "found_on": "2026-12-16",
       "path_state": "sam_hunting",
       "frees": {
-        "n": 475,
+        "n": 471,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -1098,7 +1098,7 @@
       "kind": "outline_read_fault",
       "college": "San Diego City College",
       "source": "Course outlines, read run 43566273142",
-      "reason": "a new-only reread asks for 294 courses (index 38350560193 of 2026-10-13 holds an outline for 881 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 587); its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 293 courses (index 38350560193 of 2026-10-13 holds an outline for 880 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 587); its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-11-14",
       "frees": {
         "n": 300,
@@ -1237,7 +1237,7 @@
       "found_on": "2026-12-27",
       "path_state": "sam_hunting",
       "frees": {
-        "n": 271,
+        "n": 265,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -3636,7 +3636,7 @@
       "kind": "outline_read_fault",
       "college": "Long Beach City College",
       "source": "Course outlines, read run 49326428411",
-      "reason": "a new-only reread asks for 31 courses (the records name 1374 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1343); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 30 courses (the records name 1370 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1340); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-14",
       "frees": {
         "n": 30,
@@ -3792,34 +3792,6 @@
       "from": "S786n night run, the 09:12Z firing of 2026-12-09"
     },
     {
-      "kind": "outline_source",
-      "college": "Calbright College Credit",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "the census found no course outline system",
-      "found_on": "2026-12-27",
-      "path_state": null,
-      "frees": {
-        "n": 28,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "BUS 500",
-        "BUS 501",
-        "BUS 510"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Calbright College Credit"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-item1-grossmont",
       "key": "programs_item1_page_not_found|grossmont",
@@ -3875,6 +3847,34 @@
       "pillar": "Build",
       "from": "S776n night run, the 08:12Z firing of 2026-12-06 (COBIx's brief of 2026-12-05, section 5, program lane item 2; f-committed-records-exceed-live-by-189-s776n)",
       "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): Monterey Peninsula 40936 holds no row and stays held by COBIx's note 4 on #4252. College of the Desert's 28 were not read live tonight: outcome not recorded. Nothing changed that a load could post."
+    },
+    {
+      "kind": "outline_source",
+      "college": "Calbright College Credit",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "the census found no course outline system",
+      "found_on": "2026-12-27",
+      "path_state": null,
+      "frees": {
+        "n": 27,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "BUS 500",
+        "BUS 501",
+        "BUS 510"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_source|Calbright College Credit"
     },
     {
       "area": "programs",
@@ -3964,7 +3964,7 @@
       "kind": "outline_read_fault",
       "college": "Coastline Community College",
       "source": "Course outlines, read run 52540760915",
-      "reason": "a new-only reread asks for 20 courses (the records name 574 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 554); its newest read (run 52540760915) shows a read fault, 16 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 18 courses (the records name 567 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 549); its newest read (run 52540760915) shows a read fault, 16 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-29",
       "frees": {
         "n": 24,
@@ -8917,6 +8917,35 @@
       "pillar": "Collect",
       "rank": 52,
       "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+      "examples_note": "one item"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-san-jose-city-46293-signed-in-page-s881",
+      "key": "hunt-programs-san-jose-city-46293-signed-in-page-s881",
+      "kind": "programs_page_unread",
+      "college": "San Jose City College",
+      "pillar": "Build",
+      "source": "kb/program_requirements_college/reread_20261230_no_course.json, San Jose City 46293, verdict closed",
+      "reason": "The record of 46293 Information Systems Security: Cybersecurity, A.S. holds no course. The catalog's own list links the program's page on another host, nextcourseleaf.sjcc.edu, and that page asks for a sign-in, which our reader never works around. The host's name reads as the catalog in preparation, so the page may move to catalog.sjcc.edu once the new edition is published. Until then the page shows the state's course list with its own words.",
+      "examples": [
+        "https://nextcourseleaf.sjcc.edu/degrees-certificates/computer-information-systems/information-systems-security-cybersecurity-associate-in-science/ answered 'Sign in to your account' on 2026-12-30"
+      ],
+      "found_on": "2026-12-30",
+      "recheck_on": "2027-01-06",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "program whose record holds no course"
+      },
+      "leaves_when": "The record of 46293 is read from its own page on an open host, or a person at the college sends the program's page or says that the current catalog does not print it.",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S881, 2026-12-30 (the round of 80 records that held no course; COBIx's review of the pull request)",
       "examples_note": "one item"
     },
     {

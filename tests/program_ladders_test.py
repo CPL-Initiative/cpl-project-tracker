@@ -543,12 +543,16 @@ check("live: units no list prints a number for are room, and only as many as the
 # Cerritos's English degree also takes "any language course other than English"; Cuyamaca's counts BOT-123, 124 and 125 as
 # one selection; San Francisco's takes SPAN 2 "or both" SPAN 2A and 2B; Santiago Canyon's record "begins mid-section".
 # College of the Desert 13485 has 63 units, 3 more than its lists and its general education print, and does not say what
-# they are; nor does Foothill 32281, whose total is above its lists.
+# they are.
 QUIET = [pair(*x) or {} for x in (("cerritos", "43127", "31114"), ("cuyamaca", "07748", "05051"),
                                   ("city_of_san_francisco", "38907", "16993"), ("santiago_canyon", "19625", "11908"),
-                                  ("college_of_the_desert", "18690", "13485"), ("foothill", "44253", "32281"))]
+                                  ("college_of_the_desert", "18690", "13485"))]
 check("live: where a page says more than its lists do, or less, the link says listed and gives no number",
-      [(e.get("listed"), "asks" in e) for e in QUIET] == [(True, False)] * 6)
+      [(e.get("listed"), "asks" in e) for e in QUIET] == [(True, False)] * 5)
+# Foothill's English degree 32281 was quiet too, while its total stood above its lists. The records filed on December 30
+# print the units of 26 of its courses, and its list C, which names all three courses of the Spanish certificate, takes one.
+check("live: Foothill 44253 counts 1 of its 3 courses in the English degree, by units other records of the college print",
+      [(pair("foothill", "44253", "32281") or {}).get(k) for k in ("listed", "counts", "asks")] == [None, 1, 3])
 # Glendale's Italian certificate and degree print one core of 20 units over a total of 18 to 20, and a course more "if 20
 # units have not been reached".
 ITALIAN = pair("glendale_community", "36667", "36712") or {}
