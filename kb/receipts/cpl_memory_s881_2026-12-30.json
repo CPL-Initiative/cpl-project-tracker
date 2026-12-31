@@ -1,7 +1,7 @@
 {
  "what": "cpl_memory rows for S881, drafted at its first saving checkpoint of 2026-12-30: 5 learnings. Sam's rulings of the day are in the table already. INSERT only, ON CONFLICT (slug) DO NOTHING.",
  "table": "cpl_memory, cpl_memory_log",
- "status": "run 2026-12-30, about 5:10 PM PT, through the database connector: 5 rows in, each with one create line in cpl_memory_log. The last row took a corrected summary and detail first, as `statement` now holds.",
+ "status": "run 2026-12-30, about 4:29 PM PT, through the database connector: 5 rows in, each with one create line in cpl_memory_log. The last row took a corrected summary and detail first, as `statement` now holds.",
  "proved": "2026-12-30, in a throwaway Postgres 16 holding both tables as kb/supabase_cpl_memory.sql defines them: the first run returned all 5 rows with creates = 1, a second run changed nothing, and the rollback left none of them.",
  "by": "S881, the checkpoint's documents worker",
  "how": "Send `statement` as one execute_sql call; python3 -c \"import json; print(json.load(open('kb/receipts/cpl_memory_s881_2026-12-30.json'))['statement'])\" prints it. Good: 5 rows come back, each with creates = 1. Then put the time and the result in `status`.",
