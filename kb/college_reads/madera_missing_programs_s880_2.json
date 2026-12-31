@@ -1,0 +1,326 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Madera College's 5 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The first read (run 52757046079) printed the catalog's sections and showed that each department keeps its entries one level lower. This read prints those 28 lists, the departments themselves, the table of programs, the pages on certificates, transfer patterns and special areas of study, the downloads page for an addendum, and the entry beside Speech Aide. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Madera College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Madera College (madera.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1018",
+   "why": "the departments, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1017",
+   "why": "the transfer degrees",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1007",
+   "why": "the pages on transfer",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1008",
+   "why": "the pages on certificates and degrees",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getPage?catalogId=6&id=1003",
+   "why": "the table of associate degrees and certificates",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getPage?catalogId=6&id=1007",
+   "why": "the transfer patterns: Cal-GETC (45353)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getPage?catalogId=6&id=1008",
+   "why": "the requirements of certificates and degrees",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getPage?catalogId=6&id=1021",
+   "why": "the special areas of study",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getPage?catalogId=6&id=1025",
+   "why": "the catalog's downloads, for an addendum",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1152",
+   "why": "the entries of department 1088",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1155",
+   "why": "the entries of department 1089",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1157",
+   "why": "the entries of department 1090",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1166",
+   "why": "the entries of department 1092",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1168",
+   "why": "the entries of department 1093",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1171",
+   "why": "the entries of department 1094",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1176",
+   "why": "the entries of department 1095",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1183",
+   "why": "the entries of department 1098",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1185",
+   "why": "the entries of department 1099",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1192",
+   "why": "the entries of department 1100",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1196",
+   "why": "the entries of department 1101",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1200",
+   "why": "the entries of department 1103",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1209",
+   "why": "the entries of department 1104",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1211",
+   "why": "the entries of department 1105",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1214",
+   "why": "the entries of department 1106",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1219",
+   "why": "the entries of department 1107",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1224",
+   "why": "the entries of department 1108",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1230",
+   "why": "the entries of department 1109",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1232",
+   "why": "the entries of department 1110",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1236",
+   "why": "the entries of department 1111",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1238",
+   "why": "the entries of department 1112",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1147",
+   "why": "the entries of department 1113",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1132",
+   "why": "the entries of department 1114",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1130",
+   "why": "the entries of department 1115",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1128",
+   "why": "the entries of department 1116",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1125",
+   "why": "the entries of department 1117",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1122",
+   "why": "the entries of department 1118",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1120",
+   "why": "the entries of department 1119",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1112/1240",
+   "why": "the entry beside Speech Aide, nearest to Speech-Language Pathology Assistant (39787)",
+   "cq_view": true,
+   "cq_catalog": 6
+  }
+ ]
+}
