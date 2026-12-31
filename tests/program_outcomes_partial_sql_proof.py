@@ -89,6 +89,10 @@ def main():
             if (got_rec, got_chk) != (rec, chk):
                 wrong.append(k)
         check("each named row takes its list and its key, and nothing else on any row moves", ok and not wrong and sum(said.values()) == 105, err[:300] or wrong[:4])
+        ok, out, err = c.psql(A.partial_select())
+        want = {rc["college"]: rc["live_select_expected"] for rc in (A._json(A.partial_receipt_path(s)) for s in A.partial_pairs()) if rc["rows"]}
+        check("the SELECT that proves the load returns each college's rows and outcomes as its receipt expects them",
+              ok and json.loads(out) == want and sum(w["rows"] for w in want.values()) == 105, err[:200] or out[:300])
         ok, _, err = c.psql(forward)
         check("a second run raises and changes nothing", not ok and "s881 guard: 0 of 105" in err and now() == done, err[:200])
         ok, _, err = c.psql(back)
