@@ -39,9 +39,8 @@ import _laccd_elumen_read as L  # noqa: E402
 
 PRINTED = os.path.join(HERE, "program_outcomes_printed")
 PROGRAMS = "/curriculum/api/programs"
-# The course reader's guest tenants, and the colleges read here for their programs only. A name added here starts no
-# course read. Contra Costa's catalog is on ccc.elumenapp.com.
-TENANTS = {**L.GUEST_TENANTS, "ccc": "contra_costa"}
+# The course reader's guest tenants. A college read for its programs alone would be named here beside them.
+TENANTS = dict(L.GUEST_TENANTS)
 KEPT = ("key", "title", "control_number", "award", "award_type", "department", "start_term", "end_term", "status",
         "units_min", "units_max", "published", "address", "page")
 HEADING = "Learning Outcomes"

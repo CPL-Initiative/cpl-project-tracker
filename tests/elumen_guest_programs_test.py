@@ -113,9 +113,8 @@ for path in ("/curriculum/api/programsearch", "/user/api/users", "/curriculum/ap
         refused += 1
 check(refused == 3 and not fake.paths, "any other address on the host is refused before a call is made")
 
-check(G.TENANTS["ccc"] == "contra_costa" and "ccc" not in G.L.GUEST_TENANTS
-      and {k: v for k, v in G.TENANTS.items() if k != "ccc"} == dict(G.L.GUEST_TENANTS),
-      "Contra Costa's view is named for this reader alone: its name starts no read of the college's courses")
+check(G.TENANTS["ccc"] == "contra_costa" and G.TENANTS == G.L.GUEST_TENANTS and G.TENANTS is not G.L.GUEST_TENANTS,
+      "the program reader reads the course reader's tenants, from a copy of its list")
 
 doc = G.document(walk()[2], {"tenant": "sccollege"}, "santiago_canyon", "Santiago Canyon College", "2026-12-27")
 check(doc["counts"] == {"programs": 2, "with_outcomes": 1, "with_control_number": 1, "outcomes": 2},
