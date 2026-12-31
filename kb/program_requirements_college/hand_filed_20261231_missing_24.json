@@ -26,12 +26,11 @@
      "confidence": 80,
      "public": true,
      "flags": [
-      "no_state_course_list",
-      "units_dont_add_up"
+      "no_state_course_list"
      ],
      "source_url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/cal-getc-pattern-coa-cc-fall-2026",
      "outcomes": 6,
-     "sha256": "b9db6402467b6e142bab95bbb7d75ec3affba436d23805c233492195b56838f0"
+     "sha256": "e5aca3a99924953189040356db1320508cc4bebcf73faae7e63c1fe1bef4e4e2"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Columbia College\" -f only=45944"

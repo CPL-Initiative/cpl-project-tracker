@@ -1424,8 +1424,7 @@
   "match_why": "the page's own title is the state's title and award, 'Cal-GETC Pattern COA', 'Certificate of Achievement'; the state lists no course to compare",
   "machine_bar": 0,
   "flags": [
-   "no_state_course_list",
-   "units_dont_add_up"
+   "no_state_course_list"
   ],
   "parser_issues": [],
   "handoff": {
@@ -1435,7 +1434,7 @@
    "by": "the missing-records worker (S881)",
    "filed_by": "the missing-records worker (S881)"
   },
-  "staged_sha256": "f06e1a2e9b7de5e1783c8ca3b3aac1043c21af88d82d936ddfd40e24d8df8b73",
+  "staged_sha256": "c7dcfd88ea4adfbcf0bb4de834dd29658531318fbb41b4319041cda4acf263b9",
   "parser_notes": [
    "the certificate's own page: 11 groups, 134 course entries, 6 outcomes"
   ],

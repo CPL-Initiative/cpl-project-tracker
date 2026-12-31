@@ -232,6 +232,8 @@ INVENTORY_ONLY_ROUND = os.path.join(HERE, "reference", "programs", "inventory_on
 #   s880v  Chaffey (10), Lake Tahoe and Lassen (8 each), Coastline, Bakersfield and Berkeley City (7 each)
 #   s880w  Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced and Porterville (7 each)
 #   s880x  Los Angeles City, San Diego Mesa and West Valley (6 each), Chabot, Moorpark, Ventura, the Siskiyous and Taft (5 each)
+#   s880z  San Bernardino Valley, Santiago Canyon and Woodland (4 each), the Redwoods, Cuyamaca, Modesto and Monterey Peninsula (3 each),
+#          Antelope Valley, Cabrillo, Calbright, Oxnard and Palo Verde (2 each), Barstow, Columbia, Folsom Lake and Merritt (1 each)
 ROUND_NAME = re.compile(r"^catalog_check_round_(s\d+[a-z]?)_(20\d\d-\d\d-\d\d)\.json$")
 
 

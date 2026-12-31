@@ -43,6 +43,9 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       and Porterville (7 each); the words of its records: tests/missing_records_s880w_test.py
   kb/reference/programs/catalog_check_round_s880x_2026-12-30.json   Los Angeles City, San Diego Mesa and West Valley (6 each), Chabot,
       Moorpark, Ventura, the Siskiyous and Taft (5 each); the words of its records: tests/missing_records_s880x_test.py
+  kb/reference/programs/catalog_check_round_s880z_2026-12-31.json   San Bernardino Valley, Santiago Canyon and Woodland (4 each), the
+      Redwoods, Cuyamaca, Modesto and Monterey Peninsula (3 each), Antelope Valley, Cabrillo, Calbright, Oxnard and Palo Verde (2 each),
+      Barstow, Columbia, Folsom Lake and Merritt (1 each); the words of its records: tests/missing_records_s880z_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -185,6 +188,22 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "ventura": re.compile(r"list of \d+ names, programs and departments together"),
     "college_of_the_siskiyous": re.compile(r"list of \d+ degrees and certificates"),
     "taft": re.compile(r"list of \d+ degrees and certificates"),
+    "san_bernardino_valley": re.compile(r"program index(?:, \d+ entries,)? "),
+    "santiago_canyon": re.compile(r"the state's own control number"),
+    "woodland_community": re.compile(r"\(PDF pp?\.\d"),
+    "college_of_the_redwoods": re.compile(r"list of \d+ programs"),
+    "cuyamaca": re.compile(r"list of \d+ programs names '"),
+    "modesto_junior": re.compile(r"list of \d+ programs names '"),
+    "monterey_peninsula": re.compile(r"\d+ program pages of the college's 2026-2027 online catalog"),
+    "antelope_valley": re.compile(r"department page names one"),
+    "cabrillo": re.compile(r"pages of all \d+ departments"),
+    "calbright_credit": re.compile(r"table of program options \(PDF pp\.\d"),
+    "oxnard": re.compile(r"table of programs names '"),
+    "palo_verde": re.compile(r"list of \d+ degrees and certificates"),
+    "barstow_community": re.compile(r"\(PDF pp?\.\d"),
+    "columbia": re.compile(r"list of \d+ degrees and certificates names '"),
+    "folsom_lake": re.compile(r"list of degrees and certificates names"),
+    "merritt": re.compile(r"list of \d+ degrees and certificates"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -419,6 +438,13 @@ PINS = {
                      "Moorpark College": 5, "Ventura College": 5, "College of the Siskiyous": 5, "Taft College": 5},
         "answers": {"a": 23, "c": 19, "d": 1}, "freed": ["37831", "41927", "41990", "45741"], "own_gap": [("taft", "38661")],
         "unread": ["45363", "46197", "46319"], "renames": [], "batch": HF.MISSING_22, "records": 23, "public": 20, "replaced": []},
+    "catalog_check_round_s880z_2026-12-31.json": {
+        "colleges": {"San Bernardino Valley College": 4, "Santiago Canyon College": 4, "Woodland Community College": 4, "College of the Redwoods": 3,
+                     "Cuyamaca College": 3, "Modesto Junior College": 3, "Monterey Peninsula College": 3, "Antelope Valley College": 2,
+                     "Cabrillo College": 2, "Calbright College Credit": 2, "Oxnard College": 2, "Palo Verde College": 2,
+                     "Barstow Community College": 1, "Columbia College": 1, "Folsom Lake College": 1, "Merritt College": 1},
+        "answers": {"a": 14, "c": 22, "d": 2}, "freed": ["24467"], "own_gap": [("antelope_valley", "35818")], "unread": ["39294", "45371"],
+        "renames": [], "batch": HF.MISSING_24, "records": 14, "public": 14, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -496,8 +522,9 @@ def one_round(name, pin):
             spoiled("a printed program that loses its %s" % field, "a record on file or a ruling",
                     lambda rows, f=field: pick(rows, **{f: True}).pop(f))
     if pin.get("unread"):
-        spoiled("a program marked C with no tracked row that waits on the unread part", "NOT LISTED carries letter",
-                lambda rows: pick(rows, answer="c", recommendation="C").pop("unread"))
+        if D["totals"]["letters"].get("C"):
+            spoiled("a program marked C with no tracked row that waits on the unread part", "NOT LISTED carries letter",
+                    lambda rows: pick(rows, answer="c", recommendation="C").pop("unread"))
         for field in ("why", "unread"):
             spoiled("a program that could not be read and loses its %s" % field, "does not say why the catalog could not be read",
                     lambda rows, f=field: pick(rows, answer="d").pop(f))

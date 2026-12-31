@@ -24,6 +24,7 @@ THE FAILURE MODES GUARDED.
   8. A person's pin in the reconcile entry wins over the round's for the same program.
 Pure stdlib, no network.
 """
+import contextlib
 import json
 import os
 import shutil
@@ -278,16 +279,32 @@ def key(e):
     return e["slug"], str(e["cn"])
 
 
-# Two rows of this round. No newer round has read the first one again (a round that read the catalogs, S880, stands over this
-# one for the programs it read): a close match on a page another program holds. The other is the first program not listed. Newer
-# rounds have read every one of those 29 again, so the census below takes this round's letters as filed (NIC).
+# Two rows of this round: a close match on a page another program holds, and a program not listed. A round that read the catalogs
+# (S880) stands over this one for the programs it read, and the newer rounds have read every one of both kinds again. So the
+# bars and the census below take this round's verdicts and its letters as filed (as_filed, NIC).
 ROWS = [e for f in B.MISSING_RECORDS_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]]
 NEWER = {key(e) for f in B.CATALOG_READ_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]}
-STANDS = [e for e in built["programs"] if (e["slug"], e["cn"]) not in NEWER]
-HELD = next(e for e in STANDS if e["verdict"] == "CLOSE" and e["action"] == "listed_twice")
+HELD = next(e for e in built["programs"] if e["verdict"] == "CLOSE" and e["action"] == "listed_twice")
 GONE = next(e for e in built["programs"] if e["verdict"] == "NOT LISTED")
+
+
+@contextlib.contextmanager
+def as_filed():
+    """In this block the bars and the census read this round's verdicts with no newer round over them."""
+    live, filed = B.catalog_checks, B.catalog_checks(missing=())
+    B.catalog_checks = lambda: filed
+    try:
+        yield filed
+    finally:
+        B.catalog_checks = live
+
+
+again = [e for e in built["programs"] if e["verdict"] == "NOT LISTED" or e["action"] == "listed_twice"]
+check(len(again) == 47 and {key(e) for e in again} <= NEWER and key(HELD) not in B.catalog_checks(),
+      "a newer round has read each of the %d not listed or on another program's page again, and stands over this one" % len(again))
 base = B.assess(rec(HELD["cn"]), {"control_number": HELD["cn"]})
-close = B.assess(rec(HELD["cn"]), {"control_number": HELD["cn"]}, college=HELD["slug"])
+with as_filed():
+    close = B.assess(rec(HELD["cn"]), {"control_number": HELD["cn"]}, college=HELD["slug"])
 exact = B.assess(rec("05584"), {"control_number": "05584"}, college="san_joaquin_delta")
 ret = B.assess(rec("32882"), {"control_number": "32882"}, college="los_medanos")
 check(exact[B.BAR] == B.assess(rec("05584"), {"control_number": "05584"})[B.BAR] and exact[B.FLAGS] == [],
@@ -366,7 +383,8 @@ check(printed_by_a_round(other) & set(r385) == found - {min(found)}, "red on a r
 
 
 # ── 7. the census ──
-lt = B.listed_twice_record(B.catalog_checks()[(HELD["slug"], HELD["cn"])])
+with as_filed() as filed:
+    lt = B.listed_twice_record(filed[key(HELD)])
 check(lt[B.BAR]["value"] == HELD["bar"] and [f["code"] for f in lt[B.FLAGS]] == ["listed_twice", B.CLOSE_MATCH]
       and HELD["holder"] in lt[B.FLAGS][0]["words"] and lt["refused"] is None,
       "a held-page program is collected listed_twice at its CLOSE bar, the holder named: %r" % lt[B.FLAGS][0]["words"])
@@ -388,7 +406,9 @@ try:
         universe.append({"college": e["college"], "control_number": e["cn"], "title": e["our_title"]})
     for (slug, college), sources in folders.items():
         write(tmp, slug, college, sources)
-    r = G.census(universe, G.read_committed(tmp), None, {}, None, parked={}, not_in_catalog=NIC)
+    with as_filed():
+        r = G.census(universe, G.read_committed(tmp), None, {}, None, parked={}, not_in_catalog=NIC)
+        r0 = G.census(universe, G.read_committed(tmp), None, {}, None, parked={}, not_in_catalog={})
     gap = {g["control_number"]: g for g in r["programs"]}
     mem = {m["control_number"]: m for m in r["collected_with_gaps"]["members"]}
     gone = gap.get(GONE["cn"]) or {}
@@ -401,7 +421,6 @@ try:
     kept = mem.get(HELD["cn"]) or {}
     check(kept and HELD["cn"] not in gap and kept["bar"] == HELD["bar"] and "listed_twice" in kept["flags"],
           "the census keeps a held-page program, collected listed_twice, never dropped: %r" % kept)
-    r0 = G.census(universe, G.read_committed(tmp), None, {}, None, parked={}, not_in_catalog={})
     check([{k: v for k, v in g.items() if k not in ("not_in_catalog", "bar", "flags")} for g in r["programs"]]
           == r0["programs"], "the round changes nothing on a gap row beyond its flag, bar and letter")
 finally:
@@ -427,6 +446,7 @@ for words in ("missing_records_s880f_test.py", "missing_records_s880g_test.py", 
               "missing_records_s880s_test.py", "missing_records_s880t_test.py", "missing_records_s880u_test.py",
               "missing_records_s880v_test.py",
               "missing_records_s880w_test.py", "missing_records_s880x_test.py",
+              "missing_records_s880z_test.py",
               "program_records_no_course_test.py"):
     ran = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), words)])
     check(ran.returncode == 0, "tests/%s passes" % words)

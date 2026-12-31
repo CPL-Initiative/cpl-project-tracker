@@ -152,6 +152,13 @@ prints none of its 5, and West Valley's 6 were answered from what was on file, b
 carry their verdict in kb/reference/programs/catalog_check_round_s880x_2026-12-30.json, and tests/missing_records_s880x_test.py reads
 the records again, word for word.
 
+THE BATCH MISSING_24 (S881, the same ask at sixteen more colleges, one to four programs each). It holds the 14 programs that had no
+record and that their 2026-27 catalogs print: Woodland's 4, Cuyamaca's and Modesto's 3 each, Santiago Canyon's 2, and one each of
+San Bernardino Valley and Columbia. The other ten colleges print none of theirs, except that Monterey Peninsula's catalog is closed to
+the page reader and two of its 3 wait on it. All 38 carry their verdict in
+kb/reference/programs/catalog_check_round_s880z_2026-12-31.json, and tests/missing_records_s880z_test.py reads the records again,
+word for word.
+
 THE LIST OF BATCHES IS THE MANIFESTS (COBIx, #5700). BATCHES is read from hand_filed_*.json beside the college folders:
 a batch's own manifest says its hand run and its handoff, and this file repeats neither. A new batch has no manifest
 yet, so its staged folder says both, in DIR/batch.json: {"extracted_run": "20261229", "handoff": {...}}. Where that
@@ -262,6 +269,9 @@ MISSING_21 = "hand_filed_20261230_missing_21"
 # The ones of Los Angeles City's and San Diego Mesa's 6 missing programs each, and Chabot's, Moorpark's, Ventura's and Taft's 5 each, whose
 # current catalog prints them; the Siskiyous prints none of its 5, and West Valley's pages were not read (S880).
 MISSING_22 = "hand_filed_20261230_missing_22"
+# The ones of Woodland's 4 missing programs, Cuyamaca's and Modesto's 3 each, Santiago Canyon's and San Bernardino Valley's 4 each, and
+# Columbia's 1, whose current catalog prints them; ten more colleges print none of theirs that a read could open (S881).
+MISSING_24 = "hand_filed_20261231_missing_24"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.
 SUMMARIES = {MATCHES: "staged_matches_20261215.csv"}
 # A manifest of the same shape that another script files and checks (kb/_program_requirements_staged_rounds.py).

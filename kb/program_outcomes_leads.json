@@ -1172,7 +1172,7 @@
  ],
  "rechecks_by_reason": {
   "college_prints_none": 181,
-  "catalog_prints_none": 85,
+  "catalog_prints_none": 89,
   "program_not_in_the_catalog": 24,
   "only_another_programs_set_is_printed": 14,
   "department_not_known": 4,
@@ -4510,6 +4510,50 @@
    "reason": "catalog_prints_none",
    "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
    "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Modesto Junior College",
+   "slug": "modesto_junior",
+   "control_number": "44877",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-31",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "slug": "san_bernardino_valley",
+   "control_number": "45495",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-31",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Santiago Canyon College",
+   "slug": "santiago_canyon",
+   "control_number": "24467",
+   "title": "Secondary Education/GED Preparation",
+   "award": "Noncredit program",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-31",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Santiago Canyon College",
+   "slug": "santiago_canyon",
+   "control_number": "36369",
+   "title": "Understanding and Supporting Employees with Disabilities",
+   "award": "Noncredit program",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-31",
    "look_again": "2027-28"
   },
   {
