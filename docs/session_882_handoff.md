@@ -206,5 +206,6 @@ Branch `claude/program-outcomes-partial-s881`. 112 program records at nine colle
 - **Verdicts:** 88 completed, 15 split, 5 kept (two of them flagged), 4 told apart. 105 live rows, 216 outcomes before and 443 after; 31 held outcomes the printed sets lack are named in the receipts.
 - **Checked:** rounds 1 to 7 still build the same; nine guards each go red when taken out; the SQL, a second run and the rollback ran on a throwaway Postgres.
 - **Kept or told apart:** Antelope Valley 43842 and 38016; Reedley 01757; Glendale 19546 and 21302 (near matches, flagged); Cañada 31401, 35986, 36721 and Mt. San Jacinto 41764 (the printed list is the department's).
-- **Open:** the related tests and `scripts/check_generated.sh` were still running when this was pushed; the pull request text; then the live step, which is the conductor's (`.apply` names the SQL file, after the merge).
+- **Open:** the live step, which is the conductor's: after the merge `.apply` names the SQL file (pull request text: the worker's `pr_partial.md`). Every check is done: `scripts/check_generated.sh` and 20 related tests pass.
+- **Seen on the way, not changed:** Glendale 11161 was read from Computer Software Technician's catalog section and 02598 from the transfer degree's, so their courses want a new read.
 - Sam's words this stretch: none reached this worker. No lane file moved. Memory rows are the conductor's.
