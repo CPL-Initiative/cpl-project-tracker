@@ -70,6 +70,15 @@ answered HTTP 200 or 404, by the parser as it stands, within SETTLED_DAYS, leave
 how many and by which run. Foothill's reread of 2026-12-31 asked 126 pages to find 4 with outcomes; the other 122 were
 94 pages that print objectives alone and 28 that answer 404. A parser change, a failed page or the 30 days reopen it.
 
+ONE SAMPLED PAGE NEVER CLOSES A HOST (S881; hunt-courses-census-outline-verdict-withholds-reread-s852). The weekly
+census opens one outline of a curriQunet or CurricUNET host. Where that page printed no SLO heading, every loaded college
+there read "no reread to offer": Fresno City, Chaffey, Evergreen Valley, Madera and Imperial Valley, 524 courses, on the
+word of one page each, often the first record in the system. A loaded college with courses left now gets a new host's
+steps instead (sampled_steps): the index of its outlines, a 12-page trial where no read of its own came from that host,
+then the new-only reread where the trial parsed SLOs. A trial that parsed few leaves the census's verdict standing, and
+the row says both. A college's own read counts for the host it asked (own_index_host), so an outside reader's folder
+counts too (grok_evergreen_valley, read from evc.curriqunet.com).
+
 Each college gets one state, in this order: done, gap (loaded, Active courses left), a verdict
 from queue.json (no read filed), load (a complete read is filed and not loaded), reading (part
 of a read is filed), reindex, read, trial, index, or skip with the census's reason. The read
@@ -175,11 +184,13 @@ def _census_mod():
     return mod
 
 
-MISFILED_FLAGS = ("tenant_college_differs", "control_number_conflict")   # kb/loaded_outranks_notes.py's list
+# One row that another college's read files here, right or wrong, is no load of this college (S847n), so this list keeps
+# tenant_college_differs where the live counts dropped it (S881, kb/loaded_outranks_notes.py): it judges a receipt.
+NO_LOAD_FLAGS = ("tenant_college_differs", "control_number_conflict")
 
 
 def _misfiled(receipt, root=KB):
-    """(college, course code) pairs a receipt's reads flag as misfiled. A read files a course under another college
+    """(college, course code) pairs a receipt's reads flag as no load. A read files a course under another college
     when the course's control number belongs there; the row loads, kept and flagged, and is no load of that college
     (S847n: Glendale's read filed one course each under Diablo Valley, East Los Angeles and Pasadena City, and
     Pasadena City, which has no source, read as loaded). A read file that is not on disk names none."""
@@ -190,7 +201,7 @@ def _misfiled(receipt, root=KB):
         if not os.path.exists(path):
             continue
         for row in _json(path).get("rows") or []:
-            if set(row.get("flags") or ()) & set(MISFILED_FLAGS):
+            if set(row.get("flags") or ()) & set(NO_LOAD_FLAGS):
                 out.add((row.get("college"), row.get("code")))
     return out
 
@@ -220,6 +231,11 @@ def never_load(root=KB):
     return (_json(path).get("never_load") or {}) if os.path.exists(path) else {}
 
 
+def read_host(d):
+    """The host a filed read or trial asked, from its own head ("https://evc.curriqunet.com/"); "" where it names none."""
+    return urllib.parse.urlparse(str(d.get("host") or "")).netloc.lower()
+
+
 def filed(root=KB):
     """Reads (by slug: run -> parts) and trials (by slug: newest trial) filed under kb/course_outcomes/. A full read
     queue.json's never_load names is passed over, so the queue never names it for a load (S689: Feather River's read
@@ -234,11 +250,12 @@ def filed(root=KB):
                 if s not in trials or int(d.get("run") or 0) > int(trials[s].get("run") or 0):
                     trials[s] = {k: d.get(k) for k in ("run", "index", "summary", "complete", "wanted", "at")}
                     trials[s]["rows"] = [{"status": r.get("status"), "shape": r.get("shape")} for r in d.get("rows") or []]
+                    trials[s]["host"] = read_host(d)
             continue
         if str(d.get("run")) in void:
             continue
         for s in slugs:
-            run = reads.setdefault(s, {}).setdefault(str(d.get("run")), {"of": d.get("of"), "complete": set(),
+            run = reads.setdefault(s, {}).setdefault(str(d.get("run")), {"of": d.get("of"), "complete": set(), "host": read_host(d),
                                                                            "folder": os.path.basename(os.path.dirname(path))})
             if d.get("complete"):
                 run["complete"].add(d.get("part"))
@@ -428,14 +445,53 @@ def index_for(idx, host, slug):
 
 
 def own_index_host(slug, runs, idx):
-    """The curriQunet or CurricUNET host whose filed index names slug and under whose folder a read of slug is filed
-    complete, or None: the host its own read came from, whatever the census says of it."""
-    folders = {r["folder"] for r in (runs or {}).values() if r["of"] and len(r["complete"]) >= r["of"]}
+    """The curriQunet or CurricUNET host whose filed index names slug and which a complete filed read of slug asked, or
+    None: the host its own read came from, whatever the census says of it. A read counts by the host its head names, or by
+    its folder's name (S881: Evergreen Valley's read of evc.curriqunet.com is filed under grok_evergreen_valley)."""
+    whole = [r for r in (runs or {}).values() if r["of"] and len(r["complete"]) >= r["of"]]
+    folders, hosts = {r["folder"] for r in whole}, {r.get("host") for r in whole}
     for host in sorted(idx):
         if (host.endswith(".curriqunet.com") or host.endswith(".curricunet.com")) and index_for(idx, host, slug) \
-                and host.split(".")[0].lower() in folders:
+                and (host.split(".")[0].lower() in folders or host.lower() in hosts):
             return host
     return None
+
+
+def sampled_host(row):
+    """The public curriQunet or CurricUNET host where the census opened one outline and saw no SLO heading on it, or
+    None. One page does not say what a college's other outlines print, so it never closes the host (sampled_steps)."""
+    host = urllib.parse.urlparse((row or {}).get("cor_url") or "").netloc.lower()
+    public = (row or {}).get("cor_access") == "public" and (row or {}).get("cor_outline") == "outline"
+    return host if public and (host.endswith(".curriqunet.com") or host.endswith(".curricunet.com")) else None
+
+
+def sampled_steps(row, slug, host, have, trial, census_says, asks):
+    """The next step of a loaded college with courses left, on a host where the census sampled one page and no read of
+    its own is filed: the index, then a trial, then the new-only reread. Edits the row. have: the host's index that names
+    it, or None; trial: its newest trial of that host, or None."""
+    def offer(step, lines, **more):
+        row.update(trigger=lines, census_set_aside=census_says, **more)
+        row["why"] += "; " + step
+    if not have:
+        offer("an index of its outlines at %s first (the preparation run), then the reread: %s, and one page does not say "
+              "what the others print" % (host, census_says), trigger("index", slug, 0, host=host), prep=True)
+        return
+    if not trial:
+        offer("a trial of %d pages first (the preparation run), then the reread: no filed read of the college asked %s, "
+              "and %s on the one page it opened" % (TRIAL_PAGES, host, census_says),
+              trigger("trial", slug, row["courses"], index=have["path"], trial=True), prep=True)
+        return
+    verdict, hits, pages = trial_verdict(trial)
+    found = "trial %s parsed SLOs on %d of the %d pages that answered, %d asked" % (
+        trial.get("run"), hits, pages, len(trial.get("rows") or []))
+    a = asks(slug, have["path"]) if verdict == "pass" else None
+    if a and a["asks"]:
+        offer("a new-only reread asks for %d courses (%s, so the trial outranks the census here)" % (a["asks"], found),
+              trigger("read", slug, a["asks"], index=have["path"], new_only=True), asks=a["asks"])
+    elif a:
+        row["why"] += "; no reread to offer: a new-only reread would ask for 0 courses (%s)" % found
+    else:
+        row["why"] += "; no reread to offer: %s; %s" % (found, census_says)
 
 
 def _reader(root=KB):
@@ -695,11 +751,13 @@ def queue(root=KB):
                 # the census's three sampled outlines printed no SLO heading). Under half, the outline there prints few
                 # SLOs or none and no reread is offered from it (Butte's report prints objectives only, Irvine Valley's
                 # prints SLOs on 18 of 877 courses, the San Diego colleges' on none): the row says the counts.
-                census_says = None
+                census_says = sampled = None
                 if kind is None and folder and row["courses"]:
                     own = own_index_host(slug, reads.get(slug), idx)
-                    if own:
-                        census_says, kind, where = where, "index", own
+                    # One page the census sampled never closes a host no read of its own asked (S881, sampled_steps).
+                    sampled = None if own else sampled_host(cen.get(name))
+                    if own or sampled:
+                        census_says, kind, where = where, "index", own or sampled
                 have = index_for(idx, where, slug) if kind == "index" else None
                 guest = guest_read(reads.get(slug)) if kind == "catalog" else None
                 if guest:
@@ -715,6 +773,11 @@ def queue(root=KB):
                                        guest[0], guest[1], row["courses"],
                                        "; the catalog's recorded verdict is %s (%s, %s)" % (v.get("state"), v.get("by"), v.get("on")) if v else "",
                                        row["guest"]))
+                elif sampled and (not have or have.get("public") != 0):
+                    # public, where an index counts it: its courses with an outline report the host marks public. With
+                    # none, the branches below say what the college waits on.
+                    tried = trials.get(slug)
+                    sampled_steps(row, slug, where, have, tried if tried and tried["host"] == where else None, census_says, asks)
                 elif kind == "catalog":
                     # Counted by the reader's own rule over the index the read builds from the records (S855); the
                     # live gap was the estimate before (Diablo Valley: gap 102, 39 to ask).

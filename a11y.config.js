@@ -92,6 +92,42 @@ async function resourceLinksChecks(page) {
   out.push({ name: "Escape shuts the list and hands focus back to Resource Links", ok: !s.open && s.onWord && s.expanded === "false", detail: JSON.stringify(s) });
   return out;
 }
+/* The blue masthead (library/public_band.css, cpl-band-mast), measured from its pixels, since its ground is a light no computed color shows. At five widths:
+   room over and under its words, no line where it meets the band under it, every word at 4.5 to 1 on what lies behind it, and a word at rest with no line, border or fill but the gold one
+   under the chosen theme. Then the line under the pointer and at keyboard focus, the skip link over the words, and the list that Resource Links opens. */
+async function mastheadChecks(page) {
+  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) }), WORDS = ".cpl-band-mast .cplh-in :is(a,button,.cplh-theme>span):not(.cplh-panel *)";
+  for (const width of [1440, 1024, 800, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 }); await page.mouse.move(width / 2, 890); await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await page.waitForTimeout(150);
+    const words = await page.evaluate((q) => Array.from(document.querySelectorAll(q)).filter((e) => e.getClientRects().length).map((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(), on = e.getAttribute("aria-pressed") === "true";
+      const line = c.textDecorationLine + (c.textDecorationLine === "none" ? "" : " " + c.textDecorationColor), gold = getComputedStyle(document.querySelector(".cpl-band-mast")).getPropertyValue("--band-gold").trim();
+      const probe = document.createElement("i"); probe.style.color = gold; document.body.appendChild(probe); const want = on ? "underline " + getComputedStyle(probe).color : "none"; probe.remove();
+      return { says: e.textContent.trim(), ink: c.color.match(/[\d.]+/g).slice(0, 3).map(Number), x: r.left, y: r.top, w: r.width, h: r.height, plain: line === want && parseFloat(c.borderTopWidth) === 0 && parseFloat(c.borderBottomWidth) === 0 && /^rgba\(0, 0, 0, 0\)$/.test(c.backgroundColor), act: /^(A|BUTTON)$/.test(e.tagName) }; }), WORDS);
+    const join = await page.evaluate(() => document.querySelector(".cpl-band-mast").getBoundingClientRect().bottom), reach = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".cpl-band-below")).borderTopWidth));
+    const room = { masthead: join, "the band behind it": reach, over: Math.min(...words.map((w) => w.y)), under: join - Math.max(...words.map((w) => w.y + w.h)) };
+    say(width + "px: the band reaches up by the masthead's whole height, and there is room over and under the words", Math.abs(join - reach) < 0.5 && room.over >= 8 && room.under >= 8, room);
+    const bare = await page.addStyleTag({ content: ".cpl-band-mast *,.cpl-band-below *{visibility:hidden!important}.cpl-band-mast .cplh-name::before{visibility:visible!important}" });
+    const shot = (await page.screenshot({ clip: { x: 0, y: 0, width, height: Math.ceil(join) + 30 } })).toString("base64"); await bare.evaluate((e) => e.remove());
+    const read = await page.evaluate(async ([png, all, at]) => {
+      const img = new Image(); img.src = "data:image/png;base64," + png; await img.decode(); const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d"); g.drawImage(img, 0, 0);
+      const W = img.width, d = g.getImageData(0, 0, W, img.height).data, lin = (v) => (v /= 255) <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4), lum = (r, gr, b) => 0.2126 * lin(r) + 0.7152 * lin(gr) + 0.0722 * lin(b);
+      const low = all.map((w) => { const ink = lum(...w.ink); let min = 99; for (let y = Math.floor(w.y); y < w.y + w.h; y++) for (let x = Math.floor(w.x); x < w.x + w.w; x++) { const i = (y * W + x) * 4, on = lum(d[i], d[i + 1], d[i + 2]); min = Math.min(min, (Math.max(ink, on) + 0.05) / (Math.min(ink, on) + 0.05)); } return { says: w.says, ratio: +min.toFixed(2) }; }).sort((a, b) => a.ratio - b.ratio)[0];
+      // How far a row stands from the rows two above and two below it, over the whole width: a line crosses all of it, the seal's drawing only a part.
+      const step = (y) => { let sum = 0; for (let x = 0; x < W; x++) { let far = 0; for (let k = 0; k < 3; k++) far = Math.max(far, Math.abs(d[(y * W + x) * 4 + k] - (d[((y - 2) * W + x) * 4 + k] + d[((y + 2) * W + x) * 4 + k]) / 2)); sum += far; } return sum / W; };
+      const y = Math.round(at), here = Math.max(...[-2, -1, 0, 1, 2].map((o) => step(y + o))), near = []; for (let o = 4; o < 25; o++) near.push(step(y - o), step(y + o)); return { low, here: +here.toFixed(2), near: +Math.max(...near).toFixed(2) };
+    }, [shot, words, join]);
+    say(width + "px: the masthead and the band under it are one blue, with no line between them", read.here <= read.near + 0.5, { join: read.here, "rows near it": read.near });
+    say(width + "px: every word in it stands at 4.5 to 1 on what lies behind it", words.length >= 5 && read.low.ratio >= 4.5, { words: words.length, lowest: read.low });
+    const odd = words.filter((w) => !w.plain || (w.act && w.h < 24)).map((w) => w.says); say(width + "px: a word at rest is a word alone, 24px tall, with gold under the chosen theme", odd.length === 0, odd);
+  }
+  const line = (q) => page.evaluate((q) => getComputedStyle(document.querySelector(q)).textDecorationLine, q), DARK = '.cpl-band-mast [data-cplh-theme]:not([aria-pressed="true"])';
+  await page.setViewportSize({ width: 1280, height: 900 }); await page.hover(DARK); const over = await line(DARK); await page.mouse.move(640, 890);
+  await page.evaluate(() => { document.activeElement.blur(); }); await page.focus(".cpl-band-mast .cplh-name"); await page.keyboard.press("Tab"); const ring = await page.evaluate(() => { const c = getComputedStyle(document.activeElement); return [document.activeElement.matches(".cpl-band-mast .cplh-end :is(a,button)"), c.textDecorationLine, c.outlineStyle !== "none" && parseFloat(c.outlineWidth) >= 2]; });
+  say("a word takes a line under the pointer, and a line and a ring at keyboard focus", over === "underline" && ring[0] && ring[1] === "underline" && ring[2], { pointer: over, focus: ring });
+  await page.focus('body a[href^="#"]'); const skip = await page.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(); return [0.1, 0.5, 0.9].map((k) => { const on = document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2); return on === e ? "itself" : on && on.textContent.trim().slice(0, 30); }); });
+  say("the skip link stands over the masthead's words when the keyboard reaches it", skip.every((x) => x === "itself"), skip);
+  return out.concat(await resourceLinksChecks(page));
+}
 // A page whose Ask Sierra is the bar's own chip (the funding page since 2026-10-26, Sam: "Add
 // the Ask Sierra chip in the lower right corner"): open her as the chip does.
 async function seedSierraFromChip(page, theme) {
@@ -3229,6 +3265,26 @@ async function seedKbPortal(page, view) {
   }, view);
 }
 
+/* The Adult Ed page in one of its states: the list in, Light or Dark, then what the state needs. */
+const ADULT_ED = "library/adult-ed-cpl-starting-points/index.html";
+const ADULT_ED_VIEWS = [{ hash: "adopt", name: "All credentials" }, { hash: "build", name: "No CPL yet" }, { hash: "noncredit", name: "College noncredit" }, { hash: "method", name: "Method and sources" }];
+async function seedAdultEd(page, theme, then) {
+  await page.waitForSelector("#panels .panel", { timeout: 20000 });
+  if (theme === "dark") await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+  if (then) await then(page);
+}
+// A question of the page's own (Sierra's panel hands it one, so nothing is sent to her): the list follows it, the credential's
+// training sites open below, and the first one's panel opens beside them with its links.
+async function adultEdAsked(page) {
+  await page.waitForFunction(() => window.CPL_PATHWAYS_SAY && window.CPL_SIERRA_HEARD, null, { timeout: 20000 });
+  await page.evaluate(() => window.CPL_SIERRA_HEARD(document.getElementById("ask-q").placeholder));
+  await page.waitForSelector("#asked:not([hidden])", { timeout: 5000 });
+  await page.evaluate(() => document.querySelector(".qt button[data-qfam]").click());
+  await page.waitForSelector("#bars .rowbtn", { timeout: 5000 });
+  await page.evaluate(() => document.querySelector("#bars .rowbtn").click());
+  await page.waitForSelector('#side:not([hidden]) a[href*="#cpl-pathways/"]', { timeout: 5000 });
+}
+
 /* The Adult Ed page's keyboard run (S857): what each key must do, measured on the page as it loads at 1024px. */
 async function adultEdKeyboardChecks(page) {
   const out = [];
@@ -3239,12 +3295,11 @@ async function adultEdKeyboardChecks(page) {
   let s = await sel();
   out.push({ name: "ArrowRight moves the selected tab and focus together", ok: s.id === "tab-browse" && s.focus === "tab-browse", detail: `selected ${s.id}, focus ${s.focus}` });
   await page.keyboard.press("End"); await page.waitForTimeout(250); s = await sel();
-  out.push({ name: "End selects the last tab", ok: s.id === "tab-method" && s.focus === "tab-method", detail: `selected ${s.id}` });
+  out.push({ name: "End selects the last tab", ok: s.id === "tab-noncredit" && s.focus === "tab-noncredit", detail: `selected ${s.id}` });
   await page.keyboard.press("Home"); await page.waitForTimeout(250); s = await sel();
   out.push({ name: "Home selects the first tab", ok: s.id === "tab-adopt", detail: `selected ${s.id}` });
   await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(250); s = await sel();
-  out.push({ name: "ArrowLeft wraps to the last tab", ok: s.id === "tab-method", detail: `selected ${s.id}` });
-  await page.evaluate(() => document.getElementById("tab-noncredit").focus());
+  out.push({ name: "ArrowLeft wraps to the last tab", ok: s.id === "tab-noncredit", detail: `selected ${s.id}` });
   await page.keyboard.press("Enter"); await page.waitForTimeout(400);
   let said = await live();
   out.push({ name: "Enter on College noncredit opens it and announces the count", ok: /College noncredit: \d+ colleges?/.test(said) && !!(await page.$(".nct")), detail: `live "${said}"` });
@@ -3265,6 +3320,38 @@ async function adultEdKeyboardChecks(page) {
     await page.keyboard.press("Enter"); await page.waitForTimeout(400);
     const st = await page.evaluate(() => ({ open: document.querySelector(".qt details.more").open, live: document.getElementById("live").textContent }));
     out.push({ name: "Enter opens an \"and N more\" list and announces it", ok: st.open && /^Showing /.test(st.live), detail: `open=${st.open}, live "${st.live}"` });
+  }
+  // The filters (Sam, 2026-12-31: "align the search box with other filters", "make filter chips same corner style as filter drop
+  // downs"): one line, one height and one corner, the chips' too; on a narrower screen the rows still match.
+  const box = (id) => page.evaluate((i) => { const e = document.getElementById(i), r = e.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), same: Math.round(r.height) + "px, corner " + getComputedStyle(e).borderTopLeftRadius }; }, id);
+  for (const width of [1440, 1280, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 }); await page.waitForTimeout(250);
+    const b = []; for (const id of ["q", "site", "region", "sector", "kind", "seg"]) b.push(await box(id));
+    const lines = new Set(b.map((x) => x.top + "-" + x.bottom)).size, looks = [...new Set(b.map((x) => x.same))];
+    out.push({ name: `${width}px: the search stands with the five pickers, one height and one corner` + (width > 1024 ? ", on one line" : ""), ok: looks.length === 1 && (width > 1024 ? lines === 1 : lines > 1), detail: `${lines} line(s); ${looks.join(" | ")}` });
+  }
+  await page.evaluate(() => { location.hash = "browse"; }); await page.waitForTimeout(300);
+  const chips = await page.evaluate(() => [...new Set([...document.querySelectorAll(".tag, .badge")].map((e) => getComputedStyle(e).borderTopLeftRadius))].concat(getComputedStyle(document.getElementById("site")).borderTopLeftRadius));
+  out.push({ name: "a chip has the pickers' corner", ok: chips.length === 2 && chips[0] === chips[1], detail: chips.join(" | ") });
+  // The question line by keyboard, with her bar stood in for, so nothing is sent.
+  await page.evaluate(() => { window.CPL_SIERRA_BAR = { ask: (q) => { window.__asked = q; } }; });
+  await page.focus("#ask-q"); await page.keyboard.type("I have an EMT certificate"); await page.keyboard.press("Enter"); await page.waitForTimeout(400);
+  const a = await page.evaluate(() => ({ asked: window.__asked, tab: document.querySelector('#tabs [aria-selected="true"]').id, q: document.getElementById("q").value, line: !document.getElementById("asked").hidden }));
+  out.push({ name: "Enter in Ask Sierra asks her and lists what the question names", ok: a.asked === "I have an EMT certificate" && a.tab === "tab-adopt" && a.q === "EMT" && a.line, detail: JSON.stringify(a) });
+  // The narrowest the list gets on a wide screen: her bar and a panel both open. A stacked row is as tall as its column's name,
+  // which takes two lines there, so no name runs into the next.
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.evaluate(() => { const d = document.documentElement; d.style.setProperty("--sierra-bar-w", "420px"); d.classList.add("sbar-open");
+    document.getElementById("asked-clear").click(); document.querySelector("#panels .qt button[data-qfam]").click(); document.querySelector("#bars .rowbtn").click(); });
+  await page.waitForTimeout(400);
+  const rows = await page.evaluate(() => { const names = [...document.querySelectorAll("#panels .qt tbody td, #bars tbody td")].map((td) => [td, parseFloat(getComputedStyle(td, "::before").height)]).filter((x) => x[1] > 0);
+    return { room: Math.round(document.querySelector(".work").clientWidth), names: names.length, two: names.filter((x) => x[1] > 30).length, over: names.filter((x) => x[1] > x[0].clientHeight).length }; });
+  out.push({ name: "1200px, her bar and a panel open: each stacked row holds its column's name", ok: rows.room <= 420 && rows.two > 0 && rows.over === 0, detail: JSON.stringify(rows) });
+  // The two edges a reader can move by keyboard, each a separator that says its size.
+  const edge = (q) => page.evaluate((sel) => { const e = document.querySelector(sel), r = e.parentNode.getBoundingClientRect(); return { role: e.getAttribute("role"), now: +e.getAttribute("aria-valuenow"), size: Math.round(sel === "#grip" ? r.width : r.height) }; }, q);
+  for (const [q, key, name] of [["#grip", "ArrowRight", "ArrowRight on the panel's edge narrows it"], ["#bars .vgrip", "ArrowDown", "ArrowDown on a list's edge makes it taller"]]) {
+    const was = await edge(q); await page.focus(q); await page.keyboard.press(key); await page.waitForTimeout(150); const is = await edge(q);
+    out.push({ name: name + ", and its value says so", ok: is.role === "separator" && Math.abs(is.now - is.size) <= 1 && (key === "ArrowDown" ? is.size > was.size : is.size < was.size), detail: `${was.size}px, then ${is.size}px, said ${is.now}` });
   }
   return out;
 }
@@ -3646,6 +3733,7 @@ module.exports = {
     file: "library/index.html",
     title: "CPL Library (public)",
     seed: seedPublicLibrary,
+    keyboard: mastheadChecks,
   },
   "public-library-dark": {
     file: "library/index.html",
@@ -3697,24 +3785,34 @@ module.exports = {
   "library-cpl-overview": { file: "library/cpl-initiative-overview/index.html", title: "The CPL Initiative overview (public Library page)" },
   "library-cpl-overview-dark": { file: "library/cpl-initiative-overview/index.html", title: "The CPL Initiative overview, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
-  /* The Adult Ed page at a phone and a desktop (Sam, 2026-12-21, S857): the Quick Adopt queue and College noncredit,
-     each table a stack of cards at 390px with 44px targets, in Light and Dark, and a keyboard run over the tablist,
-     an "and N more" list, the region picker's announcement and the side bar. */
-  "library-adult-ed": { file: "library/adult-ed-cpl-starting-points/index.html", title: "Adult Education and Noncredit CPL Starting Points (public Library page)",
-    widths: [390, 1280], routes: [{ hash: "adopt", name: "Quick Adopt" }, { hash: "noncredit", name: "College noncredit" }],
-    seed: (page) => page.waitForSelector("#panels .panel", { timeout: 20000 }),
-    keyboard: async (page) => adultEdKeyboardChecks(page) },
-  "library-adult-ed-dark": { file: "library/adult-ed-cpl-starting-points/index.html", title: "Adult Education and Noncredit CPL Starting Points, dark",
-    widths: [390, 1280], routes: [{ hash: "adopt", name: "Quick Adopt" }, { hash: "noncredit", name: "College noncredit" }],
-    seed: async (page) => { await page.waitForSelector("#panels .panel", { timeout: 20000 });
-      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")); } },
-  "library-adult-ed-side": { file: "library/adult-ed-cpl-starting-points/index.html", title: "Adult Education and Noncredit CPL Starting Points, a college's noncredit programs in the side bar",
+  /* The Adult Ed page from a phone to a desktop (Sam, 2026-12-21, S857; in harmony with CPL Pathways and the Credential Catalog,
+     2026-12-31): each view and the notes, each table a stack of cards at 390px with 44px targets, in Light and Dark, and a
+     keyboard run over the tablist, an "and N more" list, the region picker's announcement, the side bar, the filters' line and
+     the question line. Then its states: a college's panel, a question answered with a credential's list and a school's panel
+     open, and the header's Resource Links with What is CPL?, whose colors are this page's own. */
+  "library-adult-ed": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points (public Library page)",
+    widths: [320, 390, 768, 1024, 1280, 1440], routes: ADULT_ED_VIEWS, seed: (page) => seedAdultEd(page), keyboard: (page) => adultEdKeyboardChecks(page) },
+  "library-adult-ed-dark": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, dark", widths: [390, 1280], routes: ADULT_ED_VIEWS, seed: (page) => seedAdultEd(page, "dark") },
+  "library-adult-ed-side": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, a college's noncredit programs in the side bar",
     widths: [390, 1280], routes: [{ hash: "noncredit", name: "College noncredit, side bar" }],
-    seed: async (page) => { await page.waitForSelector("#panels .panel", { timeout: 20000 });
+    seed: (page) => seedAdultEd(page, "light", async () => {
       await page.evaluate(() => { if (location.hash !== "#noncredit") location.hash = "noncredit"; });
       await page.waitForSelector(".nct button[data-ncc]", { timeout: 20000 });
       await page.evaluate(() => { const b = [...document.querySelectorAll(".nct button[data-ncc]")].find((x) => x.dataset.ncc === "Cabrillo") || document.querySelector(".nct button[data-ncc]"); b.click(); });
-      await page.waitForSelector("#side:not([hidden])", { timeout: 5000 }); } },
+      await page.waitForSelector("#side:not([hidden])", { timeout: 5000 }); }) },
+  "library-adult-ed-asked": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, a question answered, a credential's list and a school's panel",
+    widths: [390, 1280], routes: [{ hash: "adopt", name: "A question answered" }], seed: (page) => seedAdultEd(page, "light", adultEdAsked) },
+  "library-adult-ed-asked-dark": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, a question answered, dark",
+    widths: [390, 1280], routes: [{ hash: "adopt", name: "A question answered" }], seed: (page) => seedAdultEd(page, "dark", adultEdAsked) },
+  "library-adult-ed-links": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, Resource Links open",
+    widths: [390, 1280], seed: (page) => seedAdultEd(page, "light", () => pressWords(page, ["Resource Links"])),
+    keyboard: async (page) => { await page.click("[data-cplh-links]"); return resourceLinksChecks(page); } },   // the seed left it open
+  "library-adult-ed-links-dark": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, Resource Links open, dark",
+    widths: [390, 1280], seed: (page) => seedAdultEd(page, "dark", () => pressWords(page, ["Resource Links"])) },
+  "library-adult-ed-what-is-cpl": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, What is CPL? open, dark",
+    widths: [390, 1280], settle: 1200, seed: (page) => seedAdultEd(page, "dark", async () => {   // by keyboard: the list shuts as the window takes the focus
+      for (const word of ["[data-cplh-links]", '#cplh-panel [data-cpllk="cpl"]']) { await page.focus(word); await page.keyboard.press("Enter"); await page.waitForTimeout(400); } }),
+    keyboard: (page) => cplWindowChecks(page, ["Resource Links", "Resource Links", "Resource Links"]) },
   "library-dsp": { file: "library/dsp-credit-starting-points/index.html", title: "DSP Credit Starting Points (public Library page)" },
   "library-dsp-dark": { file: "library/dsp-credit-starting-points/index.html", title: "DSP Credit Starting Points, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
@@ -3826,6 +3924,7 @@ module.exports = {
     query: "?college=Norco%20College",
     title: "Credential Catalog (public)",
     seed: (page) => page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 }),
+    keyboard: mastheadChecks,
   },
   "public-adopt-dark": {
     file: "library/adopt/index.html",
@@ -3836,6 +3935,20 @@ module.exports = {
       await page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 });
       await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
     },
+    keyboard: mastheadChecks,
+  },
+  // The Catalog as the team sees it: library/piece_header.js puts Back to Team Library first at the right, so the masthead's words take more lines. The phrase
+  // that says so is taken back out of the browser once the link stands.
+  "public-adopt-team": {
+    file: "library/adopt/index.html",
+    query: "?college=Norco%20College",
+    title: "Credential Catalog, the team's header (public)",
+    seed: async (page) => {
+      await page.evaluate(() => localStorage.setItem("cpl_team_pass", "seed")); await page.reload({ waitUntil: "load" });
+      await page.waitForSelector(".cpl-band-mast .cplh-back", { timeout: 20000 }); await page.evaluate(() => localStorage.removeItem("cpl_team_pass"));
+      await page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 });
+    },
+    keyboard: mastheadChecks,
   },
   // What is CPL? on the Catalog, in dark, where the window's ground comes from the page's own --surface. The header's list shuts
   // when the window takes the focus, so every way out lands on the word that opens the list.
@@ -3916,6 +4029,7 @@ module.exports = {
     query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
     title: "A request's evidence (public)",
     seed: (page) => page.waitForSelector("#ev-rows-h", { timeout: 20000 }),
+    keyboard: mastheadChecks,
   },
   // credit MAP holds at this college already: said first, with no letter, draft or decision after it. The Catalog's nightly file
   // decides which of the two forms this address shows, so the target asks for either.

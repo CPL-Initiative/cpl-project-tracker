@@ -27,7 +27,7 @@ const vault = [process.env.CPL_VAULT_ROOT, path.join(ROOT, "..", "CPLBrain"), pa
   .filter(Boolean).find((v) => fs.existsSync(path.join(v, "04-projects", "cpl-initiative", "public-header", "header.html")));
 
 // A rule is a control rule when its selector ends at a link, a button or a tab.
-const CONTROL = /(^|[\s,>+~])(a|button)(\[[^\]]*\]|:[\w-]+(\([^)]*\))?)*\s*$|\[role="tab"\]|\.cplh-word|\.cplh-logo|^\.word$/;
+const CONTROL = /(^|[\s,>+~])(a|button)(\[[^\]]*\]|:[\w-]+(\([^)]*\))?)*\s*$|\[role="tab"\]|\.cplh-word|\.cplh-(logo|name)$|^\.word$/;
 function floors(css) {
   const out = [];
   const re = /([^{}]+)\{([^{}]*)\}/g;

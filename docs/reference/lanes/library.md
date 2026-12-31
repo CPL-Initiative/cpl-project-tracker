@@ -37,7 +37,7 @@ redraft. Replace with a new version opens a panel that says the step ships in PR
 
 **PITFALL (S735): a session cannot write `public_summary` or any other public field;** only `cpl_library_set_public()` with the team phrase or a reviewer sign-in does: verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S800 checkpoint)*.
 
-**Two public pieces follow MAP by themselves (S881, December 30).** The **Credential Catalog** is rebuilt in the daily build (`kb/_build_adopt_page.py`): 2,577 settled credentials on December 30, 364 being reviewed and 7,308 not yet evaluated. The **Adult Ed page** (`library/adult-ed-cpl-starting-points/`) takes its colleges and its exhibits each night ([#5888](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5888), [#5891](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5891)). Its state, and the edits its vault copy still lacks, are the [NC / Learning Partners lane](nc-learning-partners.md)'s. Its paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S881, first checkpoint)*.
+**Two public pieces follow MAP by themselves (S881, December 30).** The **Credential Catalog** is rebuilt in the daily build (`kb/_build_adopt_page.py`): 2,577 settled credentials on December 30, 364 being reviewed and 7,308 not yet evaluated. The **Adult Ed page** (`library/adult-ed-cpl-starting-points/`) takes its colleges and its exhibits each night (#5888, #5891). Its state, and the edits its vault copy still lacks, are the [NC / Learning Partners lane](nc-learning-partners.md)'s. Its paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S881, first checkpoint)*.
 
 **LIVE: the publishing model and the check run (#3560 parts 1 and 2; #3572, #3577, #3581):** a listing needs a passing check at the page's current version key and url; the paragraph as it stood, with its DECIDED lines and guards: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S744 checkpoint)*.
 
@@ -100,29 +100,31 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
 Sam's five changes of December 31 (`r-credential-catalog-five-changes-sam-2026-12-31`) come after CPL Pathways' own, and the Adult Ed and
 noncredit page follows, *"integrated and in harmony"*.
 
-- **Open figures, one row of filters, no explainer text** (#5969; looked at live December 31, 7:52 AM PT, and right). The five figures
-  stand on the blue without boxes, and each is a filter (`tileInUse()` in `adopt.js`; a second press lets go of it). The search box shares
-  one row and one top edge with the five filters. *About* and its paragraph are gone; *Start with* and the photos stand open. A chip has
-  the filter boxes' corners.
+- **Open figures, one row of filters, no explainer text** (#5969). The five figures stand on the blue without boxes, and each is a filter
+  (`tileInUse()` in `adopt.js`; a second press lets go of it). The search box shares one row and one top edge with the five filters, and a
+  chip has their corners.
 - **Sierra, as on CPL Pathways** (#5971): a question on the *Ask Sierra* line, or a follow-up in her panel, also filters the list, and a
   credential's own panel has *Ask Sierra*. Her service is unchanged.
-- **Worth a faculty review** (#5980; looked at live December 31, 9:25 AM PT, and right): 28 credentials as cards or a list, in a section the
-  reader resizes (`review.js`). A review sets the issuer's own skills beside a common course's outcomes, each with a 0 to 100 bar: how
-  much of the outcome the certification covers. Nothing is checked for the reader; *Check 70 and up* is one press. What is checked fills
-  MAP's exhibit form, field by field, with *Copy*. Its address holds the marks, travels in the request's note and opens again from the
-  Exhibits tab's *Requests*; nothing new is stored, and storing a finished review would go through Governance first. Certified Welder's
-  best match is 44, WELD M1014. Sam on its picture: *"welding mock look wonderful!"* (`r-certified-welder-review-look-sam-2026-12-31`).
-- **NEXT: 21 of the 28 compared** ([#5983](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5983), fifteen more). Seven wait: ASE MLR, ASE AST, CPC, Stukent and CRCST for the
-  issuer's own list of skills, SACA C-101 and C-103 for more than one line each. Then `library/adopt/review_matches.json` joins the
-  nightly build, and Certified Welder gains *personal safety equipment* from the society's standard.
-- **NEXT: *Resource Links* and *CPL* in place of a vague *credit*** (`claude/catalog-links-s881`), on the Catalog, its evidence page and the
-  Library's front page.
+- **Worth a faculty review** (#5980): 28 credentials as cards or a list, in a section the reader resizes (`review.js`). A review sets the
+  issuer's own skills beside a common course's outcomes, each with a 0 to 100 bar: how much of the outcome the certification covers.
+  Nothing is checked for the reader; *Check 70 and up* is one press. What is checked fills MAP's exhibit form, field by field, with
+  *Copy*. Its address holds the marks, travels in the request's note and opens again from the Exhibits tab's *Requests*; nothing new is
+  stored, and storing a finished review would go through Governance first. Certified Welder's best match is 44, WELD M1014
+  (`r-certified-welder-review-look-sam-2026-12-31`). 21 of the 28 are compared (#5983). Seven wait: ASE MLR, ASE AST, CPC, Stukent and
+  CRCST for the issuer's own list of skills, SACA C-101 and C-103 for more than one line each. **NEXT:** `library/adopt/review_matches.json`
+  joins the nightly build, and Certified Welder gains *personal safety equipment* from the society's standard.
+- ***Resource Links* and *CPL* in place of a vague *credit*** (#5997), on the Catalog, its evidence page and the Library's front page. *What
+  is CPL?* and *Common terms* lead the list. A college here *awards CPL*; on CPL Pathways it *gives CPL*, and *gives* becomes the one word.
+- **NEXT: COBI's blue masthead, with no logo,** in place of the white strip (`r-public-pages-take-cobis-blue-masthead-sam-2026-12-31`): the
+  Catalog, its evidence page and the Library's front page on `claude/blue-masthead-s881`, then the Adult Ed page. Sam has
+  the pictures (11:44 AM PT, December 31). Other public pages keep the header of October 21.
 - **A new exhibit in MAP** starts with its title, CPL type and learning mode. The three MAP reports we take each day carry those; none carries
   the status, agency, sector, SOC, CIP, description, hours, dates, notes or competencies. Sam has a draft note to Malone that asks for them.
 - **A request carries its evidence** (`library/adopt/evidence/`; #5893, #5897, #5902): the [CPL Pathways lane](cpl-pathways.md)'s.
 - **NEXT, standing:** COBIx's scoring of the 185 unreviewed credentials in `kb/_build_adopt_align.py`. 603 of the 7,308 not yet evaluated
   say what comes first, a graduate degree, and offer no request (#5718).
-- **After an edit to the page,** run `python3 scripts/library_a11y_line.py adopt`, or `tests/library_check_footer.test.js` fails.
+- **After an edit to `library/adopt/index.html`,** run `python3 scripts/library_a11y_line.py adopt`, or
+  `tests/library_check_footer.test.js` fails. Its scripts, its data and the evidence page do not count.
 
 ## Next
 

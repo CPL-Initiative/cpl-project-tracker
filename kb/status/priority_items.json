@@ -53,8 +53,8 @@
     "threshold": 0.95,
     "counts_manual_grabs": true,
     "n": 19210,
-    "of": 19308,
-    "value": 0.9949,
+    "of": 19307,
+    "value": 0.995,
     "measured": true,
     "met": true,
     "source": "the card's own measure programs_collected",
@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order: size.courses, the courses of active programs the job adds data to or connects, most first, and a job whose size is not known last. waits_on names who the work waits on and parts its shares. order_of_operations carries each gate as computed and each card's stage and edges, a label since December 31, 2026; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-31T19:52:37Z",
- "head": "8bf1a6952d5aec543f9657a72d2896e801ea794e",
+ "generated_at": "2026-12-31T20:32:10Z",
+ "head": "a82f4b7e741a4e344f77b0e772d0d0824628d7ab",
  "items": [
   {
    "id": "objectives",
@@ -445,21 +445,21 @@
    "pillar": "Collect",
    "wave": false,
    "card": "programs",
-   "metric": "18,407 of 19,308 programs done, read from catalogs",
-   "n": 901,
+   "metric": "18,407 of 19,307 programs done, read from catalogs",
+   "n": 900,
    "list": "cobi",
    "list_n": 4,
    "size": {
     "courses": 13098,
     "by": "programs",
-    "items": 901,
+    "items": 900,
     "matched": 781
    },
    "waits_on": "cobi",
    "parts": [
     {
      "who": "cobi",
-     "n": 901,
+     "n": 900,
      "names": null,
      "courses": 13098
     }
@@ -489,14 +489,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI Programs bot, sweep: Program outcomes still to collect on CPL Commons (Collect), job 4 of 22.\nNothing on this job awaits a ruling. The work left is yours.\nMetric: 18,407 of 19,308 programs done, read from catalogs.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nOwner: COBI. Recheck Jan 1, 2027.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A paid extract waits on your go.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
-   "sweep_prompt": "COBI Programs bot, sweep: job 4 of 22 on CPL Commons (Collect), Program outcomes still to collect.\nState hash: b9f8e5eda5c90a6b9774b08fb2aa495783605c40a205ba9a6211bafc0167a39d. If kb/status/priority_items.json carries a different hash for job plos when you start, the job moved; read the new item first.\nMetric: 18,407 of 19,308 programs done, read from catalogs.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"plos\", \"state_hash\": \"b9f8e5eda5c90a6b9774b08fb2aa495783605c40a205ba9a6211bafc0167a39d\", \"written\": <UTC time, Z>, \"bot\": \"Programs\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI Programs bot, sweep: Program outcomes still to collect on CPL Commons (Collect), job 4 of 22.\nNothing on this job awaits a ruling. The work left is yours.\nMetric: 18,407 of 19,307 programs done, read from catalogs.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nOwner: COBI. Recheck Jan 1, 2027.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A paid extract waits on your go.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
+   "sweep_prompt": "COBI Programs bot, sweep: job 4 of 22 on CPL Commons (Collect), Program outcomes still to collect.\nState hash: f82a37bf28c3210073caf0163ebdadb30387d6d833a739055e48af17e52262cb. If kb/status/priority_items.json carries a different hash for job plos when you start, the job moved; read the new item first.\nMetric: 18,407 of 19,307 programs done, read from catalogs.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"plos\", \"state_hash\": \"f82a37bf28c3210073caf0163ebdadb30387d6d833a739055e48af17e52262cb\", \"written\": <UTC time, Z>, \"bot\": \"Programs\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Programs",
     "id": "445013ca-40b6-4029-b430-82a2336a24ea"
    },
    "assist_bots": [],
-   "state_hash": "b9f8e5eda5c90a6b9774b08fb2aa495783605c40a205ba9a6211bafc0167a39d",
+   "state_hash": "f82a37bf28c3210073caf0163ebdadb30387d6d833a739055e48af17e52262cb",
    "live_overlay": null
   },
   {
@@ -1182,8 +1182,8 @@
    "pillar": "Collect",
    "wave": false,
    "card": "programs",
-   "metric": "98 of 19,308 offered programs; Not in catalog: 948 flagged, Duplicate in COCI: 26 flagged",
-   "n": 98,
+   "metric": "97 of 19,307 offered programs; Not in catalog: 949 flagged, Duplicate in COCI: 26 flagged",
+   "n": 97,
    "list": "cobi",
    "list_n": 12,
    "size": {
@@ -1196,7 +1196,7 @@
    "parts": [
     {
      "who": "cobi",
-     "n": 98,
+     "n": 97,
      "names": null,
      "courses": 722
     }
@@ -1230,7 +1230,7 @@
      "k": "ruled",
      "status": "ruled",
      "reason": "You ruled the lr4-2026-12-02 round, waiting on COBI's hunt",
-     "n": 98,
+     "n": 97,
      "to": "#program-requirements/list"
     }
    ],
@@ -1256,14 +1256,14 @@
      "what": "kept item 5, the 151 programs at the four colleges whose lookup is off: “Keep”, waiting on COBI's hunt"
     }
    ],
-   "prompt": "COBI Programs bot, sweep: Offered programs not collected yet on CPL Commons (Collect), job 12 of 22.\nNothing on this job awaits a ruling. The work left is yours.\nMetric: 98 of 19,308 offered programs; Not in catalog: 948 flagged, Duplicate in COCI: 26 flagged.\nActed on this Dec 2, 2026: kept item 1, the 719 programs with no page found: “keep”, waiting on COBI's hunt.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#program-requirements/list\nOwner: COBI. Recheck Jan 4, 2027.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A paid extract waits on your go.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
-   "sweep_prompt": "COBI Programs bot, sweep: job 12 of 22 on CPL Commons (Collect), Offered programs not collected yet.\nState hash: feeefb045fa7f68549afc74b1c632973d19980d3050229c876c73a08b5613de1. If kb/status/priority_items.json carries a different hash for job programs when you start, the job moved; read the new item first.\nMetric: 98 of 19,308 offered programs; Not in catalog: 948 flagged, Duplicate in COCI: 26 flagged.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#program-requirements/list\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"programs\", \"state_hash\": \"feeefb045fa7f68549afc74b1c632973d19980d3050229c876c73a08b5613de1\", \"written\": <UTC time, Z>, \"bot\": \"Programs\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI Programs bot, sweep: Offered programs not collected yet on CPL Commons (Collect), job 12 of 22.\nNothing on this job awaits a ruling. The work left is yours.\nMetric: 97 of 19,307 offered programs; Not in catalog: 949 flagged, Duplicate in COCI: 26 flagged.\nActed on this Dec 2, 2026: kept item 1, the 719 programs with no page found: “keep”, waiting on COBI's hunt.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#program-requirements/list\nOwner: COBI. Recheck Jan 4, 2027.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A paid extract waits on your go.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
+   "sweep_prompt": "COBI Programs bot, sweep: job 12 of 22 on CPL Commons (Collect), Offered programs not collected yet.\nState hash: fc6e22b1054b10f12dd363812f542839b4bb1c4b89fa813dc147a437aed548d7. If kb/status/priority_items.json carries a different hash for job programs when you start, the job moved; read the new item first.\nMetric: 97 of 19,307 offered programs; Not in catalog: 949 flagged, Duplicate in COCI: 26 flagged.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#program-requirements/list\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"programs\", \"state_hash\": \"fc6e22b1054b10f12dd363812f542839b4bb1c4b89fa813dc147a437aed548d7\", \"written\": <UTC time, Z>, \"bot\": \"Programs\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Programs",
     "id": "445013ca-40b6-4029-b430-82a2336a24ea"
    },
    "assist_bots": [],
-   "state_hash": "feeefb045fa7f68549afc74b1c632973d19980d3050229c876c73a08b5613de1",
+   "state_hash": "fc6e22b1054b10f12dd363812f542839b4bb1c4b89fa813dc147a437aed548d7",
    "live_overlay": null
   },
   {
@@ -5923,16 +5923,16 @@
      "label": "Complete or collected with a named gap",
      "metric": "programs_collected",
      "n": 19210,
-     "of": 19308,
-     "value": "19210 of 19308 offered programs",
+     "of": 19307,
+     "value": "19210 of 19307 offered programs",
      "met": false
     },
     {
      "label": "Neither yet",
      "metric": "programs_neither",
-     "n": 98,
-     "of": 19308,
-     "value": "98 of 19308 offered programs",
+     "n": 97,
+     "of": 19307,
+     "value": "97 of 19307 offered programs",
      "met": false
     },
     {
@@ -6477,11 +6477,11 @@
     "words": "Programs",
     "unit": "programs",
     "n": 19210,
-    "of": 19308,
-    "left": 98,
+    "of": 19307,
+    "left": 97,
     "done14": 544,
     "p7": 91,
-    "need": 33,
+    "need": 32,
     "eta": "2027-01-03"
    },
    {
@@ -6522,7 +6522,7 @@
    }
   ],
   "notes": {
-   "collect": "Set by program records: about 98 offered programs left at about 39 a day, the last 14 days' rate (544 collected, 0 added).",
+   "collect": "Set by program records: about 97 offered programs left at about 39 a day, the last 14 days' rate (544 collected, 0 added).",
    "curate": "Date from the last 14 days: 4,850 curated, 271 added, 4,549 left at 346 items a day."
   },
   "daily": {
@@ -6779,7 +6779,7 @@
  },
  "coverage": {
   "plos": {
-   "needed": 19308,
+   "needed": 19307,
    "collected": 18407
   }
  }
