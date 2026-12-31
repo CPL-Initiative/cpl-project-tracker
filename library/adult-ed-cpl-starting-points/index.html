@@ -6,6 +6,7 @@
 <script>(function(){var t=null;try{t=localStorage.getItem("cpl_theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})()</script>
 <meta charset="utf-8">
 <title>Adult education and noncredit: CPL starting points</title>
+<link rel="stylesheet" href="../public_band.css">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="../../cccco_seal.png">
 <!-- The CPL Library's public copy of adult-ed-cpl-starting-points; the claude.ai artifact is the editable original. Rebuilt by scripts/library_page.py; edit the source, never this file. -->
@@ -14,10 +15,10 @@
 </head>
 <body>
 <style>
-/* Layout: the Credential Catalog's (library/adopt): the public header, then the title, open figures and one row of filters on
-   the blue; a question for Sierra under it; tabs; rounded cards and lists; a side panel beside the view; stacked bottom lists;
-   the footer. Light unless the reader picks Dark (Sam, 2026-10-24). --card is the ground of the What is CPL? window
-   (resource_links.js). */
+/* Layout: the Credential Catalog's (library/adopt): the public header, the title, open figures and one row of filters on one
+   blue (../public_band.css); a question for Sierra under it; tabs; rounded cards and lists; a side panel beside the view;
+   stacked bottom lists; the footer. Light unless the reader picks Dark (Sam, 2026-10-24). --card is the ground of the What is
+   CPL? window (resource_links.js). */
 :root{
   --page:#F5FAFF;--page-end:#EEF6FB;--surface:#FFFFFF;--hero-end:#EAF4FB;--glow:rgba(205,226,245,.45);--glow-0:rgba(205,226,245,0);
   --ink:#17243B;--muted:#58677D;--heading:#082B61;--title:#072C66;--link:#0D5BC6;--accent:#1671D9;--gold:#F4B300;
@@ -78,6 +79,7 @@ button.fact:is(:hover,:focus-visible) span{text-decoration:underline;text-underl
 .ask-go{min-height:42px;padding:8px 18px;border:2px solid var(--link);border-radius:9px;background:var(--surface);color:var(--link);font:inherit;font-weight:700;cursor:pointer}
 .ask-go:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
 .asked[hidden]{display:none}
+html.ask-seen #sbar-chip:not(:focus-visible){display:none}
 .badges{display:flex;flex-wrap:wrap;gap:6px}.badge{display:inline-flex;align-items:center;min-height:25px;padding:1px 9px;border-radius:9px;font:inherit;font-size:.76rem;font-weight:700;white-space:nowrap;border:1px solid transparent;cursor:pointer}.badge.sw{background:var(--sel);color:var(--heading);border-color:var(--line-strong)}.badge.ai{background:var(--surface);color:var(--pill-fg);border:1px dashed var(--line-strong)}.badge:hover{text-decoration:underline;text-underline-offset:2px}
 @container (max-width:1000px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}@container (max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}}
 .note{font-size:.9rem;color:var(--muted)}
@@ -85,7 +87,7 @@ button.fact:is(:hover,:focus-visible) span{text-decoration:underline;text-underl
    link and pointer proportionally to the font size of the credential"); the button keeps its 24px target.
    The CPL chip (Sam, 2026-11-27, carried from CPL Pathways' cplControl at his "carry that ver of the chip over to the
    other surfaces"): the word CPL and the MAP pointer on one white tile, no underline, a ruled exception to underlined
-   words. It opens the colleges that award CPL in the bar below, and the pointer turns down toward it while open. */
+   words. It opens the colleges that give CPL in the bar below, and the pointer turns down toward it while open. */
 .cplchip{flex:0 0 auto;box-sizing:border-box;min-height:24px;min-width:24px;display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;font:inherit;font-size:1em;line-height:1;font-weight:400;letter-spacing:0;text-transform:uppercase;text-decoration:none;padding:0;margin-left:.5em;border:0;background:none;color:var(--cpl-chip);cursor:pointer}
 .cplchip .ul{display:inline-flex;align-items:baseline;gap:0;line-height:1;background:var(--surface);padding:.19em .38em .19em .44em;border-radius:.31em;box-shadow:0 0 0 1px var(--line-strong)}
 .cplchip:hover .ul{box-shadow:0 0 0 1px var(--cpl-chip)}
@@ -123,8 +125,11 @@ button.fact:is(:hover,:focus-visible) span{text-decoration:underline;text-underl
 th{overflow-wrap:normal!important;word-break:normal;hyphens:none}
 /* sidebar */
 #side{position:fixed;top:0;right:0;bottom:0;width:var(--sw,420px);background:var(--surface);border-left:1px solid var(--line-strong);box-shadow:-14px 0 34px var(--shadow);display:flex;flex-direction:column;z-index:55;padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px)}
-/* Sierra's bar holds the page's right edge from 1200px, so the panel opens beside it; her button never covers its last line. */
-@media (min-width:1200px){html.sbar-open #side{right:var(--sierra-bar-w,420px)}}html.sbar-chip-on #side .body{padding-bottom:88px}
+/* Sierra's bar holds the page's right edge from 1200px, so the panel opens beside it; her button never covers its last line. The
+   masthead counts its lines from the room the view has left. */
+#view.beside :is(.cplh,.hero){--band-page:calc(100vw - var(--sw))}
+@media (min-width:1200px){html.sbar-open #side{right:var(--sierra-bar-w,420px)}html.sbar-open #view.beside :is(.cplh,.hero){--band-page:calc(100vw - var(--sierra-bar-w,420px) - var(--sw))}}
+html.sbar-chip-on #side .body{padding-bottom:88px}
 #side .head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--surface)}
 #side .body{overflow-y:auto;padding:14px 18px 40px;display:grid;gap:1rem;align-content:start;flex:1}
 .grip{position:absolute;left:-12px;top:0;bottom:0;width:24px;cursor:col-resize;background:transparent;border:0;padding:0}
@@ -203,41 +208,39 @@ th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surfac
  .nct tbody td:first-child::before,.bbar table tbody td:first-child::before{content:none}
  .qwrap{overflow-x:visible}
 }
-/* Touch targets: 44 by 44 on a phone or any coarse pointer (WCAG 2.5.5), on every control the reader taps. */
+/* Touch targets: 44 by 44 on a phone or any coarse pointer (WCAG 2.5.5), on every control the reader taps; the masthead's
+   words keep the shared masthead's size (../public_band.css). */
 @media (max-width:560px),(pointer:coarse){
  :root{--cell:44px}
  #tabs [role=tab],.picker select,.picker input,.ask input,.ask-go,.rowbtn,.fig,.cplchip,.close,.word,.open,.badge,.sortbtn,.qa-link,.skip,
  details.more summary,.ncmore summary,.fold summary,#side-body a,.go a,.qt td > a{min-height:44px;min-width:44px;box-sizing:border-box}
  .rowbtn,.fig,.close,.word,.open,.sortbtn,.qa-link,#side-body a{display:inline-flex;align-items:center}
  .qt details.more summary,details.more summary,#side-body .ncmore summary{display:inline-flex!important;align-items:center;line-height:1.3!important;min-height:44px;min-width:44px}
- .cplh .cplh-theme button,.cplh button.cplh-word,.cplh a.cplh-logo{min-height:44px;min-width:44px;box-sizing:border-box}
  #tabs [role=tab]{display:inline-flex;align-items:center}
 }
 
 </style>
 <a class="skip" href="#tabs">Skip to the credentials</a>
 <div id="view">
-<!-- cpl-public-header:start (CPLBrain/04-projects/cpl-initiative/public-header; apply.py writes this block, edit here and re-apply) -->
+<!-- cpl-public-header:start (adapted from CPLBrain/04-projects/cpl-initiative/public-header/header.html; edited by hand in the page source, since apply.py would bring the logo back) -->
 <style>
-/* The public header (Sam, 2026-10-21): the CPL Initiative logo to the Chancellor's
+/* The public header (Sam, 2026-10-21): the CPL Initiative's name to the Chancellor's
    Office CPL page, the way out to the public CPL pages, and a light/dark control.
-   The links sit behind one word, Links, each with a line in gray saying what it is
+   COBI's blue masthead, with the name in words where the logo stood (Sam, 2026-12-31:
+   "just looks simpler and less distracting"): on a screen its blue and its white words come
+   from ../public_band.css; on paper they stand on the page's own ground.
+   The links sit behind one word, Resource Links, each with a line in gray saying what it is
    (Sam, 2026-10-26: "so new-to-CPL users will not be immediately lost in our acronyms").
    Its own tokens, so it reads the same on any host page; First Light values. The gray
    (--cplh-muted) is First Light's muted text: 6.74:1 on the light ground, 7.52:1 on the dark. */
 :root{--cplh-bg:#FFFFFF;--cplh-line:#D9D5CB;--cplh-fg:#3A3A36;--cplh-muted:#5C5C55;--cplh-link:#0047AB;--cplh-strong:#1C1C1A;--cplh-shadow:rgba(28,28,26,.14)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--cplh-bg:#1E2127;--cplh-line:#3A3F49;--cplh-fg:#D8D5CD;--cplh-muted:#B4B1A8;--cplh-link:#7DA1D4;--cplh-strong:#F2F0EA;--cplh-shadow:rgba(0,0,0,.45)}}
 :root[data-theme="dark"]{--cplh-bg:#1E2127;--cplh-line:#3A3F49;--cplh-fg:#D8D5CD;--cplh-muted:#B4B1A8;--cplh-link:#7DA1D4;--cplh-strong:#F2F0EA;--cplh-shadow:rgba(0,0,0,.45)}
-.cplh{position:relative;z-index:50;background:var(--cplh-bg);border-bottom:1px solid var(--cplh-line);color:var(--cplh-fg);font-family:'Source Sans 3',Arial,sans-serif;font-size:.95rem;line-height:1.4}
-.cplh-in{position:relative;max-width:1080px;margin:0 auto;padding-block:.6rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem}
-.cplh-logo{display:inline-flex;min-height:25px}
-.cplh-logo img{display:block;height:40px;width:auto;max-width:100%}
-.cplh-logo .cplh-dark{display:none}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cplh-logo .cplh-light{display:none}:root:not([data-theme="light"]) .cplh-logo .cplh-dark{display:block}}
-:root[data-theme="dark"] .cplh-logo .cplh-light{display:none}
-:root[data-theme="dark"] .cplh-logo .cplh-dark{display:block}
+.cplh{position:relative;z-index:50;background:var(--cplh-bg);border-bottom:1px solid var(--cplh-line);color:var(--cplh-fg);font-size:.95rem;line-height:1.4}
+.cplh-in{position:relative;padding-block:.6rem;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem}
 .cplh-end{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem}
 .cplh a{color:var(--cplh-link)}
+.cplh a.cplh-name{display:inline-flex;align-items:center;min-height:25px;color:var(--cplh-strong);font-size:1.0625rem;text-decoration:none}
 /* 25px, one past the 24px floor (S641): a control sized at exactly 24 reads 23.9 at a browser zoom of 90% or 133%,
    where layout rounds to the device pixel, and the CPL Library's check and WCAG 2.2 then count it short. */
 .cplh-word,.cplh-theme button{background:none;border:0;padding:0 2px;min-height:25px;min-width:25px;font:inherit;font-weight:600;color:var(--cplh-link);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -253,14 +256,11 @@ th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surfac
 .cplh-theme span{color:var(--cplh-fg)}
 .cplh-theme button[aria-pressed="true"]{color:var(--cplh-strong);text-decoration-thickness:2px}
 .cplh a:focus-visible,.cplh button:focus-visible{outline:2px solid var(--cplh-link);outline-offset:2px}
-@media (max-width:560px){.cplh-logo img{height:32px}.cplh-end{margin-left:0}.cplh-nav li{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cplh-end{margin-left:0}.cplh-nav li{grid-template-columns:minmax(0,1fr)}}
 </style>
-<header class="cplh" role="banner">
+<header class="cplh cpl-band-mast" role="banner">
   <div class="cplh-in">
-    <a class="cplh-logo" href="https://www.cccco.edu/about-us/chancellors-office/divisions/educational-services-and-support/credit-for-prior-learning/" target="_blank" rel="noopener">
-      <img class="cplh-light" src="../../sierra/cpl-initiative-logo-navy.png" alt="California Community Colleges Credit for Prior Learning Initiative, at the Chancellor's Office" width="480" height="90">
-      <img class="cplh-dark" src="../../sierra/cpl-initiative-logo.png" alt="California Community Colleges Credit for Prior Learning Initiative, at the Chancellor's Office" width="480" height="90">
-    </a>
+    <a class="cplh-name" href="https://www.cccco.edu/about-us/chancellors-office/divisions/educational-services-and-support/credit-for-prior-learning/" target="_blank" rel="noopener">Credit for Prior Learning Initiative</a>
     <div class="cplh-end">
       <nav class="cplh-links" aria-label="CPL pages">
         <button type="button" class="cplh-word" data-cplh-links aria-expanded="false" aria-controls="cplh-panel">Resource Links</button>
@@ -273,7 +273,7 @@ th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surfac
             <li><a href="https://cpldashboardcccco.azurewebsites.net/insights/dashboard" target="_blank" rel="noopener" aria-describedby="cplh-d-dash">MAP dashboard</a><span class="cplh-desc" id="cplh-d-dash">Live statewide counts of students, units of credit and savings, by college</span></li>
             <li><a href="https://creditforbeingyou.org/" target="_blank" rel="noopener" aria-describedby="cplh-d-cfby">Credit for Being You</a><span class="cplh-desc" id="cplh-d-cfby">The student portal: add what you have learned and request credit</span></li>
             <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/library/" target="_blank" rel="noopener" aria-describedby="cplh-d-lib">CPL Library</a><span class="cplh-desc" id="cplh-d-lib">Presentations, films, visuals and briefs from the Credit for Prior Learning Initiative</span></li>
-            <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/" target="_blank" rel="noopener" aria-describedby="cplh-d-catalog">Credential Catalog</a><span class="cplh-desc" id="cplh-d-catalog">Credentials colleges award credit for, and how to adopt one in MAP</span></li>
+            <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/" target="_blank" rel="noopener" aria-describedby="cplh-d-catalog">Credential Catalog</a><span class="cplh-desc" id="cplh-d-catalog">Credentials colleges give CPL for, and how to adopt one in MAP</span></li>
           </ul>
         </div>
       </nav>
@@ -334,7 +334,7 @@ th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surfac
 </script>
 <!-- cpl-public-header:end -->
 <main>
-<section class="hero" aria-labelledby="pg-title"><div class="hero-in">
+<section class="hero cpl-band-below" aria-labelledby="pg-title"><div class="hero-in">
 <div class="top"><h1 id="pg-title">Adult education and noncredit: CPL starting points</h1><div class="title-accent" aria-hidden="true"></div></div>
 <div class="facts" role="group" aria-label="Key figures">
 <div class="fact"><b id="fact-ae">1,733</b><span>adult school programs</span></div>
@@ -342,7 +342,7 @@ th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surfac
 <button type="button" class="fact" data-seg="nc" aria-pressed="false"><b id="fact-nc">1,550</b><span>noncredit programs</span></button>
 <button type="button" class="fact" data-seg="nccpl" aria-pressed="false"><b id="fact-nccpl">…</b><span>noncredit programs with CPL</span></button>
 <button type="button" class="fact" data-kind="certlic" aria-pressed="false"><b id="fact-certlic">667</b><span id="fact-certlic-w">programs toward an industry certification or license, at 140 schools</span></button>
-<button type="button" class="fact" data-go="adopt"><b id="fact-pairs">…</b><span>pairings of a credential with a college that awards CPL or could adopt it</span></button>
+<button type="button" class="fact" data-go="adopt"><b id="fact-pairs">…</b><span>pairings of a credential with a college that gives CPL or could adopt it</span></button>
 <button type="button" class="fact" data-go="browse" aria-pressed="false"><b id="fact-adopt">…</b><span>credentials with CPL at colleges</span></button>
 <button type="button" class="fact" data-go="precedent" aria-pressed="false"><b id="fact-thin">…</b><span>credentials with CPL at one college</span></button>
 <button type="button" class="fact" data-go="build" aria-pressed="false"><b id="fact-build">…</b><span>credentials with no CPL yet</span></button>
@@ -396,12 +396,28 @@ document.getElementById('ask-form').addEventListener('submit',function(e){
  box.value='';heard(q);sent=q;
  if(B)B.ask(q,box);else window.location.href=SITE+'sierra/?ask='+encodeURIComponent(q);
 });
+/* One Ask Sierra at a time: her button waits while the question line is in sight, so nothing stands over the table's last
+   column, and shows once the line is out of sight or the side panel covers it. It stays while the keyboard is on it; closed
+   from a button that waits, her bar hands focus to the line's own Ask. */
+var LINE=document.getElementById('ask-form'),lineSeen=!!window.IntersectionObserver,wasOpen=false,sideCovers=function(){return false};
+function buttonWaits(){document.documentElement.classList.toggle('ask-seen',lineSeen&&!sideCovers())}
+buttonWaits();
+if(lineSeen){
+ new IntersectionObserver(function(es){lineSeen=es[es.length-1].intersectionRatio>=.5;buttonWaits()},{threshold:.5}).observe(LINE);
+ new MutationObserver(function(){
+  var H=document.documentElement,on=H.classList.contains('sbar-open'),a=document.activeElement;
+  if(wasOpen&&!on&&H.classList.contains('ask-seen')&&(!a||a===document.body||a.closest('#sbar')))LINE.querySelector('.ask-go').focus();
+  wasOpen=on}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+}
 window.CPL_SIERRA_HEARD=function(q){
  q=plainWords(q);if(!q)return;
  if(sent.indexOf(q)===0){sent='';return} // the page's own question comes back once, and is read already
  heard(q)};
 function start(D){
 var F=D.fams, T=D.totals;
+// One certification on file under two names, one with its initials in parentheses and one without, is one record: the first,
+// which the Catalog holds. The Catalog would open the other name on another issuer's certification.
+F.forEach(function(f){var on={};f.catalog=f.catalog.filter(function(c){var k=bareName(c[0])+'|'+bareName(c[1]);return !on[k]&&(on[k]=1)})});
 var CAT=SITE+"library/adopt/";
 var TABS=[["adopt","All credentials"],["browse","CPL at two or more colleges"],["precedent","CPL at one college"],["build","No CPL yet"],["noncredit","College noncredit"]];
 // the addresses of the page's earlier notes: each opens the list with Method and sources open under it
@@ -464,9 +480,10 @@ function frontLink(name,college){var to=front(name,college);return '<span data-f
 /* ── Faculty review ──
    The Credential Catalog compares the skills an issuer publishes with matching courses, for faculty to review
    (library/adopt/review_matches.json; the names of those records are in credential_engine_top50_ctids.json). Where one is ready and
-   no college awards CPL, its link opens it there; any other record of the Catalog opens on its request for a review. */
+   no college gives CPL, its link opens it there; any other record of the Catalog opens on its request for a review. */
 var REVIEWS={};
 function sameText(s){return String(s||'').toLowerCase().replace(/[^a-z0-9+#]+/g,'')}
+function bareName(s){return sameText(String(s||'').replace(/\([^)]*\)/g,' '))}
 function record(c){var r=REVIEWS[sameText(c[0])];return '<a class="qa-link" href="'+esc(CAT+'?credential='+encodeURIComponent(c[0])+'&issuer='+encodeURIComponent(c[1]||''))+'" target="_blank" rel="noopener">'+(r?'Faculty review':'Request review')+'<span class="sr">: '+esc(c[0])+'</span>'+AWAY+'</a>'}
 function reviewLink(f){return record(f.catalog.filter(function(c){return REVIEWS[sameText(c[0])]})[0]||f.catalog[0])}
 function reviewSpot(f){return (f.credit||[]).length||!f.catalog.length?'':'<span data-review="'+f.id+'">'+reviewLink(f)+'</span>'}
@@ -508,7 +525,7 @@ TABS.forEach(function(t){var b=document.createElement('button');b.setAttribute('
 tl.addEventListener('keydown',function(e){var bs=[].slice.call(tl.children),i=bs.indexOf(document.activeElement);if(i<0)return;var j=e.key==='ArrowRight'?(i+1)%bs.length:e.key==='ArrowLeft'?(i+bs.length-1)%bs.length:e.key==='Home'?0:e.key==='End'?bs.length-1:-1;if(j<0)return;e.preventDefault();bs[j].focus();go(bs[j].dataset.k)});
 var PTR='<svg viewBox="0 0 130 144" width="14" height="15" aria-hidden="true" focusable="false"><path d="M126.0 0.0 L129.9 143.2 L84.5 71.9 L0.0 68.2 Z" fill="var(--map-crimson)"/></svg>';
 function cplOpen(id,reg){return BARS.some(function(x){return x.fam===id&&x.list==='colleges'&&(x.region||'')===(reg||'')})}
-function cplChip(f,reg){var by=f.credit||[];if(!by.length)return '';if(reg&&!by.some(function(c){return c[1]===reg}))reg='';return '<button type="button" class="cplchip" data-cpl="'+f.id+'" data-creg="'+esc(reg||'')+'" aria-controls="bars" aria-expanded="'+cplOpen(f.id,reg)+'" aria-label="CPL: colleges that award CPL for '+esc(f.name)+(reg?' in '+esc(reg):' across California')+', in the bar below"><span class="ul"><span>CPL</span>'+PTR+'</span></button>'}
+function cplChip(f,reg){var by=f.credit||[];if(!by.length)return '';if(reg&&!by.some(function(c){return c[1]===reg}))reg='';return '<button type="button" class="cplchip" data-cpl="'+f.id+'" data-creg="'+esc(reg||'')+'" aria-controls="bars" aria-expanded="'+cplOpen(f.id,reg)+'" aria-label="CPL: colleges that give CPL for '+esc(f.name)+(reg?' in '+esc(reg):' across California')+', in the bar below"><span class="ul"><span>CPL</span>'+PTR+'</span></button>'}
 function syncChips(){[].forEach.call(document.querySelectorAll('.cplchip'),function(b){b.setAttribute('aria-expanded',cplOpen(b.dataset.cpl,b.dataset.creg))})}
 function fig(f,list,n,word){return '<button class="fig" data-fam="'+f.id+'" data-list="'+list+'"><b>'+n+'</b> '+word+'</button>'}
 function plural(n,w){return w+(n===1?'':'s')}
@@ -517,7 +534,7 @@ function cards(k){
  var here=R()?' here':'';
  if(!fs.length)return EMPTY;
  return '<div class="cards">'+fs.map(function(x){var f=x[0],l=x[1];
-  var n=l.colleges.length,c=(f.credit||[]).length?fig(f,'colleges',n,plural(n,'college')+(n===1?' that awards':' that award')+' CPL'+here):(f.catalog.length?fig(f,'catalog',f.catalog.length,plural(f.catalog.length,'Credential Catalog record')):'<span class="note">Not in the Credential Catalog yet</span>');
+  var n=l.colleges.length,c=(f.credit||[]).length?fig(f,'colleges',n,plural(n,'college')+(n===1?' that gives':' that give')+' CPL'+here):(f.catalog.length?fig(f,'catalog',f.catalog.length,plural(f.catalog.length,'Credential Catalog record')):'<span class="note">Not in the Credential Catalog yet</span>');
   return '<article class="card'+(state.fam===f.id?' on':'')+(R()&&!l.all.length?' dim':'')+'"><div class="row"><span class="credcell"><button class="open" data-fam="'+f.id+'">'+esc(f.name)+'</button>'+cplChip(f,R())+'</span><span class="tag">'+esc(f.cluster)+'</span></div>'+recBadges(f)+
   '<p class="nums">'+fig(f,'schools',l.schools.length,plural(l.schools.length,'adult school')+here)+fig(f,'cc',l.cc.length,plural(l.cc.length,'college')+' teaching it in noncredit')+fig(f,'progs',l.progs.length,plural(l.progs.length,'program'))+'</p>'+
   '<p class="nums">'+c+'</p><p class="go">'+pathLink(f)+reviewSpot(f)+'</p></article>'}).join('')+'</div>';
@@ -529,7 +546,7 @@ function inRegion(r){return D.regions.indexOf(r)>=0?r:''}
 function siteOf(name){var o={};if(name)F.some(function(f){return f.schools.some(function(s){if(s.name===name)o=s;return s.name===name})});return o}
 function queueRows(){
  // one row per credential, every credential (Sam, 2026-12-22: "show all the credentials in the list view"): the colleges
- // that award CPL and those that could adopt, statewide or in the region the dropdown picks. A credential with no CPL yet
+ // that give CPL and those that could adopt, statewide or in the region the dropdown picks. A credential with no CPL yet
  // still has its row; a filter drops a row only when nothing in it matches.
  var reg=R()||inRegion(siteOf(state.site).region),rows=[];
  F.forEach(function(f){if(!famOK(f))return;
@@ -543,7 +560,7 @@ function queueRows(){
   gives.sort(function(a,b){return a[0].localeCompare(b[0])});could.sort();
   rows.push({f:f,region:reg,near:lr.schools.length,nc:lr.cc.length,gives:gives,could:could,bi:bi,same:!!(reg&&f.builders[bi]&&f.builders[bi][1]===reg)})});
  // what adult education and noncredit would find most useful first: the credentials the most schools and noncredit
- // colleges teach, then the most colleges that award CPL or could adopt
+ // colleges teach, then the most colleges that give CPL or could adopt
  rows.sort(function(a,b){return (b.near+b.nc)-(a.near+a.nc)||(b.gives.length+b.could.length)-(a.gives.length+a.could.length)||a.f.name.localeCompare(b.f.name)});
  return rows;
 }
@@ -556,13 +573,13 @@ function filt(){var t=[];if(state.site)t.push('at '+esc(state.site));else if(R()
 function queue(){
  var rows=queueRows(),n=rows.length,shown=rows.slice(0,QSHOW);
  var ng=0,nc=0,site=siteOf(state.site),reg=R()||inRegion(site.region);rows.forEach(function(r){ng+=r.gives.length;nc+=r.could.length});
- var h='<div class="count"><p class="nums"><b>'+n+'</b> of '+F.length+' credentials'+filt()+'.'+(ng+nc?' '+(ng+nc).toLocaleString('en-US')+' '+plural(ng+nc,'pairing')+' with a college'+(reg?' in '+esc(reg):'')+': '+ng.toLocaleString('en-US')+(ng===1?' awards':' award')+' CPL, '+nc.toLocaleString('en-US')+' could adopt.':'')+(n>1?' Most taught first.':'')+'</p>'+
+ var h='<div class="count"><p class="nums"><b>'+n+'</b> of '+F.length+' credentials'+filt()+'.'+(ng+nc?' '+(ng+nc).toLocaleString('en-US')+' '+plural(ng+nc,'pairing')+' with a college'+(reg?' in '+esc(reg):'')+': '+ng.toLocaleString('en-US')+(ng===1?' gives':' give')+' CPL, '+nc.toLocaleString('en-US')+' could adopt.':'')+(n>1?' Most taught first.':'')+'</p>'+
   '<button class="word" type="button" data-qall="1">Show all '+F.length+' credentials</button>'+(state.site?frontLink(state.site,site.seg==='nc'):'')+'</div>';
  if(!n)return h+EMPTY;
- h+='<div class="qwrap" role="region" aria-label="Credentials" tabindex="0"><table class="qt"><colgroup><col style="width:20%"><col style="width:84px"><col style="width:102px"><col style="width:20%"><col style="width:22%"><col></colgroup><thead><tr><th scope="col">Credential</th><th scope="col" title="ROPs and county offices of education included">Adult schools</th><th scope="col">Noncredit colleges</th><th scope="col">Colleges that award CPL</th><th scope="col" title="Each teaches a course under the same common course identity (M-ID) as a course the exhibit is articulated to">Colleges that could adopt</th><th scope="col">Exhibit to adopt</th></tr></thead><tbody>'+
+ h+='<div class="qwrap" role="region" aria-label="Credentials" tabindex="0"><table class="qt"><colgroup><col style="width:20%"><col style="width:84px"><col style="width:102px"><col style="width:20%"><col style="width:22%"><col></colgroup><thead><tr><th scope="col">Credential</th><th scope="col" title="ROPs and county offices of education included">Adult schools</th><th scope="col">Noncredit colleges</th><th scope="col">Colleges that give CPL</th><th scope="col" title="Each teaches a course under the same common course identity (M-ID) as a course the exhibit is articulated to">Colleges that could adopt</th><th scope="col">Exhibit to adopt</th></tr></thead><tbody>'+
  shown.map(function(r){var b=r.f.builders[r.bi];
   return '<tr><td><span class="credcell"><button class="rowbtn" data-qfam="'+r.f.id+'">'+esc(r.f.name)+'</button>'+cplChip(r.f,r.region)+'</span><div class="go">'+pathLink(r.f)+'</div></td><td>'+(r.near?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'"><b>'+r.near+'</b></button>':'0')+'</td><td>'+(r.nc?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'" data-qlist="cc"><b>'+r.nc+'</b></button>':'0')+'</td>'+
-  '<td>'+(r.gives.length?names(r.gives.map(function(x){return '<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+x[1]+'" data-qc="'+esc(x[0])+'">'+esc(x[0])+'</button>'}),'that award CPL for '+esc(r.f.name)):'<span class="sub">None yet</span>')+'</td>'+
+  '<td>'+(r.gives.length?names(r.gives.map(function(x){return '<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+x[1]+'" data-qc="'+esc(x[0])+'">'+esc(x[0])+'</button>'}),'that give CPL for '+esc(r.f.name)):'<span class="sub">None yet</span>')+'</td>'+
   '<td>'+(r.could.length?names(r.could.map(esc),'that could adopt '+esc(r.f.name)):'<span class="sub">None listed</span>')+'</td>'+
   '<td>'+(b?'<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+r.bi+'" data-qc="'+esc(short(b[0]))+'">'+esc(b[3])+'</button><span class="sub"> '+esc(short(b[0]))+(r.same?', same region':'')+'</span>':'<span class="sub">No exhibit yet</span> '+reviewSpot(r.f))+'</td></tr>'}).join('')+'</tbody></table></div>';
  if(n>QSHOW)h+='<button class="close" data-qmore="1">Show all '+n+'</button>';
@@ -607,11 +624,11 @@ function enhance(table,key){
  ['School and noncredit programs','The California Adult Education Program (CAEP) noncredit inventory, exported November 23, 2026: '+N(T.records)+' records, '+N(T.ae)+' adult education and '+N(T.cc)+' college noncredit.'],
  ['Adult school programs','The '+N(T.ae_inhouse)+' programs schools deliver themselves. '+N(T.ed2go)+' online vendor listings are not counted. ROPs and county offices of education stand with the adult schools, as in the inventory; '+T.rop_inventory+' are marked. ROP programs for high school students are not in it.'],
  ['Programs under a credential','A program’s name, stated credential or CIP title names the credential. The '+F.length+' credentials cover '+N(T.ae_inhouse_matched)+' of the '+N(T.ae_inhouse)+' school programs, and '+N(T.nc_programs)+' noncredit programs at '+T.nc_colleges+' of the '+T.cc_colleges+' colleges in the inventory.'],
- ['Colleges that award CPL','Colleges with CPL for the credential in the Mapping Articulated Pathways (MAP) platform, read each night.'],
- ['Noncredit programs with CPL','Noncredit programs at a college that awards CPL for the same credential.'],
+ ['Colleges that give CPL','Colleges with CPL for the credential in the Mapping Articulated Pathways (MAP) platform, read each night.'],
+ ['Noncredit programs with CPL','Noncredit programs at a college that gives CPL for the same credential.'],
  ['Colleges that could adopt','Colleges that teach a course under the same common course identity (M-ID) as a course the exhibit is articulated to.'],
  n?['Exam credit in noncredit','A noncredit course and the credit course matched to it by title at the same college, where MAP holds credit by exam or noncredit-sourced credit on the credit course. A match the college has not confirmed is marked. '+N(k)+' of the '+N(n)+' active or approved noncredit programs COCI lists at '+names.length+' colleges have it.']:0,
- ['Regions','By county for a school or noncredit program, and by Strong Workforce region for a college that awards CPL.']];
+ ['Regions','By county for a school or noncredit program, and by Strong Workforce region for a college that gives CPL.']];
  document.getElementById('notes-list').innerHTML=rows.filter(Boolean).map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
  document.getElementById('notes').hidden=false})();
 // one polite announcement per change of tab, filter or list (aria-live; the text is what the panel now shows)
@@ -688,13 +705,13 @@ function routeBlock(f,school,college){
  var to=front(school,college),one=pathLink(f)&&pathways('credential/'+encodeURIComponent(f.name)+(to?'/class/'+encodeURIComponent(to):''),esc(f.name)+(to?' from '+esc(school):'')),all=frontLink(school,college);
  return one||to?sec('CPL Pathways','<p class="go">'+one+all+'</p>'):'';
 }
-// who awards CPL for this credential and who could adopt it, the program's or school's region first
+// who gives CPL for this credential and who could adopt it, the program's or school's region first
 function nearestBi(f,reg,t){var bi=-1;f.builders.forEach(function(b,i){if(bi<0&&b[1]===reg)bi=i});if(bi<0&&t){f.builders.forEach(function(b,i){if(bi<0&&b[3]===t)bi=i})}return bi<0?0:bi}
 function adoptBlock(f,reg){
  if(!(f.credit||[]).length)return sec('No CPL yet',f.catalog.length?'<ul class="list exam">'+f.catalog.map(function(c,i){return '<li><span>'+esc(c[0])+'<span class="sub">'+esc(c[1])+'</span></span>'+recordSpot(f,i)+'</li>'}).join('')+'</ul>':'<p class="note">Not in the Credential Catalog yet.</p>');
  var gives=(f.credit||[]).slice().sort(function(a,b){return (b[1]===reg)-(a[1]===reg)||a[0].localeCompare(b[0])});
  var here=gives.filter(function(c){return c[1]===reg}).length;
- var h=sec('Colleges that award CPL',(reg?'<p class="note">'+(here?here+' in '+esc(reg)+', listed first.':'None in '+esc(reg)+' yet.')+'</p>':'')+'<ul class="list">'+
+ var h=sec('Colleges that give CPL',(reg?'<p class="note">'+(here?here+' in '+esc(reg)+', listed first.':'None in '+esc(reg)+' yet.')+'</p>':'')+'<ul class="list">'+
   gives.map(function(c){var b=f.builders[c[2]],u=studentUrl((D.landing||{})[c[0]],b&&b[4]);return '<li><button class="chip'+(c[1]===reg?' near':'')+'" data-side="college" data-key="'+c[2]+'" data-at="'+esc(c[0])+'">'+esc(c[0])+'</button>'+(u?'<a class="qa-link" href="'+esc(u)+'" target="_blank" rel="noopener">Send a student<span class="sr"> to '+esc(c[0])+'’s CPL page</span>'+AWAY+'</a>':'<span class="sub">CPL page not on file</span>')+'</li>'}).join('')+'</ul>');
  var could=(f.potential||[]).filter(function(p){return p[1]===reg});
  if(could.length){
@@ -726,9 +743,9 @@ function sendUrl(f,name){var land=(D.landing||{})[name];if(!land)return "";
  var row=(f.credit||[]).filter(function(c){return c[0]===name})[0],b=row&&f.builders[row[2]];
  return studentUrl(land,b&&b[4])}
 function ownBlock(f,name){var o=ownCollege(f,name);
- if(o==='gives')return sec('CPL at this college','<p>'+esc(name)+' already awards CPL for '+esc(f.name)+'. A student who completes this noncredit program and holds the credential can request it.</p>'+(sendUrl(f,name)?'<p class="go"><a class="go-a" href="'+esc(sendUrl(f,name))+'" target="_blank" rel="noopener">Send a student to '+esc(name)+'’s CPL page'+AWAY+'</a></p>':''));
+ if(o==='gives')return sec('CPL at this college','<p>'+esc(name)+' already gives CPL for '+esc(f.name)+'. A student who completes this noncredit program and holds the credential can request it.</p>'+(sendUrl(f,name)?'<p class="go"><a class="go-a" href="'+esc(sendUrl(f,name))+'" target="_blank" rel="noopener">Send a student to '+esc(name)+'’s CPL page'+AWAY+'</a></p>':''));
  if(!(f.credit||[]).length)return ''; // No CPL yet, below, says it for every college
- return sec('CPL at this college','<p>'+esc(name)+(o?' could adopt CPL for '+esc(f.name)+'. It teaches '+esc((o[3]||[]).join(', ')||'a course')+', the same common course as one with CPL at another college.':' awards no CPL for '+esc(f.name)+' yet.')+'</p>')}
+ return sec('CPL at this college','<p>'+esc(name)+(o?' could adopt CPL for '+esc(f.name)+'. It teaches '+esc((o[3]||[]).join(', ')||'a course')+', the same common course as one with CPL at another college.':' gives no CPL for '+esc(f.name)+' yet.')+'</p>')}
 // Exam credit through the credit version of a course (noncredit chip PR C; Sam, Dec 2, 2026): D.noncredit is built by
 // kb/_build_adult_ed_noncredit_exam.py from COCI's Active and Approved noncredit programs and PR B's credit-version rule. A page row
 // joins its COCI program by college and title; tkey() is the builder's title_key().
@@ -762,7 +779,7 @@ function ncTable(){var rs=ncRows(),np=0,ne=0,no=0;rs.forEach(function(r){np+=r.p
 function ncSide(name){var c=((D.noncredit||{}).colleges||{})[name];if(!c)return;var o=ncOther(name),land=(D.landing||{})[name];
  var h=kv([['Region',esc(c.region)]]),here=(SCHOOL_FAMS[name]||[]).map(famBy).filter(function(f){return f.schools.some(function(s){return s.name===name&&s.seg==='nc'})});
  if(front(name,true))h+=sec('CPL Pathways','<p class="go">'+frontLink(name,true)+'</p>');
- if(here.length)h+=sec('Credentials taught here ('+here.length+')','<ul class="list">'+here.map(function(f){var w=ownCollege(f,name);return '<li><button class="rowbtn" data-gofam="'+f.id+'" data-golist="cc">'+esc(f.name)+'</button><span class="sub">'+(w==='gives'?'Awards CPL':w?'Could adopt':'No CPL yet')+'</span></li>'}).join('')+'</ul>');
+ if(here.length)h+=sec('Credentials taught here ('+here.length+')','<ul class="list">'+here.map(function(f){var w=ownCollege(f,name);return '<li><button class="rowbtn" data-gofam="'+f.id+'" data-golist="cc">'+esc(f.name)+'</button><span class="sub">'+(w==='gives'?'Gives CPL':w?'Could adopt':'No CPL yet')+'</span></li>'}).join('')+'</ul>');
  h+=allNcBlock(name);
  if(o.length)h+=sec('Exam credit on courses outside a program ('+o.length+')','<ul class="list exam">'+o.map(function(e){return '<li><span>'+examLine(e)+((e[6]||0)<100?'<span class="sub unconfirmed">'+esc(UNCONFIRMED)+'</span>':'')+'</span>'+(land?'<a class="qa-link" href="'+esc(studentUrl(land,e[4]))+'" target="_blank" rel="noopener">Send a student<span class="sr"> to '+esc(name)+'’s CPL page for '+esc(e[0])+'</span>'+AWAY+'</a>':'')+'</li>'}).join('')+'</ul>');
  document.getElementById('side-title').textContent=name;document.getElementById('side-body').innerHTML=h;document.getElementById('side').hidden=false;sizeView();settle()}
@@ -800,7 +817,7 @@ document.getElementById('side-body').addEventListener('click',function(e){
  if(b.dataset.side){(state.hist=state.hist||[]).push(state.side);state.side={k:b.dataset.side,key:b.dataset.key,at:b.dataset.at};showSide();markRow()}
 });
 // ---- bottom bar
-var LISTS=[["schools","Adult schools, ROPs and county offices"],["progs","Programs"],["colleges","Colleges that award CPL"],["catalog","Credential Catalog"],["cc","College noncredit"]];
+var LISTS=[["schools","Adult schools, ROPs and county offices"],["progs","Programs"],["colleges","Colleges that give CPL"],["catalog","Credential Catalog"],["cc","College noncredit"]];
 // ---- stacked bottom bars: each list opened adds a bar below the ones open
 var BARS=[],MAXBARS=5,BAREL=document.getElementById('bars');
 function addBar(fam,list,region,quiet){
@@ -821,7 +838,7 @@ function barHtml(x,k){
  else if(list==='progs'){cols=[34,26,10,10];hd=['Program','School','Hours','Tier','Credential'];rows=l.progs.map(function(y){var p=y[0];return['prog',y[1],[btn('prog',y[1],p[1]),esc(p[0]),esc(p[5]),esc(p[8]),esc(p[7])]]})}
  else if(list==='colleges'){cols=[30,22];hd=['College','Region','Exhibit'];rows=l.colleges.map(function(y){var c=y[0],b=f.builders[c[2]];return['college',c[2],[btn('college',c[2],c[0],c[0]),esc(c[1]),esc(b[3])+(short(b[0])===c[0]?'':'<span class="sub"> '+esc(short(b[0]))+'</span>')],c[0]]})}
  else if(list==='catalog'){cols=[36,30,18];hd=['Credential','Issuer','Kind','Review'];rows=l.catalog.map(function(y){var c=y[0];return['catalog',y[1],[btn('catalog',y[1],c[0]),esc(c[1]),esc(c[2]),recordSpot(f,y[1])]]})}
- else {cols=[30,14,30];hd=['College','County','CPL status','Programs'];rows=l.cc.map(function(s){var o=ownCollege(f,s.name);return['school',s.name,[btn('school',s.name,s.name),esc(s.county),o==='gives'?'Awards CPL':(o?'Could adopt':'<span class="sub">No CPL yet</span>'),s.idx.length]]})}
+ else {cols=[30,14,30];hd=['College','County','CPL status','Programs'];rows=l.cc.map(function(s){var o=ownCollege(f,s.name);return['school',s.name,[btn('school',s.name,s.name),esc(s.county),o==='gives'?'Gives CPL':(o?'Could adopt':'<span class="sub">No CPL yet</span>'),s.idx.length]]})}
  var cg='<colgroup>'+hd.map(function(_,i){return cols[i]?'<col style="width:'+cols[i]+'%">':'<col>'}).join('')+'</colgroup>';
  var body=rows.length?'<table>'+cg+'<thead><tr>'+hd.map(function(t){return '<th scope="col">'+t+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr data-fam="'+f.id+'" data-kind="'+r[0]+'" data-key="'+esc(r[1])+'" data-at="'+esc(r[3]||'')+'">'+r[2].map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>':'<div style="padding:1rem">'+EMPTY+'</div>';
  return '<section class="bbar" data-bi="'+k+'" aria-label="'+esc(f.name)+': '+esc(list)+'"'+(x.h?' style="height:'+x.h+'px"':'')+'><div class="vgrip" data-vg="'+k+'" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Resize this list" aria-valuemin="120" aria-valuemax="4000" aria-valuenow="120"></div>'+head+'<div class="body" tabindex="0" role="region" aria-label="'+esc(f.name)+' list">'+body+'</div></section>';
@@ -854,16 +871,18 @@ document.getElementById('side-close').onclick=function(){anchor(document.querySe
 // Sierra's bar, where it is open beside the page, takes its width first
 function beside(){var B=document.documentElement;return window.innerWidth>=1200&&B.classList.contains('sbar-open')?parseFloat(getComputedStyle(B).getPropertyValue('--sierra-bar-w'))||420:0}
 function maxW(){return Math.max(280,window.innerWidth-beside()-360)}
+sideCovers=function(){return !document.getElementById('side').hidden&&window.innerWidth<900};
 function sizeView(){
  var side=document.getElementById('side'),open=!side.hidden&&window.innerWidth>=900,w=Math.min(state.sw,maxW());
+ buttonWaits();
  document.documentElement.style.setProperty('--sw',w+'px');document.getElementById('grip').setAttribute('aria-valuenow',String(Math.round(w)));
- document.getElementById('view').style.marginRight=open?w+'px':'0';
+ var view=document.getElementById('view');view.style.marginRight=open?w+'px':'0';view.classList.toggle('beside',open);
  // the lists below fit their rows again in the room that is left, unless a reader set the height
  [].forEach.call(BAREL?BAREL.querySelectorAll('.bbar'):[],function(el,k){if(BARS[k]&&!BARS[k].h)fitBar(el)});
 }
 var grip=document.getElementById('grip');
 grip.addEventListener('pointerdown',function(e){e.preventDefault();grip.setPointerCapture(e.pointerId);function mv(ev){anchor(document.querySelector('#bars tr.cur'));state.sw=Math.max(300,Math.min(maxW(),window.innerWidth-beside()-ev.clientX));sizeView();settle()}function up(){grip.removeEventListener('pointermove',mv);grip.removeEventListener('pointerup',up)}grip.addEventListener('pointermove',mv);grip.addEventListener('pointerup',up)});
-grip.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();state.sw=Math.max(300,Math.min(maxW(),state.sw+(e.key==='ArrowLeft'?40:-40)));sizeView()}});
+grip.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();state.sw=Math.max(300,Math.min(maxW(),Math.min(maxW(),state.sw)+(e.key==='ArrowLeft'?40:-40)));sizeView()}});
 window.addEventListener('resize',sizeView);
 if(window.MutationObserver)new MutationObserver(sizeView).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(state.fam||state.side))closeAll()});
