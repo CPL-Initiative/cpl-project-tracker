@@ -1006,7 +1006,7 @@ async function seedProgress(page, theme) {
         census_checked_at: "2026-10-04T15:38:14Z",
         procedure: i === 1 ? { v: 1 } : i === 2 ? { v: 4 } : null });
     }
-    /* The 2026-10-18 shape (S415): every record in the index, 32 a person confirmed, the
+    /* The 2026-10-18 shape (S415): every record in the index, 32 with a check on file, the
        rest passing or failing the machine checks, a few on programs COCI does not list as
        active; COCI's active programs by key; the display build read live. */
     const recs = [], keys = {};
