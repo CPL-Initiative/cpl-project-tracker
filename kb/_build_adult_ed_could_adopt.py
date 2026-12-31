@@ -34,8 +34,9 @@ Catalog's file. Two credentials had no exhibit to join by, so they are joined by
 A family with no exhibit to adopt keeps an empty list: the page has nothing to offer it. A college the page's region
 list cannot place is counted and printed (nothing drops silently).
 
-    python3 kb/_build_adult_ed_could_adopt.py           # rewrite every family's `potential` in caep_core.json
+    python3 kb/_build_adult_ed_could_adopt.py           # rewrite caep_core.json and keep caep_details.json in step
     python3 kb/_build_adult_ed_could_adopt.py --check   # exit 1 when the committed lists are not this build's
+    python3 kb/_build_adult_ed_could_adopt.py --dir D   # read and write the page files in folder D
 """
 from __future__ import annotations
 
@@ -54,6 +55,9 @@ from _build_adult_ed_noncredit_exam import CORE, crosswalk, name_key  # noqa: E4
 
 ADOPTION = os.path.join(HERE, "exhibits_adoption.json")
 CATALOG = os.path.join(ROOT, "library", "adopt", "adopt_data.json")   # the college behind each exhibit (`m`)
+OFFERINGS = os.path.join(HERE, "caep_offerings.json")
+OFFER_DESC = os.path.join(HERE, "caep_descriptions.json")
+LANDING_PAGES = os.path.join(ROOT, "chatbox", "college_landing_pages.json")
 MAP_PAGE = "https://cpldashboardcccco.azurewebsites.net/insights/exhibit-courses?Exhibit=%s&View=NonMilitary"
 # Two of the page's credentials had no exhibit, so nothing joined them to MAP and the page said no college gives credit
 # for either, where MAP lists colleges for both (S881). These are MAP's titles for the same credential. The page's other
@@ -125,7 +129,15 @@ def exhibits_to_adopt(core: dict, adoption: dict, catalog: dict) -> tuple[dict, 
                 elif spot[0] not in held:
                     held.add(spot[0])
                     more.append([spot[0], spot[1], MAP_PAGE % urllib.parse.quote(x[0], safe=""), x[1] or key, x[0]])
-        lists[f["id"]] = rows + sorted(more)
+        rows = rows + sorted(more)
+        # When the page's family name is MAP's credential name, the exhibit title the page shows is that name.
+        # MAP's freehand titles ("CompTIA Network Plus", "CompTIA n+") otherwise fail the Adult Ed check that each
+        # CompTIA family holds only its own certification.
+        if f.get("name") in creds:
+            for b in rows:
+                if f["name"] in (by_exhibit.get(builder_exhibit(b)) or ()) and f["name"] not in (b[3] or ""):
+                    b[3] = f["name"]
+        lists[f["id"]] = rows
     return lists, homeless
 
 
@@ -209,22 +221,132 @@ OTHER_LICENSE = {
 }
 
 
-def refile(core: dict) -> list[tuple[str, str, str]]:
-    """Take each such class out of the wrong group, only when another group holds it too, so no class leaves the page."""
+def details_path(core_path: str | None = None) -> str:
+    """caep_details.json sits beside caep_core.json, so a scratch --dir keeps the two together."""
+    return os.path.join(os.path.dirname(core_path or CORE), "caep_details.json")
+
+
+def offering_texts() -> dict[tuple[str, str], str]:
+    """School and program title -> the CAEP inventory description, when both files are on hand."""
+    if not (os.path.exists(OFFERINGS) and os.path.exists(OFFER_DESC)):
+        return {}
+    off = json.load(open(OFFERINGS, encoding="utf-8"))
+    desc = json.load(open(OFFER_DESC, encoding="utf-8"))
+    inst = off["tables"]["institution"]
+    out = {}
+    for r in off["rows"]:
+        if r[0] in desc["of"]:
+            out[(inst[r[2]], r[1])] = desc["texts"][desc["of"][r[0]]]
+    return out
+
+
+def desc_hints(core: dict, details: dict) -> dict[tuple[str, str], str]:
+    """A program's description: first from a family whose list is already in step, then from the inventory."""
+    hints = offering_texts()
+    for f in core["fams"]:
+        ds = (details.get("desc") or {}).get(f["id"]) or []
+        if len(ds) != len(f.get("progs") or []):
+            continue
+        for p, text in zip(f["progs"], ds):
+            hints[(p[0], p[1])] = text
+    return hints
+
+
+def texts_match(page: str | None, hint: str | None) -> bool:
+    """The page stores a description cut at 320 characters; the inventory holds the whole text."""
+    if page is None or hint is None:
+        return False
+    return page == hint or hint.startswith(page) or page.startswith(hint)
+
+
+def align_details(core: dict, details: dict) -> list[str]:
+    """Keep each family's descriptions in the same order and count as its program rows.
+
+    refile() drops a row from caep_core.json; the page reads the description by the same place in
+    caep_details.json. A rebuild that shortens one file and not the other fails the Adult Ed test
+    (Radiologic and X-ray technician: 8 descriptions, 2 rows, after the nightly run of December 31).
+    When the lists are already out of step, each remaining row takes the description that belongs
+    to that school and program, found in the leftover list.
+    """
+    if not details or "desc" not in details:
+        return []
+    hints = desc_hints(core, details)
+    moved = []
+    for f in core["fams"]:
+        ds = details["desc"].get(f["id"])
+        if ds is None:
+            continue
+        progs = f.get("progs") or []
+        if len(ds) == len(progs):
+            continue
+        used = [False] * len(ds)
+        new = []
+        for p in progs:
+            want = hints.get((p[0], p[1]))
+            found = next((i for i, t in enumerate(ds) if not used[i] and texts_match(t, want)), None)
+            if found is None:
+                raise SystemExit("cannot keep descriptions in step with rows: %s, %s, %s" % (f["id"], p[0], p[1]))
+            used[found] = True
+            new.append(ds[found])
+        details["desc"][f["id"]] = new
+        moved.append(f["id"])
+    return moved
+
+
+def refile(core: dict, details: dict | None = None) -> list[tuple[str, str, str]]:
+    """Take each such class out of the wrong group, only when another group holds it too, so no class leaves the page.
+    The matching description leaves with the row, so the page still reads the right text for each remaining class."""
     gone = []
     for f in core["fams"]:
         words = OTHER_LICENSE.get(f["id"])
         if not words:
             continue
         others = {(q[0], q[1]) for g in core["fams"] if g is not f for q in g["progs"]}
-        out = [q for q in f["progs"] if re.search(words, q[1], re.I) and (q[0], q[1]) in others]
+        before = list(f["progs"])
+        out = [q for q in before if re.search(words, q[1], re.I) and (q[0], q[1]) in others]
         if not out:
             continue
-        f["progs"] = [q for q in f["progs"] if q not in out]
+        keep = [i for i, q in enumerate(before) if q not in out]
+        f["progs"] = [before[i] for i in keep]
         f["programs"] = max(f["programs"] - len(out), 0)
         f["consortia"] = min(f["consortia"], len({q[4] for q in f["progs"] if q[4]}))
+        if details and "desc" in details:
+            ds = details["desc"].get(f["id"])
+            if ds is not None and len(ds) == len(before):
+                details["desc"][f["id"]] = [ds[i] for i in keep]
         gone += [(f["id"], q[0], q[1]) for q in out]
+    if details:
+        align_details(core, details)
     return gone
+
+
+def fill_landing(core: dict) -> list[str]:
+    """Add a MAP landing URL for every page college that lacks one.
+
+    The page's landing map was written with 64 colleges. The nightly credit lists now name every college MAP
+    lists, and a credit row whose college has no landing cannot carry ?Exhibit=. The Adult Ed test allows five
+    such rows; the December 31 rebuild left sixteen. chatbox/college_landing_pages.json holds the MAP College
+    Landing Page API's URL for each college; the page's short name joins it through the identity crosswalk.
+    An existing URL stays as it is.
+    """
+    if "landing" not in core or "regionColleges" not in core or not os.path.exists(LANDING_PAGES):
+        return []
+    xw = crosswalk()
+    by_full = {r["college"]: r["url"] for r in json.load(open(LANDING_PAGES, encoding="utf-8")).get("records") or []
+               if r.get("college") and r.get("url")}
+    added = []
+    for names in core["regionColleges"].values():
+        for short in names:
+            if short in core["landing"]:
+                continue
+            e = xw.get(name_key(short))
+            url = by_full.get(e["college_name"]) if e else None
+            if url:
+                core["landing"][short] = url
+                added.append(short)
+            else:
+                print("landing not on file for page college: " + short)
+    return added
 
 
 def settle(core: dict) -> None:
@@ -241,12 +363,21 @@ def settle(core: dict) -> None:
 
 
 def main() -> int:
+    global CORE
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--dir", help="page folder holding caep_core.json and caep_details.json")
     a = ap.parse_args()
+    if a.dir:
+        CORE = os.path.join(a.dir, "caep_core.json")
     with open(CORE, encoding="utf-8") as fh:
         text = fh.read()
     core = json.loads(text)
+    for short in fill_landing(core):
+        print("landing added: " + short)
+    det_path = details_path(CORE)
+    det_text = open(det_path, encoding="utf-8").read() if os.path.exists(det_path) else None
+    details = json.loads(det_text) if det_text is not None else None
     adoption = json.load(open(ADOPTION, encoding="utf-8"))
     builders, homeless = exhibits_to_adopt(core, adoption, json.load(open(CATALOG, encoding="utf-8")))
     print("exhibits to adopt: %d -> %d, one for each college" % (sum(len(f["builders"]) for f in core["fams"]), sum(map(len, builders.values()))))
@@ -284,18 +415,26 @@ def main() -> int:
         print("skipped (no canonical credential files exhibit %s): %s" % (ex, fid))
     for f in core["fams"]:
         f["potential"] = lists[f["id"]]
-    for fid, school, name in refile(core):
+    for fid, school, name in refile(core, details):
         print("left %s, a class of another license: %s, %s" % (fid, school, name))
+    if details:
+        for fid in align_details(core, details):
+            print("descriptions brought back in step with rows: %s" % fid)
     settle(core)
     new = json.dumps(core, separators=(",", ":"))  # caep_core.json is compact JSON; keep it so
+    new_det = json.dumps(details, separators=(",", ":")) if details is not None else None
     if a.check:
-        if json.loads(text) != core:
+        stale = json.loads(text) != core or (details is not None and json.loads(det_text) != details)
+        if stale:
             print("STALE: rerun python3 kb/_build_adult_ed_could_adopt.py")
             return 1
         return 0
     if new != text:
         with open(CORE, "w", encoding="utf-8") as fh:
             fh.write(new)
+    if new_det is not None and new_det != det_text:
+        with open(det_path, "w", encoding="utf-8") as fh:
+            fh.write(new_det)
     return 0
 
 
