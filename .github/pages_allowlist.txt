@@ -86,6 +86,8 @@ withhold kb/reference/deck_bridge_example.json
 withhold kb/reference/deck_pathway_example.json
 # The slide deck's target on record (S879): kb/_build_deck_numbers.py publishes its words, and the page reads the built file.
 withhold kb/reference/deck_targets.json
+# The issuers' skills as collected (S881): kb/_build_credential_skills_panel.py builds library/adopt/credential_skills.json from them, and the page reads the built file.
+withhold kb/reference/credential_skills_*.json
 withhold kb/reference/college_collection_paths
 withhold kb/program_outcomes_leads.json
 withhold kb/program_outcomes_places
