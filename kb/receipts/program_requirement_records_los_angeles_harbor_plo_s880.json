@@ -2,7 +2,7 @@
  "session": "S880",
  "college": "Los Angeles Harbor College",
  "table": "public.program_requirement_records",
- "status": "handed over, not applied",
+ "status": "nothing to add",
  "round": 7,
  "migration": "kb/migrations/2026-12-27_s880_plo_round_7.sql",
  "rollback": "kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql",
@@ -850,7 +850,7 @@
   }
  ],
  "rows": [],
- "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql through kb/migrations/.apply: its Los Angeles Harbor College statement empties the 0 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_los_angeles_harbor_20261227'.",
+ "undo": "Nothing to undo: the batch plo_los_angeles_harbor_20261227 holds no row.",
  "live_check_before": {
   "read_at": "2026-12-31T03:07Z",
   "rows_with_no_outcome": 2,

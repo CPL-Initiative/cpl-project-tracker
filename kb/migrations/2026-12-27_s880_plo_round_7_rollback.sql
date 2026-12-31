@@ -232,20 +232,6 @@ select case when (select count(*) from r) = 4
             then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
             else ('s880 rollback: ' || (select count(*) from r) || ' of 4 restored')::int::text::json end as returned;
 
--- Las Positas College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Las Positas College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_las_positas_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
 -- Pasadena City College: 5 rows.
 with v(control_number, after) as (values
   ('33140', '["Evaluate and summarize the narration of low beginning level audio materials.","Communicate orally about topics relating to the classroom, daily life, and the workplace at a low beginning level of proficiency.","Utilize appropriate comprehension strategies to understand and describe simple reading passages containing low beginning level vocabulary.","Write simple sentences and other texts integrating low beginning level grammar, vocabulary, mechanics and sentence structures."]'::jsonb),
@@ -299,20 +285,6 @@ returning t.control_number)
 select case when (select count(*) from r) = 5
             then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
             else ('s880 rollback: ' || (select count(*) from r) || ' of 5 restored')::int::text::json end as returned;
-
--- Gavilan College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Gavilan College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_gavilan_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
 
 -- Lassen College: 5 rows.
 with v(control_number, after) as (values
@@ -395,34 +367,6 @@ select case when (select count(*) from r) = 3
             then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
             else ('s880 rollback: ' || (select count(*) from r) || ' of 3 restored')::int::text::json end as returned;
 
--- College of the Redwoods: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'College of the Redwoods' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_college_of_the_redwoods_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
--- East Los Angeles College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'East Los Angeles College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_east_los_angeles_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
 -- Chaffey College: 2 rows.
 with v(control_number, after) as (values
   ('04789', '["Demonstrate the knowledge and skills to provide safe and effective nursing care.","Identify vital questions, problems or issues and communicate effectively other members of the health care team.","Demonstrate academic skills that prepare them to participate in all domains of society: civically, economically, and politically."]'::jsonb),
@@ -437,62 +381,6 @@ returning t.control_number)
 select case when (select count(*) from r) = 2
             then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
             else ('s880 rollback: ' || (select count(*) from r) || ' of 2 restored')::int::text::json end as returned;
-
--- Crafton Hills College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Crafton Hills College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_crafton_hills_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
--- Fresno City College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Fresno City College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_fresno_city_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
--- Grossmont College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Grossmont College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_grossmont_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
--- Lake Tahoe Community College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Lake Tahoe Community College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_lake_tahoe_community_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
 
 -- Long Beach City College: 1 rows.
 with v(control_number, after) as (values
@@ -523,48 +411,6 @@ select case when (select count(*) from r) = 2
             then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
             else ('s880 rollback: ' || (select count(*) from r) || ' of 2 restored')::int::text::json end as returned;
 
--- Los Angeles Valley College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Los Angeles Valley College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_los_angeles_valley_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
--- Monterey Peninsula College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Monterey Peninsula College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_monterey_peninsula_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
--- Palo Verde College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Palo Verde College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_palo_verde_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
 -- West Los Angeles College: 1 rows.
 with v(control_number, after) as (values
   ('44669', '["Apply knowledge, techniques, skills and modern tools of mathematics, applied sciences, and technology to solve broadly-defined systems problems appropriate to the discipline.","Analyze and interpret aeronautical and aircraft technical data","Function effectively as a member as well as a leader on maintenance crews, and multi-disciplinary and diverse teams.","Make professional and ethical decisions.","Apply written, oral, and graphical communication in broadly-defined technical and non-technical environments; and an ability to identify and use appropriate technical literature.","Conduct standard tests, measurements, and experiments and analyze and interpret the results to improve processes.","Research, adapt and display proficiency in the techniques, skills and technology of aircraft maintenance.","Apply knowledge of probability, statistics, and economic analysis and cost control, and other technical sciences and specialties necessary in the field of aircraft maintenance.","Evaluate and organize pertinent knowledge to identify and solve chronic issues."]'::jsonb)),
@@ -578,20 +424,6 @@ returning t.control_number)
 select case when (select count(*) from r) = 1
             then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
             else ('s880 rollback: ' || (select count(*) from r) || ' of 1 restored')::int::text::json end as returned;
-
--- Woodland Community College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Woodland Community College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_woodland_community_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
 
 -- Yuba College: 2 rows.
 with v(control_number, after) as (values
@@ -622,76 +454,6 @@ select case when (select count(*) from r) = 1
             then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
             else ('s880 rollback: ' || (select count(*) from r) || ' of 1 restored')::int::text::json end as returned;
 
--- Cabrillo College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Cabrillo College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_cabrillo_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
--- College of Alameda: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'College of Alameda' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_college_of_alameda_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
--- Evergreen Valley College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Evergreen Valley College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_evergreen_valley_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
--- Los Angeles Harbor College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Los Angeles Harbor College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_los_angeles_harbor_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
--- Los Angeles Mission College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Los Angeles Mission College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_los_angeles_mission_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
 -- Los Angeles Southwest College: 1 rows.
 with v(control_number, after) as (values
   ('37997', '["Demonstrate basic reading and writing skills to successfully undertake or progress in college level courses","Demonstrate basic math skills to successfully undertake or progress in college level courses","Document their educational goals and develop and utilize an action plan to undertake and progress in an academic or CTE program."]'::jsonb)),
@@ -706,20 +468,6 @@ select case when (select count(*) from r) = 1
             then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
             else ('s880 rollback: ' || (select count(*) from r) || ' of 1 restored')::int::text::json end as returned;
 
--- Los Medanos College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Los Medanos College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_los_medanos_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
 -- Modesto Junior College: 1 rows.
 with v(control_number, after) as (values
   ('06683', '["Competently perform the duties and functions delegated to registered respiratory care practitioners in a proficient and ethical manner.","Demonstrate knowledge and clinical skill in Respiratory Care.","Evaluate habits, interests, and attitudes which promote lifelong learning.","Successfully pass the National Board for Respiratory Care (NBRC) Therapist Multiple Choice Exam (TMC) and Clinical Simulation (CSE) Exam as a Registered Respiratory Therapist (RRT) and be eligible for licensure in the State of California."]'::jsonb)),
@@ -733,34 +481,6 @@ returning t.control_number)
 select case when (select count(*) from r) = 1
             then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
             else ('s880 rollback: ' || (select count(*) from r) || ' of 1 restored')::int::text::json end as returned;
-
--- San Joaquin Delta College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'San Joaquin Delta College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_san_joaquin_delta_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
-
--- Solano Community College: 0 rows.
-with v(control_number, after) as (values
-),
-r as (
-update public.program_requirement_records t
-   set record = jsonb_set(t.record, '{program,outcomes}', '[]'::jsonb), checks = t.checks - 'plo_handover'
-  from v
- where t.college = 'Solano Community College' and t.control_number = v.control_number
-   and t.checks->'plo_handover'->>'batch' = 'plo_solano_community_20261227' and t.record->'program'->'outcomes' = v.after
-returning t.control_number)
-select case when (select count(*) from r) = 0
-            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
-            else ('s880 rollback: ' || (select count(*) from r) || ' of 0 restored')::int::text::json end as returned;
 
 -- West Valley College: 1 rows.
 with v(control_number, after) as (values

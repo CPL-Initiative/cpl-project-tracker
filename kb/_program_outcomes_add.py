@@ -1092,7 +1092,8 @@ def migration_sql(rnd: int, built: dict) -> str:
     """One statement for the round. built: slug -> (load, skips, records)."""
     n = sum(len(b[2]) for b in built.values())
     said, vals = [], []
-    for slug, (load, _skips, recs) in built.items():
+    took = [s for s in built if built[s][2]]
+    for slug, (load, _skips, recs) in ((s, built[s]) for s in took):
         college = COLLEGES[slug]["college"]
         said.append("--   %s, batch %s: %d outcomes on %d records that hold none; receipt %s"
                     % (college, batch_of(slug), sum(len(p["added"]) for p in load), len(load), os.path.relpath(receipt_path(slug), ROOT)))
@@ -1102,9 +1103,12 @@ def migration_sql(rnd: int, built: dict) -> str:
             said.append("--     %d: %s (%s, %d)" % (k, RULES[rule][3], RULES[rule][0], RULES[rule][1]))
         vals += ["  (%s, %s, %s, %s)" % (_q(college), _q(cn), _qj([a["text"] for a in recs[cn]["plo_handover"]["added"]]),
                                          _qj(checks_block(recs[cn]["plo_handover"]))) for cn in sorted(recs)]
+    if len(took) < len(built):
+        said.append("--   No record of these %d colleges takes a list, and the receipt of each says why: %s"
+                    % (len(built) - len(took), ", ".join(COLLEGES[s]["college"] for s in built if s not in took)))
     said, vals = "\n".join(said), ",\n".join(vals)
-    names = ", ".join(COLLEGES[s]["college"] for s in built)
-    who = "%d colleges print" % len(built) if len(built) > 1 else "the college prints"
+    names = ", ".join(COLLEGES[s]["college"] for s in took)
+    who = "%d colleges print" % len(took) if len(took) > 1 else "the college prints"
     return f"""-- declared-rows: public.program_requirement_records {n}
 -- The learning outcomes {who}, added to {n} program records that hold none (S880, the missing pieces
 -- run, step 3; Sam, 2026-12-26). Built by kb/_program_outcomes_add.py --round {rnd}; --check fails when this file no longer
@@ -1146,6 +1150,8 @@ def rollback_sql(rnd: int, built: dict) -> str:
 -- key, only while their outcomes are still the ones the load left. A statement restores all its rows or raises. To take
 -- back one college alone, keep its statement and set the first line to its number of rows."""]
     for slug, (_load, _skips, recs) in built.items():
+        if not recs:                # a college that takes nothing has nothing to give back
+            continue
         k, college, batch = len(recs), COLLEGES[slug]["college"], batch_of(slug)
         vals = ",\n".join("  (%s, %s)" % (_q(cn), _qj(recs[cn]["record"]["program"]["outcomes"])) for cn in sorted(recs))
         out.append(f"""
@@ -1182,7 +1188,7 @@ def receipt(slug: str, rnd: int, load: list[dict], skips: list[dict]) -> dict:
     added = sum(len(x["added"]) for x in load)
     left = [s for s in skips if not s["holds"]]
     return {"session": SESSION, "college": COLLEGES[slug]["college"], "table": "public.program_requirement_records",
-            "status": "applied" if slug in LIVE_RESULT else "handed over, not applied", "round": rnd, "migration": os.path.relpath(p["migration"], ROOT),
+            "status": "applied" if slug in LIVE_RESULT else "handed over, not applied" if load else "nothing to add", "round": rnd, "migration": os.path.relpath(p["migration"], ROOT),
             "rollback": os.path.relpath(p["rollback"], ROOT), "batch": batch_of(slug),
             "cohort_filter": "checks->'plo_handover'->>'batch' = '%s'" % batch_of(slug),
             "printed_sets": sorted({"kb/program_outcomes_printed/%s.json" % x["file"] for x in load}),
@@ -1192,7 +1198,8 @@ def receipt(slug: str, rnd: int, load: list[dict], skips: list[dict]) -> dict:
             "skipped": skips, "rows": rows,
             "undo": "Apply %s through kb/migrations/.apply: its %s statement empties the %d rows' outcome lists again, each found "
                     "by checks->'plo_handover'->>'batch' = '%s'." % (os.path.relpath(p["rollback"], ROOT), COLLEGES[slug]["college"],
-                                                                     len(load), batch_of(slug)),
+                                                                     len(load), batch_of(slug))
+                    if load else "Nothing to undo: the batch %s holds no row." % batch_of(slug),
             "live_check_before": LIVE_CHECK.get(slug), "live_select": live_select([slug]),
             "live_select_expected": {"rows": len(load), "with_outcomes": len(load), "outcomes": added},
             "live_select_result": LIVE_RESULT.get(slug)}

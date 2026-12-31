@@ -1,7 +1,7 @@
 -- declared-rows: public.program_requirement_records 128
--- The learning outcomes 48 colleges print, added to 128 program records that hold none (S880, the missing pieces
+-- The learning outcomes 28 colleges print, added to 128 program records that hold none (S880, the missing pieces
 -- run, step 3; Sam, 2026-12-26). Built by kb/_program_outcomes_add.py --round 7; --check fails when this file no longer
--- matches. Mt. San Antonio College, Palomar College, Berkeley City College, Compton College, Cerritos College, Skyline College, College of the Desert, American River College, Porterville College, San Diego Mesa College, College of the Canyons, Las Positas College, Pasadena City College, Chabot College, Folsom Lake College, Gavilan College, Lassen College, Orange Coast College, Taft College, College of the Siskiyous, Lemoore College, College of the Redwoods, East Los Angeles College, Chaffey College, Crafton Hills College, Fresno City College, Grossmont College, Lake Tahoe Community College, Long Beach City College, Los Angeles City College, Los Angeles Valley College, Monterey Peninsula College, Palo Verde College, West Los Angeles College, Woodland Community College, Yuba College, Barstow Community College, Cabrillo College, College of Alameda, Evergreen Valley College, Los Angeles Harbor College, Los Angeles Mission College, Los Angeles Southwest College, Los Medanos College, Modesto Junior College, San Joaquin Delta College, Solano Community College, West Valley College.
+-- matches. Mt. San Antonio College, Palomar College, Berkeley City College, Compton College, Cerritos College, Skyline College, College of the Desert, American River College, Porterville College, San Diego Mesa College, College of the Canyons, Pasadena City College, Chabot College, Folsom Lake College, Lassen College, Orange Coast College, Taft College, College of the Siskiyous, Lemoore College, Chaffey College, Long Beach City College, Los Angeles City College, West Los Angeles College, Yuba College, Barstow Community College, Los Angeles Southwest College, Modesto Junior College, West Valley College.
 -- ADD-ONLY. Each row keeps everything it holds; its empty outcome list takes the printed set. The guard: every one of the
 -- 128 rows still holds no outcome, or the statement raises and writes nothing, so a second run adds nothing twice.
 --   Mt. San Antonio College, batch plo_mt_san_antonio_20261227: 9 outcomes on 3 records that hold none; receipt kb/receipts/program_requirement_records_mt_san_antonio_plo_s880.json
@@ -33,7 +33,6 @@
 --   College of the Canyons, batch plo_college_of_the_canyons_20261227: 4 outcomes on 4 records that hold none; receipt kb/receipts/program_requirement_records_college_of_the_canyons_plo_s880.json
 --     3: the record's own catalog page prints the set; the page prints no control number (outcomes_from_the_catalog_page, 90)
 --     1: the record's own catalog page spells or prefixes the title differently; the award is the same (outcomes_title_printed_differently, 80)
---   Las Positas College, batch plo_las_positas_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_las_positas_plo_s880.json
 --   Pasadena City College, batch plo_pasadena_city_20261227: 20 outcomes on 5 records that hold none; receipt kb/receipts/program_requirement_records_pasadena_city_plo_s880.json
 --     5: the record's own catalog page prints the set; the page prints no control number (outcomes_from_the_catalog_page, 90)
 --   Chabot College, batch plo_chabot_20261227: 15 outcomes on 5 records that hold none; receipt kb/receipts/program_requirement_records_chabot_plo_s880.json
@@ -42,7 +41,6 @@
 --   Folsom Lake College, batch plo_folsom_lake_20261227: 19 outcomes on 5 records that hold none; receipt kb/receipts/program_requirement_records_folsom_lake_plo_s880.json
 --     4: the record's own catalog page prints the set; the page prints no control number (outcomes_from_the_catalog_page, 90)
 --     1: the record's own catalog page spells or prefixes the title differently; the award is the same (outcomes_title_printed_differently, 80)
---   Gavilan College, batch plo_gavilan_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_gavilan_plo_s880.json
 --   Lassen College, batch plo_lassen_20261227: 24 outcomes on 5 records that hold none; receipt kb/receipts/program_requirement_records_lassen_plo_s880.json
 --     2: the record's own catalog page prints the set; the page prints no control number (outcomes_from_the_catalog_page, 90)
 --     3: the record's own catalog page spells or prefixes the title differently; the award is the same (outcomes_title_printed_differently, 80)
@@ -54,42 +52,25 @@
 --     2: the record's own catalog page prints the program's outcomes under the courses that teach them (outcomes_printed_by_course, 75)
 --   Lemoore College, batch plo_lemoore_20261227: 11 outcomes on 3 records that hold none; receipt kb/receipts/program_requirement_records_lemoore_plo_s880.json
 --     3: the record's own catalog page prints the set; the page prints no control number (outcomes_from_the_catalog_page, 90)
---   College of the Redwoods, batch plo_college_of_the_redwoods_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_college_of_the_redwoods_plo_s880.json
---   East Los Angeles College, batch plo_east_los_angeles_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_east_los_angeles_plo_s880.json
 --   Chaffey College, batch plo_chaffey_20261227: 6 outcomes on 2 records that hold none; receipt kb/receipts/program_requirement_records_chaffey_plo_s880.json
 --     2: the record's own catalog page prints the set, with the record's control number (outcomes_from_the_catalog_page, 95)
---   Crafton Hills College, batch plo_crafton_hills_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_crafton_hills_plo_s880.json
---   Fresno City College, batch plo_fresno_city_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_fresno_city_plo_s880.json
---   Grossmont College, batch plo_grossmont_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_grossmont_plo_s880.json
---   Lake Tahoe Community College, batch plo_lake_tahoe_community_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_lake_tahoe_community_plo_s880.json
 --   Long Beach City College, batch plo_long_beach_city_20261227: 5 outcomes on 1 records that hold none; receipt kb/receipts/program_requirement_records_long_beach_city_plo_s880.json
 --     1: the certificate's own catalog page says that its outcomes are the college's institutional outcomes, which the catalog prints on a page of their own (outcomes_of_the_college_itself, 75)
 --   Los Angeles City College, batch plo_los_angeles_city_20261227: 7 outcomes on 2 records that hold none; receipt kb/receipts/program_requirement_records_los_angeles_city_plo_s880.json
 --     2: the record's own catalog page prints the set, with the record's control number (outcomes_from_the_catalog_page, 95)
---   Los Angeles Valley College, batch plo_los_angeles_valley_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_los_angeles_valley_plo_s880.json
---   Monterey Peninsula College, batch plo_monterey_peninsula_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_monterey_peninsula_plo_s880.json
---   Palo Verde College, batch plo_palo_verde_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_palo_verde_plo_s880.json
 --   West Los Angeles College, batch plo_west_los_angeles_20261227: 9 outcomes on 1 records that hold none; receipt kb/receipts/program_requirement_records_west_los_angeles_plo_s880.json
 --     1: the record's own catalog page prints the set, with the record's control number (outcomes_from_the_catalog_page, 95)
---   Woodland Community College, batch plo_woodland_community_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_woodland_community_plo_s880.json
 --   Yuba College, batch plo_yuba_20261227: 8 outcomes on 2 records that hold none; receipt kb/receipts/program_requirement_records_yuba_plo_s880.json
 --     2: the record's own catalog page prints the set; the page prints no control number (outcomes_from_the_catalog_page, 90)
 --   Barstow Community College, batch plo_barstow_community_20261227: 3 outcomes on 1 records that hold none; receipt kb/receipts/program_requirement_records_barstow_community_plo_s880.json
 --     1: the record's own catalog page prints the set; the page prints no control number (outcomes_from_the_catalog_page, 90)
---   Cabrillo College, batch plo_cabrillo_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_cabrillo_plo_s880.json
---   College of Alameda, batch plo_college_of_alameda_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_college_of_alameda_plo_s880.json
---   Evergreen Valley College, batch plo_evergreen_valley_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_evergreen_valley_plo_s880.json
---   Los Angeles Harbor College, batch plo_los_angeles_harbor_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_los_angeles_harbor_plo_s880.json
---   Los Angeles Mission College, batch plo_los_angeles_mission_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_los_angeles_mission_plo_s880.json
 --   Los Angeles Southwest College, batch plo_los_angeles_southwest_20261227: 3 outcomes on 1 records that hold none; receipt kb/receipts/program_requirement_records_los_angeles_southwest_plo_s880.json
 --     1: the record's own catalog page prints the set; the page prints no control number (outcomes_from_the_catalog_page, 90)
---   Los Medanos College, batch plo_los_medanos_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_los_medanos_plo_s880.json
 --   Modesto Junior College, batch plo_modesto_junior_20261227: 4 outcomes on 1 records that hold none; receipt kb/receipts/program_requirement_records_modesto_junior_plo_s880.json
 --     1: the record's own catalog page prints the set; the page prints no control number (outcomes_from_the_catalog_page, 90)
---   San Joaquin Delta College, batch plo_san_joaquin_delta_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_san_joaquin_delta_plo_s880.json
---   Solano Community College, batch plo_solano_community_20261227: 0 outcomes on 0 records that hold none; receipt kb/receipts/program_requirement_records_solano_community_plo_s880.json
 --   West Valley College, batch plo_west_valley_20261227: 11 outcomes on 1 records that hold none; receipt kb/receipts/program_requirement_records_west_valley_plo_s880.json
 --     1: the record's own catalog page prints the set; the page prints no control number (outcomes_from_the_catalog_page, 90)
+--   No record of these 20 colleges takes a list, and the receipt of each says why: Las Positas College, Gavilan College, College of the Redwoods, East Los Angeles College, Crafton Hills College, Fresno City College, Grossmont College, Lake Tahoe Community College, Los Angeles Valley College, Monterey Peninsula College, Palo Verde College, Woodland Community College, Cabrillo College, College of Alameda, Evergreen Valley College, Los Angeles Harbor College, Los Angeles Mission College, Los Medanos College, San Joaquin Delta College, Solano Community College
 -- Every row takes checks.plo_handover: its college's batch, its flag, its 0-100 confidence. A batch finds or removes one
 -- college. Privacy (Rule 10 a3): what the colleges publish about their programs; no student or staff detail.
 -- ROLLBACK: kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql

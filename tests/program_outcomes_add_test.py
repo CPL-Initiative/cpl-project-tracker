@@ -599,6 +599,12 @@ got7, left7, text7, page7 = rows_by_place(7)
 doc7 = {slug: P.places(slug) for slug in A.ROUNDS[7]}
 check((sum(map(len, got7.values())), sum(len(xs) for by in text7.values() for xs in by.values()), sum(len(d["without"]) for d in doc7.values())) == (128, 520, 199),
       "327 programs at 48 colleges: 128 take the 520 outcomes printed for them, and 199 have a reason")
+sql7, back7, took = read(A.paths(7)["migration"]), read(A.paths(7)["rollback"]), [slug for slug in A.ROUNDS[7] if got7[slug]]
+idle = [json.loads(read(A.receipt_path(slug))) for slug in A.ROUNDS[7] if slug not in took]
+check(len(took) == back7.count("\nwith v(") == back7.count("as (values\n  (") == 28 and "The learning outcomes 28 colleges print" in sql7
+      and sql7.count("\nwith v(") == sql7.count("as (values\n  (") == 1 and all(rc["college"] in sql7 and "-- " + rc["college"] not in back7 for rc in idle)
+      and {(rc["status"], rc["undo"]) for rc in idle} == {("nothing to add", "Nothing to undo: the batch %s holds no row." % rc["batch"]) for rc in idle},
+      "20 colleges take nothing: the undo has no statement for them, which an empty list of values would stop, and their receipts say there is nothing to undo")
 no_row = {slug: sorted(cn for cn, why in by.items() if why == A.NOT_LIVE) for slug, by in left7.items()}
 check({slug: cns for slug, cns in no_row.items() if cns} == {slug: sorted(A.PAIRS.LIVE_LACKS[slug]) for slug in A.ROUNDS[7] if slug in A.PAIRS.LIVE_LACKS}
       and sum(map(len, no_row.values())) == 32 and not any((on_file(slug, cn).get("record") or {}).get("program", {}).get("outcomes") for slug, cns in no_row.items() for cn in cns),
