@@ -64,6 +64,12 @@ keeps its offer and ranks behind the colleges with an outline nobody has opened;
 San Diego City led the queue this way on 2026-12-29: 284 courses to ask for, all 284 opened by the read of November 14,
 each printing SLOs for the district's other colleges or for none. A newer index starts the count again.
 
+A PAGE TODAY'S PARSER OPENED AND FOUND NOTHING ON IS NOT ASKED AGAIN FOR 30 DAYS (S882n). The read's own rule
+(opened_with_nothing in kb/_course_outcomes_read.py, counted here through new_only): a course whose newest complete read
+answered HTTP 200 or 404, by the parser as it stands, within SETTLED_DAYS, leaves the reread's list, and the row says
+how many and by which run. Foothill's reread of 2026-12-31 asked 126 pages to find 4 with outcomes; the other 122 were
+94 pages that print objectives alone and 28 that answer 404. A parser change, a failed page or the 30 days reopen it.
+
 Each college gets one state, in this order: done, gap (loaded, Active courses left), a verdict
 from queue.json (no read filed), load (a complete read is filed and not loaded), reading (part
 of a read is filed), reindex, read, trial, index, or skip with the census's reason. The read
@@ -447,6 +453,14 @@ def _reader(root=KB):
     return mod
 
 
+def aside_words(a):
+    """The words for the courses a new-only reread leaves out because their newest read found nothing ("" for none)."""
+    if not a.get("aside"):
+        return ""
+    return ("; %d more are not asked again for now: a read by today's parser opened each page and found no outcome for "
+            "the college, or no page (%s)" % (a["aside"], ", ".join("run %s: %d" % x for x in sorted(a["aside_runs"].items()))))
+
+
 def opened_since(root, folder, slug, since, void):
     """{outline address: run} of the outlines a complete read of slug, filed under the host's folder after `since` (the
     filed index's own date), opened with HTTP 200."""
@@ -476,14 +490,19 @@ def reread_asks(root=KB):
             courses = rd.wanted_courses(index, [slug])
             folder, void = index.get("host") or rd.host_slug(index["url"]), {str(k) for k in never_load(root)}
             have = rd.held_outcomes(os.path.join(root, "course_outcomes"), folder, index.get("url") or "", [slug], void)
-            left, n = rd.new_only(courses, have)
+            # The read's own rule, with the read's own second list: the courses its newest read opened and found
+            # nothing for (opened_with_nothing), which a new-only reread leaves out.
+            aside = rd.opened_with_nothing(os.path.join(root, "course_outcomes", folder),
+                                           rd.parser_fingerprint(index.get("url") or ""), void=void)
+            left, n = rd.new_only(courses, have, aside)
             seen = opened_since(root, folder, slug, index.get("at"), void) if index_rel else {}
             opened = {}
             for c in left:
                 if c["report"] in seen:
                     opened[seen[c["report"]]] = opened.get(seen[c["report"]], 0) + 1
             cache[(slug, index_rel)] = {"wanted": n["wanted_all"], "held": n["already_read"], "asks": n["asked"],
-                                        "folder": folder, "opened": opened}
+                                        "folder": folder, "opened": opened, "aside": n["opened_with_nothing"],
+                                        "aside_runs": n["opened_runs"]}
         return cache[(slug, index_rel)]
     return asks
 
@@ -708,11 +727,13 @@ def queue(root=KB):
                         row["why"] += "; the reread could not be counted (%s): the live gap is the estimate" % str(e)[:120]
                     if a:
                         said = "the records name %d courses and the filed reads under kb/course_outcomes/%s hold SLOs for %d" % (
-                            a["wanted"], a["folder"], a["held"])
+                            a["wanted"], a["folder"], a["held"]) + aside_words(a)
                         if a["asks"]:
                             row["asks"] = a["asks"]
                             row["trigger"] = trigger("read", slug, a["asks"], new_only=True)
                             row["why"] += "; a new-only reread asks for %d courses (%s)" % (a["asks"], said)
+                        elif a["aside"]:
+                            row["why"] += "; no reread to offer: a new-only reread would ask for 0 courses (%s)" % said
                         else:
                             row["why"] += ("; no reread to offer: a new-only reread would ask for 0 courses (%s); the gap "
                                            "is courses the records do not name or a code the two spell apart" % said)
@@ -724,6 +745,9 @@ def queue(root=KB):
                     if a["held"] * 2 < a["wanted"] or not a["wanted"]:
                         row["why"] += "; no reread to offer: %s%s, under half, so a reread there would find few SLOs" % (
                             census_says + "; " if census_says else "", said)
+                    said += aside_words(a)
+                    if a["held"] * 2 < a["wanted"] or not a["wanted"]:
+                        pass
                     elif a["asks"]:
                         row["asks"] = a["asks"]
                         row["trigger"] = trigger("read", slug, a["asks"], index=have["path"], new_only=True)
@@ -732,6 +756,10 @@ def queue(root=KB):
                             again = ("a read has opened every one of those outlines since the index was filed, and none "
                                      "printed an SLO for the college (%s); it ranks behind the colleges with an outline "
                                      "not opened yet" % ", ".join("run %s: %d" % x for x in sorted(a["opened"].items())))
+                    elif a["aside"] and a["held"] + a["aside"] == a["wanted"]:
+                        # Every course left was opened by today's parser and printed none: a fresh index adds nothing
+                        # to that, so no preparation run is offered for it either.
+                        row["why"] += "; no reread to offer: a new-only reread would ask for 0 courses (%s)" % said
                     elif have["at"] and newest.get("at") and have["at"] > newest["at"]:
                         row["why"] += ("; no reread to offer: %s, and the index is newer than the newest read (run %s), so "
                                        "a fresh index has nothing to add yet" % (said, newest.get("run")))

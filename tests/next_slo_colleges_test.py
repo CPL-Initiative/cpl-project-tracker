@@ -482,7 +482,7 @@ with tempfile.TemporaryDirectory() as root:
     check("(S854) rereads rank by the courses they ask for, a fresh index after them, no offer last (largest gap first)",
           order == ["Shared Two", "Set Aside", "Shared One", "Stale", "Few", "Fresh"], order)
     check("(S854) the count is the reader's own: asked plus held is the wanted courses",
-          M.reread_asks(root)("shared_two", "%s/course_outline_index/index_600.json" % kbdir) == {"wanted": 6, "held": 3, "asks": 3, "folder": "sh", "opened": {}})
+          M.reread_asks(root)("shared_two", "%s/course_outline_index/index_600.json" % kbdir) == {"wanted": 6, "held": 3, "asks": 3, "folder": "sh", "opened": {}, "aside": 0, "aside_runs": {}})
 
 # S855 (handoff 855, item 4; hunt-courses-elumen-guest-colleges-new-only-reread-asks-whole-catalog-s854): the queue
 # counts a catalog-route reread by the reader's own rule, in place of the live gap. The failures this guards: a reread
@@ -526,7 +526,8 @@ with tempfile.TemporaryDirectory() as root:
           and c["trigger"] == ("kb/course_outcomes/.run", ["catalog=counted", "parts=1", "new_only=1"])
           and "asks for 2 courses" in c["why"] and "course_outcomes/cnt hold SLOs for 4" in c["why"], c)
     check("(S855) the catalog count is the reader's own: catalog_index, wanted_courses, filed_with_outcomes, new_only",
-          M.reread_asks(root)("counted") == {"wanted": 6, "held": 4, "asks": 2, "folder": "cnt", "opened": {}})
+          M.reread_asks(root)("counted") == {"wanted": 6, "held": 4, "asks": 2, "folder": "cnt", "opened": {},
+                                             "aside": 0, "aside_runs": {}})
     ah = by["All Held"]
     check("(S855) a catalog reread that would ask for 0 courses is not offered, and the row says the counts",
           ah["state"] == "gap" and ah["trigger"] is None and "would ask for 0 courses" in ah["why"]
