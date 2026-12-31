@@ -74,7 +74,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, SHORT, TOPIC, other_course_marks,  # noqa: E402
                                        settle_lists, slos_from_list_marks)
-from _outcome_read_order import _when, read_ranks  # noqa: E402
+from _outcome_read_order import _NEVER, _when, read_ranks  # noqa: E402
 from course_key import family_members, family_names, fold, raw_key  # noqa: E402
 from loaded_outranks_notes import STAND_IN_FLAGS, counts_toward_loaded  # noqa: E402
 
@@ -1007,6 +1007,33 @@ def moved(r: dict, moves: dict[str, dict]) -> dict:
     return dict(r, code=p["new_code"], confidence=p["confidence"], flags=list(p["flags"]))
 
 
+# A page read again speaks through its newest read (S881). A reread of a few courses stands beside the whole read before
+# it (_with_reads_a_partial_reread_superseded), so one page can stand in both. The older read of Shasta's FIRS 70 filed
+# 173 lines of the course content as objectives, and a load of both reads would post them beside the course's own. A
+# whole reread already replaces the read before it; this is the same rule for one page. A read speaks for the colleges
+# it was asked for alone: Coastline's read of the Coast district's shared catalog also opened Orange Coast's ANTH A190.
+def superseded(rows: list[dict], asked: dict, found: dict, reads: dict) -> tuple[list[dict], list[dict]]:
+    """(the rows that stand, a skip with its reason for each list the page's newest read does not find again).
+    asked: {(code, page): {run: the kinds it collects}}, each read that opened the page and gave its rows; found:
+    {(college, code, page, kind, fingerprint): the runs that found this list}; reads: {run: (its date, the colleges it
+    was asked for)}."""
+    stand, left = [], []
+    for r in rows:
+        opened = asked.get((r["course_code"], r["source_url"])) or {}
+        runs = [run for run, kinds in opened.items()
+                if r["kind"] in kinds and reads[run][1] == reads[r["read_run"]][1]] or [r["read_run"]]
+        newest = max(runs, key=lambda run: (reads[run][0], run))
+        page = (r["college"], r["course_code"], r["source_url"], r["kind"])
+        if newest == r["read_run"] or newest in found[page + (r["fingerprint"],)]:
+            stand.append(r)
+            continue
+        other = any(newest in by for key, by in found.items() if key[:4] == page)
+        left.append({"course_code": r["course_code"], "status": 200, "shape": r["shape"], "kind": r["kind"],
+                     "college": r["college"], "why": "read %s opened the page again and %s" % (
+                         newest, "holds another list" if other else "finds no list of this kind on it")})
+    return stand, left
+
+
 def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]:
     """One row per college and course; a course whose outline printed no outcomes is
     skipped with its reason. A course read as groups (SDCCD) gives one row per group,
@@ -1014,6 +1041,9 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     names: dict[str, str] = {}
     moves = code_moves(host)
     rows, skipped, seen = [], [], set()
+    asked: dict[tuple, dict] = {}   # which reads opened each page, and which lists each found there (superseded)
+    found: dict[tuple, set] = {}
+    reads: dict[str, tuple] = {}
     later: list[tuple] = []   # sister-college rows, added after every printed row (below)
     DROPPED.update(lines=0, rows=0)
     ROWS_IN.update(rows=0)
@@ -1064,6 +1094,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             for i, n in enumerate((1, len(rule[kind]), rule.get("lines", 0) if after else 0)):
                 count[i] += n
         key = (college, r["code"], r["report"], kind, block["fingerprint"])
+        found.setdefault(key, set()).add(str(d["run"]))
         if key in seen:
             return
         seen.add(key)
@@ -1136,6 +1167,9 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
         # A read that collects objectives alone (the WebCMS extract prints no SLO text) files no SLO, so a row's
         # empty SLO block is no skip; its SLOs come from another read.
         slo_read = "slo" in (d.get("collects") or ["slo"])
+        # A read's date is its first slice's, as read_ranks takes it.
+        day = _when(d.get("at")) or _NEVER
+        reads[str(d["run"])] = (min(reads.get(str(d["run"]), (day,))[0], day), _slug_set(d))
         for r in d["rows"]:
             ROWS_IN["rows"] += 1
             r = moved(settled(pdf_cut(storable(r)), slo_read), moves)
@@ -1152,6 +1186,9 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                 skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": r.get("shape"),
                                 "course_id": r.get("course_id"), "why": why})
                 continue
+            if r.get("status") == 200:
+                kinds = set(d.get("collects") or ["slo"]) | ({"objective"} if "objectives" in r else set())
+                asked.setdefault((r["code"], r["report"]), {})[str(d["run"])] = kinds
             only = held_only(r, "objective")
             if only and not r.get("objectives"):
                 skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": "none",
@@ -1236,6 +1273,9 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     for college, r, block, d, kind in later:
         if (college, r["code"], kind) not in own:
             add(college, r, block, d, kind=kind, sister=True)
+    if len(reads) > 1:
+        rows, again = superseded(rows, asked, found, reads)
+        skipped += again
     return rows, skipped
 
 

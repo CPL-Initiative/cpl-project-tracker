@@ -1,0 +1,127 @@
+{
+ "_about": "Allan Hancock College: the 6 courses whose objectives the reader took from a topic of the course content, each at the address the site's own list gives it (S881). kb/_course_outcomes_read.py own_section reads them under the report's own words.",
+ "url": "https://hancockcollege.curriqunet.com/",
+ "report_title": "outline",
+ "host": "hancockcollege",
+ "source": [
+  "kb/course_outline_index/index_43566318943.json"
+ ],
+ "index": {
+  "EMS 319": [
+   {
+    "course_id": 2547,
+    "title": "Emergency Response To Terrorism",
+    "proposal_type": "Review and Modify Credit Course",
+    "reports": [
+     "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2547?entityType=Course&reportId=296"
+    ]
+   }
+  ],
+  "BUS 104": [
+   {
+    "course_id": 4292,
+    "title": "Business Organization and Management",
+    "proposal_type": "Review and Modify Credit Course",
+    "reports": [
+     "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4292?entityType=Course&reportId=296"
+    ]
+   }
+  ],
+  "DANC 107": [
+   {
+    "course_id": 7661,
+    "title": "Intercollegiate Conditioning-Dance",
+    "proposal_type": "New Credit Course",
+    "reports": [
+     "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7661?entityType=Course&reportId=296"
+    ]
+   }
+  ],
+  "FT 319": [
+   {
+    "course_id": 2519,
+    "title": "Emergency Response to Terrorism",
+    "proposal_type": "Review and Modify Credit Course",
+    "reports": [
+     "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2519?entityType=Course&reportId=296"
+    ]
+   }
+  ],
+  "REC 105": [
+   {
+    "course_id": 4602,
+    "title": "Program Planning for Recreation",
+    "proposal_type": "ERT Conversion",
+    "reports": [
+     "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4602?entityType=Course&reportId=296"
+    ]
+   }
+  ],
+  "PEIA 195": [
+   {
+    "course_id": 4599,
+    "title": "Intercollegiate Conditioning ",
+    "proposal_type": "ERT Conversion",
+    "reports": [
+     "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4599?entityType=Course&reportId=296"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "BUS 104",
+   "title": "Business Organization and Management",
+   "course_id": 4292,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4292?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ]
+  },
+  {
+   "code": "DANC 107",
+   "title": "Intercollegiate Conditioning-Dance",
+   "course_id": 7661,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7661?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ]
+  },
+  {
+   "code": "EMS 319",
+   "title": "Emergency Response To Terrorism",
+   "course_id": 2547,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2547?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ]
+  },
+  {
+   "code": "FT 319",
+   "title": "Emergency Response to Terrorism",
+   "course_id": 2519,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2519?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ]
+  },
+  {
+   "code": "PEIA 195",
+   "title": "Intercollegiate Conditioning ",
+   "course_id": 4599,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4599?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ]
+  },
+  {
+   "code": "REC 105",
+   "title": "Program Planning for Recreation",
+   "course_id": 4602,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4602?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ]
+  }
+ ]
+}

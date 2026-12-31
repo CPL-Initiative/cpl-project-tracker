@@ -1,0 +1,111 @@
+{
+ "_about": "Victor Valley College: the 5 courses whose objectives the reader took from a topic of the course content, each at the address the site's own list gives it (S881). kb/_course_outcomes_read.py own_section reads them under the report's own words.",
+ "url": "https://victorvalley.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "host": "victorvalley",
+ "source": [
+  "kb/course_outline_index/index_49990609488.json"
+ ],
+ "index": {
+  "AGNR 153": [
+   {
+    "course_id": 8169,
+    "title": "Natural Landscape Maintenance",
+    "proposal_type": "01. Course Substantial Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8169?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "ENGL C1000": [
+   {
+    "course_id": 9714,
+    "title": "Academic Reading and Writing",
+    "proposal_type": "02. New Course",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9714?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "ENGL C1000H": [
+   {
+    "course_id": 10781,
+    "title": "Academic Reading and Writing - Honors",
+    "proposal_type": "01. Course Substantial Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10781?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "ENGL C1001H": [
+   {
+    "course_id": 10780,
+    "title": "Critical Thinking and Writing Honors ",
+    "proposal_type": "01. Course Substantial Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10780?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "ENGL C1000E": [
+   {
+    "course_id": 9722,
+    "title": "Academic Reading and Writing",
+    "proposal_type": "02. New Course",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9722?entityType=Course&reportId=270"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "AGNR 153",
+   "title": "Natural Landscape Maintenance",
+   "course_id": 8169,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8169?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ]
+  },
+  {
+   "code": "ENGL C1000",
+   "title": "Academic Reading and Writing",
+   "course_id": 9714,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9714?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ]
+  },
+  {
+   "code": "ENGL C1000E",
+   "title": "Academic Reading and Writing",
+   "course_id": 9722,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9722?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ]
+  },
+  {
+   "code": "ENGL C1000H",
+   "title": "Academic Reading and Writing - Honors",
+   "course_id": 10781,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10781?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ]
+  },
+  {
+   "code": "ENGL C1001H",
+   "title": "Critical Thinking and Writing Honors ",
+   "course_id": 10780,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10780?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ]
+  }
+ ]
+}
