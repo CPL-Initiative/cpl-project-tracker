@@ -430,6 +430,9 @@ for words in ("missing_records_s880f_test.py", "missing_records_s880g_test.py", 
               "program_records_no_course_test.py"):
     ran = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), words)])
     check(ran.returncode == 0, "tests/%s passes" % words)
+# The records read from another program's page, put right or emptied (S881).
+ran = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "program_records_namesake_test.py")])
+check(ran.returncode == 0, "tests/program_records_namesake_test.py passes")
 
 print("\n%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)

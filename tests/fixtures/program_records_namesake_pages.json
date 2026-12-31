@@ -1,0 +1,1114 @@
+{
+ "_what": "What the page reader printed for the programs of reread_20261231_namesake (kb/_program_records_read_again.py), kept to the lines each verdict rests on. programs: the lines each filed record was read from. absent: for each program the catalog does not print, every name with the subject's words on the pages its evidence cites (names), and the lines that print what the evidence quotes where no such name holds it (lines). left: the lines that print what the reason of a record that stays quotes. Contact lines are left out.",
+ "programs": {
+  "44055": {
+   "slug": "los_angeles_trade_technical",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=229",
+     "sha256": "acb704444f52f455",
+     "run": "52639257898"
+    }
+   ],
+   "lines": [
+    "ENGLISH AS A SECOND LANGUAGE (ESL):",
+    "INTERMEDIATE",
+    "▌ Certificate of Competency",
+    "Award Title Academic Plan",
+    "English as a Second Language (ESL):",
+    "Intermediate T44055E",
+    "PROGRAM OVERVIEW",
+    "Students who earn this certificate will receive intermediate instruction in English",
+    "language speaking, listening, reading and writing and the basic skills necessary to",
+    "set and achieve goals related to career and educational advancement.",
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "• Produce and comprehend written and spoken English to meet basic needs",
+    "related to self, family, and community.",
+    "• Produce and comprehend written and spoken English to meet and",
+    "advance employment and academic goals.",
+    "REQUIRED COURSES",
+    "UNITS",
+    "ESL NC 008 CE English as a Second Language II 0",
+    "ESL NC 009 CE English as a Second Language III 0",
+    "ESL NC 051 CE Intermediate Conversation 0"
+   ]
+  }
+ },
+ "absent": {
+  "31828": {
+   "slug": "allan_hancock",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "sha256": "55f0ed056fd9a90f",
+     "run": "52621629279"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Business Administration - Associate in Arts",
+    "Business Administration 2.0 - Associate in Science for Transfer"
+   ]
+  },
+  "35620": {
+   "slug": "american_river",
+   "pages": [
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=390",
+     "sha256": "acbbaa39569e9fc7",
+     "run": "52757309657"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=103",
+     "sha256": "acbbaa39569e9fc7",
+     "run": "52757309657"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=111",
+     "sha256": "acbbaa39569e9fc7",
+     "run": "52757309657"
+    }
+   ],
+   "subject": "biology",
+   "names": [
+    "Biology and Biotechnology",
+    "world. The Biology Department offers a wide range of",
+    "A.S.-T. in Biology 2.0",
+    "appropriate coursework to prepare for majoring in Biology at",
+    "BIOL 400 Principles of Biology 5",
+    "BIOL 415 Introduction to Biology: Biodiversity, Evolution, and Ecology (5) 5 - 10",
+    "MATH 355 Calculus for Biology and Medicine I (4) 4 - 5",
+    "appropriate conclusions. Programs of Study – Biology and Biotechnology",
+    "Programs of Study – Biology and Biotechnology",
+    "AS-T in Biology 2.0",
+    "AS-T in Biology"
+   ]
+  },
+  "33071": {
+   "slug": "barstow_community",
+   "pages": [
+    {
+     "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=70",
+     "sha256": "1c9ce7eae87763ed",
+     "run": "52884639652"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Associate of Science Degree for Transfer, Business Administration 2.0"
+   ]
+  },
+  "31835": {
+   "slug": "berkeley_city",
+   "pages": [
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+     "sha256": "fc4b100d4a5b261c",
+     "run": "52701726448"
+    }
+   ],
+   "subject": "elementary teacher education",
+   "names": [
+    "Elementary Teacher Education: Integrated Programs - AA-T"
+   ]
+  },
+  "32069": {
+   "slug": "cabrillo",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,communication-studies?tenant=cabrillo.elumenapp.com",
+     "sha256": "360d401a96605835",
+     "run": "52888051231"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "Communication Studies - COMM",
+    "Communication Studies - Associate in Arts (A.A.)",
+    "Communication Studies 2.0 Associate in Arts for Transfer (A.A.-T)",
+    "Communication Studies Certificate of Achievement"
+   ]
+  },
+  "32945": {
+   "slug": "coalinga",
+   "pages": [
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/",
+     "sha256": "7ee266423ce0a2f9",
+     "run": "52757046079"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "Communication Studies 2.0"
+   ]
+  },
+  "30546": {
+   "slug": "college_of_the_desert",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "sha256": "62a7aebf8b7454c0",
+     "run": "52465509799"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "Communication Studies",
+    "Communication Studies 2.0\t\t\tAA-T",
+    "Liberal Arts Emphasis in Arts, Humanities and Communication Studies\t\tAA"
+   ]
+  },
+  "32809": {
+   "slug": "college_of_the_redwoods",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=redwoods.elumenapp.com",
+     "sha256": "0ea3f0f2e82131be",
+     "run": "52884639652"
+    }
+   ],
+   "subject": "physics",
+   "names": [
+    "Physics 2.0 for Transfer"
+   ]
+  },
+  "35434": {
+   "slug": "college_of_the_sequoias",
+   "pages": [
+    {
+     "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+     "sha256": "b9dcb46af413b0fd",
+     "run": "52688041637"
+    }
+   ],
+   "subject": "elementary teacher education",
+   "names": [
+    "Elementary Teacher Education: Integrated Programs\tA.A.-T Degree\tConsumer & Family Studies\tYes"
+   ]
+  },
+  "31083": {
+   "slug": "college_of_the_siskiyous",
+   "pages": [
+    {
+     "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/degreesandcertificatesa-z",
+     "sha256": "6e59d416e8f5455d",
+     "run": "52751156582"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Business Administration - AA",
+    "Business Administration 2.0 - AS-T"
+   ]
+  },
+  "30559": {
+   "slug": "crafton_hills",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "sha256": "672ff2f1a083f518",
+     "run": "52688041637"
+    }
+   ],
+   "subject": "mathematics",
+   "names": [
+    "Mathematics (MATH)",
+    "Associate in Science in Mathematics 2.0 for Transfer (AS-T) Degree"
+   ]
+  },
+  "31385": {
+   "slug": "crafton_hills",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "sha256": "672ff2f1a083f518",
+     "run": "52688041637"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Business Administration (BUSAD)",
+    "Associate in Science in Business Administration 2.0 for Transfer (AS-T) Degree",
+    "Business Administration - Associate of Science Degree"
+   ]
+  },
+  "31770": {
+   "slug": "crafton_hills",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "sha256": "672ff2f1a083f518",
+     "run": "52688041637"
+    }
+   ],
+   "subject": "physics",
+   "names": [
+    "Physics (PHYSIC)",
+    "Associate in Science in Physics 2.0 for Transfer (AS-T) Degree",
+    "Physics - Associate of Science Degree"
+   ]
+  },
+  "33545": {
+   "slug": "crafton_hills",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "sha256": "672ff2f1a083f518",
+     "run": "52688041637"
+    }
+   ],
+   "subject": "elementary teacher education",
+   "names": [
+    "Associate in Arts in Elementary Teacher Education: Integrated Programs for Transfer (AA-T) Degree"
+   ]
+  },
+  "32279": {
+   "slug": "cuyamaca",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+     "sha256": "435c74a6b8bb18d6",
+     "run": "52884639652"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Business Administration 2.0 for Transfer (AS-T)",
+    "Business Administration Associate in Science and Certificate of Achievement"
+   ]
+  },
+  "38093": {
+   "slug": "east_los_angeles",
+   "pages": [
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=24",
+     "sha256": "2a24da3f70426aa7",
+     "run": "52685684387"
+    }
+   ],
+   "subject": "physics",
+   "names": [
+    "Physics 2.0 for Transfer AS-T Physics"
+   ]
+  },
+  "32447": {
+   "slug": "folsom_lake",
+   "pages": [
+    {
+     "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=174",
+     "sha256": "ee3e54b7296a3129",
+     "run": "52884639652"
+    },
+    {
+     "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=100",
+     "sha256": "ee3e54b7296a3129",
+     "run": "52884639652"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "A.S.-T. in Business Administration 2.0",
+    "AS-T in Business Administration 2.0"
+   ]
+  },
+  "31457": {
+   "slug": "imperial_valley",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+     "sha256": "9c9d7788155c1f5b",
+     "run": "52615876973"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "COMMUNICATION STUDIES 2.0 FOR TRANSFER (MAJOR - A.A.-T)"
+   ]
+  },
+  "32899": {
+   "slug": "lemoore",
+   "pages": [
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+     "sha256": "f58b420cf50a2d97",
+     "run": "52711273803"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "Communication Studies 2.0 (AAT)"
+   ]
+  },
+  "32933": {
+   "slug": "lemoore",
+   "pages": [
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+     "sha256": "f58b420cf50a2d97",
+     "run": "52711273803"
+    }
+   ],
+   "subject": "elementary teacher education",
+   "names": [
+    "Elementary Teacher Education: Integrated Programs (AAT)"
+   ]
+  },
+  "30676": {
+   "slug": "long_beach_city",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "sha256": "329241f9d924fd51",
+     "run": "52661959053"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "Communication Studies",
+    "Toggle Communication Studies",
+    "Communication Studies - Associate in Arts",
+    "Communication Studies - Certificate of Achievement",
+    "Communication Studies 2.0 - Associate in Arts Transfer Degree"
+   ]
+  },
+  "31215": {
+   "slug": "long_beach_city",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "sha256": "329241f9d924fd51",
+     "run": "52661959053"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Business Administration 2.0 - Associate in Science Transfer Degree"
+   ]
+  },
+  "42458": {
+   "slug": "los_angeles_harbor",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=74",
+     "sha256": "b9de9a88865b7df7",
+     "run": "52615876973"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=354",
+     "sha256": "b9de9a88865b7df7",
+     "run": "52615876973"
+    }
+   ],
+   "subject": "elementary teacher education",
+   "names": [
+    "Elementary Teacher Education: Integrated Programs - Associate in Arts Transfer (AA-T) Degree",
+    "Elementary Teacher Education, Associate in Arts for Transfer"
+   ],
+   "lines": [
+    "Academic Plan: H046297G"
+   ]
+  },
+  "35334": {
+   "slug": "los_angeles_pierce",
+   "pages": [
+    {
+     "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=36",
+     "sha256": "cf26b05bb8e5e72b",
+     "run": "52608072813"
+    },
+    {
+     "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=65",
+     "sha256": "cf26b05bb8e5e72b",
+     "run": "52608072813"
+    }
+   ],
+   "subject": "physics",
+   "names": [
+    "Physics 2.0 AS-T",
+    "PHYSICS 101* Physics for Engineers and Scientists I  ....................5",
+    "PHYSICS 102* Physics for Engineers and Scientists II. . . . . . . . . . . . . . . . . . . . 5",
+    "PHYSICS 103* Physics for Engineers and Scientists III ...................5",
+    "Physics 2.0 A S -T P046089H Cal-GETC (34 units)"
+   ]
+  },
+  "35464": {
+   "slug": "los_angeles_pierce",
+   "pages": [
+    {
+     "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=36",
+     "sha256": "cf26b05bb8e5e72b",
+     "run": "52608072813"
+    }
+   ],
+   "subject": "elementary teacher education",
+   "names": [
+    "Elementary Teacher Education: Integrated Programs AA-T"
+   ]
+  },
+  "38910": {
+   "slug": "los_angeles_trade_technical",
+   "pages": [
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=99",
+     "sha256": "acb704444f52f455",
+     "run": "52639257898"
+    },
+    {
+     "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=104",
+     "sha256": "acb704444f52f455",
+     "run": "52639257898"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Business Administration 2.0 AS-T Economics AA-T",
+    "BUSINESS ADMINISTRATION 2.0",
+    "options under business administration such as; Business Law, Management,",
+    "Business Administration 2.0 for Transfer degree requirements:"
+   ]
+  },
+  "32426": {
+   "slug": "mission",
+   "pages": [
+    {
+     "url": "https://missioncollege.edu/office-of-instruction/academic-services/catalogs/2026-27-catalog.pdf#page=73",
+     "sha256": "5c6cd577b31446dd",
+     "run": "52696876345"
+    },
+    {
+     "url": "https://missioncollege.edu/office-of-instruction/academic-services/catalogs/2026-27-catalog.pdf#page=78",
+     "sha256": "5c6cd577b31446dd",
+     "run": "52696876345"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Business Administration 2.0 AS-T",
+    "Business Administration 2.0: Associate in"
+   ],
+   "lines": [
+    "Business Administration 2.0: Associate in",
+    "Science Degree for Transfer"
+   ]
+  },
+  "30847": {
+   "slug": "mt_san_antonio",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/programsaz/",
+     "sha256": "fe1501795dcd3c60",
+     "run": "52388462599"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "Communication Studies 2.0 (AA-T Degree A0976)"
+   ]
+  },
+  "30819": {
+   "slug": "napa_valley",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "sha256": "bf271e72073c75e0",
+     "run": "52607990633"
+    }
+   ],
+   "subject": "mathematics",
+   "names": [
+    "Mathematics 2.0\tA.S.-T.\tMathematics\tYes"
+   ]
+  },
+  "30642": {
+   "slug": "orange_coast",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "sha256": "757f8235a1bbe20a",
+     "run": "52465509799"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "Communications Studies 2.0, Associate in Arts Degree for Transfer (AA-T)",
+    "Communication Studies"
+   ]
+  },
+  "32086": {
+   "slug": "orange_coast",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "sha256": "757f8235a1bbe20a",
+     "run": "52465509799"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Business Administration 2.0, Associate in Science Degree for Transfer (AS-T)",
+    "Business Administration, Associate in Science Degree",
+    "Business Administration, Certificate of Achievement"
+   ]
+  },
+  "31838": {
+   "slug": "oxnard",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/",
+     "sha256": "5b68176c267d7d26",
+     "run": "52884639652"
+    }
+   ],
+   "subject": "physics",
+   "names": [
+    "Physics",
+    "Physics 2.0, Associate in Science for Transfer",
+    "Toggle Physics"
+   ]
+  },
+  "32252": {
+   "slug": "palo_verde",
+   "pages": [
+    {
+     "url": "https://catalog.paloverde.edu/content.php?catoid=2&navoid=95",
+     "sha256": "87a911a07d237d1a",
+     "run": "52884639652"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Business Administration 2.0, AS-T"
+   ]
+  },
+  "39853": {
+   "slug": "palo_verde",
+   "pages": [
+    {
+     "url": "https://catalog.paloverde.edu/content.php?catoid=2&navoid=95",
+     "sha256": "87a911a07d237d1a",
+     "run": "52884639652"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "Communication Studies 2.0, AA-T"
+   ]
+  },
+  "32058": {
+   "slug": "palomar",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical",
+     "sha256": "68603a09277bca6e",
+     "run": "52639257898"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Business Administration 2.0 - AS-T Transfer Major (18 units or more)"
+   ]
+  },
+  "37556": {
+   "slug": "porterville",
+   "pages": [
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+     "sha256": "9250c82f72c918ea",
+     "run": "52711273803"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=87",
+     "sha256": "9250c82f72c918ea",
+     "run": "52711273803"
+    }
+   ],
+   "subject": "elementary teacher education",
+   "names": [
+    "Elementary Teacher Education: Integrated Studies (AA-T)",
+    "Elementary Teacher Education: Integrated Programs"
+   ]
+  },
+  "39837": {
+   "slug": "porterville",
+   "pages": [
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+     "sha256": "9250c82f72c918ea",
+     "run": "52711273803"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "Communication Studies (CA*)",
+    "Communication Studies 2.0 (AA-T)"
+   ]
+  },
+  "39841": {
+   "slug": "porterville",
+   "pages": [
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+     "sha256": "9250c82f72c918ea",
+     "run": "52711273803"
+    }
+   ],
+   "subject": "mathematics",
+   "names": [
+    "Mathematics 2.0 (AS-T)"
+   ]
+  },
+  "30578": {
+   "slug": "riverside_city",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "sha256": "fe885d727863ba73",
+     "run": "52621629279"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "Communication Studies 2.0 - Associate in Arts for Transfer (ADT) - AA1059(CalGETC)"
+   ]
+  },
+  "32745": {
+   "slug": "riverside_city",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "sha256": "fe885d727863ba73",
+     "run": "52621629279"
+    }
+   ],
+   "subject": "physics",
+   "names": [
+    "Physics 2.0 for Transfer - Associate in Science for Transfer (ADT) - AS1108 (CalGETC)"
+   ]
+  },
+  "33829": {
+   "slug": "riverside_city",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "sha256": "fe885d727863ba73",
+     "run": "52621629279"
+    }
+   ],
+   "subject": "business administration",
+   "names": [
+    "Business Administration 2.0 - Associate in Science for Transfer (ADT) - AS1002 (CalGETC)",
+    "Business Administration: Accounting Concentration - Associate of Science Degree and Certificate of Achievement - AS523/AS523C/CE523",
+    "Business Administration: General Business Concentration - Associate of Science Degree and Certificate of Achievement - AS524/AS524C/CE524",
+    "Business Administration: General Business Specialized Area - Certificate of Achievement - CE1109",
+    "Business Administration: Global Business Concentration - Associate of Science Degree and Certificate of Achievement - AS1118/AS1118C/CE1118",
+    "Business Administration: Global Business Specialized Area - Certificate of Achievement - CE1110",
+    "Business Administration: Human Resources Concentration - Associate of Science Degree and Certificate of Achievement - AS623/AS623C/CE623",
+    "Business Administration: Human Resources Specialized Area- Certificate of Achievement - CE1111",
+    "Business Administration: Management Concentration - Associate of Science Degree and Certificate of Achievement - AS521/AS521C/CE521",
+    "Business Administration: Management Specialized Area- Certificate of Achievement - CE1112",
+    "Business Administration: Marketing Concentration - Associate of Science Degree and Certificate of Achievement - AS525/AS525C/CE525",
+    "Business Administration: Marketing Specialized Area - Certificate of Achievement - CE1113",
+    "Business Administration: Real Estate Concentration - Associate of Science Degree and Certificate of Achievement - AS527/AS527C/CE527",
+    "Cosmetology Business Administration - Entrepreneurial Concentration - Associate of Science Degree and Certificate of Achievement - AS537/AS537C/CE537",
+    "Cosmetology Business Administration - Management & Supervision Concentration - Associate of Science Degree and Certificate of Achievement - AS535/AS535C/CE535"
+   ]
+  },
+  "31886": {
+   "slug": "san_bernardino_valley",
+   "pages": [
+    {
+     "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+     "sha256": "085c1538e54db37a",
+     "run": "52884639652"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "Communication Studies",
+    "Communication Studies 2.0 Associate in Arts for Transfer Degree\tAA-T"
+   ]
+  },
+  "32458": {
+   "slug": "san_bernardino_valley",
+   "pages": [
+    {
+     "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+     "sha256": "085c1538e54db37a",
+     "run": "52884639652"
+    }
+   ],
+   "subject": "physics",
+   "names": [
+    "Physics",
+    "Physics 2.0 Associate in Science for Transfer Degree\tAS-T",
+    "Physics Associate of Science Degree\tAS"
+   ]
+  },
+  "37029": {
+   "slug": "west_los_angeles",
+   "pages": [
+    {
+     "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=100",
+     "sha256": "f3322f53c0287d9a",
+     "run": "52608072813"
+    }
+   ],
+   "subject": "elementary teacher education",
+   "names": [
+    "ELEMENTARY TEACHER EDUCATION: INTEGRATED PROGRAMS (AA-T)"
+   ]
+  },
+  "30976": {
+   "slug": "west_valley",
+   "pages": [
+    {
+     "url": "https://www.westvalley.edu/catalog/programs/index.html",
+     "sha256": "56e5ec39c6b4177e",
+     "run": "52886227726"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "COMMUNICATION STUDIES",
+    "Communication Studies 2.0\tAssociate in Arts Degree for Transfer\t60 units",
+    "Communication Studies\tAssociate in Arts Degree\t60 units"
+   ]
+  },
+  "42020": {
+   "slug": "cerritos",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "sha256": "a82328ea0801419a",
+     "run": "52621629279"
+    }
+   ],
+   "subject": "public health",
+   "names": [
+    "Public Health (AS-T)"
+   ]
+  },
+  "03375": {
+   "slug": "college_of_marin",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,cis?tenant=marin.elumenapp.com",
+     "sha256": "6e4e64d2bb6c0dd8",
+     "run": "52506587167"
+    }
+   ],
+   "subject": "computer information systems",
+   "names": [
+    "Computer Information Systems - CIS",
+    "A.S. in Computer Information Systems",
+    "Certificate of Achievement, Computer Information Systems",
+    "CIS 110 - Introduction to Computer Information Systems"
+   ]
+  },
+  "12469": {
+   "slug": "college_of_marin",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,cis?tenant=marin.elumenapp.com",
+     "sha256": "6e4e64d2bb6c0dd8",
+     "run": "52506587167"
+    }
+   ],
+   "subject": "computer information systems",
+   "names": [
+    "Computer Information Systems - CIS",
+    "A.S. in Computer Information Systems",
+    "Certificate of Achievement, Computer Information Systems",
+    "CIS 110 - Introduction to Computer Information Systems"
+   ]
+  },
+  "12470": {
+   "slug": "college_of_marin",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,cis?tenant=marin.elumenapp.com",
+     "sha256": "6e4e64d2bb6c0dd8",
+     "run": "52506587167"
+    }
+   ],
+   "subject": "computer information systems",
+   "names": [
+    "Computer Information Systems - CIS",
+    "A.S. in Computer Information Systems",
+    "Certificate of Achievement, Computer Information Systems",
+    "CIS 110 - Introduction to Computer Information Systems"
+   ]
+  },
+  "21947": {
+   "slug": "college_of_marin",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,cis?tenant=marin.elumenapp.com",
+     "sha256": "6e4e64d2bb6c0dd8",
+     "run": "52506587167"
+    }
+   ],
+   "subject": "computer information systems",
+   "names": [
+    "Computer Information Systems - CIS",
+    "A.S. in Computer Information Systems",
+    "Certificate of Achievement, Computer Information Systems",
+    "CIS 110 - Introduction to Computer Information Systems"
+   ]
+  },
+  "21948": {
+   "slug": "college_of_marin",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,cis?tenant=marin.elumenapp.com",
+     "sha256": "6e4e64d2bb6c0dd8",
+     "run": "52506587167"
+    }
+   ],
+   "subject": "computer information systems",
+   "names": [
+    "Computer Information Systems - CIS",
+    "A.S. in Computer Information Systems",
+    "Certificate of Achievement, Computer Information Systems",
+    "CIS 110 - Introduction to Computer Information Systems"
+   ]
+  },
+  "21935": {
+   "slug": "college_of_marin",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,bus?tenant=marin.elumenapp.com",
+     "sha256": "3eee3e2d7cd09477",
+     "run": "52506587167"
+    }
+   ],
+   "subject": "business",
+   "names": [
+    "Business - BUS",
+    "A.S. in Business, General",
+    "AS-T Business Administration 2.0",
+    "Certificate of Achievement in Business, General",
+    "Skills Certificate, Small Business Management",
+    "BUS 101 - Introduction to Business",
+    "BUS 107 - Business Law",
+    "BUS 108 - Introduction to International Business",
+    "BUS 127 - Business Plan for the Entrepreneur",
+    "BUS 134 - Human Relations in Business",
+    "BUS 144 - Business Communication",
+    "BUS 160 - E-Commerce & Online Business",
+    "BUS 161 - Social Media for Business",
+    "BUS 162 - Small Business Management"
+   ],
+   "lines": [
+    "Certificate of Achievement, Law Pathway",
+    "Certificate of Achievement in Applied Accounting, Occupational"
+   ]
+  },
+  "42492": {
+   "slug": "college_of_the_desert",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "sha256": "62a7aebf8b7454c0",
+     "run": "52465509799"
+    }
+   ],
+   "subject": "physical therap",
+   "names": [
+    "Physical Therapist Assistant\t\tAS",
+    "Physical Therapist Assistant, Pre-\tC"
+   ]
+  },
+  "41335": {
+   "slug": "crafton_hills",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+     "sha256": "a8594c6aa686a6c1",
+     "run": "52685684387"
+    },
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "sha256": "672ff2f1a083f518",
+     "run": "52688041637"
+    }
+   ],
+   "subject": "computer",
+   "names": [
+    "Home » 2026-2027 Catalog » Credit Programs » Computer Information Systems (CIS)",
+    "Computer Information Systems (CIS)",
+    "Department: Computer & Information Sciences",
+    "Computer Information Systems: Network Administration - Associate of Science Degree",
+    "Computer Information Systems Certificate of Achievement",
+    "Computer Science (CSCI)",
+    "Computer Use",
+    "Associate in Science in Computer Science for Transfer (AS-T) Degree",
+    "Computer Science - Associate of Science"
+   ]
+  },
+  "08075": {
+   "slug": "mt_san_antonio",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/programsaz/",
+     "sha256": "fe1501795dcd3c60",
+     "run": "52388462599"
+    }
+   ],
+   "subject": "electronics",
+   "names": [
+    "Electronics and Computer Engineering Technology (AS Degree S0906)",
+    "Electronics and Computer Engineering Technology (Certificate T0906)",
+    "Electronics Engineering Technology (AS Degree S0681)",
+    "Electronics Technology - Level 1 (Certificate M0679)",
+    "Electronics Technology - Level 2 (Certificate N0680)"
+   ]
+  },
+  "12544": {
+   "slug": "mt_san_antonio",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/programsaz/",
+     "sha256": "fe1501795dcd3c60",
+     "run": "52388462599"
+    }
+   ],
+   "subject": "computer.*network",
+   "names": [
+    "Computer and Networking Technology (AS Degree S0725)",
+    "Computer and Networking Technology (Certificate T0960)",
+    "Computer Networking Technology Fundamentals (Certificate M0682)",
+    "Computer Networking Technology Industry Certification (M0849)"
+   ]
+  },
+  "36312": {
+   "slug": "napa_valley",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "sha256": "bf271e72073c75e0",
+     "run": "52607990633"
+    }
+   ],
+   "subject": "digital art|graphic design",
+   "names": [
+    "Digital Art\tA.A.\tDigital Art and Design\tYes",
+    "Graphic Design\tA.A.\tDigital Art and Design\tYes"
+   ]
+  },
+  "43139": {
+   "slug": "porterville",
+   "pages": [
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+     "sha256": "9250c82f72c918ea",
+     "run": "52711273803"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=100",
+     "sha256": "9250c82f72c918ea",
+     "run": "52711273803"
+    }
+   ],
+   "subject": "police science",
+   "names": [
+    "Modern Police Science (AS)"
+   ],
+   "lines": [
+    "The Associate of Science in Public Safety may be earned"
+   ]
+  },
+  "04513": {
+   "slug": "riverside_city",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "sha256": "fe885d727863ba73",
+     "run": "52621629279"
+    }
+   ],
+   "subject": "cosmetology",
+   "names": [
+    "Cosmetology Business Administration - Entrepreneurial Concentration - Associate of Science Degree and Certificate of Achievement - AS537/AS537C/CE537",
+    "Cosmetology Business Administration - Management & Supervision Concentration - Associate of Science Degree and Certificate of Achievement - AS535/AS535C/CE535",
+    "Cosmetology Concepts - Associate of Science Degree and Certificate of Achievement - AS960/AS960C/CE960"
+   ]
+  },
+  "22814": {
+   "slug": "riverside_city",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "sha256": "fe885d727863ba73",
+     "run": "52621629279"
+    }
+   ],
+   "subject": "cosmetology",
+   "names": [
+    "Cosmetology Business Administration - Entrepreneurial Concentration - Associate of Science Degree and Certificate of Achievement - AS537/AS537C/CE537",
+    "Cosmetology Business Administration - Management & Supervision Concentration - Associate of Science Degree and Certificate of Achievement - AS535/AS535C/CE535",
+    "Cosmetology Concepts - Associate of Science Degree and Certificate of Achievement - AS960/AS960C/CE960"
+   ]
+  },
+  "39394": {
+   "slug": "skyline",
+   "pages": [
+    {
+     "url": "https://catalog.skylinecollege.edu/current/programs/",
+     "sha256": "c6f017514eedb59c",
+     "run": "52199810040"
+    }
+   ],
+   "subject": "communications? studies",
+   "names": [
+    "COMMUNICATION STUDIES",
+    "Communication Studies for Transfer 2.0\tAA-T\t60 units"
+   ]
+  }
+ },
+ "left": {
+  "39209": {
+   "slug": "sierra",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "sha256": "2400af2609ace0e2",
+     "run": "52503494938"
+    }
+   ],
+   "lines": [
+    "Chemistry for Transfer: AS-T",
+    "University of California Transfer Pathway (UCTP): Chemistry: AS-T",
+    "Chemistry: AS Degree"
+   ]
+  },
+  "18615": {
+   "slug": "skyline",
+   "pages": [
+    {
+     "url": "https://catalog.skylinecollege.edu/current/programs/",
+     "sha256": "c6f017514eedb59c",
+     "run": "52199810040"
+    }
+   ],
+   "lines": [
+    "Interdisciplinary Studies: Social and Natural Sciences\tAA\t60 units"
+   ]
+  },
+  "44453": {
+   "slug": "skyline",
+   "pages": [
+    {
+     "url": "https://catalog.skylinecollege.edu/current/programs/",
+     "sha256": "c6f017514eedb59c",
+     "run": "52199810040"
+    }
+   ],
+   "lines": [
+    "Communication Studies for Transfer 2.0\tAA-T\t60 units",
+    "Anthropology for Transfer\tAA-T\t60 units"
+   ]
+  }
+ }
+}
