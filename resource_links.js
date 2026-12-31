@@ -4,8 +4,9 @@
    the popup with focus on that section").
 
    One file for every header. COBI's own (cobi_front.js) asks for list(); a page whose header already holds the public
-   list (data-cplh-links) gets the first two words added to it by loading this file. Any control with data-cpllk="cpl" or
-   "terms" opens the window. The answer is the Fact Sheet's own section, shown from that page, so its words are kept in
+   list (data-cplh-links) gets the first two words added to it by loading this file, and the whole list where that word is
+   marked data-cplh-links="all" (the Library's pieces, whose markup holds an older copy: library/piece_header.js marks them
+   and loads this file). Any control with data-cpllk="cpl" or "terms" opens the window. The answer is the Fact Sheet's own section, shown from that page, so its words are kept in
    one place; the terms follow it in the same scroll. */
 (function () {
   "use strict";
@@ -141,7 +142,7 @@
   }
   function css() {
     if (document.getElementById("cpllk-css")) return;
-    var s = document.createElement("style"), bg = "var(--surface-opaque, var(--card, var(--surface, Canvas)))", ink = "var(--text-body, var(--ink, CanvasText))", strong = "var(--text-strong, var(--heading, CanvasText))", link = "var(--cobalt, var(--link, LinkText))", edge = "var(--border, var(--line, GrayText))";
+    var s = document.createElement("style"), bg = "var(--surface-opaque, var(--card, var(--surface, Canvas)))", ink = "var(--text-body, var(--ink, CanvasText))", strong = "var(--text-strong, var(--heading, var(--ink, CanvasText)))", link = "var(--cobalt, var(--link, LinkText))", edge = "var(--border, var(--line, GrayText))";
     s.id = "cpllk-css";
     s.textContent = [
       ".cpllk-vh { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",
@@ -150,6 +151,7 @@
       ".cpllk-top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 22px; padding:14px 24px 12px; border-bottom:1px solid " + edge + "; }",
       ".cpllk-top h2 { flex:1 1 auto; margin:0; color:" + strong + "; font-size:1.5rem; line-height:1.2; } .cpllk :is(h2, h3):focus { outline:none; }",
       ":is(.cpllk-top, .cplh-nav) :is(button[data-cpllk], button[data-cpllk-close]), .cpllk-top a { min-height:25px; margin:0; padding:0; border:0; background:none; color:" + link + "; font:inherit; font-weight:600; text-align:left; text-decoration:none; cursor:pointer; }",
+      ".cplh-nav button[data-cpllk] { color:var(--cplh-link, " + link + "); }",   // as the links beside it
       ":is(.cpllk-top, .cplh-nav) button:is(:hover, :focus-visible), .cpllk-top a:is(:hover, :focus-visible) { text-decoration:underline; text-underline-offset:3px; }",
       ".cpllk :is(button, a, .cpllk-body):focus-visible { outline:2px solid " + link + "; outline-offset:2px; } .cpllk .cpllk-body:focus-visible { outline-offset:-2px; }",
       ".cpllk-body { flex:1 1 auto; overflow:auto; overscroll-behavior:contain; padding:0 24px 24px; } .cpllk iframe { display:block; width:100%; height:60vh; border:0; }",
@@ -165,6 +167,9 @@
       var p = document.getElementById(w.getAttribute("aria-controls")), ul = p && p.querySelector("ul");
       if (!ul || ul.querySelector("[data-cpllk]")) return;
       css();
+      if (w.getAttribute("data-cplh-links") === "all") ul.innerHTML = LINKS.map(function (x, i) {
+        return '<li><a href="' + esc(at(x[0])) + '" target="_blank" rel="noopener" aria-describedby="cpllk-d' + i + '">' + esc(x[1]) + '</a><span class="cplh-desc" id="cpllk-d' + i + '">' + esc(x[2]) + "</span></li>";
+      }).join("");
       ul.insertAdjacentHTML("afterbegin", ASK.map(function (x) { return "<li>" + ask(x) + '<span class="cplh-desc">' + esc(x[2]) + "</span></li>"; }).join(""));
     });
   }

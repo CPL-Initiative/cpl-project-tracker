@@ -70,7 +70,7 @@ async function seedPublicLibrarySierra(page, theme) {
   }, null, { timeout: 5000 }).catch(() => {});
   await page.waitForTimeout(150);
 }
-// The public header's one word for its list, Resource Links (the funding page, Sam 2026-10-26; a Library piece says Links): Enter
+// The public header's one word for its list, Resource Links (the funding page, Sam 2026-10-26; named here from the page): Enter
 // opens the list, Tab reaches its first link, Escape shuts it and hands focus back to the word.
 async function resourceLinksChecks(page) {
   const st = () => page.evaluate(() => {
@@ -3893,6 +3893,13 @@ module.exports = {
       await page.waitForSelector(".cpl-band-mast .cplh-back", { timeout: 20000 }); await page.evaluate(() => localStorage.removeItem("cpl_team_pass"));
     },
     keyboard: mastheadChecks },
+  /* A piece's Resource Links and its window come from piece_header.js and resource_links.js, in the piece's own colors: read in dark, opened by keyboard. */
+  "library-ell-iet-what-is-cpl": { file: "library/ell-iet-cpl-starting-points/index.html", title: "ELL IET CPL Starting Points, What is CPL? open, dark (public Library page)", widths: [390, 1280], settle: 1200,
+    seed: async (page) => {
+      await page.waitForSelector(".cpl-band-mast .cplh-nav [data-cpllk]", { state: "attached", timeout: 20000 }); await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+      for (const word of ["[data-cplh-links]", '#cplh-panel [data-cpllk="cpl"]']) { await page.focus(word); await page.keyboard.press("Enter"); await page.waitForTimeout(400); }
+    },
+    keyboard: (page) => cplWindowChecks(page, ["Resource Links", "Resource Links", "Resource Links"]) },
   "library-college-collections-plan": { file: "library/college-collections-plan/index.html", title: "College Collections Plan (public Library page)",
     seed: (page) => page.waitForSelector(".cpl-band-mast", { timeout: 20000 }), keyboard: (page) => mastheadChecks(page, { flat: true }) },
   "library-pathways-partners": { file: "library/cpl-pathways-partners-ppm-cvc-assist/index.html", title: "CPL Pathways partners, a sketch for discussion (public Library page)",

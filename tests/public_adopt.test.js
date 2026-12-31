@@ -134,6 +134,7 @@ function load(query, opts) {
     w.IntersectionObserver.prototype.observe = function (el) { this.el = el; };
     w.IntersectionObserver.prototype.disconnect = function () { this.gone = true; };
   }
+  w.eval(fs.readFileSync("credential_key.js", "utf8"));
   if (opts.matches) ["exhibit_draft.js", "review.js"].forEach((x) => w.eval(fs.readFileSync("library/adopt/" + x, "utf8")));
   w.eval(JS);
   return new Promise((res) => setTimeout(() => res({ w, d: w.document, writes, posts, letGo: () => waiting.splice(0).forEach((go) => go()) }), 60));

@@ -158,6 +158,7 @@ for (const p of HEADERED) {
   const nav = d.querySelector('.cplh nav[aria-label="CPL pages"]');
   const links = nav ? Array.from(nav.querySelectorAll("a")) : [];
   // A page that loads resource_links.js carries What is CPL? in its list, and its word says Resource Links (Sam, 2026-12-31).
+  // A piece's own markup keeps Links: library/piece_header.js gives it the name and the shared list (tests/library_piece_header.test.js).
   const says = /<script src="[^"]*resource_links\.js"/.test(p.html) ? "Resource Links" : "Links";
   check(`(6) ${p.name}: ⭐ the links sit behind one word, ${says}: a button, collapsed, controlling a hidden panel`,
     !!word && word.textContent.trim() === says && word.getAttribute("type") === "button" &&

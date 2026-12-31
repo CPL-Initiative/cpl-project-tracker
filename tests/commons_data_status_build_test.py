@@ -29,6 +29,7 @@ What it guards, each a way the page could mislead:
 Run from the repo root: python3 tests/commons_data_status_build_test.py
 """
 import contextlib
+import glob
 import importlib.util
 import io
 import json
@@ -624,10 +625,13 @@ cc16 = col16["Columbia College"]["collection"]
 rec16 = os.path.join(ROOT, "kb", "program_requirements_college", "columbia", "records")
 filed16 = [json.load(open(os.path.join(rec16, f), encoding="utf-8")).get("model") for f in sorted(os.listdir(rec16)) if f.endswith(".json")]
 models16 = {m: filed16.count(m) for m in set(filed16) if m}
+# The newest committed read of its outcomes, whichever reader brought it: a catalog read of November 4, its outlines since December 31.
+reads16 = [json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "*columbia*", "read_*.json"))]
+new16 = max(reads16, key=lambda r: r["at"])
 check("(16) ⭐ Columbia: the program reader's model, records, run and cost from the receipts; its SLO read's run, system and kind",
       models16 and cc16["program_reader"]["models"] == models16 and cc16["program_reader"]["records"] == len(filed16)
       and cc16["program_reader"]["run"] == "42471133430" and cc16["program_reader"]["cost_usd"] == 5.46
-      and cc16["slo_read"]["run"] == "41979319035" and cc16["slo_read"]["system"] == "elumen" and cc16["slo_read"]["source_kind"] == "catalog", cc16)
+      and [cc16["slo_read"][k] for k in ("run", "at", "system", "source_kind")] == [str(new16["run"]), new16["at"], new16["system"], new16["source_kind"]], cc16)
 check("(16) Columbia holds no mapper entry and no committed map; Mt. SAC's two maps both name a program in its records",
       cc16["ppm_member"] is None and cc16["maps"]["held"] == 0
       and col16["Mt. San Antonio College"]["collection"]["maps"]["held"] == 2 and col16["Mt. San Antonio College"]["collection"]["maps"]["on_records"] == 2)

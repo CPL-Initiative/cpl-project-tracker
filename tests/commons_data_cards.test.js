@@ -37,6 +37,11 @@ const NOTHING = { id: 99901, name: "Nowhere College", district: "Nowhere CCD", k
 const COL_RECORDS = "kb/program_requirements_college/columbia/records/";
 const FILED = fs.readdirSync(COL_RECORDS).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(COL_RECORDS + f, "utf8")));
 const WITH_PLOS = FILED.filter((r) => (((r.record || {}).program || {}).outcomes || []).some((o) => String(o || "").trim()));
+// The newest committed read of its outcomes, so a later read moves the test with the card (a catalog read of November 4, outlines since December 31).
+const OUT_READ = fs.readdirSync("kb/course_outcomes").filter((n) => /columbia/.test(n) && !/^trial_/.test(n)).flatMap((n) => fs.readdirSync("kb/course_outcomes/" + n).filter((f) => /^read_.*\.json$/.test(f))
+  .map((f) => { const d = JSON.parse(fs.readFileSync("kb/course_outcomes/" + n + "/" + f, "utf8")); return { run: String(d.run), at: d.at, system: d.system, kind: d.source_kind }; })).sort((a, b) => (a.at < b.at ? 1 : -1))[0];
+const OUT_WORDS = { elumen: "eLumen", elumen_public_view: "eLumen's public view" }[OUT_READ.system] + ": " + (OUT_READ.kind === "catalog" ? "the course pages of its public catalog" : "its course outline of record (COR) reports");
+const OUT_DAY = new Date(OUT_READ.at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" });
 // Who read them, in the card's words: each model a record names, and one name for all the records that a rule read with no model.
 const READ_BY = Array.from(new Set(FILED.map((r) => (/^none\b/.test(r.model || "") ? "rule (no model)" : r.model)).filter(Boolean))).sort();
 // The status file is main's to build. Where it is behind these files, a failure says so and names the command.
@@ -120,9 +125,9 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
     && /GitHub Actions run 42471133430/.test(val(pr, "Workflow"))
     && /Nov 8, 2026/.test(val(pr, "Last run")) && val(pr, "Cost") === "$5.46", BEHIND + txt(pr));
   const sl = lane(x, "slos");
-  check("how, held ⭐: course SLOs name the course outcomes reader, eLumen's catalog course pages, its run, and no model cost",
-    /^Course outcomes reader, reading eLumen: the course pages of its public catalog$/.test(val(sl, "Run by"))
-    && /Course outcomes read; GitHub Actions run 41979319035/.test(val(sl, "Workflow")) && /Nov 4, 2026|Nov 5, 2026/.test(val(sl, "Last run"))
+  check("how, held ⭐: course SLOs name the course outcomes reader, the newest read's source in words, its run and day, and no model cost",
+    val(sl, "Run by") === "Course outcomes reader, reading " + OUT_WORDS && !/_/.test(val(sl, "Run by"))
+    && val(sl, "Workflow").indexOf("Course outcomes read; GitHub Actions run " + OUT_READ.run) >= 0 && val(sl, "Last run").indexOf(OUT_DAY) >= 0
     && val(sl, "Cost") === "No model cost" && !!sl.querySelector('button[data-pane="slos"]'), txt(sl));
   const pl = lane(x, "plos");
   check("how, held: PLOs read with each record by the same run, the cost part of that read, the figure counts the records with PLOs and opens them",
@@ -145,8 +150,8 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
   const ds = card(x, "sources");
   check("sources, not known ⭐: the SIS reads Not known and Not read yet; never a vendor", val(ds, "Student information system (SIS)") === "Not known. Not read yet."
     && !/Banner|Colleague|PeopleSoft/.test(txt(ds)), val(ds, "Student information system (SIS)"));
-  check("sources, held ⭐: the curriculum system is eLumen, read directly through its catalog's course pages",
-    val(ds, "Curriculum system (course outlines)") === "eLumen. Read directly: the course pages of its public catalog.", val(ds, "Curriculum system (course outlines)"));
+  check("sources, held ⭐: the curriculum system is eLumen, read directly where its newest read says",
+    val(ds, "Curriculum system (course outlines)") === "eLumen. Read directly: " + OUT_WORDS.split(": ")[1] + ".", val(ds, "Curriculum system (course outlines)"));
   check("sources, held: the catalog platform is eLumen, read directly by the capture", /^eLumen\. Read directly: its public catalog pages\.$/.test(val(ds, "Catalog platform")));
   check("sources, none found: the program maps read None found when looked for", /^None found when looked for\. Nothing to read\.$/.test(val(ds, "Program maps")), val(ds, "Program maps"));
   check("sources: COCI is read through an export, with the programs active in COCI the database count holds from it",

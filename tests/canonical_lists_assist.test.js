@@ -23,7 +23,7 @@
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 
-const LISTS = fs.readFileSync("commons_canonical_lists.js", "utf8");
+const LISTS = fs.readFileSync("credential_key.js", "utf8") + "\n" + fs.readFileSync("commons_canonical_lists.js", "utf8");
 const SAVE = fs.readFileSync("commons_save.js", "utf8");
 const ASSIST = fs.readFileSync("commons_assist.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");

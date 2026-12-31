@@ -183,6 +183,7 @@
     /* The job table first: the lists page reads an address's job from it (commons_jobs.js). Then Refresh, whose button is left out when
        its file does not load. */
     return need("commons_jobs.js", "CPL_COMMONS_JOBS").then(function () { return need("commons_refresh.js", "CPL_COMMONS_REFRESH"); })
+      .then(function () { return need("credential_key.js", "CPL_CREDENTIAL_KEY"); })
       .then(function () { return need("commons_canonical_lists.js", "CPL_CANONICAL_LISTS"); }).then(go);
   }
   /* A rebuild published newer files: the open bar draws from them now, a closed one at its next opening. A course's panel may hold a note

@@ -24,6 +24,7 @@
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
+const credentialKey = require("../credential_key.js").key;
 
 const LIVE = "kb/status/commons_data.json", COURSES = "kb/reference/coci_program_course_file.csv.gz", IDENTITY = "kb/college_identity",
   LISTS = "kb/status/subject_courses", MEMBERS = "unified_courses_members.js", ADOPT = "library/adopt/adopt_data.json", MORE = "library/adopt/adopt_more.json",
@@ -175,7 +176,7 @@ function load(root, files) {
   const credentialsNoSkills = () => {
     const C = (json(CATALOG) || {}).credentials || [], panel = (json(SKILLS) || {}).skills || {}, seen = {};
     C.forEach((r) => {
-      const x = panel[((r.issuer || "") + "|" + (r.name || "")).toLowerCase()] || {}, s = (seen[r.id] = seen[r.id] || { has: false, titles: [] });
+      const x = panel[credentialKey(r.issuer, r.name)] || {}, s = (seen[r.id] = seen[r.id] || { has: false, titles: [] });
       s.has = s.has || filled(r.skills) || ((x.t === "A" || x.t === "B") && filled(x.s));
       s.titles = s.titles.concat([r.name], ((r.map || {}).titles || []).filter((t) => typeof t === "string"));
     });

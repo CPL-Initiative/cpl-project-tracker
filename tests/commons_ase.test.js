@@ -26,7 +26,7 @@ const SESSION = fs.readFileSync("cpl_session.js", "utf8");
 const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");
 const LINKS = fs.readFileSync("map_links.js", "utf8");
-const LISTS = fs.readFileSync("commons_canonical_lists.js", "utf8");
+const LISTS = fs.readFileSync("credential_key.js", "utf8") + "\n" + fs.readFileSync("commons_canonical_lists.js", "utf8");
 const SRC = fs.readFileSync("commons_ase.js", "utf8");
 
 const ASE = "National Institute for Automotive Service Excellence (ASE)";

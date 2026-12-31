@@ -108,7 +108,7 @@
   }
   function bySlug(M, slug) { return slug ? M.colleges.filter(function (c) { return slugOf(c) === slug; })[0] || M.colleges.filter(function (c) { return c.slug === slug; })[0] || null : null; }
   function byId(M, id) { return id == null ? null : M.colleges.filter(function (c) { return String(c.id) === String(id); })[0] || null; }
-  var PLATFORMS = { courseleaf: "CourseLeaf", acalog: "Acalog", curriqunet: "CurriQunet", elumen: "eLumen", coursedog: "Coursedog",
+  var PLATFORMS = { courseleaf: "CourseLeaf", acalog: "Acalog", curriqunet: "CurriQunet", elumen: "eLumen", elumen_public_view: "eLumen's public view", coursedog: "Coursedog",
     smartcatalog: "SmartCatalog", custom_html: "The college's own web pages", pdf: "PDF" };
   function words(v) { return String(v == null ? "" : v).replace(/_/g, " "); }
   function platformWord(v) { return v ? (PLATFORMS[v] || words(v)) : ""; }

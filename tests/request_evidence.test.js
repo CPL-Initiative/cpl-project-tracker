@@ -264,7 +264,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   async function form(ask) {
     const asked = [], w = new JSDOM(read("library/adopt/index.html"), { url: BASE + address(ask), runScripts: "outside-only", pretendToBeVisual: true }).window;
     serve(w, { files }, asked);
-    w.eval(FROM + JS); w.eval(read("library/adopt/adopt.js"));
+    w.eval(FROM + JS); w.eval(read("credential_key.js")); w.eval(read("library/adopt/adopt.js"));
     for (let i = 0; i < 80 && !w.document.querySelector("#pn-see .ev-mini"); i++) await new Promise((r) => setTimeout(r, 25));
     return { w, d: w.document, asked, see: w.document.getElementById("pn-see") };
   }

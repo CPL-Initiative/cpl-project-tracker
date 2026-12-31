@@ -976,13 +976,7 @@
   // (lower case, & read as and, ® ™ © dropped, every other run of characters outside a-z 0-9 + # read as one space).
   // The file is read once, when the first panel opens, so the list never waits on it.
   var SK = null, SK_SHOW = 8;
-  function skillsKey(c) {
-    var n = function (x) {
-      return String(x || "").toLowerCase().replace(/&/g, "and").replace(/[\u00ae\u2122\u00a9]/g, "")
-        .replace(/[^a-z0-9+#]+/g, " ").trim().replace(/\s+/g, " ");
-    };
-    return n(c.i) + "|" + n(c.t);
-  }
+  function skillsKey(c) { return window.CPL_CREDENTIAL_KEY.key(c.i, c.t); }
   function loadSkills(ci, at) {
     if (state.skillsLoading || SK || state.skillsFailed) return;
     state.skillsLoading = true;

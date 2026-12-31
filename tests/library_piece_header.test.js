@@ -4,7 +4,8 @@
 // (Sam, 2026-12-12: "all team library materials should have a back to team library button"). library/piece_header.js, loaded on a
 // piece by sierra/sidebar.js.
 //
-// Guards: every piece that carries the public header shows the words, linked where the logo was, and no picture; the
+// Guards: every piece that carries the public header shows the words, linked where the logo was, and no picture; its list is
+// Resource Links, filled by resource_links.js with What is CPL? and Common terms first, as COBI's own header has it; the
 // piece's own header joins the masthead only where it touches it edge to edge; the team sees Back to Team Library, a word
 // (no glyph) to the Library tab's address; the public copy shows none and keeps its public header; the header row takes the
 // page's content gutter, so its words sit on the content's outer edge; a page with no gutter of its own is left as it was;
@@ -20,7 +21,7 @@ const SRC = fs.readFileSync("library/piece_header.js", "utf8");
 const BAR = fs.readFileSync("sierra/sidebar.js", "utf8");
 const PIECE = fs.readFileSync("library/the-new-exhibit-module-training-guide-mxhsklz6/index.html", "utf8")
   .replace(/<script\b[\s\S]*?<\/script>/gi, "");
-const URL_ = "https://cpl-initiative.github.io/cpl-project-tracker/library/the-new-exhibit-module-training-guide-mxhsklz6/";
+const SITE = "https://cpl-initiative.github.io/cpl-project-tracker/", URL_ = SITE + "library/the-new-exhibit-module-training-guide-mxhsklz6/";
 
 // A page parsed here may still read "loading"; the script then waits for DOMContentLoaded, as in a browser.
 const settle = () => new Promise((r) => setTimeout(r, 0)).then(() => new Promise((r) => setTimeout(r, 0)));
@@ -33,7 +34,8 @@ async function open(html, team, place) {
     box("header.cplh", place.header); box(".hero, main > header.top", place.head);
   }
   if (team) w.localStorage.setItem("cpl_team_pass", "phrase");
-  Object.defineProperty(w.document, "currentScript", { value: { src: "https://cpl-initiative.github.io/cpl-project-tracker/library/piece_header.js" } });
+  w.running = SITE + "library/piece_header.js";
+  Object.defineProperty(w.document, "currentScript", { get: () => ({ src: w.running }) });
   w.eval(SRC);
   await settle();
   return w;
@@ -84,7 +86,7 @@ async function open(html, team, place) {
   check("⭐ then it takes the blue, and the shade where its words cross the light", hero.classList.contains("cpl-band") && hero.classList.contains("cpl-band-words"), hero.className);
   const was = new JSDOM(PIECE).window.document, words = (doc, sel) => doc.querySelector(sel).textContent.replace(/\s+/g, " ").trim();
   check("no word of the piece changed", words(d, "main") && d.querySelector("main").textContent === was.querySelector("main").textContent);
-  check("⭐ and its public header gained the words that stand for the logo, and no other", words(d, "header.cplh") === "Credit for Prior Learning Initiative " + words(was, "header.cplh"), words(d, "header.cplh").slice(0, 80));
+  check("⭐ and its public header gained the words that stand for the logo and its list's full name, and no other", words(d, "header.cplh") === "Credit for Prior Learning Initiative " + words(was, "header.cplh").replace("Links ", "Resource Links "), words(d, "header.cplh").slice(0, 80));
   const css = d.querySelector("style[data-piece-header]").textContent, screen = css.slice(css.indexOf("@media screen"));
   check("the words on it are white, the short line gold, on screen only", /\.cpl-band\[data-piece-band\] :is\(h1,p,label,\.eyebrow,\.note\)\{color:var\(--on-band\)\}/.test(screen) && /:is\(\.title-accent,\.rule\)\{background:var\(--band-gold\)\}/.test(screen) &&
     !/cpl-band/.test(css.slice(0, css.indexOf("@media screen"))));
@@ -127,19 +129,44 @@ async function open(html, team, place) {
 // COBI's blue masthead (Sam, 2026-12-31), on every page under library/ that carries the public header. It is red when a logo comes back, when the words or their
 // link are lost, when a piece stops loading the script that draws it, or when a new piece joins without it.
 const NAME = "Credit for Prior Learning Initiative", CO = "https://www.cccco.edu/about-us/chancellors-office/divisions/educational-services-and-support/credit-for-prior-learning/";
+const LIST = fs.readFileSync("resource_links.js", "utf8"), ROLES = [["--surface-opaque", "--card", "--surface"], ["--text-body", "--ink"], ["--text-strong", "--heading", "--ink"], ["--cobalt", "--link"], ["--border", "--line"]];
 const TOUCHING = { header: [0, 60], head: [60, 500, 0, 1280] }, load = (w) => { const l = w.document.querySelector('link[rel="stylesheet"][href$="public_band.css"]'); if (l) l.dispatchEvent(new w.Event("load")); };
 {
   const pieces = fs.readdirSync("library").filter((d) => fs.existsSync("library/" + d + "/index.html")).map((d) => [d, fs.readFileSync("library/" + d + "/index.html", "utf8")]).filter(([, h]) => /<header class="cplh[ "]/.test(h));
   check("the pieces that carry the public header are found", pieces.length >= 10, pieces.length);
   for (const [slug, html] of pieces) {
-    const w = await open(html.replace(/<script\b[\s\S]*?<\/script>/gi, ""), false, TOUCHING), d = w.document, before = d.querySelectorAll("header.cplh .cplh-logo, header.cplh .cplh-name");
+    // A page that loads resource_links.js from its own markup keeps that line here, as the reader's browser finds it.
+    const w = await open(html.replace(/<script\b(?![^>]*resource_links\.js)[\s\S]*?<\/script>/gi, ""), false, TOUCHING), d = w.document, before = d.querySelectorAll("header.cplh .cplh-logo, header.cplh .cplh-name");
     const waits = d.querySelector("header.cplh").classList.contains("cpl-band-mast") || !!d.querySelector("header.cplh .cplh-logo"); load(w);
     const header = d.querySelector("header.cplh"), name = header.querySelector(".cplh-in > a");
     check(`⭐ ${slug}: COBI's blue masthead, with the words where the logo was`, header.classList.contains("cpl-band-mast") && !header.querySelector("img,svg,picture,.cplh-logo") && name && name.className === "cplh-name" && name.textContent === NAME && before.length === 1 && name === before[0],
       header.outerHTML.slice(0, 200));
     check(`⭐ ${slug}: the words open the Chancellor's Office CPL page, as the logo did`, name && name.href === CO && name.target === "_blank" && name.rel === "noopener", name && name.outerHTML.slice(0, 240));
     check(`${slug}: loads sierra/sidebar.js, which brings the masthead, and waits for its stylesheet`, waits && /<script src="\.\.\/\.\.\/sierra\/sidebar\.js" defer><\/script>/.test(html));
+    // Resource Links, one name and one list (Sam, 2026-12-31: "maybe the best place for it would be under 'Resource Links' like we have on the public funding
+    // page. ... don't you think we should include that on all cobi headers?"). The script it asks for is run from the address it was given, so a wrong one shows.
+    const word = d.querySelector("[data-cplh-links]"), files = d.querySelectorAll('script[src*="resource_links"]'), own = /<script [^>]*resource_links\.js/.test(html), shelf = d.getElementById(word.getAttribute("aria-controls"));
+    w.running = files[0] && new URL(files[0].getAttribute("src"), SITE + "library/" + slug + "/").href;
+    check(`⭐ ${slug}: its list is Resource Links, and resource_links.js is asked for once`, word.textContent.trim() === "Resource Links" && files.length === 1 && w.running === SITE + "resource_links.js", [word.textContent.trim(), files.length, w.running]);
+    w.eval(LIST); await settle();
+    const items = [...shelf.querySelectorAll("li")], said = items.map((li) => li.firstElementChild.textContent.trim() + ": " + li.lastElementChild.textContent.trim()), L = w.CPL_LINKS.LINKS;
+    check(`⭐ ${slug}: What is CPL? and Common terms come first in it, once`, items.filter((li) => li.querySelector("[data-cpllk]")).map((li) => items.indexOf(li) + li.firstElementChild.textContent).join() === "0What is CPL?,1Common terms", said.slice(0, 3));
+    if (!own) check(`⭐ ${slug}: then the one list every header shares, each link with the line that says what it is`, said.slice(2).join() === L.map((x) => x[1] + ": " + x[2]).join() && items.slice(2).every((li, i) => { const a = li.firstElementChild, on = d.getElementById(a.getAttribute("aria-describedby"));
+      return a.getAttribute("href") === (/^https:/.test(L[i][0]) ? "" : SITE) + L[i][0] && a.target === "_blank" && on === li.lastElementChild && on.className === "cplh-desc"; }), said);
+    else check(`${slug}: then the page's own links, since its markup loads the file`, said.length >= 9 && said.slice(2).join() === [...new JSDOM(html).window.document.querySelectorAll(".cplh-nav li")].map((li) => li.firstElementChild.textContent.trim() + ": " + li.lastElementChild.textContent.trim()).join(), said);
+    // The window takes the page's own colors, in light and in dark; a page with no name for one would leave it to the browser.
+    const lacks = ["light", "dark"].flatMap((t) => { d.documentElement.setAttribute("data-theme", t); const c = w.getComputedStyle(d.documentElement); return ROLES.filter((r) => !r.some((k) => c.getPropertyValue(k).trim())).map((r) => t + " " + r[0]); });
+    check(`${slug}: it holds a name for each color of the window that What is CPL? opens`, !lacks.length, lacks);
+    items[0].firstElementChild.click(); const win = d.querySelector("dialog.cpllk");
+    check(`⭐ ${slug}: What is CPL? opens the window on the Fact Sheet's own section`, win && win.hasAttribute("open") && win.querySelector("iframe").src === SITE + "fact-sheet/#what-is-cpl", win && win.querySelector("iframe").src);
   }
+}
+{
+  // Until that file is in, and where it cannot load, the page's own links stand under the new name.
+  const w = await open(PIECE, false); load(w); const was = new JSDOM(PIECE).window.document, list = (doc) => doc.querySelector(".cplh-nav").innerHTML;
+  check("⭐ the page's own links stand until the shared list is in", w.document.querySelector("[data-cplh-links]").textContent === "Resource Links" && list(w.document) === list(was) && was.querySelectorAll(".cplh-nav a").length === 8);
+  const plain = await open(PIECE.replace(/<nav class="cplh-links"[\s\S]*?<\/nav>/, ""), false); load(plain);
+  check("a header with no list asks for none", plain.document.querySelector("header.cplh").classList.contains("cpl-band-mast") && !plain.document.querySelector('script[src*="resource_links"]'));
 }
 {
   const at = async (head, html, header) => { const w = await open(html || PIECE, false, { header: header || [0, 60], head }); load(w); const h = w.document.querySelector(".hero"); return [h.classList.contains("cpl-band"), h.classList.contains("cpl-band-below")].join(); };

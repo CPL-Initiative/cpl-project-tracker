@@ -46,7 +46,7 @@ docs/reference/dependency_map.md'
 # (from the college record files) and model_spend_daily.json (from run costs and handoffs), which no test compares with
 # the census.
 BUILT_SETS='library/my-cpl-story/ scripts/innovation_showcase/stories.json
-kb/status/commons.json kb/it_ai_credential_catalog.json kb/_build_commons_status.py library/adopt/credential_skills.json
+kb/status/commons.json kb/it_ai_credential_catalog.json kb/_build_commons_status.py kb/credential_key.py library/adopt/credential_skills.json
 kb/status/harvest_gap_census.json kb/status/harvest_gap_census.md kb/status/program-requirements.json kb/status/commons_history.json kb/status/collected_first_listed.json kb/status/commons_data.json'
 # Builders of a page whose figures come from the held data and whose words come from files people edit (one per line; each
 # takes --check). #5619 changed one line of the innovation showcase, the daily build then moved its figures, and the pin
