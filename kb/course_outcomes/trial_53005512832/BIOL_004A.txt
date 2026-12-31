@@ -1,0 +1,178 @@
+Evergreen Valley College Course Outline of Record	
+Board Approval Date	
+Revision Date	9/10/2026
+Effective Term:	Fall, 2027
+Course Discipline and Number: BIOL 004A
+Course Title: Cell and Molecular Biology
+Units: 5.00
+Lecture Units: 3.00
+Lab Units: 2.00
+Catalog Description:
+
+This is the first course in a two term majors-sequence for students preparing for careers in the sciences, science education, biochemistry, or medicine. This lecture and laboratory course emphasizes the nature of science and the scientific method, and fundamental principles and theories in biology at the molecular and cellular level. Topics will include biological chemistry, cell structure and function, bioenergetics, cell reproduction, Mendelian inheritance, molecular genetics, biotechnology, evolution of the genome, and some biochemical laboratory techniques for proteins and DNA. Field trips may be required.
+Instruction Methodology: Lecture/Laboratory
+Lecture Hours: 3.00
+Lab Hours: 6.00
+Total Contact Hours: 162.000
+Homework Hours: 6.00
+Total Outside of Class Hours: 108.00
+Total Student Learning Hours: 270.00
+Grading: Letter Grade Only
+Course None:
+Course Prerequisite:
+CHEM 001A or equivalent and Placement as determined by the college’s multiple measures assessment process or completion of a course taught at the level of intermediate algebra
+Course Corequisite:
+Repeatability: 00
+Transfer Status: Transfer to UC, CSU
+Learning Outcomes:
+Assess, evaluate, and debate fundamental principles and concepts, and new findings and ideas in biology by using scientific literature.
+Describe, illustrate, and compare prokaryotic and eukaryotic cell form and function, biological molecules, metabolism, communication, and modes of cell reproduction.
+Explain and compare Mendelian, chromosomal, and elementary molecular genetics, and cell and molecular processes in evolution.
+Use the scientific method to formulate and test hypotheses and related predictions, design experimental tests, and evaluate data.
+Use current, industry-level scientific instruments and/or discipline-specific computer hardware and software to measure experimental outcomes, collect and organize biological data, and present results through scientific writing or presentations.
+Objectives:
+Identify and describe biological molecules and cell structures and explain their functions.
+Compare and contrast cellular processes and interactions between prokaryotes and eukaryotes (including metabolism, reproduction, communication).
+Apply the principles of classical and molecular genetics to solve problems in genetics or biotechnology.
+Relate evolutionary processes to the origin and evolution of cells.
+Explain how DNA replicates and transmits genetic information within organisms.
+Apply the processes of scientific inquiry and experimental design to the study of biological concepts.
+Acquire, read, evaluate, apply and cite scientific literature.
+Construct written scientific arguments based on biological data and primary literature.
+Course Lecture Content
+
+ Central Themes of Biology
+Attributes of living organisms within an evolutionary framework
+Scientific methods in the study of biology
+Scientific inquiry and literature 
+Basic Concepts of Chemistry
+Organic Chemistry
+Biochemistry
+Carbohydrates
+Lipids
+Proteins
+Nucleic acids
+Cells
+Origin and evolution of cellular life
+Cell structure--prokaryotes and eukaryotes
+Why cells are so small
+Function of eukaryotic organelles
+Cell/plasma membrane
+Structure and function according to the fluid mosaic model
+Cellular transport
+Energy and Enzymes
+Free energy
+Exergonic/endergonic reactions
+ADP phosphorylation, ATP dephosphorylation
+Enzyme structure and function
+Cellular Respiration 
+Aerobic cellular respiration 
+Fermentation 
+Photosynthesis
+Leaf and chloroplast anatomy
+Light dependent reactions
+Light independent reaction
+Alternate pathways/photorespiration
+Cell Communication 
+Signaling/receptor molecules
+Transduction to target molecules
+Cell signaling and regulation of transcription or cytoplasmic activities
+Apoptosis
+Somatic Cell Division 
+Cell cycle and the mitotic process
+Cancer
+Cloning
+Stem cells
+Meiosis and Sexual Life Cycles
+The meiotic process
+Roles of mitosis and meiosis in life cycles
+Genetic variation, independent assortment, crossover
+Mendelian Inheritance
+Mendel's rules of inheritance
+Genetic mechanisms discovered after Mendel
+Chromosomal Inheritance
+Chromosomal basis of sex
+Sex linkage
+Linkage
+Nondisjunction, aneuploidy, and polyploidy
+Chromosomal alterations
+DNA Structure and Replication 
+Watson-Crick's possible models of DNA replication 
+Semiconservative replication 
+DNA replication including the roles of enzymes
+Transcription and Translation 
+Flow of genetic information/Crick's Central Dogma
+Transcription and post transcriptional modification 
+Translation 
+Mutations
+Gene Expression 
+Prokaryotic gene expression (operons)
+Mechanisms of eukaryotic regulation 
+Biotechnology
+DNA sequencing
+Cloning, gene libraries
+Amplification (PCR)
+Analysis of gene expression and gene function
+Genomes and Their Evolution 
+Molecular evolution 
+Genome sequencing
+Noncoding DNA
+Transposable elements
+Repetitive sequences of DNA
+Hox genes
+Course Lab Content
+
+Scientific method
+Laboratory instrument and measurement techniques
+pH and buffers 
+Biological molecules
+Introduction to microscopes
+Cytochemical staining of eukaryotic cells
+Prokaryotic cells and Gram staining
+Membrane transport: diffusion and osmosis
+Enzymes
+Fermentation and aerobic cellular respiration
+Photosynthesis
+Cell reproduction: mitosis & meiosis
+Genetics: breeding experiment
+Inheritance: Punnett squares and pedigree analysis
+DNA replication, transcription, and translation
+Genomics and proteomics
+Electrophoresis, DNA fingerprinting, and genetic mapping
+Recombinant DNA and bacterial transformation
+DNA analysis (PCR) 
+Methods of Evaluation
+
+Class Participation
+Essays
+Exams/Tests
+Final Exam/Project
+Lab Activities
+Lab Reports
+Presentations
+Quizzes
+Research Paper/Project
+
+
+Critical thinking example(s):
+A metabolic poison inhibits proton (H⁺) pumping across membranes in both mitochondria and chloroplasts. Predict how this would affect the pH of the mitochondrial intermembrane space and the thylakoid lumen in chloroplasts. Explain your reasoning.
+
+
+Textbooks
+Freeman, Quillen, Allison, et al. 2024. Biological Science, 8th Ed. Pearson Education
+Urry, Hull, Minorsky & Orr. 2025. Campbell Biology, 13th Ed. Pearson Education
+Raven, Johnson, Mason, & Losos. 2025. Biology, 13th Ed. McGraw Hill
+Clark, Douglas, & Choi. 2026. Biology 2e. OpenStax
+Morgan & Carter. Investigating Biology Laboratory Manual, 10th Ed, Pearson
+Ernst, Chen, Foltz, & Greuel. BIO Majors 4A+4B Lab Manual, LibreText
+Assignments
+
+
+Text and laboratory manual readings, homework questions and problem sets, lab reports, and project or paper
+
+
+
+
+Critical thinking example(s):
+Plot the absorbance spectrum of the chlorophyll extract you prepared in lab as an x-y graph (wavelength on the x-axis, absorbance on the y-axis). Then, compare your graph to a typical action spectrum for photosynthesis in plants. Explain why the two spectra differ, including at least two biological reasons. Identify the independent and dependent variables in your graph.
+Generated on: 12/31/2026 9:11:23 AM

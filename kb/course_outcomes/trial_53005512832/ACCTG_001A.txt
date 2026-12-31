@@ -1,0 +1,130 @@
+Evergreen Valley College Course Outline of Record	
+Board Approval Date	
+Revision Date	2/23/2023
+Effective Term:	Fall, 2023
+Course Discipline and Number: ACCTG 001A
+Course Title: Principles of Financial Accounting
+Units: 4.00
+Lecture Units: 4.00
+Lab Units: 0.00
+Catalog Description:
+
+This introductory course is designed for transfer students in business, information systems, and/or accounting. Topics include the accounting cycle, preparation and analysis of financial statements, internal control, depreciation, inventories, receivables, liabilities, stockholders' equity, ethical issues, and accounting as a decision-making tool.
+Instruction Methodology: Lecture and/or Discussion
+Lecture Hours: 4.00
+Lab Hours: 0.00
+Total Contact Hours: 72.000
+Homework Hours: 8.00
+Total Outside of Class Hours:
+Total Student Learning Hours:
+Grading: Letter Grade Only
+Course None:
+Course Prerequisite:
+ACCTG 101 or Eligible for transfer level mathematics
+Course Corequisite:
+Repeatability: 00
+Transfer Status: Transfer to UC, CSU
+Learning Outcomes:
+Record financial transactions using Generally Accepted Accounting Principles, assumptions, and constraints of underlying financial accounting theory through the accounting cycle.
+Evaluate the internal control procedures and the ethical implications inherent in the principles used to manage and control a corporation's assets and enhance the reliability of accounting records.
+Prepare financial statements and statement analysis using current financial reporting and disclosure rules.
+Differentiate among current assets, fixed assets, current liabilities, long-term liabilities and stockholders’ equity.
+Measure cash flows of an entity using the Statement of Cash Flows.
+Demonstrate the effect of the timing differences between revenue and capital expenditures.
+Identify the purpose and uses of the accounting cycle and the accounting information it produces including the journal and the ledger
+Objectives:
+Course Lecture Content
+
+
+       Generally Accepted Accounting Principles (GAAP) and International Financial Reporting Standards (IFRS)
+       Nature
+       Purpose
+       Conceptual framework for financial accounting and reporting
+       Qualitative characteristics of accounting information
+       Assumptions underlying accounting
+       Basic principles of financial accounting
+       Constraints and limitations on accounting information
+       Accounting and business terminology
+       Accounting system design
+       Satisfying the needs of specific businesses
+       Purpose of a journal and a ledger
+       Transaction analysis
+       Inputting transactions into the accounting system and processing this input
+       Preparation of the four basic financial statements
+       Cash basis versus accrual basis accounting
+       Impact on the financial statements
+       Matching principle
+       Principles of internal controls
+       Manage and control the firm’s resources
+       Minimize risk
+       Basic financial statements
+       Content, form, and purpose (including footnotes)
+       Annual report
+       Satisfy the information needs of investors, creditors, and other users
+       Current asset issues
+       Measuring and reporting receivables and bad debts
+       Measuring and reporting inventory and cost of goods sold
+   Valuation and reporting
+       Current liabilities
+       Estimated liabilities
+       Other contingencies
+   Issues relating to long-term asset
+       Acquisition
+       Use
+       Depreciation
+       Disposal
+   Capital versus revenue expenditures
+   Issues relating to long-term liabilities
+       Valuation of debt
+       Issuance
+       Retirement
+   Issues relating to stockholders’ equity
+       Issuance
+       Repurchase of capital stock
+       Dividends
+   Statement of Cash Flows
+       Operating, investing and financing activities reported
+       Use in evaluating solvency and liquidity of a firm
+   Selection and application of appropriate financial analysis tools
+       Interpreting company activity
+       Interpreting profitability
+       Interpreting liquidity
+   Ethical implications
+       Inherent in financial reporting
+       Apply strategies for addressing them
+
+
+
+Course Lab Content
+
+Methods of Evaluation
+
+Essays
+Exams
+Final Exam/Project
+Homework
+Quizzes
+Skills Demonstration
+Other: Problem solving exercises
+Other: Projects (including oral reports)
+
+
+Critical thinking example(s):
+Analyze financial statements and determine net income effects of various accounting methods.
+
+
+Textbooks
+Weygandt, Kimmel & Kieso. 2022. Financial Accounting, 12th edition. Wiley
+Phillips, Clor-Proell, Libby, Libby. 2022. Fundamentals of Financial Accounting. McGraw Hill
+Thomas and Tietz. 2022. Financial Accounting, 13th edition. Pearson
+Working papers, study guides, business cases, references, videos, or software to accompany financial textbook
+Excel or other spreadsheet software.
+The Wall Street Journal, Barrons, Business Week, or Forbes.
+Corporation Annual Reports, 10-K’s, and Proxy Notices
+Assignments
+1. Text and other homework questions, exercises and problems as assigned.2. Analyze a company's current annual report and perform independent research. Prepare a written report and give an oral presentation on the past, current, and future profitability of the company's financial position and compare it with its competitors.3. Using Excel, prepare the Balance Sheet, Income Statement and the Statement of Retained Earnings from the general ledger of the corporation.
+
+
+Critical thinking example(s):
+Analyze financial statements, evaluate ethical issues of an accounting situation, and determine the net income effects of various accounting methods.
+Generated on: 12/31/2026 9:11:16 AM

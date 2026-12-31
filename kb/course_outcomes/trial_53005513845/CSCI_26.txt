@@ -1,0 +1,154 @@
+Course Outline Report
+CSCI 26 - Discrete Mathematics for Computer Science
+Subject CSCI
+Discipline(s):
+Computer Science
+Formerly:
+Cross Listed Courses:
+Term Effective: 2026 Fall Semester
+Course Control Number (CB00): CCC000435948
+CB03: Top Code: 0706.00 - Computer Science (Transfer)
+CB09: Sam Code: E - Non-Occupational
+CC Approval: 10/06/2025
+Board of Trustees: 12/16/2025
+Units/Hours
+Total Units: 4.00
+Lecture Units: 3.50
+Lab Units: 0.50
+Activity Units: 0.00
+Number of Weeks 18
+Lecture Hours Per Week: 3.50
+Lab Hours Per Week: 2.00
+Activity Hours: 0.00
+Total In Class Contact Hours: 99.00
+Total Out of Class Contact Hours: 126.00
+Total Student Learning Hours: 225.00
+Number of Repeats for Credit 0
+Grading Method Letter Grade
+Open Entry/Open Exit No
+Requisites
+Prerequisite: CSCI 40 and MATH 4
+Corequisite: None
+Advisory: None
+Anti Requisite: None
+Course Description
+Elements of discrete mathematics which have applications to computer science. Topics include sets, propositional and predicate logic, relations and functions, mathematical induction, graphs, and trees. (A, CSU, UC, Cal-GETC)
+Transfer/General Education
+Requested Credit Classification: D - Credit - Degree Applicable
+Transfer Status (CB05): A - Transferable to both UC and CSU.
+UC Transfer Course
+UC Transfer
+CSU Transfer Course
+CSU Transfer
+Fresno City College General Education
+Area 2: Mathematical Concepts and Quantitative Reasoning
+Cal-GETC
+Area 2: Mathematical Concepts and Quantitative Reasoning
+C-ID:
+COMP 152 2013SP
+MATH 160 2016SU
+Objectives
+1. Provide a proof of a proposition with clear and correct predicate and propositional logic statements.
+2. Verify the correctness of the algorithm or the theorem by writing a proof using mathematical induction with clear and correct statements.
+3. Determine whether a relation is reflexive, transitive, or symmetric. Provide an argument using clear and correct proof statements.
+4. Generate a tree as subset of a graph and construct an efficient algorithm based on structure of the tree to accomplish the task of searching or sorting items.
+5. Use recursion to analyze the algorithms or programs;
+6. Use sets to solve problems in combinatorics and probability theory
+7. Use finite state machines to model computer operations.
+Methods of Instruction
+Multiple Methods of Instruction that may be used to provide multiple means of representation of course content in alignment with Universal Design for Learning principles.
+Demonstration/Return Demonstration
+Lecture/Discussion
+Laboratory
+Media/Audiovisual
+Small group work
+Assignments
+Multiple representative assignments that may be used to provide multiple means of engagement and expression in alignment with Universal Design for Learning principles.
+Required Reading
+Read and study assigned material.
+Required Writing
+While students will be required to write paragraph responses, formal essays will not be required.
+Examples of Out of Class Reading and Writing
+Other
+Work problems from the text or supplementary materials.
+Critical Thinking:
+Practice in finding the best method of solving problems and comparing various ways of problem solving will increase the student’s ability to analyze problems.  Developing proofs requires the ability to think logically.
+Methods of Evaluation
+Multiple Methods of Evaluation that may be used to provide multiple means of engagement and expression in alignment with Universal Design for Learning principles.
+Written Assignments
+Substantial writing assignments are NOT required (less than 25% of grade).
+Other written Assignments
+While students will be required to write paragraph responses, formal essays will not be required
+Noncomputational
+Form a binary search tree from the words mathematics, physics, geography, zoology, meteorology, geology, psychology, and chemistry (using alphabetical order)
+Other Assessment
+1. Homework 2. Several exams and comprehensive final exam.
+
+Texts, Other Readings, and Materials:
+Textbooks:
+Discrete Mathematics and Its Applications, Rosen, Kenneth, McGraw-Hill, 2012, Texts and/or readings are classics or the most recent edition is over five years old
+
+Course Content
+Lecture Content:
+
+Logic and Proofs
+Propositions, statements, symbolic representation
+Conditional propositions and tautologies
+Proofs, mathematical induction
+Predicates, validity, predicate logic, logic programming
+Language of Mathematics
+Sets
+Sequences and strings
+Number systems
+Relations and functions
+Algebra and computer logic
+Boolean Algebra
+logic networks
+Minimization
+Algorithms and Recurrence Relations
+Euclidean Algorithm
+Recursive Algorithm
+Proof techniques
+Proof of correctness programming
+Counting Methods and Probability
+principle of inclusion and exclusion
+Permutations and combinations
+Binomial coefficients and combinatorial identities
+Pigeonhole principle
+Graphs and Trees
+Hamiltonian and Eulerian Paths and cycles
+Warshall’s algorithm
+Representations and isomorphisms of graphs
+articulation points
+Directed graphs
+Binary trees
+Shortest path and minimal spanning tree
+Decision trees
+Huffman Codes
+computer networks
+Matrices
+Databases
+Modular arithmetic
+Modeling arithmetic, computation, and languages
+Algebraic structures
+Finite-state machines
+Formal languages.
+Lab Content:
+
+
+Following topics of the lecture contents are practiced in the lab sessions:
+
+Proofs, mathematical induction
+Logic programming
+Relations and functions
+Recursive Algorithm
+Counting Methods and Probability
+Graphs and Trees
+Modeling arithmetic, computation, and languages
+Student Learning Outcomes
+1. Prove logical statements using propositional calculus.
+2. Prove a recursive algorithm using mathematical induction.
+3. Determine if a relation is reflexive, transitive, or symmetric.
+4. Identify or determine an isomorphism or homomorphism.
+5. Prove a statement involving universal and existential quantifiers.
+6. Prove statements involving sets.

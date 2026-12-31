@@ -1,0 +1,533 @@
+{
+ "run": "53005513845",
+ "index": "kb/course_outline_index/index_53003062563.json",
+ "host": "https://fresno.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "fresno_city",
+ "part": 1,
+ "of": 1,
+ "wanted": 1157,
+ "slice": 12,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2026-12-31T17:11:44Z",
+ "complete": true,
+ "summary": {
+  "read": 12,
+  "shapes": {
+   "list": 11,
+   "paragraph": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 41
+ },
+ "rows": [
+  {
+   "code": "ACCTG 19",
+   "title": "Work Experience Education",
+   "course_id": 13369,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13369?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13369?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 4228,
+   "text_cut": false,
+   "html_chars": 652873,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Develop and implement a planned program of Cooperative Work Education, which includes new or expanded responsibilities or learning opportunities.",
+    "Diversity, Equity, and Inclusion",
+    "Description of approaches faculty may use to accommodate and engage diverse student bodies, advance equitable student outcomes, and promote the inclusion of all students (Title 5 § 55001).",
+    "Description of Approaches",
+    "This Work Experience course recognizes that every student brings unique strengths, experiences, and perspectives to the workplace. We are committed to advancing equity by removing barriers to participation by ensuring that all students have access to meaningful workplace experiences and zero textbook fees. Through inclusive practices and partnerships, we empower students to develop the skills, confidence, and professional competencies needed to succeed in an increasingly diverse workforce.",
+    "To reduce financial barriers, this course does not use a textbook."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "2bfcb712542d37fbb91b76400114a51e",
+   "objectives": [
+    "Develop and implement a planned program of Cooperative Work Education, which includes new or expanded responsibilities or learning opportunities."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "95f9021976b714cb3f90f42d96661f84"
+  },
+  {
+   "code": "ARCH 10",
+   "title": "Architectural Design and Visualization I",
+   "course_id": 13231,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13231?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13231?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 6031,
+   "text_cut": false,
+   "html_chars": 656393,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Use various drawing systems to represent three-dimensional objects/space on two-dimensional surfaces.",
+    "Use problem solving and visualization techniques to synthesize solutions to specific design and drawing problems."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ba965e627c2f9efe87e7bc5f5fba2b80",
+   "objectives": [
+    "Select a proper drawing method in the communication of design ideas.",
+    "Use various drawing systems to represent three-dimensional objects/space on two-dimensional surfaces.",
+    "Execute the principles of orthographic, axonometric and perspective drawing to solve unfamiliar problems.",
+    "Compare and contrast past and present uses of perspective.",
+    "Develop three-dimensional visualization skills.",
+    "Use line weights, values and depth cues.",
+    "Identify and employ basic design principles.",
+    "Use problem solving and visualization techniques to synthesize solutions to specific design and drawing problems."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c4958ec4780362d3f105694fdb78d95c"
+  },
+  {
+   "code": "ATGM 51",
+   "title": "Principles of Engine Theory and Service",
+   "course_id": 11152,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11152?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11152?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 8986,
+   "text_cut": false,
+   "html_chars": 659812,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Compare measurements and procedures to the appropriate automotive service information.",
+    "Create the proper diagnostic path to address a customer concern for an engine mechanical system fault.",
+    "Identify to industry standards the appropriate engine mechanical machinery and/or equipment."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "522db55a4113f90f74ba4b35a40ee4e6",
+   "objectives": [
+    "Identify to industry standards whether an engine is rebuildable or whether parts have to be replaced.",
+    "Compare measurements to specification(s) in automotive service information.",
+    "Create a diagnostic path appropriate for a given system to industry standards as determined by the instructor.",
+    "Recommend an appropriate repair strategy for a given system to industry standards as determined by the instructor.",
+    "Identify to industry standards the appropriate machinery and/or equipment in the automotive laboratory.",
+    "Explain the appropriate repair procedure for a given system to industry standards as determined by the instructor."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "be2c95adafec5a38976d792e3070d438"
+  },
+  {
+   "code": "CHEM 100I",
+   "title": "Chemical Laboratory Internship",
+   "course_id": 12858,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12858?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12858?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 4418,
+   "text_cut": false,
+   "html_chars": 652889,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate work habits and skills necessary for successful job performance in a chemical laboratory.",
+    "Demonstrate proper safety and technique in a chemical laboratory setting",
+    "Demonstrate the ability to productively interact with workers and supervisors in a chemical laboratory environment."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6d9c650c748a94d1eecd45f1721d4f42",
+   "objectives": [
+    "Develop work habits and skills necessary for successful job performance in a chemical laboratory.",
+    "Demonstrate proper safety and technique in a chemical laboratory setting.",
+    "Demonstrate and improve their ability to get along with workers and supervisors in a chemical laboratory environment.",
+    "Examine and evaluate a professional chemistry laboratory environment."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "bc13438dbcabd452410061764d1e63b1"
+  },
+  {
+   "code": "CSCI 26",
+   "title": "Discrete Mathematics for Computer Science",
+   "course_id": 12539,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12539?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12539?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 5851,
+   "text_cut": false,
+   "html_chars": 655832,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Prove logical statements using propositional calculus.",
+    "Prove a recursive algorithm using mathematical induction.",
+    "Determine if a relation is reflexive, transitive, or symmetric.",
+    "Identify or determine an isomorphism or homomorphism.",
+    "Prove a statement involving universal and existential quantifiers.",
+    "Prove statements involving sets."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "02da22df2bbd9de8b79cc0556d8230ba",
+   "objectives": [
+    "Provide a proof of a proposition with clear and correct predicate and propositional logic statements.",
+    "Verify the correctness of the algorithm or the theorem by writing a proof using mathematical induction with clear and correct statements.",
+    "Determine whether a relation is reflexive, transitive, or symmetric. Provide an argument using clear and correct proof statements.",
+    "Generate a tree as subset of a graph and construct an efficient algorithm based on structure of the tree to accomplish the task of searching or sorting items.",
+    "Use recursion to analyze the algorithms or programs;",
+    "Use sets to solve problems in combinatorics and probability theory",
+    "Use finite state machines to model computer operations."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "1833da8148d4da9fdce4b0c173e03883"
+  },
+  {
+   "code": "EMLS 313G",
+   "title": "Intermediate Academic Grammar",
+   "course_id": 12447,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12447?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12447?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 4920,
+   "text_cut": false,
+   "html_chars": 654400,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate the appropriate use of intermediate grammar structures.",
+    "Recognize intermediate grammar structures."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "cbc7297d59797a13de4639c0dc4ab61f",
+   "objectives": [
+    "Recognize and identify target grammar structures in written language",
+    "Identify and edit grammar errors in written language",
+    "Analyze and edit grammar errors in their own writing",
+    "Read and analyze texts that include target grammar structures",
+    "Listen to and analyze aural language that includes target structures",
+    "Recognize and identify target grammar structures in oral language",
+    "Demonstrate the correct and appropriate use of target grammar structures in spoken language",
+    "Demonstrate appropriate usage of target grammar structures in writing",
+    "Identify and edit grammar errors in written language"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "11d170103c2dbe576ab2a2b169c87ee0"
+  },
+  {
+   "code": "FN 1",
+   "title": "Principles of Food Preparation",
+   "course_id": 12943,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12943?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12943?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 5355,
+   "text_cut": false,
+   "html_chars": 654797,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify and compare preparation methods to optimize nutrition content.",
+    "Demonstrate basic knowledge of food preparation terminology and techniques.",
+    "Prepare and present a variety of products from each major category of foods."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "e4674e04b7e87ca7ce88d4b4c188b816",
+   "objectives": [
+    "Prepare and present a variety of products from each major category of food (e.g., dairy, grains, meat, etc.).",
+    "Understand and apply basic food science principles essential in the preparation and storage of high quality food products.",
+    "Identify and compare preparation methods to optimize nutrition content.",
+    "Describe and utilize accepted safe and sanitary procedures in the preparation of food.",
+    "Demonstrate basic knowledge of food preparation terminology and techniques..",
+    "Demonstrate basic knowledge of weights and measures and conversion.",
+    "Demonstrate the ability to follow a standardized recipe.",
+    "Evaluate sensory attributes of food.",
+    "Describe and follow proper safety procedures in the kitchen.",
+    "Select, use and maintain laboratory equipment and utensils appropriately.",
+    "Evaluate food prepared in laboratory using qualitative and quantitative standards."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "8f32197e8f746daced73b9b62543117a"
+  },
+  {
+   "code": "HIT 1",
+   "title": "Introduction to Health Information Management",
+   "course_id": 11611,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11611?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11611?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 6632,
+   "text_cut": false,
+   "html_chars": 656646,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Apply policies, regulations, and standards to the management of health information.",
+    "Identify policies and strategies to achieve data integrity.",
+    "Utilize the concepts of managing health data."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "cf2ac19abe2cd1bde325c8c5d2dcf35a",
+   "objectives": [
+    "Describe the role and development of the Health Information Management profession.",
+    "Describe the various healthcare settings and providers in the health care delivery system.",
+    "Explain the structure and use of health information in a healthcare organization.",
+    "Describe current laws, accreditation, licensure, and certification standards related to health information initiatives from the national, state, local, and facility levels.",
+    "Identify the documentation elements, reports, and forms that constitute a hospital medical record according to state and federal regulations and accreditation guidelines.",
+    "Explain the processes and technologies used to manage health information in hospitals.",
+    "Differentiate various sources of primary and secondary data.",
+    "Demonstrate competency in strategies and policies to ensure the integrity of health data.",
+    "Apply ethical standards of practice in health information management."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "214034f2ed9736c0bebbe05fd7172707"
+  },
+  {
+   "code": "JOURN 1",
+   "title": "Introduction to  Mass Communication",
+   "course_id": 13473,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13473?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13473?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 6292,
+   "text_cut": false,
+   "html_chars": 655781,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Analyze the impact of mass media on American history, society and its diverse communities.",
+    "Explain the various global media systems and the differences among them.",
+    "Describe how technological advances impact media practice, audiences, and interaction between practitioners and audiences.",
+    "Apply understanding of mass communication theory toward improving their own media literacy."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9a631ba53a4d9ba89a3438f339233a65",
+   "objectives": [
+    "Analyze the impact of mass media on American society and its diverse communities throughout history.",
+    "Establish criteria to critically evaluate the mass media from a consumer viewpoint.",
+    "Understand how major mass media industries operate and recognize trends including concentration of ownership and conglomeration, globalization, audience fragmentation, hyper-commercialization, and convergence.",
+    "Analyze the various world press systems and understand the differences among them.",
+    "Demonstrate understanding of media freedom, regulation and ethics.",
+    "Recognize the history and development of individual mass media industries.",
+    "Describe how technological advances impact media practice, audiences, and interaction between practitioners and audiences.",
+    "Apply media literacy strategies in their own lives."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "dcf3961fb8f3cbbdc78f8f314b9e7b66"
+  },
+  {
+   "code": "MM 370",
+   "title": "Machine Shop and Equipment Repair for Maintenance Mechanics",
+   "course_id": 11126,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11126?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11126?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 5423,
+   "text_cut": false,
+   "html_chars": 655206,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate basic operations, in a safe manner, on the engine lathe, milling machine and drill press by satisfactorily completing an assigned project which will include the basic machine operations and shaft repair."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d51ca9f714830f0575b7f1bd1707711a",
+   "objectives": [
+    "Demonstrate, through objective testing methods, satisfactory knowledge of the oxyacetylene and electric Mig welding processes for surface repairs, common hand tools, common threads and fasteners, parts and operation of the engine lathe, turret milling machine and drill press.",
+    "Adjust pressures and set the various types of flames used with an oxyacetylene welding outfit.",
+    "Correctly set the electric Mig welding machine for completing basic machinery repair using Mig welder.",
+    "Demonstrate proper shaft repair using electric Mig or additive oxyacetylene power spray welding equipment and engine lathe.",
+    "Perform basic operations on the engine lathe, turret milling machine and drill press by satisfactorily completing an assigned project and surface repairs which will include the basic operations."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c42511cb5929305a0ca165194a104a82"
+  },
+  {
+   "code": "PLEGAL 1",
+   "title": "Introduction to Paralegal Studies",
+   "course_id": 10709,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10709?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10709?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 5998,
+   "text_cut": false,
+   "html_chars": 655388,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Describe the history and nature of the field of paralegalism as well as the role of a paralegal in today's law office.",
+    "Define basic legal documents and authorities as well as basic legal terminology.",
+    "Demonstrate basic legal research, analysis and writing skills.",
+    "Explain the ethical standards applicable to paralegals."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "be1770958ce2911cfacb43ba57290e31",
+   "objectives": [
+    "Describe the history and nature of the field of paralegalism as well as the role of a paralegal in today’s law office.",
+    "Explain the structure and operation of the American legal system.",
+    "Define both the substantive and procedural aspects of American civil and criminal law.",
+    "Define basic legal documents and authorities as well as basic legal terminology.",
+    "Demonstrate basic legal and factual research, analysis and writing skills.",
+    "Explain the ethical standards applicable to paralegals."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e6208a4668b68c3151225ff55138c565"
+  },
+  {
+   "code": "RE 40",
+   "title": "Real Estate Principles",
+   "course_id": 11987,
+   "report": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11987?entityType=Course&reportId=238",
+   "named_by": [
+    "fresno_city"
+   ],
+   "status": 200,
+   "final_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11987?entityType=Course&reportId=238",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 5535,
+   "text_cut": false,
+   "html_chars": 655337,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Explain how to locate specific real property and describe it correctly.",
+    "Describe the different methods for holding and conveying interests in real property.",
+    "Understand and apply the Realtor Code of Ethics and the Regulations of the Department of Real Estate.",
+    "Define the basic contract phrases found in the listing contracts and purchase agreement."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d988ad2cd40c9dbaf0632b2cdca8a508",
+   "objectives": [
+    "Describe the difference between real and personal property.",
+    "Explain how to locate specific real property and describe it correctly.",
+    "Describe the different methods for holding and conveying interests in real property.",
+    "Understand and apply the Realtor Code of Ethics and the Regulations of the Department of Real Estate.",
+    "Describe Federal and State fair housing laws and their application to the practice of real estate.",
+    "Explain the impact of implicit bias, explicit bias, and systemic bias on individuals, consumers, and the public at large.",
+    "Explain the concepts of agency, single agency and dual agency.",
+    "Understand and apply the concept of fiduciary duty.",
+    "Define the basic contract phrases found in the listing contract and purchase agreement.",
+    "Explain the micro and macroeconomic implications of real estate finance as well as taxation as it relates to real property.",
+    "Define basic real estate financial terms and concepts.",
+    "Describe basic real estate appraisal terms and concepts.",
+    "Describe basic landlord and tenant relationships and the laws applicable to such relationships.",
+    "Describe the concept of public control and how it affects real estate."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "8ea882ff37e917612458a5375ec031d3"
+  }
+ ]
+}

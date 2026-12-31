@@ -1,0 +1,154 @@
+Course Outline Report
+HIT 1 - Introduction to Health Information Management
+Subject HIT
+Discipline(s):
+Health Information Technology (Medical record technology)
+Formerly: Medical Record Technology 1
+Cross Listed Courses:
+Term Effective: 2025 Fall Semester
+Course Control Number (CB00): CCC000299354
+CB03: Top Code: 1223.00 - Health Information Technology*
+CB09: Sam Code: D - Possibly Occupational
+CC Approval: 10/07/2024
+Board of Trustees: 11/12/2024
+Units/Hours
+Total Units: 3.00
+Lecture Units: 3.00
+Lab Units: 0.00
+Activity Units: 0.00
+Number of Weeks 18
+Lecture Hours Per Week: 3.00
+Lab Hours Per Week: 0.00
+Activity Hours: 0.00
+Total In Class Contact Hours: 54.00
+Total Out of Class Contact Hours: 108.00
+Total Student Learning Hours: 162.00
+Number of Repeats for Credit 0
+Grading Method Letter Grade
+Open Entry/Open Exit No
+Requisites
+Prerequisite: None
+Corequisite: None
+Advisory: CIT 15 and ENGL C1000
+Anti Requisite: None
+Course Description
+This course is an introduction to Health Information Technology. Topics include health care delivery systems, hospital organization, the medical record, the processes of health information management, accreditation, licensure, and regulatory requirements. The professional application is to comprehend the role of the health information management professional. (A, CSU)
+Transfer/General Education
+Requested Credit Classification: D - Credit - Degree Applicable
+Transfer Status (CB05): B - Transferable to CSU only.
+CSU Transfer Course
+CSU Transfer
+C-ID:
+HIT 100X 2019FA
+Objectives
+1. Describe the role and development of the Health Information Management profession.
+2. Describe the various healthcare settings and providers in the health care delivery system.
+3. Explain the structure and use of health information in a healthcare organization.
+4. Describe current laws, accreditation, licensure, and certification standards related to health information initiatives from the national, state, local, and facility levels.
+5. Identify the documentation elements, reports, and forms that constitute a hospital medical record according to state and federal regulations and accreditation guidelines.
+6. Explain the processes and technologies used to manage health information in hospitals.
+7. Differentiate various sources of primary and secondary data.
+8. Demonstrate competency in strategies and policies to ensure the integrity of health data.
+9. Apply ethical standards of practice in health information management.
+Methods of Instruction
+Multiple Methods of Instruction that may be used to provide multiple means of representation of course content in alignment with Universal Design for Learning principles.
+Demonstration/Return Demonstration
+Lecture/Discussion
+Media/Audiovisual
+Small group work
+Assignments
+Multiple representative assignments that may be used to provide multiple means of engagement and expression in alignment with Universal Design for Learning principles.
+Required Reading
+Readings from the textbook, journal articles, websites, outlines.
+Required Writing
+Reports. discussion board posts, case study responses.
+Examples of Out of Class Reading and Writing
+Other
+None.
+Critical Thinking:
+1. Students will analyze health care data and apply the appropriate regulations and accreditation guidelines for accuracy and completeness. 
+2. Students will develop skills in determining the appropriate data for collection in indexes, registries, and healthcare databases. 
+
+Methods of Evaluation
+Multiple Methods of Evaluation that may be used to provide multiple means of engagement and expression in alignment with Universal Design for Learning principles.
+Written Assignments
+Substantial writing assignments are required (25% or more of grade).
+Informal Essay/Short Composition
+One to two page topic reports, discussion board responses, case studies.
+Noncomputational
+Students will be required to analyze case studies, determine appropriate health data for collection, and select the appropriate data collection tool.
+Other Skill Demonstration
+Health Information Management Software application exercises.
+Testing and Short Answers
+Application exercises that include short answers, matching, multiple-choice, true/false.
+
+Texts, Other Readings, and Materials:
+Textbooks:
+Health Information Management Technology; An Applied Approach, Sayles, N.B., American Health Information Management Association, 2020
+
+Course Content
+Lecture Content:
+
+Introduction to Health Information Management (HIM)
+Development and change of the health information management profession
+Purpose and structure of the American Health Information Management Association (AHIMA)
+Certification processes of the AHIMA
+Healthcare Delivery Systems
+Organization and operation of hospitals
+Types of hospitals; services provided; ownership
+Hospital services; board of directors; medical staff; patient care services
+Federal legislation
+Forces affecting healthcare delivery; reimbursement; managed care; integrated health care
+Health Information Functions, Purpose, and Users
+Purposes and format of the health record
+HIM Functions and different users of the health record
+Health Record Content and Documentation
+Documentation standards and guidelines
+Licensure, certification, and accreditation
+Overview of Clinical Terminologies, Classifications, and Code Systems
+Data Management
+Data sources, created, stored/transmitted
+Data governance, quality, collection tools
+Secondary Data Sources
+Primary and secondary data sources
+Indexes & Registries
+Healthcare Databases - purpose & content
+Health Law
+Basic legal concepts & legal process
+Overview of legal issues in health information management
+Legal health record
+Data Privacy and Confidentiality
+Use and disclosure
+State laws
+HIPAA Privacy Rule and ARRA
+Data Security
+Protecting privacy
+Ensuring integrity
+Ensuring availability
+Data security threats
+Health Information Technologies
+Health IT 
+Source systems
+System Development Life Cycle
+Healthcare Information
+Role of data analytics in healthcare information
+Consumer and healthcare information
+Health information exchange
+Revenue Management and Reimbursement
+Health insurance
+Revenue cycle management
+Utilization management
+Reimbursement methodologies
+Fraud and Abuse
+Federal regulations and initiatives
+Compliance program
+Clinical documentation integrity
+Ethical Issues in Health Information Management
+Moral values and ethical principals
+Ethical decision making
+Lab Content:
+
+Student Learning Outcomes
+1. Apply policies, regulations, and standards to the management of health information.
+2. Identify policies and strategies to achieve data integrity.
+3. Utilize the concepts of managing health data.
