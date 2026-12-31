@@ -1,13 +1,14 @@
-/* The public Credential Catalog (library/adopt/): every credential's credit status, the colleges that award credit for
+/* The public Credential Catalog (library/adopt/): every credential's CPL status, the colleges that award CPL for
  * each, the way to ask a college to add or evaluate one, and an analysis for faculty. Sam, Open Asks Sheet 147
  * (2026-10-31), and his asks of 2026-11-06 on the mock (https://claude.ai/artifact/2r9apBWRRiaYS6CNqYy3Ds): the
  * full width, a clickable matrix, a working adult's order (fields first, the exams last), multi-select pickers with
  * College and District as one and the two region schemes as one, a List view, three figure tiles that open what they
- * count, Credit status in public words with Show folded into it, A for a college that could adopt, a resizable side
- * panel, and no bare "MAP" or "CPL" in public strings.
+ * count, CPL status in public words with Show folded into it, A for a college that could adopt, a resizable side
+ * panel, and no bare "MAP" in public strings. What a credential earns is CPL (Sam, 2026-12-31: "rather than credit, use
+ * CPL"), and What is CPL? in the header says what that is (resource_links.js).
  *
- * Reads adopt_data.json (the settled credentials; kb/_build_adopt_page.py), then adopt_more.json (the other credit
- * statuses: Being reviewed, Not yet evaluated, Known to a college with no credit yet), and adopt_align.json when a
+ * Reads adopt_data.json (the settled credentials; kb/_build_adopt_page.py), then adopt_more.json (the other CPL
+ * statuses: Being reviewed, Not yet evaluated, Known to a college with no CPL yet), and adopt_align.json when a
  * panel opens (kb/_build_adopt_align.py). Writes nothing and remembers no filter (Sam, 2026-10-21); the browser keeps
  * only the theme and the panel's width (layout). ?college=<name> opens on one college and the address follows a single
  * college pick, so a link can be sent. ?credential=<title>&issuer=<issuer> opens that credential on its request: the way
@@ -52,10 +53,10 @@
   var OVERSCAN = 12;   // rows drawn past the viewport, each side
   var PANEL_MIN = 360, PANEL_MAX = 1200, PANEL_DEFAULT = 560;
 
-  // Credit status, in the public's words. The Commons keeps the curation words: awarded = Awarded somewhere,
+  // CPL status, in the public's words. The Commons keeps the curation words: awarded = Awarded somewhere,
   // inmap = In MAP, no articulation yet, held = Held for title review, harvested = Harvested, no exhibit yet.
-  var STD = { awarded: "Earns credit", here: "Earns credit here", open: "Earns credit elsewhere",
-    inmap: "Known to a college, no credit yet", held: "Being reviewed", harvested: "Not yet evaluated" };
+  var STD = { awarded: "Earns CPL", here: "Earns CPL here", open: "Earns CPL elsewhere",
+    inmap: "Known to a college, no CPL yet", held: "Being reviewed", harvested: "Not yet evaluated" };
   var STD_ORDER = ["awarded", "inmap", "held", "harvested"];
   var STD_ORDER_SCOPED = ["here", "open", "inmap", "held", "harvested"];
   var EXAM_ISSUERS = { "College Board": 1, "International Baccalaureate Organization (IBO)": 1,
@@ -123,7 +124,7 @@
     return out;
   }
 
-  // A row's credit status as the picked scope sees it: an awarded credential is "here" or "open" inside a scope.
+  // A row's CPL status as the picked scope sees it: an awarded credential is "here" or "open" inside a scope.
   function stdOf(c, sc) {
     if (c.std !== "awarded" || !sc) return c.std;
     return c.a.some(function (a) { return sc[a[0]]; }) ? "here" : "open";
@@ -186,7 +187,7 @@
     return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
   }
   function csvList(data, list) {
-    var lines = [["Credential", "Issuer", "Type", "Field", "Credit status", "Colleges awarding", "Median units",
+    var lines = [["Credential", "Issuer", "Type", "Field", "CPL status", "Colleges awarding", "Median units",
       "Colleges and units", "Already teach a matching course", "Request Quick Adopt"].map(csvCell).join(",")];
     list.forEach(function (c) {
       lines.push([
@@ -357,7 +358,7 @@
     var sc = scope(D, f), n = {};
     R.forEach(function (c) { var k = stdOf(c, sc); n[k] = (n[k] || 0) + 1; });
     var order = sc ? STD_ORDER_SCOPED : STD_ORDER;
-    pickers.standing = picker("pk-standing", "Credit status", [{ head: null, items: order.map(function (k) { return { key: k, label: STD[k], count: n[k] || 0 }; }) }],
+    pickers.standing = picker("pk-standing", "CPL status", [{ head: null, items: order.map(function (k) { return { key: k, label: STD[k], count: n[k] || 0 }; }) }],
       function () { return f.standing; }, function (v) { f.standing = v; }, "Every status");
   }
   function redrawPickers() { Object.keys(pickers).forEach(function (k) { pickers[k].draw(); }); }
@@ -405,7 +406,7 @@
     var e = [], src = c.src || [];
     if (c.k && !full) e.push(c.k);
     if (c.st) e.push(c.st === "new" ? "new this year" : c.st);
-    if (c.std === "held" && c.n) e.push(plural(c.n, "college awards", "colleges award") + " credit under this name");
+    if (c.std === "held" && c.n) e.push(plural(c.n, "college awards", "colleges award") + " CPL under this name");
     if (full) {
       if (c.std === "held") e.push("name being confirmed");
       if (c.ct) e.push("in the Credential Engine Registry");
@@ -463,10 +464,10 @@
       + '<button type="button" class="word dd" data-q="' + esc(c.fam) + '" aria-label="Show all in ' + esc(c.fam) + '">Show all</button></p>';
   }
 
-  // How many colleges award credit, and their units: one college's own, or the median of several.
+  // How many colleges award CPL, and their units: one college's own, or the median of several.
   function creditLine(c) {
     var n = c.a.length, u = n === 1 ? c.a[0][1] : c.p;
-    return n ? plural(n, "college", "colleges") + (u ? ", " + (n > 1 ? "median " : "") + unitWords(u) : "") : "No college awards credit yet";
+    return n ? plural(n, "college", "colleges") + (u ? ", " + (n > 1 ? "median " : "") + unitWords(u) : "") : "No college awards CPL yet";
   }
   function matching(names) { return "Matching course" + (/[,;]/.test(names) ? "s" : "") + ": "; }
 
@@ -478,7 +479,7 @@
     var mine = sc ? (c.c || []).filter(function (x) { return sc[x[0]]; }).map(function (x) { return D.colleges[x[0]][1] + (x[1] ? " " + x[1] : ""); }).join("; ") : "";
     var here = sc ? c.a.filter(function (a) { return sc[a[0]]; }) : [];
     var pills = "";
-    if (here.length) pills += '<span class="pill here">Earns credit here: ' + esc(here.map(function (a) { return D.colleges[a[0]][1] + " (" + units(a[1]) + ")"; }).join(", ")) + "</span>";
+    if (here.length) pills += '<span class="pill here">Earns CPL here: ' + esc(here.map(function (a) { return D.colleges[a[0]][1] + " (" + units(a[1]) + ")"; }).join(", ")) + "</span>";
     if (mine) pills += '<span class="pill could">' + matching(mine) + esc(mine) + "</span>";
     return '<article class="cred"><h3><button type="button" data-open="' + c._i + '">' + esc(c.t) + "</button></h3>"
       + (meta ? '<p class="meta">' + esc(meta) + "</p>" : "") + famLine(c) + badges(c, false) + '<p class="says">' + creditLine(c) + "</p>"
@@ -654,9 +655,9 @@
             + ' skill areas. <button type="button" class="word" data-rep="' + esc(cert.code + "_" + r[5]) + '" data-code="' + esc(cert.code) + '">Show the recommendation</button>'
             + (r[2] === 1 && !aw ? adoptBeside(c, kNum, r[0]) : "") + "</li>";
         }).join("") + "</ul>"
-        + '<p class="lines">' + esc(collegeName(pickKey)) + (aw ? " awards credit." : " does not award credit yet.") + "</p>";
+        + '<p class="lines">' + esc(collegeName(pickKey)) + (aw ? " awards CPL." : " does not award CPL yet.") + "</p>";
       var leads = ks.filter(function (key) { return String(Number(key)) === key && strongOf(key) && !awardsAt(c, Number(key)); });
-      if (leads.length) html += "<details><summary>" + plural(leads.length, "college", "colleges") + " with strong evidence, no credit yet</summary><ul>"
+      if (leads.length) html += "<details><summary>" + plural(leads.length, "college", "colleges") + " with strong evidence, no CPL yet</summary><ul>"
         + leads.map(function (key) {
           return "<li>" + esc(D.colleges[Number(key)][1]) + ": " + byc[key].filter(function (r) { return r[2] === 1; }).map(function (r) {
             return '<button type="button" class="word" data-rep="' + esc(cert.code + "_" + r[5]) + '" data-code="' + esc(cert.code) + '" aria-label="Show the recommendation for ' + esc(D.colleges[Number(key)][1] + " " + r[0]) + '">' + esc(r[0]) + "</button>";
@@ -719,7 +720,7 @@
 
   /* ── The List ───────────────────────────────────────────────────────────────────── */
 
-  // One line a credential (Sam, 2026-11-06): the credit status is its own column, the ask its own column on the right, and
+  // One line a credential (Sam, 2026-11-06): the CPL status is its own column, the ask its own column on the right, and
   // a cell too long for its column ends in an ellipsis with the whole text in its title.
   var TBL_COLS = 9;
   function drawTable() {
@@ -837,7 +838,7 @@
     var college = pre >= 0 ? D.colleges[pre][0] : "";
     return '<h3 id="pn-req">' + ASK + askedWord(c) + '</h3><div class="req">'
       + '<p class="rt"><b>At ' + (college ? esc(college) : "your college") + '.</b> Ask its contact, listed on <a href="' + FIND_COLLEGE + '" target="_blank" rel="noopener">Find your college</a>.'
-      + ' Students can request credit at <a href="' + PORTAL + '" target="_blank" rel="noopener">Credit for Being You</a>.</p>'
+      + ' Students can request CPL at <a href="' + PORTAL + '" target="_blank" rel="noopener">Credit for Being You</a>.</p>'
       + seeBox(c)
       + '<p class="rt"><b>Statewide.</b> Ask the Credit for Prior Learning Initiative and the Academic Senate (ASCCC) to prioritize this credential for review. Each college’s faculty decide.</p>'
       + '<form id="pn-ask-form" class="ask-form" data-cred="' + esc(c.t) + '" data-issuer="' + esc(c.i || "") + '"' + (c.k ? ' data-key="' + esc(c.k) + '"' : "") + '>'
@@ -938,7 +939,9 @@
       .catch(function () { /* the page stands without the counts */ });
   }
 
-  function bar(x) { return '<span class="conf" aria-hidden="true"><i style="width:' + Math.round(x * 100) + '%"></i></span>' + x.toFixed(2); }
+  // A bar and its number are one piece: neither goes to a line of its own.
+  function scored(pct, n) { return '<span class="conf-n"><span class="conf" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' + n + "</span>"; }
+  function bar(x) { return scored(Math.round(x * 100), x.toFixed(2)); }
 
   function analysisBlock(c) {
     var html = '<h3>Analysis for faculty</h3>';
@@ -1115,7 +1118,7 @@
     html += swBlock(c);
     var n = c.a.length;
     if (c.std === "awarded" || n) {
-      html += '<h3 id="pn-awards">' + (n ? "Credit at " : "") + creditLine(c) + "</h3>";
+      html += '<h3 id="pn-awards">' + (n ? "CPL at " : "") + creditLine(c) + "</h3>";
       if (n) {
         var a = c.a.slice().sort(function (x, y) { return y[1] - x[1] || D.colleges[x[0]][0].localeCompare(D.colleges[y[0]][0]); });
         html += '<table><thead><tr><th scope="col">College</th><th scope="col" class="u">Units</th><th scope="col">Credit lines</th></tr></thead><tbody>'
@@ -1294,7 +1297,7 @@
   // The common course whose outcomes best match the issuer's skills (review_matches.json), or null until one is read.
   function bestCourse(r) { return window.CPL_REVIEW ? window.CPL_REVIEW.best(r.k) : null; }
   function matchOf(r) { var c = bestCourse(r); return c ? c.match : -1; }
-  function matchBar(n) { return '<span class="conf" aria-hidden="true"><i style="width:' + n + '%"></i></span>' + n; }
+  function matchBar(n) { return scored(n, n); }
   function reviewWord(r) { return '<button type="button" class="word" data-review="' + r._k + '" aria-label="Review ' + esc(r.t) + '">Review</button>' + askedWord(r); }
   // One press on the title or on Review opens the whole review; the card itself says only what helps to choose.
   function reviewCard(r) {
@@ -1312,7 +1315,7 @@
   /* A Worth a faculty review credential has no college articulating it, so its panel carries the request (Sam, 2026-11-06). */
   function reviewFacts(r) {
     var tags = [["Occupations", r.o && r.o.join(", ") + (r.on ? ", and " + fmt(r.on) + " more" : "")], ["Industry", r.n && r.n.join(", ") + (r.nn ? ", and " + fmt(r.nn) + " more" : "")],
-      ["Field", r.f], ["Level", r.l], ["Related credential with credit", r.r]].filter(function (t) { return t[1]; });
+      ["Field", r.f], ["Level", r.l], ["Related credential with CPL", r.r]].filter(function (t) { return t[1]; });
     return tags.length ? '<h3>Details</h3><dl class="tags">' + tags.map(function (t) { return "<dt>" + esc(t[0]) + "</dt><dd>" + esc(t[1]) + "</dd>"; }).join("") + "</dl>" : "";
   }
   function openReview(k) {
@@ -1322,7 +1325,7 @@
     state.sel = null; state.open = null; state.rev = k;
     var html = "<h2>" + esc(r.t) + '</h2><p class="meta">' + esc([r.i, r.f].filter(Boolean).join(" · ")) + "</p>"
       + '<div class="pills"><span class="pill harv">Worth a faculty review</span></div>'
-      + '<p class="lines">No college awards credit yet. <a href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Credential Engine Registry</a>'
+      + '<p class="lines">No college awards CPL yet. <a href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Credential Engine Registry</a>'
       + (r.u ? " · " + issuerPage(r) : "") + "</p>"
       + '<div id="rv-at"></div>' + requestBlock({ t: r.t, i: r.i, k: r.k }) + skillsBlock({ t: r.t, i: r.i }) + reviewFacts(r);
     $("pn-kicker").textContent = "Credential";
@@ -1381,12 +1384,12 @@
     drawSel();
     var name = scopeName(), n = state.rows.length, ks = keys(f.standing);
     var what = name && ks.length === 1 && ks[0] === "open" ? " " + name + " could add"
-      : name && ks.length === 1 && ks[0] === "here" ? " with credit at " + name : "";
+      : name && ks.length === 1 && ks[0] === "here" ? " with CPL at " + name : "";
     $("ad-state").textContent = plural(n, "credential", "credentials") + what + (n && grouped(f) ? " in " + plural(state.groups.length, "field", "fields") : "");
     var oth = Object.keys(state.other), o = $("ad-other");
     o.hidden = !oth.length;
     if (oth.length) {
-      o.innerHTML = "Also found: " + oth.map(function (k) { return '<button type="button" class="word" data-std="' + k + '">' + fmt(state.other[k]) + " " + esc(STD[k].toLowerCase().replace(/^earns/, state.other[k] === 1 ? "earns" : "earn")) + "</button>"; }).join(", ");
+      o.innerHTML = "Also found: " + oth.map(function (k) { return '<button type="button" class="word" data-std="' + k + '">' + fmt(state.other[k]) + " " + esc((STD[k].charAt(0).toLowerCase() + STD[k].slice(1)).replace(/^earns/, state.other[k] === 1 ? "earns" : "earn")) + "</button>"; }).join(", ");
       Array.prototype.forEach.call(o.querySelectorAll("[data-std]"), function (b) { b.addEventListener("click", function () { f.standing[b.getAttribute("data-std")] = true; redrawPickers(); redraw(true); }); });
     }
     var hiddenRows = state.flat.length - state.mxRows.length;
@@ -1488,7 +1491,7 @@
 
   /* ── Wiring ─────────────────────────────────────────────────────────────────────── */
 
-  // The three figures follow the filters (Sam, 2026-11-06): every filter but Credit status, since each tile is a status
+  // The three figures follow the filters (Sam, 2026-11-06): every filter but CPL status, since each tile is a status
   // and opens it. Without a college pick they count the state; with one, what earns credit at the colleges picked.
   function tileCounts() {
     var sc = state.sc, colsAw = {}, n = { awarded: 0, harvested: 0 };
@@ -1504,7 +1507,7 @@
     n.colleges = Object.keys(colsAw).length;
     return n;
   }
-  // Clear all filters shows whenever the filters differ from what clearAll() restores; filtered() misses Credit status.
+  // Clear all filters shows whenever the filters differ from what clearAll() restores; filtered() misses CPL status.
   function atDefault() {
     var ks = keys(f.standing);
     return !f.q && !any(f.colleges) && !any(f.regions) && !any(f.areas) && !any(f.sectors) && !any(f.types) && !any(f.rec)
@@ -1515,7 +1518,7 @@
     if (!D) return;
     var n = tileCounts(), sc = state.sc;
     $("kpi-awarded").querySelector("b").textContent = fmt(n.awarded);
-    $("kpi-awarded").querySelector("span").textContent = (n.awarded === 1 ? "Credential" : "Credentials") + " with credit" + (sc ? " here" : "");
+    $("kpi-awarded").querySelector("span").textContent = (n.awarded === 1 ? "Credential" : "Credentials") + " with CPL" + (sc ? " here" : "");
     $("kpi-colleges").querySelector("b").textContent = fmt(n.colleges);
     $("kpi-colleges").querySelector("span").textContent = n.colleges === 1 ? "College" : "Colleges";
     $("kpi-harvested").querySelector("b").textContent = fmt(n.harvested);
@@ -1525,14 +1528,14 @@
     var on = tileInUse();
     ["kpi-awarded", "kpi-colleges", "kpi-harvested"].forEach(function (id) { $(id).setAttribute("aria-pressed", String(id === on)); });
   }
-  // The figure in use (Sam, 2026-12-31: figures "clickable as filters"): the one credit status the list is held to, or
+  // The figure in use (Sam, 2026-12-31: figures "clickable as filters"): the one CPL status the list is held to, or
   // the colleges' own view of it.
   function tileInUse() {
     var ks = keys(f.standing), one = ks.length === 1 ? ks[0] : "";
     if (one === (state.sc ? "here" : "awarded")) return state.view === "matrix" ? "kpi-colleges" : "kpi-awarded";
     return one === "harvested" ? "kpi-harvested" : "";
   }
-  // A tile opens what it counts: the filters stay, the credit status becomes the tile's. A second press lets go of it.
+  // A tile opens what it counts: the filters stay, the CPL status becomes the tile's. A second press lets go of it.
   function wireTiles() {
     function wireOne(id, status, view, after) {
       $(id).addEventListener("click", function () {
@@ -1658,7 +1661,7 @@
 
   /* ── Add your credential (Sam, 2026-11-06; DR-32) ─────────────────────────────────── */
 
-  // The offer: a search that finds nothing, in any credit status, offers Add it with the search words filled in.
+  // The offer: a search that finds nothing, in any CPL status, offers Add it with the search words filled in.
   function drawAddOffer(n, otherN) {
     var box = $("ad-add");
     if (!box) return;
@@ -1671,7 +1674,7 @@
   function addForm(q, issuer) {
     var picked = keys(f.colleges), college = picked.length === 1 ? D.colleges[Number(picked[0])][0] : "";
     return '<h2 id="pn-add">Add a credential</h2>'
-      + '<p class="lines">The team checks it before it shows here. Each college’s faculty decide on credit.</p>'
+      + '<p class="lines">The team checks it before it shows here. Each college’s faculty decide on CPL.</p>'
       + '<form id="pn-add-form" class="ask-form">'
       + '<label for="pn-add-name">Credential</label><input id="pn-add-name" name="name" type="text" required minlength="2" maxlength="200" value="' + esc(q || "") + '">'
       + '<label for="pn-add-issuer">Issuer</label><input id="pn-add-issuer" name="issuer" type="text" required minlength="2" maxlength="160" autocomplete="off" value="' + esc(issuer || "") + '">'
