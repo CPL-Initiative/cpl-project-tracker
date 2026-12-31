@@ -1,0 +1,348 @@
+{
+ "credential": "NCCER Carpentry",
+ "issuer": "National Center for Construction Education and Research (NCCER)",
+ "k": "ce-619a1738-9537-434b-b25a-07bf12ea2870",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "national center for construction education and research nccer|nccer carpentry", "commit": "23aff9b6138cb29c673bfe52284092ebb9221dcc", "url": "https://www.credly.com/org/national-center-for-construction-education-research/badge/nccer-carpentry"},
+ "skills": [
+  ["Familiar with the tools, materials and drawings used in residential and commercial carpentry", ""],
+  ["Understand how to lay out and build floor systems, wall systems, stairs and ceilings/roofs", ""],
+  ["Know how to install and finish drywall and cut and fasten trim", ""],
+  ["Install cabinets", ""],
+  ["Explain how formwork is used and can describe how to handle and place concrete", ""],
+  ["Have knowledge of rigging, trenching, excavating, site layout and tilt-up wall systems", ""],
+  ["Introduced to the carpentry trade", ""],
+  ["Identify and properly use building materials, fasteners, and adhesives", ""],
+  ["Know how to safely use and maintain hand and power tools", ""],
+  ["Introduced to construction drawings and specifications, and can complete a quantity takeoff", ""],
+  ["Familiar with floor systems, wall systems, and building envelope systems, and have a basic understanding of roof framing, ceiling joists, and stair fabrication", ""],
+  ["Read commercial drawings", ""],
+  ["Describe steel framing materials and types of exterior finishes", ""],
+  ["Familiar with materials used for thermal and moisture protection", ""],
+  ["Describe how to install roofing and are able to install cabinets and countertops", ""],
+  ["Identify doors and door hardware and explain how they are installed", ""],
+  ["Know how to install and finish gypsum drywall and install trim and moldings", ""],
+  ["Understand suspended ceiling systems", ""],
+  ["Know about the properties of concrete and how it is mixed and cured", ""],
+  ["Aware of safe rigging practices and how to use rigging equipment/hardware", ""],
+  ["Explain how to safely perform trenching and excavating", ""],
+  ["Identify materials used for concrete reinforcement and are able to lay out and construct foundations", ""],
+  ["Describe vertical and horizontal formwork", ""],
+  ["Understand how to handle, place, and finish concrete and are familiar with tilt-up construction", ""],
+  ["Have knowledge of site layout, including differential leveling and angular and distance measurement", ""],
+  ["Explain advanced roof, stair, and wall systems and how to safely install each", ""],
+  ["Familiar with safely using construction equipment", ""],
+  ["Know how to perform oxyfuel cutting and arc welding and how to properly prepare a site", ""],
+  ["Have obtained skills for effective crew leadership", ""],
+  ["Building Materials", ""],
+  ["Cabinet Installation", ""],
+  ["Ceiling Joists", ""],
+  ["Concrete", ""],
+  ["Construction Drawings", ""],
+  ["Drywall Installation", ""],
+  ["Exterior Finishing", ""],
+  ["Floor Systems", ""],
+  ["Formwork", ""],
+  ["Rigging", ""],
+  ["Roof Framing", ""],
+  ["Site Layout", ""],
+  ["Stair Systems", ""],
+  ["Tools And Equipment", ""],
+  ["Wall Systems", ""],
+  ["Building Envelope", ""],
+  ["Carpentry Trade", ""],
+  ["Fasteners and Adhesives", ""],
+  ["Hand Tools", ""],
+  ["Power Tools", ""],
+  ["Quantity Takeoff", ""],
+  ["Specifications", ""],
+  ["Stair Layout", ""],
+  ["Commercial Drawings", ""],
+  ["Door Hardware", ""],
+  ["Door Installation", ""],
+  ["Drywall Finishing", ""],
+  ["Exterior Finishes", ""],
+  ["Moisture Protection", ""],
+  ["Moldings and Trim", ""],
+  ["Roofing Installation", ""],
+  ["Steel Framing", ""],
+  ["Suspended Ceilings", ""],
+  ["Thermal Protection", ""],
+  ["Foundations", ""],
+  ["Handling Concrete", ""],
+  ["Horizontal Formwork", ""],
+  ["Placing Concrete", ""],
+  ["Properties of Concrete", ""],
+  ["Reinforcing Concrete", ""],
+  ["Rigging Equipment", ""],
+  ["Rigging Practices", ""],
+  ["Slabs-On-Grade", ""],
+  ["Tilt-Up Wall Systems", ""],
+  ["Trenching and Excavating", ""],
+  ["Vertical Formwork", ""],
+  ["Arc Welding", ""],
+  ["Communication Skills", ""],
+  ["Construct Firewalls", ""],
+  ["Crew Leader", ""],
+  ["Equipment Safety", ""],
+  ["Hand Signals", ""],
+  ["Install Roofing", ""],
+  ["Install Wall Systems", ""],
+  ["Leveling", ""],
+  ["Measurements", ""],
+  ["OSHA", ""],
+  ["Oxyfuel Cutting", ""],
+  ["Problem Solving", ""],
+  ["Safety", ""],
+  ["Site Preparation", ""],
+  ["Stairway Construction", ""]
+ ],
+ "courses": [
+  {
+   "id": "CNST M1025",
+   "title": "Finish Carpentry",
+   "fits": "The finish course: doors, trim, drywall, stairs and cabinets, each one a topic of the certification.",
+   "on_file": ["American River College", "Cabrillo College", "City College of San Francisco", "College of the Canyons", "College of the Desert", "College of the Redwoods", "Cosumnes River College", "Cuesta College", "Laney College", "Long Beach City College", "Los Angeles Trade Technical College", "Orange Coast College", "Victor Valley College"],
+   "rows": [
+    {"says": "Install pre-hung doors and fit doors into an existing jamb.", "score": 80, "skills": ["Identify doors and door hardware and explain how they are installed", "Door Hardware", "Door Installation"], "why": "Covers doors, door hardware and how they are installed; fitting a door to an existing jamb is not named.",
+     "asked_by": [
+      {"college": "College of the Redwoods", "code": "CT 94", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "Install pre-hung doors and fit doors into an existing jamb."},
+      {"college": "American River College", "code": "CARPT 122", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "install interior door frames, doors, and trim."},
+      {"college": "City College of San Francisco", "code": "CNST 113", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p4of4.json", "says": "Describe the procedure regarding hanging doors and respective trim."},
+      {"college": "College of the Canyons", "code": "CONST 34", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lab: Construct cabinets, basics stairs, doors, and/or interior finishes using appropriate hand and power tools.", "printed_code": "CONST-034"},
+      {"college": "Cosumnes River College", "code": "CONST 108", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Demonstrate competence in installing interior doors."},
+      {"college": "Cuesta College", "code": "CTCH 232", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Demonstrate the skills and knowledge required to install doors."},
+      {"college": "Long Beach City College", "code": "CONST 240", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Synthesize construction standards to hang interior and exterior doors with various jambs."},
+      {"college": "Los Angeles Trade Technical College", "code": "CRPNTRY 145", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Demonstrate the proper installation of an interior door, including a mortised door jamb, lock-set, stop, and casing."},
+      {"college": "Orange Coast College", "code": "CNST A241", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_42585338847_p3of4.json", "says": "Demonstrate the proper assembly and installation of a door jamb and interior door with hardware; and apply the interior trim mouldings."},
+      {"college": "Victor Valley College", "code": "CT 121", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Describe the principles of performing finish carpentry work to include the installation of cabinets, countertops, windows, doors, insulation, drywall, asphalt roofing,and siding."}
+     ]},
+    {"says": "Install jamb extensions, casing, baseboard, and crown molding.", "score": 90, "skills": ["Know how to install and finish drywall and cut and fasten trim", "Know how to install and finish gypsum drywall and install trim and moldings", "Moldings and Trim"], "why": "Covers cutting, fastening and installing trim and moldings; jamb extensions are not named.",
+     "asked_by": [
+      {"college": "College of the Redwoods", "code": "CT 94", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "Install jamb extensions, casing, baseboard, and crown molding."},
+      {"college": "American River College", "code": "CARPT 122", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "install interior door frames, doors, and trim."},
+      {"college": "City College of San Francisco", "code": "CNST 113", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p4of4.json", "says": "Analyze and differentiate between joinery techniques traditionally used in installing trim."},
+      {"college": "College of the Canyons", "code": "CONST 34", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Describe door types, finish trim components, and their installation.", "printed_code": "CONST-034"},
+      {"college": "Cosumnes River College", "code": "CONST 108", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Utilize fundamental installation techniques to install interior doors and trim"},
+      {"college": "Cuesta College", "code": "CTCH 232", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Demonstrate the skills and knowledge required to install interior trim."},
+      {"college": "Long Beach City College", "code": "CONST 240", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Analyze construction standards to install finish trim, including base and crown molding, window and door casing and chair rails."},
+      {"college": "Los Angeles Trade Technical College", "code": "CRPNTRY 145", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Demonstrate the proper installation of an interior door, including a mortised door jamb, lock-set, stop, and casing."},
+      {"college": "Orange Coast College", "code": "CNST A241", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_42585338847_p3of4.json", "says": "Demonstrate the proper assembly and installation of a door jamb and interior door with hardware; and apply the interior trim mouldings."},
+      {"college": "Victor Valley College", "code": "CT 121", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Select the proper tools and techniques and have the skills necessary to install doors, paneling, siding, interior and exterior trim, wood staircases and cabinets."}
+     ]},
+    {"says": "Demonstrate the ability to work in a safe manner.", "score": 100, "skills": ["Know how to safely use and maintain hand and power tools", "Equipment Safety", "OSHA", "Safety"], "why": "Covers safety, OSHA rules, and safe use of tools and equipment.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "CTCH 232", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Demonstrate the ability to work in a safe manner."},
+      {"college": "American River College", "code": "CARPT 122", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "evaluate and perform tasks using power equipment used in interior trim in a safe manner."},
+      {"college": "City College of San Francisco", "code": "CNST 113", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p4of4.json", "says": "Appraise the safety risks inherent in the carpentry trades and formulate strategies and habits to mitigate them."},
+      {"college": "College of the Desert", "code": "ACT 28", "kind": "outcome", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Outline the safety procedures for hand and power tools used in finish carpentry. (Cognitive)", "printed_code": "ACT 028"},
+      {"college": "Cosumnes River College", "code": "CONST 108", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Identify common hand and power tools used in Interior finish and demonstrate competence and skill development in their safe and efficient use."},
+      {"college": "Laney College", "code": "CARP 221", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Demonstrate basic construction site safety and safe attitudes in all class activities."},
+      {"college": "Victor Valley College", "code": "CT 121", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Safely and responsibly perform finish carpentry work while minimizing impact on the environment."}
+     ]},
+    {"says": "Utilize hand and power tools to attain a quality fit and finish.", "score": 85, "skills": ["Know how to safely use and maintain hand and power tools", "Hand Tools", "Power Tools"], "why": "Covers safe use and care of hand and power tools; the quality of the fit and finish is not named.",
+     "asked_by": [
+      {"college": "College of the Redwoods", "code": "CT 94", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "Utilize hand and power tools to attain a quality fit and finish."},
+      {"college": "American River College", "code": "CARPT 122", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "evaluate and perform tasks using power equipment used in interior trim in a safe manner."},
+      {"college": "College of the Canyons", "code": "CONST 34", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lab: Construct cabinets, basics stairs, doors, and/or interior finishes using appropriate hand and power tools.", "printed_code": "CONST-034"},
+      {"college": "College of the Desert", "code": "ACT 28", "kind": "outcome", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Outline the safety procedures for hand and power tools used in finish carpentry. (Cognitive)", "printed_code": "ACT 028"},
+      {"college": "Cosumnes River College", "code": "CONST 108", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Identify common hand and power tools used in Interior finish and demonstrate competence and skill development in their safe and efficient use."},
+      {"college": "Laney College", "code": "CARP 221", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Provide working knowledge of a jobsite, safety and tool use."},
+      {"college": "Victor Valley College", "code": "CT 121", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Demonstrate the safe and efficient use of common hand and power tools used in finish carpentry."}
+     ]},
+    {"says": "Identify the various types of components and interior finishes used in the construction industry.", "score": 90, "skills": ["Identify and properly use building materials, fasteners, and adhesives", "Describe how to install roofing and are able to install cabinets and countertops", "Identify doors and door hardware and explain how they are installed", "Know how to install and finish gypsum drywall and install trim and moldings"], "why": "Covers building materials, drywall, moldings, doors, cabinets and countertops; other interior finishes are not named.",
+     "asked_by": [
+      {"college": "College of the Desert", "code": "ACT 28", "kind": "outcome", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Identify the various types of components and interior finishes used in the construction industry.", "printed_code": "ACT 028"},
+      {"college": "American River College", "code": "CARPT 122", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "identify interior materials and \"green\" codes and practices that reduce poor indoor air quality."},
+      {"college": "City College of San Francisco", "code": "CNST 113", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p4of4.json", "says": "Explain the proper names and functions of various trim pieces used in finish carpentry."},
+      {"college": "College of the Canyons", "code": "CONST 34", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lecture: Evaluate the components and building techniques for cabinets, basic stairs, doors, and interior finishes.", "printed_code": "CONST-034"},
+      {"college": "Cosumnes River College", "code": "CONST 108", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Identify commonly used materials and techniques used drywall applications, including various types of drywall, fasteners, and interior finishes."},
+      {"college": "Laney College", "code": "CARP 221", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Properly identify interior trim materials applied within a residential home."}
+     ]},
+    {"says": "Utilize fundamental installation practices to layout and install upper and lower unit cabinets.", "score": 100, "skills": ["Install cabinets", "Describe how to install roofing and are able to install cabinets and countertops", "Cabinet Installation"], "why": "Covers installing cabinets.",
+     "asked_by": [
+      {"college": "Cosumnes River College", "code": "CONST 108", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Utilize fundamental installation practices to layout and install upper and lower unit cabinets."},
+      {"college": "College of the Canyons", "code": "CONST 34", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lab: Construct cabinets, basics stairs, doors, and/or interior finishes using appropriate hand and power tools.", "printed_code": "CONST-034"},
+      {"college": "College of the Desert", "code": "ACT 28", "kind": "objective", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Explain the classes and sizes of typical base and wall kitchen cabinets.", "printed_code": "ACT 028"},
+      {"college": "Cuesta College", "code": "CTCH 232", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Demonstrate the skills and knowledge required to install cabinets."},
+      {"college": "Victor Valley College", "code": "CT 121", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Describe the principles of performing finish carpentry work to include the installation of cabinets, countertops, windows, doors, insulation, drywall, asphalt roofing,and siding."}
+     ]},
+    {"says": "Demonstrate techniques in layout, cutting, fastening, and finishing drywall projects.", "score": 100, "skills": ["Know how to install and finish drywall and cut and fasten trim", "Know how to install and finish gypsum drywall and install trim and moldings", "Drywall Installation", "Drywall Finishing"], "why": "Covers installing and finishing drywall.",
+     "asked_by": [
+      {"college": "Cosumnes River College", "code": "CONST 108", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Demonstrate techniques in layout, cutting, fastening, and finishing drywall projects."},
+      {"college": "Cuesta College", "code": "CTCH 232", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Demonstrate the skills and knowledge required to install and finish drywall."},
+      {"college": "Laney College", "code": "CARP 221", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Demonstrate the process of finishing drywall."},
+      {"college": "Los Angeles Trade Technical College", "code": "CRPNTRY 145", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p5of9.json", "says": "Demonstrate proper installation of drywall, including joint tape at all seams and a full finished skim coat."},
+      {"college": "Victor Valley College", "code": "CT 121", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Describe the principles of performing finish carpentry work to include the installation of cabinets, countertops, windows, doors, insulation, drywall, asphalt roofing,and siding."}
+     ]},
+    {"says": "Utilize fundamental building principles to layout, cut, and install stairs", "score": 90, "skills": ["Understand how to lay out and build floor systems, wall systems, stairs and ceilings/roofs", "Stair Systems", "Stair Layout", "Stairway Construction"], "why": "Covers laying out and building stairs; cutting the parts is not named.",
+     "asked_by": [
+      {"college": "Cosumnes River College", "code": "CONST 108", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Utilize fundamental building principles to layout, cut, and install stairs"},
+      {"college": "College of the Canyons", "code": "CONST 34", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lab: Construct cabinets, basics stairs, doors, and/or interior finishes using appropriate hand and power tools.", "printed_code": "CONST-034"},
+      {"college": "Victor Valley College", "code": "CT 121", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Select the proper tools and techniques and have the skills necessary to install doors, paneling, siding, interior and exterior trim, wood staircases and cabinets."}
+     ]},
+    {"says": "interpret information on finish materials and tasks from blueprints, schedules, and specifications.", "score": 85, "skills": ["Introduced to construction drawings and specifications, and can complete a quantity takeoff", "Read commercial drawings", "Construction Drawings", "Specifications"], "why": "Covers reading construction drawings and specifications; schedules of finishes are not named.",
+     "asked_by": [
+      {"college": "American River College", "code": "CARPT 122", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "interpret information on finish materials and tasks from blueprints, schedules, and specifications."},
+      {"college": "College of the Canyons", "code": "CONST 34", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Construct a cabinet from a set of drawings.", "printed_code": "CONST-034"},
+      {"college": "Cosumnes River College", "code": "CONST 108", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Identify the various styles of interior doors, and demonstrate how to interpret doors specified in working drawings."}
+     ]},
+    {"says": "Demonstrate proper application of exterior house siding and trim.", "score": 60, "skills": ["Describe steel framing materials and types of exterior finishes", "Exterior Finishing", "Exterior Finishes"], "why": "Covers describing exterior finishes; applying siding and exterior trim is not named.",
+     "asked_by": [
+      {"college": "Orange Coast College", "code": "CNST A241", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_42585338847_p3of4.json", "says": "Demonstrate proper application of exterior house siding and trim."},
+      {"college": "Victor Valley College", "code": "CT 121", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Describe the principles of performing finish carpentry work to include the installation of cabinets, countertops, windows, doors, insulation, drywall, asphalt roofing,and siding."}
+     ]}
+   ]},
+  {
+   "id": "CARP M1051",
+   "title": "Rough Carpentry 1 - Tools, Materials, and Foundations",
+   "fits": "The first framing course: tools, materials, floors, walls and roofs.",
+   "on_file": ["City College of San Francisco", "College of the Canyons", "College of the Redwoods", "Cosumnes River College", "Laney College", "Long Beach City College", "Palo Verde College"],
+   "rows": [
+    {"says": "Frame floor, walls, ceiling, stairways, and roof of a small structure.", "score": 85, "skills": ["Understand how to lay out and build floor systems, wall systems, stairs and ceilings/roofs", "Familiar with floor systems, wall systems, and building envelope systems, and have a basic understanding of roof framing, ceiling joists, and stair fabrication", "Explain advanced roof, stair, and wall systems and how to safely install each"], "why": "Covers how to lay out and build floors, walls, stairs, ceilings and roofs; framing a whole structure by hand is not named.",
+     "asked_by": [
+      {"college": "City College of San Francisco", "code": "CNST 111", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p2of4.json", "says": "Frame floor, walls, ceiling, stairways, and roof of a small structure."},
+      {"college": "College of the Canyons", "code": "CONST 30", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lab: Construct a floor and roof system using hand and power tools.", "printed_code": "CONST-030"},
+      {"college": "College of the Redwoods", "code": "CT 90", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "Layout, frame, and sheath walls and roofs."},
+      {"college": "Laney College", "code": "CARP 229", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Frame a wall using all framing components found in a typical wall."},
+      {"college": "Palo Verde College", "code": "BCT 101", "kind": "outcome", "read": "kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json", "says": "Build a wall structure that includes window and door openings."}
+     ]},
+    {"says": "Apply mathematical processes (measuring, computing, applying trigonometry) used in residential construction.", "score": 60, "skills": ["Introduced to construction drawings and specifications, and can complete a quantity takeoff", "Have knowledge of site layout, including differential leveling and angular and distance measurement", "Measurements"], "why": "Covers measuring distances and angles, and taking off quantities; trigonometry is not named.",
+     "asked_by": [
+      {"college": "College of the Redwoods", "code": "CT 80", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "Apply mathematical processes (measuring, computing, applying trigonometry) used in residential construction."},
+      {"college": "College of the Canyons", "code": "CONST 30", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lecture: 2. Solve general construction calculations for various framing, floor, and roof systems.", "printed_code": "CONST-030"},
+      {"college": "Laney College", "code": "CARP 211", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Read a tape measure to an accuracy or one sixteenth of an inch"},
+      {"college": "Long Beach City College", "code": "CONST 230", "kind": "objective", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Compute board footage."},
+      {"college": "Palo Verde College", "code": "BCT 101", "kind": "objective", "read": "kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json", "says": "Read a tape measure and pass a measurement test."}
+     ]},
+    {"says": "Demonstrate the proper use of hand and power tools", "score": 100, "skills": ["Know how to safely use and maintain hand and power tools", "Hand Tools", "Power Tools"], "why": "Covers safe use and care of hand and power tools.",
+     "asked_by": [
+      {"college": "Laney College", "code": "CARP 211", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Demonstrate the proper use of hand and power tools"},
+      {"college": "College of the Canyons", "code": "CONST 30", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Demonstrate the safe and appropriate operation of various power tools used to cut and assemble floor and roof systems.", "printed_code": "CONST-030"},
+      {"college": "Cosumnes River College", "code": "CONST 105", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Identify common hand and power tools used in the construction industry and demonstrate competence in their safe and efficient use."},
+      {"college": "Long Beach City College", "code": "CONST 230", "kind": "objective", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Use hand and power tools safely."}
+     ]},
+    {"says": "Interpret construction documents.", "score": 100, "skills": ["Introduced to construction drawings and specifications, and can complete a quantity takeoff", "Read commercial drawings", "Construction Drawings", "Specifications"], "why": "Covers reading construction drawings and specifications, residential and commercial.",
+     "asked_by": [
+      {"college": "College of the Redwoods", "code": "CT 80", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "Interpret construction documents."},
+      {"college": "College of the Canyons", "code": "CONST 30", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Analyze and interpret specifications and drawings, and evaluate the different types of framing systems.", "printed_code": "CONST-030"},
+      {"college": "Cosumnes River College", "code": "CONST 105", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Recognize and interpret various construction drawings in a set of architectural plans"},
+      {"college": "Long Beach City College", "code": "CONST 230", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Interpret various architectural details/specifications as they relate to the building industry."}
+     ]},
+    {"says": "Estimate the amount of materials needed for various stages of the construction.", "score": 100, "skills": ["Introduced to construction drawings and specifications, and can complete a quantity takeoff", "Quantity Takeoff"], "why": "Covers completing a quantity takeoff.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "CONST 230", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Estimate the amount of materials needed for various stages of the construction."},
+      {"college": "College of the Canyons", "code": "CONST 30", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Estimate material requirements for framing, floor, ceiling, and roof systems.", "printed_code": "CONST-030"},
+      {"college": "Cosumnes River College", "code": "CONST 105", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "estimate quantities of materials needed for simple, residential wood-framed building assemblies, using blueprints."},
+      {"college": "Laney College", "code": "CARP 229", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Calculate all materials for a framing project given construction plans,"}
+     ]},
+    {"says": "Analyze and differentiate the operational and functional properties of framing materials, engineered lumber, and fasteners.", "score": 80, "skills": ["Identify and properly use building materials, fasteners, and adhesives", "Building Materials", "Fasteners and Adhesives"], "why": "Covers identifying and properly using building materials and fasteners; comparing engineered lumber with solid lumber is not named.",
+     "asked_by": [
+      {"college": "City College of San Francisco", "code": "CNST 111", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p2of4.json", "says": "Analyze and differentiate the operational and functional properties of framing materials, engineered lumber, and fasteners."},
+      {"college": "Cosumnes River College", "code": "CONST 105", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "compare and contrast solid sawn lumber with engineered wood products."},
+      {"college": "Laney College", "code": "CARP 211", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Identify and use the proper nails while rough framing."},
+      {"college": "Palo Verde College", "code": "BCT 101", "kind": "objective", "read": "kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json", "says": "Identify tools and materials for each module."}
+     ]},
+    {"says": "Demonstrate basic construction site safety and safe attitudes in all class activities.", "score": 90, "skills": ["Know how to safely use and maintain hand and power tools", "Equipment Safety", "OSHA", "Safety"], "why": "Covers safety, OSHA rules, and safe use of tools and equipment; a student's attitude in class is not named.",
+     "asked_by": [
+      {"college": "Laney College", "code": "CARP 211", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Demonstrate basic construction site safety and safe attitudes in all class activities."},
+      {"college": "City College of San Francisco", "code": "CNST 111", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p2of4.json", "says": "Appraise the safety risks inherent in the carpentry trades and formulate strategies to mitigate them."},
+      {"college": "Palo Verde College", "code": "BCT 101", "kind": "outcome", "read": "kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json", "says": "Identify and safety hazards on the jobsite."}
+     ]},
+    {"says": "Identify the 11 basic framing components of a residential wall.", "score": 85, "skills": ["Understand how to lay out and build floor systems, wall systems, stairs and ceilings/roofs", "Familiar with floor systems, wall systems, and building envelope systems, and have a basic understanding of roof framing, ceiling joists, and stair fabrication", "Wall Systems"], "why": "Covers wall systems and how to lay them out and build them; the framing parts are not named one by one.",
+     "asked_by": [
+      {"college": "Laney College", "code": "CARP 229", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p4of5.json", "says": "Identify the 11 basic framing components of a residential wall."},
+      {"college": "College of the Canyons", "code": "CONST 30", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Describe the construction methods, components, and materials for floor systems.", "printed_code": "CONST-030"},
+      {"college": "Palo Verde College", "code": "BCT 101", "kind": "objective", "read": "kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json", "says": "Identify and describe wall framing members from the students blueprint."}
+     ]},
+    {"says": "Locate a building on a site.", "score": 100, "skills": ["Have knowledge of site layout, including differential leveling and angular and distance measurement", "Site Layout", "Leveling"], "why": "Covers site layout with leveling and with angle and distance measurement.",
+     "asked_by": [
+      {"college": "College of the Redwoods", "code": "CT 90", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "Locate a building on a site."},
+      {"college": "Cosumnes River College", "code": "CONST 105", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "apply techniques in plan reading, surveying, and layout to erect form work pour concrete for foundations"},
+      {"college": "Long Beach City College", "code": "CONST 230", "kind": "objective", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p3of4.json", "says": "Accurately lay out a building site with the transit level."}
+     ]},
+    {"says": "Summarize and evaluate green technologies as they relate to the carpentry trade.", "score": 0, "skills": [], "why": "Green building is not among the skills NCCER lists for carpentry.",
+     "asked_by": [
+      {"college": "City College of San Francisco", "code": "CNST 111", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p2of4.json", "says": "Summarize and evaluate green technologies as they relate to the carpentry trade."},
+      {"college": "Cosumnes River College", "code": "CONST 105", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "discuss topics in sustainability, embodied energy of materials, and the green building movement"}
+     ]}
+   ]},
+  {
+   "id": "CNST M1072",
+   "title": "Stair Building and Framing",
+   "fits": "The stair and roof framing course.",
+   "on_file": ["American River College", "Laney College", "Long Beach City College", "Norco College", "Orange Coast College", "Santa Barbara City College", "Santiago Canyon College"],
+   "rows": [
+    {"says": "Construct three basic roof systems (gable, hip and Dutch Hip) to industry standards.", "score": 70, "skills": ["Understand how to lay out and build floor systems, wall systems, stairs and ceilings/roofs", "Familiar with floor systems, wall systems, and building envelope systems, and have a basic understanding of roof framing, ceiling joists, and stair fabrication", "Explain advanced roof, stair, and wall systems and how to safely install each", "Roof Framing"], "why": "Covers how to lay out and build roofs and install advanced roof systems; gable, hip and Dutch hip roofs are not named.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "CONST 235", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p2of4.json", "says": "Construct three basic roof systems (gable, hip and Dutch Hip) to industry standards."},
+      {"college": "Laney College", "code": "CARP 231", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p1of5.json", "says": "Calculate and construct gable and hip roofs using blueprints"},
+      {"college": "Norco College", "code": "CRP 422E", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Construct a commercial gable roof to industry standards."},
+      {"college": "Norco College", "code": "CRP 423C", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Accurately layout out and construct hip roof framing to print specifications."},
+      {"college": "Santa Barbara City College", "code": "CT 113", "kind": "outcome", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Design and build intersecting gable or hip roofs."},
+      {"college": "Santiago Canyon College", "code": "ACA 022E", "kind": "outcome", "read": "kb/course_outcomes/elumen_sccollege/read_47765423972_p1of2.json", "says": "Construct a commercial gable roof to industry standards.", "printed_code": "ACA022E"},
+      {"college": "Santiago Canyon College", "code": "ACA 023C", "kind": "objective", "read": "kb/course_outcomes/elumen_sccollege/read_47765423972_p1of2.json", "says": "Assemble and properly fasten cut hip roof framing members to support roof sheathing.", "printed_code": "ACA023C"}
+     ]},
+    {"says": "Calculate roof rafter (common) length for various roof systems.", "score": 40, "skills": ["Familiar with floor systems, wall systems, and building envelope systems, and have a basic understanding of roof framing, ceiling joists, and stair fabrication", "Roof Framing", "Measurements"], "why": "Covers roof framing and measurement; working out a rafter's length is not named.",
+     "asked_by": [
+      {"college": "Long Beach City College", "code": "CONST 235", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p2of4.json", "says": "Calculate roof rafter (common) length for various roof systems."},
+      {"college": "Laney College", "code": "CARP 231", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p1of5.json", "says": "Create a building materials list for a given roof including mathematical rafter lengths."},
+      {"college": "Norco College", "code": "CRP 423C", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Calculate dimensions and create a cut list for hip roof framing members."},
+      {"college": "Santa Barbara City College", "code": "CT 113", "kind": "objective", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Figure common rafter length and cuts."},
+      {"college": "Santiago Canyon College", "code": "ACA 023C", "kind": "objective", "read": "kb/course_outcomes/elumen_sccollege/read_47765423972_p1of2.json", "says": "Calculate dimensions and create a cut list for hip roof framing members.", "printed_code": "ACA023C"}
+     ]},
+    {"says": "Analyze prints to determine the hip roof construction elements and apply the appropriate framing methods.", "score": 75, "skills": ["Introduced to construction drawings and specifications, and can complete a quantity takeoff", "Read commercial drawings", "Construction Drawings", "Roof Framing"], "why": "Covers reading construction drawings, and roof framing; hip roofs are not named.",
+     "asked_by": [
+      {"college": "Norco College", "code": "CRP 423C", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Analyze prints to determine the hip roof construction elements and apply the appropriate framing methods."},
+      {"college": "Laney College", "code": "CARP 230", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Calculate and build a set of stairs from blueprints"},
+      {"college": "Orange Coast College", "code": "CNST A112", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_42585338847_p2of4.json", "says": "Calculate the number of treads and risers using the rise and run available from a set of plans."},
+      {"college": "Santiago Canyon College", "code": "ACA 023C", "kind": "outcome", "read": "kb/course_outcomes/elumen_sccollege/read_47765423972_p1of2.json", "says": "Analyze prints to determine and calculate advanced roof framing layout and assembly to industry standards according to print specifications.", "printed_code": "ACA023C"}
+     ]},
+    {"says": "Demonstrate safe and efficient use of framing tools.", "score": 100, "skills": ["Know how to safely use and maintain hand and power tools", "Hand Tools", "Power Tools"], "why": "Covers safe use and care of hand and power tools.",
+     "asked_by": [
+      {"college": "Santa Barbara City College", "code": "CT 113", "kind": "outcome", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Demonstrate safe and efficient use of framing tools."},
+      {"college": "Laney College", "code": "CARP 230", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Demonstrate basic construction site safety in all class activities."},
+      {"college": "Norco College", "code": "CRP 423C", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Demonstrate the proper selection and safe use of tools and equipment."},
+      {"college": "Orange Coast College", "code": "CNST A112", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p2of4.json", "says": "Successfully complete a written comprehensive construction safety examination."},
+      {"college": "Santiago Canyon College", "code": "ACA 023C", "kind": "objective", "read": "kb/course_outcomes/elumen_sccollege/read_47765423972_p1of2.json", "says": "Demonstrate the proper selection and safe use of tools and equipment.", "printed_code": "ACA023C"}
+     ]},
+    {"says": "select appropriate UBC codes necessary to design and construct a stairway.", "score": 0, "skills": [], "why": "Building codes are not among the skills NCCER lists for carpentry.",
+     "asked_by": [
+      {"college": "American River College", "code": "CARPT 180", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "select appropriate UBC codes necessary to design and construct a stairway."},
+      {"college": "Laney College", "code": "CARP 230", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Evaluate a set of stairs and assess their compliance to the uniform building codes."},
+      {"college": "Norco College", "code": "CRP 423C", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Identify hip roof elements, hardware, terms and building codes used in commercial framing construction."},
+      {"college": "Orange Coast College", "code": "CNST A112", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p2of4.json", "says": "Properly identify the code requirements for residential and commercial stairs"},
+      {"college": "Santiago Canyon College", "code": "ACA 023C", "kind": "objective", "read": "kb/course_outcomes/elumen_sccollege/read_47765423972_p1of2.json", "says": "Identify hip roof elements, hardware, terms and building codes used in commercial framing construction.", "printed_code": "ACA023C"}
+     ]},
+    {"says": "Determine the necessary materials and methods of construction needed to complete a gable roof construction project.", "score": 75, "skills": ["Identify and properly use building materials, fasteners, and adhesives", "Introduced to construction drawings and specifications, and can complete a quantity takeoff", "Familiar with floor systems, wall systems, and building envelope systems, and have a basic understanding of roof framing, ceiling joists, and stair fabrication", "Quantity Takeoff"], "why": "Covers building materials, a quantity takeoff and roof framing at a basic level; gable roofs are not named.",
+     "asked_by": [
+      {"college": "Norco College", "code": "CRP 422E", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p1of4.json", "says": "Determine the necessary materials and methods of construction needed to complete a gable roof construction project."},
+      {"college": "American River College", "code": "CARPT 180", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "estimate the cost and materials for various types of stairs."},
+      {"college": "Laney College", "code": "CARP 230", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Choose the correct materials for the stair type."},
+      {"college": "Laney College", "code": "CARP 231", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p1of5.json", "says": "Create a building materials list for a given roof including mathematical rafter lengths."},
+      {"college": "Orange Coast College", "code": "CNST A112", "kind": "objective", "read": "kb/course_outcomes/cccd/read_42585338847_p2of4.json", "says": "Properly estimate the quantities of materials required for a stair case using a set of plans."},
+      {"college": "Santiago Canyon College", "code": "ACA 022E", "kind": "outcome", "read": "kb/course_outcomes/elumen_sccollege/read_47765423972_p1of2.json", "says": "Determine the necessary materials and methods of construction needed to complete a gable roof construction project.", "printed_code": "ACA022E"}
+     ]},
+    {"says": "Layout, cut and install stringers for a straight run of stairs from one floor to another.", "score": 85, "skills": ["Understand how to lay out and build floor systems, wall systems, stairs and ceilings/roofs", "Stair Systems", "Stair Layout", "Stairway Construction"], "why": "Covers laying out and building stairs; cutting stringers is not named.",
+     "asked_by": [
+      {"college": "Orange Coast College", "code": "CNST A112", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_42585338847_p2of4.json", "says": "Layout, cut and install stringers for a straight run of stairs from one floor to another."},
+      {"college": "Laney College", "code": "CARP 230", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Calculate and build a set of stairs from blueprints"}
+     ]},
+    {"says": "calculate and lay out risers and treads on a stair stringer with a framing square fitted with stair gauges.", "score": 65, "skills": ["Stair Systems", "Stair Layout"], "why": "Covers stair layout; working out risers and treads with a framing square is not named.",
+     "asked_by": [
+      {"college": "American River College", "code": "CARPT 180", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "calculate and lay out risers and treads on a stair stringer with a framing square fitted with stair gauges."},
+      {"college": "Laney College", "code": "CARP 230", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p5of5.json", "says": "Design a stairway based on total rise"},
+      {"college": "Orange Coast College", "code": "CNST A112", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_42585338847_p2of4.json", "says": "Calculate the number of treads and risers using the rise and run available from a set of plans."}
+     ]},
+    {"says": "Identify types of roofs and their components.", "score": 65, "skills": ["Familiar with floor systems, wall systems, and building envelope systems, and have a basic understanding of roof framing, ceiling joists, and stair fabrication", "Roof Framing"], "why": "Covers roof framing at a basic level; the types of roof are not named.",
+     "asked_by": [
+      {"college": "Santa Barbara City College", "code": "CT 113", "kind": "objective", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Identify types of roofs and their components."},
+      {"college": "Laney College", "code": "CARP 231", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p1of5.json", "says": "Identify various roof types and applications."},
+      {"college": "Norco College", "code": "CRP 423C", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Identify hip roof elements, hardware, terms and building codes used in commercial framing construction."},
+      {"college": "Santiago Canyon College", "code": "ACA 023C", "kind": "objective", "read": "kb/course_outcomes/elumen_sccollege/read_47765423972_p1of2.json", "says": "Identify hip roof elements, hardware, terms and building codes used in commercial framing construction.", "printed_code": "ACA023C"}
+     ]}
+   ]}
+ ]
+}

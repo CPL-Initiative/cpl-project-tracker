@@ -1,0 +1,229 @@
+{
+ "credential": "MSSC Certified Logistics Technician (CLT©)",
+ "issuer": "Manufacturing Skill Standards Council (MSSC)",
+ "k": "ce-044488a8-f5d0-418c-ac16-e4be7bd94bf3",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "manufacturing skill standards council mssc|mssc certified logistics technician clt", "commit": "367621fc2f82200cd0d1d9605844ac875a3aa104", "url": "https://www.credly.com/org/mssc/badge/certified-logistics-technician-clt-certification"},
+ "skills": [
+  ["Receiving products", ""],
+  ["Stocking product", ""],
+  ["Processing product orders", ""],
+  ["Preparing packages for shipping", ""],
+  ["Shipping products", ""],
+  ["Inventory control", ""],
+  ["Safe handling of hazardous materials", ""],
+  ["Transportation modes", ""],
+  ["Perform dispatch, routing and tracking operations", ""],
+  ["U.S. measurements", ""],
+  ["Metric system conversion", ""],
+  ["Global supply chain logistics life cycle", ""],
+  ["Logistics environment", ""],
+  ["Material handling equipment", ""],
+  ["Safety principles", ""],
+  ["Safe material handling and equipment operation", ""],
+  ["Quality control principles", ""],
+  ["Workplace communications", ""],
+  ["Teamwork and workplace behavior to solve problems", ""],
+  ["Using computers", ""]
+ ],
+ "courses": [
+  {
+   "id": "BUSI M1374",
+   "title": "Warehouse Management and Material Handling",
+   "fits": "The warehouse course: storage, equipment, inventory and the flow of goods, the work this technician does.",
+   "on_file": ["Bakersfield College", "Barstow Community College", "Chaffey College", "Modesto Junior College", "Moreno Valley College", "Norco College", "Rio Hondo College", "Saddleback College", "San Joaquin Delta College"],
+   "rows": [
+    {"says": "examine, analyze and apply basic concepts and principles of warehouse management in order to address warehousing issues.", "score": 60, "skills": ["Receiving products", "Stocking product", "Processing product orders", "Shipping products", "Inventory control"], "why": "Covers receiving, stocking, orders, shipping and inventory control; managing a warehouse is not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "BSAD B49A", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "examine, analyze and apply basic concepts and principles of warehouse management in order to address warehousing issues."},
+      {"college": "Chaffey College", "code": "BUSMGT 430", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Evaluate and apply modern warehouse management methods and techniques in planning and operating a warehouse."},
+      {"college": "Modesto Junior College", "code": "LOGST 205", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p2of3.json", "says": "Examine, analyze and apply basic concepts, principles and technologies of warehouse management in order to address hypothetical or real world warehousing issues."},
+      {"college": "Rio Hondo College", "code": "LOG 110", "kind": "objective", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Evaluate and apply modern warehouse management methods and techniques in planning and operating a warehouse."},
+      {"college": "San Joaquin Delta College", "code": "BUS 86", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Demonstrate competency in contemporary warehouse and distribution center procedures, processes, and documentation."}
+     ]},
+    {"says": "examine information systems and technologies as they relate to the warehouse", "score": 25, "skills": ["Perform dispatch, routing and tracking operations", "Using computers"], "why": "Covers using computers and tracking shipments; warehouse information systems are not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "BSAD B49A", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "examine information systems and technologies as they relate to the warehouse"},
+      {"college": "Barstow Community College", "code": "WARE 54", "kind": "outcome", "read": "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json", "says": "Compare and contrast various types of technologies developed over the past decade to track goods within a warehouse and distribution facility."},
+      {"college": "Chaffey College", "code": "BUSMGT 430", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Evaluate the use of handheld frequency scanners in the warehouse industry."},
+      {"college": "Modesto Junior College", "code": "LOGST 205", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p2of3.json", "says": "Discuss current technologies as well as technology issues and trends in Warehouse Management."},
+      {"college": "Rio Hondo College", "code": "LOG 110", "kind": "objective", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Evaluate the use of handheld frequency scanners in the warehouse industry."},
+      {"college": "Rio Hondo College", "code": "LOG 115", "kind": "objective", "read": "kb/course_outcomes/riohondo/read_44893126504_p2of2.json", "says": "Describe the concept of bar coding inventory."}
+     ]},
+    {"says": "Measure, interpret, report, and communicate information related to productivity, accuracy/quality, and safety.", "score": 40, "skills": ["Safety principles", "Quality control principles", "Workplace communications"], "why": "Covers quality control, safety and workplace communication; measuring productivity is not named.",
+     "asked_by": [
+      {"college": "Chaffey College", "code": "BUSMGT 430", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Measure, interpret, report, and communicate information related to productivity, accuracy/quality, and safety."},
+      {"college": "Moreno Valley College", "code": "BUS 85", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Develop performance metrics for warehouse functions, automation, and safety."},
+      {"college": "Norco College", "code": "BUS 85", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Develop performance metrics for warehouse functions, automation, and safety."},
+      {"college": "Rio Hondo College", "code": "LOG 110", "kind": "outcome", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Presented with a case study, examination, or project, students will demonstrate how to measure, interpret, report, and communicate information related to productivity, accuracy/quality, and safety."},
+      {"college": "Saddleback College", "code": "BUS 226", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p2of2.json", "says": "Discuss the key metrics for inventory performance and explain inventory-related costs."}
+     ]},
+    {"says": "Provided with a hypothetical situation, students will determine the management skills necessary to support the human element in warehouse operations.", "score": 20, "skills": ["Teamwork and workplace behavior to solve problems"], "why": "Covers teamwork and workplace behavior; managing people is left out.",
+     "asked_by": [
+      {"college": "Rio Hondo College", "code": "LOG 110", "kind": "outcome", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Provided with a hypothetical situation, students will determine the management skills necessary to support the human element in warehouse operations."},
+      {"college": "Bakersfield College", "code": "BSAD B49A", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "analyze how a warehouse manager can effectively use all facilities, equipment, and personnel."},
+      {"college": "Chaffey College", "code": "BUSMGT 430", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Determine the management skills necessary to consider the human element in warehouse operations."},
+      {"college": "Moreno Valley College", "code": "BUS 85", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Understand how warehouse and other logistics managers can interact to effectively meet customer needs through integrated use of their overall personnel, facilities and equipment."},
+      {"college": "Norco College", "code": "BUS 85", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Understand how warehouse and other logistics managers can interact to effectively meet customer needs through integrated use of their overall personnel, facilities and equipment."}
+     ]},
+    {"says": "Explain the role and significance of warehousing in the supply chain.", "score": 85, "skills": ["Global supply chain logistics life cycle", "Logistics environment"], "why": "Covers the supply chain life cycle and the logistics environment; the warehouse's own role is not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "BSAD B49A", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "Explain the role and significance of warehousing in the supply chain."},
+      {"college": "Moreno Valley College", "code": "BUS 85", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Explain the reasons for warehousing in the supply chain."},
+      {"college": "Norco College", "code": "BUS 85", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p4of4.json", "says": "Explain the reasons for warehousing in the supply chain."},
+      {"college": "Saddleback College", "code": "BUS 226", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p2of2.json", "says": "List and explain the reasons for warehousing and the various types of warehouses."}
+     ]},
+    {"says": "analyze a company’s safety regulations to ensure OSHA compliance.", "score": 55, "skills": ["Safe handling of hazardous materials", "Safety principles", "Safe material handling and equipment operation"], "why": "Covers safety principles and safe handling, hazardous materials included; OSHA rules and a company's compliance are not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "BSAD B49A", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "analyze a company’s safety regulations to ensure OSHA compliance."},
+      {"college": "Barstow Community College", "code": "WARE 54", "kind": "objective", "read": "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json", "says": "Study various Federal agencies roles and their over site for safety, movement (transportation) and environmental concerns."},
+      {"college": "Saddleback College", "code": "BUS 226", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p2of2.json", "says": "Understand and assume responsibility for a safe and secure workplace environment."}
+     ]},
+    {"says": "Determine the typical flow of merchandise through a distribution center or warehouse.", "score": 100, "skills": ["Receiving products", "Stocking product", "Processing product orders", "Preparing packages for shipping", "Shipping products"], "why": "Covers receiving, stocking, processing, packing and shipping, the whole path through a warehouse.",
+     "asked_by": [
+      {"college": "Chaffey College", "code": "BUSMGT 430", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Determine the typical flow of merchandise through a distribution center or warehouse."},
+      {"college": "Rio Hondo College", "code": "LOG 110", "kind": "objective", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Determine the typical flow of merchandise through a distribution center or warehouse."},
+      {"college": "Saddleback College", "code": "BUS 226", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p2of2.json", "says": "Detail the major warehouse functions."}
+     ]},
+    {"says": "Presented with an inventory situation, students will describe the value in and practice of physical inventories and cycle counting.", "score": 60, "skills": ["Inventory control"], "why": "Covers inventory control; physical counts and cycle counting are not named.",
+     "asked_by": [
+      {"college": "Rio Hondo College", "code": "LOG 115", "kind": "outcome", "read": "kb/course_outcomes/riohondo/read_44893126504_p2of2.json", "says": "Presented with an inventory situation, students will describe the value in and practice of physical inventories and cycle counting."},
+      {"college": "Saddleback College", "code": "BUS 226", "kind": "objective", "read": "kb/course_outcomes/saddleback/read_44892658073_p2of2.json", "says": "List and describe the tools and techniques used for inventory control."},
+      {"college": "San Joaquin Delta College", "code": "BUS 86", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Calculate various elements of inventory control."}
+     ]},
+    {"says": "Identify and evaluate the methods used to improve productivity and quality control of warehouse operations.", "score": 50, "skills": ["Quality control principles"], "why": "Covers quality control principles; improving productivity is not named.",
+     "asked_by": [
+      {"college": "Chaffey College", "code": "BUSMGT 430", "kind": "objective", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Identify and evaluate the methods used to improve productivity and quality control of warehouse operations."},
+      {"college": "Bakersfield College", "code": "BSAD B49A", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "Analyze the individual processes within a warehouse to improve efficiency, quality, and accuracy."},
+      {"college": "Rio Hondo College", "code": "LOG 110", "kind": "objective", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Identify and evaluate the methods used to improve productivity and quality control in warehouse operations."}
+     ]},
+    {"says": "Appraise and determine the best methods for storage and recommend the equipment needed to facilitate a cost-effective and efficient warehouse or distribution facility.", "score": 45, "skills": ["Stocking product", "Material handling equipment", "Safe material handling and equipment operation"], "why": "Covers stocking and the safe use of material handling equipment; choosing storage methods and equipment for a building is left out.",
+     "asked_by": [
+      {"college": "Barstow Community College", "code": "WARE 54", "kind": "outcome", "read": "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json", "says": "Appraise and determine the best methods for storage and recommend the equipment needed to facilitate a cost-effective and efficient warehouse or distribution facility."},
+      {"college": "Bakersfield College", "code": "BSAD B49A", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "Identify ways to use the handling equipment and storage systems to be more efficient in the warehouse."}
+     ]}
+   ]},
+  {
+   "id": "BUSI M1228",
+   "title": "International Documentation and Supply Chain Management",
+   "fits": "The supply chain course: moving goods, and the documents that go with them.",
+   "on_file": ["Bakersfield College", "Barstow Community College", "Chaffey College", "Coastline Community College", "College of Alameda", "Grossmont College", "Long Beach City College", "Modesto Junior College", "Moorpark College", "Mt. San Antonio College", "Oxnard College", "Palomar College", "Rio Hondo College", "Santa Barbara City College", "Southwestern College"],
+   "rows": [
+    {"says": "explain the essential elements of the global supply chain.", "score": 90, "skills": ["Global supply chain logistics life cycle", "Logistics environment"], "why": "Covers the global supply chain life cycle and the logistics environment; the elements are not listed one by one.",
+     "asked_by": [
+      {"college": "Moorpark College", "code": "BUS M72", "kind": "outcome", "read": "kb/course_outcomes/vcccd_moorpark/read_52129237815_p1of1.json", "says": "explain the essential elements of the global supply chain."},
+      {"college": "Coastline Community College", "code": "MGMT C171", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_43984094171_p1of2.json", "says": "Discuss the processes and functions in a supply chain."},
+      {"college": "Long Beach City College", "code": "IBUS 52", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p1of4.json", "says": "Examine the primary elements of the language and theories of the Supply Chain environment."},
+      {"college": "Mt. San Antonio College", "code": "BUSM 53", "kind": "outcome", "read": "kb/course_outcomes/mtsac/read_44710704435_p1of5.json", "says": "I am able to identify and explain elements of an organization's supply chain."},
+      {"college": "Oxnard College", "code": "LOGI R101", "kind": "outcome", "read": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json", "says": "Explain essential elements of the global supply chain"},
+      {"college": "Rio Hondo College", "code": "LOG 101", "kind": "outcome", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Presented with a case study, examination, or project, students will evaluate the internal operation of the organization and propose a description of the supply chain."}
+     ]},
+    {"says": "Discuss current technologies as well as technology issues and trends in Supply Chain Management.", "score": 20, "skills": ["Perform dispatch, routing and tracking operations", "Using computers"], "why": "Covers using computers and tracking; supply chain technology and its trends are not named.",
+     "asked_by": [
+      {"college": "Modesto Junior College", "code": "LOGST 202", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p3of3.json", "says": "Discuss current technologies as well as technology issues and trends in Supply Chain Management."},
+      {"college": "Bakersfield College", "code": "BSAD B49C", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "analyze current information systems and technologies in supply chain management."},
+      {"college": "Palomar College", "code": "BUS 130", "kind": "outcome", "read": "kb/course_outcomes/palomar/read_44695267546_p4of4.json", "says": "Compare information technology systems in supply chain management, including the use of software, analytics, and automation."},
+      {"college": "Rio Hondo College", "code": "LOG 101", "kind": "outcome", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Given a supply chain management situation, students will assess and prescribe the types of technology used to boost supply chain efficiency and responsiveness."}
+     ]},
+    {"says": "Examine, analyze and apply basic concepts and processes of Supply Chain Management in order to address hypothetical or real world supply chain issues.", "score": 50, "skills": ["Shipping products", "Inventory control", "Global supply chain logistics life cycle"], "why": "Covers the supply chain life cycle, inventory control and shipping; managing the chain is not named.",
+     "asked_by": [
+      {"college": "Modesto Junior College", "code": "LOGST 202", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p3of3.json", "says": "Examine, analyze and apply basic concepts and processes of Supply Chain Management in order to address hypothetical or real world supply chain issues."},
+      {"college": "Bakersfield College", "code": "BSAD B49C", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "examine, analyze, and apply basic concepts and processes of supply chain management to address supply chain issues."},
+      {"college": "College of Alameda", "code": "BUS 114", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Demonstrate proficiency to apply the knowledge of the principles of supply chain management."},
+      {"college": "Long Beach City College", "code": "IBUS 52", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p1of4.json", "says": "Apply learned concepts to solve complex supply chain issues."}
+     ]},
+    {"says": "Explain how supply chains must be integral to an organization's strategic goals.", "score": 10, "skills": ["Global supply chain logistics life cycle"], "why": "Covers the supply chain life cycle; a company's strategic goals are not named.",
+     "asked_by": [
+      {"college": "Coastline Community College", "code": "MGMT C171", "kind": "outcome", "read": "kb/course_outcomes/cccd/read_43984094171_p1of2.json", "says": "Explain how supply chains must be integral to an organization's strategic goals."},
+      {"college": "Rio Hondo College", "code": "LOG 101", "kind": "outcome", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Provided a hypothetical scenario, students will identify methods for aligning the supply chain with market demand."},
+      {"college": "Santa Barbara City College", "code": "MKT 212", "kind": "outcome", "read": "kb/course_outcomes/sbcc/read_48525689418_p2of2.json", "says": "Explain how supply chain management is essential for the integration of key business processes in the creation of value for customers and stakeholders."}
+     ]},
+    {"says": "identify key issues of tracking and transporting goods.", "score": 75, "skills": ["Transportation modes", "Perform dispatch, routing and tracking operations"], "why": "Covers doing dispatch, routing and tracking, and the modes of transportation; the issues that arise are not named.",
+     "asked_by": [
+      {"college": "Moorpark College", "code": "BUS M72", "kind": "outcome", "read": "kb/course_outcomes/vcccd_moorpark/read_52129237815_p1of1.json", "says": "identify key issues of tracking and transporting goods."},
+      {"college": "Oxnard College", "code": "LOGI R101", "kind": "outcome", "read": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json", "says": "Identify key issues of tracking and transporting goods"}
+     ]},
+    {"says": "Compare and contrast contracts, basic ordering agreements, rules of compliance, and acceptable forms of documentation", "score": 0, "skills": [], "why": "Contracts and trade documents are not among the skills MSSC lists.",
+     "asked_by": [
+      {"college": "Oxnard College", "code": "LOGI R101", "kind": "outcome", "read": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json", "says": "Compare and contrast contracts, basic ordering agreements, rules of compliance, and acceptable forms of documentation"},
+      {"college": "Grossmont College", "code": "BUS 261", "kind": "outcome", "read": "kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json", "says": "Evaluate legal and cultural requirements associated with the international movement of goods and services."}
+     ]},
+    {"says": "Student will be able to measure and evaluate Logistics performance in global Supply Chains. (ISLO 4; BUS 126)", "score": 15, "skills": ["Quality control principles"], "why": "Covers quality control principles; measuring logistics performance is not named.",
+     "asked_by": [
+      {"college": "Southwestern College", "code": "BUS 126", "kind": "outcome", "read": "kb/course_outcomes/grok_southwestern/read_20261210185101_p1of1.json", "says": "Student will be able to measure and evaluate Logistics performance in global Supply Chains. (ISLO 4; BUS 126)"},
+      {"college": "Palomar College", "code": "BUS 130", "kind": "outcome", "read": "kb/course_outcomes/palomar/read_44695267546_p4of4.json", "says": "Critically analyze the key drivers of supply chain performance, including cost, speed, quality, flexibility, and sustainability."}
+     ]},
+    {"says": "I am able to explain the relationship of suppliers and distributors to ensure optimal supplies of materials in an organization.", "score": 15, "skills": ["Global supply chain logistics life cycle"], "why": "Covers the supply chain life cycle; suppliers and distributors are not named.",
+     "asked_by": [
+      {"college": "Mt. San Antonio College", "code": "BUSM 53", "kind": "outcome", "read": "kb/course_outcomes/mtsac/read_44710704435_p1of5.json", "says": "I am able to explain the relationship of suppliers and distributors to ensure optimal supplies of materials in an organization."},
+      {"college": "Santa Barbara City College", "code": "MKT 212", "kind": "outcome", "read": "kb/course_outcomes/sbcc/read_48525689418_p2of2.json", "says": "Identify chain process integration involvinb collaborative work between buyers and suppliers, joint product development, common systems and shared information."}
+     ]},
+    {"says": "Write problem-solving reports to effectively present supply chain factual data, analyses, and recommendations.", "score": 15, "skills": ["Workplace communications"], "why": "Covers workplace communications; written reports are not named.",
+     "asked_by": [
+      {"college": "Modesto Junior College", "code": "LOGST 202", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p3of3.json", "says": "Write problem-solving reports to effectively present supply chain factual data, analyses, and recommendations."},
+      {"college": "Bakersfield College", "code": "BSAD B49C", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "analyze problem solving reports to effectively present factual supply chain data, analyses, and recommendations."}
+     ]},
+    {"says": "Work effectively as part of a team.", "score": 100, "skills": ["Teamwork and workplace behavior to solve problems"], "why": "Covers teamwork and workplace behavior to solve problems.",
+     "asked_by": [
+      {"college": "Modesto Junior College", "code": "LOGST 202", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p3of3.json", "says": "Work effectively as part of a team."}
+     ]}
+   ]},
+  {
+   "id": "BUSI M1394",
+   "title": "Principles of Logistics",
+   "fits": "The first logistics course: transportation, warehousing, inventory and the supply chain.",
+   "on_file": ["Barstow Community College", "Moreno Valley College", "Norco College", "Palomar College", "Riverside City College"],
+   "rows": [
+    {"says": "Know the types of forecasts that might be needed (e.g. time series, trend or seasonal), and how these projections are applied.", "score": 0, "skills": [], "why": "Forecasting is not among the skills MSSC lists.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "BUS 80", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Know the types of forecasts that might be needed (e.g. time series, trend or seasonal), and how these projections are applied."},
+      {"college": "Barstow Community College", "code": "WARE 55", "kind": "objective", "read": "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json", "says": "Prepare economic order model and assumptions to forecast accurate replenishment criteria."},
+      {"college": "Norco College", "code": "BUS 80", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Know the types of forecasts that might be needed (e.g. time series, trend or seasonal), and how these projections are applied."},
+      {"college": "Palomar College", "code": "BUS 129", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p3of4.json", "says": "Asses the accuracy and interpret the results of forecasts;"},
+      {"college": "Riverside City College", "code": "BUS 80", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Know the types of forecasts that might be needed (e.g. time series, trend or seasonal), and how these projections are applied."}
+     ]},
+    {"says": "Compare key roles and objectives of the logistics disciplines (warehousing, transportation, service contracting, purchasing, global logistics, etc.)", "score": 45, "skills": ["Transportation modes", "Global supply chain logistics life cycle", "Logistics environment"], "why": "Covers transportation, the supply chain and the logistics environment; purchasing and contracting are not named.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "BUS 80", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Compare key roles and objectives of the logistics disciplines (warehousing, transportation, service contracting, purchasing, global logistics, etc.)"},
+      {"college": "Norco College", "code": "BUS 80", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Compare key roles and objectives of the logistics disciplines (warehousing, transportation, service contracting, purchasing, global logistics, etc.)"},
+      {"college": "Riverside City College", "code": "BUS 80", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Compare key roles and objectives of the logistics disciplines (warehousing, transportation, service contracting, purchasing, global logistics, etc.)"}
+     ]},
+    {"says": "Analyze points of interaction between logistics and other departments within a business organization.", "score": 15, "skills": ["Logistics environment"], "why": "Covers the logistics environment; the other departments of a business are not named.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "BUS 80", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Analyze points of interaction between logistics and other departments within a business organization."},
+      {"college": "Norco College", "code": "BUS 80", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Analyze points of interaction between logistics and other departments within a business organization."},
+      {"college": "Riverside City College", "code": "BUS 80", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Analyze points of interaction between logistics and other departments within a business organization."}
+     ]},
+    {"says": "Recognize and demonstrate aspects of product distribution that are critical to customer satisfaction.", "score": 45, "skills": ["Processing product orders", "Preparing packages for shipping", "Shipping products"], "why": "Covers processing, packing and shipping orders; customer satisfaction is not named.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "BUS 80", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Recognize and demonstrate aspects of product distribution that are critical to customer satisfaction."},
+      {"college": "Norco College", "code": "BUS 80", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Recognize and demonstrate aspects of product distribution that are critical to customer satisfaction."},
+      {"college": "Riverside City College", "code": "BUS 80", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p3of4.json", "says": "Recognize and demonstrate aspects of product distribution that are critical to customer satisfaction."}
+     ]},
+    {"says": "Compare and contrast the five basic models of transportation: air, motor, pipeline, rail and water.", "score": 85, "skills": ["Transportation modes"], "why": "Covers transportation modes; the five are not listed one by one.",
+     "asked_by": [
+      {"college": "Barstow Community College", "code": "WARE 55", "kind": "outcome", "read": "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json", "says": "Compare and contrast the five basic models of transportation: air, motor, pipeline, rail and water."},
+      {"college": "Palomar College", "code": "BUS 129", "kind": "outcome", "read": "kb/course_outcomes/palomar/read_44695267546_p3of4.json", "says": "Compare the various modes of transportation used in logistics, such as road, rail, air, and sea, and explain their advantages and disadvantages in different domestic and global scenarios."}
+     ]},
+    {"says": "Examine and explain the various components of supply chain management.", "score": 70, "skills": ["Global supply chain logistics life cycle"], "why": "Covers the global supply chain life cycle; managing each part of it is not named.",
+     "asked_by": [
+      {"college": "Barstow Community College", "code": "WARE 55", "kind": "outcome", "read": "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json", "says": "Examine and explain the various components of supply chain management."},
+      {"college": "Palomar College", "code": "BUS 129", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p3of4.json", "says": "Discuss the importance of supply chain development;"}
+     ]},
+    {"says": "Formulate the details of planning and control processes in logistics management.", "score": 25, "skills": ["Inventory control", "Perform dispatch, routing and tracking operations"], "why": "Covers inventory control, dispatch and routing; planning a logistics operation is not named.",
+     "asked_by": [
+      {"college": "Barstow Community College", "code": "WARE 55", "kind": "outcome", "read": "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json", "says": "Formulate the details of planning and control processes in logistics management."}
+     ]},
+    {"says": "Appraise options and compare technological approaches used to manage the flow of goods and services through international zones.", "score": 15, "skills": ["Perform dispatch, routing and tracking operations", "Using computers"], "why": "Covers using computers and tracking; comparing technologies for international trade is left out.",
+     "asked_by": [
+      {"college": "Palomar College", "code": "BUS 129", "kind": "outcome", "read": "kb/course_outcomes/palomar/read_44695267546_p3of4.json", "says": "Appraise options and compare technological approaches used to manage the flow of goods and services through international zones."}
+     ]},
+    {"says": "Evaluate the importance of statistical process controls for improving quality including six sigma and lean;", "score": 30, "skills": ["Quality control principles"], "why": "Covers quality control principles; statistical control, six sigma and lean are not named.",
+     "asked_by": [
+      {"college": "Palomar College", "code": "BUS 129", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p3of4.json", "says": "Evaluate the importance of statistical process controls for improving quality including six sigma and lean;"}
+     ]}
+   ]}
+ ]
+}
