@@ -3500,6 +3500,11 @@ jobs:
       - name: Course outcomes read (outcomes as printed, slices, pages only)
         if: matrix.shard == 5
         run: python3 tests/course_outcomes_read_test.py
+      # RCCD and Reedley renamed-course crosswalk: every row has a source URL or
+      # an unmatched reason. The file is not a load. Pure-stdlib python.
+      - name: RCCD and Reedley renamed course codes (shape, source or reason)
+        if: matrix.shard == 5
+        run: python3 tests/renamed_course_codes_rccd_reedley_test.py
       # Feather River's, Palomar's and Mt. San Antonio's readers (S689): a table's
       # column header is never an SLO, Palomar's Specific Course Objectives are
       # objectives, a report that prints no objectives files none, and Mt. San
