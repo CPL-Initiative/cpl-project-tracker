@@ -165,7 +165,7 @@
     },
     {
      "row": "#coci-lookup-root .ccl-table tbody tr",
-     "with": "Madera"
+     "with": "BA\\s*27\\b[\\s\\S]*Madera|Madera[\\s\\S]*BA\\s*27\\b"
     }
    ],
    "must": [
