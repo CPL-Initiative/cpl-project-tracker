@@ -4,7 +4,7 @@
 Fixtures only, never the nightly live counts, so a load or a rebuild never moves these checks. The failure modes:
   (1) a course loaded under a zero-padded code (Solano's ACCT 001 for COCI's ACCT 1) counted as missing, or two
       distinct courses that fold to one key (ACCT 10 and ACCT 010 at one college) merged into one;
-  (2) a misfiled row (tenant_college_differs, control_number_conflict) counted as loaded: Cerritos read "in progress"
+  (2) a misfiled row (control_number_conflict) counted as loaded: Cerritos read "in progress"
       on East LA's PUBSERV 155 filed as its AUTO 205;
   (3) a note deciding "stuck" beside loaded records, or a past-dated note printed as a promise;
   (4) "Nothing needed for SLOs now" taken from a bare count instead of the scheduler's done/gap test; SDCCE and Santa
@@ -63,7 +63,7 @@ courses = ([{"college": SOL, "program_control_number": "P0", "course_code": c, "
 outs, i = [], 0
 for college, code, kind, flags in ((SOL, "ACCT 001", "slo", None), (SOL, "ACCT 002", "objective", ["missing_slos"]),
                                    (WV, "ACCT010", "slo", None), (WV, "BUS 01", "slo", []),
-                                   (CER, "AUTO 205", "slo", ["tenant_college_differs"]),
+                                   (CER, "AUTO 205", "slo", ["control_number_conflict"]),
                                    (CER, "AUTO 206", "objective", ["control_number_conflict", "missing_slos"]),
                                    (HAN, "ART 1", "slo", ["queue_verdict_stale"])):
     i += 1
@@ -81,14 +81,15 @@ check("⭐ Solano: ACCT 001 and ACCT 002 meet ACCT 1 and ACCT 2 on Active progra
 check("⭐ West Valley: the colliding ACCT 10 / ACCT 010 stay two courses; ACCT010 meets only itself; BUS 01 meets BUS 1",
       wv["program_courses"]["active_courses"] == 3 and wv["outcomes"]["slo_courses_on_active"] == 2
       and wv["program_courses"]["key_collisions"] == 1 and sol["program_courses"]["key_collisions"] == 0, (wv["program_courses"], wv["outcomes"]))
-check("⭐ GUARD: a Cerritos whose only rows are misfiled stays at 0 loaded (tenant_college_differs, control_number_conflict)",
+check("⭐ GUARD: a Cerritos whose only rows are misfiled stays at 0 loaded (control_number_conflict)",
       cer["outcomes"]["slo_courses_on_active"] == 0 and cer["outcomes"]["objective_courses_on_active"] == 0
       and cer["outcomes"]["slo_courses"] == 0, cer["outcomes"])
 check("a row with another flag (a batch flag) still counts as loaded", han["outcomes"]["slo_courses_on_active"] == 1, han["outcomes"])
 check("a statewide outline's objectives count toward no college's own collection (S881)", not LO.counts_toward_loaded(["statewide_template"])
       and LO.NOT_LOADED_FLAGS == LO.MISFILED_FLAGS + LO.STAND_IN_FLAGS)
-check("counts_toward_loaded names exactly the two misfiled flags",
-      not LO.counts_toward_loaded(["tenant_college_differs"]) and not LO.counts_toward_loaded(["x", "control_number_conflict"])
+check("counts_toward_loaded: a control number that disagrees is misfiled; an outline another college's read files here counts (S881)",
+      LO.MISFILED_FLAGS == ("control_number_conflict",) and not LO.counts_toward_loaded(["x", "control_number_conflict"])
+      and LO.counts_toward_loaded(["tenant_college_differs"]) and not LO.counts_toward_loaded(["tenant_college_differs", "control_number_conflict"])
       and LO.counts_toward_loaded(["queue_verdict_stale"]) and LO.counts_toward_loaded(None))
 
 # (2b) a program-record prefix the outlines leave out (Palomar's AP, N and NAP; S866n)
@@ -161,7 +162,7 @@ douts = [{"id": j, "college": n, "course_code": c, "kind": kd, "loaded_at": "202
                                          (SOL, "BIOL 116", "slo")), 1)]
 for r in douts:
     if r["course_code"] == "HIST C1001":
-        r["flags"] = ["tenant_college_differs"]
+        r["flags"] = ["control_number_conflict"]
 dblock = L.read(L.Fixture({"coci_college_programs": dprogs, "coci_program_courses": dcourses, "course_outcomes": douts,
                            "program_requirement_records": [], "program_source_registry": []}), resolve)
 dvc, sol3 = (dblock["colleges"].get(str(resolve(n))) for n in (DVC, SOL))
@@ -173,6 +174,27 @@ check("⭐ the live read: Diablo Valley's five Active courses stay five; SLOs on
       and sol3["outcomes"]["slo_courses_on_active"] == 0 and sol3["outcomes"]["slo_renamed_credited"] == 0, (dvc, sol3))
 check("the statewide sum carries the credited counts, so the figure can be taken out again",
       L.statewide(dblock["colleges"])["outcomes"]["slo_renamed_credited"] == 2, L.statewide(dblock["colleges"]).get("outcomes"))
+
+# (2d) one outline for a family of courses (Chaffey's GEOG 16ABC is the outline of GEOG 16A, 16B and 16C; S881). The loader
+# files it under each (tests/course_outcomes_load_test.py); the rule that says which is here.
+MTN = "Field Geography: Mountains"
+FAM = {"GEOG16A": {MTN}, "GEOG16B": {"Field geography - mountains"}, "GEOG16C": {MTN}}
+check("⭐ a family code names its courses as it spells them, and only for letters in alphabetical order after the number",
+      CK.family_members("GEOG 16ABC") == ["GEOG 16A", "GEOG 16B", "GEOG 16C"]
+      and CK.family_members("danc 287abcd") == ["DANC 287A", "DANC 287B", "DANC 287C", "DANC 287D"]
+      and CK.family_members("MATH 003BC") == ["MATH 003B", "MATH 003C"]
+      and not any(CK.family_members(c) for c in ("GEOG 16A", "ANTH C1200HL", "GEOG 16AC", "GEOG 16BA", "ABC", "", None)))
+check("⭐ GUARD: a family outline is for a course only under the same title, word for word: three field courses take it, a "
+      "calculus supplement is never the outline of the course it supplements, and a blank title is no title",
+      CK.family_names("GEOG 16ABC", MTN, FAM) == (["GEOG 16A", "GEOG 16B", "GEOG 16C"], [])
+      and CK.family_names("PHYS 108BC", "General Physics II (Calculus Supplement)", {"PHYS108B": {"General Physics II"}})
+      == ([], ["PHYS 108B"])
+      and CK.family_names("GEOG 16ABC", MTN, dict(FAM, GEOG16B={"Field Geography: Coasts"}))
+      == (["GEOG 16A", "GEOG 16C"], ["GEOG 16B"])
+      and CK.family_names("GEOG 16ABC", "", {"GEOG16A": {""}}) == ([], ["GEOG 16A"]))
+check("⭐ GUARD: a joined code that is itself a course on an Active program is no family, and a course on none is not named",
+      CK.family_names("PE 106ABC", "Softball Team", {"PE106ABC": {"Softball Team"}, "PE106A": {"Softball Team"}}) == ([], [])
+      and CK.family_names("GEOG 16ABC", MTN, {"GEOG16A": {MTN}}) == (["GEOG 16A"], []) and CK.family_names("GEOG 16ABC", MTN, {}) == ([], []))
 
 # (3) precedence and dated notes
 check("⭐ state: a held note with loaded courses is progress; held with 0 loaded is stuck; all loaded is done",

@@ -51,6 +51,23 @@ REPORTS_WITHOUT_OBJECTIVES_BY_HOST = {
 }
 
 
+# The words a report prints over its own objectives, for each report where a line of the course content has carried an
+# objectives heading too (S881). A practicum teaches "Learning Objectives" and a police course opens on "Course
+# objectives"; the outline prints the topic as a line of its content, and the reader took the lines after it, topics
+# and assignments, as the course's objectives. A report's headings come from its template, the same letters on every
+# page, so a list under any other words is a topic, capitals included. The counts are lists filed by December 31, 2026:
+# the ones under these words, and the ones under others, each of which was read whole and holds no objective of its
+# course. Every other report with 100 or more filed lists prints one heading over all of them.
+OWN_OBJECTIVES_HEADING = {
+    "saddleback.curriqunet.com/201": "Course Content - Learning Objectives",   # 1,290, and 11 (AUTO 180WE)
+    "hancockcollege.curriqunet.com/296": "Course Objectives",                  # 903, and 6 (EMS 319)
+    "shasta.curriqunet.com/1": "Objectives",                                   # 864, and 2 (FTWO 125)
+    "victorvalley.curriqunet.com/270": "Instructional Objectives",             # 841, and 5 (ENGL C1001)
+    "riohondo.curriqunet.com/358": "Course Objectives",                        # 875, and 1 (THTR 231)
+    "delta.curricunet.com/248": "Course Objectives",                           # 971, and 2 (ECE 32B, AJ 30)
+}
+
+
 def report_key(url):
     """A report's host and reportId (frc.curriqunet.com/485), or None when the address names no reportId."""
     import re
@@ -65,3 +82,8 @@ def prints_objectives(url) -> bool:
     the system's own record decides."""
     key = report_key(url)
     return key not in REPORTS_WITHOUT_OBJECTIVES and key not in REPORTS_WITHOUT_OBJECTIVES_BY_HOST
+
+
+def own_heading(url):
+    """The words this report prints over its objectives (OWN_OBJECTIVES_HEADING), or None where none are recorded."""
+    return OWN_OBJECTIVES_HEADING.get(report_key(url))

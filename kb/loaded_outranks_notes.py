@@ -9,9 +9,9 @@ outcomes first (kb/_commons_data_live.py, scripts/next_slo_colleges.py, kb/_cor_
 kb/_build_commons_data_status.py; commons_data.js mirrors state() as outlineState). Programs, catalogs and
 credentials take the same three parts when they need them:
 
-  1. a misfiled row never counts as loaded (MISFILED_FLAGS: a row the reader filed under another college, or whose
-     control number disagrees with the course); a batch carries its own flag, and one filter removes it
-     (course_outcomes_delete_by_flag refuses these two flags, kb/migrations/2026-12-01_s761_course_outcomes_flags.sql);
+  1. a misfiled row never counts as loaded (MISFILED_FLAGS: its control number disagrees with the course); a batch
+     carries its own flag, and one filter removes it (course_outcomes_delete_by_flag refuses KEPT_FLAGS,
+     kb/migrations/2026-12-01_s761_course_outcomes_flags.sql);
   2. state(): a note decides "stuck" only when nothing is loaded; anything loaded is progress, all of it done;
   3. note_words(): a curated note prints beside its live figures, and a note whose date has passed with no outcome
      says so, never a past date as a promise.
@@ -22,7 +22,10 @@ from __future__ import annotations
 import datetime as dt
 import re
 
-MISFILED_FLAGS = ("tenant_college_differs", "control_number_conflict")
+MISFILED_FLAGS = ("control_number_conflict",)
+# tenant_college_differs left the list above on Dec 31 (S881): since #6003 the reader files a row under another college
+# only where the course there has the outline's code or title, so the row is that college's own outline and counts.
+KEPT_FLAGS = ("tenant_college_differs",) + MISFILED_FLAGS   # a batch delete never removes a row with one of these
 # Not the college's own print: the statewide outline's objectives, standing in for a common course (kb/_statewide_objectives.py).
 STAND_IN_FLAGS = ("statewide_template",)
 NOT_LOADED_FLAGS = MISFILED_FLAGS + STAND_IN_FLAGS
@@ -30,7 +33,7 @@ STUCK_NOTES = ("none", "held")
 
 
 def counts_toward_loaded(flags) -> bool:
-    """False for a row a misfiled or a stand-in flag marks; every other row counts."""
+    """False for a row a misfiled or a stand-in flag marks; every other row counts, one from another college's read too."""
     return not (set(flags or ()) & set(NOT_LOADED_FLAGS))
 
 
