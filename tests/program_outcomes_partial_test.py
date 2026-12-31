@@ -67,7 +67,7 @@ check(sum(said.values()) == 112 and set(said) == {"complete", "split", "keep", "
       set(LISTS) | set(STAND) == {(s, cn) for s, v in PAIRS.items() for cn in v} and not set(LISTS) & set(STAND),
       "each of the 112 pairs is completed, split, kept or told apart, and none is in two of them", dict(said))
 check(all(r.get("why") for v in PAIRS.values() for r in v.values() if r["verdict"] in ("keep", "differs")) and
-      all(s["why"] == PAIRS[slug][cn]["why"] for (slug, cn), s in STAND.items()), "a list that stands says why, in the table and in the receipt")
+      all(s["why"] == PAIRS[slug][cn].get("why") for (slug, cn), s in STAND.items()), "a list that stands says why, in the table and in the receipt")
 
 # ── a printed set of another award never lands on a record ───────────────────────────────────────────────────────────
 for slug, cn, what in (("mt_san_jacinto", "41764", "a department's list"), ("ca_ada", "35986", "a department's list"),
