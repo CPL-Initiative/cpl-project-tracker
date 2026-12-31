@@ -562,6 +562,7 @@
     "report_live_wiring.test.js": 20,
     "report_session97.test.js": 26,
     "retheme_tokens.test.js": null,
+    "review_skills_on_file.test.js": 16,
     "reviewer_signin.test.js": 42,
     "reviewer_signin_code_box_persists.test.js": 34,
     "reviewer_signin_email_code.test.js": 30,
