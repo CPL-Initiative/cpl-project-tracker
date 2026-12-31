@@ -2405,7 +2405,7 @@
     "ESL 612, KINPP 17, PSYCH 41: not named on the public course list"
    ],
    "found_on": "2026-12-04",
-   "recheck_on": "2026-12-30",
+   "recheck_on": "2027-01-07",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 10,
@@ -2419,7 +2419,7 @@
    ],
    "pillar": "Collect",
    "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
-   "recheck_note": "S866n, 2026-12-23 (the 09:12Z firing), a correction to the 08:12Z note: the seven common-numbered courses need no alias. ANTHC 1001 and ANTH C1001 share the course key (spaces removed), and a live read at 09:18Z finds all seven Active-program codes (ANTHC1001, its H and L, BIOLC1001, its L, SOCIC1000, its H) already counted as holding SLOs. What is left on this row is the reread asking for the closed-up address, which answers 404."
+   "recheck_note": "S866n, 2026-12-23 (the 09:12Z firing), a correction to the 08:12Z note: the seven common-numbered courses need no alias. ANTHC 1001 and ANTH C1001 share the course key (spaces removed), and a live read at 09:18Z finds all seven Active-program codes (ANTHC1001, its H and L, BIOLC1001, its L, SOCIC1000, its H) already counted as holding SLOs. What is left on this row is the reread asking for the closed-up address, which answers 404. S882n, 2026-12-31 (the 07:12Z firing): outline queue of 07:15Z, live count 2026-12-31T06:36Z: Long Beach City holds SLOs on 1,158 of 1,188 Active-program courses, 30 left. The queue offers a new-only reread of 30 courses and names 17 pages not HTTP 200 in its newest read (run 49326428411). No reread was sent at this firing (the night's one full read went to Foothill): the codes that answered 404 would be asked again, which is the build hunt-courses-reread-repeats-loaded-read asks for."
   },
   {
    "area": "programs",
@@ -2893,7 +2893,7 @@
     "ENGL C102 (by title, ENGL C1003 in the read)"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-07",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 89,
@@ -2907,7 +2907,7 @@
    ],
    "pillar": "Collect",
    "from": "S776 (SkyPotoroo), 2026-12-05, from COBIx's wave 1 relay",
-   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: Cerro Coso holds SLOs on 252 of 340 Active-program courses, 88 left; no reread is offered, the census found no course outline system."
+   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: Cerro Coso holds SLOs on 252 of 340 Active-program courses, 88 left; no reread is offered, the census found no course outline system. S882n, 2026-12-31 (the 07:12Z firing): outline queue of 07:15Z, live count 2026-12-31T06:36Z: Cerro Coso holds SLOs on 252 of 340 Active-program courses, 88 left, unchanged since Dec 24; no reread is offered, the census found no course outline system. No other route was tried at this firing: outcome not recorded."
   },
   {
    "area": "courses",
@@ -2921,7 +2921,7 @@
     "ACR 074A, ACT 095A, AIS 023"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-07",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 172,
@@ -2935,7 +2935,7 @@
    ],
    "pillar": "Collect",
    "from": "S776 (SkyPotoroo), 2026-12-05, from COBIx's wave 1 relay",
-   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: College of the Desert holds SLOs on 768 of 898 Active-program courses, 130 left (the row was filed at 172); no reread is offered, the census found no course outline system. The 130 were not matched to codes at this firing."
+   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: College of the Desert holds SLOs on 768 of 898 Active-program courses, 130 left (the row was filed at 172); no reread is offered, the census found no course outline system. The 130 were not matched to codes at this firing. S882n, 2026-12-31 (the 07:12Z firing): outline queue of 07:15Z, live count 2026-12-31T06:36Z: College of the Desert holds SLOs on 768 of 898 Active-program courses, 130 left, unchanged since Dec 24; no reread is offered, the census found no course outline system. The 130 were not matched to codes at this firing: outcome not recorded."
   },
   {
    "area": "courses",
@@ -2949,7 +2949,7 @@
     "ACCTG 096A, ACCTG 096B, ACCTG 096C"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-07",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 14,
@@ -2963,7 +2963,7 @@
    ],
    "pillar": "Collect",
    "from": "S776 (SkyPotoroo), 2026-12-05, from COBIx's wave 1 relay",
-   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: Evergreen Valley holds SLOs on 390 of 403 Active-program courses, 13 left (the row was filed at 14); no reread is offered on the census verdict (hunt-courses-census-outline-verdict-withholds-reread-s852)."
+   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: Evergreen Valley holds SLOs on 390 of 403 Active-program courses, 13 left (the row was filed at 14); no reread is offered on the census verdict (hunt-courses-census-outline-verdict-withholds-reread-s852). S882n, 2026-12-31 (the 07:12Z firing): outline queue of 07:15Z, live count 2026-12-31T06:36Z: Evergreen Valley holds SLOs on 390 of 403 Active-program courses, 13 left, unchanged since Dec 24; no reread is offered, the census's evc.curriqunet.com outline printed no SLO heading."
   },
   {
    "area": "courses",
@@ -2979,7 +2979,7 @@
     "ECON 10 (by title, ECON C2002 in the read)"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-07",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 41,
@@ -2993,7 +2993,7 @@
    ],
    "pillar": "Collect",
    "from": "S776 (SkyPotoroo), 2026-12-05, from COBIx's wave 1 relay",
-   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: Lassen holds SLOs on 164 of 205 Active-program courses, 41 left; no reread is offered, the census found no course outline system."
+   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: Lassen holds SLOs on 164 of 205 Active-program courses, 41 left; no reread is offered, the census found no course outline system. S882n, 2026-12-31 (the 07:12Z firing): outline queue of 07:15Z, live count 2026-12-31T06:36Z: Lassen holds SLOs on 164 of 205 Active-program courses, 41 left, unchanged since Dec 7; no reread is offered, the census found no course outline system. The outline page was not opened at this firing: outcome not recorded."
   },
   {
    "area": "courses",
@@ -3009,7 +3009,7 @@
     "AVIA 500 (no AVIA subject in the index)"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-07",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 91,
@@ -3023,7 +3023,7 @@
    ],
    "pillar": "Collect",
    "from": "S776 (SkyPotoroo), 2026-12-05, from COBIx's wave 1 relay",
-   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: Mt. San Jacinto holds SLOs on 514 of 806 Active-program courses, 292 left; no reread is offered, the census found no course outline system."
+   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: Mt. San Jacinto holds SLOs on 514 of 806 Active-program courses, 292 left; no reread is offered, the census found no course outline system. S882n, 2026-12-31 (the 07:12Z firing): outline queue of 07:15Z, live count 2026-12-31T06:36Z: Mt. San Jacinto holds SLOs on 514 of 806 Active-program courses, 292 left, unchanged since Dec 24; no reread is offered, the census found no course outline system."
   },
   {
    "area": "exhibits",
@@ -3959,7 +3959,7 @@
     "City College of San Francisco read 48058005429: 1,422 pages for 2 new courses"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-30",
+   "recheck_on": "2027-01-07",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 151,
@@ -3973,7 +3973,7 @@
    ],
    "pillar": "Collect",
    "from": "S785n night run, the 06:12Z firing of 2026-12-09",
-   "recheck_note": "S866n, 2026-12-23 (the 07:12Z firing): looked at, not built. What keeps the row open is unchanged: the wanted list leaves out the state's Active-program courses no program record names. Last night's Orange Coast reread asked 90 courses from the records' list (#5333)."
+   "recheck_note": "S866n, 2026-12-23 (the 07:12Z firing): looked at, not built. What keeps the row open is unchanged: the wanted list leaves out the state's Active-program courses no program record names. Last night's Orange Coast reread asked 90 courses from the records' list (#5333). S882n, 2026-12-31 (the 07:12Z firing): outline queue of 07:15Z, live count 2026-12-31T06:36Z: looked at, not built. The queue's first offer tonight was San Diego City College, a new-only reread of 293 courses on index 38350560193. Read 43566273142 opened 282 of them and none prints an outcome for City (hunt-courses-san-diego-city-outlines-print-no-slo-s880), so about 11 outlines are new and 282 would be opened again. The firing skipped it (--skip san_diego_city) and read Foothill. The same shape stands at Orange Coast (codes that answered 404), Los Medanos (42 empty pages) and Long Beach City (404 pages). The build this row asks for now has a second half: a new-only reread leaves out a course whose newest complete read opened its page and found no outcome or no page, unless the reader's fingerprint changed since."
   },
   {
    "area": "programs",
@@ -6342,7 +6342,7 @@
     "LOGIS 012N (https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,course,logis012n?tenant=lmc.elumenapp.com; 200, 0 characters)"
    ],
    "found_on": "2026-12-28",
-   "recheck_on": "2026-12-29",
+   "recheck_on": "2027-01-07",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 42,
@@ -6356,7 +6356,8 @@
    ],
    "pillar": "Collect",
    "from": "S880n night run, 2026-12-28 (the 06:12Z firing; docs/session_881_handoff.md, the night section)",
-   "leaves_when": "kb/_elumen_renamed_course_pages.py is run for Los Medanos and each of the 42 codes is paired with its new code, or carries a recorded reason (no longer in the catalog)"
+   "leaves_when": "kb/_elumen_renamed_course_pages.py is run for Los Medanos and each of the 42 codes is paired with its new code, or carries a recorded reason (no longer in the catalog)",
+   "recheck_note": "S882n, 2026-12-31 (the 07:12Z firing): outline queue of 07:15Z, live count 2026-12-31T06:36Z: Los Medanos holds SLOs on 471 of 491 Active-program courses, 20 left. The queue offers a new-only reread of 55 courses, which would ask again for the 42 codes the 2026-2027 catalog serves an empty page for. kb/_elumen_renamed_course_pages.py was not run for Los Medanos at this firing: outcome not recorded."
   },
   {
    "area": "programs",
