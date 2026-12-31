@@ -3,17 +3,243 @@
  "college": "San Diego Mesa College",
  "slug": "san_diego_mesa",
  "road": "catalog_page",
- "source": "each program's own page in the catalog",
+ "source": "each program's own page in the catalog, and the college's own page of its field",
  "read_date": "2026-12-31",
  "read_runs": [
-  "52886227726"
+  "52886227726",
+  "52889235215",
+  "52890382022"
  ],
  "places": "kb/program_outcomes_places/san_diego_mesa.json",
  "counts": {
-  "programs": 0,
-  "with_outcomes": 0,
+  "programs": 7,
+  "with_outcomes": 7,
   "with_control_number": 0,
-  "outcomes": 0
+  "outcomes": 30
  },
- "programs": []
+ "programs": [
+  {
+   "key": "Building Inspection and Construction Management – Certificate of Achievement",
+   "title": "Building Inspection and Construction Management",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.sdmesa.edu/academics/v2/programs/construction-management",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "1",
+    "Think critically in a problem/process based curriculum that requires the identification and assembly of appropriate data(input); application of appropriate tools and techniques to the assembled data to produce creative and individual outputs (solutions) to a variety of construction-industry related problems within appropriate ethical, legal (including environmental and worker safety), technological, financial, and time constraints.",
+    "2",
+    "Write about, speak about, and/or graphically articulate proposed solutions to a variety of construction and construction management related problems and be able to defend the process(es) utilized to create these solutions to faculty, visiting critics, clients, and fellow students.",
+    "3",
+    "Demonstrate a sense of self-awareness and interpersonal skills while participating in team projects, role-playing, and the exploration of common workplace scenarios.",
+    "4",
+    "Demonstrate knowledge of global issues and an awareness of local, state, national, and international issues and efforts related to construction activities both past and present that include global warming, environmental stewardship, sustainability, embracing diversity, access and affordable and healthy housing for an increasing world population."
+   ],
+   "outcomes": [
+    "Think critically in a problem/process based curriculum that requires the identification and assembly of appropriate data(input); application of appropriate tools and techniques to the assembled data to produce creative and individual outputs (solutions) to a variety of construction-industry related problems within appropriate ethical, legal (including environmental and worker safety), technological, financial, and time constraints.",
+    "Write about, speak about, and/or graphically articulate proposed solutions to a variety of construction and construction management related problems and be able to defend the process(es) utilized to create these solutions to faculty, visiting critics, clients, and fellow students.",
+    "Demonstrate a sense of self-awareness and interpersonal skills while participating in team projects, role-playing, and the exploration of common workplace scenarios.",
+    "Demonstrate knowledge of global issues and an awareness of local, state, national, and international issues and efforts related to construction activities both past and present that include global warming, environmental stewardship, sustainability, embracing diversity, access and affordable and healthy housing for an increasing world population."
+   ],
+   "named": [
+    "Building Inspection and Construction Management",
+    "Certificate of Achievement 30 units"
+   ],
+   "page_sha256": "ab3ca501f3eb67fc868dd35cc0c45c2e293dfd217cda508c792e6924f27fafba"
+  },
+  {
+   "key": "Computer Fashion Technology: Design – Associate of Science Degree",
+   "title": "Computer Fashion Technology: Design",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.sdmesa.edu/academics/v2/programs/fashion",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "1",
+    "Communication: Students will have the ability to demonstrate effective communication and critical thinking through oral presentations and written work",
+    "2",
+    "Technological Awareness: Students will have the ability to use current technology such as computers, peripherals, and software or sewing equipment pertinent to fashion design or merchandising",
+    "3",
+    "Global Awareness: Students will have the ability to compare and contrast how various cultures and countries interrelate in the global fashion community",
+    "4",
+    "Industry Preparedness: Students will achieve a set of skills that keeps them current and allows them to secure employment in the Fashion industry"
+   ],
+   "outcomes": [
+    "Communication: Students will have the ability to demonstrate effective communication and critical thinking through oral presentations and written work",
+    "Technological Awareness: Students will have the ability to use current technology such as computers, peripherals, and software or sewing equipment pertinent to fashion design or merchandising",
+    "Global Awareness: Students will have the ability to compare and contrast how various cultures and countries interrelate in the global fashion community",
+    "Industry Preparedness: Students will achieve a set of skills that keeps them current and allows them to secure employment in the Fashion industry"
+   ],
+   "named": [
+    "Computer Fashion Technology: Design",
+    "Associate of Science Degree 45 units"
+   ],
+   "page_sha256": "6856c2f321fc6b574b9b6c93c4699ed072241b192705caaada402b7007c335c9"
+  },
+  {
+   "key": "Computer Fashion Technology: Design – Certificate of Achievement",
+   "title": "Computer Fashion Technology: Design",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.sdmesa.edu/academics/v2/programs/fashion",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "1",
+    "Communication: Students will have the ability to demonstrate effective communication and critical thinking through oral presentations and written work",
+    "2",
+    "Technological Awareness: Students will have the ability to use current technology such as computers, peripherals, and software or sewing equipment pertinent to fashion design or merchandising",
+    "3",
+    "Global Awareness: Students will have the ability to compare and contrast how various cultures and countries interrelate in the global fashion community",
+    "4",
+    "Industry Preparedness: Students will achieve a set of skills that keeps them current and allows them to secure employment in the Fashion industry"
+   ],
+   "outcomes": [
+    "Communication: Students will have the ability to demonstrate effective communication and critical thinking through oral presentations and written work",
+    "Technological Awareness: Students will have the ability to use current technology such as computers, peripherals, and software or sewing equipment pertinent to fashion design or merchandising",
+    "Global Awareness: Students will have the ability to compare and contrast how various cultures and countries interrelate in the global fashion community",
+    "Industry Preparedness: Students will achieve a set of skills that keeps them current and allows them to secure employment in the Fashion industry"
+   ],
+   "named": [
+    "Computer Fashion Technology: Design",
+    "Certificate of Achievement 31 units"
+   ],
+   "page_sha256": "6856c2f321fc6b574b9b6c93c4699ed072241b192705caaada402b7007c335c9"
+  },
+  {
+   "key": "Fashion Design – Associate of Science Degree",
+   "title": "Fashion Design",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.sdmesa.edu/academics/v2/programs/fashion",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "1",
+    "Communication: Students will have the ability to demonstrate effective communication and critical thinking through oral presentations and written work",
+    "2",
+    "Technological Awareness: Students will have the ability to use current technology such as computers, peripherals, and software or sewing equipment pertinent to fashion design or merchandising",
+    "3",
+    "Global Awareness: Students will have the ability to compare and contrast how various cultures and countries interrelate in the global fashion community",
+    "4",
+    "Industry Preparedness: Students will achieve a set of skills that keeps them current and allows them to secure employment in the Fashion industry"
+   ],
+   "outcomes": [
+    "Communication: Students will have the ability to demonstrate effective communication and critical thinking through oral presentations and written work",
+    "Technological Awareness: Students will have the ability to use current technology such as computers, peripherals, and software or sewing equipment pertinent to fashion design or merchandising",
+    "Global Awareness: Students will have the ability to compare and contrast how various cultures and countries interrelate in the global fashion community",
+    "Industry Preparedness: Students will achieve a set of skills that keeps them current and allows them to secure employment in the Fashion industry"
+   ],
+   "named": [
+    "Fashion Design",
+    "Associate of Science Degree 46-52* units"
+   ],
+   "page_sha256": "6856c2f321fc6b574b9b6c93c4699ed072241b192705caaada402b7007c335c9"
+  },
+  {
+   "key": "Fashion Design – Certificate of Achievement",
+   "title": "Fashion Design",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.sdmesa.edu/academics/v2/programs/fashion",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "1",
+    "Communication: Students will have the ability to demonstrate effective communication and critical thinking through oral presentations and written work",
+    "2",
+    "Technological Awareness: Students will have the ability to use current technology such as computers, peripherals, and software or sewing equipment pertinent to fashion design or merchandising",
+    "3",
+    "Global Awareness: Students will have the ability to compare and contrast how various cultures and countries interrelate in the global fashion community",
+    "4",
+    "Industry Preparedness: Students will achieve a set of skills that keeps them current and allows them to secure employment in the Fashion industry"
+   ],
+   "outcomes": [
+    "Communication: Students will have the ability to demonstrate effective communication and critical thinking through oral presentations and written work",
+    "Technological Awareness: Students will have the ability to use current technology such as computers, peripherals, and software or sewing equipment pertinent to fashion design or merchandising",
+    "Global Awareness: Students will have the ability to compare and contrast how various cultures and countries interrelate in the global fashion community",
+    "Industry Preparedness: Students will achieve a set of skills that keeps them current and allows them to secure employment in the Fashion industry"
+   ],
+   "named": [
+    "Fashion Design",
+    "Certificate of Achievement 31-37 units"
+   ],
+   "page_sha256": "6856c2f321fc6b574b9b6c93c4699ed072241b192705caaada402b7007c335c9"
+  },
+  {
+   "key": "Geography – Associate of Arts Degree",
+   "title": "Geography",
+   "award": "Associate of Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.sdmesa.edu/academics/v2/programs/geography",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "1",
+    "Critical Thinking: Think critically in reading about topics in Geography, thereby identifying problems, theses, arguments, evidence and conclusions.",
+    "2",
+    "Communication: Write or speak about topics in Geography, thereby addressing problems, formulating theses, making arguments, analyzing and weighing evidence, and deriving conclusions.",
+    "3",
+    "Personal Actions and Civic Responsibility: Demonstrate an ability to understand one’s role in society, take responsibility for one’s own actions, and make ethical decisions in complex situations.",
+    "4",
+    "Global Awareness: Articulate similarities and contrasts among cultures, times, and environments, demonstrating an understanding of cultural pluralism.",
+    "5",
+    "Technological Awareness: Demonstrate an ability to understand applications and implications of technology and to use technology in ways appropriate to the situation. This outcome includes information competency skills."
+   ],
+   "outcomes": [
+    "Critical Thinking: Think critically in reading about topics in Geography, thereby identifying problems, theses, arguments, evidence and conclusions.",
+    "Communication: Write or speak about topics in Geography, thereby addressing problems, formulating theses, making arguments, analyzing and weighing evidence, and deriving conclusions.",
+    "Personal Actions and Civic Responsibility: Demonstrate an ability to understand one’s role in society, take responsibility for one’s own actions, and make ethical decisions in complex situations.",
+    "Global Awareness: Articulate similarities and contrasts among cultures, times, and environments, demonstrating an understanding of cultural pluralism.",
+    "Technological Awareness: Demonstrate an ability to understand applications and implications of technology and to use technology in ways appropriate to the situation. This outcome includes information competency skills."
+   ],
+   "named": [
+    "Geography",
+    "Associate of Arts Degree 19-21* units"
+   ],
+   "page_sha256": "5f96aa07440c1f0a8e633f7d96f65e960768a6e3ec32667a7cc60f50c198b228"
+  },
+  {
+   "key": "Health Information Technology – Associate of Science Degree",
+   "title": "Health Information Technology",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.sdmesa.edu/academics/v2/programs/health-information-technology",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "1",
+    "Apply all required health care documentation policies and procedures that ensure the highest quality of healthcare delivery.",
+    "2",
+    "Utilize the evolving information technology in the completion of health information management processes.",
+    "3",
+    "Ensure compliance with all payment systems, such as Medicare, Medicaid, managed care and other sources of reimbursement.",
+    "4",
+    "Produce data required for healthcare quality improvement, utilization management, risk management and other related activities.",
+    "5",
+    "Protect the privacy, confidentiality, and security of health information as well as promote legal and ethical standards of practice for health information professionals."
+   ],
+   "outcomes": [
+    "Apply all required health care documentation policies and procedures that ensure the highest quality of healthcare delivery.",
+    "Utilize the evolving information technology in the completion of health information management processes.",
+    "Ensure compliance with all payment systems, such as Medicare, Medicaid, managed care and other sources of reimbursement.",
+    "Produce data required for healthcare quality improvement, utilization management, risk management and other related activities.",
+    "Protect the privacy, confidentiality, and security of health information as well as promote legal and ethical standards of practice for health information professionals."
+   ],
+   "named": [
+    "Health Information Technology",
+    "Associate of Science Degree 33.5* units"
+   ],
+   "page_sha256": "439cb769bec02e60d410ccfe9e2e3bef8bc4071174a772b20704d300041d3493"
+  }
+ ]
 }

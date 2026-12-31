@@ -1203,7 +1203,7 @@ def main(argv=None) -> int:
     if not a.date and a.slug not in BY_PLACE:
         ap.error("--date is required")
     if a.slug in BY_PLACE:
-        rows, source = place_rows(a.slug, saved(a.page))
+        rows, source = place_rows(a.slug, saved(a.page or []))
     elif a.slug == "rio_hondo":
         with open(a.page[0], encoding="utf-8") as fh:
             page = json.load(fh)

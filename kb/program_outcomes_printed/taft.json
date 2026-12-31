@@ -3,18 +3,88 @@
  "college": "Taft College",
  "slug": "taft",
  "road": "catalog_page",
- "source": "each program's own page in the catalog",
+ "source": "each program's own page in the catalog, and the college's own page of it",
  "read_date": "2026-12-31",
  "read_runs": [
   "52748676871",
-  "52886227726"
+  "52886227726",
+  "52890382022"
  ],
  "places": "kb/program_outcomes_places/taft.json",
  "counts": {
-  "programs": 0,
-  "with_outcomes": 0,
+  "programs": 3,
+  "with_outcomes": 3,
   "with_control_number": 0,
-  "outcomes": 0
+  "outcomes": 5
  },
- "programs": []
+ "programs": [
+  {
+   "key": "Graphic Design – Certificate of Achievement",
+   "title": "Graphic Design",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.taftcollege.edu/o/academics/page/graphic-design-certificate-of-achievement/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Acquire proficiency in current software used in graphic design.",
+    "Develop a creative process to imagine, research, explore, and execute design. Analyze design problems and develop solutions in visual communications.",
+    "Articulate design choices when presenting design works."
+   ],
+   "outcomes": [
+    "Acquire proficiency in current software used in graphic design.",
+    "Develop a creative process to imagine, research, explore, and execute design. Analyze design problems and develop solutions in visual communications.",
+    "Articulate design choices when presenting design works."
+   ],
+   "named": [
+    "Graphic Design Certificate of Achievement"
+   ],
+   "page_sha256": "dfb2b2674ac346a05729117a93c6c4c0801973e980b1d9c1011a88b78e3e3e84"
+  },
+  {
+   "key": "Liberal Arts Degree with Area of Emphasis: Natural Science-Life Science – Associate in Arts",
+   "title": "Liberal Arts Degree with Area of Emphasis: Natural Science-Life Science",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.taftcollege.edu/o/academics/page/liberal-arts-degree-with-area-of-emphasis-natural-science-life-science",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "After completing the Liberal Arts Area of Emphasis: Natural Science-Life Science major, a student will be able to:",
+    "Employ evidence-based reasoning when analyzing information in the completion of non-computational life science problems."
+   ],
+   "outcomes": [
+    "Employ evidence-based reasoning when analyzing information in the completion of non-computational life science problems."
+   ],
+   "named": [
+    "Liberal Arts Degree with Area of Emphasis: Natural Science-Life Science",
+    "The Associate in Arts degree in Liberal Arts with an Area of Emphasis: Natural Science-Life Science is intended for students not planning to transfer to a four-year university. This degree is designed to prepare students for life in the global community by developing a core of knowledge, skills, and attitudes necessary for personal and professional success."
+   ],
+   "page_sha256": "9bec928d9c9f845a0729ae5ecc9706c326e22c21c53cdeb9187b791a1a99711a"
+  },
+  {
+   "key": "Liberal Arts with Area of Emphasis: Allied Health – Associate in Arts",
+   "title": "Liberal Arts with Area of Emphasis: Allied Health",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.taftcollege.edu/o/academics/page/liberal-arts-with-area-of-emphasis-allied-health",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "After completing the Liberal Arts Area of Emphasis: Allied Health major, a student will be able to:",
+    "Employ evidence-based reasoning when analyzing information in the completion of allied health problems in related careers."
+   ],
+   "outcomes": [
+    "Employ evidence-based reasoning when analyzing information in the completion of allied health problems in related careers."
+   ],
+   "named": [
+    "Liberal Arts with Area of Emphasis: Allied Health",
+    "The Associate in Arts degree in Liberal Arts with Area of Emphasis: Allied Health is intended for students not planning to transfer to a four-year university. This degree is designed to prepare students for life in the global community by developing a core of knowledge, skills, and attitudes necessary for personal and professional success."
+   ],
+   "page_sha256": "2540802b17ede8f2be7aa3946d1d4c7e86903f6c4815cc07b86ab2507673fae1"
+  }
+ ]
 }

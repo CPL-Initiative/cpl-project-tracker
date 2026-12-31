@@ -129,6 +129,14 @@ RULES = {
     "own_page_other_number": ("page_prints_another_control_number", 85, "own_page",
                               "the page prints the record's own title and award, with a control number the state gives to "
                               "another program"),
+    "own_page_names_the_colleges_set": ("outcomes_of_the_college_itself", 75, "own_page",
+                                        "the certificate's own catalog page says that its outcomes are the college's institutional "
+                                        "outcomes, which the catalog prints on a page of their own"),
+    "program_page": ("outcomes_from_the_colleges_program_page", 80, "own_page",
+                     "the catalog prints no outcomes for the program, and the college's own page of it, outside the catalog, does"),
+    "program_page_of_several_awards": ("outcomes_set_by_the_department", 75, "department_set",
+                                       "the catalog prints no outcomes for the program; the college's own page of its field names the degrees "
+                                       "and certificates it covers, this one among them, and prints one list for them all"),
     "page_of_the_newer_version": ("outcomes_of_the_programs_newer_version", 65, "own_page",
                                   "the record's page is now its newer version's, and prints that version's number"),
     "department_set": ("outcomes_set_by_the_department", 50, "department_set",
@@ -884,6 +892,9 @@ def match_by_department(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
 # Round 7 reads for the active programs whose record holds a course list. outside, in the college's file, names its other records with
 # no outcomes and says why each is not one of them: the receipt counts them, and they take no row in rechecks.
 ABSENT = "the catalog does not print this program"
+# The rules a file may give a program whose own title and award stand beside the list: they say what the list is, not whose.
+PRINTED_ANOTHER_WAY = ("own_page_set_of_the_program", "own_page_by_course", "own_page_names_the_colleges_set", "program_page",
+                       "program_page_of_several_awards")
 OUTSIDE = "outside the round: "
 
 
@@ -896,7 +907,7 @@ def match_place(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
         for p in place["programs"]:
             cn, r = p["record"], rows[P.place_key(place, p)]
             number, own, page = r["control_number"], names(recs[cn]), {(page_title(r["title"]), k) for k in page_kinds(r["award"], r["title"])}
-            sure = None if p.get("rule") in ("own_page_set_of_the_program", "own_page_by_course") else "own_page_own_number" if number == cn else "own_page" if (
+            sure = None if p.get("rule") in PRINTED_ANOTHER_WAY else "own_page_own_number" if number == cn else "own_page" if (
                 not number and own in page and twins[own] == 1) else None
             if bool(sure) == bool(p.get("rule")) or cn in got or cn in doc["without"]:
                 raise SystemExit("%s %s: the page says %s, the college's file %s" % (slug, cn, sure or "neither its number nor its title and award",

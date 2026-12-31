@@ -1,0 +1,58 @@
+{
+ "_readme": "Where Long Beach City College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/long_beach_city.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Long Beach City College",
+ "slug": "long_beach_city",
+ "source": "https://lbcc-public.courseleaf.com/academic-requirements/",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726",
+  "52889235215",
+  "52890382022"
+ ],
+ "lists": [
+  {
+   "address": "https://lbcc-public.courseleaf.com/academic-requirements/general-education-transfer-degree-certificate-requirements/islos/",
+   "heading": "5",
+   "lead": "8",
+   "outcomes": "9; 10; 11; 12; 13",
+   "aside": "6-7",
+   "then": "All degrees (Associate in Arts, Associate in Science, and As",
+   "programs": [
+    {
+     "record": "44848",
+     "title": "Cal-GETC",
+     "award": null,
+     "control_number": null,
+     "named": "241; 246",
+     "page": "https://lbcc-public.courseleaf.com/academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-plans/plan-c/",
+     "rule": "own_page_names_the_colleges_set",
+     "why": "its own catalog page says: The Program Student Learning Outcomes for this certificate are the same as the College’s Institutional Student Learning Outcomes"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "37213": "the catalog does not print this program: it says that students have two general education patterns to choose from, the college's own and Cal-GETC"
+ },
+ "outside": {
+  "02659": "the state lists the program as active for teach-out only, not active",
+  "02686": "the state lists the program as active for teach-out only, not active",
+  "08810": "the state lists the program as active for teach-out only, not active",
+  "08831": "the state lists the program as active for teach-out only, not active",
+  "08832": "the state lists the program as active for teach-out only, not active",
+  "08835": "the state lists the program as active for teach-out only, not active",
+  "08837": "the state lists the program as active for teach-out only, not active",
+  "08840": "the state lists the program as active for teach-out only, not active",
+  "11311": "the state lists the program as active for teach-out only, not active",
+  "12778": "the state lists the program as active for teach-out only, not active",
+  "12779": "the state lists the program as active for teach-out only, not active",
+  "14898": "the state lists the program as active for teach-out only, not active",
+  "19426": "the state lists the program as active for teach-out only, not active",
+  "20751": "the state lists the program as active for teach-out only, not active",
+  "20888": "the state lists the program as active for teach-out only, not active",
+  "20897": "the state lists the program as active for teach-out only, not active",
+  "20915": "the state lists the program as active for teach-out only, not active",
+  "35183": "the state lists the program as active for teach-out only, not active",
+  "46290": "the state lists the program as approved, not active"
+ }
+}
