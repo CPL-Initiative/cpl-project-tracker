@@ -432,6 +432,34 @@ check("12 an index file carries its two-part subjects, and a filed index carries
       and idx.index_subjects(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                                          "kb", "course_outline_index", "index_44696736058.json")))) == ())
 
+# S881: San Joaquin Delta joins the listed colleges. Its index 53003062910 held CUL ART 11 (Restaurant and Menu Planning)
+# under ART 11, both a culinary and an art course under ART 9, and no E M or H S course at all.
+sjd = tuple(idx.two_part_subjects(["san_joaquin_delta"]))
+check("13 San Joaquin Delta's records give its two-part subjects, the hyphenated ones with a space",
+      set(sjd) == {"A ELE", "A IND", "A MEC", "COM ST", "COMM DIS", "CUL ART", "E M", "E TECH", "H ED", "H S", "N R"}, sjd)
+check("13 CUL ART 11 reads CUL ART 11, never ART 11, and A-IND 77A and A IND 77A are one course",
+      [idx.norm_code(t, True, sjd) for t in ("CUL ART 11", "Cul Art-11", "A-IND 77A", "A IND 77A", "E M 70", "H S 170", "COMM DIS 1A")]
+      == ["CUL ART 11", "CUL ART 11", "A IND 77A", "A IND 77A", "E M 70", "H S 170", "COMM DIS 1A"],
+      [idx.norm_code(t, True, sjd) for t in ("CUL ART 11", "A-IND 77A", "E M 70")])
+check("13 the list moves no other code of the college",
+      [idx.norm_code(t, True, sjd) for t in ("ART 11", "ARTH C1100", "ENGL C1000", "ID /FASHION 18", "FASHION /ID 18", "NURSADN 1", "BUS 70")]
+      == ["ART 11", "ARTH C1100", "ENGL C1000", "FASHION 18", "ID 18", "NURSADN 1", "BUS 70"])
+sjd_rows = [{"CourseId": 11039, "SubjectCode": "CUL ART", "CourseNumber": "9", "StatusTitle": "Active", "Title": "Restaurant Operations"},
+            {"CourseId": 2, "SubjectCode": "ART", "CourseNumber": "9", "StatusTitle": "Active", "Title": "Chicanx/Latinx Art"},
+            {"CourseId": 3, "SubjectCode": "A-IND", "CourseNumber": "77A", "StatusTitle": "Active", "Title": "Mechanical Fundamentals"},
+            {"CourseId": 4, "SubjectCode": "E M", "CourseNumber": "70", "StatusTitle": "Active", "Title": "Emergency Medicine"}]
+sjd_ix = idx.build_index(sjd_rows, "https://x.example/", subjects=sjd)
+check("13 a culinary course and an art course with one number stay two courses, each under its own code",
+      {c: [e["title"] for e in v] for c, v in sjd_ix.items()}
+      == {"CUL ART 9": ["Restaurant Operations"], "ART 9": ["Chicanx/Latinx Art"], "A IND 77A": ["Mechanical Fundamentals"],
+          "E M 70": ["Emergency Medicine"]}, {c: [e["title"] for e in v] for c, v in sjd_ix.items()})
+sjd_old, sjd_new = set(idx.record_codes(["san_joaquin_delta"])["san_joaquin_delta"]), \
+    set(idx.record_codes(["san_joaquin_delta"], True, sjd)["san_joaquin_delta"])
+check("13 San Joaquin Delta's records: only two-part subjects gain keys, and only the tail of one leaves",
+      all(c.rsplit(" ", 1)[0] in sjd for c in sjd_new - sjd_old) and len(sjd_new - sjd_old) > 100
+      and all(any(s.endswith(" " + c.rsplit(" ", 1)[0]) for s in sjd) for c in sjd_old - sjd_new),
+      (len(sjd_old), len(sjd_new), sorted(sjd_old - sjd_new)[:6]))
+
 passed = sum(1 for _, ok, _ in results if ok)
 for name, ok, why in results:
     print(("  ok   " if ok else "  FAIL ") + name + ("" if ok or not why else " — " + str(why)))

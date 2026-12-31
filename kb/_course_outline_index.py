@@ -140,10 +140,13 @@ STRUCTURE_JS = """() => {
 # their own readers, and their filed indexes keep their keys. For a listed college the subjects are the ones its own
 # loaded records print (two_part_subjects); an index built with them carries TWO_PART_MARK, the list itself, and a
 # read keys the records with the list its index carries (index_subjects), so a filed index asks what it asked before.
+# San Joaquin Delta (S881): CUL ART 11, Restaurant and Menu Planning, keyed as ART 11, and ART 9 held both a culinary and
+# an art course (index 53003062910); its E M and H S courses were never keyed. Its records print A-IND 77A, so a hyphen
+# may stand between the two runs; the key keeps a space there, and a list that prints A IND joins a record's A-IND.
 TWO_PART_MARK = "two_part_subjects"
-TWO_PART_COLLEGES = {"city_of_san_francisco"}
+TWO_PART_COLLEGES = {"city_of_san_francisco", "san_joaquin_delta"}
 # A separator stands between the subject and the number, so a common-numbered ARTH C1100 stays ARTH C1100.
-TWO_PART_RAW = re.compile(r"^\s*([A-Z&/]{1,4})\s+([A-Z&/]{1,4})[ \-]+(?=(?:NC|[A-Z])?\d)")
+TWO_PART_RAW = re.compile(r"^\s*([A-Z&/]{1,4})[\s\-]+([A-Z&/]{1,4})[ \-]+(?=(?:NC|[A-Z])?\d)")
 _NUMBER = r"((?:NC|[A-Z])?\d{1,4}%s(?:[A-Z]{1,3}\d{0,2})?)\b"
 _TWO_PART_RE: dict = {}
 
@@ -151,7 +154,7 @@ _TWO_PART_RE: dict = {}
 def _two_part_re(subjects: tuple, decimals: bool):
     key = (subjects, decimals)
     if key not in _TWO_PART_RE:
-        alts = "|".join(r"\s+".join(re.escape(w) for w in s.split()) for s in sorted(subjects, key=len, reverse=True))
+        alts = "|".join(r"[\s\-]+".join(re.escape(w) for w in s.split()) for s in sorted(subjects, key=len, reverse=True))
         _TWO_PART_RE[key] = re.compile(r"\b(%s)[ \-]+" % alts + _NUMBER % (r"(?:\.\d{1,2}(?!\d))?" if decimals else ""))
     return _TWO_PART_RE[key]
 
@@ -163,7 +166,7 @@ def _code_match(up: str, decimals: bool = True, subjects=()) -> tuple[str, int] 
     if subjects:
         t = _two_part_re(tuple(subjects), decimals).search(up)
         if t and (not m or t.start() <= m.start()):
-            return "%s %s" % (" ".join(t.group(1).split()), t.group(2)), t.end()
+            return "%s %s" % (" ".join(re.split(r"[\s\-]+", t.group(1))), t.group(2)), t.end()
     return ("%s %s" % (m.group(1).strip(), m.group(2)), m.end()) if m else None
 
 
