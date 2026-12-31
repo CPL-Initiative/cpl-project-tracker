@@ -1,0 +1,24 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Palomar College. 24 active programs hold a catalog record with a course list and no outcomes. The catalog's web pages of twenty-three of them print none (runs 52642965300 and 52884192024), so this plan looks once at the printed catalog. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Palomar College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "(?:\\A|\\n)\\s*(?:Speech Communication|Woodworking Fundamentals|Pre-Apprenticeship|Welding Technology|Basic Dance|Apprenticeship ?[-–] ?(?:Sound Technician|Acoustical|Inside Wireman|Plasterer|Intelligent))"
+ ],
+ "stop_on_refusal": true,
+ "pdf_page_cap": 60,
+ "pdf_after": 1,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.palomar.edu/catalog/wp-content/uploads/sites/8/2026/05/2026-2027-Catalog-Volume-LXXV-Reduced.pdf",
+   "why": "the 2026-2027 catalog in print: the pages that hold the entries of the programs whose web pages print none",
+   "source": "web_search"
+  }
+ ]
+}

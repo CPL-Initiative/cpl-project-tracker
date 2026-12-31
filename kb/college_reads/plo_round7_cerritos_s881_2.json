@@ -1,0 +1,36 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Cerritos College. 14 active programs hold a catalog record with a course list and no outcomes. The catalog's own pages of thirteen of them print none (run 52884192024), so this plan looks once at the college's own page of program-level statements. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Cerritos College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.cerritos.edu/academics/academic-affairs/slo/pslo-statements.htm",
+   "why": "the outcomes office's page of program-level statements, every division opened, with its links",
+   "expand": true,
+   "links": "pslo|slo/|statement|elumen|\\.pdf|\\.inc|\\.htm\\?",
+   "links_cap": 400,
+   "follow": "^\\s*(?:Women in Management|Natural Sciences?|International Studies|Business Administration|Adult Education[^|]*|Engineering Technology)\\b"
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.cerritos.edu/academics/academic-affairs/slo/pslo-assessment-reports.htm",
+   "why": "the page beside it, of program-level assessment reports: where it points",
+   "links": "pslo|slo/|elumen|\\.pdf",
+   "links_cap": 400
+  }
+ ]
+}
