@@ -29,7 +29,7 @@ the rest: the log and the receipt name every course it skips, by kind, with the 
 offers them again.
 
 --kind missing_slo is the same load for SLOs alone, for a college whose outlines print SLOs and no list of objectives
-(Diablo Valley, Los Medanos). The few that print one objective sentence are held back and named on the receipt.
+(Diablo Valley). What one prints in that place, a form note, is held back and named on the receipt.
 
 A statewide substitute (STAND_IN_FLAGS, kb/loaded_outranks_notes.py) is the Chancellor's Office's own text for a common
 course, filed where a college had none. It is never the college's row: it holds no load back, and the college's own

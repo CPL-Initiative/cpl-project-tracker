@@ -1171,7 +1171,7 @@ def _():
 
 
 @check("GUARD: kind=missing_slo posts the SLOs the college lacks and no objective: each objective it holds back is counted, "
-       "and named where the college has none on file (S881; Los Medanos prints one objective sentence on a few outlines)")
+       "and named where the college has none on file (S881; Diablo Valley's INTD 050NC prints a form note in that place)")
 def _():
     tmp, table = _held_case(), []
     first = os.path.join(tmp, "course_outcomes", "hx", "read_2_p1of1.json")
