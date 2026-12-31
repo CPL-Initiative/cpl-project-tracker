@@ -183,7 +183,7 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
         want = {r["control_number"]: {"batch": A.batch_of(slug), "flag": r["flag"], "confidence": r["confidence"],
                                       "application": A.RULES[r["rule"]][2]} for r in rows if r["control_number"] not in older}
         here, bare = [cn for cn in want if cn in by and not gave_back(slug, cn)], [cn for cn in want if cn in by and gave_back(slug, cn)]
-        check(here and all(by[cn]["checks"].get("plo_handover") == want[cn] for cn in here)
+        check((here or not rows) and all(by[cn]["checks"].get("plo_handover") == want[cn] for cn in here)
               and all(not C.before_plo_handover(name, by[cn])["record"]["program"]["outcomes"] for cn in here)
               and all("plo_handover" not in by[cn]["checks"] and by[cn]["record"]["program"]["outcomes"] == A.held(on_disk[cn]) for cn in bare)
               and all(not set(A.held(on_disk[cn])) >= {a["text"] for r in rows if r["control_number"] == cn for a in r["added"]} for cn in bare),
@@ -482,34 +482,45 @@ finally:
 check(stopped, "a department's outcome that is on no printed line stops the build")
 
 # Round 6: lists a session read line by line. kb/program_outcomes_places/<slug>.json says where each stands and which record it is for.
-r6 = {slug: json.loads(read(A.receipt_path(slug))) for slug in A.ROUNDS[6]}
-got6 = {slug: {r["control_number"]: r for r in rc["rows"]} for slug, rc in r6.items()}
-left6 = {slug: {s["control_number"]: s["why"] for s in rc["skipped"] if not s["holds"]} for slug, rc in r6.items()}
-text6 = {slug: {cn: [a["text"] for a in r["added"]] for cn, r in rows6.items()} for slug, rows6 in got6.items()}
-page6 = {slug: {cn: {p["key"]: p for p in A.printed(slug)["programs"]}[r["printed"]] for cn, r in rows6.items()} for slug, rows6 in got6.items()}
-for slug, rows6 in got6.items():
-    doc, recs6, odd = P.places(slug), A.records(slug), []
-    given = {p["record"]: p for place in doc["lists"] for p in place["programs"]}
-    names = {cn: (A.page_title(x["title"]), A.award_kind(x["award"])) for cn, x in recs6.items()}
-    alike = collections.Counter(names.values())
-    for cn, r in rows6.items():
-        p, told = page6[slug][cn], given[cn].get("rule")
-        title_and_award = not p["control_number"] and A.page_title(p["title"]) == names[cn][0] and names[cn][1] in A.page_kinds(p["award"], p["title"])
-        if r["rule"] != ("own_page_own_number" if p["control_number"] == cn else told or ("own_page" if title_and_award and alike[names[cn]] == 1 else None)) \
-                or r.get("why") != given[cn].get("why") or (told and not r["why"]) or not all(
-                    any(x in said for said in (" ".join(p["named"]), P.joined(p["named"], set()))) for x in (p["title"], p["award"], p["control_number"] or "")):
-            odd.append(cn)
-    check(not odd and set(given) == set(rows6), "%s: a row at 95 has the control number its page prints, one at 90 the page's title and award with no second "
-          "record of them, and any other the rule and the reason a session gave it" % slug, odd)
-    marked = [(cn, t[:60]) for cn, ts in text6[slug].items() for t in ts if P.PLACE_LABEL.search(t) or P.PLACE_MARK.match(t) or H.OUTCOME_LABEL.match(t)
-              or H.heading_only(t) or P.PLACE_HEAD.match(t) or t.endswith(":")]
-    check(not marked and {cn: why for cn, why in left6[slug].items() if why != A.NOT_LIVE} == {
-        cn: why for cn, why in doc["without"].items() if cn not in A.PAIRS.LIVE_LACKS.get(slug, ())},
-          "%s: no outcome is a heading or keeps its number or its label, and each record left with none has a reason of its own" % slug, marked)
+on_file = lambda slug, cn: json.loads(read(os.path.join(A.COLLEGE_DIR, slug, "records", cn + ".json")))
+
+
+def rows_by_place(rnd):
+    """A round read by place, college by college: (the rows it adds to, the reasons of the records left with none, the outcomes added, the
+    printed rows they come from). What holds for every college of such a round is checked here."""
+    receipts = {slug: json.loads(read(A.receipt_path(slug))) for slug in A.ROUNDS[rnd]}
+    got = {slug: {r["control_number"]: r for r in rc["rows"]} for slug, rc in receipts.items()}
+    left = {slug: {s["control_number"]: s["why"] for s in rc["skipped"] if not s["holds"]} for slug, rc in receipts.items()}
+    text = {slug: {cn: [a["text"] for a in r["added"]] for cn, r in rows.items()} for slug, rows in got.items()}
+    page = {slug: {cn: {p["key"]: p for p in A.printed(slug)["programs"]}[r["printed"]] for cn, r in rows.items()} for slug, rows in got.items()}
+    for slug, rows in got.items():
+        doc, recs, odd = P.places(slug), A.records(slug), []
+        given = {p["record"]: p for place in doc["lists"] for p in place["programs"]}
+        names = {cn: (A.page_title(x["title"]), A.award_kind(x["award"])) for cn, x in recs.items()}
+        alike = collections.Counter(names.values())
+        for cn, r in rows.items():
+            p, told = page[slug][cn], given[cn].get("rule")
+            title_and_award = not p["control_number"] and A.page_title(p["title"]) == names[cn][0] and names[cn][1] in A.page_kinds(p["award"], p["title"])
+            if r["rule"] != ("own_page_own_number" if p["control_number"] == cn else told or ("own_page" if title_and_award and alike[names[cn]] == 1 else None)) \
+                    or r.get("why") != given[cn].get("why") or (told and not r["why"]) or not all(
+                        any(x in said for said in (" ".join(p["named"]), P.joined(p["named"], set())))
+                        for x in (p["title"], p["award"] or "", p["control_number"] or "")):
+                odd.append(cn)
+        check(not odd and set(given) == set(rows), "%s: a row at 95 has the control number its page prints, one at 90 the page's title and award with no second "
+              "record of them, and any other the rule and the reason a session gave it" % slug, odd)
+        marked = [(cn, x[:60]) for cn, xs in text[slug].items() for x in xs if P.PLACE_LABEL.search(x) or P.PLACE_MARK.match(x) or H.OUTCOME_LABEL.match(x)
+                  or H.heading_only(x) or P.PLACE_HEAD.match(x) or x.endswith(":")]
+        reasons = {**doc["without"], **{cn: A.OUTSIDE + why for cn, why in (doc.get("outside") or {}).items()}}
+        check(not marked and {cn: why for cn, why in left[slug].items() if why != A.NOT_LIVE} == {
+            cn: why for cn, why in reasons.items() if cn not in A.PAIRS.LIVE_LACKS.get(slug, ())},
+              "%s: no outcome is a heading or keeps its number or its label, and each record left with none has a reason of its own" % slug, marked)
+    return got, left, text, page
+
+
+got6, left6, text6, page6 = rows_by_place(6)
 no_row = {slug: sorted(cn for cn, why in left6[slug].items() if why == A.NOT_LIVE) for slug in left6}
 check(no_row.pop("miracosta") == ["05143", "07862", "46055"] and not any(no_row.values()),
       "MiraCosta: three records with no live row take nothing", no_row)
-on_file = lambda slug, cn: json.loads(read(os.path.join(A.COLLEGE_DIR, slug, "records", cn + ".json")))
 getc = {"mendocino": ("36789", "#page=81", "#page=150", 5, 80), "cosumnes_river": ("45203", "#page=95", "#page=377", 11, 90)}
 check(all(on_file(slug, cn)["source_url"].endswith(courses) and page6[slug][cn]["address"].endswith(own) and len(text6[slug][cn]) == n
           and got6[slug][cn]["confidence"] == c for slug, (cn, courses, own, n, c) in getc.items())
@@ -571,20 +582,74 @@ check([got6["copper_mountain"][cn]["rule"] for cn in ("14751", "18519", "18520")
       and len(A.held(on_file("copper_mountain", "43192"))) == 2 and A.recheck_reason("los_angeles_pierce", "46477", A.PAGE_UNREAD) == "outcomes_page_not_read",
       "Copper Mountain: one list above two awards is the program's, though the title and the award are the record's; History takes nothing from the transfer degree, "
       "nor GED preparation from the high school diploma; a program the catalog does not print, and a page not read, each have a word of their own")
-known = [(slug, cn) for slug in A.ROUNDS[6] for cn, x in ((f[:-5], json.loads(read(os.path.join(A.COLLEGE_DIR, slug, "records", f))))
+known = [(slug, cn) for slug in A.ROUNDS[6] + A.ROUNDS[7] for cn, x in ((f[:-5], json.loads(read(os.path.join(A.COLLEGE_DIR, slug, "records", f))))
          for f in sorted(os.listdir(os.path.join(A.COLLEGE_DIR, slug, "records")))) if (x.get("hand_filed") or {}).get("batch") in A.SEEN[slug]]
 found6 = {"los_angeles_pierce": "19181", "shasta": "18152", "sacramento_city": "42373", "san_diego_city": "22333", "santa_rosa_junior": "09626",
           "cosumnes_river": "07314", "allan_hancock": "05853", "san_diego_miramar": "32568", "miracosta": "15183"}
 other = [(slug, cn) for slug, cn in found6.items() for was, now in ((A.records(slug)[cn], on_file(slug, cn)),)
          if (was["source_url"], A.held(was)) != (now["source_url"], A.held(now))]
-check(len(known) > 20 and all(A.read_again(slug, cn) is None for slug, cn in known) and not other
+check(len(known) > 200 and {slug for slug, _cn in known} > {"palomar", "skyline", "shasta"} and all(A.read_again(slug, cn) is None for slug, cn in known) and not other
       and not set(A.SEEN) & {s for r in range(1, 6) for s in A.ROUNDS[r]},
-      "a later read that stood on file when round 6 was built is the record the round looked at, and no earlier round takes that rule", (len(known), other))
+      "a later read that stood on file when round 6 or 7 was built is the record the round looked at, and no earlier round takes that rule", (len(known), other))
 check([A.HAND.replaced(slug, on_file(slug, cn))["outcomes"] for slug, cn in (("los_angeles_pierce", "45035"), ("santa_rosa_junior", "37016"))] == [[], []],
       "a record put in place of a file the reader had left empty: the round that looked at that file saw no outcomes")
+
+# Round 7: 48 more colleges, the same way. Most print a list in the program's own section; the others are the cases below.
+got7, left7, text7, page7 = rows_by_place(7)
+doc7 = {slug: P.places(slug) for slug in A.ROUNDS[7]}
+check((sum(map(len, got7.values())), sum(len(xs) for by in text7.values() for xs in by.values()), sum(len(d["without"]) for d in doc7.values())) == (128, 520, 199),
+      "327 programs at 48 colleges: 128 take the 520 outcomes printed for them, and 199 have a reason")
+no_row = {slug: sorted(cn for cn, why in by.items() if why == A.NOT_LIVE) for slug, by in left7.items()}
+check({slug: cns for slug, cns in no_row.items() if cns} == {slug: sorted(A.PAIRS.LIVE_LACKS[slug]) for slug in A.ROUNDS[7] if slug in A.PAIRS.LIVE_LACKS}
+      and sum(map(len, no_row.values())) == 32 and not any((on_file(slug, cn).get("record") or {}).get("program", {}).get("outcomes") for slug, cns in no_row.items() for cn in cns),
+      "the 32 committed records with no live row take nothing", no_row)
+shared = {(slug, cn, n) for slug, rows in got7.items() for recs in (A.records(slug),) for cn in rows for n, x in recs.items()
+          if n != cn and x.get("record") and one_section(recs[cn], x)}
+options = [("18608", "18612"), ("18609", "18613"), ("18611", "18615"), ("18682", "18683")]
+check(shared == {("skyline", *pair) for a, b in options for pair in ((a, b), (b, a))} | {
+    ("college_of_the_desert", "35372", "45014"), ("college_of_the_desert", "37209", "45692"), ("porterville", "43487", "39837"), ("porterville", "35388", "43139")}
+      and all(text7["skyline"][a] == text7["skyline"][b] and got7["skyline"][a]["rule"] == "own_page_set_of_the_program" for a, b in options)
+      and all(got7["college_of_the_desert"][cn]["confidence"] == 65 for cn in ("35372", "37209"))
+      and "2.0" in page7["porterville"]["43487"]["title"] and page7["porterville"]["35388"]["title"] == "Public Safety",
+      "no program of the round was read from the section of another with its kind of award, but for the options of Skyline's four degrees, two degrees of College of "
+      "the Desert that the state lists twice, and two sections of Porterville that a second record was read from and that print the first one's name", shared)
+tab = page7["mt_san_antonio"]["11595"]
+check(tab["lines"][0] == "Program Learning Outcomes" and len(text7["mt_san_antonio"]["11595"]) == 3 and got7["mt_san_antonio"]["24107"]["confidence"] == 95
+      and not any("Review Student Learning Outcomes" in x for p in page7["mt_san_antonio"].values() for x in p["lines"])
+      and sum("only a link to the outcomes of the program's courses" in why for why in doc7["mt_san_antonio"]["without"].values()) == 88,
+      "Mt. San Antonio: three programs print outcomes in the page's tab; at 88 others the tab or the page holds only a link to the outcomes of the program's courses", tab["lines"])
+ai, screen = page7["college_of_the_siskiyous"]["46406"], page7["palomar"]["42250"]
+check(len(text7["college_of_the_siskiyous"]["46406"]) == 3 and ai["lines"][1].startswith("BA 0501") and got7["palomar"]["42250"]["rule"] == "own_page_by_course"
+      and any("GCIP 170" in x for x in screen["lines"]) and not any(re.search(r"\b(?:BA 05|COLL 06|GCIP)", x) for s in ("college_of_the_siskiyous", "palomar")
+                                                                    for xs in text7[s].values() for x in xs),
+      "Siskiyous and Palomar: a program whose outcomes stand under its courses takes each once, and no course's name with it", (ai["lines"], screen["lines"]))
+getc7, plan_c = page7["long_beach_city"]["44848"], next(p for place in doc7["long_beach_city"]["lists"] for p in place["programs"])
+check(plan_c["page"].endswith("/plan-c/") and getc7["address"].endswith("/islos/") and "are the same as the College" in " ".join(getc7["named"])
+      and got7["long_beach_city"]["44848"]["rule"] == "own_page_names_the_colleges_set" and len(text7["long_beach_city"]["44848"]) == 5,
+      "Long Beach City: the Cal-GETC page says its outcomes are the college's own, and the record takes the five the college prints", getc7["named"])
+mesa, taft = got7["san_diego_mesa"], got7["taft"]
+check(collections.Counter(r["rule"] for r in mesa.values()) == {"program_page_of_several_awards": 3, "department_set": 4} and {r["flag"] for r in mesa.values()} == {"outcomes_set_by_the_department"}
+      and not any(x.strip().isdigit() for xs in text7["san_diego_mesa"].values() for x in xs) and {r["rule"] for r in taft.values()} == {"program_page"}
+      and all("www.sdmesa.edu" in r["address"] for r in mesa.values()) and all("www.taftcollege.edu/o/academics/page/" in r["address"] for r in taft.values()),
+      "San Diego Mesa and Taft: the catalog prints none, and the college's own page of the program or its field does; a number that stands on a line of its own is no outcome")
+avionics, nursing = page7["west_los_angeles"]["44669"], text7["porterville"]["30357"]
+check(text7["west_los_angeles"]["44669"][0].endswith("tools of mathematics, applied sciences, and technology to solve broadly-defined systems problems appropriate to the discipline.")
+      and not any("Catalog" in x for x in avionics["lines"]) and len(nursing) == 7 and nursing[4].startswith("Use information management systems") and nursing[4].endswith("decision-making."),
+      "West Los Angeles: an outcome over a page's end is whole, with neither page's running head; Porterville: a paragraph of seven outcomes is seven", avionics["lines"])
+check([got7["porterville"]["45544"]["rule"], got7["porterville"]["45544"]["confidence"]] == ["own_page_of_the_active_version", 85]
+      and text7["cerritos"]["02239"][0].startswith("Engage in nursing practice") and page7["cerritos"]["02239"]["lines"][1].startswith("EPSLOs #1:")
+      and collections.Counter(A.recheck_reason(slug, cn, why) for slug in ("cerritos", "monterey_peninsula") for cn, why in doc7[slug]["without"].items()) == {"outcomes_page_not_read": 15}
+      and A.recheck_reason("berkeley_city", "35267", left7["berkeley_city"]["35267"]) == "only_another_programs_set_is_printed"
+      and A.recheck_reason("long_beach_city", "37213", left7["long_beach_city"]["37213"]) == "program_not_in_the_catalog",
+      "Cerritos and Monterey Peninsula: a page that did not open is said to be unread, never to print none; a program that only another's list is printed for, and one "
+      "the catalog leaves out, each keep that reason")
+people = [(slug, x) for slug in A.ROUNDS[7] for x in re.findall(r"[\w.+-]+@[\w-]+\.\w+|\b(?:Dean|Director|Counselor|Instructor|Chair)\s*:", read(os.path.join(P.PRINTED, slug + ".json")))]
+check(not people, "no printed set of the round holds an email address or the name of the page's staff", people)
 rows_of_leads = [(r["slug"], r["control_number"]) for r in json.loads(read(A.LEADS))["rechecks"]]
-check(len(set(rows_of_leads)) == len(rows_of_leads) and {(slug, cn) for slug, by in left6.items() for cn, why in by.items() if why != A.NOT_LIVE} <= set(rows_of_leads),
-      "each record left with none has one row in the rechecks, and no record has two")
+named7 = {(slug, cn) for slug, d in doc7.items() for cn in d["without"]}
+check(len(set(rows_of_leads)) == len(rows_of_leads) and {(slug, cn) for slug, by in left6.items() for cn, why in by.items() if why != A.NOT_LIVE} | named7 <= set(rows_of_leads)
+      and not set(rows_of_leads) & {(slug, cn) for slug, d in doc7.items() for cn in d.get("outside") or {}} - {(r["slug"], r["control_number"]) for r in A.by_hand()},
+      "each record left with none has one row in the rechecks, no record has two, and one outside the round has none from it")
 
 # ── the printed sets read back from their pages ──────────────────────────────
 SF_TEXT = """##### PAGE 1 · answers: outcomes
@@ -1017,6 +1082,39 @@ STOPS = {
 missed = {k: str(said)[:160] for k, (said, want) in STOPS.items() if not isinstance(said, str) or want not in said}
 check(not missed, "and each of these stops the build: %s" % ", ".join(STOPS), missed)
 
+# A page of the college's own site, which the reader prints whole: the pieces of a line stand apart, and nothing under the next mark is text.
+# A program's own page can also say that another page holds its list.
+WHOLE = """##### PAGE 1 · answers: outcomes
+url: https://x.edu/careers/sewing
+access: ok
+h1: Sewing
+%sSewing
+Certificate of Achievement · 18 units · Program Learning Outcomes · 1
+Cut a pattern.
+2
+Sew a long
+seam.
+Careers
+--- links on the page (1) ---
+Sew a shirt.
+##### PAGE 2 · answers: outcomes
+url: https://x.edu/getc
+access: ok
+%sCal-GETC
+Its outcomes are the same as the college's own.
+""" % (P.READ_WHOLE, P.READ_TEXT)
+OWN = {"record": "1", "title": "Sewing", "award": "Certificate of Achievement", "named": "1-2", "rule": "program_page", "why": "the college's own page prints them"}
+FIELD = {**OPENS, "lists": [{"address": "https://x.edu/careers/sewing", "heading": "4", "labels": "5; 7", "outcomes": "6; 8-9", "then": "Careers", "programs": [OWN]}]}
+got = by_place(FIELD, WHOLE)
+check([(r["address"], r["lines"], r["outcomes"]) for r in got] == [("https://x.edu/careers/sewing", ["Program Learning Outcomes", "1", "Cut a pattern.", "2", "Sew a long", "seam."],
+                                                                    ["Cut a pattern.", "Sew a long seam."])]
+      and "the read has no line 11 there" in by_place(FIELD, WHOLE, outcomes="6; 8-9; 10-11", then=None),
+      "a page printed whole is read piece by piece, and its links are none of its lines", got)
+got = by_place(FIELD, WHOLE, program_page="https://x.edu/getc", program_title="Cal-GETC", program_award=None)
+check([(r["key"], r["address"], r["named"]) for r in got] == [("Cal-GETC – None", "https://x.edu/careers/sewing", ["Cal-GETC", "Its outcomes are the same as the college's own."])]
+      and "do not hold its title" in by_place(FIELD, WHOLE, program_title="Cal-GETC", program_award=None),
+      "a program whose own page points to the list is named on that page, and its outcomes stand on the other", got)
+
 
 def place_match(told=None, number=None, title="Welding", others=(), also=None, outside=None):
     """The rule a page's list gets for record 1, Welding, A.S. Degree; or the words the build stops with. others are more records of its
@@ -1055,6 +1153,12 @@ check(all("prints this list for 2, " in place_match(told, **x) for told, x in (
       "a list the page prints for another record, by its title and award or by its number, stops the build under every rule but that of a set for all of a program's "
       "options; a number the page mistypes does not")
 inactive = "the state lists the program as inactive, not active"
+elsewhere = {"own_page_names_the_colleges_set": ("outcomes_of_the_college_itself", 75), "program_page": ("outcomes_from_the_colleges_program_page", 80),
+             "program_page_of_several_awards": ("outcomes_set_by_the_department", 75)}
+check([place_match(told)[0] for told in elsewhere] == list(elsewhere) and {told: A.RULES[told][:2] for told in elsewhere} == elsewhere
+      and all("prints this list for 2, " in place_match(told, title="Welding 2.0", also={"2": "Welding 2.0"}) for told in elsewhere),
+      "a list from a page away from the program's catalog section has a rule, a flag and a confidence of its own, though its title and award are the record's; a list "
+      "printed under another record's name still stops the build")
 check([place_match("own_page_by_course")[0], place_match("own_page_of_the_active_version", others=("2",))[0]] == ["own_page_by_course", "own_page_of_the_active_version"]
       and place_match(outside={"8": inactive}, also={"8": "Painting"}) == ("own_page", {**none9, "8": A.OUTSIDE + inactive})
       and A.recheck_reason("x", "8", A.OUTSIDE + inactive) is None,

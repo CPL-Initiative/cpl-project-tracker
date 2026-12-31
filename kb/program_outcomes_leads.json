@@ -449,7 +449,7 @@
    "sample_line": null,
    "address": "https://catalog.mtsac.edu/programs/programsaz/",
    "outcomes_set_by": null,
-   "note": "The program's Outcomes tab holds one line where the outcomes should stand: Review Student Learning Outcomes (SLOs) for this program (37603 and 41115 opened). Its link opens a search whose program pages print the outcomes of the program's courses, none of the program. The records with outcomes print them in that same tab.",
+   "note": "The program's Outcomes tab holds one line where the outcomes should stand: Review Student Learning Outcomes (SLOs) for this program (37603 and 41115 opened). Its link opens a search whose program pages print the outcomes of the program's courses, none of the program. The records with outcomes print them in that same tab. On 2026-12-31 the pages of its 95 active records with a course list and no outcomes were opened: 11595, 11596 and 24107 print outcomes in that tab, and 92 print none (runs 52884192024 and 52886993463).",
    "pages_opened": [
     {
      "url": "https://catalog.mtsac.edu/programs/programsaz/hospitality/hospitality-management/",
@@ -1171,12 +1171,12 @@
   }
  ],
  "rechecks_by_reason": {
-  "college_prints_none": 373,
+  "college_prints_none": 360,
   "catalog_prints_none": 85,
   "program_not_in_the_catalog": 25,
   "only_another_programs_set_is_printed": 18,
+  "outcomes_page_not_read": 15,
   "department_not_known": 4,
-  "outcomes_page_not_read": 2,
   "only_an_assessment_plan_prints_them": 1
  },
  "rechecks": [
@@ -5047,8 +5047,8 @@
    "control_number": "02202",
    "title": "Natural Sciences - General",
    "award": "A.S. Degree",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5058,8 +5058,8 @@
    "control_number": "09956",
    "title": "International Studies: Global Resources",
    "award": "A.A. Degree",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5069,8 +5069,8 @@
    "control_number": "20531",
    "title": "International Studies: Global Resources",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5080,8 +5080,8 @@
    "control_number": "24102",
    "title": "Pre-Apprenticeship",
    "award": "Noncredit program",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5091,8 +5091,8 @@
    "control_number": "35025",
    "title": "Business Administration: Business Essentials",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5102,8 +5102,8 @@
    "control_number": "35664",
    "title": "Engineering Technology: Electrical and Electronic Engineering Design Technician",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5113,8 +5113,8 @@
    "control_number": "35693",
    "title": "Women in Management",
    "award": "A.A. Degree",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5124,8 +5124,8 @@
    "control_number": "35694",
    "title": "Women in Management",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5135,8 +5135,8 @@
    "control_number": "36189",
    "title": "College Readiness",
    "award": "Noncredit program",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5146,8 +5146,8 @@
    "control_number": "36281",
    "title": "Pre GED Spanish",
    "award": "Noncredit program",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5157,8 +5157,8 @@
    "control_number": "36283",
    "title": "Pre GED",
    "award": "Noncredit program",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5168,8 +5168,8 @@
    "control_number": "37787",
    "title": "Automotive Tools and Equipment",
    "award": "Noncredit program",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },
@@ -5179,8 +5179,8 @@
    "control_number": "40651",
    "title": "Entrepreneurship-Small Business Growth",
    "award": "Noncredit program",
-   "reason": "college_prints_none",
-   "why": "its catalog page prints no outcomes",
+   "reason": "outcomes_page_not_read",
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read",
    "looked": "2026-12-31",
    "look_again": "2027-28"
   },

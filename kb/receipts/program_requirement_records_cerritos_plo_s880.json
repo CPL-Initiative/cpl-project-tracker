@@ -27,7 +27,7 @@
   "kept_as_they_are": 295,
   "left_with_none": 17,
   "left_with_none_by_reason": {
-   "its catalog page prints no outcomes": 13,
+   "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read": 13,
    "outside the round: it was looked at on 2026-12-29 and has its row in rechecks": 3,
    "outside the round: the state lists the program as approved, not active": 1
   }
@@ -45,7 +45,7 @@
    "title": "Natural Sciences - General",
    "award": "A.S. Degree",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "02203",
@@ -479,7 +479,7 @@
    "title": "International Studies: Global Resources",
    "award": "A.A. Degree",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "09959",
@@ -1060,7 +1060,7 @@
    "title": "International Studies: Global Resources",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "20533",
@@ -1116,7 +1116,7 @@
    "title": "Pre-Apprenticeship",
    "award": "Noncredit program",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "30549",
@@ -1410,7 +1410,7 @@
    "title": "Business Administration: Business Essentials",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "35166",
@@ -1473,7 +1473,7 @@
    "title": "Engineering Technology: Electrical and Electronic Engineering Design Technician",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "35665",
@@ -1501,14 +1501,14 @@
    "title": "Women in Management",
    "award": "A.A. Degree",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "35694",
    "title": "Women in Management",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "35741",
@@ -1571,7 +1571,7 @@
    "title": "College Readiness",
    "award": "Noncredit program",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "36260",
@@ -1585,14 +1585,14 @@
    "title": "Pre GED Spanish",
    "award": "Noncredit program",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "36283",
    "title": "Pre GED",
    "award": "Noncredit program",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "36573",
@@ -1641,7 +1641,7 @@
    "title": "Automotive Tools and Equipment",
    "award": "Noncredit program",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "37844",
@@ -1739,7 +1739,7 @@
    "title": "Entrepreneurship-Small Business Growth",
    "award": "Noncredit program",
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "its catalog page prints no outcomes; the college's own page of program outcomes reset the connection each time and was not read"
   },
   {
    "control_number": "40652",

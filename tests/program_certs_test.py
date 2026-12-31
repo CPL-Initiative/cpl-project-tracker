@@ -134,6 +134,17 @@ for title, want in (("Electrician Apprenticeship", ["electrician"]), ("Apprentic
                     ("Sheet Metal Apprenticeship", []), ("San Diego Trolley Inc Revenue Maintainer Apprenticeship", []), (None, [])):
     check("matcher: a journeyman's certification in %s -> %s" % (title, want or "nothing"),
           [e["key"] for e in B.prepares_for({"title": title, "outcomes": [journey]})] == want)
+# A line that says NCLEX alone means the exam of the program's own nurses, and the registry's name is no EMT certification (S881).
+for title, line, want in (
+        ("Nursing: Vocational", "Demonstrate the skills needed to pass the NCLEX State Board Examination.", ["nclex_pn"]),
+        ("Licensed Vocational Nursing", "Pass the (NCLEX) Licensure Exam as a Vocational Nurse, or the NCLEX-PN.", ["nclex_pn"]),
+        ("LVN Transition to RN", "Pass the NCLEX.", ["nclex_rn"]), ("Licensed Vocational Nursing", "Pass the NCLEX-RN.", ["nclex_rn"]),
+        ("Registered Nursing", "Pass the NCLEX.", ["nclex_rn"]), (None, "Pass the NCLEX.", ["nclex_rn"]),
+        ("Paramedic", "demonstrate advanced life support skills competency as set by the National Registry of Emergency Medical Technicians.", ["nremt"]),
+        ("Emergency Medical Technician", "Pass the exam of the National Registry of Emergency Medical Technicians for certification as an "
+         "Emergency Medical Technician.", ["nremt", "emt"])):
+    got = [e["key"] for e in B.prepares_for({"title": title, "outcomes": [line]})]
+    check("matcher: %s, %r -> %s" % (title, line[:40], want), got == want)
 check("matcher: a title gives its context to no other entry",
       B.prepares_for({"title": "Emergency Medical Technician Certification", "outcomes": ["Work as an EMT."]}) == [])
 

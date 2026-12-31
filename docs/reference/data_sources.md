@@ -1,7 +1,7 @@
 ---
 title: "Data sources: the register of datasets that could fill a Commons gap"
 created: 2026-11-04
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [reference, commons, data-sources, wishlist, procedures]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -80,6 +80,7 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | City College of San Francisco's catalog PDFs, by page | Read in part (S880) | Programs (outcomes) | Read the 2027-28 PDF whole, so no list is cut at a page's end |
 | Program pages that print their outcomes away from their courses, eight colleges | Read once (S880) | Programs (outcomes) | Read Hartnell's and Foothill's pages again with the 2027-28 catalogs; the college reader now keeps the other colleges' outcomes with a page's text |
 | Sixteen catalogs that print a list of outcomes in each program's own section, read line by line | Read once (S880) | Programs (outcomes) | Read them again with the 2027-28 catalogs, for the records they leave empty |
+| The catalogs of 48 more colleges, and the program pages San Diego Mesa and Taft keep beside theirs | Read once (S881) | Programs (outcomes) | Read them again with the 2027-28 catalogs, for the records they leave empty. Cerritos: read its own page of program outcomes when it opens |
 | CSU San Bernardino's list of course outline sites | Connected, read once (S880) | Courses | Look a college up here before asking it where its outlines are |
 | Colleges' own CPL standing for each course | Found (S880) | Courses, CPL Pathways | Read Madera's report 511 whole, then show Sam what it would add |
 | El Camino's one PDF of program outcomes, by department | Read once (S880) | Programs (outcomes) | Read it again when the college prints a new one |
@@ -476,6 +477,17 @@ record it is for, and the reason for each record that takes none. Plug-in: 741 o
 `kb/_college_page_read.py`, filed by `kb/_program_outcomes_printed.py`, which stops when a page no longer holds what the
 places file says. `kb/reference/college_collection_paths.json` names each college's page. Lane:
 [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+
+### The catalogs of 48 more colleges, and two colleges' own program pages
+Found by Sky 881, 2026-12-31. Holders: the colleges, in their 2026-27 catalogs (`ROUND_7` in `kb/_program_outcomes_printed.py`
+names them). San Diego Mesa and Taft print no outcomes for these programs in the catalog. Each prints a list on its own page
+of the program or its field, at www.sdmesa.edu and www.taftcollege.edu/o/academics. What they hold: at 28 of the colleges, a
+list for some of the programs whose records held none. Plug-in: 520 outcomes for 128 records, and 199 records left empty (as
+of 2026-12-31, from the receipts). Mt. San Antonio (92), Palomar (23), Cerritos (13) and Compton (10) hold most of the empty
+ones. Connection: the one the sixteen catalogs above have. Two sites were not read. Cerritos's page of program outcomes
+(www.cerritos.edu/academics/academic-affairs/slo/pslo-statements.htm) reset the connection three times, and Monterey
+Peninsula's catalog asks each visitor to pass a bot check. `kb/reference/college_collection_paths.json` names each college's
+page. Lane: [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
 
 ### San Diego College of Continuing Education's outcomes page
 Found by Sky 880 on 2026-12-27, after its course outlines turned out to print no outcomes. Holder: the college, at
