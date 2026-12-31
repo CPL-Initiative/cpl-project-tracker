@@ -858,7 +858,12 @@ GUEST_TENANTS = {"bakersfield": "bakersfield", "westvalley": "west_valley", "dea
                  # r-objectives-and-slos-next-collect-push-sam-2026-12-31): their loaded SLOs came from the catalog pages of
                  # the same tenants (kb/course_outcomes/<tenant>). The outline in the public view holds both lists.
                  "cabrillo": "cabrillo", "dvc": "diablo_valley", "mjc": "modesto_junior", "mission": "mission",
-                 "lmc": "los_medanos", "ltcc": "lake_tahoe_community", "gocolumbia": "columbia"}
+                 "lmc": "los_medanos", "ltcc": "lake_tahoe_community", "gocolumbia": "columbia",
+                 # Four more with SLOs on file and few objectives (S881, 2026-12-31, the same ruling). The first three have
+                 # their catalog pages filed from these tenants. Cerro Coso's address is on CSU San Bernardino's list of
+                 # course outline sites (docs/reference/data_sources.md), and its trial confirms it.
+                 "ccc": "contra_costa", "siskiyous": "college_of_the_siskiyous", "redwoods": "college_of_the_redwoods",
+                 "cerrocoso": "cerro_coso_community"}
 GUEST_KEPT = ("course_id", "control_number", "tenant", "code_printed", "title", "units", "units_max",
               "credit_status", "start_term", "end_term", "description")
 
