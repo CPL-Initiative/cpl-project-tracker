@@ -105,5 +105,30 @@ check("a college's name opens its own exhibit", credit["sec"] == [["Chaffey", "I
 check("and OSHA 10 names the college that gives credit", credit["osha-10"] == [["Fullerton", "Orange County", 0]], credit["osha-10"])
 check("a second run adds nothing", A.exhibits_to_adopt(core, adoption, catalog)[0] == rows)
 
+
+# A class leaves a group whose license it does not lead to, and never leaves the page (found on Grossmont Adult School's page,
+# 2026-12-30: a vocational nursing class read as leading to a psychiatric technician license, because the board that licenses
+# both is named for both).
+def cls(school, name, joint):
+    return [school, name, "", "", joint, None, "", "", "1", ""]
+
+
+LVN, DENTAL = cls("Grossmont Adult School", "Licensed Vocational Nurse (LVN)", "A"), cls("Mt. Diablo", "Dental Assistant", "B")
+core = {"fams": [
+    {"id": "psychiatric-technician", "programs": 2, "consortia": 2, "progs": [list(LVN), cls("Hacienda La Puente", "Psychiatric Technician", "C")]},
+    {"id": "licensed-vocational-nurse", "programs": 1, "consortia": 1, "progs": [list(LVN)]},
+    {"id": "radiologic-and-x-ray-technician", "programs": 3, "consortia": 2, "progs": [list(DENTAL), cls("Napa", "Dental X-ray", "B"), cls("Napa", "Limited X-ray Technician", "B")]},
+    {"id": "dental-assistant-rda", "programs": 1, "consortia": 1, "progs": [list(DENTAL)]}]}
+gone = A.refile(core)
+by = {f["id"]: f for f in core["fams"]}
+check("a vocational nursing class leaves the psychiatric technician group", [p[1] for p in by["psychiatric-technician"]["progs"]] == ["Psychiatric Technician"], by["psychiatric-technician"])
+check("and stays in its own group", len(by["licensed-vocational-nurse"]["progs"]) == 1 and by["licensed-vocational-nurse"]["programs"] == 1)
+check("a dental assistant class leaves the X-ray technician group", "Dental Assistant" not in [p[1] for p in by["radiologic-and-x-ray-technician"]["progs"]])
+check("a class no other group holds stays, whatever its name", "Dental X-ray" in [p[1] for p in by["radiologic-and-x-ray-technician"]["progs"]])
+check("the counts follow", (by["psychiatric-technician"]["programs"], by["psychiatric-technician"]["consortia"], by["radiologic-and-x-ray-technician"]["programs"], by["radiologic-and-x-ray-technician"]["consortia"]) == (1, 1, 2, 1), [(f["id"], f["programs"], f["consortia"]) for f in core["fams"]])
+check("every move is named", sorted(g[0] for g in gone) == ["psychiatric-technician", "radiologic-and-x-ray-technician"], gone)
+check("a second run moves nothing", A.refile(core) == [])
+check("the words are for groups the page has", all(k in open(A.CORE, encoding="utf-8").read() for k in A.OTHER_LICENSE))
+
 print("\n%s" % ("all checks passed" if not fails else "%d failed" % fails))
 sys.exit(1 if fails else 0)
