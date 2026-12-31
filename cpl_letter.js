@@ -76,18 +76,23 @@
     var s = document.createElement("style"); s.id = "cpllt-css"; s.textContent = CSS; document.head.appendChild(s);
   }
   function el(tag, cls, words) { var n = document.createElement(tag); if (cls) n.className = cls; if (words != null) n.textContent = words; return n; }
-  function address(email, subject, body) {
-    return "mailto:" + (email ? encodeURIComponent(email).replace("%40", "@") : "") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.replace(/\r?\n/g, "\r\n"));
+  // A college's cell may name several coordinators, a comma and a line break between them (19 of 104 colleges do, 2026-12-30).
+  // Each valid address is kept, once.
+  function addresses(cell) {
+    return String(cell || "").split(/[\s,;<>]+/).filter(function (a, i, all) { return /^[^@]+@[^@]+\.[^@]+$/.test(a) && all.indexOf(a) === i; });
+  }
+  function address(emails, subject, body) {
+    return "mailto:" + emails.map(function (e) { return encodeURIComponent(e).replace("%40", "@"); }).join(",") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.replace(/\r?\n/g, "\r\n"));
   }
   function node(r, contact) {
     css();
-    var w = words(r), email = (contact && contact.email) || "", id = "cpllt-" + ++made, box = el("div", "cpllt"), dl = el("dl"), to = el("dd"), label = el("label", null, "Letter"), area = el("textarea"),
+    var w = words(r), emails = addresses(contact && contact.email), id = "cpllt-" + ++made, box = el("div", "cpllt"), dl = el("dl"), to = el("dd"), label = el("label", null, "Letter"), area = el("textarea"),
       acts = el("p", "cpllt-acts"), copy = el("button", "cpllt-copy", "Copy letter"), mail = el("a", "cpllt-word", "Open in email"), note = el("span");
-    to.textContent = "CPL coordinator at " + r.college + (email ? ", " + email : contact ? ". No email on file." : ". The contact did not load.");
+    to.textContent = "CPL coordinator" + (emails.length > 1 ? "s" : "") + " at " + r.college + (emails.length ? ", " + emails.join(", ") : contact ? ". No email on file." : ". The contact did not load.");
     [el("dt", null, "To"), to, el("dt", null, "Subject"), el("dd", null, w.subject)].forEach(function (n) { dl.appendChild(n); });
     label.htmlFor = area.id = id; area.value = w.body; area.setSelectionRange(0, 0); area.rows = 16; area.spellcheck = true;
     copy.type = "button"; note.setAttribute("role", "status");
-    function follow() { mail.href = address(email, w.subject, area.value); note.textContent = ""; }
+    function follow() { mail.href = address(emails, w.subject, area.value); note.textContent = ""; }
     area.addEventListener("input", follow); follow();
     copy.addEventListener("click", function () {
       function no() { area.focus(); area.select(); note.textContent = "Copy did not work. The letter is selected."; }
