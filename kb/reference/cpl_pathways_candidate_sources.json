@@ -1,0 +1,24 @@
+{
+  "_about": "Official public pages used to fill an empty pathway stage. Read 2026-12-31. A college missing here uses the statewide page named in kb/_build_cpl_pathways_candidates.py. CDE dual-enrollment and COCI refused the reader (403); those hosts are not cited.",
+  "Cerritos College": {
+    "high_school": "https://www.cerritos.edu/academics/divisions/epp/dualenrollment/default.htm",
+    "adult_school": "https://www.cerritos.edu/academics/aed/default.htm",
+    "catalog": "https://cerritos-public.courseleaf.com/"
+  },
+  "West Los Angeles College": {
+    "high_school": "https://www.wlac.edu/admissions/dual-enrollment",
+    "adult_school": "https://www.wlac.edu/academics/college-career",
+    "catalog": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf"
+  },
+  "De Anza College": {
+    "high_school": "https://www.deanza.edu/dual/",
+    "adult_school": "https://www.deanza.edu/dual/adult.html"
+  },
+  "Santa Ana College": {
+    "high_school": "https://sac.edu/division/dual_enrollment/",
+    "adult_school": "https://sac.edu/sce/english/"
+  },
+  "MiraCosta College": {
+    "catalog": "https://www.miracosta.edu"
+  }
+}
