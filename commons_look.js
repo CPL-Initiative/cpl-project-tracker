@@ -47,13 +47,12 @@
      something is a button or a link and its number takes the link color; the one in use says aria-pressed="true" and keeps a bar under it; a
      figure with nowhere single to go stays plain. A long row adds cpl-figs-grid and stands in even columns. */
   var FIGS = [
-    ".cpl-figs { --fig-act:var(--cobalt); --fig-ink:var(--text-strong); --fig-soft:var(--text-muted); --fig-serif:'Playfair Display', Georgia, serif; display:flex; flex-wrap:wrap; align-items:start; justify-items:start; gap:20px clamp(24px, 3vw, 46px); margin:0 0 22px; padding:0; list-style:none; }",
+    ".cpl-figs { --fig-act:var(--cobalt); --fig-ink:var(--text-strong); --fig-soft:var(--text-muted); display:flex; flex-wrap:wrap; align-items:start; justify-items:start; gap:20px clamp(24px, 3vw, 46px); margin:0 0 22px; padding:0; list-style:none; }",
     "#tab-commons .cpl-figs { --fig-act:var(--cmn-link); --fig-ink:var(--cmn-heading); --fig-soft:var(--cmn-muted); }",
-    ["#tab-commons"].concat(TABS).map(function (t) { return t + " .cpl-figs"; }).join(", ") + " { --fig-serif:var(--cmn-serif); }",
     ".cpl-figs-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(11.5rem, 1fr)); }",
     ".cpl-figs > * { display:flex; flex-direction:column; align-items:flex-start; gap:4px; box-sizing:border-box; min-width:24px; min-height:24px; max-width:14rem; margin:0; padding:0 0 6px; border:0; border-bottom:3px solid transparent; border-radius:0; background:none; box-shadow:none; color:var(--fig-ink); font:inherit; text-align:left; text-decoration:none; }",
     ".cpl-figs > :is(a, button) { cursor:pointer; }",
-    ".cpl-figs > * > :is(b, .n, .cpl-fig-n) { display:block; font-family:var(--fig-serif); font-size:clamp(1.9rem, 2.6vw, 2.6rem); font-weight:600; line-height:1; letter-spacing:-.012em; font-variant-numeric:lining-nums; color:inherit; }",
+    ".cpl-figs > * > :is(b, .n, .cpl-fig-n) { display:block; font-family:'Playfair Display', Georgia, serif; font-size:clamp(1.9rem, 2.6vw, 2.6rem); font-weight:600; line-height:1; letter-spacing:-.012em; font-variant-numeric:lining-nums; color:inherit; }",
     ".cpl-figs > :is(a, button) > :is(b, .n, .cpl-fig-n) { color:var(--fig-act); }",
     ".cpl-figs > * > :is(b, .n, .cpl-fig-n) > small { font-size:.5em; letter-spacing:0; white-space:nowrap; }",
     ".cpl-figs > * > .cpl-fig-date { font-size:1.45rem; line-height:1.25; }",
