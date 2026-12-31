@@ -1,0 +1,50 @@
+{
+ "_readme": "The learning outcomes Cerritos College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Cerritos College",
+ "slug": "cerritos",
+ "road": "catalog_page",
+ "source": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884192024"
+ ],
+ "places": "kb/program_outcomes_places/cerritos.json",
+ "counts": {
+  "programs": 1,
+  "with_outcomes": 1,
+  "with_control_number": 0,
+  "outcomes": 6
+ },
+ "programs": [
+  {
+   "key": "Registered Nursing – A.S.",
+   "title": "Registered Nursing",
+   "award": "A.S.",
+   "control_number": null,
+   "department": null,
+   "address": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/nursing-aa/",
+   "heading": "END OF PROGRAM STUDENT LEARNING OUTCOMES (EPSLOS):",
+   "lines": [
+    "END OF PROGRAM STUDENT LEARNING OUTCOMES (EPSLOS):",
+    "EPSLOs #1: Engage in nursing practice that is patient-centered and culturally appropriate for individuals, families, and communities.",
+    "EPSLOs #2: Integrate principles of quality improvement and safety into nursing practice within healthcare organizations and systems.",
+    "EPSLOs #3: Utilize evidence-based practice in providing nursing care to patients across the lifespan.",
+    "EPSLOs #4: Demonstrate leadership and professional behaviors that influence individuals and groups in the delivery of nursing care.",
+    "EPSLOs #5: Communicate effectively and collaboratively with the interprofessional team, patient, family, and community in the delivery of nursing care.",
+    "EPSLOs #6: Utilize technologies for the management of information in the delivery of patient care."
+   ],
+   "outcomes": [
+    "Engage in nursing practice that is patient-centered and culturally appropriate for individuals, families, and communities.",
+    "Integrate principles of quality improvement and safety into nursing practice within healthcare organizations and systems.",
+    "Utilize evidence-based practice in providing nursing care to patients across the lifespan.",
+    "Demonstrate leadership and professional behaviors that influence individuals and groups in the delivery of nursing care.",
+    "Communicate effectively and collaboratively with the interprofessional team, patient, family, and community in the delivery of nursing care.",
+    "Utilize technologies for the management of information in the delivery of patient care."
+   ],
+   "named": [
+    "Registered Nursing (A.S.)"
+   ],
+   "page_sha256": "0b7058c133408c7b277ce5bc68e2e38f78570c3439470d7a650b0bbf837b5829"
+  }
+ ]
+}

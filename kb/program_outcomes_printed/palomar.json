@@ -1,0 +1,44 @@
+{
+ "_readme": "The learning outcomes Palomar College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Palomar College",
+ "slug": "palomar",
+ "road": "catalog_page",
+ "source": "https://palomar.curriqunet.com/catalog/alias/college/iq/",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884192024",
+  "52642965300"
+ ],
+ "places": "kb/program_outcomes_places/palomar.json",
+ "counts": {
+  "programs": 1,
+  "with_outcomes": 1,
+  "with_control_number": 0,
+  "outcomes": 2
+ },
+ "programs": [
+  {
+   "key": "Screen Printer I – Certificate of Achievement",
+   "title": "Screen Printer I",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ScreenPrinterI-CA",
+   "heading": "Learning Outcome(s):",
+   "lines": [
+    "Learning Outcome(s):",
+    "GCIP 170 Screen Printing -",
+    "Screen Print a simple design using standard industry practices.",
+    "Students will be able to print a mulit-color screen print job using spot colors"
+   ],
+   "outcomes": [
+    "Screen Print a simple design using standard industry practices.",
+    "Students will be able to print a mulit-color screen print job using spot colors"
+   ],
+   "named": [
+    "Screen Printer I - Certificate of Achievement (8-15 units)"
+   ],
+   "page_sha256": "c8f25e69f23ffba1cd0d5058132bd13370dd1f4713d990b4210ca0d1ca31bf3e"
+  }
+ ]
+}

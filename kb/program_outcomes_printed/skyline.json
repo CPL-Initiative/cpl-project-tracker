@@ -1,0 +1,171 @@
+{
+ "_readme": "The learning outcomes Skyline College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Skyline College",
+ "slug": "skyline",
+ "road": "catalog_page",
+ "source": "https://catalog.skylinecollege.edu/current/programs/",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884192024",
+  "52200521969"
+ ],
+ "places": "kb/program_outcomes_places/skyline.json",
+ "counts": {
+  "programs": 6,
+  "with_outcomes": 6,
+  "with_control_number": 0,
+  "outcomes": 18
+ },
+ "programs": [
+  {
+   "key": "Automotive Chassis, Alignment and Brake Technology – Certificate of Achievement",
+   "title": "Automotive Chassis, Alignment and Brake Technology",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.skylinecollege.edu/current/programs/automotive-chassis-alignment-and-brake-technology-ca.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Successfully pass 3 out of 8 Automotive Service Excellence Education Foundation (ASEEF) exams.",
+    "Apply theories, principles, and concepts to address skills learned that would apply to the ASEEF Certified areas of the Automotive Technology Program.",
+    "Exhibit strong and effective written and oral communication skills.",
+    "Exhibit strong electrical and mechanical analytical diagnostic skills.",
+    "Recognize the importance of and practice ethical behavior in a professional work setting, both within the workforce and within the community.",
+    "Successfully complete 100% of P-1 ASEEF specific tasks.",
+    "Successfully complete 95% of the P-2 ASEEF specific tasks.",
+    "Successfully complete 65% of the P-3 ASEEF specific tasks."
+   ],
+   "outcomes": [
+    "Successfully pass 3 out of 8 Automotive Service Excellence Education Foundation (ASEEF) exams.",
+    "Apply theories, principles, and concepts to address skills learned that would apply to the ASEEF Certified areas of the Automotive Technology Program.",
+    "Exhibit strong and effective written and oral communication skills.",
+    "Exhibit strong electrical and mechanical analytical diagnostic skills.",
+    "Recognize the importance of and practice ethical behavior in a professional work setting, both within the workforce and within the community.",
+    "Successfully complete 100% of P-1 ASEEF specific tasks.",
+    "Successfully complete 95% of the P-2 ASEEF specific tasks.",
+    "Successfully complete 65% of the P-3 ASEEF specific tasks."
+   ],
+   "named": [
+    "Automotive Chassis, Alignment and Brake Technology Certificate of Achievement"
+   ],
+   "page_sha256": "b5f3c1763df84378d80268e62fa7992ab5fc614c1cac649f9872f4c4e70b4f71"
+  },
+  {
+   "key": "Interdisciplinary Studies: Arts and Humanities – Associate in Arts Degree",
+   "title": "Interdisciplinary Studies: Arts and Humanities",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Analyze and evaluate artistic and cultural creations as a reflection of certain socio-cultural periods.",
+    "Demonstrate effective communication through written and oral forms, and through other forms as appropriate."
+   ],
+   "outcomes": [
+    "Analyze and evaluate artistic and cultural creations as a reflection of certain socio-cultural periods.",
+    "Demonstrate effective communication through written and oral forms, and through other forms as appropriate."
+   ],
+   "named": [
+    "Interdisciplinary Studies: Arts and Humanities Associate in Arts Degree Program"
+   ],
+   "page_sha256": "26d1aac348d1b856110765c42f5bb480a4a70b71cc9dcb805c31f71543492cf6"
+  },
+  {
+   "key": "Interdisciplinary Studies: Health and Physical Education – Associate in Arts Degree",
+   "title": "Interdisciplinary Studies: Health and Physical Education",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-health-and-physical-education-aa.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Explain how to maintain physical and mental health by drawing from theoretical and practical knowledge pertaining to the health sciences, kinesiology, and psychology.",
+    "Apply, through participation in a range of physical activity, principles of personal, intellectual, social and emotional development."
+   ],
+   "outcomes": [
+    "Explain how to maintain physical and mental health by drawing from theoretical and practical knowledge pertaining to the health sciences, kinesiology, and psychology.",
+    "Apply, through participation in a range of physical activity, principles of personal, intellectual, social and emotional development."
+   ],
+   "named": [
+    "Interdisciplinary Studies: Health and Physical Education Associate in Arts Degree Program"
+   ],
+   "page_sha256": "f6ebfb3698992691c1aae47a473f4d30522db9f9a5dd2d890c39a28751747b37"
+  },
+  {
+   "key": "Interdisciplinary Studies: Letters and Science – Associate in Arts Degree",
+   "title": "Interdisciplinary Studies: Letters and Science",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-letters-and-science-aa.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Apply scientific concepts and principles to explain physical processes in the world.",
+    "Demonstrate effective communication through written and oral forms, and through other forms as appropriate."
+   ],
+   "outcomes": [
+    "Apply scientific concepts and principles to explain physical processes in the world.",
+    "Demonstrate effective communication through written and oral forms, and through other forms as appropriate."
+   ],
+   "named": [
+    "Interdisciplinary Studies: Letters and Science Associate in Arts Degree Program"
+   ],
+   "page_sha256": "195ced5cc0bcda2f581c25c5fe88862ccc6fdb7ac6ecb0cbf539d37f9b1c3eb7"
+  },
+  {
+   "key": "Interdisciplinary Studies: Social and Behavioral Sciences – Associate in Arts Degree",
+   "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-behavioral-sciences-aa.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Contrast the human systems and institutions used by different cultures to organize people in individual and group settings.",
+    "Analyze contemporary ethical or social problems from the perspective of the social or behavioral sciences."
+   ],
+   "outcomes": [
+    "Contrast the human systems and institutions used by different cultures to organize people in individual and group settings.",
+    "Analyze contemporary ethical or social problems from the perspective of the social or behavioral sciences."
+   ],
+   "named": [
+    "Interdisciplinary Studies: Social and Behavioral Sciences Associate in Arts Degree Program"
+   ],
+   "page_sha256": "4442f3af7982d68fd6f9b3761f172f224e4f56ad5fadba3db92dd8d4714cce68"
+  },
+  {
+   "key": "Interdisciplinary Studies: Social and Natural Sciences – Associate in Arts Degree",
+   "title": "Interdisciplinary Studies: Social and Natural Sciences",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-natural-sciences-aa.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Explain the major concepts, fundamental principles and basic theories of at least one area of science.",
+    "Evaluate proposed solutions to contemporary social issues requiring scientific literacy."
+   ],
+   "outcomes": [
+    "Explain the major concepts, fundamental principles and basic theories of at least one area of science.",
+    "Evaluate proposed solutions to contemporary social issues requiring scientific literacy."
+   ],
+   "named": [
+    "Interdisciplinary Studies: Social and Natural Sciences Associate in Arts Degree Program"
+   ],
+   "page_sha256": "cefc20d21dd7c53e0155443af4c4fd093b57d3975911dd90128fd7d5cec8ad2b"
+  }
+ ]
+}

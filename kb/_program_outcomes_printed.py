@@ -40,7 +40,7 @@ THE SOURCES, by --slug:
                               under a department.
   ca_ada                      Cañada: the department's own page prints its outcomes, and its page of degrees links its
                               programs. The catalog is closed by its robots.txt, so nothing of it is read.
-  the colleges of round 6 (BY_PLACE)       lists a session read line by line in the saved text of page reads.
+  the colleges of rounds 6 and 7 (BY_PLACE)     lists a session read line by line in the saved text of page reads.
                               kb/program_outcomes_places/<slug>.json says where each stands and which record it is for;
                               --page names the saved text of the reads it lists, in its order. A place that does not
                               hold what the file says stops the build.
@@ -969,8 +969,8 @@ NUMBER_LAST = re.compile(r"^(.*\S)\s+(\d{1,2}\.)$")
 # A program's heading over its list, which is no outcome: Program Learning Outcomes (PLOs), UNIVERSITY STUDIES DEGREE LEARNING
 # OUTCOMES:, each word with a capital. heading_only (_course_outcomes_headings.py) knows a course's.
 PLACE_HEAD = re.compile(r"^(?:[A-Z][\w'’]*\s+)*(?:Outcome|OUTCOME)(?:[sS]|\(s\))?(?:\s*\([^)]*\))?\s*:?$")
-# A label a college prints with an outcome: PSLO 1: before it, (PSLO-1) behind it.
-PLACE_LABEL = re.compile(r"^(?:P?SLO|PLSO|PLO)\s*#?\s*\d{1,2}\s*[.:]\s*|\s*\((?:P?SLO|PLSO|PLO)[ -]?\d{1,2}\)(?=\.?$)")
+# A label a college prints with an outcome: PSLO 1: or EPSLOs #1: before it, (PSLO-1) behind it.
+PLACE_LABEL = re.compile(r"^(?:EPSLOs?|P?SLO|PLSO|PLO)\s*#?\s*\d{1,2}\s*[.:]\s*|\s*\((?:P?SLO|PLSO|PLO)[ -]?\d{1,2}\)(?=\.?$)")
 
 
 def places(slug: str) -> dict:
@@ -1028,7 +1028,8 @@ def place_pages(doc: dict, texts: list[str]) -> dict[tuple, list[str]]:
     return out
 
 
-# What a paragraph sets between two of its outcomes: a mark, the next one's number, or its lead-in said again.
+# What a paragraph sets between two of its outcomes: a mark, the next one's number, or its lead-in said again (cut_apart also takes
+# off the words before the first outcome where they stand again, the course each one is printed behind).
 BETWEEN = r"""\s*(?:[;,•●▪]|(?<![\w-])and|(?<!\S)\(?%d[.)]|(?<=\n)%d|
 (?i:upon (?:successful )?completion of (?:the|this) [\w -]{4,20}?,? (?:the )?students? (?:will|should) be able to:?))\s*$""".replace("\n", "").replace(" ", r"\s+")
 
@@ -1046,7 +1047,8 @@ def cut_apart(lines: list[str], opens: list[str]) -> tuple[list[str], list[list[
     for n, (a, b) in enumerate(zip([0] + starts, starts + [len(text)])):
         piece = text[a:b] if n else re.sub(r"(?<!\S)\(?1[.)]?\s*$", "", text[:b])
         between = re.compile(BETWEEN % (n + 1, n + 1))
-        while 0 < n < len(opens) and (m := between.search(piece)):
+        again = re.compile(r"\s*%s\s*$" % r"\s+".join(map(re.escape, " ".join(pieces[0]).split()))) if n and pieces[0] else None
+        while 0 < n < len(opens) and (m := between.search(piece) or again and again.search(piece)):
             piece = piece[:m.start()]
         pieces.append([x.strip() for x in piece.split("\n") if x.strip()])
     return pieces[0], pieces[1:]

@@ -1,0 +1,170 @@
+{
+ "_readme": "Where Skyline College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/skyline.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Skyline College",
+ "slug": "skyline",
+ "source": "https://catalog.skylinecollege.edu/current/programs/",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884192024",
+  "52200521969"
+ ],
+ "lists": [
+  {
+   "address": "https://catalog.skylinecollege.edu/current/programs/automotive-chassis-alignment-and-brake-technology-ca.php",
+   "heading": "46",
+   "lead": "47",
+   "outcomes": "48; 49; 50; 51; 52; 53; 54; 55",
+   "then": "Program Overview",
+   "programs": [
+    {
+     "record": "10525",
+     "title": "Automotive Chassis, Alignment and Brake Technology",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "24",
+     "rule": "own_page_title_renamed",
+     "why": "the page names it Automotive Chassis, Alignment and Brake Technology"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php",
+   "heading": "34",
+   "lead": "35",
+   "outcomes": "36; 37",
+   "then": "Program Overview",
+   "programs": [
+    {
+     "record": "18608",
+     "title": "Interdisciplinary Studies: Arts and Humanities",
+     "award": "Associate in Arts Degree",
+     "control_number": null,
+     "named": "24",
+     "rule": "own_page_set_of_the_program",
+     "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its option I"
+    },
+    {
+     "record": "18612",
+     "title": "Interdisciplinary Studies: Arts and Humanities",
+     "award": "Associate in Arts Degree",
+     "control_number": null,
+     "named": "24",
+     "rule": "own_page_set_of_the_program",
+     "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its options II, III and IV"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-letters-and-science-aa.php",
+   "heading": "34",
+   "lead": "35",
+   "outcomes": "36; 37",
+   "then": "Program Overview",
+   "programs": [
+    {
+     "record": "18609",
+     "title": "Interdisciplinary Studies: Letters and Science",
+     "award": "Associate in Arts Degree",
+     "control_number": null,
+     "named": "24",
+     "rule": "own_page_set_of_the_program",
+     "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its option I"
+    },
+    {
+     "record": "18613",
+     "title": "Interdisciplinary Studies: Letters and Science",
+     "award": "Associate in Arts Degree",
+     "control_number": null,
+     "named": "24",
+     "rule": "own_page_set_of_the_program",
+     "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its options II, III and IV"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-natural-sciences-aa.php",
+   "heading": "34",
+   "lead": "35",
+   "outcomes": "36; 37",
+   "then": "Program Overview",
+   "programs": [
+    {
+     "record": "18611",
+     "title": "Interdisciplinary Studies: Social and Natural Sciences",
+     "award": "Associate in Arts Degree",
+     "control_number": null,
+     "named": "24",
+     "rule": "own_page_set_of_the_program",
+     "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its option I"
+    },
+    {
+     "record": "18615",
+     "title": "Interdisciplinary Studies: Social and Natural Sciences",
+     "award": "Associate in Arts Degree",
+     "control_number": null,
+     "named": "24",
+     "rule": "own_page_set_of_the_program",
+     "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its options II, III and IV"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-behavioral-sciences-aa.php",
+   "heading": "36",
+   "lead": "37",
+   "outcomes": "38; 39",
+   "then": "Program Overview",
+   "programs": [
+    {
+     "record": "18682",
+     "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+     "award": "Associate in Arts Degree",
+     "control_number": null,
+     "named": "24",
+     "rule": "own_page_set_of_the_program",
+     "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its option I"
+    },
+    {
+     "record": "18683",
+     "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+     "award": "Associate in Arts Degree",
+     "control_number": null,
+     "named": "24",
+     "rule": "own_page_set_of_the_program",
+     "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its options II, III and IV"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-health-and-physical-education-aa.php",
+   "heading": "34",
+   "lead": "35",
+   "outcomes": "36; 37",
+   "then": "Program Overview",
+   "programs": [
+    {
+     "record": "18827",
+     "title": "Interdisciplinary Studies: Health and Physical Education",
+     "award": "Associate in Arts Degree",
+     "control_number": null,
+     "named": "24",
+     "rule": "own_page_set_of_the_program",
+     "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its option I"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "07636": "its catalog page prints no outcomes",
+  "21491": "its catalog page prints no outcomes",
+  "32293": "its catalog page prints no outcomes",
+  "37144": "its catalog page prints no outcomes"
+ },
+ "outside": {
+  "32964": "its record holds no course list",
+  "45267": "the state lists the program as approved, not active",
+  "45600": "the state lists the program as approved, not active",
+  "45698": "the state lists the program as approved, not active",
+  "45699": "the state lists the program as approved, not active"
+ }
+}

@@ -1,0 +1,506 @@
+{
+ "_readme": "The learning outcomes Berkeley City College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Berkeley City College",
+ "slug": "berkeley_city",
+ "road": "catalog_page",
+ "source": "https://bcc.curriqunet.com/catalog/view//iq/39711",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884192024",
+  "52701726448"
+ ],
+ "places": "kb/program_outcomes_places/berkeley_city.json",
+ "counts": {
+  "programs": 20,
+  "with_outcomes": 20,
+  "with_control_number": 0,
+  "outcomes": 62
+ },
+ "programs": [
+  {
+   "key": "Advanced Virtual Production – Certificate of Achievement",
+   "title": "Advanced Virtual Production",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/41176",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Evaluate and apply toolsets for virtual production specializations.",
+    "Create a portfolio demonstrating knowledge of real-time production.",
+    "Demonstrate enhanced collaborative skills and the ability to engage in effective teamwork in a production environment."
+   ],
+   "outcomes": [
+    "Evaluate and apply toolsets for virtual production specializations.",
+    "Create a portfolio demonstrating knowledge of real-time production.",
+    "Demonstrate enhanced collaborative skills and the ability to engage in effective teamwork in a production environment."
+   ],
+   "named": [
+    "Advanced Virtual Production - Certificate of Achievement"
+   ],
+   "page_sha256": "71abd20a170a9bc09c62f548e975ff4ff518414a34a05139b03f971ced06931b"
+  },
+  {
+   "key": "Anthropology – AA-T Degree",
+   "title": "Anthropology",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40065",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Explain core concepts of anthropology including biological, archaeological, and social cultural subfields.",
+    "Demonstrate skills in the scientific methods used by contemporary anthropologists.",
+    "Describe an appreciation for the biological, historical, and cultural diversity of our world."
+   ],
+   "outcomes": [
+    "Explain core concepts of anthropology including biological, archaeological, and social cultural subfields.",
+    "Demonstrate skills in the scientific methods used by contemporary anthropologists.",
+    "Describe an appreciation for the biological, historical, and cultural diversity of our world."
+   ],
+   "named": [
+    "Anthropology - AA-T Degree"
+   ],
+   "page_sha256": "2e2259e7091694ddd1097b58ddc3bd4d1fd056330ae5d9541daefc80de66d864"
+  },
+  {
+   "key": "Art History – AA-T Degree",
+   "title": "Art History",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39970",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify, examine, and assess representative works of art and architecture from prehistory through contemporary art employing appropriate art historical terminology.",
+    "Analyze, discuss, and differentiate works of art and architecture in terms of historical context and cultural values.",
+    "Analyze, discuss, and differentiate the roles of art, architecture, and the artist from prehistory through contemporary art."
+   ],
+   "outcomes": [
+    "Identify, examine, and assess representative works of art and architecture from prehistory through contemporary art employing appropriate art historical terminology.",
+    "Analyze, discuss, and differentiate works of art and architecture in terms of historical context and cultural values.",
+    "Analyze, discuss, and differentiate the roles of art, architecture, and the artist from prehistory through contemporary art."
+   ],
+   "named": [
+    "Art History - AA-T Degree"
+   ],
+   "page_sha256": "de36806311cf8407cbfdabc420d5e25810bd30aec1118286215db3b93facbf24"
+  },
+  {
+   "key": "Biology – AS-T Degree",
+   "title": "Biology",
+   "award": "AS-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40061",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate skills in the scientific methods used in the biological sciences.",
+    "Explain core concepts of biology: chemical makeup of biomolecules and their importance in the structure and function of the cell; functions of organelles, cellular processing, including respiration, photosynthesis, mitosis, meiosis, transcription/translation, and fundamental biological concepts in classical and molecular genetics, and molecular biology; classification, life cycles, physiology, anatomy and development of animals, plants, fungi, protista and prokaryotes.",
+    "Explain the core concepts of evolution and ecology."
+   ],
+   "outcomes": [
+    "Demonstrate skills in the scientific methods used in the biological sciences.",
+    "Explain core concepts of biology: chemical makeup of biomolecules and their importance in the structure and function of the cell; functions of organelles, cellular processing, including respiration, photosynthesis, mitosis, meiosis, transcription/translation, and fundamental biological concepts in classical and molecular genetics, and molecular biology; classification, life cycles, physiology, anatomy and development of animals, plants, fungi, protista and prokaryotes.",
+    "Explain the core concepts of evolution and ecology."
+   ],
+   "named": [
+    "Biology - AS-T Degree"
+   ],
+   "page_sha256": "e393709c9540dfa3f0730c301c8079f533de21ffe2e835b5ff2e4ee2215fe73e"
+  },
+  {
+   "key": "Business Administration 2.0 – AS-T Degree",
+   "title": "Business Administration 2.0",
+   "award": "AS-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39984",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze a business situation and recommend a solution or plan for improvement, applying legal and ethical principles in business decision making.",
+    "Obtain information related to the profession using traditional and electronic sources. Synthesize the information into a business report.",
+    "Analyze data and prepare common business and personal financial reports.",
+    "Analyze impact of globalization on culture, politics, and economics"
+   ],
+   "outcomes": [
+    "Analyze a business situation and recommend a solution or plan for improvement, applying legal and ethical principles in business decision making.",
+    "Obtain information related to the profession using traditional and electronic sources. Synthesize the information into a business report.",
+    "Analyze data and prepare common business and personal financial reports.",
+    "Analyze impact of globalization on culture, politics, and economics"
+   ],
+   "named": [
+    "Business Administration 2.0 - AS-T Degree"
+   ],
+   "page_sha256": "618497ed37b2416c83d72f210b48a4aad4d071340cae0703e7bb4e175601d090"
+  },
+  {
+   "key": "Child and Adolescent Development – AA-T Degree",
+   "title": "Child and Adolescent Development",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40015",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Synthesize research-based theories, including principles and practices of child and adolescent development and learning.",
+    "Utilize critical thinking skills to analyze, evaluate, and make decisions concerning complex contemporary issues and the interactions among individuals and across societies.",
+    "Use scientific methodologies to analyze human development from infancy through adolescence.",
+    "Demonstrate knowledge of development in all learning domains from conception through adolescence, including knowledge about typical and atypical development."
+   ],
+   "outcomes": [
+    "Synthesize research-based theories, including principles and practices of child and adolescent development and learning.",
+    "Utilize critical thinking skills to analyze, evaluate, and make decisions concerning complex contemporary issues and the interactions among individuals and across societies.",
+    "Use scientific methodologies to analyze human development from infancy through adolescence.",
+    "Demonstrate knowledge of development in all learning domains from conception through adolescence, including knowledge about typical and atypical development."
+   ],
+   "named": [
+    "Child and Adolescent Development - AA-T Degree"
+   ],
+   "page_sha256": "ab7dbdeef9350589180b40abdb922010a234a5f3ad86cdf607ec8b0617286cc8"
+  },
+  {
+   "key": "Communication Studies 2.0 – AA-T Degree",
+   "title": "Communication Studies 2.0",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39972",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Use speaking and listening skills to resolve conflict and get their messages across as intended in interpersonal, small group, and organizational dynamics.",
+    "Deliver presentations that are clear in content, structure, and delivery.",
+    "Research and analyze the influence and impact of mass media and culture on society."
+   ],
+   "outcomes": [
+    "Use speaking and listening skills to resolve conflict and get their messages across as intended in interpersonal, small group, and organizational dynamics.",
+    "Deliver presentations that are clear in content, structure, and delivery.",
+    "Research and analyze the influence and impact of mass media and culture on society."
+   ],
+   "named": [
+    "Communication Studies 2.0 - AA-T Degree"
+   ],
+   "page_sha256": "f7f5fe9227637d13050fc628bd253866cc66db63de8bac032aec8dca95cfcb73"
+  },
+  {
+   "key": "Community Health Worker – Certificate of Completion",
+   "title": "Community Health Worker",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40066",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate novice/entry-level understanding of Community Health Worker Core Consensus (3C) core competencies:",
+    "Communication, Interpersonal and Relationship-Building, Service Coordination and Navigation, Capacity Building, Advocacy, Education and Facilitation, Individual and Community Assessment, Outreach, Professional Conduct, Evaluation and Research, Knowledge Base.",
+    "Demonstrate proficiency in essential computer and software skills appropriate for entry-level position in Social Work and Human Services."
+   ],
+   "outcomes": [
+    "Demonstrate novice/entry-level understanding of Community Health Worker Core Consensus (3C) core competencies: Communication, Interpersonal and Relationship-Building, Service Coordination and Navigation, Capacity Building, Advocacy, Education and Facilitation, Individual and Community Assessment, Outreach, Professional Conduct, Evaluation and Research, Knowledge Base.",
+    "Demonstrate proficiency in essential computer and software skills appropriate for entry-level position in Social Work and Human Services."
+   ],
+   "named": [
+    "Community Health Worker - Certificate of Completion"
+   ],
+   "page_sha256": "eb08880e37c699f1d62594f27e25ff3536468c82ac6ee470f8f9af923e203725"
+  },
+  {
+   "key": "Economics – AA-T Degree",
+   "title": "Economics",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39985",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Examine real world choices presented to individuals, households, firms, and governments by applying, and explaining, economic terms, concepts, and models used in macroeconomics and microeconomics.",
+    "Evaluate economic models to explore the relationship of incentives, exogenous events, and policy proposals on decision-making by individuals, households, and businesses.",
+    "Evaluate economic models to explore the consequences of macroeconomic events and macroeconomic policy proposals on macroeconomic indicators."
+   ],
+   "outcomes": [
+    "Examine real world choices presented to individuals, households, firms, and governments by applying, and explaining, economic terms, concepts, and models used in macroeconomics and microeconomics.",
+    "Evaluate economic models to explore the relationship of incentives, exogenous events, and policy proposals on decision-making by individuals, households, and businesses.",
+    "Evaluate economic models to explore the consequences of macroeconomic events and macroeconomic policy proposals on macroeconomic indicators."
+   ],
+   "named": [
+    "Economics - AA-T Degree"
+   ],
+   "page_sha256": "d9aab7e750c4c059af48a9150e2b792f1904ddc9b7afcb8b92359ce880e3f082"
+  },
+  {
+   "key": "English – AA-T Degree",
+   "title": "English",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40014",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Write well organized, well developed, effective, well edited, logically sound, and clear essays",
+    "Apply active reading strategies in order to critically analyze texts",
+    "Effectively analyze literature — fiction, poetry, drama, and creative non-fiction — in light of historical context, critical theories, and formal elements"
+   ],
+   "outcomes": [
+    "Write well organized, well developed, effective, well edited, logically sound, and clear essays",
+    "Apply active reading strategies in order to critically analyze texts",
+    "Effectively analyze literature — fiction, poetry, drama, and creative non-fiction — in light of historical context, critical theories, and formal elements"
+   ],
+   "named": [
+    "English - AA-T Degree"
+   ],
+   "page_sha256": "fc90ad79ce44d8d329141b2de545bff76b11fb02c0110ecbe8b3cddb496fad5f"
+  },
+  {
+   "key": "Global Studies – AA-T Degree",
+   "title": "Global Studies",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40067",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Define concepts in global studies (e.g., globalization, interdependence, development, regional and cultural diversity, inequality, world problems, states and international organizations).",
+    "Identify, analyze, and discuss the global dimensions to various cultural, social, geographic, economic, and/or political issues, past and present.",
+    "Demonstrate skills in the methods and theories used to study global topics."
+   ],
+   "outcomes": [
+    "Define concepts in global studies (e.g., globalization, interdependence, development, regional and cultural diversity, inequality, world problems, states and international organizations).",
+    "Identify, analyze, and discuss the global dimensions to various cultural, social, geographic, economic, and/or political issues, past and present.",
+    "Demonstrate skills in the methods and theories used to study global topics."
+   ],
+   "named": [
+    "Global Studies - AA-T Degree"
+   ],
+   "page_sha256": "c50422a51f63d869c28b2382d05ad9372212de2f17ead9109203d66b4b49f587"
+  },
+  {
+   "key": "History – AA-T Degree",
+   "title": "History",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40068",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate knowledge of the historical process within particular fields of history and effectively link historical cause and effect",
+    "Apply historical methodology and critical thinking in order to analyze primary and secondary sources and historical arguments",
+    "Interpret the diverse historical forces which have shaped the past and inform the content of the present"
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of the historical process within particular fields of history and effectively link historical cause and effect",
+    "Apply historical methodology and critical thinking in order to analyze primary and secondary sources and historical arguments",
+    "Interpret the diverse historical forces which have shaped the past and inform the content of the present"
+   ],
+   "named": [
+    "History - AA-T Degree"
+   ],
+   "page_sha256": "b05ca13e82f17fe7a6fd38dc2238cc7423b3cc7c75241414ffef55cca96dedfb"
+  },
+  {
+   "key": "Physics – AS-T Degree",
+   "title": "Physics",
+   "award": "AS-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40911",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply appropriate physical principles and use appropriate mathematical techniques to analyze a given real world physical problem.",
+    "Use algebra, trigonometry, and calculus to set up mathematical descriptions of physical systems and to calculate measurable quantities that provide an understanding of the physical environment in terms of the concepts listed in the program content.",
+    "Demonstrate basic experimental knowledge including experimental design, data analysis including error analysis, and interpretation of laboratory results."
+   ],
+   "outcomes": [
+    "Apply appropriate physical principles and use appropriate mathematical techniques to analyze a given real world physical problem.",
+    "Use algebra, trigonometry, and calculus to set up mathematical descriptions of physical systems and to calculate measurable quantities that provide an understanding of the physical environment in terms of the concepts listed in the program content.",
+    "Demonstrate basic experimental knowledge including experimental design, data analysis including error analysis, and interpretation of laboratory results."
+   ],
+   "named": [
+    "Physics - AS-T Degree"
+   ],
+   "page_sha256": "3ccb95e2efafa39646c93124dae0abb891fff339d34627f841d9fa4ef20828ab"
+  },
+  {
+   "key": "Political Science – AA-T Degree",
+   "title": "Political Science",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40071",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Define core concepts in the study of political science (such as government, regime, state, institutions, sovereignty, constitution, democracy, authoritarianism, justice, and globalization).",
+    "Discuss the institutional structures that produce and maintain political and social inequalities.",
+    "Identify, compare, and contrast major theoretical perspectives in the discipline."
+   ],
+   "outcomes": [
+    "Define core concepts in the study of political science (such as government, regime, state, institutions, sovereignty, constitution, democracy, authoritarianism, justice, and globalization).",
+    "Discuss the institutional structures that produce and maintain political and social inequalities.",
+    "Identify, compare, and contrast major theoretical perspectives in the discipline."
+   ],
+   "named": [
+    "Political Science - AA-T Degree"
+   ],
+   "page_sha256": "ae9b62dfbfb1a066f515a1e47acc5927229d75c5997e71a5701b1897fc8bbf54"
+  },
+  {
+   "key": "Psychology – AA-T Degree",
+   "title": "Psychology",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40072",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze major psychological theories and concepts.",
+    "Read critically and write effective essays.",
+    "Analyze and utilize empirical findings."
+   ],
+   "outcomes": [
+    "Analyze major psychological theories and concepts.",
+    "Read critically and write effective essays.",
+    "Analyze and utilize empirical findings."
+   ],
+   "named": [
+    "Psychology - AA-T Degree"
+   ],
+   "page_sha256": "02b265c639a68c95ee3a325328eab10b2b060fbfc252e90ec641ebeabeb14ad5"
+  },
+  {
+   "key": "Social Work and Human Services – AA-T Degree",
+   "title": "Social Work and Human Services",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40797",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Describe the historical and contemporary contexts of social and human service work.",
+    "Evaluate client needs from a biopsychosocial perspective."
+   ],
+   "outcomes": [
+    "Describe the historical and contemporary contexts of social and human service work.",
+    "Evaluate client needs from a biopsychosocial perspective."
+   ],
+   "named": [
+    "Social Work and Human Services - AA-T Degree"
+   ],
+   "page_sha256": "69009df38f43b8484579400ec397d78f1cea469901e9e1166c993d91644f8e00"
+  },
+  {
+   "key": "Social and Human Service Work Readiness – Certificate of Completion",
+   "title": "Social and Human Service Work Readiness",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40074",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate fundamental understanding of mental health crisis management, including obtaining the Mental Health First Aid Certificate (MHFA) issues by the National Council on Mental Wellbeing",
+    "Demonstrate awareness of trauma-informed self-care",
+    "Demonstrate entry-level group and individual facilitation skills."
+   ],
+   "outcomes": [
+    "Demonstrate fundamental understanding of mental health crisis management, including obtaining the Mental Health First Aid Certificate (MHFA) issues by the National Council on Mental Wellbeing",
+    "Demonstrate awareness of trauma-informed self-care",
+    "Demonstrate entry-level group and individual facilitation skills."
+   ],
+   "named": [
+    "Social and Human Service Work Readiness - Certificate of Completion"
+   ],
+   "page_sha256": "ace39a905524417e49c573841209234b151486532cad592f40ca4e47dad85373"
+  },
+  {
+   "key": "Sociology – AA-T Degree",
+   "title": "Sociology",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40073",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Define the core concepts of sociology.",
+    "Describe the interpersonal, institutional, cultural and structural mechanisms that produce and maintain inequality.",
+    "Identify, compare, and contrast the major theoretical perspectives in the discipline."
+   ],
+   "outcomes": [
+    "Define the core concepts of sociology.",
+    "Describe the interpersonal, institutional, cultural and structural mechanisms that produce and maintain inequality.",
+    "Identify, compare, and contrast the major theoretical perspectives in the discipline."
+   ],
+   "named": [
+    "Sociology - AA-T Degree"
+   ],
+   "page_sha256": "ad984617196b09ee27d0a239ce69ba5e75b50f1db81e1877ed5646987f5d2403"
+  },
+  {
+   "key": "Spanish – AA-T Degree",
+   "title": "Spanish",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40036",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Use grammar and vocabulary to demonstrate oral competence in the Spanish language.",
+    "Use grammar and vocabulary to demonstrate written competence in the Spanish language.",
+    "Describe the culture(s) of the Spanish-speaking world.",
+    "Interpret Spanish-language texts according to their cultural, literary and/or linguistic content."
+   ],
+   "outcomes": [
+    "Use grammar and vocabulary to demonstrate oral competence in the Spanish language.",
+    "Use grammar and vocabulary to demonstrate written competence in the Spanish language.",
+    "Describe the culture(s) of the Spanish-speaking world.",
+    "Interpret Spanish-language texts according to their cultural, literary and/or linguistic content."
+   ],
+   "named": [
+    "Spanish - AA-T Degree"
+   ],
+   "page_sha256": "7075c06c611ef591724c683857e8189f6cbf8fdc23864d01b04779ce58fbc122"
+  },
+  {
+   "key": "Studio Arts – AA-T Degree",
+   "title": "Studio Arts",
+   "award": "AA-T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39976",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Assemble a portfolio of strong drawings, paintings, sculptures or digital media that demonstrate skill and understanding of techniques in various media.",
+    "Assemble a portfolio of strong drawings, paintings, sculptures or digital media that combine personal style and technical skills to create provocative, insightful, and inventive compositions.",
+    "Write a visual analysis/ critique of their own and others’ art on both form and content, and its relation to a historical and global context.",
+    "Produce artwork in various media reflecting an understanding of line, shape, value, texture, space, color, scale, proportion, balance, mood, movement, mass, and emphasis."
+   ],
+   "outcomes": [
+    "Assemble a portfolio of strong drawings, paintings, sculptures or digital media that demonstrate skill and understanding of techniques in various media.",
+    "Assemble a portfolio of strong drawings, paintings, sculptures or digital media that combine personal style and technical skills to create provocative, insightful, and inventive compositions.",
+    "Write a visual analysis/ critique of their own and others’ art on both form and content, and its relation to a historical and global context.",
+    "Produce artwork in various media reflecting an understanding of line, shape, value, texture, space, color, scale, proportion, balance, mood, movement, mass, and emphasis."
+   ],
+   "named": [
+    "Studio Arts - AA-T Degree"
+   ],
+   "page_sha256": "2daf4457de53d274225b340505b5b7a19809f28c0d739bce1429352e02b48cd1"
+  }
+ ]
+}

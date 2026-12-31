@@ -1,0 +1,63 @@
+{
+ "_readme": "Where Palomar College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/palomar.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Palomar College",
+ "slug": "palomar",
+ "source": "https://palomar.curriqunet.com/catalog/alias/college/iq/",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884192024",
+  "52642965300"
+ ],
+ "lists": [
+  {
+   "address": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ScreenPrinterI-CA",
+   "heading": "31",
+   "lead": "32",
+   "outcomes": "32-33",
+   "opens": [
+    "Screen Print a simple design",
+    "Students will be able to print"
+   ],
+   "then": "Program Requirements",
+   "programs": [
+    {
+     "record": "42250",
+     "title": "Screen Printer I",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "25",
+     "rule": "own_page_by_course",
+     "why": "the outcomes stand under GCIP 170, one of the program's courses"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "05146": "its catalog page says that the college does not assess program outcomes for this apprenticeship, and prints none",
+  "22545": "its catalog page says that the college does not assess program outcomes for this apprenticeship, and prints none",
+  "08929": "its catalog page says that the college does not assess program outcomes for this apprenticeship, and prints none",
+  "22528": "its catalog page says that the college does not assess program outcomes for this apprenticeship, and prints none",
+  "10883": "its catalog page says that the college does not assess program outcomes for this apprenticeship, and prints none",
+  "22537": "its catalog page says that the college does not assess program outcomes for this apprenticeship, and prints none",
+  "05169": "its catalog page prints no outcomes",
+  "05196": "its catalog page prints no outcomes",
+  "15493": "its catalog page prints no outcomes",
+  "16889": "its catalog page prints no outcomes",
+  "16969": "its catalog page prints no outcomes",
+  "17591": "its catalog page prints no outcomes",
+  "22530": "its catalog page prints no outcomes",
+  "22533": "its catalog page prints no outcomes",
+  "22538": "its catalog page prints no outcomes",
+  "22539": "its catalog page prints no outcomes",
+  "22546": "its catalog page prints no outcomes",
+  "32940": "its catalog page prints no outcomes",
+  "33736": "its catalog page prints no outcomes",
+  "36764": "its catalog page prints no outcomes",
+  "36765": "its catalog page prints no outcomes",
+  "36802": "its catalog page prints no outcomes",
+  "40572": "its catalog page prints no outcomes"
+ },
+ "outside": {
+  "10888": "the state lists the program as active for teach-out only, not active"
+ }
+}

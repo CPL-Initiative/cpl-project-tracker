@@ -896,7 +896,7 @@ def match_place(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
         for p in place["programs"]:
             cn, r = p["record"], rows[P.place_key(place, p)]
             number, own, page = r["control_number"], names(recs[cn]), {(page_title(r["title"]), k) for k in page_kinds(r["award"], r["title"])}
-            sure = None if p.get("rule") == "own_page_set_of_the_program" else "own_page_own_number" if number == cn else "own_page" if (
+            sure = None if p.get("rule") in ("own_page_set_of_the_program", "own_page_by_course") else "own_page_own_number" if number == cn else "own_page" if (
                 not number and own in page and twins[own] == 1) else None
             if bool(sure) == bool(p.get("rule")) or cn in got or cn in doc["without"]:
                 raise SystemExit("%s %s: the page says %s, the college's file %s" % (slug, cn, sure or "neither its number nor its title and award",
