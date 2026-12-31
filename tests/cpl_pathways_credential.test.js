@@ -107,6 +107,14 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
   c = ctxOf(p); page = C.draw(c); await tick(); part(page, 2).querySelector("tbody button").click();
   check("⭐ (g) a school's name in Classes opens its own route", c.went.pop()[1].school === txt(part(page, 2).querySelector("tbody button")), c.went);
 
+  // ── a college's course list the Catalog shortened ── what it left out is counted wherever the list is said
+  const at = D.colleges.findIndex((x) => x[0] === "Cabrillo College"), LONG = { t: "A Long List", i: "", c: [], a: [[at, 27.5, "KIN 13: 3 hours in Health; FT 183: 7 hours in Fire; FT 183L: 1 hour in Fire; and 3 more"]] };
+  c = ctxOf(p, { name: LONG.t, college: "Cabrillo College", credential: () => LONG, classes: () => null, skills: () => Promise.resolve(null) }); page = C.draw(c); await tick();
+  check("⭐ the credit names its first courses and how many more", /27\.5 units at Cabrillo College: FT 183, FT 183L, KIN 13 and 3 more\./.test(txt(part(page, 0))), txt(part(page, 0)).slice(0, 200));
+  check("⭐ and so do the route's stop and the list of colleges", stops(page).some((t) => /FT 183, FT 183L, KIN 13 and 3 more at /.test(t)), stops(page));
+  c = ctxOf(p, { name: LONG.t, credential: () => LONG, classes: () => null, skills: () => Promise.resolve(null) }); page = C.draw(c); await tick();
+  check("⭐ and a row of the list", txt(body(page, 0)[0].cells[1]) === "FT 183, FT 183L, KIN 13 and 3 more", txt(part(page, 0)).slice(0, 200));
+
   const bad = results.filter((r) => !r[1]);
   bad.forEach((r) => console.log("FAIL  " + r[0] + "  " + JSON.stringify(r[2])));
   console.log((results.length - bad.length) + "/" + results.length + " checks passed: one credential on CPL Pathways");
