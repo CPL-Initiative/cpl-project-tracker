@@ -195,7 +195,7 @@ function visit(p, hash) {
   bare.w.dispatchEvent(new bare.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-pathways" } }));
   check("(4) the unlock's re-fire on the same visit keeps the reader's place (the college's page)", pathText(bare) === "" && !!bare.root.querySelector(COLLEGE), pathText(bare));
   visit(bare, "#cpl-pathways");
-  check("(4) a later visit by the bare address keeps the reader's place, as before", colOf(bare) === F2.college && !!bare.root.querySelector(COLLEGE));
+  check("(4) ⭐ a later visit by the bare address starts fresh on the front page (Sam, 2026-12-31)", !bare.root.querySelector(COLLEGE) && !!bare.root.querySelector(".cplpf-front"), bare.w.location.hash);
   const u = page("#cpl-pathways/pathway/no-such-pathway/record/00000");
   check("(4) an unknown id opens no pathway, and shows every college", pathText(u) === "" && colOf(u) === "" && !!u.root.querySelector("#cplpw-list"), pathText(u));
 
@@ -229,11 +229,13 @@ function visit(p, hash) {
   const says = () => s.w.dispatchEvent(new s.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-pathways" } })), front = () => !!s.root.querySelector(".cplpf-front") && !Dr.colSelect(s.root);
   s.w.addEventListener("hashchange", says);
   const wait = () => new Promise((go) => setTimeout(go, 40)); let walked = 0;
-  while (!front() && walked++ < 6) { s.w.history.back(); await wait(); }
+  // A step of the history lands when it lands: on a busy machine one wait is too short, and a second Back would walk too far.
+  const lands = async (ok) => { for (let i = 0; i < 60 && !ok(); i++) await wait(); };
+  while (!front() && walked++ < 6) { const was = at(); s.w.history.back(); await lands(() => at() !== was); await wait(); }
   check("⭐ (6) the browser's Back, step by step, ends on the front page", front() && at() === "#cpl-pathways", at());
-  s.w.history.forward(); await wait();
+  s.w.history.forward(); await lands(() => at() === "#cpl-pathways/programs" && Dr.colSelect(s.root));
   check("(6) and Forward to the list it was left for", at() === "#cpl-pathways/programs" && Dr.colSelect(s.root) && Dr.colSelect(s.root).value === "", at());
-  s.w.location.hash = "#cpl-pathways"; says(); await wait();
+  s.w.location.hash = "#cpl-pathways"; says(); await lands(() => front() && at() === "#cpl-pathways");
   check("⭐ (6) the side menu's press on the open tab opens the front page", front() && at() === "#cpl-pathways", at());
   check("(6) and nothing is stored", !Object.keys(s.local).some((k) => k !== "cpl_sb_return_tab" && /path|view|college|record/i.test(k)));
 
