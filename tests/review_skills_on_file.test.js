@@ -28,59 +28,64 @@ const skillsKey = src ? new Function("return (" + src.trim() + ");")() : () => "
 const review = read("library/adopt/adopt_data.json").review || [];
 const shipped = read("library/adopt/credential_skills.json").skills;
 const DIR = "kb/reference";
-const rounds = fs.readdirSync(DIR).filter((f) => /^credential_skills_round_.*\.json$/.test(f)).sort().map((f) => read(path.join(DIR, f)));
+// The rounds in the builder's own order, so a later round's word on a credential is the one that counts.
+const rounds = fs.readdirSync(DIR).filter((f) => /^credential_skills_round_.*\.json$/.test(f)).map((f) => read(path.join(DIR, f)))
+  .sort((a, b) => (a.collected + a.round < b.collected + b.round ? -1 : 1));
 const rows = [].concat(...rounds.map((r) => r.credentials));
+const newest = (all) => { const m = {}; all.forEach((r) => { m[r.ctid] = r; }); return m; };
 
-const DATE = /^20\d\d-[01]\d-[0-3]\d$/, HTTPS = /^https:\/\/\S+$/;
+const DATE = /^20\d\d-[01]\d-[0-3]\d$/, HTTPS = /^https:\/\/\S+$/, FOUND = /^found word for word on the live source, 20\d\d-\d\d-\d\d$/;
 const listed = (skills, c) => { const e = skills[skillsKey(c)]; return !!(e && (e.t === "A" || e.t === "B") && e.s && e.s.length && HTTPS.test(e.u)); };
-const reasoned = (all, c) => all.some((r) => r.ctid === c.k && r.tier === "None" && r.reason && (r.not_read || []).length > 0);
+const reasoned = (r) => !!(r && r.tier !== "A" && r.tier !== "B" && r.reason && ((r.not_read || []).length || (r.documents || []).length));
 // Of the credentials a round has read: those with neither a list the page finds nor a reason, and those with both.
-function sort(list, all, skills) {
-  const known = new Set(all.map((r) => r.ctid)), out = { neither: [], both: [], later: [] };
+function sort(list, by, skills) {
+  const out = { neither: [], both: [], later: [] };
   list.forEach((c) => {
-    if (!known.has(c.k) && !listed(skills, c)) { out.later.push(c.t); return; }
-    const l = listed(skills, c), r = reasoned(all, c);
-    if (!l && !r) out.neither.push(c.t);
-    if (l && r) out.both.push(c.t);
+    const l = listed(skills, c), r = reasoned(by[c.k]);
+    if (!by[c.k] && !l) out.later.push(c.t);
+    else if (!l && !r) out.neither.push(c.t);
+    else if (l && r) out.both.push(c.t);
   });
   return out;
 }
 
-const got = sort(review, rows, shipped);
-check("a round has read the review list", rounds.length > 0 && rows.length >= 28 && new Set(rows.map((r) => r.ctid)).size >= 28);
+const by = newest(rows), got = sort(review, by, shipped);
+check("a round has read the review list", rounds.length > 0 && Object.keys(by).length >= 28);
 check("⭐ every review credential a round has read has a list the page's own lookup finds, or a reason", got.neither.length === 0, got.neither.join("; "));
 check("none has both a list and a reason for having none", got.both.length === 0, got.both.join("; "));
 
 // The check can fail: take one list away, misspell one key, drop one reason.
-const first = rows.find((r) => r.tier === "A"), none = rows.find((r) => r.tier === "None");
 const asCard = (r) => ({ t: r.name, i: r.issuer, k: r.ctid });
-const without = Object.assign({}, shipped); delete without[skillsKey(asCard(first))];
-check("a list taken away is caught", sort([asCard(first)], rows, without).neither.length === 1);
-check("a list filed under another spelling is caught", sort([asCard(first)], rows, Object.assign({}, without, { ["x " + skillsKey(asCard(first))]: shipped[skillsKey(asCard(first))] })).neither.length === 1);
-check("a reason taken away is caught", !none || sort([asCard(none)], rows.map((r) => r === none ? Object.assign({}, r, { reason: "" }) : r), shipped).neither.length === 1);
+const first = Object.values(by).find((r) => r.tier === "A"), none = Object.values(by).find((r) => r.tier === "None");
+const key = skillsKey(asCard(first)), without = Object.assign({}, shipped); delete without[key];
+check("a list taken away is caught", sort([asCard(first)], by, without).neither.length === 1);
+check("a list filed under another spelling is caught", sort([asCard(first)], by, Object.assign({}, without, { ["x " + key]: shipped[key] })).neither.length === 1);
+check("a reason taken away is caught", !none || sort([asCard(none)], Object.assign({}, by, { [none.ctid]: Object.assign({}, none, { reason: "" }) }), shipped).neither.length === 1);
 
-// What a round holds reaches the page whole, unless a later round read the same credential.
-const last = {}; rows.forEach((r) => { last[skillsKey(asCard(r))] = r; });
-const have = Object.keys(last).map((k) => [k, last[k]]).filter(([, r]) => r.tier !== "None");
-const lost = have.filter(([k, r]) => {
-  const e = shipped[k];
-  return !(e && e.t === r.tier && e.v === "all" && e.u === r.documents[r.skills[0].doc || 0].url
-    && JSON.stringify(e.s) === JSON.stringify(r.skills.map((s) => [s.text, s.level, s.weight || ""])));
-}).map(([, r]) => r.name);
-check("⭐ every line of a round is in the page's file, in order, with its first document as the source", have.length > 0 && lost.length === 0, lost.join("; "));
+// What a round holds reaches the page whole. The builder's rule: a row gives way only to one of a better tier, or to a later one as good.
+const ORDER = { A: 0, B: 1, C: 2 }, stands = {};
+rows.filter((r) => r.tier === "A" || r.tier === "B").forEach((r) => { const k = skillsKey(asCard(r)); if (!stands[k] || ORDER[r.tier] <= ORDER[stands[k].tier]) stands[k] = r; });
+const from = (r, s) => s.source_url || ((r.documents || [])[s.doc || 0] || {}).url;
+const lost = Object.keys(stands).filter((k) => {
+  const r = stands[k], e = shipped[k];
+  return !(e && (ORDER[e.t] < ORDER[r.tier] || (e.t === r.tier && e.u === from(r, r.skills[0])
+    && (e.v === "all") === r.skills.every((s) => FOUND.test(s.verbatim_check || r.verbatim_check))
+    && JSON.stringify(e.s) === JSON.stringify(r.skills.map((s) => [s.text, s.level, s.weight || ""])))));
+}).map((k) => stands[k].name);
+check("⭐ every line of a round is in the page's file, in order, with its first document as the source", Object.keys(stands).length > 0 && lost.length === 0, lost.join("; "));
 
-const lines = [].concat(...rows.map((r) => (r.skills || []).map((s) => [r, s])));
-const names = (l) => Array.from(new Set(l.map((x) => (x[0] && x[0].name) || x.name))).join("; ");
-let bad = lines.filter(([r, s]) => !s.text || s.text !== s.text.replace(/\s+/g, " ").trim() || ["statement", "domain"].indexOf(s.level) < 0 || !(r.documents || [])[s.doc || 0]);
-check("every line has its words, its kind and the document it came from", lines.length > 0 && bad.length === 0, names(bad));
+const names = (l) => Array.from(new Set(l.map((x) => x.name))).join("; ");
+const some = (f) => rows.filter((r) => (r.skills || []).some((s) => f(s, r)));
+let bad = some((s, r) => !s.text || s.text !== s.text.replace(/\s+/g, " ").trim() || ["statement", "domain"].indexOf(s.level) < 0 || !HTTPS.test(from(r, s)));
+check("every line has its words, its kind and the document it came from", bad.length === 0, names(bad));
 bad = rows.filter((r) => new Set((r.skills || []).map((s) => s.level + s.text)).size !== (r.skills || []).length);
 check("no line stands twice under one credential", bad.length === 0, names(bad));
 bad = rows.filter((r) => (r.documents || []).some((d) => !d.title || !HTTPS.test(d.url) || !DATE.test(d.read_on) || (d.updated && !DATE.test(d.updated))));
 check("every document has its title, its link and the day it was read", bad.length === 0, names(bad));
-bad = rows.filter((r) => r.tier !== "None" && !/^found word for word on the live source, 20\d\d-\d\d-\d\d$/.test(r.verbatim_check));
-check("every list was checked word for word against its source", bad.length === 0, names(bad));
-bad = rows.filter((r) => { const st = (r.skills || []).some((s) => s.level === "statement"); return r.tier === "A" ? !st : r.tier === "B" ? st || !(r.skills || []).length : r.tier !== "None" || (r.skills || []).length > 0; });
-check("A holds what the issuer says a holder can do, B its areas alone, None no line", bad.length === 0, names(bad));
+bad = some((s, r) => !(s.verbatim_check || r.verbatim_check));
+check("every line says whether it was found word for word in its source", bad.length === 0, names(bad));
+bad = rows.filter((r) => { const n = (r.skills || []).length, can = (r.skills || []).some((s) => s.level === "statement"); return !(r.tier === "A" ? can : r.tier === "B" ? n && !can : !n); });
+check("A holds what the issuer says a holder can do, B its areas alone, another tier no line", bad.length === 0, names(bad));
 bad = rows.filter((r) => (r.not_read || []).some((n) => !n.what || !/^https?:\/\/\S+$/.test(n.url) || !n.why || !DATE.test(n.day)));
 check("every document not read has its link, why, and the day", bad.length === 0, names(bad));
 check("no internal name is in the page's file or a round", !/\bSky\b|COBIx/.test(JSON.stringify(shipped) + JSON.stringify(rounds)));
