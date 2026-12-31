@@ -9,7 +9,7 @@ name: MID outcomes compare (read-only)
 # PR 14 of COBIx's plan (S763; lesson 20 of S761, "a job nobody runs is not a gate"): it ran only by hand, so the
 # readiness gate held 75 settled M-IDs on a Nov 23 compare. It now runs nightly at 05:11 UTC and after each Course
 # outcomes load finishes, and rebuilds the two files that name the newest compare in its own commit (the dashboard
-# rebuilds them too; a late overlap retries its rebase three times, and the failure watch reports a failure). A scheduled or
+# rebuilds them too; a late overlap goes through scripts/push_run_files.sh, and the failure watch reports a failure). A scheduled or
 # load-triggered run reads and commits main. scripts/mid_outcomes_compare_publish.py keeps one report in the tree
 # (about 1.5 MB each): it drops a run that changed nothing and removes the older dated reports. The job holds no secret: course_outcomes grants select to anon
 # (chatbox/supabase_course_outcomes.sql), so it reads with the public anon key every COBI page already ships
@@ -84,8 +84,9 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git commit -m "MID outcomes compare: the dated report (#2962, ${GITHUB_EVENT_NAME} run ${GITHUB_RUN_ID})"
-          for i in 1 2 3; do
-            git pull --rebase -q origin "${TARGET}" && git push origin "HEAD:${TARGET}" && exit 0
-            sleep 10
-          done
-          exit 1
+          # Another writer landed first: the report goes onto the new tip as written, and the three files that the
+          # daily build and commons-data-main.yml write too are built again there. Never a rebase: on 2026-12-31 a
+          # conflict in one of them stopped it and the night's report was lost (run 52925316482).
+          bash scripts/push_run_files.sh "${TARGET}" \
+            'python3 kb/_mid_readiness.py && python3 kb/_outline_hunt.py && python3 kb/_mid_mapped_readiness.py || echo "::warning title=Readiness files not rebuilt::a builder failed on the new tip; the next daily build writes them."; git add kb/status/mid_readiness.json kb/status/outline_hunt.json kb/status/mapped_remint_readiness.json' \
+            kb/status/mid_readiness.json kb/status/outline_hunt.json kb/status/mapped_remint_readiness.json

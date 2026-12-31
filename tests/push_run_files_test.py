@@ -89,12 +89,13 @@ with tempfile.TemporaryDirectory() as t:
     p = sh("bash %s main true none.json" % SCRIPT, r, ok=False, PUSH_TRIES="2")
     check("a push that never lands ends red and says so", p.returncode != 0 and "did not reach main after 2 tries" in p.stdout, p.stdout + p.stderr)
 
-# The two workflows use it, and the census's two lists agree.
-wf = {n: open(os.path.join(ROOT, ".github/workflows", n), encoding="utf-8").read() for n in ("cer-procedures.yml", "harvest-gap-census.yml")}
+# The three workflows use it, and each one's lists agree.
+wf = {n: open(os.path.join(ROOT, ".github/workflows", n), encoding="utf-8").read() for n in ("cer-procedures.yml", "harvest-gap-census.yml", "mid-outcomes-compare.yml")}
 for n, s in wf.items():
     code = "\n".join(l for l in s.split("\n") if not l.lstrip().startswith("#"))
     check(n + " pushes through the script and never rebases", "scripts/push_run_files.sh" in code and "--rebase" not in code)
-    check(n + " builds on the branch's tip, not the commit that queued it", "ref: ${{ github.ref_name }}" in code)
+    tip = "ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}" if n == "mid-outcomes-compare.yml" else "ref: ${{ github.ref_name }}"
+    check(n + " builds on the branch's tip, not the commit that queued it", tip in code)
 census = wf["harvest-gap-census.yml"]
 retry = open(os.path.join(ROOT, "scripts/census_rebuild_on_tip.sh"), encoding="utf-8").read()
 FILE = re.compile(r"kb/(?:status|reference)/[\w./-]+")
@@ -107,6 +108,18 @@ RUNS = re.compile(r"python3 ((?:kb|scripts)/\w+\.py)")
 strip = lambda s: "\n".join(l for l in s.split("\n") if not l.lstrip().startswith("#"))
 job = strip(census[census.index("  census:\n"):])
 check("⭐ the retry runs the census job's builders in its order", RUNS.findall(job) == RUNS.findall(strip(retry)), (RUNS.findall(job), RUNS.findall(strip(retry))))
+
+# The nightly compare (run 52925316482, 2026-12-31): its report is the run's own; the files main writes too are rebuilt.
+compare = strip(wf["mid-outcomes-compare.yml"])
+last = compare[compare.index("- name: Commit the report"):]
+first, again = last[:last.index("push_run_files.sh")], last[last.index("push_run_files.sh"):]
+rebuild, shared = again[again.index("'") + 1:again.rindex("'")], again[again.rindex("'") + 1:]
+named = set(FILE.findall(first)) - {"kb/status/mid_outcomes_compare_"}
+check("⭐ every file the compare commits beside its report is rebuilt, staged and named as shared", named == set(FILE.findall(rebuild)) == set(FILE.findall(shared)) and len(named) == 3,
+      (sorted(named), FILE.findall(rebuild), FILE.findall(shared)))
+check("⭐ the report itself is the run's own, never named as shared", "mid_outcomes_compare_" in first and "mid_outcomes_compare_" not in again, again)
+built = compare[compare.index("- name: Rebuild what reads the newest compare"):compare.index("- name: Commit the report")]
+check("⭐ the retry runs the compare's builders in the job's order", RUNS.findall(built) == RUNS.findall(rebuild), (RUNS.findall(built), RUNS.findall(rebuild)))
 
 print("%d/%d passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)
