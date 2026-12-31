@@ -20,13 +20,12 @@ program, an employer or workforce board, a standards body), and the views for ea
 **Kept elsewhere:** a college's action page and the MAP team's queue are the [My College lane](my-college-action-page.md)'s; the
 Adult Ed page and what learning partners teach, the [NC / Learning Partners lane](nc-learning-partners.md)'s; the Credential
 Catalog as a Library page, the [library lane](library.md)'s; the records behind the programs, the
-[program requirements lane](program-requirements-harvest.md)'s. **The story:** [`cpl_pathways_lessons`](../../cpl_pathways_lessons.md),
-which also holds this lane's paragraphs as they stood in the My College lane until December 30 and what this file said that day
-(*Moved from the My College lane*, *Moved from the CPL Pathways lane*).
+[program requirements lane](program-requirements-harvest.md)'s. **The story,** and this lane's paragraphs as they stood before:
+[`cpl_pathways_lessons`](../../cpl_pathways_lessons.md) (*Moved from ...*).
 
 ## Status
 
-As of December 31, 2026, 7:50 AM PT. A line is live on `main` unless it says otherwise; a pull request without a link is merged.
+As of December 31, 2026, 11:40 AM PT. A line is live on `main` unless it says otherwise; a pull request without a link is merged.
 
 **What the page is (Sam, December 28):** *"cpl pathways are really all CCC pathways and any with cpl opportunities available or
 adoptable embedded on the course cards. should be an opportunity for everyone to see what's already approved and what could be
@@ -36,22 +35,39 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
 
 - **Its own header, with a path back** (#5968): *COBI / My College / CPL Pathways / Citrus College*, each step a link, nothing stored
   (`BARE` and `COBI_FRONT.begun()` in `cobi_front.js`; `cpl_pathways_frame.js`; guard `tests/cobi_front.test.js` *B2*).
-- **Student, College or Partner comes first** (#5978, looked at live). A visit that reaches the front page chooses one; a shared link to
-  a program or college never waits on it, and the choice lives in memory only. The header then holds one row: the question or search box,
-  the college, *Ask Sierra* and *Search*. *Featured programs showing all stages, from high school to
-  Bachelor's and Career* follows. A student and a partner see no catalog checks; a program or course page tells them its confidence in one
-  line and sends them to the college's catalog and a counselor. The pages say *CPL* where *credit* was vague. *Resource Links*, with
-  *What is CPL?* first, is in COBI's header (#5981) and comes to this one ([#5986](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5986)),
-  all from `resource_links.js`; the window shows the Fact Sheet's own section.
+- **Student, College or Partner comes first** (#5978). A visit that reaches the front page chooses one; a shared link to a program or
+  college never waits on it, and the choice lives in memory only. The header then holds one row: the question or search box, the college,
+  *Ask Sierra* and *Search*. *Featured programs showing all stages, from high school to Bachelor's and Career* follows. A student and a
+  partner see no catalog checks; a program or course page tells them its confidence in one line and sends them to the college's catalog
+  and a counselor.
+- ***Resource Links*, *What is CPL?* first,** stands in COBI's header and in this one (#5981, #5986), from `resource_links.js`. The window
+  shows the Fact Sheet's own section and follows a dark device (#5989).
+- **The pages say *CPL* where *credit* was vague** (#6000): a credential *earns CPL*, a college *gives CPL*, a course *has CPL*, and the
+  labels below follow (*No CPL yet*, *Related CPL*). *Get credit*, *Request credit*, *units of credit*, *noncredit*, transfer credit and
+  the names that hold the word stay.
+- **Sierra's panel shows the words a reader typed, alone** (#5988). The page that is open goes to her apart, as the page's own note, and one
+  line under the bubble names it: *From the open page: the classes of Murrieta ...* (#5995; both looked at live).
+  `r-sierra-shows-only-the-typed-words-sam-2026-12-31`
+- **Going back to the general view is a fresh start** ([#5994](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5994)): by any road, no college, school,
+  program, word or filter stays; *View as* does, and a link still opens its own page (`tests/cpl_pathways_fresh_start.test.js`).
+  `r-cpl-pathways-fresh-start-and-page-note-sam-2026-12-31`
+- **A license said by name opens its own page** (#5998, looked at live): *i have a dental assisting license* opens *Dental assistant (RDA)*, where only a
+  college's course carries those words; two licenses that fit alike open the search (`cardFor()`, `tests/cpl_pathways_license.test.js`).
+- **A partner's own path** (#5982, #5990; looked at live): Cal-JAC's, from its EMT Academy to Moreno Valley's bachelor's, with each
+  certificate's training outline, its statewide recommendation where one is on file, and whom a college asks. Its facts stand in
+  `cpl_pathways_partner_facts.js`, never in the code (`r-cal-jac-facts-outlines-contact-sam-2026-12-31`). Two gaps it shows: the Firefighter
+  Journeyperson Certificate has no statewide recommendation, and is a ready candidate now that its outline is public; Moreno Valley gives
+  CPL for none of the five.
+- **On a phone, the shared table names each value** (#6001): a row stacks, with each column's name above its value, on the credential,
+  adult school and partner pages.
 - **A page for each credential** (#5895): the route across the top (Class, Certification, Credit, Program, Degree, Work), then the
   colleges that give credit, the programs it counts in, the classes toward it, the regions and the skills. Its doors: *Colleges and
   classes* on a program's certification, *Degree route* on the Adult Ed page and in the Credential Catalog (settled credentials only),
   and a follow-up to Sierra, which moves the main view (#5886, #5900).
 - **What adult schools and noncredit programs teach toward** (#5892): *Also taught in* on the Credentials list, with a filter for each.
-  *No credit yet* lists 29 of the 2,587 credentials (#5898): 27 that no college credits, and 2 that read *Being reviewed*, since a
-  college's exhibit is on file and the Catalog has not settled it (Dental assistant (RDA), West Los Angeles; Tax preparer, Norco).
-  26 of the 29 are taught for credit, at 112 colleges: a credential's page names those colleges with their courses and a *Request* to
-  each, then *Related credit* (#5915).
+  *No credit yet* lists 29 of the 2,587 credentials (#5898); two of them read *Being reviewed*, since a college's exhibit is on file
+  (Dental assistant (RDA), West Los Angeles; Tax preparer, Norco). 26 of the 29 are taught for credit, at 112 colleges, and a
+  credential's page names those colleges with a *Request* to each, then *Related credit* (#5915).
 - **A page for each of 175 adult schools and 83 colleges,** by region, with a search (#5908): *Classes that lead to credit*, *No credit
   yet* with *Request*, *Colleges nearby* and *Other classes*, to print or send. The closest college that gives credit stands first
   (#5923). A pathway's *Before college* stop lists the classes within about 40 miles that lead to a certification the program gives
@@ -61,16 +77,13 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
   MAP's exhibits to adopt, the college's own first, or MAP's own form answered field by field (#5902). It says *In MAP* where the college
   gives the credit already (#5929), and writes nothing in MAP.
 - **A request reaches the college:** *Draft letter* opens a letter to every CPL coordinator on file, for a person to send (#5926,
-  #5934). The team reads every request, its status and its letter at `#cpl-pathways/requests`, behind the team phrase (#5930). There the
-  phrase's field has a visible edge (#5970, looked at live), and *a reviewer's sign-in* opens the sign-in form on the page itself, whose
-  link comes back to it ([#5972](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5972), in tests). A check fails when a `cpl_pathways*.js` file names a color that
+  #5934). The team reads every request, its status and its letter at `#cpl-pathways/requests`, behind the team phrase (#5930) or a
+  reviewer's sign-in, whose link comes back to the page (#5972). A check fails when a `cpl_pathways*.js` file names a color that
   `index.html` does not hold.
 - **A program with no catalog record shows the state's course list** (#5937): about 80 programs, each card marked *Not matched with the
-  catalog yet*. The nightly build writes them from committed files (`kb/_build_state_list_programs.py`: an index and one file for each
-  college in `kb/status/state_list_programs/`) and never as table rows, because a row would count as a catalog record. A program leaves
-  once its record is filed, and the table's record wins. Left off, and counted: a program its college's catalog no longer prints, one the
-  state lists no course for, and a pattern that Cal-GETC replaced. A record that holds no course shows the same list (#5889, #5890). No
-  rule is claimed for those courses: the state names a program's courses and never which are required.
+  catalog yet*. The nightly build writes them from committed files (`kb/_build_state_list_programs.py`) and never as table rows, because a
+  row would count as a catalog record; a program leaves once its record is filed. A record that holds no course shows the same list
+  (#5889, #5890). The state names a program's courses and never which are required, so no rule is claimed.
 - **A course with no outcomes of its own** shows those of a college in its district, under that college's name (#5924), measured again
   every night (#5939). A common course with no objectives on file shows the statewide outline's, named as such (#5941, 898 courses at 72
   colleges); the nightly run for new ones waits on an approval
@@ -87,6 +100,7 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
 | `/credentials`, then `/adult-ed`, `/noncredit` or `/no-credit` | The Credentials list and its filters | `cpl_pathways_taught.js` |
 | `/credential/<title>`, then `/class/<School>` | One credential; the route from one school's class | `cpl_pathways_credential.js` |
 | `/schools`, `/schools/<School>` | Every adult school and college by region; one school's own page | `cpl_pathways_schools.js`, `cpl_pathways_school.js` |
+| `/partner/cal-jac` | A partner's own path | `cpl_pathways_partner.js`, `cpl_pathways_partner_facts.js` |
 | `/requests` | Credit requests, for the team | `cpl_pathways_requests.js` |
 | `/colleges`, `/college/<College>` | The colleges; one college, and any list, search, credential or record inside it | `cpl_pathways_college.js` |
 | `/search/<words>` | Whole pathways, the most credit first | `cpl_pathways_search.js` |
@@ -141,50 +155,43 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
 - **Pay shows only on the ironworkers' page.** A general education pattern is in no program count.
 - **The page carries the public header,** and its links rest without a line (`r-college-collections-header-is-the-public-standard-sam-2026-12-27`,
   `r-links-carry-no-underline-sam-2026-12-27`): [`reference-ui-design-system`](../../kb-notes/reference-ui-design-system.md).
-
-- **A long choice list folds on a phone** (S881): past 16 courses, a list to choose from shows its first 8, with each course that earns credit or is ticked, then *All 38 courses* (`onPhone` in `cpl_pathways_way.js`, `LONG`). A computer, a printed page and a list of required courses show it whole; Sam approved Citrus's Cal-GETC page as it stands on a computer (`r-citrus-cal-getc-page-approved-sam-2026-12-30`). 2,412 lists in about 1,900 programs run past 16.
+- **A long choice list folds on a phone:** past 16 courses it shows its first 8, with each that earns credit or is ticked, then *All 38
+  courses* (`LONG` in `cpl_pathways_way.js`). A computer, a printed page and a list of required courses show it whole
+  (`r-citrus-cal-getc-page-approved-sam-2026-12-30`).
 
 ## Next
 
 1. **The good features on the Catalog, then on the Adult Ed and noncredit page** (Sam, December 31). The Catalog's part is the
-   [library lane](library.md)'s. **Open figures that filter, on the other views:** [#5984](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5984), fifteen views, one
-   style (`cpl-figs`). The Adult Ed and noncredit page takes its turn after that merge.
-   **Cal-JAC's path from the partner's page** (Sam, December 31):
-   [#5982](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5982), `#cpl-pathways/partner/cal-jac`, from its EMT Academy to Moreno Valley's bachelor's. Two gaps it shows: the
-   Firefighter Journeyperson Certificate has no statewide recommendation on file, and Moreno Valley gives CPL for none of the five.
+   [library lane](library.md)'s; the other views' open figures are live (#5984, `cpl-figs`). The Adult Ed page is in work
+   (`claude/adult-ed-harmony-s881`), and its source in the vault changes with it.
    **More complete pathways to feature** (Sam): COBIx extends `kb/_build_cpl_pathways_candidates.py` (the adult
    school stage from the class list, each stage in the pathway's own field, a family for each); then the featured row reads the complete
    families, Moreno Valley, Santa Ana, Cerritos and West Los Angeles first.
-2. **The employer view:** [a picture](https://claude.ai/artifact/Uva8LmYCKVF9vNstCoBgxf) of one job in one region (emergency medical
-   technicians, Inland Empire and Desert) is with Sam, and nothing is built until he reacts. To become real it needs a link from each
-   program and credential to its jobs. It names a region's workforce board as a place, never as a partner
-   (`sam-hold-lwda-frame-the-video-build-the-sierra-surface-field`), and leaves pay out.
+2. **The employer view:** [a picture](https://claude.ai/artifact/Uva8LmYCKVF9vNstCoBgxf) of one job in one region is with Sam, and nothing
+   is built until he reacts. It needs a link from each program and credential to its jobs, names a region's workforce board as a place,
+   never as a partner (`sam-hold-lwda-frame-the-video-build-the-sierra-surface-field`), and leaves pay out.
 3. **222 programs with no catalog record and no verdict** are a reading list, the
    [program requirements lane](program-requirements-harvest.md)'s (*the missing pieces run*).
 4. **Left of a request:** *Request Adopt* on a phone, and `/sent`, which draws only once a request is saved.
-5. **Colleges that teach it, the rules still to write:** notary public (West Los Angeles CAOT 023A to C, and East Los Angeles LAW 002, by
-   its outcomes and not its title), loan signing agent and dialysis technician. Left out of *Related credit*: College of the Canyons'
-   *Medical Assisting*, whose units sit in two screenwriting courses (MEA 108, 208); read that exhibit in MAP first.
+5. ***Colleges that teach it*, rules still to write:** notary public, loan signing agent and dialysis technician. College of the Canyons'
+   *Medical Assisting* exhibit, whose units sit in two screenwriting courses, is to be read in MAP first (the lessons, *Next, 1 to 8*).
 6. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`): 17 working pages open every night at 12:19 UTC with the live database, and
    a page joins with one row; its first scheduled run is to be seen January 1. A session asks for its own look by a new line in
    `kb/live_pages/.run` on a `claude/` branch. Left: dark and the signed-in views; Safari and Firefox; one CVC chip at rest.
 7. **Retiring the Adult Ed page** is Sam's to say.
 
-**A stop before the fire certificate:** Cal-JAC's Firefighter Pre-Apprenticeship Academy is an EMT academy, and its path is #5982. We hold
-no local fire pre-apprenticeship; Sam may send the name of one. **For Sam, later:** may pay from the Centers of Excellence show beyond the
-ironworkers'? Its reuse terms are not confirmed.
+**A local fire pre-apprenticeship** is not on file (Cal-JAC's is an EMT academy); Sam may send the name of one. **For Sam, later:** may pay
+from the Centers of Excellence show beyond the ironworkers'? Its reuse terms are not confirmed.
 
 ## How it works
 
-- **The scores behind the evidence:** 10,875 pairs, 89,239 rows, one file for each certification in `library/adopt/evidence/ratings/`; the
-  hand-written scores in `ratings.json` win. Of 205 rows marked without seeing them, 180 stand within 25 points, and each pair's average
-  does on 60 of 60. Low scores run 11 to 15 points under the marks and high ones 9 over.
-- **The classes and colleges by credential** (`classes_by_credential.json`) follow their sources every night (#5911): `cer-procedures.yml`
-  and `scripts/daily_build.sh` run `scripts/build_pathways_classes.js`. A college that teaches a certification is found by its course
-  titles, by the rules in `kb/reference/certification_course_words.json` (`--titles "Phlebotomy"` prints what a rule finds). *Related
-  credit* is a short list a person can read (`RELATED` in `cpl_pathways_taught.js`). The file holds a place for each school (its own where
-  on file, else the middle of its consortium's colleges, its county's or its region's), so a page prints a region, never miles. A class
-  takes its group's certifications, and the nightly step moves out a class of another license (#5914).
+- **The scores behind the evidence** stand one file for each certification in `library/adopt/evidence/ratings/`; the hand-written ones in
+  `ratings.json` win. Their count and their check: [`cpl_pathways_lessons`](../../cpl_pathways_lessons.md), *Next, 1 to 8*.
+- **The classes and colleges by credential** (`classes_by_credential.json`) follow their sources every night (#5911,
+  `scripts/build_pathways_classes.js`). A college that teaches a certification is found by its course titles, by the rules in
+  `kb/reference/certification_course_words.json`. *Related credit* is a short list a person can read (`RELATED` in
+  `cpl_pathways_taught.js`). A school's place may be its region's middle, so a page prints a region, never miles. A class takes its
+  group's certifications, and the nightly step moves out a class of another license (#5914).
 - **One set of data.** The credential's page reads the Catalog's rows (`library/adopt/adopt_data.json`), the Adult Ed page's programs
   (`caep_core.json`, through `cpl_pathways_taught.js`), the pathway file (`kb/status/program_ladders/search.json`) and
   `credential_skills.json`. It holds no figure of its own and writes nothing.
@@ -192,17 +199,13 @@ ironworkers'? Its reuse terms are not confirmed.
   Catalog's other 7,672 (364 being reviewed, 7,308 not yet evaluated) have none, so nothing may link one to this page. No two settled
   credentials share a title, so a title is a safe address.
 - **The Adult Ed page's 68 groups** carry names of their own (*EMT certification*). `join` in `cpl_pathways_taught.js` ties each to the
-  Catalog's titles, and `opensAt` turns a group's name in an address into its page: 56 open one credential, 9 open a list (*ASE
-  automotive certifications*), and 3 name no certification and take no link (IT support, Welding, Food safety).
-  `tests/cpl_pathways_taught_join.test.js` holds all 68.
+  Catalog's titles, and `opensAt` turns a group's name in an address into its page: one credential, a list, or no link for the 3 that
+  name no certification (`tests/cpl_pathways_taught_join.test.js`).
 - **Skills are filed by issuer and name.** 138 of the 2,577 match on both, so a name held once under another issuer answers too: the EMT
   skills, from the national registry's exam, sit under an adult school's course.
-- **An edit to the Catalog's page itself** (`library/adopt/index.html`) outdates its accessibility line: run
-  `python3 scripts/library_a11y_line.py adopt` again, or `tests/library_check_footer.test.js` fails. Its scripts, its data and the
-  evidence page do not count.
 - **A course code is met by its letters and digits** (`anySpelling`): the Catalog writes `FIT 1`, Moreno Valley's records `FIT-1`.
 - **How many of a certificate's courses count:** `kb/_program_course_count.py`; the pathways are built by
   `kb/_build_program_ladders.py`, and a true neighbor its rule drops comes back by hand (`CURATED`). **What needs a graduate degree first**
   leaves *Request* (`kb/cert_graduate_first.json`). **The published list and its scores:** `kb/_build_pathways_index.py`, at each publish of the site.
-- **A session's workspace cannot reach the database,** so the program a follow-up opens, and a credential's Program and Degree stops, are
-  seen on the live site by a person or from a workspace that allows that host.
+- **A session's workspace cannot reach the database,** so what needs it is seen through the live look (*Next*, 6). That look stops every
+  write, so a question to Sierra is a person's to ask.
