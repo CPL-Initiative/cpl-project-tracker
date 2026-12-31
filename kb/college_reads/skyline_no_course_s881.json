@@ -1,0 +1,52 @@
+{
+ "_readme": "S881, 2026-12-30, program records that hold no course (Sam opened one on CPL Pathways that day): 45600 Early Childhood Education A.S.-T, 45698 Engineering A.S. and 45699 Mechanical Engineering A.S. The catalog's list links an own page for each (run 52199810040); the read of November opened a department page, an index file and a change log. The page of Computer Engineering, 45697, is read beside them: its record cites Electrical Engineering's file. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Skyline College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program, and at what address.",
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the page prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-education-for-transfer-as-t.php",
+   "why": "45600",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/engineering-as.php",
+   "why": "45698",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/mechanical-engineering-as.php",
+   "why": "45699",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/computer-engineering-as.php",
+   "why": "45697, whose record cites another program's file",
+   "capture_view": true,
+   "rows": "."
+  }
+ ]
+}

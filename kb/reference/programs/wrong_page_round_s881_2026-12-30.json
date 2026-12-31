@@ -1,0 +1,2312 @@
+{
+ "round": "wrong-page-s881-2026-12-30",
+ "session": "S881",
+ "ruling": "The ruling of 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "The programs whose catalog record held no course and which their college's 2026-2027 catalog does not print. One of the class was opened on CPL Pathways on December 30, 2026, and 80 programs were asked about that day. The read behind each of these 45 had opened the nearest page the site had, a department's or another program's, and found no list of its own. Most carry the state's own mark for teach-out only. A new read emptied each record (kb/_program_records_read_again.py, batch reread_20261230_no_course), and this file says why.",
+ "answers": {
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog."
+ },
+ "letters": {
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "none": "A program the college's own gap file already counts (counted_by names it), or a general education certificate retired for Cal-GETC (verdict RETIRED), which takes the retirement flag."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file with the other wrong-page rounds, after the catalog_check_round files, so theirs stands for a program both name. The emptied record takes its bar and its one flag from here (catalog_absent), and a program its college's gap file counts shows letter D's, 20. Every COCI status stays as it is. Undo: revert the commit that added this file, with the records.",
+ "confidence_rule": "95: the catalog says it in words, or no name on its list shares a word with the title. 90: the college's own list names no such program under its title and award, and prints a newer version or a near one. 85: the college's list names no such program, and its addendum could not be read.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "colleges": {
+  "Calbright College Credit": {
+   "slug": "calbright_credit",
+   "programs": 1,
+   "catalog": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+   "index_read": "the catalog's program options (PDF pp.15-17), and a search of all its 87 pages"
+  },
+  "Coalinga College": {
+   "slug": "coalinga",
+   "programs": 1,
+   "catalog": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+   "index_read": "the catalog's list of programs"
+  },
+  "Coastline Community College": {
+   "slug": "coastline_community",
+   "programs": 5,
+   "catalog": "https://catalog.cccd.edu/coastline/programs/",
+   "index_read": "the catalog's list of 176 programs"
+  },
+  "Cosumnes River College": {
+   "slug": "cosumnes_river",
+   "programs": 4,
+   "catalog": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf",
+   "index_read": "the catalog's list of 217 degrees and certificates (PDF pp.103-110)"
+  },
+  "Cypress College": {
+   "slug": "cypress",
+   "programs": 4,
+   "catalog": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/",
+   "index_read": "the lists of four departments and the Aviation page's, and the catalog's site map"
+  },
+  "Grossmont College": {
+   "slug": "grossmont",
+   "programs": 1,
+   "catalog": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+   "index_read": "the catalog's list of 151 programs"
+  },
+  "Lassen College": {
+   "slug": "lassen",
+   "programs": 2,
+   "catalog": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf",
+   "index_read": "the catalog's list of programs (PDF pp.34-35) and the addendum of October 2026"
+  },
+  "Long Beach City College": {
+   "slug": "long_beach_city",
+   "programs": 6,
+   "catalog": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "index_read": "the catalog's list of 395 awards"
+  },
+  "Los Angeles Southwest College": {
+   "slug": "los_angeles_southwest",
+   "programs": 1,
+   "catalog": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+   "index_read": "the catalog's table of 154 programs (PDF pp.19-21)"
+  },
+  "Los Angeles Valley College": {
+   "slug": "los_angeles_valley",
+   "programs": 5,
+   "catalog": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+   "index_read": "the catalog's alphabetical list of 237 educational programs (PDF pp.44-48)"
+  },
+  "Mendocino College": {
+   "slug": "mendocino",
+   "programs": 1,
+   "catalog": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf",
+   "index_read": "the catalog's general education and certificate pages; it prints no one list of its programs"
+  },
+  "Mt. San Jacinto College": {
+   "slug": "mt_san_jacinto",
+   "programs": 2,
+   "catalog": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "index_read": "the catalog's list of 130 degrees and certificates"
+  },
+  "North Orange Continuing Education": {
+   "slug": "north_orange_continuing_education",
+   "programs": 4,
+   "catalog": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/business/",
+   "index_read": "the lists of three departments, and the catalog's site map"
+  },
+  "Ohlone College": {
+   "slug": "ohlone",
+   "programs": 1,
+   "catalog": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf",
+   "index_read": "the catalog's list of programs (PDF pp.3-4 of its Chapter 7)"
+  },
+  "Palomar College": {
+   "slug": "palomar",
+   "programs": 1,
+   "catalog": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+   "index_read": "the catalog's list of 217 credit programs"
+  },
+  "San Diego City College": {
+   "slug": "san_diego_city",
+   "programs": 2,
+   "catalog": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "index_read": "the catalog's list of 229 programs"
+  },
+  "Shasta College": {
+   "slug": "shasta",
+   "programs": 1,
+   "catalog": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf",
+   "index_read": "the catalog's lists of programs by department and by area of interest (PDF pp.25-34)"
+  },
+  "Solano Community College": {
+   "slug": "solano_community",
+   "programs": 2,
+   "catalog": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf",
+   "index_read": "the Modern Languages Department's list and the Fire Technology pages"
+  },
+  "Taft College": {
+   "slug": "taft",
+   "programs": 1,
+   "catalog": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+   "index_read": "the catalog's list of 52 degrees and certificates"
+  }
+ },
+ "reads": [
+  {
+   "run": "52842792615",
+   "plan": [
+    "kb/college_reads/calbright_no_course_s881.json"
+   ],
+   "college": "Calbright College Credit",
+   "how": "The catalog as one PDF, 87 pages."
+  },
+  {
+   "run": "52842792615",
+   "plan": [
+    "kb/college_reads/coalinga_no_course_s881.json"
+   ],
+   "college": "Coalinga College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52701726448",
+   "plan": [
+    "kb/college_reads/coastline_missing_programs_s880.json"
+   ],
+   "college": "Coastline Community College",
+   "how": "The list of programs, and the addendum."
+  },
+  {
+   "run": "52696876345",
+   "plan": [
+    "kb/college_reads/cosumnes_river_missing_programs_s880.json"
+   ],
+   "college": "Cosumnes River College",
+   "how": "The catalog as one PDF of 653 pages, from the copy a person filed by hand on October 17, 2026: the college's host answers the page reader with 404."
+  },
+  {
+   "run": "52842792615",
+   "plan": [
+    "kb/college_reads/cypress_no_course_s881.json"
+   ],
+   "college": "Cypress College",
+   "how": "The list of departments, and four departments' pages."
+  },
+  {
+   "run": "52843573898",
+   "plan": [
+    "kb/college_reads/cypress_no_course_2_s881.json"
+   ],
+   "college": "Cypress College",
+   "how": "The Aviation and Travel Careers page, and the page of the Computer Programming certificate."
+  },
+  {
+   "run": "52844530196",
+   "plan": [
+    "kb/college_reads/north_orange_no_course_2_s881.json"
+   ],
+   "college": "Cypress College",
+   "how": "The site map of the catalog that Cypress, Fullerton and North Orange share, with 1,347 addresses."
+  },
+  {
+   "run": "52672750487",
+   "plan": [
+    "kb/college_reads/grossmont_missing_programs_s880.json"
+   ],
+   "college": "Grossmont College",
+   "how": "The list of programs, and the General Education page."
+  },
+  {
+   "run": "52701726448",
+   "plan": [
+    "kb/college_reads/lassen_missing_programs_s880.json"
+   ],
+   "college": "Lassen College",
+   "how": "The catalog as one PDF, 159 of its 175 pages."
+  },
+  {
+   "run": "52705453688",
+   "plan": [
+    "kb/college_reads/lassen_missing_programs_s880_2.json"
+   ],
+   "college": "Lassen College",
+   "how": "The addendum of October 2026, 16 pages."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/long_beach_city_wrong_page_2_s880.json"
+   ],
+   "college": "Long Beach City College",
+   "how": "The list of 395 awards."
+  },
+  {
+   "run": "52430618297",
+   "plan": [
+    "kb/college_reads/los_angeles_southwest_missing_programs_s880.json"
+   ],
+   "college": "Los Angeles Southwest College",
+   "how": "The whole catalog as one PDF."
+  },
+  {
+   "run": "52847540981",
+   "plan": [
+    "kb/college_reads/los_angeles_southwest_no_course_2_s881.json"
+   ],
+   "college": "Los Angeles Southwest College",
+   "how": "The table of programs once more, PDF pages 18 to 24."
+  },
+  {
+   "run": "52711273803",
+   "plan": [
+    "kb/college_reads/los_angeles_valley_missing_programs_s880.json"
+   ],
+   "college": "Los Angeles Valley College",
+   "how": "The whole catalog as one PDF."
+  },
+  {
+   "run": "52672750487",
+   "plan": [
+    "kb/college_reads/mendocino_missing_programs_s880.json"
+   ],
+   "college": "Mendocino College",
+   "how": "The whole catalog as one PDF."
+  },
+  {
+   "run": "52847113860",
+   "plan": [
+    "kb/college_reads/mt_san_jacinto_no_course_s881.json"
+   ],
+   "college": "Mt. San Jacinto College",
+   "how": "The list of degrees and certificates."
+  },
+  {
+   "run": "52843573898",
+   "plan": [
+    "kb/college_reads/north_orange_no_course_s881.json"
+   ],
+   "college": "North Orange Continuing Education",
+   "how": "The pages of three departments, and the page of GED/HiSET Test Preparation."
+  },
+  {
+   "run": "52844530196",
+   "plan": [
+    "kb/college_reads/north_orange_no_course_2_s881.json"
+   ],
+   "college": "North Orange Continuing Education",
+   "how": "The site map of the catalog, and the address it gives for ESL for Personal Care Aides, which answers 404."
+  },
+  {
+   "run": "52388462599",
+   "plan": [
+    "kb/college_reads/ohlone_missing_programs_s880.json"
+   ],
+   "college": "Ohlone College",
+   "how": "Chapter 7 of the catalog, its curriculum guides, printed whole."
+  },
+  {
+   "run": "52642965300",
+   "plan": [
+    "kb/college_reads/palomar_missing_programs_s880_2.json"
+   ],
+   "college": "Palomar College",
+   "how": "The list of 217 credit programs."
+  },
+  {
+   "run": "52847113860",
+   "plan": [
+    "kb/college_reads/san_diego_city_no_course_s881.json"
+   ],
+   "college": "San Diego City College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52847113860",
+   "plan": [
+    "kb/college_reads/shasta_no_course_s881.json"
+   ],
+   "college": "Shasta College",
+   "how": "The lists of programs, PDF pages 25 to 34."
+  },
+  {
+   "run": "52672750487",
+   "plan": [
+    "kb/college_reads/solano_community_missing_programs_s880.json"
+   ],
+   "college": "Solano Community College",
+   "how": "The whole catalog as one PDF, the edition of November 16, 2026."
+  },
+  {
+   "run": "52501038755",
+   "plan": [
+    "kb/college_reads/taft_empty_records_s880.json"
+   ],
+   "college": "Taft College",
+   "how": "The early care department's page."
+  },
+  {
+   "run": "52844530196",
+   "plan": [
+    "kb/college_reads/taft_no_course_s881.json"
+   ],
+   "college": "Taft College",
+   "how": "The list of degrees and certificates, asked for its link to the addendum, which it does not print."
+  }
+ ],
+ "totals": {
+  "programs": 45,
+  "answers": {
+   "b": 11,
+   "c": 34
+  },
+  "verdicts": {
+   "NOT LISTED": 41,
+   "RETIRED": 4
+  },
+  "letters": {
+   "D": 35,
+   "none": 10
+  },
+  "counted_by": 6,
+  "colleges": {
+   "Calbright College Credit": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Coalinga College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Coastline Community College": {
+    "programs": 5,
+    "answers": {
+     "c": 5
+    },
+    "verdicts": {
+     "NOT LISTED": 5
+    },
+    "letters": {
+     "D": 5
+    },
+    "counted_by": 0
+   },
+   "Cosumnes River College": {
+    "programs": 4,
+    "answers": {
+     "c": 4
+    },
+    "verdicts": {
+     "NOT LISTED": 4
+    },
+    "letters": {
+     "D": 4
+    },
+    "counted_by": 0
+   },
+   "Cypress College": {
+    "programs": 4,
+    "answers": {
+     "b": 2,
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 4
+    },
+    "letters": {
+     "D": 4
+    },
+    "counted_by": 0
+   },
+   "Grossmont College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "RETIRED": 1
+    },
+    "letters": {
+     "none": 1
+    },
+    "counted_by": 0
+   },
+   "Lassen College": {
+    "programs": 2,
+    "answers": {
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "Long Beach City College": {
+    "programs": 6,
+    "answers": {
+     "b": 2,
+     "c": 4
+    },
+    "verdicts": {
+     "NOT LISTED": 6
+    },
+    "letters": {
+     "D": 6
+    },
+    "counted_by": 0
+   },
+   "Los Angeles Southwest College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "RETIRED": 1
+    },
+    "letters": {
+     "none": 1
+    },
+    "counted_by": 0
+   },
+   "Los Angeles Valley College": {
+    "programs": 5,
+    "answers": {
+     "b": 1,
+     "c": 4
+    },
+    "verdicts": {
+     "NOT LISTED": 4,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 4,
+     "none": 1
+    },
+    "counted_by": 0
+   },
+   "Mendocino College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "RETIRED": 1
+    },
+    "letters": {
+     "none": 1
+    },
+    "counted_by": 0
+   },
+   "Mt. San Jacinto College": {
+    "programs": 2,
+    "answers": {
+     "b": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "North Orange Continuing Education": {
+    "programs": 4,
+    "answers": {
+     "b": 2,
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 4
+    },
+    "letters": {
+     "none": 4
+    },
+    "counted_by": 4
+   },
+   "Ohlone College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Palomar College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "San Diego City College": {
+    "programs": 2,
+    "answers": {
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "none": 2
+    },
+    "counted_by": 2
+   },
+   "Shasta College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Solano Community College": {
+    "programs": 2,
+    "answers": {
+     "b": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "Taft College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Calbright College Credit",
+   "slug": "calbright_credit",
+   "cn": "44719",
+   "title": "Medical Billing",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    15,
+    16,
+    17
+   ],
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+   "evidence": "The catalog prints the word billing on none of its 87 pages. Its program options (PDF pp.15 to 17) name one program of this kind, 'Medical Coding', which is 38571, holds its own record and prints 1 of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52842792615",
+   "nearest": {
+    "cn": "38571",
+    "title": "Medical Coding",
+    "award": "Noncredit program",
+    "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=23",
+    "shared_courses": 1,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Coalinga College",
+   "slug": "coalinga",
+   "cn": "07610",
+   "title": "Business: Bookkeeping",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+     "status": 200,
+     "sha256": "d3c4882574d15b2c"
+    }
+   ],
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+   "evidence": "The catalog's list of programs prints 'Business - Bookkeeping' with one award, 'Certificate of Achievement', and no associate degree. The state's number for the certificate is 20332, which has no record here yet. The nearest degree, 'Business - Management', is 01629, holds its own record and prints all 9 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52842792615",
+   "nearest": {
+    "cn": "01629",
+    "title": "Business: Business Management",
+    "award": "A.S. Degree",
+    "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-management-cert.php",
+    "shared_courses": 9,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "19516",
+   "title": "Emergency Management-Homeland Security",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs prints 'Emergency Management Foundations, Certificate of Achievement' and 'Emergency Management/Homeland Security: Criminal Justice, Associate of Arts Degree', and no certificate that joins the two. The first is 46539, holds its own record and prints 5 of the 12 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "46539",
+    "title": "Emergency Management Foundations",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/emergency-management/emergency-management-foundations-cos/",
+    "shared_courses": 5,
+    "listed_courses": 12
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "35740",
+   "title": "Business Information Worker",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs has no 'Business Information Worker'. The nearest certificate, 'Business, Certificate of Achievement', is 23044, holds its own record and prints 2 of the 11 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 11,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "23044",
+    "title": "Business",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-coa/",
+    "shared_courses": 2,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "42005",
+   "title": "Cloud Computing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs has no program in cloud computing. The nearest, 'Information Technology, Certificate of Achievement', is 20379, holds its own record and prints 5 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 8,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "20379",
+    "title": "Information Technology",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/information-technology-coa/",
+    "shared_courses": 5,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "42525",
+   "title": "Cisco Certified Networking Administrator (CCNA)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs has no program named for Cisco or the CCNA. The nearest, 'Information Technology, Certificate of Achievement', is 20379, holds its own record and prints 4 of the 5 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 5,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "20379",
+    "title": "Information Technology",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/information-technology-coa/",
+    "shared_courses": 4,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "42526",
+   "title": "Offensive Security",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs has no 'Offensive Security'. The nearest, 'Cybersecurity, Certificate of Achievement', is 20383, holds its own record and prints all 7 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "20383",
+    "title": "Cybersecurity",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-coa/",
+    "shared_courses": 7,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "07302",
+   "title": "CIS: Server Administrator",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=105",
+   "evidence": "The catalog's list of 217 degrees and certificates prints five degrees in computer information science and none in server administration (PDF p.105). The nearest, 'AS in Cybersecurity and Information Assurance', is 39585, holds its own record and prints 10 of the 22 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 22,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52696876345",
+   "nearest": {
+    "cn": "39585",
+    "title": "Cybersecurity and Information Assurance",
+    "award": "A.S. Degree",
+    "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=247",
+    "shared_courses": 10,
+    "listed_courses": 22
+   }
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "12741",
+   "title": "Biology: Biological Sciences, Biology Concentration Option",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    104
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=104",
+   "evidence": "The catalog's list of 217 degrees and certificates prints three degrees in biology, 'AS in Biology', 'AS-T in Biology' and 'AS in Biology: Pre-Nursing Option' (PDF p.104), and no Biology Concentration Option. The first is 12742, holds its own record and prints 7 of the 16 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 16,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52696876345",
+   "nearest": {
+    "cn": "12742",
+    "title": "Biology",
+    "award": "A.S. Degree",
+    "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=204",
+    "shared_courses": 7,
+    "listed_courses": 16
+   }
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "20204",
+   "title": "CIS: Information Systems Security",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=105",
+   "evidence": "The catalog's list of 217 degrees and certificates prints two certificates in security, 'Cyber Defense' and 'Cybersecurity' (PDF p.105), and none named Information Systems Security. The first is 41712, holds its own record and prints 4 of the 11 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 11,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52696876345",
+   "nearest": {
+    "cn": "41712",
+    "title": "Cyber Defense",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=257",
+    "shared_courses": 4,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "35350",
+   "title": "Business Information Worker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=105",
+   "evidence": "The catalog's list of 217 degrees and certificates prints 'Business Information Professional I' and 'Business, Office Assistant' (PDF p.105), and no Business Information Worker. The second is 14268, holds its own record and prints 6 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 8,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52696876345",
+   "nearest": {
+    "cn": "14268",
+    "title": "Business: Office Assistant",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=226",
+    "shared_courses": 6,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Cypress College",
+   "slug": "cypress",
+   "cn": "03768",
+   "title": "Computer Programming",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/",
+     "status": 200,
+     "sha256": "81dc1aebe804c8b5"
+    },
+    {
+     "url": "https://catalog.nocccd.edu/sitemap.xml",
+     "status": 200,
+     "sha256": "a5b5947d3826281b"
+    }
+   ],
+   "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/",
+   "evidence": "The Computer Information Systems page lists 'Computer Programming Certificate', which is 21106 and holds its own record, and two degrees of other names, 'Computer Information Systems Associate in Science Degree' and 'Cyber Defense Associate in Science Degree'. The certificate prints none of the 6 courses the state lists for this one. The catalog's site map lists no page of a Computer Programming degree. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 6,
+    "active": 4
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52842792615, 52844530196",
+   "printed_under": [
+    {
+     "cn": "21106",
+     "title": "Computer Programming",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/computer-programing-certificate/"
+    }
+   ]
+  },
+  {
+   "college": "Cypress College",
+   "slug": "cypress",
+   "cn": "30290",
+   "title": "Digital Cinema Arts and Industry",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/media-arts-design/",
+     "status": 200,
+     "sha256": "05338d94eddf9ec8"
+    },
+    {
+     "url": "https://catalog.nocccd.edu/sitemap.xml",
+     "status": 200,
+     "sha256": "a5b5947d3826281b"
+    }
+   ],
+   "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/media-arts-design/",
+   "evidence": "The Media Arts Design page lists three certificates in digital cinema, 'Digital Cinema Post-Production Certificate', 'Digital Cinema Production Certificate' and 'Digital Cinema Techniques and Technologies Certificate', and none named Arts and Industry. The first is 31200, holds its own record and prints 3 of the 13 courses the state lists for this one. The catalog's site map lists no other page of that name. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 13,
+    "active": 12
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52842792615, 52844530196",
+   "nearest": {
+    "cn": "31200",
+    "title": "Digital Cinema Post-Production",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/media-arts-design/post-production-basics-cinema-video-certificate/",
+    "shared_courses": 3,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Cypress College",
+   "slug": "cypress",
+   "cn": "35421",
+   "title": "UAV/UAS Drone Photography and Video",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/photography/",
+     "status": 200,
+     "sha256": "7b86b7bd0da8c469"
+    },
+    {
+     "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/aviation-travel-careers/",
+     "status": 200,
+     "sha256": "86b6558f336c13e3"
+    },
+    {
+     "url": "https://catalog.nocccd.edu/sitemap.xml",
+     "status": 200,
+     "sha256": "a5b5947d3826281b"
+    }
+   ],
+   "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/photography/",
+   "evidence": "The Photography page lists five awards and none for drones. The Aviation and Travel Careers page lists three for unmanned aircraft, 'UAS Remote Pilot Advanced Certificate', 'UAS Remote Pilot Associate in Science Degree' and 'UAS Remote Pilot Basic Certificate', and none in photography or video. The last is 35422, holds its own record and prints 1 of the 7 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 7,
+    "active": 4
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52842792615, 52843573898, 52844530196",
+   "nearest": {
+    "cn": "35422",
+    "title": "UAS Remote Pilot Basic",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/aviation-travel-careers/uas-remote-pilot-basic-certificate/",
+    "shared_courses": 1,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Cypress College",
+   "slug": "cypress",
+   "cn": "42390",
+   "title": "Automotive Collision I-CAR Gold",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/automotive-collision-repair/",
+     "status": 200,
+     "sha256": "607930ca1ef67bb3"
+    },
+    {
+     "url": "https://catalog.nocccd.edu/sitemap.xml",
+     "status": 200,
+     "sha256": "a5b5947d3826281b"
+    }
+   ],
+   "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/automotive-collision-repair/",
+   "evidence": "The Automotive Collision Repair page lists 'Collision Repair I-CAR Gold Certificate', which is 31346, holds its own record and prints 6 of the 9 courses the state lists for this one. Its two degrees are 'Auto Collision Advanced Technician Associate in Science Degree' and 'Auto Collision Repair Fundamentals Associate in Science Degree'. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52842792615, 52844530196",
+   "printed_under": [
+    {
+     "cn": "31346",
+     "title": "Collision Repair I-CAR Gold",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/automotive-collision-repair/collision-repair-i-car-gold-certificate/"
+    }
+   ]
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "18775",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/general-education-transfer/",
+     "status": 200,
+     "sha256": "0ce221ef45e90678"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+   "evidence": "The catalog's list of 151 programs has no 'CSU General Education Breadth'. It prints 'California General Education Transfer Curriculum (Cal-GETC) Certificate of Achievement', which is 45052 and has its own record here. The General Education page offers two plans, 'Plan A: General Education Requirements (AA/AS)' and 'Plan B: California General Education Transfer Curriculum (Cal-GETC)'. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 321,
+    "active": 288
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52672750487",
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC) Certificate of Achievement"
+  },
+  {
+   "college": "Lassen College",
+   "slug": "lassen",
+   "cn": "31178",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    34
+   ],
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+   "evidence": "The catalog's list of programs prints one degree for transfer in art, 'Associate in Arts Degree in Studio Art for Transfer' (PDF p.34). That is 31132, which holds its own record and prints 8 of the 10 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 10,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "31132",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=53",
+    "shared_courses": 8,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Lassen College",
+   "slug": "lassen",
+   "cn": "44495",
+   "title": "Nursing Assistant",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    107,
+    35,
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/10/2026-2027-Catalog-Addendum.pdf",
+     "status": 200,
+     "sha256": "4ffd9888fc001eeb"
+    }
+   ],
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=107",
+   "evidence": "The Health Occupations page prints two courses, 'HO-150 – Nurse Assistant' and 'HO-151 – Nurse Assistant Clinical' (PDF p.107), and no program of theirs. Under 'Nursing' the catalog's list of programs prints a University Studies degree in allied health and the degrees and certificates of registered and vocational nursing (PDF p.35), and the college's addendum of October 2026 adds none for a nursing assistant.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52701726448, 52705453688"
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "02659",
+   "title": "Drafting -- Architectural (Occupational Program)",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards has no award in drafting. The nearest, 'Architectural Design - Associate in Science', is 02617, holds its own record and prints 4 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 8,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "02617",
+    "title": "Architectural Design",
+    "award": "A.S. Degree",
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/architectural-design-as/",
+    "shared_courses": 4,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "02686",
+   "title": "Fashion Design",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards prints 'Fashion Design - Associate in Science', which is 40915, and no Associate in Arts of that name. The A.S. holds its own record and prints 18 of the 19 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 19,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "40915",
+     "title": "Fashion Design",
+     "award": "A.S. Degree",
+     "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-as/"
+    }
+   ]
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "08832",
+   "title": "Foreign Languages",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards has no 'Foreign Languages'. It prints a degree for each language, 'French - Associate in Arts', 'Japanese - Associate in Arts' and 'Spanish - Associate in Arts Transfer Degree' among them. The last is 33302, holds its own record and prints 14 of the 24 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 24,
+    "active": 24
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "33302",
+    "title": "Spanish",
+    "award": "A.A- T Degree",
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/spanish-aat/",
+    "shared_courses": 14,
+    "listed_courses": 24
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "08837",
+   "title": "Fashion Merchandising",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards prints 'Fashion Merchandising - Associate in Science', which is 41028, and no Associate in Arts of that name. The A.S. holds its own record and prints 9 of the 11 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 11,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "41028",
+     "title": "Fashion Merchandising",
+     "award": "A.S. Degree",
+     "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/fashion-merchandising-as/"
+    }
+   ]
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "14898",
+   "title": "Drafting Architectural -- Core Skills",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards has no award in drafting. The nearest, 'Architectural Design - Certificate of Achievement', is 20752, holds its own record and prints 2 of the 9 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 9,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "20752",
+    "title": "Architectural Design",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/architectural-design-certificate-achievement/",
+    "shared_courses": 2,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "35183",
+   "title": "Business Information Worker",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards prints 'Business Information Worker' as a department and no degree of that name. The department's certificates of achievement include 'Digital and Social Media - Certificate of Achievement'. The nearest degree, 'Administrative Assistant, Office Support - Associate in Science', is 43304, holds its own record and prints 10 of the 19 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 19,
+    "active": 18
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "43304",
+    "title": "Administrative Assistant, Office Support",
+    "award": "A.S. Degree",
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-support/administrative-assistant-office-support-as/",
+    "shared_courses": 10,
+    "listed_courses": 19
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "18903",
+   "title": "CSU General Education",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    19,
+    138
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=19",
+   "evidence": "The catalog's table of 154 programs has no CSU General Education certificate. It prints 'California General Education Transfer Curriculum (Cal-GETC) C' (PDF p.19), which is 45576 and has its own record here. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 10,
+    "active": 7
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52430618297, 52847540981",
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC)"
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "02967",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    48
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=48",
+   "evidence": "The catalog's alphabetical list of 237 educational programs prints one degree in Spanish, 'Spanish AA-T' (PDF p.48), which is 32853, holds its own record and prints 13 of the 15 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 15,
+    "active": 14
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52711273803",
+   "printed_under": [
+    {
+     "cn": "32853",
+     "title": "Spanish",
+     "award": "A.A- T Degree",
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=126"
+    }
+   ]
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "17625",
+   "title": "Media Arts - Post-Production",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    47
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=47",
+   "evidence": "The catalog's alphabetical list of 237 educational programs prints 'Media Arts: Editing and Color Grading AA' and 'Media Arts: Sound Design AA' (PDF p.47), and no Post-Production. Those are 45257 and 45258, each with its own record. The first prints 8 of the 10 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 10,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52711273803",
+   "nearest": {
+    "cn": "45257",
+    "title": "Media Arts: Editing and Color Grading",
+    "award": "A.A. Degree",
+    "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=64",
+    "shared_courses": 8,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "17959",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    44
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=44",
+   "evidence": "The catalog's alphabetical list of 237 educational programs has no IGETC. It prints 'California General Education Transfer Curriculum (Cal-GETC) CA' (PDF p.44), which is 45024 and has its own record here. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52711273803",
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC) CA"
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "21881",
+   "title": "Media Arts - Post-Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    47
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=47",
+   "evidence": "The catalog's alphabetical list of 237 educational programs prints 'Media Arts: Editing and Color Grading CA' and 'Media Arts: Sound Design CA' (PDF p.47), and no Post-Production. Those are 45218 and 45217, each with its own record. The first prints 8 of the 10 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 10,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52711273803",
+   "nearest": {
+    "cn": "45218",
+    "title": "Media Arts: Editing and Color Grading",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=67",
+    "shared_courses": 8,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "44483",
+   "title": "UCTP Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    48
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=48",
+   "evidence": "The catalog's alphabetical list of 237 educational programs prints one UCTP degree, 'UCTP Chemistry AS-T', and 'Physics 2.0 AS-T' (PDF p.48). The second is 46270, holds its own record and prints 8 of the 10 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52711273803",
+   "nearest": {
+    "cn": "46270",
+    "title": "Physics 2.0",
+    "award": "A.S. T Degree",
+    "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=149",
+    "shared_courses": 8,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "36788",
+   "title": "CSU GE Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    150
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=150",
+   "evidence": "The catalog names no CSU GE Breadth certificate on any page. It prints 'CERTIFICATE OF ACHIEVEMENT' for 'California General Education Transfer Curriculum (Cal-GETC)' (PDF p.150), which is 36789 and has its own record here, and says: 'Please visit your counselor for a current list of Cal-GETC requirements.' The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 12,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52672750487",
+   "catalog_title": "Cal-GETC, Certificate of Achievement"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "04404",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates prints one degree in music, 'Music, A.A.-T', which is 32397, holds its own record and prints all 3 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52847113860",
+   "printed_under": [
+    {
+     "cn": "32397",
+     "title": "Music",
+     "award": "A.A- T Degree",
+     "url": "https://catalog.msjc.edu/instructional-programs/music/music-aat/"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "04405",
+   "title": "Theater Arts",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates prints 'Theatre Arts, A.A-T' and 'Technical Theater, A.S.', and no associate in arts of the college's own. The first is 35502, holds its own record and prints 7 of the 20 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 20,
+    "active": 12
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52847113860",
+   "printed_under": [
+    {
+     "cn": "35502",
+     "title": "Theatre Arts",
+     "award": "A.A- T Degree",
+     "url": "https://catalog.msjc.edu/instructional-programs/theater-arts/theatre-arts-aat/"
+    }
+   ]
+  },
+  {
+   "college": "North Orange Continuing Education",
+   "slug": "north_orange_continuing_education",
+   "cn": "38320",
+   "title": "Business Information Worker I",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/business/",
+     "status": 200,
+     "sha256": "98e0dd1de5ec6545"
+    },
+    {
+     "url": "https://catalog.nocccd.edu/sitemap.xml",
+     "status": 200,
+     "sha256": "a5b5947d3826281b"
+    }
+   ],
+   "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/business/",
+   "evidence": "The Business page lists eight certificates and none named Business Information Worker. The nearest, 'Office Assistant, Introduction', is 44472, holds its own record and prints 6 of the 11 courses the state lists for this one. The catalog's site map lists no page of that name. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 11,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52843573898, 52844530196",
+   "nearest": {
+    "cn": "44472",
+    "title": "Office Assistant, Introduction",
+    "award": "Noncredit program",
+    "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/business/office-assistant-introduction/",
+    "shared_courses": 6,
+    "listed_courses": 11
+   },
+   "counted_by": {
+    "file": "kb/program_requirements_college/north_orange_continuing_education/named_gaps_s727.json",
+    "reason": "noncredit_not_in_catalog"
+   }
+  },
+  {
+   "college": "North Orange Continuing Education",
+   "slug": "north_orange_continuing_education",
+   "cn": "39325",
+   "title": "ESL Specialty Courses",
+   "award": "Noncredit program",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/",
+     "status": 200,
+     "sha256": "ea7ad14bcf1d6697"
+    },
+    {
+     "url": "https://catalog.nocccd.edu/sitemap.xml",
+     "status": 200,
+     "sha256": "a5b5947d3826281b"
+    }
+   ],
+   "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/",
+   "evidence": "The English as a Second Language page lists 'ESL Specialty Courses, Beginning' and 'ESL Specialty Courses, Intermediate to Advanced', which are 44168 and 44169, each with its own record, and no program that joins the two. The second prints 10 of the 17 courses the state lists for this one. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 17,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52843573898, 52844530196",
+   "printed_under": [
+    {
+     "cn": "44169",
+     "title": "ESL Specialty Courses, Intermediate to Advanced",
+     "award": "Noncredit program",
+     "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/esl-specialty-courses-intermediate-to-advanced/"
+    },
+    {
+     "cn": "44168",
+     "title": "ESL Specialty Courses, Beginning",
+     "award": "Noncredit program",
+     "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/esl-specialty-courses-beginning/"
+    }
+   ],
+   "counted_by": {
+    "file": "kb/program_requirements_college/north_orange_continuing_education/named_gaps_s727.json",
+    "reason": "successor_printed"
+   }
+  },
+  {
+   "college": "North Orange Continuing Education",
+   "slug": "north_orange_continuing_education",
+   "cn": "39625",
+   "title": "GED/HiSET Test Preparation",
+   "award": "Noncredit program",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/basic-skills/ged-test-preparation/",
+     "status": 200,
+     "sha256": "27eb5c990f4361d5"
+    },
+    {
+     "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/basic-skills/",
+     "status": 200,
+     "sha256": "69244f2bafb99ebb"
+    },
+    {
+     "url": "https://catalog.nocccd.edu/sitemap.xml",
+     "status": 200,
+     "sha256": "a5b5947d3826281b"
+    }
+   ],
+   "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/basic-skills/ged-test-preparation/",
+   "evidence": "The page of 'GED/HiSET Test Preparation' prints 'Program Code: 3P45936'. That is 45936, which has the same title, holds its own record and prints all 8 courses the state lists for this one. The Basic Skills page lists no second program of that name. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52843573898, 52844530196",
+   "printed_under": [
+    {
+     "cn": "45936",
+     "title": "GED/HiSET Test Preparation",
+     "award": "Noncredit program",
+     "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/basic-skills/ged-test-preparation/"
+    }
+   ],
+   "counted_by": {
+    "file": "kb/program_requirements_college/north_orange_continuing_education/named_gaps_s727.json",
+    "reason": "successor_printed"
+   }
+  },
+  {
+   "college": "North Orange Continuing Education",
+   "slug": "north_orange_continuing_education",
+   "cn": "46253",
+   "title": "ESL for Personal Care Aides",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/",
+     "status": 200,
+     "sha256": "ea7ad14bcf1d6697"
+    },
+    {
+     "url": "https://catalog.nocccd.edu/sitemap.xml",
+     "status": 200,
+     "sha256": "a5b5947d3826281b"
+    }
+   ],
+   "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/",
+   "evidence": "The English as a Second Language page lists 'ESL for Office Assistants' and no ESL for Personal Care Aides, and prints one course for it, 'ESLA 1304 ESL for I-BEST: English for Personal Care Aides'. The site map gives the program an address, which answers that the page is not found. The nearest program is 46252, which holds its own record and prints 1 of the 2 courses the state lists for this one. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52843573898, 52844530196",
+   "nearest": {
+    "cn": "46252",
+    "title": "ESL for Office Assistants",
+    "award": "Noncredit program",
+    "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/esl-for-office-assistants/",
+    "shared_courses": 1,
+    "listed_courses": 2
+   },
+   "counted_by": {
+    "file": "kb/program_requirements_college/north_orange_continuing_education/named_gaps_s727.json",
+    "reason": "noncredit_not_in_catalog"
+   }
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "22195",
+   "title": "Journalism",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    3,
+    87
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "The catalog's list of programs prints Journalism once, as a page number and no award (PDF p.3). That page prints 'Certificate of Accomplishment in Journalism' (PDF p.87), a local certificate of 15 units, and no certificate of achievement. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 9,
+    "active": 7
+   },
+   "read_on": "2026-12-28",
+   "reader": "no-course worker (S881)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Palomar College",
+   "slug": "palomar",
+   "cn": "10888",
+   "title": "Archaeological Surveyor and Lab Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "status": 200,
+     "sha256": "c1de292636888259"
+    }
+   ],
+   "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+   "evidence": "The catalog's list of 217 credit programs has no 'Archaeological Surveyor and Lab Assistant'. It prints 'Archaeological Field Technician - Certificate of Achievement', which is 10887, holds its own record and prints 5 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 8,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52642965300",
+   "nearest": {
+    "cn": "10887",
+    "title": "Archaeological Field Technician",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ArchaeologicalFieldTechnician-CA",
+    "shared_courses": 5,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "22352",
+   "title": "Honeywell Tool and Die Apprenticeship",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs has no 'Honeywell Tool and Die Apprenticeship'. The nearest, 'Solar Turbines, Incorporated Apprenticeship - Certificate of Achievement: City', is 22358, holds its own record and prints 4 of the 6 courses the state lists for this one. The state's file marks this one for teach-out only. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52847113860",
+   "nearest": {
+    "cn": "22358",
+    "title": "Solar Turbines, Incorporated Apprenticeship",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15741",
+    "shared_courses": 4,
+    "listed_courses": 6
+   },
+   "counted_by": {
+    "file": "kb/program_requirements_college/san_diego_city/named_gaps_s742.json",
+    "reason": "credit_not_in_catalog"
+   }
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "38732",
+   "title": "Certified Public Accountant (CPA) Preparatory Program",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "evidence": "The catalog's list of 229 programs prints 'Certified Public Accountant Preparatory Program - Certificate of Performance: City', a local certificate, and no certificate of achievement of that name. The nearest one, 'Accounting - Certificate of Achievement: City', is 43806, holds its own record and prints 4 of the 5 courses the state lists for this one. The state's file marks this one for teach-out only. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52847113860",
+   "nearest": {
+    "cn": "43806",
+    "title": "Accounting",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/17224",
+    "shared_courses": 4,
+    "listed_courses": 5
+   },
+   "counted_by": {
+    "file": "kb/program_requirements_college/san_diego_city/named_gaps_s742.json",
+    "reason": "catalog_award_differs"
+   }
+  },
+  {
+   "college": "Shasta College",
+   "slug": "shasta",
+   "cn": "39382",
+   "title": "Web Master",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=25",
+   "evidence": "The catalog's lists of programs by department and by area of interest print no 'Web Master' and no name with the word web (PDF pp.25 to 34). The nearest certificate or degree, 'Office and Computer Technologies AS.1498' (PDF p.26), is 18144, holds its own record and prints 8 of the 13 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52847113860",
+   "nearest": {
+    "cn": "18144",
+    "title": "General Studies - Office and Computer Technologies",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=68",
+    "shared_courses": 8,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "06541",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    340
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=340",
+   "evidence": "The Modern Languages Department's page prints one degree in Spanish, 'Spanish (AA-T)' (PDF p.340), which is 33291, holds its own record and prints 5 of the 12 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 12,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52672750487",
+   "printed_under": [
+    {
+     "cn": "33291",
+     "title": "Spanish",
+     "award": "A.A- T Degree",
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%205.16.26.pdf#page=350"
+    }
+   ]
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "20992",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    283,
+    284
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=283",
+   "evidence": "The Fire Technology pages print two certificates of achievement: Fire Technology, whose 'Required Major Total Units' are 18 (PDF p.283), and Firefighter 1 & 2, whose total is 40 (PDF p.284). This one is of 30 units or more. The first is 43948, holds its own record and prints 6 of the 9 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "no-course worker (S881)",
+   "run": "52672750487",
+   "printed_under": [
+    {
+     "cn": "43948",
+     "title": "Fire Technology",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%205.16.26.pdf#page=282"
+    }
+   ]
+  },
+  {
+   "college": "Taft College",
+   "slug": "taft",
+   "cn": "46186",
+   "title": "Speech Language Pathology Aide",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+     "status": 200,
+     "sha256": "d8f45a92ae310906"
+    },
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies",
+     "status": 200,
+     "sha256": "38a627e0d1b194e3"
+    }
+   ],
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+   "evidence": "The catalog's list of 52 degrees and certificates has no 'Speech Language Pathology Aide', and neither has the page of 'Early Care, Education, and Family Studies: Associate of Science', which links that department's certificates. The nearest, 'Master Teacher: Certificate of Achievement', is 30281, holds its own record and prints 4 of the 8 courses the state lists for this one. The catalog's menu names a '2026-2027 Catalog Addendum' and gives no address for it, so the addendum was not read and a later read has to verify this.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-30",
+   "reader": "no-course worker (S881)",
+   "run": "52501038755, 52844530196",
+   "nearest": {
+    "cn": "30281",
+    "title": "Master Teacher in Early Care Education & Family Studies",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/master-teacher-certificate-of-achievement",
+    "shared_courses": 4,
+    "listed_courses": 8
+   }
+  }
+ ]
+}
