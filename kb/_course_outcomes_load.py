@@ -72,7 +72,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, other_course_marks,  # noqa: E402
+from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, TOPIC, other_course_marks,  # noqa: E402
                                        settle_lists, slos_from_list_marks)
 from _outcome_read_order import _when, read_ranks  # noqa: E402
 from course_key import family_members, family_names, fold, raw_key  # noqa: E402
@@ -878,11 +878,12 @@ def labels_off_lines() -> list[str]:
 
 
 def held_only(block: dict, kind: str) -> str | None:
-    """What a list the two rules emptied held, in words; None when neither took a line from it. Madera's lists held a
+    """What a list the rules emptied held, in words; None when none took a line from it. Madera's lists held a
     form of 125 lines, so a long list shows its first lines and the count of the rest."""
     words = (block.get("page_words") or {}).get(kind) or {}
     held = (("its heading", (block.get("heading_rule") or {}).get(kind) or []),
-            ("the page's own words", [x for lines in words.values() for x in lines]))
+            ("a topic of the course content", words.get(TOPIC) or []),
+            ("the page's own words", [x for why, lines in words.items() if why != TOPIC for x in lines]))
 
     def shown(lines, most=4, wide=80):
         first = ", ".join(x if len(x) <= wide else x[:wide].rstrip() + " ..." for x in lines[:most])
