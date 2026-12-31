@@ -65,6 +65,15 @@ with tempfile.TemporaryDirectory() as root:
           "tests/f_payload_fresh_test.py" in r["py"] and "tests/g_apply_test.py" not in r["py"] and r["data_only"], r)
     for f in ("kb/_build_payload_x.py", "kb/_apply_other_x.py", "tests/f_payload_fresh_test.py", "tests/g_apply_test.py"):
         os.remove(os.path.join(root, f))
+    # S881 (2026-12-31): #5958 added a row to the hunt seeds; its fast set skipped the page test of the built list.
+    seeds, built = "kb/reference/area_hunt_seeds.json", "kb/status/collect_hunts.json"
+    open(os.path.join(root, "tests", "h_hunts_page.test.js"), "w").write('read("%s")' % built)
+    open(os.path.join(root, "tests", "i_hunt_seeds_test.py"), "w").write('open("%s")' % seeds)
+    r = sel([seeds])
+    check("a change to the hunt seeds selects the tests that read the list built from them",
+          S.BUILT_FROM.get(seeds) == built and "tests/h_hunts_page.test.js" in r["js"], r)
+    for f in ("h_hunts_page.test.js", "i_hunt_seeds_test.py"):
+        os.remove(os.path.join(root, "tests", f))
     r = sel(["tests/e_unrelated.test.js"])
     check("a changed test file is itself selected", r["js"] == ["tests/e_unrelated.test.js"], r)
     # S836n (2026-12-18): #5049 added a test file no pull-request step named; its fast set passed and main went red.

@@ -52,6 +52,9 @@ SHARED_FOLDERS = {"kb/status", "kb/reference", "kb/receipts", "kb/migrations", "
 # in kb/coci_articulations.json, the fast set skipped tests/ccr_cpl_payload_test.py, which imports _build_ccr_cpl and
 # checks prototype/ccr_cpl.json is a fresh build of it, and main went red). One hop, builders only (kb/_build_*.py).
 BUILDER_PREFIX = "_build_"
+# A list that another script builds from a changed file: the tests that read the list run too. #5958 added a row to the
+# seeds; its fast set skipped tests/commons_hunts.test.js, which reads the built list, and main went red (S881, 2026-12-31).
+BUILT_FROM = {"kb/reference/area_hunt_seeds.json": "kb/status/collect_hunts.json"}
 
 
 def is_data(path: str) -> bool:
@@ -136,7 +139,7 @@ def select(paths: list[str], root: str = ".") -> dict:
         if p in T:
             chosen.add(p)
             continue
-        ns = needles(p) + builders_reading(p, root)
+        ns = needles(p) + builders_reading(p, root) + ([BUILT_FROM[p]] if p in BUILT_FROM else [])
         for name, text in T.items():
             if any(n in text for n in ns):
                 chosen.add(name)
