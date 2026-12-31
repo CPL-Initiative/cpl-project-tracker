@@ -1,0 +1,174 @@
+{
+ "college": "Santiago Canyon College",
+ "control_number": "24467",
+ "shape": "noncredit",
+ "title": "Secondary Education/GED Preparation",
+ "award": "Noncredit program",
+ "source_url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=263",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-31; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 2,
+   "share": 0.0,
+   "missing": [
+    "ABE900",
+    "HSGED3100"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "ABE9",
+    "HSGED31"
+   ],
+   "flagged": [
+    "ABE9",
+    "HSGED31"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    648.0,
+    648.0
+   ],
+   "stated": [
+    648.0,
+    648.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Secondary Education/GED Preparation, CC",
+   "measure": "hours",
+   "total_units": {
+    "min": 648,
+    "max": 648
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "The following number of Hours",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ABE009",
+      "units": 288,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HSGED031",
+      "units": 360,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ABE00900",
+    "why": "the catalog prints this course under its code without the last two zeros"
+   },
+   {
+    "code": "HSGED03100",
+    "why": "the catalog prints this course under its code without the last two zeros"
+   }
+  ],
+  "notes": [
+   "The section is printed under 'Certificate of Completion' and counts hours, not units: 648 in all. It prints no learning outcomes and no career.",
+   "The state's list writes the two courses as ABE00900 and HSGED03100; the catalog prints ABE009 and HSGED031, so neither is matched by its code."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261231",
+ "hand_filed": {
+  "batch": "hand_filed_20261231_missing_24",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=263",
+  "retrieved": "2026-12-31 02:41 to 02:49 UTC",
+  "match_confidence": 95,
+  "match_why": "the section's own heading is the state's title, and the section prints the state's control number, 24467; its two courses are the state's two under shorter codes, ABE009 for ABE00900 and HSGED031 for HSGED03100",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "places_none_of_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-24-s881",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52884639652, 52888051231",
+   "by": "the missing-records worker (S881)",
+   "filed_by": "the missing-records worker (S881)"
+  },
+  "staged_sha256": "605af0568dc6d21895436882a478041a76ff019a0bd6c468858e4e3be078f256",
+  "parser_notes": [
+   "the program's own section, PDF p.263: one list, 2 course rows"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}

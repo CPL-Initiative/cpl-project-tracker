@@ -69,7 +69,10 @@
 
     /* Program requirements: the capture and extraction, the model each record names, the run's receipt. */
     if (pr) {
-      var models = Object.keys(pr.models || {});
+      /* A record that a rule read says so in its model field ("none (deterministic parse of ...)"), each batch in its own
+         words. The card gives them one name, once. */
+      var models = Object.keys(pr.models || {}).map(function (m) { return /^none\b/i.test(m) ? "rule (no model)" : m; })
+        .filter(function (m, i, all) { return all.indexOf(m) === i; });
       var wf = ((top.program_reader || {}).workflows || []).join(", or ");
       L.push({ key: "programs", label: "Program requirements", state: "Held",
         lines: [["Run by", (H.platformWord(pr.platform) || "Its") + " catalog reader, " + H.fmt(pr.records) + " records",

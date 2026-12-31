@@ -10,17 +10,31 @@
  "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_woodland_community_20261227'",
  "printed_sets": [],
  "counts": {
-  "records": 65,
+  "records": 69,
   "programs_filled": 0,
   "outcomes_added": 0,
   "by_rule": {},
-  "kept_as_they_are": 63,
+  "kept_as_they_are": 67,
   "left_with_none": 2,
   "left_with_none_by_reason": {
    "its entry in the catalog prints no outcomes": 2
   }
  },
  "skipped": [
+  {
+   "control_number": "10993",
+   "title": "Arts and Humanities",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10997",
+   "title": "Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
   {
    "control_number": "18865",
    "title": "Environmental Horticulture",
@@ -101,6 +115,13 @@
   {
    "control_number": "19230",
    "title": "Criminal Justice Studies",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19237",
+   "title": "Natural Sciences",
    "award": "A.S. Degree",
    "holds": 3,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
@@ -334,6 +355,13 @@
    "title": "Law, Public Policy, and Society",
    "award": "A.A- T Degree",
    "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37114",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 8,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {

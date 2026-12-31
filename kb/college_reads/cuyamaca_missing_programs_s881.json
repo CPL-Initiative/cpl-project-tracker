@@ -1,0 +1,84 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Cuyamaca College's 3 active programs with no catalog record (live list 2026-12-30 03:32 UTC): two CADD Technology degrees whose pages also print a certificate (05058, 15471) and the Cal-GETC certificate (45002). The 2026-2027 catalog is a CourseLeaf site the district shares with Grossmont College; only its Cuyamaca pages are read. This read prints the list of programs, the department, both CADD pages, the Cal-GETC certificate's page, the page of degree and transfer requirements, and the addendum. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Cuyamaca College",
+ "outside_hosts": {
+  "gcccd.edu": "Cuyamaca College's own 2026-2027 catalog (catalog.gcccd.edu/cuyamaca), served on its district's catalog host"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+   "why": "the list of associate degrees and certificates",
+   "capture_view": true,
+   "links": "/cuyamaca/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/",
+   "why": "05058 and 15471: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/cadd-technology/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-building-design-industry-as-coa/",
+   "why": "05058 CADD Technology: Building Design Industry A.S.",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-manufacturing-industry-as-coa/",
+   "why": "15471 CADD Technology: Manufacturing Industry A.S.",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/pre-academic-career-pathways/cal-getc/",
+   "why": "45002 Cal-GETC, certificate",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/degree-requirements-transfer-information/",
+   "why": "45002 Cal-GETC, and the requirements of an associate degree (05058, 15471)",
+   "capture_view": true,
+   "links": "/degree-requirements-transfer-information/.",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/addendum/",
+   "why": "the catalog's addendum: programs added, changed or removed after the catalog",
+   "capture_view": true,
+   "links": "addend|\\.pdf",
+   "links_cap": 60
+  }
+ ]
+}

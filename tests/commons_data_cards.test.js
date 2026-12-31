@@ -33,6 +33,22 @@ const COL = pickC("Columbia College"), MJC = pickC("Modesto Junior College"), MT
 const NOTHING = { id: 99901, name: "Nowhere College", district: "Nowhere CCD", kind: "college", harvested: false, slug: null, programs: null, passing: null,
   gap: null, causes: null, read_at: null, read_kind: null, cost_usd: null, passed_at_read: null, slo_queue: null, scout: null, spot_check: null, confidence: null,
   collection: { program_reader: null, slo_read: null, plo_programs: 0, ppm_member: null, maps: { held: 0, on_records: 0, files: [] }, integration: { state: "none_known" } } };
+// Columbia's program records counted from their own files, so a record that a later round files moves the test with the card.
+const COL_RECORDS = "kb/program_requirements_college/columbia/records/";
+const FILED = fs.readdirSync(COL_RECORDS).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(COL_RECORDS + f, "utf8")));
+const WITH_PLOS = FILED.filter((r) => (((r.record || {}).program || {}).outcomes || []).some((o) => String(o || "").trim()));
+// Who read them, in the card's words: each model a record names, and one name for all the records that a rule read with no model.
+const READ_BY = Array.from(new Set(FILED.map((r) => (/^none\b/.test(r.model || "") ? "rule (no model)" : r.model)).filter(Boolean))).sort();
+// The status file is main's to build. Where it is behind these files, a failure says so and names the command.
+const BEHIND = COL.collection.program_reader.records === FILED.length ? "" : "kb/status/commons_data.json is behind this tree; run python3 kb/_build_commons_data_status.py, and leave it out of the commit. ";
+// Columbia's programs active in COCI, from the database count: another figure than the records on file.
+const COL_ACTIVE = REAL.live.colleges[String(COL.id)].programs.active;
+// A college whose records a model and two batches of rules read, and one that rules alone read (the names are made up).
+const RULES = JSON.parse(JSON.stringify(COL)), RULEONLY = JSON.parse(JSON.stringify(COL));
+Object.assign(RULES, { id: 99904, name: "Rules College", slug: "rules" });
+RULES.collection.program_reader.models = { "model-a": 5, "none (deterministic parse of the catalog)": 3, "none (the catalog names no course)": 1 };
+Object.assign(RULEONLY, { id: 99905, name: "Ruleonly College", slug: "ruleonly" });
+RULEONLY.collection.program_reader.models = { "none (deterministic parse of the catalog)": 3, "none (the catalog names no course)": 1 };
 // A college with filed records and no PLOs among them: the reader looked and found none (Columbia's row, PLOs taken out).
 const NOPLO = JSON.parse(JSON.stringify(COL));
 Object.assign(NOPLO, { id: 99902, name: "Noplo College", slug: "noplo" });
@@ -49,7 +65,7 @@ function dataWith(colleges) {
   d.live.colleges = Object.fromEntries(Object.entries(REAL.live.colleges).filter(([k]) => keep.has(k)));
   return d;
 }
-const DATA = dataWith([COL, MJC, MTSAC, NOTHING, NOPLO, ASK]);
+const DATA = dataWith([COL, MJC, MTSAC, NOTHING, NOPLO, ASK, RULES, RULEONLY]);
 
 function load(hash, data, opts) {
   opts = opts || {};
@@ -98,18 +114,20 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
 
   // Collection method: held
   const pr = lane(x, "programs");
-  check("how, held ⭐: program requirements name the reader, the model the records name, the workflow and run, the last run and the receipt's cost",
-    /^eLumen catalog reader, 82 records\. Extraction by claude-\S+$/.test(val(pr, "Run by")) && /GitHub Actions run 42471133430/.test(val(pr, "Workflow"))
-    && /Nov 8, 2026/.test(val(pr, "Last run")) && val(pr, "Cost") === "$5.46", txt(pr));
+  const readBy = (node) => (val(node, "Run by") || "").split(" Extraction by ");
+  check("how, held ⭐: program requirements name the reader, the records on file, the model they name and a rule where one read them, the workflow and run, the last run and the receipt's cost",
+    readBy(pr)[0] === "eLumen catalog reader, " + FILED.length + " records." && JSON.stringify((readBy(pr)[1] || "").split(" and ").sort()) === JSON.stringify(READ_BY)
+    && /GitHub Actions run 42471133430/.test(val(pr, "Workflow"))
+    && /Nov 8, 2026/.test(val(pr, "Last run")) && val(pr, "Cost") === "$5.46", BEHIND + txt(pr));
   const sl = lane(x, "slos");
   check("how, held ⭐: course SLOs name the course outcomes reader, eLumen's catalog course pages, its run, and no model cost",
     /^Course outcomes reader, reading eLumen: the course pages of its public catalog$/.test(val(sl, "Run by"))
     && /Course outcomes read; GitHub Actions run 41979319035/.test(val(sl, "Workflow")) && /Nov 4, 2026|Nov 5, 2026/.test(val(sl, "Last run"))
     && val(sl, "Cost") === "No model cost" && !!sl.querySelector('button[data-pane="slos"]'), txt(sl));
   const pl = lane(x, "plos");
-  check("how, held: PLOs read with each record by the same run, the cost part of that read, the figure opens the PLOs",
+  check("how, held: PLOs read with each record by the same run, the cost part of that read, the figure counts the records with PLOs and opens them",
     txt(pl.querySelector(".cdd-state")) === "Held" && /the same run/.test(val(pl, "Run by")) && val(pl, "Cost") === "Part of the program requirements read"
-    && txt(pl.querySelector('button[data-pane="plos"]')) === "82 programs with PLOs", txt(pl));
+    && txt(pl.querySelector('button[data-pane="plos"]')) === WITH_PLOS.length + " programs with PLOs", BEHIND + txt(pl));
   const cat = lane(x, "catalog");
   check("how: the catalog source names the registry link the capture read, and its cost reads Not recorded",
     /^Program requirements capture, from the registry's catalog link$/.test(val(cat, "Run by")) && val(cat, "Cost") === "Not recorded");
@@ -119,7 +137,8 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
   check("maps, none found ⭐: Columbia reads None found when looked for, apart from not looked for yet",
     txt(mp.querySelector(".cdd-state")) === "None found when looked for" && /^None found when looked for/.test(val(mp, "Program source registry"))
     && val(mp, "Publishes maps") === "None found when looked for" && val(mp, "Where") === "None found" && val(mp, "Maps we hold") === "None", txt(mp));
-  check("maps: against programs active in COCI, Columbia's 82 from the database count", /^None of 82 programs active in COCI \(database count/.test(val(mp, "Against programs active in COCI")));
+  check("maps: against programs active in COCI, Columbia's from the database count",
+    (val(mp, "Against programs active in COCI") || "").startsWith("None of " + COL_ACTIVE + " programs active in COCI (database count"), val(mp, "Against programs active in COCI"));
   check("maps: the Pathway source line left the Catalog source card for this one", !/Pathway source/.test(txt(x.d.querySelector('#cdd-panel [data-ds="cat"]'))));
 
   // Data sources
@@ -131,7 +150,7 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
   check("sources, held: the catalog platform is eLumen, read directly by the capture", /^eLumen\. Read directly: its public catalog pages\.$/.test(val(ds, "Catalog platform")));
   check("sources, none found: the program maps read None found when looked for", /^None found when looked for\. Nothing to read\.$/.test(val(ds, "Program maps")), val(ds, "Program maps"));
   check("sources: COCI is read through an export, with the programs active in COCI the database count holds from it",
-    /^COCI\. Read through an export: 82 programs active in COCI \(database count, .*\)\.$/.test(val(ds, "COCI (the Chancellor's Office Curriculum Inventory)")));
+    new RegExp("^COCI\\. Read through an export: " + COL_ACTIVE + " programs active in COCI \\(database count, .*\\)\\.$").test(val(ds, "COCI (the Chancellor's Office Curriculum Inventory)")));
   const ig = ds.querySelector('[data-lane="integration"]');
   check("integration ⭐: SIS and curriculum system integration reads None known", txt(ig.querySelector(".cdd-state")) === "None known" && !/connected/i.test(txt(ig)));
   check("no person's name or email on any card", !/\bSam\b|Pedro|Malone|Craig|Jory|@/.test(["how", "maps", "sources"].map((k) => txt(card(x, k))).join(" ")));
@@ -169,6 +188,11 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
   const p = await panel("noplo-college");
   check("how, none found ⭐: records filed with no PLOs read None found when looked for, with the reason", txt(lane(p, "plos").querySelector(".cdd-state")) === "None found when looked for"
     && /None of this college's program records has PLOs\./.test(txt(lane(p, "plos"))));
+
+  // ── who read the records: a rule has one name, however many batches it read ──
+  const both = readBy(lane(await panel("rules-college"), "programs"))[1], alone = readBy(lane(await panel("ruleonly-college"), "programs"))[1];
+  check("how ⭐: two batches that a rule read show once, as rule (no model), beside the model", both === "model-a and rule (no model)", both);
+  check("how: a college that rules alone read names no model", alone === "rule (no model)", alone);
 
   // ── the integration line's other state ──
   const a = await panel("askme-college");

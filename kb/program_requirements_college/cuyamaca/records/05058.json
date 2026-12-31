@@ -1,0 +1,268 @@
+{
+ "college": "Cuyamaca College",
+ "control_number": "05058",
+ "shape": "degree",
+ "title": "CADD Technology: Building Design Industry",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-building-design-industry-as-coa/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-31; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 10,
+   "listed": 10,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "CADD200",
+    "CADD201"
+   ],
+   "flagged": [
+    "CADD200",
+    "CADD201"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "CADD Technology: Building Design Industry Associate in Science and Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "General Education Requirements",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Create 3D modeling objects of various orientations including sections and elevations of objects, and identify the relationships of objects or object features to demonstrate visualization proficiency.",
+    "Identify or describe the typical characteristics and uses of common construction or manufacturing materials, products and systems, document them in drawings, and make appropriate selections based on design project requirements.",
+    "Use the latest version of 2D/3D CADD and Solid Modeling software programs (AutoCAD and SolidWorks) to create industry standard architectural or engineering drawings.",
+    "Model the habits and attitudes for success in professional employment as a CADD technician including the preparation and presentation of a professional portfolio.",
+    "Demonstrate computation, communication, critical thinking, and problem-solving skills to perform effectively as a CADD technician in the field of architecture and/or the civil, electronic, mechanical, structural, and surveying engineering fields."
+   ],
+   "careers": [
+    "CAD Technician in the field of Architecture and Civil, Electronic, Mechanical, Structural, and Surveying Engineering"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Core Curriculum",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "CADD-115",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CADD-119",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Area of Emphasis: Building Design Industry",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CADD-127",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "SURV-127",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "CADD-131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CADD-133",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CADD-200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "OH-200",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Area of Emphasis: Building Design Industry: Select two of the following",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "CADD-128",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CADD-132",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CADD-201",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "OH-201",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page is for the A.S. degree and the Certificate of Achievement of the same emphasis. They share the lists, the outcomes and the career; the degree adds 'Plus General Education Requirements', for which the page prints no units.",
+   "The emphasis prints 'Core Courses 6', the units of the core curriculum, counted inside its total of 24 units.",
+   "A code printed with a slash, such as 'CADD-127/SURV-127', is one course under two codes; the second is listed as its alternative.",
+   "The page prints units for the choices as a whole and none beside each course of a choice."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261231",
+ "hand_filed": {
+  "batch": "hand_filed_20261231_missing_24",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-building-design-industry-as-coa/",
+  "retrieved": "2026-12-31 02:14 to 02:33 UTC",
+  "match_confidence": 95,
+  "match_why": "the page's own heading names the state's title and award, 'CADD Technology: Building Design Industry Associate in Science and Certificate of Achievement'; it prints every course the live table holds from the state's list",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-24-s881",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52884639652, 52888051231",
+   "by": "the missing-records worker (S881)",
+   "filed_by": "the missing-records worker (S881)"
+  },
+  "staged_sha256": "aa38bd1739250911980b2a1221d1597dd4c446d4e751c33f1be5f1a2fff714f8",
+  "parser_notes": [
+   "the program's own page: 3 lists, 12 course codes, 5 outcomes"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (13 listed)"
+ }
+}
