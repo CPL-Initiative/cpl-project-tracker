@@ -1,0 +1,360 @@
+{
+ "_what": "Six course outlines go back to the college that published them: 12 rows of public.course_outcomes take their own college and course code (S881)",
+ "migration": "kb/migrations/2026-12-31_s881_outlines_home.sql",
+ "rollback": "kb/migrations/2026-12-31_s881_outlines_home_rollback.sql",
+ "table": "public.course_outcomes",
+ "decided_at": "2026-12-31",
+ "read_at": "2026-12-31T18:42:41.476219+00:00",
+ "table_rows_when_read": 166743,
+ "why": "each outline printed a control number that the state files under another college's course, and neither its title nor its code agrees with that course",
+ "undo": "file=kb/migrations/2026-12-31_s881_outlines_home_rollback.sql in kb/migrations/.apply restores every before-value below",
+ "score": "70 for all twelve: the title and the code agree with the state's record at the college that published the outline, and no number confirms them (CONF_NO_CONTROL in kb/_laccd_elumen_read.py). The 95 on ten rows was for a number that names another course; the 30 on Los Angeles City's JOURNAL 219-3 was for a code Napa Valley does not have.",
+ "outlines": [
+  {
+   "course": "East Los Angeles College, PUBSERV 155",
+   "stood_under": "Cerritos College, AUTO 205",
+   "state_title_there": "General Motors Braking Systems",
+   "number_printed": "CCC000616970",
+   "number_on_the_state_list": "CCC000616870",
+   "done": "moved: the college and the course are on the state's list with the same code and title, and the course held no row of its own"
+  },
+  {
+   "course": "Los Angeles City College, HISTORY 073",
+   "stood_under": "Los Angeles Harbor College, HISTORY 081",
+   "state_title_there": "A History of Working People in the United States I",
+   "number_printed": "CCC000559675",
+   "number_on_the_state_list": "CCC000531598",
+   "done": "moved: the college and the course are on the state's list with the same code and title, and the course held no row of its own"
+  },
+  {
+   "course": "Los Angeles City College, JOURNAL 219-3",
+   "stood_under": "Napa Valley College, JOURNAL 219-3",
+   "state_title_there": "no such course at the college; the number names its closed MATH 93, Foundational Mathematics for Statistics",
+   "number_printed": "CCC000602587",
+   "number_on_the_state_list": "CCC000602857",
+   "done": "moved: the college and the course are on the state's list with the same code and title, and the course held no row of its own"
+  },
+  {
+   "course": "Glendale Community College, FTVM 49",
+   "stood_under": "Diablo Valley College, HORT 112",
+   "state_title_there": "Plant Propagation and Production: Summer and Fall",
+   "number_printed": "CCC000639597",
+   "number_on_the_state_list": "CCC000639594",
+   "done": "moved: the college and the course are on the state's list with the same code and title, and the course held no row of its own"
+  },
+  {
+   "course": "Glendale Community College, JOURN 106",
+   "stood_under": "East Los Angeles College, KIN ATH 513",
+   "state_title_there": "Intercollegiate Athletics - Swimming and Diving",
+   "number_printed": "CCC000619570",
+   "number_on_the_state_list": "CCC000619510",
+   "done": "moved: the college and the course are on the state's list with the same code and title, and the course held no row of its own"
+  },
+  {
+   "course": "Glendale Community College, BIOL 123H",
+   "stood_under": "Pasadena City College, PHOT 101",
+   "state_title_there": "Film Photography II",
+   "number_printed": "CCC000606862",
+   "number_on_the_state_list": "CCC000606892",
+   "done": "moved: the college and the course are on the state's list with the same code and title, and the course held no row of its own"
+  }
+ ],
+ "right_and_untouched": [
+  "East Los Angeles College, CHICANO 8",
+  "East Los Angeles College, COMM 122",
+  "Los Angeles Valley College, CH DEV 034",
+  "Yuba College, ECOL 10"
+ ],
+ "own_outcomes_show_again": {
+  "by": "the receipts of the loads that filed them",
+  "East Los Angeles College, KIN ATH 513": {
+   "objective": 63045,
+   "slo": 63046
+  },
+  "Diablo Valley College, HORT 112": {
+   "slo": 28503
+  }
+ },
+ "left_without_that_kind": [
+  "Cerritos College, AUTO 205 (objectives)",
+  "Diablo Valley College, HORT 112 (objectives)",
+  "Pasadena City College, PHOT 101 (SLOs and objectives)"
+ ],
+ "applied": null,
+ "moved": [
+  {
+   "id": 56462,
+   "kind": "objective",
+   "md5": "c4f9d36201c05204d293de2523022aa9",
+   "course_title": "Custodial Report Writing III",
+   "before": {
+    "college": "Cerritos College",
+    "course_code": "AUTO 205",
+    "confidence": 95,
+    "flags": [
+     "tenant_college_differs"
+    ]
+   },
+   "after": {
+    "college": "East Los Angeles College",
+    "course_code": "PUBSERV 155",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere",
+     "outside_active_programs"
+    ]
+   }
+  },
+  {
+   "id": 56463,
+   "kind": "slo",
+   "md5": "46829ec091634ff7d1cfc0a6b0be8d20",
+   "course_title": "Custodial Report Writing III",
+   "before": {
+    "college": "Cerritos College",
+    "course_code": "AUTO 205",
+    "confidence": 95,
+    "flags": [
+     "tenant_college_differs"
+    ]
+   },
+   "after": {
+    "college": "East Los Angeles College",
+    "course_code": "PUBSERV 155",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere",
+     "outside_active_programs"
+    ]
+   }
+  },
+  {
+   "id": 59288,
+   "kind": "objective",
+   "md5": "8fdb0a8d7a8fa23963263e6853c044eb",
+   "course_title": "Race & Racism In United States History",
+   "before": {
+    "college": "Los Angeles Harbor College",
+    "course_code": "HISTORY 081",
+    "confidence": 95,
+    "flags": [
+     "tenant_college_differs"
+    ]
+   },
+   "after": {
+    "college": "Los Angeles City College",
+    "course_code": "HISTORY 073",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere"
+    ]
+   }
+  },
+  {
+   "id": 59289,
+   "kind": "slo",
+   "md5": "d9d932efe52d64a5ab350727adebd4f8",
+   "course_title": "Race & Racism In United States History",
+   "before": {
+    "college": "Los Angeles Harbor College",
+    "course_code": "HISTORY 081",
+    "confidence": 95,
+    "flags": [
+     "tenant_college_differs"
+    ]
+   },
+   "after": {
+    "college": "Los Angeles City College",
+    "course_code": "HISTORY 073",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere"
+    ]
+   }
+  },
+  {
+   "id": 69057,
+   "kind": "objective",
+   "md5": "97e13a5ee05118cd26466c67c677b051",
+   "course_title": "Techniques For Staff Editors III",
+   "before": {
+    "college": "Napa Valley College",
+    "course_code": "JOURNAL 219-3",
+    "confidence": 30,
+    "flags": [
+     "tenant_college_differs",
+     "no_code_match"
+    ]
+   },
+   "after": {
+    "college": "Los Angeles City College",
+    "course_code": "JOURNAL 219-3",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere",
+     "outside_active_programs"
+    ]
+   }
+  },
+  {
+   "id": 69058,
+   "kind": "slo",
+   "md5": "6ca5169595aed18ca5964b6acaba3a95",
+   "course_title": "Techniques For Staff Editors III",
+   "before": {
+    "college": "Napa Valley College",
+    "course_code": "JOURNAL 219-3",
+    "confidence": 30,
+    "flags": [
+     "tenant_college_differs",
+     "no_code_match"
+    ]
+   },
+   "after": {
+    "college": "Los Angeles City College",
+    "course_code": "JOURNAL 219-3",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere",
+     "outside_active_programs"
+    ]
+   }
+  },
+  {
+   "id": 156539,
+   "kind": "objective",
+   "md5": "0b94948106d44f8aeacbd8483e05ceef",
+   "course_title": "Film, Television and Media Arts Independent Study",
+   "before": {
+    "college": "Diablo Valley College",
+    "course_code": "HORT 112",
+    "confidence": 95,
+    "flags": [
+     "tenant_college_differs"
+    ]
+   },
+   "after": {
+    "college": "Glendale Community College",
+    "course_code": "FTVM 49",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere",
+     "outside_active_programs"
+    ]
+   }
+  },
+  {
+   "id": 156540,
+   "kind": "slo",
+   "md5": "da72389689dc0ab2e4b4088d946394d7",
+   "course_title": "Film, Television and Media Arts Independent Study",
+   "before": {
+    "college": "Diablo Valley College",
+    "course_code": "HORT 112",
+    "confidence": 95,
+    "flags": [
+     "tenant_college_differs"
+    ]
+   },
+   "after": {
+    "college": "Glendale Community College",
+    "course_code": "FTVM 49",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere",
+     "outside_active_programs"
+    ]
+   }
+  },
+  {
+   "id": 156669,
+   "kind": "objective",
+   "md5": "4322df802d655d0bf2601c2de8a83d9b",
+   "course_title": "Introduction To Broadcast Journalism",
+   "before": {
+    "college": "East Los Angeles College",
+    "course_code": "KIN ATH 513",
+    "confidence": 95,
+    "flags": [
+     "tenant_college_differs"
+    ]
+   },
+   "after": {
+    "college": "Glendale Community College",
+    "course_code": "JOURN 106",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere",
+     "outside_active_programs"
+    ]
+   }
+  },
+  {
+   "id": 156670,
+   "kind": "slo",
+   "md5": "88493125433d419e946bd9a50da9db2b",
+   "course_title": "Introduction To Broadcast Journalism",
+   "before": {
+    "college": "East Los Angeles College",
+    "course_code": "KIN ATH 513",
+    "confidence": 95,
+    "flags": [
+     "tenant_college_differs"
+    ]
+   },
+   "after": {
+    "college": "Glendale Community College",
+    "course_code": "JOURN 106",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere",
+     "outside_active_programs"
+    ]
+   }
+  },
+  {
+   "id": 157265,
+   "kind": "objective",
+   "md5": "3d3a095ccf0c327c7d3672f17e45d64d",
+   "course_title": "Honors Evolution",
+   "before": {
+    "college": "Pasadena City College",
+    "course_code": "PHOT 101",
+    "confidence": 95,
+    "flags": [
+     "tenant_college_differs"
+    ]
+   },
+   "after": {
+    "college": "Glendale Community College",
+    "course_code": "BIOL 123H",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere"
+    ]
+   }
+  },
+  {
+   "id": 157266,
+   "kind": "slo",
+   "md5": "ff35c6a8c4db6b9997c993d4a934f0f2",
+   "course_title": "Honors Evolution",
+   "before": {
+    "college": "Pasadena City College",
+    "course_code": "PHOT 101",
+    "confidence": 95,
+    "flags": [
+     "tenant_college_differs"
+    ]
+   },
+   "after": {
+    "college": "Glendale Community College",
+    "course_code": "BIOL 123H",
+    "confidence": 70,
+    "flags": [
+     "coci_control_elsewhere"
+    ]
+   }
+  }
+ ]
+}
