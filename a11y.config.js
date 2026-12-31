@@ -5582,7 +5582,7 @@ module.exports = {
   /* S763: the Collect hunt rows, every source COBI cannot read (commons_hunts.js; Sam, 2026-12-02). */
   "commons-data-hunts": {
     file: "index.html",
-    title: "CPL Commons: the data dashboard, sources COBI cannot read",
+    title: "CPL Commons: the data dashboard, sources COBI cannot read yet",
     routes: [{ hash: "collect/hunts", name: "data-hunts" }],
     widths: [320, 390, 768, 1440],
     seed: (page) => seedCommonsDataView(page, "light", "hunts"),
