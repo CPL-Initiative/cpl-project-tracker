@@ -1,0 +1,43 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Chabot College. Five active programs hold a catalog record with a course list and no outcomes. Two of their pages are read already (run 52748676871). Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Chabot College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6277",
+   "why": "38439 Infant/Toddler Specialist",
+   "cq_view": true,
+   "cq_catalog": 2114
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6579",
+   "why": "43546 Pipefitting Technology",
+   "cq_view": true,
+   "cq_catalog": 2114
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/7074",
+   "why": "45650 Elementary Teacher Education: Integrated Programs",
+   "cq_view": true,
+   "cq_catalog": 2114
+  }
+ ]
+}

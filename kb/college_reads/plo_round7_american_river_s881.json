@@ -1,0 +1,36 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: American River College. Nine active programs hold a catalog record with a course list and no outcomes. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "American River College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "Carpenter Apprenticeship",
+  "Ironworkers Apprenticeship",
+  "in Mathematics",
+  "Diversity, Equity,? and Inclusion Specialist",
+  "Automotive Component Service Technician",
+  "Licensed Vocational Nurse",
+  "Paramedic",
+  "Electrical Apprenticeship Level IV",
+  "Elevator Apprenticeship Level IV"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  150,
+  840
+ ],
+ "pdf_after": 1,
+ "pdf_page_cap": 120,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
+   "why": "the 2026-27 catalog: the pages that name one of the nine programs, with the page after each",
+   "hand_filed": true
+  }
+ ]
+}

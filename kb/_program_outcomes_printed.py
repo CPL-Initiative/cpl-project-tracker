@@ -1085,9 +1085,9 @@ def place_list(doc: dict, pages: dict, words: set[str], place: dict) -> tuple[li
             stop("its first outcome opens after words in none of its fields: %s" % before[0][:80])
         shown = [line(x) for x in head if x not in items[0]] + ([joined(before, words)] if before else [])
         items = [[(*items[0][0], n)] for n in range(len(texts))]
-    elif head[0] == items[0][0]:        # the heading, its lead-in and the first outcome stand on one line
-        before, cut, texts[0][0] = shown[0].partition(doc["lead_in_ends"])
-        shown = [(before + cut).strip()]
+    elif items[0][0] in head:           # the lead-in, or the heading with it, and the first outcome stand on one line
+        before, cut, texts[0][0] = line(items[0][0]).partition(doc["lead_in_ends"])
+        shown = [line(x) for x in head if x != items[0][0]] + [(before + cut).strip()]
         if not cut:
             stop("its first line has no %r" % doc["lead_in_ends"])
     if doc.get("number_last"):          # the PDF's text sets an item's number at the end of its first line

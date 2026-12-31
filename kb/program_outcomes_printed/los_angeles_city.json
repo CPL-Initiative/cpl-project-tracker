@@ -1,0 +1,55 @@
+{
+ "_readme": "The learning outcomes Los Angeles City College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Los Angeles City College",
+ "slug": "los_angeles_city",
+ "road": "catalog_pdf",
+ "source": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52748676871"
+ ],
+ "places": "kb/program_outcomes_places/los_angeles_city.json",
+ "text_sha256": "81c82277764dc7fe3a4c0595d3aba1acc0236f592c2cef254f6dec046595f8de",
+ "counts": {
+  "programs": 1,
+  "with_outcomes": 1,
+  "with_control_number": 1,
+  "outcomes": 3
+ },
+ "programs": [
+  {
+   "key": "p.237 Vocational English as a Second Language I – Certificate of Competency",
+   "title": "Vocational English as a Second Language I",
+   "award": "Certificate of Competency",
+   "control_number": "24099",
+   "department": null,
+   "address": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=237",
+   "heading": "PROGRAM STUDENT LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM STUDENT LEARNING OUTCOMES",
+    "Upon successful completion of this program, students will be able",
+    "to:",
+    "1. Identify time phrases demonstrating the correct use of verb",
+    "tenses and be able to locate parts of speech including nouns,",
+    "verbs, and adjectives.",
+    "2. Develop content skills related to the world of work; focused",
+    "on speaking, listening, reading, and writing as practiced in the",
+    "workforce.",
+    "3. Obtain understanding of the English language related to the cit-",
+    "izenship test, appropriate civics objectives, and other life skills",
+    "situations."
+   ],
+   "outcomes": [
+    "Identify time phrases demonstrating the correct use of verb tenses and be able to locate parts of speech including nouns, verbs, and adjectives.",
+    "Develop content skills related to the world of work; focused on speaking, listening, reading, and writing as practiced in the workforce.",
+    "Obtain understanding of the English language related to the citizenship test, appropriate civics objectives, and other life skills situations."
+   ],
+   "named": [
+    "Vocational English as a",
+    "Second Language I",
+    "Certificate of Competency",
+    "(State Code: 24099; TOP Code: 493100; Academic Plan: C024099E)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "_readme": "Where College of Alameda prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/college_of_alameda.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "College of Alameda",
+ "slug": "college_of_alameda",
+ "source": "https://coa.curriqunet.com/catalog/",
+ "read_date": "2026-12-29",
+ "read_runs": [
+  "52639257898"
+ ],
+ "lists": [],
+ "without": {
+  "09020": "its catalog page prints no outcomes"
+ },
+ "outside": {
+  "01106": "it was looked at on 2026-12-29 and has its row in rechecks",
+  "01111": "it was looked at on 2026-12-29 and has its row in rechecks",
+  "19841": "it was looked at on 2026-12-29 and has its row in rechecks"
+ }
+}

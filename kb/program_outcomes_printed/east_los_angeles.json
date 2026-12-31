@@ -1,0 +1,20 @@
+{
+ "_readme": "The learning outcomes East Los Angeles College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "East Los Angeles College",
+ "slug": "east_los_angeles",
+ "road": "catalog_pdf",
+ "source": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52685684387"
+ ],
+ "places": "kb/program_outcomes_places/east_los_angeles.json",
+ "text_sha256": "05fb21015980523b78358aff996b0aa2dd840515cc4fc9631a7bac5b17bc71a6",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}

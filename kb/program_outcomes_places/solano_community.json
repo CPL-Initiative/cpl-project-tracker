@@ -1,0 +1,20 @@
+{
+ "_readme": "Where Solano Community College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/solano_community.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Solano Community College",
+ "slug": "solano_community",
+ "source": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%205.16.26.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52672750487"
+ ],
+ "lists": [],
+ "without": {
+  "42041": "the only list the catalog prints under this title is another program's (the A.A. degree's and certificate's, on page 304); its own entry, on page 303, prints none"
+ },
+ "outside": {
+  "06541": "the state lists the program as active for teach-out only, not active",
+  "20992": "the state lists the program as active for teach-out only, not active",
+  "33305": "the state lists the program as active for teach-out only, not active",
+  "44989": "it was looked at on 2026-12-30 and has its row in rechecks"
+ }
+}

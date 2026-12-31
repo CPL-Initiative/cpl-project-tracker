@@ -1,0 +1,64 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Pasadena City College. Six active programs hold a catalog record with a course list and no outcomes. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Pasadena City College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esl-level-1-cert-competency/",
+   "why": "33140 ESLN LEVEL 1",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esl-level-2-cert-competency/",
+   "why": "33141 ESLN LEVEL 2",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esl-level-3-cert-competency/",
+   "why": "33142 ESLN LEVEL 3",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esl-level-4-cert-competency/",
+   "why": "33143 ESLN LEVEL 4",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esl-level-5-cert-competency/",
+   "why": "33144 ESLN LEVEL 5",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/social-behavioral-sciences/social-behavioral-sciences-aa/",
+   "why": "19247 Social and Behavioral Sciences",
+   "capture_view": true
+  }
+ ]
+}

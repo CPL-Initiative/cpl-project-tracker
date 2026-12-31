@@ -1,0 +1,19 @@
+{
+ "_readme": "The learning outcomes Crafton Hills College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Crafton Hills College",
+ "slug": "crafton_hills",
+ "road": "catalog_page",
+ "source": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52685684387"
+ ],
+ "places": "kb/program_outcomes_places/crafton_hills.json",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}

@@ -1,0 +1,70 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Las Positas College. Six active programs hold a catalog record with a course list and no outcomes. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Las Positas College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/134/1637/1641",
+   "why": "12882 Associate Teacher",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/134/1637/1647",
+   "why": "18814 Early Childhood Intervention Assistant",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/132/1596/1600",
+   "why": "37520 Cybersecurity Professional",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/145/1765/1772",
+   "why": "37525 Geology Major",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/138/1686/1692",
+   "why": "38885 Civil/Mechanical Engineering",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/163/1956/1960",
+   "why": "43953 Communication and Writing in English",
+   "cq_view": true,
+   "cq_catalog": 164
+  }
+ ]
+}
