@@ -1061,7 +1061,24 @@ def _read_key(row: dict) -> tuple:
     return (row.get("code"), str(row.get("course_id") or ""), row.get("row_college") or "")
 
 
-def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) -> dict:
+# A district host that gives each college its own page for a course (/coastline/courses/..., /orange-coast/courses/...).
+# A common course number is the same code at every college, so one college's page never stands in for another's: Orange
+# Coast's read 51263988881 holds 29 common numbers, and Coastline's 14 counted as read by it and were never asked for at
+# Coastline's own address, six of them on an Active program with neither SLOs nor objectives (S881).
+COLLEGE_PAGE_HOSTS = {"catalog.cccd.edu"}
+
+
+def page_slugs(url: str, slugs) -> set:
+    """The colleges a filed slice must have been read for to count for `slugs`: these on a COLLEGE_PAGE_HOSTS host,
+    whose folder holds several colleges' own pages; empty (any slice counts) on every other host."""
+    return set(slugs) if urllib.parse.urlparse(url or "").netloc.lower() in COLLEGE_PAGE_HOSTS else set()
+
+
+def _others_slice(d: dict, only) -> bool:
+    return bool(only) and not (set(only) & set(str(d.get("slugs") or "").split(",")))
+
+
+def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=(), only=()) -> dict:
     """_read_key -> the run that read it, for every course a complete filed slice under host_dir (never a trial, never a
     run queue.json's never_load names) printed SLOs for; on an objectives-only host, objectives. A slice not filed
     complete counts for nothing, so a read that stopped is asked again whole. Each row counts as the load settles it: a
@@ -1072,12 +1089,14 @@ def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) 
     its row is held as a list's is (Irvine Valley's report 198: 866 of 877 courses are held, 18 were counted). A group
     with a title is one college's (the San Diego district prints City, Mesa and Miramar apart), so it is held under
     _read_key + (title,), and new_only() asks for the titles of the colleges the read is for (S880: the queue counted 0
-    held at all three and offered no reread, and a new-only read would have asked for every outline)."""
+    held at all three and offered no reread, and a new-only read would have asked for every outline).
+
+    `only` (page_slugs) leaves out a slice read for other colleges alone."""
     out: dict[tuple, str] = {}
-    moves, only = filed_code_moves(host_dir), filed_code_move_only(host_dir)
+    moves, move_only = filed_code_moves(host_dir), filed_code_move_only(host_dir)
     for path in sorted(glob.glob(os.path.join(host_dir, "read_*_p*of*.json"))):
         d = json.load(open(path))
-        if not d.get("complete") or str(d.get("run")) in void:
+        if not d.get("complete") or str(d.get("run")) in void or _others_slice(d, only):
             continue
         slos_read = "slo" in (d.get("collects") or ["slo"])
         for row in d.get("rows") or []:
@@ -1088,7 +1107,7 @@ def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) 
                 held.append(())
             for title in held:
                 out.setdefault(_read_key(row) + title, str(d.get("run")))
-                if row.get("code") in moves and only.get(row["code"], str(row.get("course_id"))) == str(row.get("course_id")):
+                if row.get("code") in moves and move_only.get(row["code"], str(row.get("course_id"))) == str(row.get("course_id")):
                     # Held under both spellings: an index filed before the move still asks by the filed one.
                     out.setdefault(_read_key(dict(row, code=moves[row["code"]])) + title, str(d.get("run")))
     return out
@@ -1139,7 +1158,7 @@ def held_outcomes(out_root: str, folder: str, url: str, slugs: list[str], void=(
     alone would have asked the portal for all of them again (S880)."""
     netloc = urllib.parse.urlparse(url or "").netloc.lower()
     objectives_count = netloc in OBJECTIVES_ONLY_HOSTS
-    have = filed_with_outcomes(os.path.join(out_root, folder), objectives_count, void)
+    have = filed_with_outcomes(os.path.join(out_root, folder), objectives_count, void, page_slugs(url, slugs))
     for slug in slugs:
         drop = os.path.join(out_root, "grok_" + slug)
         first = next(iter(sorted(glob.glob(os.path.join(drop, "read_*_p*of*.json")))), None)
@@ -1152,7 +1171,7 @@ def held_outcomes(out_root: str, folder: str, url: str, slugs: list[str], void=(
 SETTLED_DAYS = 30   # an opened page that printed nothing is not asked again by the same parser for this long
 
 
-def opened_with_nothing(host_dir: str, fingerprint: str, now: datetime | None = None, void=()) -> dict:
+def opened_with_nothing(host_dir: str, fingerprint: str, now: datetime | None = None, void=(), only=()) -> dict:
     """_read_key -> (run, date) for every course whose NEWEST complete filed read under host_dir answered HTTP 200 or
     404, was parsed by today's parser (the slice's parser_fingerprint is `fingerprint`) and is no older than
     SETTLED_DAYS. new_only() leaves such a course out of a reread when no filed read holds SLOs for it: the page was
@@ -1162,12 +1181,13 @@ def opened_with_nothing(host_dir: str, fingerprint: str, now: datetime | None = 
     Nothing leaves for good: a parser change makes another fingerprint, a failed or timed-out page is another status,
     and after SETTLED_DAYS the course is asked again (Sam, 2026-12-02: no college leaves the hunt). Only a read that
     collected SLOs counts (`collects`, read as the loader reads it: a read that names none collected them), so an
-    objectives-only read neither settles a page nor hides the SLO read before it (COBIx on #5947)."""
+    objectives-only read neither settles a page nor hides the SLO read before it (COBIx on #5947). `only` (page_slugs)
+    leaves out a slice read for other colleges alone."""
     now = now or datetime.now(timezone.utc)
     newest: dict[tuple, tuple] = {}
     for path in sorted(glob.glob(os.path.join(host_dir, "read_*_p*of*.json"))):
         d = json.load(open(path))
-        if not d.get("complete") or str(d.get("run")) in void:
+        if not d.get("complete") or str(d.get("run")) in void or _others_slice(d, only):
             continue
         if "slo" not in (d.get("collects") or ["slo"]):
             continue                                    # a read that collected no SLOs says nothing about a page's SLOs
@@ -4207,11 +4227,11 @@ def main(argv=None) -> int:
                              "guest read of the tenant (course-outcomes-read.yml, road guest)." % (
                                  a.catalog, os.path.relpath(guest, os.path.dirname(HERE)),
                                  os.path.relpath(os.path.join(OUT_DIR, host), os.path.dirname(HERE)), len(courses)))
-        courses, skipped = new_only(courses, held_outcomes(OUT_DIR, host, index["url"],
-                                                           [s for s in a.slugs.split(",") if s], void),
+        slugs = [s for s in a.slugs.split(",") if s]
+        courses, skipped = new_only(courses, held_outcomes(OUT_DIR, host, index["url"], slugs, void),
                                     opened_with_nothing(os.path.join(OUT_DIR, host), parser_fingerprint(index["url"]),
-                                                        void=void),
-                                    both_loaded([s for s in a.slugs.split(",") if s]))
+                                                        void=void, only=page_slugs(index["url"], slugs)),
+                                    both_loaded(slugs))
         # Every skip counted and printed with its reason.
         print("--new-only: %d of %d wanted courses are not asked again (%s); %d asked" % (
             skipped["already_read"], skipped["wanted_all"], skipped["why"], skipped["asked"]), flush=True)

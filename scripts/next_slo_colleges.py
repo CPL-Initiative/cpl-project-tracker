@@ -581,7 +581,8 @@ def reread_asks(root=KB):
             # The read's own rule, with the read's own second list: the courses its newest read opened and found
             # nothing for (opened_with_nothing), which a new-only reread leaves out.
             aside = rd.opened_with_nothing(os.path.join(root, "course_outcomes", folder),
-                                           rd.parser_fingerprint(index.get("url") or ""), void=void)
+                                           rd.parser_fingerprint(index.get("url") or ""), void=void,
+                                           only=rd.page_slugs(index.get("url") or "", [slug]))
             loaded = rd.both_loaded([slug])       # SLOs and objectives both loaded, from whatever page (S881)
             left, n = rd.new_only(courses, have, aside, loaded)
             seen = opened_since(root, folder, slug, index.get("at"), void) if index_rel else {}

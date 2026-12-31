@@ -104,5 +104,36 @@ check("Orange Coast's read 52531386556: each of the %d codes that answered 404 i
       % len(gone), len(gone) == 54 and all(rd._read_key(r) in opened for r in gone),
       [r["code"] for r in gone if rd._read_key(r) not in opened][:5])
 
+# Each Coast college has its own page for a course, and a common number is one code at all three, so Orange Coast's read
+# of COMM C1000 neither holds nor settles Coastline's (S881: 14 of Coastline's were never asked for at its own address).
+with tempfile.TemporaryDirectory() as tmp:
+    os.makedirs(os.path.join(tmp, "cccd"))
+    page = "https://catalog.cccd.edu/%s/courses/%s/"
+    for run, slug, rows in (
+            ("201", "orange_coast", [{"code": "COMM C1000", "status": 200, "outcomes": ["Give a speech."],
+                                      "report": page % ("orange-coast", "comm-c1000")},
+                                     {"code": "ENGL C1002", "status": 404, "report": page % ("orange-coast", "engl-c1002")}]),
+            ("202", "coastline_community", [{"code": "ACCT C100", "status": 200, "outcomes": ["Read a balance sheet."],
+                                             "report": page % ("coastline", "acct-c100")}])):
+        json.dump({"run": run, "slugs": slug, "part": 1, "of": 1, "complete": True, "at": "2026-12-23T07:00:00Z",
+                   "parser_fingerprint": FP, "rows": rows}, open(os.path.join(tmp, "cccd", "read_%s_p1of1.json" % run), "w"))
+    asked = [{"code": c, "report": page % ("coastline", c.lower().replace(" ", "-")), "named_by": ["coastline_community"]}
+             for c in ("ACCT C100", "COMM C1000", "ENGL C1002")]
+    url, day = "https://catalog.cccd.edu/coastline/", datetime(2026, 12, 24, tzinfo=timezone.utc)
+
+    def left_for(slug, u):
+        only = rd.page_slugs(u, [slug])
+        have = rd.held_outcomes(tmp, "cccd", u, [slug])
+        done = rd.opened_with_nothing(os.path.join(tmp, "cccd"), FP, day, only=only)
+        return [c["code"] for c in rd.new_only(asked, have, done)[0]]
+    check("Coastline is still asked for the common numbers only Orange Coast's read opened, and not for its own held page",
+          left_for("coastline_community", url) == ["COMM C1000", "ENGL C1002"], left_for("coastline_community", url))
+    check("GUARD: on a host whose one outline serves every college, any college's slice still counts",
+          left_for("coastline_community", "https://district.example.edu/") == [] and
+          rd.page_slugs("https://sdccd.curriqunet.com/PublicSearch", ["san_diego_city"]) == set(),
+          left_for("coastline_community", "https://district.example.edu/"))
+check("Orange Coast's own common numbers stay held for Orange Coast by its read 51263988881",
+      rd.held_outcomes(rd.OUT_DIR, "cccd", "https://catalog.cccd.edu/orange-coast/", ["orange_coast"]).get(("COMM C1000", "", "")) == "51263988881")
+
 print("%d failed" % len(FAILED) if FAILED else "all passed")
 sys.exit(1 if FAILED else 0)
