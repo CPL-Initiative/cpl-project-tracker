@@ -16,6 +16,7 @@ alike, and a course is listed only where at least SHOW of 100 agree. That measur
 
     python3 kb/_sister_outcomes.py --sql                      the reads to run: every learning outcome of the shared districts
     python3 kb/_sister_outcomes.py --build ROWS.json ...      write the file from those answers
+    python3 kb/_sister_outcomes.py --live                     the same, reading the table itself (cer-procedures.yml, each night)
     python3 kb/_sister_outcomes.py --check                    the file keeps its own rules (no reads)
 """
 import argparse
@@ -25,6 +26,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -91,6 +93,14 @@ def shared_districts():
     return {d: m for d, m in out.items() if len(m) > 1}
 
 
+def names_read():
+    """Each college of a shared district by every name the table may hold it under: the state still lists Madera Community College
+    and West Hills College Coalinga, and the table says Madera College and Coalinga College."""
+    shared = shared_districts()
+    return sorted(sorted({c["college_name"], (c.get("map_college") or c["college_name"]).strip()})
+                  for c in json.load(open(os.path.join(ROOT, DISTRICTS)))["colleges"] if c["district"] in shared)
+
+
 def course_list():
     """{college key: {number: (code as printed, description)}} and {college key: name}, from the state's course list."""
     from openpyxl import load_workbook
@@ -107,9 +117,36 @@ def course_list():
     return out, names
 
 
+PAGE = 1000        # the most rows one read of the table answers
+
+
+def live_rows(get):
+    """[[college, course code, outcomes]] for the shared districts, a college at a time, from the public table the page reads.
+    A read that fails stops the run, so a college is never taken for one with no outcomes."""
+    out = []
+    for names in names_read():
+        after = 0
+        while True:
+            got = get("/course_outcomes?" + urllib.parse.urlencode([
+                ("select", "id,college,course_code,outcomes"), ("kind", "eq.slo"), ("college", "in.(%s)" % ",".join('"%s"' % n for n in names)), ("id", "gt.%d" % after),
+                ("order", "id"), ("limit", str(PAGE))]))[0]
+            out += [[r["college"], r["course_code"], r["outcomes"]] for r in got]
+            if len(got) < PAGE:
+                break
+            after = got[-1]["id"]
+    return out
+
+
 def outcome_rows(paths):
-    """{(college key, number): [outcomes]} and {college key: the name the table uses}, from the answers of --sql."""
+    """{(college key, number): [outcomes]} and {college key: the name the table uses}, from the answers of --sql, or from
+    the rows live_rows read."""
     out, names = {}, {}
+    if paths and isinstance(paths[0], list):
+        for college, code, outcomes in paths:
+            if outcomes:
+                out[(college_key(college), number(code))] = outcomes
+                names[college_key(college)] = college
+        return out, names
     for p in paths:
         text = open(p, encoding="utf-8").read()
         try:
@@ -176,10 +213,27 @@ def build(paths):
                        for k, m in sorted(best.items())},
            "measured": [{"district": d, "colleges": " and ".join(state[x] for x in p.split("|")) if p else "all", "alike": w,
                          "both": n[0], "agree": n[1]} for (d, p, w), n in sorted(seen.items())]}
+    was = json.load(open(os.path.join(ROOT, OUT), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, OUT)) else None
+    fault = refused(was, out)
+    if fault:
+        raise SystemExit("%s: not written. %s" % (OUT, fault))
+    if was and {k: v for k, v in was.items() if k != "as_of"} == {k: v for k, v in out.items() if k != "as_of"}:
+        return was     # the same facts keep their date, so a quiet night changes no file
     with open(os.path.join(ROOT, OUT), "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
     return out
+
+
+def listed(data):
+    return sum(len(v) for v in data["courses"].values())
+
+
+def refused(was, new):
+    """Why a new file does not stand in the old one's place: a night that lists under half as many courses read too little."""
+    if was and listed(new) * 2 < listed(was):
+        return "It lists %d courses and the file on hand lists %d." % (listed(new), listed(was))
+    return ""
 
 
 def check(data=None):
@@ -198,7 +252,7 @@ def check(data=None):
 
 
 def sql():
-    names = sorted(n for m in shared_districts().values() for n in m.values())
+    names = [n for both in names_read() for n in both]
     for i in range(0, len(names), 14):
         listed = ", ".join("'%s'" % n.replace("'", "''") for n in names[i:i + 14])
         print("select json_agg(json_build_array(college, course_code, outcomes)) from public.course_outcomes "
@@ -210,14 +264,19 @@ def main():
     ap.add_argument("--sql", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--build", nargs="+", metavar="ROWS")
+    ap.add_argument("--live", action="store_true")
     a = ap.parse_args()
     if a.sql:
         return sql()
-    if a.build:
-        got = build(a.build)
-        for college, listed in got["courses"].items():
-            print("%-34s %3d courses: %s" % (college, len(listed), ", ".join(
-                "%d from %s" % (sum(v["from"] == s for v in listed.values()), s) for s in sorted({v["from"] for v in listed.values()}))))
+    if a.build or a.live:
+        if a.live:
+            import _build_pathways_index as page
+            rows = live_rows(page.reader(*page.page_key()))
+            print("%d outcome rows read" % len(rows))
+        got = build(rows if a.live else a.build)
+        for college, courses in got["courses"].items():
+            print("%-34s %3d courses: %s" % (college, len(courses), ", ".join(
+                "%d from %s" % (sum(v["from"] == s for v in courses.values()), s) for s in sorted({v["from"] for v in courses.values()}))))
     wrong = check()
     print("%s: %s" % (OUT, "%d fault%s" % (len(wrong), "" if len(wrong) == 1 else "s") if wrong else "keeps its rules"))
     for w in wrong[:10]:

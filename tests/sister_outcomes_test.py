@@ -6,6 +6,7 @@ write their own for a shared course (San Diego, 3 of 801); a college's own outco
 import json
 import os
 import sys
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
@@ -54,5 +55,38 @@ turned = json.loads(json.dumps(data))
 turned["courses"]["Madera College"]["ESL 315G"] = {"from": "Cerritos College", "alike": 100, "agree": 90}
 turned["courses"]["Madera College"]["POLS 24"] = {"from": "Reedley College", "alike": 100, "agree": 12}
 check("the check can fail: a college of another district, and a measure under the bar", len(S.check(turned)) == 2, S.check(turned))
+
+# --live, the nightly read: page by page from the last id, a college at a time, and a failed read is never "no outcomes".
+asked = []
+
+
+def answers(path):
+    q = dict(urllib.parse.parse_qsl(path.split("?", 1)[1]))
+    asked.append((q["college"], q["id"], q["kind"]))
+    if '"Madera College"' not in q["college"]:
+        return [], None
+    start = int(q["id"].split(".")[1])
+    return [{"id": i, "college": "Madera College", "course_code": "BA %d" % i, "outcomes": ["one"]} for i in range(start + 1, min(start + S.PAGE, 1204) + 1)], None
+
+
+got = S.live_rows(answers)
+check("every page of a college is read, from the row after the last", len(got) == 1204 and [i for c, i, k in asked if '"Madera College"' in c] == ["gt.0", "gt.1000"], len(got))
+check("each college of a shared district is asked for once, outcomes alone", {k for c, i, k in asked} == {"eq.slo"} and len({c for c, i, k in asked}) == sum(map(len, S.shared_districts().values())))
+check("a college is asked for by the state's name and by the table's", {'in.("Madera College","Madera Community College")', 'in.("Coalinga College","West Hills College Coalinga")'} <= {c for c, i, k in asked})
+check("the rows read live build as the saved answers do", S.outcome_rows(got[:1]) == ({("madera", S.number("BA 1")): ["one"]}, {"madera": "Madera College"}), S.outcome_rows(got[:1]))
+
+
+def down(path):
+    raise OSError("no answer")
+
+
+try:
+    S.live_rows(down)
+    stopped = False
+except OSError:
+    stopped = True
+check("a read that fails stops the run", stopped)
+half = {"courses": {"Madera College": dict(list(data["courses"]["Madera College"].items())[:1])}}
+check("a night that lists under half as many courses is refused", S.refused(data, half) and not S.refused(data, data) and not S.refused(None, data))
 print("sister_outcomes_test.py: %s" % ("%d FAILED" % len(bad) if bad else "all checks passed"))
 sys.exit(1 if bad else 0)

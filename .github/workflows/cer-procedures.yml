@@ -192,6 +192,12 @@ jobs:
       - name: Build CPL Pathways' class list
         run: node scripts/build_pathways_classes.js || echo "::warning title=Class list not rebuilt::scripts/build_pathways_classes.js failed; CPL Pathways reads the previous list until the next run."
 
+      # A sister college's outcomes (Sam, 2026-12-29: "yes, go ahead with sister college outcomes"): the courses with no outcomes on
+      # file and the college of their district whose outcomes stand in for them. Reads the public table with the page's own key, no
+      # secret, no table write. A failed read, or a night that lists under half as many courses, keeps the file on hand.
+      - name: Build the sister college outcomes
+        run: python3 kb/_sister_outcomes.py --live || echo "::warning title=Sister college outcomes not rebuilt::kb/_sister_outcomes.py failed; the College Courses list, Program Requirements and CPL Pathways read the previous file until the next run."
+
       # Another look (Sam, 2026-10-31) leaves a title this run holds to Review, so it rebuilds after it.
       - name: Build the Exhibits tab's Another look
         run: python3 kb/_sweep_exhibit_titles.py --quiet || echo "::warning title=Another look not rebuilt::kb/_sweep_exhibit_titles.py failed; the Exhibits tab reads the previous file until the next run."
@@ -232,6 +238,7 @@ jobs:
             git add kb/exhibits_review.json kb/exhibits_review_courses.json kb/exhibits_adoption.json kb/exhibits_review_subjects.json 2>/dev/null || true
             git add library/adult-ed-cpl-starting-points/caep_core.json 2>/dev/null || true
             git add library/adult-ed-cpl-starting-points/classes_by_credential.json 2>/dev/null || true
+            git add kb/sister_outcomes.json 2>/dev/null || true
             git add kb/exhibit_side_by_side.json kb/side_by_side.json 2>/dev/null || true
           else
             echo "::error title=Side by side not rebuilt::kb/_build_side_by_side.py failed, so this run keeps the Exhibits review queue out of its commit."
