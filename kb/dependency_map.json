@@ -4,10 +4,10 @@
   "supabase_tables": 556,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1921,
+  "file_datasets": 1935,
   "external_services": 234,
-  "consumers": 933,
-  "workflows": 88,
+  "consumers": 938,
+  "workflows": 89,
   "data_js_files": 73,
   "tabs": 38
  },
@@ -617,7 +617,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 98
+     "line": 126
     },
     {
      "id": "script:kb/_program_requirements_college.py",
@@ -643,7 +643,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "url",
-     "line": 8524
+     "line": 8545
     },
     {
      "id": "edgefn:cpl-news-harvest",
@@ -854,7 +854,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3090,
+     "line": 3143,
      "tabs": [
       "cpl-pathways"
      ]
@@ -864,7 +864,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1126,
+     "line": 1142,
      "tabs": [
       "cpl-pathways"
      ]
@@ -999,7 +999,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 898
+     "line": 926
     }
    ],
    "main_committers": []
@@ -1022,7 +1022,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 841
+     "line": 869
     }
    ],
    "main_committers": []
@@ -1034,7 +1034,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 846
+     "line": 874
     }
    ],
    "main_committers": []
@@ -1072,7 +1072,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 752
+     "line": 780
     }
    ],
    "main_committers": []
@@ -1084,7 +1084,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 981
+     "line": 1030
     }
    ],
    "main_committers": []
@@ -1108,7 +1108,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 640
+     "line": 668
     }
    ],
    "main_committers": []
@@ -1139,7 +1139,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 639
+     "line": 667
     }
    ],
    "main_committers": []
@@ -1170,7 +1170,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 642
+     "line": 670
     }
    ],
    "main_committers": []
@@ -1262,7 +1262,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2023,
+     "line": 2049,
      "tabs": [
       "coci-lookup"
      ]
@@ -1504,7 +1504,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2226
+     "line": 2275
     },
     {
      "id": "module:admin.js",
@@ -1643,6 +1643,13 @@
      "direction": "read",
      "how": "url",
      "line": 30
+    },
+    {
+     "id": "module:scripts/live_pages.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "url",
+     "line": 13
     },
     {
      "id": "script:chatbox/health_check.sh",
@@ -1980,7 +1987,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4488,
+     "line": 4541,
      "tabs": [
       "cpl-pathways"
      ]
@@ -2162,7 +2169,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "url",
-     "line": 5594
+     "line": 5614
     },
     {
      "id": "module:commons_deck.js",
@@ -2176,7 +2183,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 299,
+     "line": 300,
      "tabs": [
       "cpl-pathways"
      ]
@@ -2242,7 +2249,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1214,
+     "line": 1230,
      "tabs": [
       "cpl-pathways"
      ]
@@ -2345,7 +2352,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1513
+     "line": 1562
     }
    ],
    "main_committers": []
@@ -2676,7 +2683,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1670,
+     "line": 1693,
      "tabs": [
       "coci-lookup"
      ]
@@ -2724,7 +2731,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2560,
+     "line": 2605,
      "tabs": [
       "program-requirements"
      ]
@@ -2881,7 +2888,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4487,
+     "line": 4540,
      "tabs": [
       "cpl-pathways"
      ]
@@ -3066,7 +3073,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1791
+     "line": 1840
     }
    ],
    "main_committers": []
@@ -3085,7 +3092,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2136
+     "line": 2185
     },
     {
      "id": "module:college_briefing.js",
@@ -3596,7 +3603,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "url",
-     "line": 6508
+     "line": 6528
     },
     {
      "id": "module:first_light_tab.js",
@@ -3675,7 +3682,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 208
+     "line": 236
     }
    ],
    "main_committers": []
@@ -3842,7 +3849,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2021,
+     "line": 2071,
      "tabs": [
       "cpl-pathways"
      ]
@@ -3892,7 +3899,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 269
+     "line": 297
     }
    ],
    "main_committers": []
@@ -3963,7 +3970,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2237
+     "line": 2286
     },
     {
      "id": "module:dashboard_filters.js",
@@ -4132,7 +4139,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 538
+     "line": 571
     }
    ],
    "main_committers": []
@@ -4271,7 +4278,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4486,
+     "line": 4539,
      "tabs": [
       "cpl-pathways"
      ]
@@ -4295,7 +4302,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 35
+     "line": 38
     },
     {
      "id": "script:veteran-sprint-map/build_selfcontained.py",
@@ -4528,7 +4535,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 751
+     "line": 779
     }
    ],
    "main_committers": []
@@ -4963,7 +4970,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 537
+     "line": 570
     },
     {
      "id": "script:kb/fire_electrical_external_credentials.py",
@@ -5206,7 +5213,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 270
+     "line": 298
     }
    ],
    "main_committers": []
@@ -5322,7 +5329,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2185
+     "line": 2234
     },
     {
      "id": "module:cip_crosswalk.js",
@@ -5367,7 +5374,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2489,
+     "line": 2539,
      "tabs": [
       "cpl-pathways"
      ]
@@ -5535,7 +5542,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2556
+     "line": 2605
     }
    ],
    "main_committers": []
@@ -6509,7 +6516,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2198,
+     "line": 2248,
      "tabs": [
       "cpl-pathways"
      ]
@@ -6545,7 +6552,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 3118,
+     "line": 3171,
      "tabs": [
       "cpl-pathways"
      ]
@@ -6647,7 +6654,7 @@
      "kind": "page",
      "direction": "read",
      "how": "inline",
-     "line": 479
+     "line": 480
     }
    ],
    "served": false,
@@ -6732,7 +6739,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 240
+     "line": 243
     }
    ],
    "served": false,
@@ -7157,7 +7164,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2437
+     "line": 2486
     },
     {
      "id": "module:admin.js",
@@ -7607,7 +7614,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1990,
+     "line": 2040,
      "tabs": [
       "cpl-pathways"
      ]
@@ -7705,7 +7712,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1039
+     "line": 1088
     },
     {
      "id": "module:cip_crosswalk.js",
@@ -7722,7 +7729,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2332,
+     "line": 2358,
      "tabs": [
       "coci-lookup"
      ]
@@ -7750,7 +7757,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3896,
+     "line": 3941,
      "tabs": [
       "program-requirements"
      ]
@@ -7904,7 +7911,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5065,
+     "line": 5144,
      "tabs": [
       "cpl-pathways"
      ]
@@ -7945,7 +7952,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4606,
+     "line": 4659,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8175,7 +8182,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1679,
+     "line": 1702,
      "tabs": [
       "coci-lookup"
      ]
@@ -8185,7 +8192,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3783,
+     "line": 3836,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8309,7 +8316,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1319,
+     "line": 1320,
      "tabs": [
       "coci-lookup",
       "commons",
@@ -8328,7 +8335,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2085,
+     "line": 2111,
      "tabs": [
       "coci-lookup"
      ]
@@ -8338,7 +8345,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6600,
+     "line": 6685,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8358,7 +8365,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3895,
+     "line": 3940,
      "tabs": [
       "program-requirements"
      ]
@@ -8387,7 +8394,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2210,
+     "line": 2236,
      "tabs": [
       "coci-lookup"
      ]
@@ -8397,7 +8404,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2988,
+     "line": 3033,
      "tabs": [
       "program-requirements"
      ]
@@ -8549,14 +8556,14 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 716
+     "line": 765
     },
     {
      "id": "module:cpl_pathways.js",
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6587,
+     "line": 6672,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8633,7 +8640,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6581,
+     "line": 6666,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8682,7 +8689,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2831
+     "line": 2880
     },
     {
      "id": "module:college_briefing.js",
@@ -8902,7 +8909,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1851
+     "line": 1900
     },
     {
      "id": "module:cpl_funding.js",
@@ -8955,6 +8962,29 @@
      "direction": "read",
      "how": "literal",
      "line": 112
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
+  "file:cpl_letter.js": {
+   "consumers": [
+    {
+     "id": "module:cpl_pathways.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 1744,
+     "tabs": [
+      "cpl-pathways"
+     ]
+    },
+    {
+     "id": "page:library/adopt/evidence/index.html",
+     "kind": "page",
+     "direction": "read",
+     "how": "markup",
+     "line": 202
     }
    ],
    "served": true,
@@ -9019,7 +9049,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 3936,
+     "line": 3989,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9076,7 +9106,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6630,
+     "line": 6717,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9092,7 +9122,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6625,
+     "line": 6710,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9108,7 +9138,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6627,
+     "line": 6714,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9124,7 +9154,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6626,
+     "line": 6711,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9140,7 +9170,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 3808,
+     "line": 3861,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9170,7 +9200,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6618,
+     "line": 6703,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9186,7 +9216,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6619,
+     "line": 6704,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9202,7 +9232,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6620,
+     "line": 6705,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9218,7 +9248,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6628,
+     "line": 6715,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9234,7 +9264,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 4104,
+     "line": 4157,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9290,6 +9320,22 @@
     "workflow:daily-dashboard.yml"
    ]
   },
+  "file:cpl_pathways_requests.js": {
+   "consumers": [
+    {
+     "id": "module:cpl_pathways.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 6713,
+     "tabs": [
+      "cpl-pathways"
+     ]
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
   "file:cpl_pathways_roep_data.js": {
    "consumers": [
     {
@@ -9297,14 +9343,14 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 664
+     "line": 713
     },
     {
      "id": "module:cpl_pathways.js",
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6595,
+     "line": 6680,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9361,7 +9407,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6623,
+     "line": 6708,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9377,7 +9423,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3903,
+     "line": 3956,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9393,7 +9439,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6622,
+     "line": 6707,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9409,7 +9455,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6624,
+     "line": 6709,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9425,7 +9471,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6629,
+     "line": 6716,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9441,7 +9487,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5695,
+     "line": 5780,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9457,7 +9503,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6621,
+     "line": 6706,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9608,7 +9654,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 4760
+     "line": 4841
     },
     {
      "id": "module:commons_jobs.js",
@@ -9622,7 +9668,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6568,
+     "line": 6653,
      "tabs": [
       "cpl-pathways"
      ]
@@ -11453,7 +11499,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 286
+     "line": 304
     }
    ],
    "served": false,
@@ -11664,7 +11710,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 282
+     "line": 287
     }
    ],
    "served": false,
@@ -12803,6 +12849,19 @@
    "consumers": [
     {
      "id": "workflow:harvest-gap-census.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/_build_state_list_programs.py": {
+   "consumers": [
+    {
+     "id": "workflow:daily-dashboard.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -14023,6 +14082,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/_sister_outcomes.py": {
+   "consumers": [
+    {
+     "id": "workflow:cer-procedures.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/_statewide_subject_codes.py": {
    "consumers": [
     {
@@ -14706,7 +14778,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 244
+     "line": 281
     },
     {
      "id": "script:kb/_row_audit.py",
@@ -15494,7 +15566,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 386,
+     "line": 409,
      "tabs": [
       "coci-lookup"
      ]
@@ -17893,7 +17965,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 368,
+     "line": 391,
      "tabs": [
       "coci-lookup"
      ]
@@ -20264,7 +20336,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1431,
+     "line": 1454,
      "tabs": [
       "coci-lookup"
      ]
@@ -22633,6 +22705,17 @@
    "served": true,
    "main_committers": []
   },
+  "file:kb/live_pages/latest": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:live-pages.yml",
+     "how": "commit"
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/mapped_remint_out/<date>/alias_map.json": {
    "consumers": [
     {
@@ -23236,14 +23319,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1211
+     "line": 1247
     },
     {
      "id": "script:kb/_program_outcomes_add.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 1211
+     "line": 1247
     }
    ],
    "served": false,
@@ -25460,7 +25543,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 32
+     "line": 34
     }
    ],
    "served": true,
@@ -25569,14 +25652,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 34
+     "line": 37
     },
     {
      "id": "script:kb/_read_ccn_templates.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 34
+     "line": 37
     },
     {
      "id": "script:kb/_row_audit.py",
@@ -25605,6 +25688,13 @@
      "direction": "read",
      "how": "literal",
      "line": 253
+    },
+    {
+     "id": "script:kb/_statewide_objectives.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 25
     },
     {
      "id": "script:kb/_subj4_dryrun.py",
@@ -26252,7 +26342,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 33
+     "line": 35
     },
     {
      "id": "script:kb/_suggest_unclassified.py",
@@ -26777,7 +26867,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2020,
+     "line": 2070,
      "tabs": [
       "cpl-pathways"
      ]
@@ -27626,7 +27716,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 257
+     "line": 262
     }
    ],
    "served": false,
@@ -28656,7 +28746,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1530,
+     "line": 1553,
      "tabs": [
       "coci-lookup"
      ]
@@ -28709,11 +28799,27 @@
   "file:kb/sister_outcomes.json": {
    "consumers": [
     {
+     "id": "module:program_requirements.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 1892,
+     "tabs": [
+      "program-requirements"
+     ]
+    },
+    {
      "id": "script:kb/_sister_outcomes.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 31
+     "line": 33
+    }
+   ],
+   "producers": [
+    {
+     "by": "workflow:cer-procedures.yml",
+     "how": "commit"
     }
    ],
    "served": true,
@@ -29733,7 +29839,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1024,
+     "line": 1047,
      "tabs": [
       "coci-lookup"
      ]
@@ -29840,7 +29946,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1513,
+     "line": 1514,
      "tabs": [
       "coci-lookup",
       "commons",
@@ -30080,7 +30186,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1669,
+     "line": 1692,
      "tabs": [
       "coci-lookup"
      ]
@@ -30102,6 +30208,19 @@
    ],
    "served": true,
    "main_committers": []
+  },
+  "file:kb/status/state_list_programs": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:daily-dashboard.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:daily-dashboard.yml"
+   ]
   },
   "file:kb/status/statewide_code_courses": {
    "consumers": [],
@@ -31971,7 +32090,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5665,
+     "line": 5750,
      "tabs": [
       "cpl-pathways"
      ]
@@ -32085,7 +32204,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5015,
+     "line": 5094,
      "tabs": [
       "cpl-pathways"
      ]
@@ -32149,7 +32268,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 200
+     "line": 203
     }
    ],
    "served": true,
@@ -32186,7 +32305,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 199
+     "line": 201
     }
    ],
    "served": true,
@@ -32255,14 +32374,26 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 15,
+     "line": 21,
      "tabs": [
       "cpl-pathways"
      ]
     }
    ],
+   "producers": [
+    {
+     "by": "workflow:cer-procedures.yml",
+     "how": "commit"
+    },
+    {
+     "by": "workflow:daily-dashboard.yml",
+     "how": "commit-to-main"
+    }
+   ],
    "served": true,
-   "main_committers": []
+   "main_committers": [
+    "workflow:daily-dashboard.yml"
+   ]
   },
   "file:library/cpl-innovation-showcase": {
    "consumers": [],
@@ -33450,7 +33581,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2156,
+     "line": 2206,
      "tabs": [
       "cpl-pathways"
      ]
@@ -34631,7 +34762,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 286
+     "line": 291
     }
    ],
    "served": false,
@@ -34790,6 +34921,26 @@
      "direction": "read",
      "how": "literal",
      "line": 428
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:scripts/build_pathways_classes.js": {
+   "consumers": [
+    {
+     "id": "workflow:cer-procedures.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
+     "id": "workflow:daily-dashboard.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
     }
    ],
    "served": false,
@@ -35222,6 +35373,13 @@
      "line": 0
     },
     {
+     "id": "workflow:live-pages.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
      "id": "workflow:program-course-fetch.yml",
      "kind": "workflow",
      "direction": "run",
@@ -35444,6 +35602,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:scripts/live_pages.js": {
+   "consumers": [
+    {
+     "id": "workflow:live-pages.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:scripts/mid_outcomes_compare_publish.py": {
    "consumers": [
     {
@@ -35571,6 +35742,19 @@
      "direction": "run",
      "how": "yaml",
      "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:scripts/report.json": {
+   "consumers": [
+    {
+     "id": "module:scripts/live_pages.js",
+     "kind": "module",
+     "direction": "write",
+     "how": "literal",
+     "line": 80
     }
    ],
    "served": false,
@@ -35760,7 +35944,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2800,
+     "line": 2853,
      "tabs": [
       "cpl-pathways"
      ]
@@ -35818,7 +36002,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 765
+     "line": 766
     },
     {
      "id": "page:library/cable-splicer-cpl-opportunities-mwmo31a1/index.html",
@@ -36938,6 +37122,19 @@
    "main_committers": []
   },
   "file:tests/ccc_metric_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/ccn_objectives_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -44280,6 +44477,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/state_list_programs_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/statewide_cid_hold_test.py": {
    "consumers": [
     {
@@ -44294,6 +44504,19 @@
    "main_committers": []
   },
   "file:tests/statewide_kpi_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/statewide_objectives_sql_proof.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -44684,6 +44907,19 @@
    "main_committers": []
   },
   "file:tests/taft_plo_handover_s819_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/text_only_log_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -45470,7 +45706,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1455,
+     "line": 1478,
      "tabs": [
       "coci-lookup"
      ]
@@ -45719,7 +45955,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1048,
+     "line": 1071,
      "tabs": [
       "coci-lookup"
      ]
@@ -46003,7 +46239,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2086,
+     "line": 2112,
      "tabs": [
       "coci-lookup"
      ]
@@ -46025,6 +46261,13 @@
      "direction": "read",
      "how": "literal",
      "line": 1562
+    },
+    {
+     "id": "module:scripts/build_pathways_classes.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "global",
+     "line": 76
     },
     {
      "id": "script:excel_to_dashboard.py",
@@ -46814,7 +47057,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 249
+     "line": 253
     }
    ],
    "served": false,
@@ -46827,7 +47070,20 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 250
+     "line": 254
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:wrong_page_round_s881_<date>.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_program_confidence_bar.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 255
     }
    ],
    "served": false,
@@ -46995,7 +47251,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 3930
+     "line": 3950
     },
     {
      "id": "script:chatbox/smoke_test.sh",
@@ -47186,7 +47442,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 7367
+     "line": 7387
     },
     {
      "id": "module:admin.js",
@@ -47478,7 +47734,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 6233
+     "line": 6253
     },
     {
      "id": "edgefn:handover-try-link",
@@ -47498,6 +47754,16 @@
       "cpl-pathways",
       "csm-workspace",
       "implementation-funding"
+     ]
+    },
+    {
+     "id": "module:cpl_pathways_requests.js",
+     "kind": "module",
+     "direction": "call",
+     "how": "literal",
+     "line": 45,
+     "tabs": [
+      "cpl-pathways"
      ]
     },
     {
@@ -47753,7 +48019,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 8035
+     "line": 8055
     }
    ],
    "main_committers": []
@@ -47807,7 +48073,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 10000
+     "line": 10001
     }
    ],
    "main_committers": []
@@ -47843,7 +48109,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 4914
+     "line": 4934
     },
     {
      "id": "script:chatbox/smoke_test.sh",
@@ -48031,7 +48297,17 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 6237
+     "line": 6257
+    },
+    {
+     "id": "module:cpl_pathways_requests.js",
+     "kind": "module",
+     "direction": "call",
+     "how": "literal",
+     "line": 45,
+     "tabs": [
+      "cpl-pathways"
+     ]
     }
    ],
    "main_committers": []
@@ -54520,7 +54796,7 @@
      "kind": "edgefn",
      "direction": "write",
      "how": "literal",
-     "line": 8797
+     "line": 8818
     },
     {
      "id": "module:sierra_training.js",
@@ -54542,7 +54818,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 4520
+     "line": 4540
     },
     {
      "id": "script:kb/_course_title_cleanup_apply.py",
@@ -55770,7 +56046,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 4927
+     "line": 4947
     }
    ],
    "main_committers": []
@@ -55782,14 +56058,14 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 4131
+     "line": 4151
     },
     {
      "id": "module:cpl_pathways.js",
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 4824,
+     "line": 4877,
      "tabs": [
       "cpl-pathways"
      ]
@@ -55828,14 +56104,14 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 4121
+     "line": 4141
     },
     {
      "id": "module:cpl_pathways.js",
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1975,
+     "line": 2025,
      "tabs": [
       "cpl-pathways"
      ]
@@ -59387,7 +59663,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1058,
+     "line": 1059,
      "tabs": [
       "coci-lookup",
       "commons",
@@ -59400,7 +59676,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 2623,
+     "line": 2676,
      "tabs": [
       "cpl-pathways"
      ]
@@ -59417,7 +59693,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 265,
+     "line": 286,
      "pages": [
       "library/adopt/evidence/index.html"
      ]
@@ -59709,7 +59985,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 7557
+     "line": 7577
     }
    ],
    "main_committers": []
@@ -59733,7 +60009,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 7621
+     "line": 7641
     },
     {
      "id": "module:college_briefing.js",
@@ -60817,7 +61093,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1181
+     "line": 1230
     },
     {
      "id": "module:exhibits.js",
@@ -75765,14 +76041,14 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1410
+     "line": 1459
     },
     {
      "id": "module:coci_lookup.js",
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 449,
+     "line": 472,
      "tabs": [
       "coci-lookup"
      ]
@@ -75782,7 +76058,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 494,
+     "line": 517,
      "tabs": [
       "coci-lookup"
      ]
@@ -79929,7 +80205,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 5239
+     "line": 5259
     },
     {
      "id": "module:college_briefing.js",
@@ -80034,9 +80310,19 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1679,
+     "line": 1721,
      "tabs": [
       "cpl-pathways"
+     ]
+    },
+    {
+     "id": "module:library/adopt/evidence.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 369,
+     "pages": [
+      "library/adopt/evidence/index.html"
      ]
     },
     {
@@ -82543,7 +82829,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1704
+     "line": 1753
     },
     {
      "id": "module:nc_cip_picker.js",
@@ -85848,7 +86134,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 3955
+     "line": 3975
     },
     {
      "id": "module:college_cpl_workbook.js",
@@ -85963,7 +86249,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1315,
+     "line": 1353,
      "tabs": [
       "cpl-pathways"
      ]
@@ -89174,7 +89460,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 7706
+     "line": 7726
     },
     {
      "id": "module:sierra_training.js",
@@ -89206,7 +89492,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 5915
+     "line": 5935
     },
     {
      "id": "module:sierra_training.js",
@@ -102440,6 +102726,9 @@
    "csm-workspace",
    "implementation-funding"
   ],
+  "cpl_letter.js": [
+   "cpl-pathways"
+  ],
   "cpl_memory.js": [
    "memory"
   ],
@@ -102480,6 +102769,9 @@
    "cpl-pathways"
   ],
   "cpl_pathways_membership_data.js": [
+   "cpl-pathways"
+  ],
+  "cpl_pathways_requests.js": [
    "cpl-pathways"
   ],
   "cpl_pathways_say.js": [
@@ -102642,6 +102934,8 @@
     "kb/_build_exhibits_review.py",
     "kb/_build_adult_ed_could_adopt.py",
     "kb/_build_adult_ed_noncredit_exam.py",
+    "scripts/build_pathways_classes.js",
+    "kb/_sister_outcomes.py",
     "kb/_sweep_exhibit_titles.py",
     "kb/_build_exhibits_related.py",
     "kb/_build_side_by_side.py",
@@ -102658,6 +102952,8 @@
     "kb/exhibits_adoption.json",
     "kb/exhibits_review_subjects.json",
     "library/adult-ed-cpl-starting-points/caep_core.json",
+    "library/adult-ed-cpl-starting-points/classes_by_credential.json",
+    "kb/sister_outcomes.json",
     "kb/exhibit_side_by_side.json",
     "kb/side_by_side.json",
     "kb/exhibits_sweep.json",
@@ -103303,6 +103599,7 @@
     "kb/_build_local_subject_titles.py",
     "kb/_held_subject_codes.py",
     "kb/_build_subject_courses.py",
+    "kb/_build_state_list_programs.py",
     "kb/_build_program_ladders.py",
     "kb/_build_noncredit_subject_titles.py",
     "kb/_statewide_subject_codes.py",
@@ -103350,6 +103647,7 @@
     "kb/_build_commons_status.py",
     "scripts/innovation_showcase/build.py",
     "kb/_build_adult_ed_noncredit_exam.py",
+    "scripts/build_pathways_classes.js",
     "kb/_build_front_week.py"
    ],
    "adds": [
@@ -103389,6 +103687,7 @@
     "kb/status/local_subject_recommendations.json",
     "kb/status/subject_courses",
     "kb/status/program_ladders",
+    "kb/status/state_list_programs",
     "kb/status/program_certs",
     "kb/status/noncredit_subject_titles.json",
     "kb/status/mid_readiness.json",
@@ -103449,6 +103748,7 @@
     "library/cpl-innovation-showcase/index.html",
     "library/my-cpl-story/index.html",
     "library/adult-ed-cpl-starting-points/caep_core.json",
+    "library/adult-ed-cpl-starting-points/classes_by_credential.json",
     "library/adopt/adopt_data.json",
     "library/adopt/adopt_more.json",
     "library/adopt/adopt_align.json",
@@ -103741,6 +104041,8 @@
     "tests/nc_cip_category_sql_proof.py",
     "tests/collection_totals_sql_proof.py",
     "tests/outcome_statements_sql_proof.py",
+    "tests/ccn_objectives_test.py",
+    "tests/statewide_objectives_sql_proof.py",
     "tests/handover_mark_filed_sql_proof.py",
     "tests/matrix_names_sql_proof.py",
     "tests/form_day_limits_sql_proof.py",
@@ -103765,6 +104067,7 @@
     "tests/credit_catalogs_filing_test.py",
     "tests/subject_courses_test.py",
     "tests/program_ladders_test.py",
+    "tests/state_list_programs_test.py",
     "tests/program_certs_test.py",
     "tests/noncredit_subject_titles_test.py",
     "tests/held_subject_codes_test.py",
@@ -104021,6 +104324,7 @@
     "tests/dated_output_prune_test.py",
     "tests/receipt_move_gate_test.py",
     "tests/college_page_read_test.py",
+    "tests/text_only_log_test.py",
     "tests/college_page_read_frame_test.py",
     "tests/program_map_parse_test.py",
     "tests/queue_status_test.py",
@@ -104396,6 +104700,23 @@
     "tests/run.js"
    ],
    "adds": [],
+   "push": null,
+   "deploys": [],
+   "chain": [],
+   "urls": []
+  },
+  "live-pages.yml": {
+   "name": "Live pages",
+   "crons": [
+    "19 12 * * *"
+   ],
+   "scripts": [
+    "scripts/install_browser.sh",
+    "scripts/live_pages.js"
+   ],
+   "adds": [
+    "kb/live_pages/latest"
+   ],
    "push": null,
    "deploys": [],
    "chain": [],
@@ -105370,6 +105691,7 @@
   "kb/harvest_scouting",
   "kb/issuer_preseed.json",
   "kb/left_map_decision*.json",
+  "kb/live_pages",
   "kb/memory_audit",
   "kb/mid_forwarding.csv",
   "kb/migrations",
@@ -105392,6 +105714,7 @@
   "kb/reference/blocked_catalog_hunt.json",
   "kb/reference/blocked_hosts.json",
   "kb/reference/blocked_program_colleges.json",
+  "kb/reference/certification_course_words.json",
   "kb/reference/cid_group_followers_read.json",
   "kb/reference/cip_taxonomy_2026-09.pdf",
   "kb/reference/cip_taxonomy_202609.json",
