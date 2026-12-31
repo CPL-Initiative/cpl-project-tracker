@@ -78,6 +78,7 @@ srun "status: csr_proposed_codes.json"            "python3 kb/_csr_propose_codes
 # The harvest's committed-file builds. commons_data.json is a report line below: main builds it (S760).
 srun "status: program_discontinued.json"          "python3 kb/_program_discontinued.py --check"
 srun "status: program_ladders/"                   "python3 kb/_build_program_ladders.py --check"
+srun "status: state_list_programs/"              "python3 kb/_build_state_list_programs.py --check"
 srun "status: program_certs/"                     "python3 kb/_build_program_certs.py --check"
 # The session side of each Progress view, written at checkpoints: course.json, cr.json, exhibit.json,
 # subjects.json and program-requirements.json. Hand-kept, so the check is their shape, never their bytes.

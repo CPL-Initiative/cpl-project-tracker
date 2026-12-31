@@ -10,12 +10,13 @@ const settle = async () => { for (let i = 0; i < 20; i++) await new Promise((r) 
 
 const LIST = { at: "2026-12-27T14:00:00Z", n: 3, counted: 2, colleges: ["Cerritos College", "Norco College"], awards: ["", "A.S. Degree"], platforms: { "Norco College": "courseleaf" },
   rows: [[0, "42158", "Field Ironworkers", 1, 0, 24, 3, 0, 24], [0, "50001", "Welding", 1, 0, 0, 2, 1, 9], [1, "60001", "Uncounted Program", 0, 0]], bars: [70, 96, null] };
-async function open(file, changes) {
+async function open(file, changes, state) {
   const w = new JSDOM('<body><div id="cpl-pathways-root"></div></body>', { runScripts: "outside-only", url: "https://example.org/#cpl-pathways" }).window, asked = [];
   w.eval(DATA); w.eval(ROEP); w.Element.prototype.scrollIntoView = function () {};
   const say = (body, ok) => Promise.resolve({ ok: ok !== false, status: ok === false ? 404 : 200, json: () => Promise.resolve(body) });
   w.fetch = (url) => {
     if (/pathways_index\.json/.test(url)) { asked.push("file"); return file ? say(file) : say(null, false); }
+    if (/state_list_programs\/index\.json/.test(url)) return state ? say(state) : say(null, false);
     if (/program_requirement_records\?/.test(url) && !/college=eq/.test(url)) { asked.push(url); return changes === "down" ? say(null, false) : say(/loaded_at=gte/.test(url) ? changes || [] : []); }
     return say([]);
   };
@@ -27,6 +28,10 @@ async function open(file, changes) {
 }
 
 (async () => {
+  // Programs only the state lists join before the list lands; the table's record wins (Sam, 2026-12-30).
+  const STATE = { programs: [["Norco College", "70001", "State Only", null, 5, 2, 1, 0], ["Norco College", "60001", "Held", null, 5, 1, 0, 0], ["Norco College", "70002", "No Course", null, 0, 0, 0, 0]] };
+  const z = await open(LIST, undefined, STATE), only = z.table.index.filter((r) => r.state);
+  check("a program the state alone lists joins, the table's own stays, and one with no course stays off", only.map((r) => r.control_number).join() === "70001", only);
   const a = await open(LIST);
   check("⭐ (a) the list and its counts come from the file, with one read of the table after it", a.asked[0] === "file" && a.reads().length === 1 && a.table.index.length === 3 && a.table.counted, a.asked);
   check("(a) that read asks for the rows loaded since the file was written, and never for a person's confirm (Sam, 2026-12-30)",

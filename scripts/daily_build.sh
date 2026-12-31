@@ -376,6 +376,11 @@ step "Build the Subjects page's courses by code" <<'STEP'
 python3 kb/_build_subject_courses.py || { git checkout -- kb/status/subject_courses 2>/dev/null || true; echo "::warning title=Subject courses not rebuilt::kb/_build_subject_courses.py failed; the Subjects page's course panel reads yesterday's files under kb/status/subject_courses/."; }
 STEP
 
+# Programs with no catalog record, from the state's list, for CPL Pathways (Sam, 2026-12-30). A failure keeps yesterday's files.
+step "Build the programs only the state lists" <<'STEP'
+python3 kb/_build_state_list_programs.py || { git checkout -- kb/status/state_list_programs 2>/dev/null || true; echo "::warning title=State list programs not rebuilt::kb/_build_state_list_programs.py failed"; }
+STEP
+
 # kb/status/program_ladders/<slug>.json (Sam, 2026-11-27): each program's stack, the certificates it starts from
 # and the degrees and bachelor's it leads to (course containment, program CIP, a curated ladder), for CPL Pathways'
 # catalog-record view. No clock is read, so the same inputs write the same bytes (~5 s). Display only, so a failure
