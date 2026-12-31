@@ -18,11 +18,15 @@ so a newer export takes an addition's place by itself.
     for row, extra in course_list.rows():      # row: the 12 values; extra: None, or the addition's own fields
 """
 import csv
+import hashlib
+import json
 import os
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHEET = os.path.join(HERE, "reference", "coci_course_list.xlsx")
 ADDITIONS = os.path.join(HERE, "reference", "course_list_additions.csv")
+SAVED_OVER = 1_000_000          # bytes: a smaller workbook opens at once, so it is read each time
 COLUMNS = ("College", "CourseControlNumber", "Subject", "Course_Number", "CourseTitle", "UnitValue", "CreditType",
            "Non_Credit_Category", "TopCode", "CIDNumber", "CatalogDescription", "CommonCourseNumber")
 EXTRA = ("card", "beside", "evidence", "confidence", "flag", "source")
@@ -74,19 +78,66 @@ def additions(path: str = ADDITIONS) -> list[dict]:
     return out
 
 
-def rows(sheet: str = SHEET, path: str = ADDITIONS):
-    """Every course: the export's rows as it holds them, then each addition whose number the export does not hold."""
+def _opened(path: str):
+    """The first sheet of a workbook, row by row, as openpyxl gives it."""
     from openpyxl import load_workbook
-    book = load_workbook(sheet, read_only=True)
+    book = load_workbook(path, read_only=True)
     try:
-        lines = book[book.sheetnames[0]].iter_rows(values_only=True)
-        next(lines)                                                   # the header
-        held = set()
-        for row in lines:
-            held.add(control(row[1]))
-            yield row, None
+        yield from book[book.sheetnames[0]].iter_rows(values_only=True)
     finally:
         book.close()
+
+
+def saved_copy(path: str) -> str:
+    """Where a workbook's rows are saved. The name holds the file's own fingerprint, so a changed file has no copy yet
+    and no reader meets an old one."""
+    mark = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for part in iter(lambda: fh.read(1 << 20), b""):
+            mark.update(part)
+    return os.path.join(tempfile.gettempdir(), "cobi_sheet_%s.jsonl" % mark.hexdigest())
+
+
+def _save(path: str, copy: str) -> bool:
+    """Save a workbook's rows, one line each. False where there is no room, or where a value is one JSON does not hold (a date)."""
+    part = "%s.%d" % (copy, os.getpid())
+    try:
+        with open(part, "w", encoding="utf-8") as fh:
+            for row in _opened(path):
+                fh.write(json.dumps(row) + "\n")
+        os.replace(part, copy)
+        return True
+    except (OSError, TypeError):
+        return False
+    finally:
+        if os.path.exists(part):
+            os.remove(part)
+
+
+def sheet_rows(path: str = SHEET):
+    """A workbook's first sheet, row by row with the header first: the same values openpyxl gives, sooner.
+
+    openpyxl takes nine seconds to open the course list, and one run of the tests opens it over and over (S881). The
+    first reading saves the rows in the temp folder; each later one, in any process, reads that copy in half a second.
+    The copy takes its name only once it is whole, so tests running side by side never read half of one."""
+    if os.path.getsize(path) >= SAVED_OVER:
+        copy = saved_copy(path)
+        if os.path.exists(copy) or _save(path, copy):
+            with open(copy, encoding="utf-8") as fh:
+                for line in fh:
+                    yield tuple(json.loads(line))
+            return
+    yield from _opened(path)
+
+
+def rows(sheet: str = SHEET, path: str = ADDITIONS):
+    """Every course: the export's rows as it holds them, then each addition whose number the export does not hold."""
+    lines = sheet_rows(sheet)
+    next(lines)                                                       # the header
+    held = set()
+    for row in lines:
+        held.add(control(row[1]))
+        yield row, None
     for r in additions(path):
         if r["CourseControlNumber"] in held:
             continue

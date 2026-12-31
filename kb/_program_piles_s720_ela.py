@@ -53,6 +53,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import receipts_once as RO  # noqa: E402
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s713 as P  # noqa: E402
 import _program_piles_s714_fullerton as F  # noqa: E402
@@ -173,13 +174,11 @@ def posted_runs() -> dict:
     global _POSTED
     if _POSTED is not None:
         return _POSTED
-    import glob
     out: dict = {}
-    for path in glob.glob(os.path.join(NG.RECEIPTS, "program_requirement_records_*.json")):
+    for path in RO.files(NG.RECEIPTS, "program_requirement_records_*.json"):
         name = os.path.basename(path)
         try:
-            with open(path, encoding="utf-8") as fh:
-                d = json.load(fh)
+            d = RO.load(path)
         except (OSError, ValueError):
             continue
         if not isinstance(d, dict):
@@ -197,7 +196,7 @@ def posted_runs() -> dict:
             # A plan's rows reached the live table only when its migration receipt was filed (an unapplied plan,
             # this module's own receipt among them, posts nothing).
             tag = name[:-len(".json")].rsplit("_", 1)[-1]
-            if not glob.glob(os.path.join(NG.RECEIPTS, "migration_%s_prreq_*.json" % tag)):
+            if not RO.files(NG.RECEIPTS, "migration_%s_prreq_*.json" % tag):
                 continue
             rows = d.get("records") if isinstance(d.get("records"), list) else d.get("moved")
             for r in rows if isinstance(rows, list) else []:

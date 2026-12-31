@@ -73,6 +73,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import receipts_once as RO  # noqa: E402
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s713 as P  # noqa: E402
 import _program_piles_s714_ccsf as C  # noqa: E402
@@ -496,11 +497,10 @@ class LiveRuns:
         out: dict = {}
         kept = []
         multi: dict = {}
-        for path in glob.glob(os.path.join(NG.RECEIPTS, "program_requirement_records_*.json")):
+        for path in RO.files(NG.RECEIPTS, "program_requirement_records_*.json"):
             name = os.path.basename(path)
             try:
-                with open(path, encoding="utf-8") as fh:
-                    d = json.load(fh)
+                d = RO.load(path)
             except (OSError, ValueError):
                 continue
             if not isinstance(d, dict):
@@ -696,10 +696,9 @@ class Pile:
         path; d-multi-run-load-history-proves-run-s731c)."""
         cn = str(filed.get("control_number"))
         hist = self.file_history.get(cn) or []
-        for path in glob.glob(os.path.join(NG.RECEIPTS, "program_requirement_records_college_%s_*.json" % self.slug)):
+        for path in RO.files(NG.RECEIPTS, "program_requirement_records_college_%s_*.json" % self.slug):
             try:
-                with open(path, encoding="utf-8") as fh:
-                    d = json.load(fh)
+                d = RO.load(path)
             except (OSError, ValueError):
                 continue
             runs = [str(r) for r in d.get("extracted_runs") or []]

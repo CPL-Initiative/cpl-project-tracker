@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """kb/course_list.py is the one place the course list is read: MAP's export as it stands, then the courses that programs
 name and the export lacks (docs/plans/missing_courses_plan.md). Run: python3 tests/course_list_test.py"""
+import datetime
+import glob
 import os
 import re
 import subprocess
@@ -48,6 +50,23 @@ def line(**over):
     base.update(over)
     return [base[k] for k in C.COLUMNS + C.EXTRA]
 
+
+# ── the saved copy of a workbook's rows (S881) ──
+kinds = lambda rows: [tuple((type(v).__name__, v) for v in r) for r in rows]
+check(kinds(C.sheet_rows()) == kinds(C._opened(C.SHEET)) and os.path.exists(C.saved_copy(C.SHEET)),
+      "the saved copy of the state's list gives every row openpyxl gives, value for value and kind for kind")
+(over, C.SAVED_OVER), (temp, tempfile.tempdir) = (C.SAVED_OVER, 0), (tempfile.tempdir, tmp)     # the small ones, in this test's folder
+check(kinds(C.sheet_rows(sheet)) == kinds(C._opened(sheet)) and os.path.exists(C.saved_copy(sheet)), "so does a small one, once it is saved")
+other, changed = os.path.join(tmp, "other.xlsx"), load_workbook(sheet)
+changed.worksheets[0]["E2"] = "Another title"
+changed.save(other)
+check(C.saved_copy(other) != C.saved_copy(sheet) and [r[4] for r in C.sheet_rows(other)][1] == "Another title",
+      "a changed workbook has a copy of its own, so no reader meets the old one")
+changed.worksheets[0]["E2"] = datetime.datetime(2026, 12, 31)
+changed.save(other)
+check([r[4] for r in C.sheet_rows(other)][1] == datetime.datetime(2026, 12, 31) and not glob.glob(C.saved_copy(other) + "*"),
+      "a value the copy cannot hold leaves no copy, and the workbook itself is read")
+C.SAVED_OVER, tempfile.tempdir = over, temp
 
 write()
 got = list(C.rows(sheet, extra))
@@ -139,6 +158,24 @@ check(not ALONE - found, "the list names no file that has moved on: %s" % (sorte
 builder = open(os.path.join(ROOT, "excel_to_dashboard.py"), encoding="utf-8").read()
 check("_course_list.rows(raw_xlsx, " in builder and "_load_wb(raw_xlsx" not in builder,
       "the morning build takes its courses through kb/course_list.py")
+
+# The committed receipts, read once (kb/receipts_once.py): the same paths a glob gives, and a changed file is read again.
+import glob  # noqa: E402
+import json  # noqa: E402
+import tempfile  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import receipts_once  # noqa: E402
+for pattern in ("program_requirement_records_*.json", "*s881*.json", "program_*_2026-12-3[01]*.json", "no_such_receipt_*.json"):
+    check(receipts_once.files(receipts_once.RECEIPTS, pattern) == sorted(glob.glob(os.path.join(receipts_once.RECEIPTS, pattern))),
+          "receipts_once lists what glob lists for %s" % pattern)
+with tempfile.TemporaryDirectory() as tmp:
+    one = os.path.join(tmp, "a_1.json")
+    for i, body in enumerate(({"n": 1}, {"n": 22})):
+        with open(one, "w", encoding="utf-8") as f:
+            json.dump(body, f)
+        os.utime(one, ns=(10 ** 18 + i, 10 ** 18 + i))
+        check(receipts_once.load(one) == body, "a receipt that changed is read again (%d)" % i)
+    check(receipts_once.files(tmp, "a_*.json") == [one], "another folder is listed fresh")
 
 print("%d failure(s)" % fails)
 sys.exit(1 if fails else 0)
