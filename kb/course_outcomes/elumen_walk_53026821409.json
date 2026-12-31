@@ -1,0 +1,16 @@
+{
+ "run": "53026821409",
+ "at": "2026-12-31T19:42:14Z",
+ "tenants": [
+  {
+   "tenant": "lmc",
+   "signed_in": true,
+   "departments": 55,
+   "listed": 25,
+   "deactivated": 0,
+   "read": 25,
+   "unread": 0,
+   "stopped": null
+  }
+ ]
+}
