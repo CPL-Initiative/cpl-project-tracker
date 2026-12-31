@@ -3010,6 +3010,16 @@ async function seedMyCollegePage(page, theme) {
   await page.waitForTimeout(300);
 }
 
+/* The same tab on every college: the three totals as open figures over the list they filter, the first in use. */
+async function seedMyCollegeRollup(page, theme) {
+  await seedMyCollegePage(page, theme);
+  await page.evaluate(() => {
+    const press = (sel) => document.querySelector("#college-briefing-root " + sel).click();
+    press("[data-scope-clear]"); press('[data-scope="statewide"]'); press(".cb-roll > button");
+  });
+  await page.waitForTimeout(300);
+}
+
 /* ── The veteran map (S350: First Light, one builder, three targets) ─────────
    The pin exemption and the keyboard checks are shared by the page as a reader
    opens it, the same page dark, and the embedded layout COBI's Military
@@ -4439,6 +4449,22 @@ module.exports = {
     routes: [{ hash: "college-briefing", name: "college-page" }],
     widths: [320, 390, 1440],
     seed: (page) => seedMyCollegePage(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "my-college-rollup": {
+    file: "index.html",
+    title: "My College: every college, a total in use over the list it filters",
+    routes: [{ hash: "college-briefing", name: "roll-up" }],
+    widths: [320, 390, 1440],
+    seed: (page) => seedMyCollegeRollup(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "my-college-rollup-dark": {
+    file: "index.html",
+    title: "My College: every college, a total in use over the list it filters, dark",
+    routes: [{ hash: "college-briefing", name: "roll-up" }],
+    widths: [320, 390, 1440],
+    seed: (page) => seedMyCollegeRollup(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* ── CPL Pathways: a harvested catalog record (S334) ──────────────────────
