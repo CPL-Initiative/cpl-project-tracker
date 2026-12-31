@@ -5352,11 +5352,12 @@
     countsRead[k].catch(function () { delete countsRead[k]; });
     return countsRead[k];
   }
-  /* A sentence typed at a step goes to her with the page it was asked on. What the reader says of themselves (a certificate
+  /* A sentence typed at a step goes to her word for word, with the page it was asked on beside it, never inside it (Sam,
+     2026-12-31: "it added a whole sentence with Murrietta that I never typed"). What the reader says of themselves (a certificate
      they hold, a college, where they are headed) moves the page too (follow); a question leaves it, and her line offers
      the page that fits, one press away. */
   function askHere(text, from) {
-    askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
+    askSierra(text, from, hereWords().replace(/\.$/, ""));
     readHere(text);
   }
   // heard: typed in her own panel. One that names nothing there goes on with what was asked before, so the line stays.
@@ -5485,13 +5486,13 @@
   function hereWords() {
     var L = listMem.L || {}, it = shownIdent !== "none" ? shownItem : null, at = pickedCollege ? " at " + pickedCollege : "";
     var p = it && (it.prog || it);
-    return "I am looking at " + (p ? shownTitle(p.title || p.name || "this pathway") + (p.award ? " (" + awardShort(p.award) + ")" : "") + (p.college ? " at " + p.college : at) : L.partner ? "the " + partnerName(L.partner) + " path, from its academy to a college degree" : L.asked ? "the credit requests" : L.site ? (L.site === "*" ? "the adult schools and college noncredit programs whose classes lead to a certification" : "the classes " + L.site + " teaches and the certifications they lead to") : L.cred ? "the credential \u201C" + L.cred + "\u201D" + (L.school ? ", which " + L.school + " teaches toward," : "") + at : L.found ? "the pathways for \u201C" + L.q + "\u201D" + at : pickedCollege ? "the pathways" + at : "the pathways of every California community college") + ".";
+    return (p ? shownTitle(p.title || p.name || "this pathway") + (p.award ? " (" + awardShort(p.award) + ")" : "") + (p.college ? " at " + p.college : at) : L.partner ? "the " + partnerName(L.partner) + " path, from its academy to a college degree" : L.asked ? "the credit requests" : L.site ? (L.site === "*" ? "the adult schools and college noncredit programs whose classes lead to a certification" : "the classes of " + L.site + ", an adult school or college noncredit program, and the certifications they lead to") : L.cred ? "the credential \u201C" + L.cred + "\u201D" + (L.school ? ", which " + L.school + " teaches toward," : "") + at : L.found ? "the pathways for \u201C" + L.q + "\u201D" + at : pickedCollege ? "the pathways" + at : "the pathways of every California community college") + ".";
   }
   function askBeside() { return !window.matchMedia || window.matchMedia("(min-width:1100px)").matches; }
-  function askSierra(question, from) {
+  function askSierra(question, from, page) {
     var B = window.CPL_SIERRA_BAR;
     sentToHer.push(plainWords(question));
-    if (B && typeof B.ask === "function") { B.ask(question, from); return true; }
+    if (B && typeof B.ask === "function") { B.ask(question, from, page); return true; }
     window.open("sierra/?ask=" + encodeURIComponent(question), "_blank", "noopener");
     return false;
   }
