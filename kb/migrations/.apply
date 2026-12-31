@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-30_s881_outcome_form_words.sql
-name=s881_outcome_form_words
+file=kb/migrations/2026-12-31_s881_statewide_objectives.sql
+name=s881_statewide_objectives

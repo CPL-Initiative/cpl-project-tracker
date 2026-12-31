@@ -489,7 +489,7 @@ def read(src, resolve) -> dict:
             by_day["program_records"][d.isoformat()] = n
     for r in keyset_paged(src.page, "course_outcomes", OUTCOMES_QS):
         d = str(r.get("loaded_at") or "")[:10]
-        if d >= since and r.get("kind") in ("slo", "objective"):
+        if d >= since and r.get("kind") in ("slo", "objective") and not set(r.get("flags") or ()) & set(LO.STAND_IN_FLAGS):
             by_day["outline_rows"][d] = by_day["outline_rows"].get(d, 0) + 1
         cid = resolve(r.get("college"))
         if cid is None:

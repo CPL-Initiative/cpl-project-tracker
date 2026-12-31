@@ -297,7 +297,7 @@ import course_key as CK  # noqa: E402  (the one course key, S761)
 import loaded_outranks_notes as LO  # noqa: E402  (the misfiled flags, S761)
 COURSE_KEY_SQL = CK.COURSE_KEY_SQL
 FOLD_SQL = CK.FOLD_SQL
-MISFILED_SQL = "array[%s]::text[]" % ", ".join("'%s'" % f for f in LO.MISFILED_FLAGS)
+MISFILED_SQL = "array[%s]::text[]" % ", ".join("'%s'" % f for f in LO.NOT_LOADED_FLAGS)
 HARVEST_SQL = """with act as (select college, control_number from coci_college_programs where status = 'Active'),
 rec as (select r.record, r.checks, r.display from program_requirement_records r
         join act a on a.college = r.college and a.control_number = r.control_number),

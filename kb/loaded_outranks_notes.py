@@ -23,12 +23,15 @@ import datetime as dt
 import re
 
 MISFILED_FLAGS = ("tenant_college_differs", "control_number_conflict")
+# Not the college's own print: the statewide outline's objectives, standing in for a common course (kb/_statewide_objectives.py).
+STAND_IN_FLAGS = ("statewide_template",)
+NOT_LOADED_FLAGS = MISFILED_FLAGS + STAND_IN_FLAGS
 STUCK_NOTES = ("none", "held")
 
 
 def counts_toward_loaded(flags) -> bool:
-    """False for a row a misfiled flag marks; every other row counts."""
-    return not (set(flags or ()) & set(MISFILED_FLAGS))
+    """False for a row a misfiled or a stand-in flag marks; every other row counts."""
+    return not (set(flags or ()) & set(NOT_LOADED_FLAGS))
 
 
 def state(have, of, note_state=None, stuck=STUCK_NOTES) -> str:

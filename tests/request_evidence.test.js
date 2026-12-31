@@ -56,7 +56,7 @@ function serve(w, opts, asked) {
     const name = new URL(String(url), BASE).pathname.split("/").pop();
     if (opts.no && opts.no.test(url)) return Promise.resolve({ ok: false, status: 503, json: () => Promise.reject(new Error("503")) });
     if (/map_college_contacts_pub/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve([{ college: "Allan Hancock College", cpl_coordinator_email: "cpl@example.edu,\nsecond@example.edu" }, { college: "Mt. San Antonio College", cpl_coordinator_email: "ask in person" }]) });
-    if (/course_outcomes/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve(/Allan%20Hancock/.test(url) && /AJ%20162/.test(url) ? ROWS : []) });
+    if (/course_outcomes/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve(/Allan%20Hancock/.test(url) && /AJ%20162/.test(url) ? opts.rows || ROWS : []) });
     if (/\.json\.gz$/.test(name)) return Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(Buffer.from(JSON.stringify(shard(name.replace(".json.gz", ""))))) });
     const own = /\/evidence\/ratings\/([a-z0-9]+\.json)$/.exec(new URL(String(url), BASE).pathname), held = own && "library/adopt/evidence/ratings/" + own[1];
     const body = (opts.files || {})[name] || CATALOG_FILES[name] || (held && fs.existsSync(held) ? json(held) : null);
@@ -198,6 +198,11 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
     p = await open(q("CompTIA SecurityX", "CompTIA"), { no });
     check("⭐ E " + name + " unread: the page says so and claims nothing", txt(p.body) === "The comparison did not load.Try again in a moment." && txt(p.d.querySelector("h1")) === "Credit for a certification in a course", txt(p.body).slice(0, 160));
   }
+  // A common course with no objectives of its own shows the statewide outline's (S881): never called the college's own words.
+  const STATE = "https://www.cccco.edu/template.pdf";
+  p = await open(q("CompTIA SecurityX", "CompTIA"), { rows: ROWS.map((r) => (r.kind === "slo" ? r : Object.assign({}, r, { source_url: STATE, source_kind: "other", source_system: "ccn_template", read_run: 20261231, loaded_at: "2026-12-31T00:00:00Z" }))) });
+  check("⭐ A the statewide outline's objectives are named as the state's, and the outcomes as the college's", /The objectives are from the statewide course outline\. The outcomes are the college’s own words, read November 18, 2026\./.test(txt(p.d.querySelector(".ev-rows")))
+    && !!p.d.querySelector('.ev-rows a[href="' + STATE + '"]') && !/outcomes and objectives are the college/.test(txt(p.d.querySelector(".ev-rows"))), txt(p.d.querySelector(".ev-rows")).slice(-420));
   p = await open(q("CompTIA SecurityX", "CompTIA"), { no: /course_outcomes/ });
   check("⭐ E the outcomes unread: no quote is placed in a part we do not hold, and none is added", quotes(p.d.querySelector(".ev-tbl")).every((x) => ["", "Description", "Assignment"].includes(x.part)) && !/this page adds|college’s own words/.test(txt(p.body)) && rowsOf(p.d).length === 10, [...new Set(quotes(p.d.querySelector(".ev-tbl")).map((x) => x.part))].join());
   p = await open(q("Certified Ethical Hacker (CEH)", "EC-Council"), { no: /course_outcomes|credential_skills/ });

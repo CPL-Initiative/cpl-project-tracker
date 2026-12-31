@@ -620,8 +620,13 @@ with tempfile.TemporaryDirectory() as tmp16:
           len(m16) == B.ppm_values_rows(tmp16) == 3 and ("St. Mary's College", "b.edu") in m16, m16)
 col16 = {c["name"]: c for c in d["colleges"]}
 cc16 = col16["Columbia College"]["collection"]
+# Columbia's records counted here from their own files, by the model each names, so one that a later round files moves both sides.
+rec16 = os.path.join(ROOT, "kb", "program_requirements_college", "columbia", "records")
+filed16 = [json.load(open(os.path.join(rec16, f), encoding="utf-8")).get("model") for f in sorted(os.listdir(rec16)) if f.endswith(".json")]
+models16 = {m: filed16.count(m) for m in set(filed16) if m}
 check("(16) ⭐ Columbia: the program reader's model, records, run and cost from the receipts; its SLO read's run, system and kind",
-      cc16["program_reader"]["models"] == {"claude-opus-5-5": 82} and cc16["program_reader"]["run"] == "42471133430" and cc16["program_reader"]["cost_usd"] == 5.46
+      models16 and cc16["program_reader"]["models"] == models16 and cc16["program_reader"]["records"] == len(filed16)
+      and cc16["program_reader"]["run"] == "42471133430" and cc16["program_reader"]["cost_usd"] == 5.46
       and cc16["slo_read"]["run"] == "41979319035" and cc16["slo_read"]["system"] == "elumen" and cc16["slo_read"]["source_kind"] == "catalog", cc16)
 check("(16) Columbia holds no mapper entry and no committed map; Mt. SAC's two maps both name a program in its records",
       cc16["ppm_member"] is None and cc16["maps"]["held"] == 0

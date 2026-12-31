@@ -12,7 +12,7 @@
   "kb/program_outcomes_printed/modesto_junior.json"
  ],
  "counts": {
-  "records": 190,
+  "records": 193,
   "programs_filled": 1,
   "outcomes_added": 4,
   "by_rule": {
@@ -24,9 +24,11 @@
     "rule": "the record's own catalog page prints the set; the page prints no control number"
    }
   },
-  "kept_as_they_are": 189,
-  "left_with_none": 0,
-  "left_with_none_by_reason": {}
+  "kept_as_they_are": 191,
+  "left_with_none": 1,
+  "left_with_none_by_reason": {
+   "outside the round: filed by hand on the round's own day (round 24 of the missing records), from a catalog that prints no outcomes for it": 1
+  }
  },
  "skipped": [
   {
@@ -181,6 +183,13 @@
    "title": "Child Development",
    "award": "A.S. Degree",
    "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06692",
+   "title": "Communication Studies",
+   "award": "A.A. Degree",
+   "holds": 4,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
@@ -692,6 +701,13 @@
    "title": "Philosophy",
    "award": "A.A- T Degree",
    "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32773",
+   "title": "Communication Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
@@ -1218,6 +1234,13 @@
    "award": "Noncredit program",
    "holds": 8,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44877",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "outside the round: filed by hand on the round's own day (round 24 of the missing records), from a catalog that prints no outcomes for it"
   },
   {
    "control_number": "44892",

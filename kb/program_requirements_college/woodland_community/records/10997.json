@@ -1,0 +1,570 @@
+{
+ "college": "Woodland Community College",
+ "control_number": "10997",
+ "shape": "degree",
+ "title": "Social and Behavioral Sciences",
+ "award": "A.A. Degree",
+ "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=189",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-31; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 43,
+   "codes": [
+    "AG5",
+    "AJ10",
+    "ANTHR2",
+    "ANTHR3",
+    "CDEVC1000",
+    "COMMC1004",
+    "ECE3",
+    "ECE31",
+    "ECE42",
+    "ECONC2001",
+    "ECONC2002",
+    "ETHN1",
+    "ETHN11",
+    "ETHN15",
+    "ETHN17",
+    "ETHN2",
+    "ETHN20",
+    "ETHN21",
+    "ETHN6",
+    "HIST4A",
+    "HIST4B",
+    "HIST5A",
+    "HIST5B",
+    "HISTC1001",
+    "HISTC1002",
+    "POLS2",
+    "POLS4",
+    "POLS7",
+    "POLSC1000",
+    "PSYCC1000",
+    "PSYCH12",
+    "PSYCH22",
+    "PSYCH31",
+    "PSYCH33",
+    "PSYCH41",
+    "PSYCH46",
+    "SOCIC1000",
+    "SOCIL10",
+    "SOCIL2",
+    "SOCIL5",
+    "SOCIL6",
+    "SPECH6",
+    "SPECH8"
+   ],
+   "flagged": [
+    "AG5",
+    "AJ10",
+    "ANTHR2",
+    "ANTHR3",
+    "CDEVC1000",
+    "COMMC1004",
+    "ECE3",
+    "ECE31",
+    "ECE42",
+    "ECONC2001",
+    "ECONC2002",
+    "ETHN1",
+    "ETHN11",
+    "ETHN15",
+    "ETHN17",
+    "ETHN2",
+    "ETHN20",
+    "ETHN21",
+    "ETHN6",
+    "HIST4A",
+    "HIST4B",
+    "HIST5A",
+    "HIST5B",
+    "HISTC1001",
+    "HISTC1002",
+    "POLS2",
+    "POLS4",
+    "POLS7",
+    "POLSC1000",
+    "PSYCC1000",
+    "PSYCH12",
+    "PSYCH22",
+    "PSYCH31",
+    "PSYCH33",
+    "PSYCH41",
+    "PSYCH46",
+    "SOCIC1000",
+    "SOCIL10",
+    "SOCIL2",
+    "SOCIL5",
+    "SOCIL6",
+    "SPECH6",
+    "SPECH8"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     39.0,
+     39.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     21.0,
+     21.0
+    ],
+    "why": [],
+    "minimum": true,
+    "fill": [
+     21.0,
+     21.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 3,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "SOCIAL AND BEHAVIORAL SCIENCES (A.A.)",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "WCC Graduation and General Education requirements",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 21,
+    "max": 21
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Demonstrate critical thinking about the social world by evaluating theories and evidence from multiple social science disciplines.",
+    "Demonstrate global awareness of diverse social structures, concepts, and constructs.",
+    "Demonstrate knowledge of the scientific method and the range of research methodologies used in social and behavioral sciences.",
+    "Demonstrate personal and social responsibility through articulating the mutually constituting relationship between self and society."
+   ],
+   "careers": [
+    "social and community service managers",
+    "researchers",
+    "educators"
+   ],
+   "degree_total_minimum": true,
+   "electives_fill_words": "additional degree-applicable coursework to reach 60 units"
+  },
+  "blocks": [
+   {
+    "name": "Select 18 units from courses that meet the WCC General Education Area 4 (Social and Behavioral Sciences) requirements",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "AG5",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AJ10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHR2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHR3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMMC1004",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CDEVC1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE31",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE42",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONC2001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONC2002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHN1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHN2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHN6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHN11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHN15",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHN17",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHN20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHN21",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTC1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTC1002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST4A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST4B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST5A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST5B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLSC1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS4",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS7",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCC1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCH12",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCH22",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCH31",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCH33",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCH41",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCH46",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIC1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIL2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIL5",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIL6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIL10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPECH6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPECH8",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The section prints no list of courses. It names an area of the college's general education requirements, and the courses here are that area as the catalog prints it on PDF page 67, dated 'Updated as of June 23, 2026'. The area names its courses by subject and number, such as 'Agriculture 5'. Each course's code and units come from its own entry in the same catalog, such as 'AJ10 Introduction to Criminal Justice System 3.0 units'.",
+   "The section asks for courses of the area 'from at least 3 different disciplines', each completed with a C or better.",
+   "The section prints 42 units beside 'WCC Graduation and General Education requirements, including additional degree-applicable coursework to reach 60 units'. The college asks for 'a minimum of 21 units of general education in Areas 1–6 and health requirement' (PDF page 66).",
+   "The area names Early Childhood Education 3, which has no entry of its own: the entry of CDEVC1000 says it is 'Not open for credit to students with credit in ECE3'. It is listed here without units."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261231",
+ "hand_filed": {
+  "batch": "hand_filed_20261231_missing_24",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=189",
+  "retrieved": "2026-12-31 02:14 to 02:33 UTC",
+  "match_confidence": 95,
+  "match_why": "the section's own heading is the state's title and award, 'SOCIAL AND BEHAVIORAL SCIENCES (A.A.)'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-24-s881",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52884639652, 52888051231",
+   "by": "the missing-records worker (S881)",
+   "filed_by": "the missing-records worker (S881)"
+  },
+  "staged_sha256": "6a2a19fbff921f05948eb6bcddb8c1d5578910936825946ade3602a7a491e296",
+  "parser_notes": [
+   "the program's own section, PDF p.189, and the area it names on p.67; one list, 43 course rows, 4 outcomes"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
