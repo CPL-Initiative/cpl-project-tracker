@@ -29,6 +29,15 @@
  },
  "under_80": 45,
  "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before is null or names another file; the rows: the rollback in each receipt, kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json for a re-read and kb/receipts/program_requirement_records_college_<slug>_<run>.json for a load",
+ "live": {
+  "read_at": "2026-12-31T03:16Z",
+  "records": 55,
+  "live": 55,
+  "with_courses": 10,
+  "shown": 54,
+  "to_show": "North Orange Continuing Education 46253, loaded at 02:59Z (run 52890304344), after the display step of 02:56Z (run 52889527189); the next display step shows it",
+  "receipts": "kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json, one for each of 23 colleges, and the loads of two records that had no live row (Fullerton 18750, North Orange 46253); none failed"
+ },
  "colleges": {
   "bakersfield": {
    "college": "Bakersfield College",
