@@ -4,66 +4,44 @@
  "shape": "certificate",
  "title": "Fashion Design",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/fashion/advanced-fashion-design-certificate/",
+ "source_url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/fashion/fashion-design-certificate/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 8148,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 8148,
-    "output_tokens": 3018,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 3018,
-  "output_tokens_details": {
-   "thinking_tokens": 1285
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.09295,
- "ms": 25707,
- "seconds": 26.1,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 16,
+   "placed": 7,
    "listed": 16,
-   "share": 1.0,
-   "missing": [],
+   "share": 0.438,
+   "missing": [
+    "FASH107F",
+    "FASH145F",
+    "FASH152F",
+    "FASH201F",
+    "FASH209F",
+    "FASH242F",
+    "FASH244F",
+    "FASH60F",
+    "FASH93F"
+   ],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 4,
+   "count": 5,
    "codes": [
+    "FASH110F",
     "FASH186F",
-    "FASH260F",
+    "FASH188F",
     "FASH284F",
     "FASH88F"
    ],
    "flagged": [
+    "FASH110F",
     "FASH186F",
-    "FASH260F",
+    "FASH188F",
     "FASH284F",
     "FASH88F"
    ],
@@ -73,12 +51,12 @@
    "pass": true,
    "status": "equal",
    "computed": [
-    41.0,
-    45.0
+    31.0,
+    33.0
    ],
    "stated": [
-    41.0,
-    45.0
+    31.0,
+    33.0
    ],
    "against": "program",
    "why": []
@@ -88,17 +66,17 @@
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 4,
    "courses": 0,
-   "count": 0,
+   "count": 4,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 4,
    "not_verbatim": [],
    "pass": true
   },
@@ -109,11 +87,11 @@
  },
  "record": {
   "program": {
-   "section_heading": "Advanced Fashion Design Certificate",
+   "section_heading": "Fashion Design Certificate",
    "measure": "units",
    "total_units": {
-    "min": 41,
-    "max": 45
+    "min": 31,
+    "max": 33
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -130,18 +108,28 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
-   "careers": []
+   "outcomes": [
+    "Identify the basic fashion design principles and apply them to design a multi-piece fashion collection.",
+    "Demonstrate an understanding of design and construction of apparel by creating multiple garment patterns to assemble a multi-piece fashion ensemble.",
+    "Articulate personal values and goals as well explain the mindset, attitudes to achieve their professional success in the fashion industry.",
+    "Create seam and embellishment details for the purpose of communicating how the garments are to be constructed."
+   ],
+   "careers": [
+    "assistant designer",
+    "design",
+    "technical design",
+    "merchandising"
+   ]
   },
   "blocks": [
    {
-    "name": "Advanced Fashion Design Certificate Required Courses (37-39 units):",
+    "name": "Required Courses",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 37,
-     "max": 39
+     "min": 31,
+     "max": 33
     },
     "courses": [
      {
@@ -159,22 +147,8 @@
       "catalog_addition": true
      },
      {
-      "code": "FASH 093 F",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "FASH 101 F",
       "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "FASH 107 F",
-      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -194,6 +168,13 @@
       "catalog_addition": false
      },
      {
+      "code": "FASH 110 F",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
       "code": "FASH 150 F",
       "units": 3,
       "units_max": null,
@@ -208,29 +189,15 @@
       "catalog_addition": true
      },
      {
-      "code": "FASH 201 F",
-      "units": 2,
+      "code": "FASH 188 F",
+      "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "FASH 206 F",
       "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "FASH 209 F",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "FASH 242 F",
-      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -250,64 +217,72 @@
       "catalog_addition": false
      }
     ]
-   },
-   {
-    "name": "Advanced Fashion Design Certificate Restricted Electives (4-6 units):",
-    "rule": "choose_units",
-    "minimum": 4,
-    "option_group": null,
-    "stated": {
-     "min": 4,
-     "max": 6
-    },
-    "courses": [
-     {
-      "code": "FASH 060 F",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "FASH 145 F",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "FASH 152 F",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "FASH 244 F",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "FASH 260 F",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
    }
   ],
   "course_outcomes": [],
-  "missing_explained": [],
-  "notes": [
-   "The source page is the Advanced Fashion Design Certificate (62-66 units, program code 2C36787), not the Fashion Design Certificate itself. The award named here (Certificate of Achievement 30 to fewer than 60 units) and the closed list match the Fashion Design Certificate, which the page says is embedded in the Advanced certificate: 'The student is required to complete the Fashion Design Certificate (41-45 units) plus the Advanced Fashion Design Certificate requirements of 21 units.'",
-   "Recorded only the first two blocks (Required Courses 37-39 units and Restricted Electives 4-6 units, which sum to the stated 41-45), read as the Fashion Design Certificate portion even though the catalog labels them 'Advanced Fashion Design Certificate Required Courses' and '... Restricted Electives'. total_units 41-45 is taken from the description sentence, not a printed table total. Reviewer should verify against the Fashion Design Certificate's own catalog page.",
-   "Not recorded: the Advanced-only blocks 'Required Courses (19 units)' (ART 139 F, FASH 110 F, FASH 183 F, FASH 188 F, FASH 211 F, FASH 285 F, FASH 288 F) and 'Restricted Electives (2 units)' (FASH 085 F, FASH 090 F), and the page's 'Total Units 62-66'.",
-   "The page's careers (fashion design room assistant, assistant designer) and its three Program Student Learning Outcomes are printed for the Advanced Fashion Design Certificate, so they were not recorded for this award. The outcomes tab also numbers two outcomes as 'Outcome 2'.",
-   "FASH 299 F is printed with 2-4 units; the closed list stores 2."
-  ]
+  "missing_explained": [
+   {
+    "code": "FASH 060 F",
+    "why": "not on the program's page"
+   },
+   {
+    "code": "FASH 093 F",
+    "why": "not on the program's page"
+   },
+   {
+    "code": "FASH 107 F",
+    "why": "not on the program's page"
+   },
+   {
+    "code": "FASH 145 F",
+    "why": "not on the program's page"
+   },
+   {
+    "code": "FASH 152 F",
+    "why": "not on the program's page"
+   },
+   {
+    "code": "FASH 201 F",
+    "why": "not on the program's page"
+   },
+   {
+    "code": "FASH 209 F",
+    "why": "not on the program's page"
+   },
+   {
+    "code": "FASH 242 F",
+    "why": "not on the program's page"
+   },
+   {
+    "code": "FASH 244 F",
+    "why": "not on the program's page"
+   }
+  ],
+  "notes": []
  },
- "extracted_run": "38675136988"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52914381649",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/fashion/fashion-design-certificate/",
+  "retrieved": "2026-12-30 22:15-22:17 PT",
+  "match_confidence": 100,
+  "match_why": "the page prints the program's own number, 2C21273",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "3173dcb6be0f66a97707509698383a88a4df38e31ab549f5fd9c56d5d26e4cb0",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (20 listed)"
+ }
 }

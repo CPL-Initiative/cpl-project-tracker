@@ -1,0 +1,28 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 31140, 32120. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Mt. San Jacinto College",
+ "questions": {
+  "index": "Which of the program's titles the catalog's own list of programs names, with its award."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "why": "31140, 32120: the list of degrees and certificates",
+   "capture_view": true,
+   "links": "business\\s+admin|communications?\\s+studies",
+   "links_cap": 60,
+   "part": {
+    "only": "business\\s+admin|communications?\\s+studies",
+    "lines": 60
+   }
+  }
+ ]
+}

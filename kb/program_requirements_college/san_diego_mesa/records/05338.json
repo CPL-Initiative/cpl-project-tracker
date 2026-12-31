@@ -4,43 +4,9 @@
  "shape": "degree",
  "title": "Spanish",
  "award": "A.A. Degree",
- "source_url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17654",
- "record_shape": 4,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 10165,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 10165,
-    "output_tokens": 2729,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2729,
-  "output_tokens_details": {
-   "thinking_tokens": 389
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.09524,
- "ms": 19913,
- "seconds": 20.5,
- "parts": null,
+ "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17720",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -54,92 +20,23 @@
    "pass": true
   },
   "invented": {
-   "count": 34,
-   "codes": [
-    "CHIC135",
-    "CHIC138",
-    "CHIN101",
-    "CHIN102",
-    "CHIN201",
-    "COMS135",
-    "COMS170",
-    "ENGL202",
-    "ENGL215",
-    "ENGL216",
-    "FREN101",
-    "FREN102",
-    "FREN201",
-    "GERM101",
-    "GERM102",
-    "GERM201",
-    "HIST120",
-    "HIST121",
-    "ITAL101",
-    "ITAL102",
-    "ITAL201",
-    "JAPN101",
-    "JAPN102",
-    "JAPN201",
-    "JOUR202",
-    "RUSS101",
-    "RUSS102",
-    "RUSS201",
-    "SPAN101",
-    "SPAN215",
-    "SPAN216",
-    "VIET101",
-    "VIET102",
-    "VIET201"
-   ],
-   "flagged": [
-    "CHIC135",
-    "CHIC138",
-    "CHIN101",
-    "CHIN102",
-    "CHIN201",
-    "COMS135",
-    "COMS170",
-    "ENGL202",
-    "ENGL215",
-    "ENGL216",
-    "FREN101",
-    "FREN102",
-    "FREN201",
-    "GERM101",
-    "GERM102",
-    "GERM201",
-    "HIST120",
-    "HIST121",
-    "ITAL101",
-    "ITAL102",
-    "ITAL201",
-    "JAPN101",
-    "JAPN102",
-    "JAPN201",
-    "JOUR202",
-    "RUSS101",
-    "RUSS102",
-    "RUSS201",
-    "SPAN101",
-    "SPAN215",
-    "SPAN216",
-    "VIET101",
-    "VIET102",
-    "VIET201"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": true,
    "status": "equal",
    "computed": [
-    18.0,
-    18.0
+    21.0,
+    21.0
    ],
    "stated": [
-    18.0,
-    18.0
+    21.0,
+    21.0
    ],
+   "against": "program",
    "why": []
   },
   "repeated": {
@@ -147,9 +44,9 @@
    "pass": true
   },
   "outcomes": {
-   "program": 6,
+   "program": 3,
    "courses": 0,
-   "count": 6,
+   "count": 3,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
@@ -161,46 +58,55 @@
    "not_verbatim": [],
    "pass": true
   },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
   "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Liberal Arts and Sciences: Language Arts and Humanities-Spanish - Associate of Arts Degree: Mesa",
+   "section_heading": "Spanish - Associate of Arts Degree: Mesa",
    "measure": "units",
    "total_units": {
-    "min": 18,
-    "max": 18
+    "min": 21,
+    "max": 21
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
    "outcomes": [
-    "Analyze problems, conceptualize theses, develop arguments, weigh evidence, and derive conclusions.",
-    "Articulate the critical thinking outcomes in writing and/or speaking or by other modes of communication.",
-    "Analyze one’s own actions, to see the perspectives of other persons, and to work effectively with others in groups.",
-    "Understand one’s role in society, take responsibility for one’s own actions, make ethical decisions in complex situations, and participate actively in a diverse democracy.",
-    "Articulate similarities and contrasts among cultures, times and environments, describe and explain cultural pluralism and knowledge of global issues.",
-    "Explain the applications of technology and to use technology in ways appropriate to the situation. This outcome includes information competency skills."
+    "Demonstrate level-appropriate proficiency on the ACTFL scale in understanding, speaking, reading, and writing of the targeted language.",
+    "Utilize targeted language skills to complete a general program of lower division coursework, pursue language study at the transfer level, for personal enrichment, or for professional development.",
+    "Apply knowledge of and sensitivity to aspects of behavior, attitudes, and values of targeted language-speaking countries to connect with the global community."
    ],
    "careers": []
   },
   "blocks": [
    {
-    "name": "COURSES REQUIRED FOR THE MAJOR:",
+    "name": "COURSES REQUIRED FOR THE MAJOR",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 15,
-     "max": 15
+     "min": 21,
+     "max": 21
     },
     "courses": [
-     {
-      "code": "SPAN 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
      {
       "code": "SPAN 102",
       "units": 5,
@@ -212,27 +118,9 @@
       "code": "SPAN 201",
       "units": 5,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "SPAN 215",
-        "units": 5,
-        "catalog_addition": true
-       }
-      ],
+      "alternatives": [],
       "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Select a minimum of 3 units:",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
+     },
      {
       "code": "SPAN 202",
       "units": 5,
@@ -253,243 +141,34 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "SPAN 216",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CHIN 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "JAPN 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "FREN 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "GERM 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ITAL 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "RUSS 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "VIET 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CHIN 102",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "JAPN 102",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "FREN 102",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "GERM 102",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ITAL 102",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "RUSS 102",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "VIET 102",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CHIN 201",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "JAPN 201",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "FREN 201",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "GERM 201",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ITAL 201",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "RUSS 201",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "VIET 201",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 202",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 215",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 216",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CHIC 135",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CHIC 138",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "HIST 120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "HIST 121",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "COMS 135",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "COMS 170",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "JOUR 202",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      }
     ]
    }
   ],
   "course_outcomes": [],
   "missing_explained": [],
-  "notes": [
-   "A stray '5.0' is printed after SPAN 102 in the required list, before the SPAN 201 OR SPAN 215 row; read as the units of the SPAN 201/SPAN 215 choice. Reviewer should check.",
-   "The text names university majors ('Foreign Language (all)', 'Spanish language') but no careers; careers left empty.",
-   "No GE pattern is named; the text only states Liberal Arts and Sciences degrees require 60 transferable units to CSU, UC, or a private/independent institution.",
-   "Total Units: 18.0 is the major total (15 required + minimum 3 elective units); the 60-unit degree total is not recorded.",
-   "Course descriptions after the requirements list are cut off mid-text at CHIN 101; this does not affect the requirements."
-  ]
+  "notes": []
  },
- "extracted_run": "38282023973"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52912168106",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17720",
+  "retrieved": "2026-12-30 21:57-22:06 PT",
+  "match_confidence": 95,
+  "match_why": "the page's heading is the program's title and award, and it prints all 5 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "5cf320ab6d5a869697b6bb35795101372709715482c09e2f9c0e01b6f5a35ea6",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (5 listed)"
+ }
 }

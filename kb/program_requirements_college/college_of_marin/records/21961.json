@@ -4,9 +4,9 @@
  "shape": "certificate",
  "title": "Early Childhood Education",
  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
- "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-foundations-in-early-childhood-education-fall-2025-credit-noncredit",
+ "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-early-childhood-education-teacher-permit-pathway-fall-2026-credit-noncredit",
  "record_shape": 6,
- "model": "none (deterministic parse of the eLumen catalog program page via its public content feed, staged 2026-12-14; not an extraction run)",
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -24,38 +24,88 @@
    "pass": false
   },
   "invented": {
-   "count": 5,
+   "count": 31,
    "codes": [
+    "ANTH101",
+    "ANTH101L",
+    "ART112",
+    "ART130",
+    "ASL101",
+    "ASTR101",
+    "ASTR117L",
+    "BUS163",
     "ECE101",
     "ECE110",
     "ECE112",
     "ECE114",
-    "ECE115"
+    "ECE115",
+    "ECE116",
+    "ECE131",
+    "ECE208",
+    "ECE280",
+    "ENGL120SL",
+    "ENGL150SL",
+    "ENGLC1000",
+    "ETST112",
+    "ETST121",
+    "GEOG101",
+    "GEOG101L",
+    "GEOL120",
+    "GEOL120L",
+    "PSY114",
+    "SPAN101",
+    "SPAN108A",
+    "STAT115",
+    "STATC1000"
    ],
    "flagged": [
+    "ANTH101",
+    "ANTH101L",
+    "ART112",
+    "ART130",
+    "ASL101",
+    "ASTR101",
+    "ASTR117L",
+    "BUS163",
     "ECE101",
     "ECE110",
     "ECE112",
     "ECE114",
-    "ECE115"
+    "ECE115",
+    "ECE116",
+    "ECE131",
+    "ECE208",
+    "ECE280",
+    "ENGL120SL",
+    "ENGL150SL",
+    "ENGLC1000",
+    "ETST112",
+    "ETST121",
+    "GEOG101",
+    "GEOG101L",
+    "GEOL120",
+    "GEOL120L",
+    "PSY114",
+    "SPAN101",
+    "SPAN108A",
+    "STAT115",
+    "STATC1000"
    ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    15.0,
-    15.0
+    40.0,
+    43.0
    ],
    "stated": [
-    12.0,
-    12.0
+    40.0,
+    43.0
    ],
    "against": "program",
-   "why": [
-    "the blocks sum to 15.0-15.0; the catalog states 12.0-12.0"
-   ]
+   "why": []
   },
   "repeated": {
    "codes": [],
@@ -83,11 +133,11 @@
  },
  "record": {
   "program": {
-   "section_heading": "Certificate of Achievement, Foundations in Early Childhood Education",
+   "section_heading": "Certificate of Achievement, Early Childhood Education Teacher Permit Pathway",
    "measure": "units",
    "total_units": {
-    "min": 12,
-    "max": 12
+    "min": 40,
+    "max": 43
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -105,7 +155,7 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Integrate understanding of the needs, characteristics, and multiple influences on the development of children birth to age eight as related to high quality care and education.",
+    "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education.",
     "Design, implement, and evaluate environments and activities that support positive, developmental play and learning outcomes for all young children.",
     "Apply effective guidance and interaction strategies that support all children’s social learning, identity and self-confidence.",
     "Develop strategies that promote partnerships between programs, teachers, families and their communities.",
@@ -115,41 +165,29 @@
   },
   "blocks": [
    {
-    "name": "1. Choose one of the following courses",
+    "name": "Required Core",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 3,
-     "max": 3
+     "min": 24,
+     "max": 24
     },
     "courses": [
      {
       "code": "ECE101",
       "units": 3,
       "units_max": null,
-      "alternatives": [],
+      "alternatives": [
+       {
+        "code": "ECE110",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
       "catalog_addition": true
      },
-     {
-      "code": "ECE110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "2. Required Core",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 9,
-     "max": 9
-    },
-    "courses": [
      {
       "code": "ECE112",
       "units": 3,
@@ -170,6 +208,248 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
+     },
+     {
+      "code": "ECE116",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE208",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE280",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "GE Requirements - English",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "ENGL120SL",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL150SL",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLC1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "GE Requirements - Math or Science",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "STATC1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT115",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS163",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTH101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTH101L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ASTR101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ASTR117L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG101L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL120L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "GE Requirements - Social Sciences",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "PSY114",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "GE Requirements - Fine Arts or Humanities",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "ART112",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ASL101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN108A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "GE Requirements - Ethnic Studies",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ETST112",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETST121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
      }
     ]
    }
@@ -178,32 +458,30 @@
   "missing_explained": [],
   "notes": []
  },
- "extracted_run": "20261216",
  "catalog_year": "2026-2027",
+ "extracted_run": "52914381649",
  "hand_filed": {
-  "batch": "hand_filed_20261214_rounds",
-  "confidence": 60,
+  "batch": "reread_20261231_namesake",
+  "confidence": 75,
   "public": false,
-  "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-foundations-in-early-childhood-education-fall-2025-credit-noncredit",
-  "retrieved": "2026-12-14 17:59 PT",
-  "match_confidence": 80,
-  "match_why": "one title contains the other (Early Childhood Education vs , Foundations in Early Childhood Education)",
-  "machine_bar": 35,
+  "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-early-childhood-education-teacher-permit-pathway-fall-2026-credit-noncredit",
+  "retrieved": "2026-12-30 22:15-22:17 PT",
+  "match_confidence": 75,
+  "match_why": "a close match: the page adds Teacher Permit Pathway to the program's title, and it is the one certificate of the department's three that has no other number",
+  "machine_bar": 0,
   "flags": [
-   "units_dont_add_up",
+   "close_match_verify",
+   "course_added",
    "no_state_course_list"
   ],
   "parser_issues": [],
   "handoff": {
-   "branch": "cobix/handoff-20261215-commons-cards",
-   "commit": "339688851d",
-   "folder": "handoffs/20261215/staged-446",
-   "note": "FOR_SKY.md",
-   "by": "COBIx's Programs bot (cobi-cto)",
-   "filed_by": "S819"
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
   },
-  "staged_sha256": "618ef6c648c785ba8fd3255f6c093ce9d82d76e7ed4796be3abb2e3d3cda2689",
-  "closed_list": "none: the state Program Course File lists no course for this program",
-  "why_below_80": "units check is unequal"
+  "staged_sha256": "c34bb0cb0ee4a3f8923adb5feedbd485658b8be95bd2ecb99c2263a836a432d0",
+  "parser_notes": [],
+  "closed_list": "none: the state's Program Course File lists no course for this program"
  }
 }

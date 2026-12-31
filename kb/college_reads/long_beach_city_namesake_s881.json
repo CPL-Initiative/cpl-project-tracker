@@ -1,0 +1,140 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 11315, 21014, 30676, 31215, 37308, 37346, 37497, 37767, 37770. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Long Beach City College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/medical-assisting-program/medical-assisting-clinical-option-certificate-achievement/",
+   "why": "11315",
+   "capture_view": true,
+   "part": [
+    {
+     "from": "^(Medical Assisting: Clinical Option[^\\n]*)\\n\\1$",
+     "to": "^LBCC Social Media"
+    },
+    {
+     "from": "^\\[Tab: ",
+     "to": "^Close this window"
+    }
+   ]
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/baking-pastry-arts/baking--pastry-arts-certificate-achievement/",
+   "why": "21014",
+   "capture_view": true,
+   "part": [
+    {
+     "from": "^(Baking[^\\n]*)\\n\\1$",
+     "to": "^LBCC Social Media"
+    },
+    {
+     "from": "^\\[Tab: ",
+     "to": "^Close this window"
+    }
+   ]
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/engineering-technology/engineering-technology-certificate-achievement/",
+   "why": "37346",
+   "capture_view": true,
+   "part": [
+    {
+     "from": "^(Engineering Technology[^\\n]*)\\n\\1$",
+     "to": "^LBCC Social Media"
+    },
+    {
+     "from": "^\\[Tab: ",
+     "to": "^Close this window"
+    }
+   ]
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/electrical-technology-high-voltage-test-technician/high-voltage-test-technician-certificate-achievement/",
+   "why": "37308",
+   "capture_view": true,
+   "part": [
+    {
+     "from": "^(High Voltage Test Technician[^\\n]*)\\n\\1$",
+     "to": "^LBCC Social Media"
+    },
+    {
+     "from": "^\\[Tab: ",
+     "to": "^Close this window"
+    }
+   ]
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/electrical-technology-general-industrial-electrician/general-industrial-electrician-certificate-achievement/",
+   "why": "37497",
+   "capture_view": true,
+   "part": [
+    {
+     "from": "^(General Industrial Electrician[^\\n]*)\\n\\1$",
+     "to": "^LBCC Social Media"
+    },
+    {
+     "from": "^\\[Tab: ",
+     "to": "^Close this window"
+    }
+   ]
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/electrical-technology-traffic-signal-technician/traffic-signal-technician-certificate-achievement/",
+   "why": "37767",
+   "capture_view": true,
+   "part": [
+    {
+     "from": "^(Traffic Signal Technician[^\\n]*)\\n\\1$",
+     "to": "^LBCC Social Media"
+    },
+    {
+     "from": "^\\[Tab: ",
+     "to": "^Close this window"
+    }
+   ]
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/electrical-technology-solar-installation-maintenance/solar-installation-maintenance-certificate-achievement/",
+   "why": "37770",
+   "capture_view": true,
+   "part": [
+    {
+     "from": "^(Solar Installation and Maintenance[^\\n]*)\\n\\1$",
+     "to": "^LBCC Social Media"
+    },
+    {
+     "from": "^\\[Tab: ",
+     "to": "^Close this window"
+    }
+   ]
+  }
+ ]
+}

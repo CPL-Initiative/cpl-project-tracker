@@ -6,498 +6,163 @@
  "award": "A.A- T Degree",
  "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=74",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 11387,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 11387,
-    "output_tokens": 3933,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 3933,
-  "output_tokens_details": {
-   "thinking_tokens": 1546
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.12421,
- "ms": 30423,
- "seconds": 30.8,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 19,
+   "placed": 0,
    "listed": 21,
-   "share": 0.905,
+   "share": 0.0,
    "missing": [
+    "ART103",
     "ARTHC1100",
-    "ENGLC1001"
+    "BIOLOGY3",
+    "CHDEV1",
+    "COMMC1000",
+    "DANCEST805",
+    "EDUC1",
+    "ENGLC1000",
+    "ENGLC1001",
+    "ENGLISH102",
+    "GEOG7",
+    "GEOLOGY1",
+    "GEOLOGY6",
+    "HISTC1001",
+    "HISTORY86",
+    "MATH215",
+    "MUSIC111",
+    "PHYSSC1",
+    "PHYSSC14",
+    "POLSC1000",
+    "THEATER100"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "ART103",
+    "ARTHC1100",
+    "BIOLOGY3",
+    "CHDEV1",
+    "COMMC1000",
+    "DANCEST805",
+    "EDUC1",
+    "ENGLC1000",
+    "ENGLC1001",
+    "ENGLISH102",
+    "GEOG7",
+    "GEOLOGY1",
+    "GEOLOGY6",
+    "HISTC1001",
+    "HISTORY86",
+    "MATH215",
+    "MUSIC111",
+    "PHYSSC1",
+    "PHYSSC14",
+    "POLSC1000",
+    "THEATER100"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 15,
-   "codes": [
-    "ANTHRO103",
-    "ENGLC1000E",
-    "ENGLISH203",
-    "ENGLISH204",
-    "ENGLISH205",
-    "ENGLISH206",
-    "ENGLISH207",
-    "ENGLISH208",
-    "ENGLISH218",
-    "ESL110",
-    "HISTORY87",
-    "MATH216",
-    "PHILOS1",
-    "PHILOS20",
-    "PHILOS33"
-   ],
-   "flagged": [
-    "ANTHRO103",
-    "ENGLC1000E",
-    "ENGLISH203",
-    "ENGLISH204",
-    "ENGLISH205",
-    "ENGLISH206",
-    "ENGLISH207",
-    "ENGLISH208",
-    "ENGLISH218",
-    "ESL110",
-    "HISTORY87",
-    "MATH216",
-    "PHILOS1",
-    "PHILOS20",
-    "PHILOS33"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    32.0,
-    33.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    32.0,
-    33.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     84.0,
-     86.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "overlap": true
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 3,
+   "program": 0,
    "courses": 0,
-   "count": 3,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 1,
+   "count": 0,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Elementary Teacher Education: Integrated Programs - Associate in Arts Transfer (AA-T) Degree",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 32,
-    "max": 33
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
-    "min": 18,
-    "max": 19
+    "min": null,
+    "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Defend an educational position, view, or theory",
-    "Develop an educational philosophy",
-    "Summarize practical knowledge of the teaching profession"
-   ],
-   "careers": [
-    "elementary and special education teachers"
-   ]
+   "outcomes": [],
+   "careers": []
   },
-  "blocks": [
-   {
-    "name": "REQUIRED CORE COURSES",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 25,
-     "max": 26
-    },
-    "courses": [
-     {
-      "code": "BIOLOGY 003",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CH DEV 001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ENGL C1000E",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
-        "code": "E.S.L. 110",
-        "units": 4,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "EDUC 001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "POLS C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST C1001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGLISH 102",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ENGLISH 218",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
-        "code": "HISTORY 086",
-        "units": 3,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "LIST A (Geology sequence)",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "List A",
-    "stated": {
-     "min": 4,
-     "max": 4
-    },
-    "courses": [
-     {
-      "code": "GEOLOGY 001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOLOGY 006",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "LIST A (Physical Science sequence)",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "List A",
-    "stated": {
-     "min": 4,
-     "max": 4
-    },
-    "courses": [
-     {
-      "code": "PHYS SC 001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYS SC 014",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "LIST B",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "ART 103",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "DANCEST 805",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MUSIC 111",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEATER 100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "LIST C (Optional)",
-    "rule": "recommended",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 0,
-     "max": 12
-    },
-    "courses": [
-     {
-      "code": "ANTHRO 103",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGLISH 203",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGLISH 204",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGLISH 205",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGLISH 206",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGLISH 207",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGLISH 208",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "GEOG 007",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY 087",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MATH 215",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 216",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PHILOS 001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PHILOS 020",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PHILOS 033",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "ARTHC1100",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGL C1001",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "List C is printed as 'Optional (0-12 units)' and is not counted in the printed Major total of 32-33 (core 25-26 + List A 4 + List B 3), so it is recorded as a recommended block. It also includes 'Any courses not selected above' from the core/List B options.",
-   "ENGLISH 203-208 in List C are printed without units.",
-   "ge_units 34 is taken from the general ADT requirement text ('34 semester/45 quarter units'); the unit table prints 'Additional Cal-GETC Requirements** 9', not including 25 double-countable major units.",
-   "degree_elective_units taken from 'Additional CSU Transferable Units 18-19' in the unit table.",
-   "Career entry comes from the CSUDH transfer note ('CSUDH Liberal Studies major is for students who intend to become elementary and special education teachers'); reviewer may decide whether it describes this program.",
-   "EDUC 001 footnote: within LACCD only certain colleges' versions meet C-ID EDUC 200; EDUC 203 at ELAC and LAVC also meets the requirement.",
-   "Footnote allows students with catalog rights prior to Fall 2025 to follow CSU GE Breadth or IGETC instead of Cal-GETC."
+   "The 2026-27 catalog prints Elementary Teacher Education: Integrated Programs in its place.",
+   "The catalog prints the requirements of one degree for transfer in elementary teacher education, 'Elementary Teacher Education: Integrated Programs - Associate in Arts Transfer (AA-T) Degree', under its own plan number, 'H046297G' (PDF p.74). That is 46297, which holds its own record and prints 19 of the 21 courses the state lists for this one. The catalog's list of awards keeps the shorter name, 'Elementary Teacher Education, Associate in Arts for Transfer' (PDF p.354), and no page prints a second list for it."
   ]
  },
- "extracted_run": "39006381839"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52615876973",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=74",
+  "retrieved": "2026-12-29 13:18-13:24 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "6e103a82fec7abe9596fdad5812a2ac33d9de04b8ddd7b7bc663a80cbe0ed83b",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (21 listed)"
+ }
 }

@@ -4,38 +4,26 @@
  "shape": "certificate",
  "title": "English as a Second Language (ESL): Intermediate",
  "award": "Noncredit program",
- "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=228",
+ "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=229",
  "record_shape": 6,
- "model": "none (deterministic layout-aware parse of the owner-uploaded 2026-27 catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 3,
    "listed": 3,
-   "share": 0.0,
-   "missing": [
-    "ESLNC51CE",
-    "ESLNC8CE",
-    "ESLNC9CE"
-   ],
-   "unexplained": [
-    "ESLNC51CE",
-    "ESLNC8CE",
-    "ESLNC9CE"
-   ],
-   "none_placed": true,
-   "pass": false
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 3,
-   "codes": [
-    "ESLNC50CE",
-    "ESLNC6CE",
-    "ESLNC7CE"
-   ],
+   "count": 0,
+   "codes": [],
    "flagged": [],
-   "pass": false
+   "pass": true
   },
   "arithmetic": {
    "pass": true,
@@ -56,9 +44,9 @@
    "pass": true
   },
   "outcomes": {
-   "program": 3,
+   "program": 2,
    "courses": 0,
-   "count": 3,
+   "count": 2,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
@@ -73,15 +61,15 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "English As A Second Language: Beginning",
+   "section_heading": "English as a Second Language (ESL): Intermediate",
    "measure": "units",
    "total_units": {
-    "min": 0.0,
-    "max": 0.0
+    "min": 0,
+    "max": 0
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -99,9 +87,8 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Comprehend spoken English at the beginning level to meet basic needs at home and in the community and to advance employment and academic goals.",
-    "Read and comprehend written English at the beginning level to meet basic needs at home and in the community and to advance employment and academic goals.",
-    "Communicate orally at a beginning level to meet basic needs at home and in the community and to advance employment and academic goals."
+    "Produce and comprehend written and spoken English to meet basic needs related to self, family, and community.",
+    "Produce and comprehend written and spoken English to meet and advance employment and academic goals."
    ],
    "careers": []
   },
@@ -112,67 +99,62 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
+     "min": 0,
+     "max": 0
     },
     "courses": [
      {
-      "code": "ESL NC 006 CE",
+      "code": "ESL NC 008 CE",
       "units": 0,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ESL NC 007 CE",
+      "code": "ESL NC 009 CE",
       "units": 0,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ESL NC 050 CE",
+      "code": "ESL NC 051 CE",
       "units": 0,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      }
-    ],
-    "_sel": null
+    ]
    }
   ],
   "course_outcomes": [],
   "missing_explained": [],
-  "notes": []
+  "notes": [
+   "The page prints 0 units for each course and no hours."
+  ]
  },
- "extracted_run": "20261216",
  "catalog_year": "2026-2027",
+ "extracted_run": "52639257898",
  "hand_filed": {
-  "batch": "hand_filed_20261214_rounds",
-  "confidence": 50,
-  "public": false,
-  "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=228",
-  "retrieved": "2026-12-14 17:36 PT",
-  "match_confidence": 95,
-  "match_why": "exact: the catalog prints this control number as plan 044055E in the program summary table on p.228 (table row: []); program block \"English As A Second Language: Beginning\" (noncredit section) read by column; catalog pages 228-229",
+  "batch": "reread_20261231_namesake",
+  "confidence": 98,
+  "public": true,
+  "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=229",
+  "retrieved": "2026-12-29 15:43-16:02 PT",
+  "match_confidence": 100,
+  "match_why": "the page prints the program's own number, T44055E, and all 3 courses the state lists",
   "machine_bar": 0,
-  "flags": [
-   "places_none_of_list",
-   "label_not_title_award",
-   "course_added",
-   "hand_filed_catalog_owner_upload"
-  ],
+  "flags": [],
   "parser_issues": [],
   "handoff": {
-   "branch": "cobix/handoff-20261215-commons-cards",
-   "commit": "339688851d",
-   "folder": "handoffs/20261215/staged-446",
-   "note": "FOR_SKY.md",
-   "by": "COBIx's Programs bot (cobi-cto)",
-   "filed_by": "S819"
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
   },
-  "staged_sha256": "2a18392b681e48b1fab7d65c48228bdbc29c5f73ae4632ad4abf6e92c36267a8",
-  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
-  "why_below_80": "the record places none of the courses on the state course list; the catalog label does not match the COCI title and award"
+  "staged_sha256": "06a57442f4c5f7122ae1f99732982064e9e301055077e33c1696eb93a47fe6fb",
+  "parser_notes": [
+   "the program's own section: 3 course rows, 2 outcomes"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (3 listed)"
  }
 }

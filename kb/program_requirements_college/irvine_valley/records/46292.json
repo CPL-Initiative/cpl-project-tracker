@@ -4,44 +4,9 @@
  "shape": "certificate",
  "title": "Biotechnology Technician",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51598",
+ "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51585",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6835,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6835,
-    "output_tokens": 1097,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1097,
-  "output_tokens_details": {
-   "thinking_tokens": 486
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.04928,
- "ms": 9033,
- "seconds": 9.4,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -53,7 +18,7 @@
     "BIO15",
     "BIO167A",
     "BIOT167",
-    "BIOT275",
+    "CHEM1A",
     "CHEM1AH"
    ],
    "unexplained": [],
@@ -61,60 +26,68 @@
    "pass": true
   },
   "invented": {
-   "count": 1,
+   "count": 4,
    "codes": [
-    "BIOT176"
+    "BIO10",
+    "BIOL15",
+    "BIOT176",
+    "BIOT77"
    ],
    "flagged": [
-    "BIOT176"
+    "BIO10",
+    "BIOL15",
+    "BIOT176",
+    "BIOT77"
    ],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "unequal",
    "computed": [
-    20.0,
-    20.0
+    30.0,
+    30.0
    ],
    "stated": [
-    20.0,
-    20.0
+    31.0,
+    31.0
    ],
    "against": "program",
-   "why": []
+   "why": [
+    "the blocks sum to 30.0-30.0; the catalog states 31.0-31.0"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 8,
    "courses": 0,
-   "count": 0,
+   "count": 8,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 1,
+   "count": 5,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
    "status": "n/a"
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Biotechnology Biomanufacturing Technician - Certificate of Achievement",
+   "section_heading": "Biotechnology Technician - Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": 20,
-    "max": 20
+    "min": 31,
+    "max": 31
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -131,25 +104,59 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply industrial standards in recording laboratory procedures and results in a laboratory notebook.",
+    "Demonstrate the use of common laboratory equipment such as micropipetters, spechrophotometers, electrophoretic equipment, pH meters, thermocyclers, bioreactors, scales and balances.",
+    "Prepare buffers and other laboratory stock and working solutions to proper specifications.",
+    "Practice proper laboratory safety.",
+    "Engage in effective scientific communication as individuals and as team members.",
+    "Engage in the scientific process to form hypotheses synthesize scientific information gather analyze data, apply statistical techniques and draw conclusions.",
+    "Demonstrate knowledge of biological processes from the molecular and cellular perspective.",
+    "Consider ethical implications of biotechnology in societal, environmental and educational frameworks."
+   ],
    "careers": [
-    "biotechnology and biomanufacturing industries"
+    "quality control",
+    "quality assurance",
+    "product development",
+    "applied research",
+    "analytical testing"
    ]
   },
   "blocks": [
    {
-    "name": "Program Requirements",
+    "name": "Complete the following:",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 20,
-     "max": 20
+     "min": 31,
+     "max": 31
     },
     "courses": [
      {
       "code": "BIOT 176",
       "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 15",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOT 77",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 10",
+      "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
@@ -183,8 +190,8 @@
       "catalog_addition": false
      },
      {
-      "code": "CHEM 1A",
-      "units": 5,
+      "code": "BIOT 275",
+      "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -196,26 +203,54 @@
   "missing_explained": [
    {
     "code": "BIO 15",
-    "why": "not in the text"
+    "why": "not on the page, which prints BIOL 15, General Microbiology"
    },
    {
     "code": "BIO 167A",
-    "why": "not in the text"
+    "why": "not on the program's page"
    },
    {
     "code": "BIOT 167",
-    "why": "not in the text"
+    "why": "not on the program's page"
    },
    {
-    "code": "BIOT 275",
-    "why": "not in the text"
+    "code": "CHEM 1A",
+    "why": "not on the program's page"
    },
    {
     "code": "CHEM 1AH",
-    "why": "not in the text; not printed as an alternative to CHEM 1A"
+    "why": "not on the program's page"
    }
   ],
-  "notes": []
+  "notes": [
+   "The page gives a total of 31 units, and its courses add up to 30.",
+   "The page marks 5 of the 9 courses 'Archive'."
+  ]
  },
- "extracted_run": "39539599944"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52912168106",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51585",
+  "retrieved": "2026-12-30 21:57-22:06 PT",
+  "match_confidence": 95,
+  "match_why": "the page's heading is the program's title and award, and it prints 5 of the 10 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "bfa141ad334ab97b6d9e75c2655d3247913ee9a945115fde06d2556d35c5fa16",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (10 listed)"
+ }
 }

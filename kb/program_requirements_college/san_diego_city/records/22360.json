@@ -4,55 +4,17 @@
  "shape": "certificate",
  "title": "Photography",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15667",
- "record_shape": 4,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 10745,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 10745,
-    "output_tokens": 2216,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2216,
-  "output_tokens_details": {
-   "thinking_tokens": 644
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.0873,
- "ms": 17675,
- "seconds": 18.4,
- "parts": null,
+ "source_url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15711",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 12,
+   "placed": 15,
    "listed": 15,
-   "share": 0.8,
-   "missing": [
-    "PHOT100",
-    "PHOT135",
-    "PHOT235"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
@@ -67,13 +29,14 @@
    "pass": true,
    "status": "equal",
    "computed": [
-    18.0,
-    18.0
+    30.0,
+    30.0
    ],
    "stated": [
-    18.0,
-    18.0
+    30.0,
+    30.0
    ],
+   "against": "program",
    "why": []
   },
   "repeated": {
@@ -95,29 +58,45 @@
    "not_verbatim": [],
    "pass": true
   },
+  "degree": {
+   "status": "n/a"
+  },
   "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Digital Photography - Certificate of Achievement: City",
+   "section_heading": "Photography - Certificate of Achievement: City",
    "measure": "units",
    "total_units": {
-    "min": 18,
-    "max": 18
+    "min": 30,
+    "max": 30
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
    "outcomes": [
     "Demonstrate competent use of reciprocal exposures utilizing shutter speeds and apertures.",
     "Utilize compositional elements in the creation of original photographs in various formats.",
     "Develop black and white film and make gelatin silver prints in a traditional darkroom.",
     "Utilize Adobe Lightroom and Photoshop in digital color correction and image manipulation.",
-    "Demonstrate an understanding of the history of photography and the role of photographs in today’s society.",
+    "Demonstrate an understanding of the history of photography and the role of photographs in today's society.",
     "Illustrate abilities in various professional presentation techniques utilizing archival mounting and matting materials.",
-    "pply theories and principles of photographic light and lighting control for both film and digital capture.",
+    "Apply theories and principles of photographic light and lighting control for both film and digital capture.",
     "Create a marketing plan and business materials such as letterhead and business cards.",
-    "roduce professional quality, colorcorrected photographs utilizing archival pigment and chromogenic materials.",
-    "Produce professional portfolios suitable for sharing with potential clients or gradschool entrance."
+    "Produce professional quality, color-corrected photographs utilizing archival pigment and chromogenic materials.",
+    "Produce professional portfolios suitable for sharing with potential clients or grad-school entrance."
    ],
    "careers": [
     "photography"
@@ -125,24 +104,31 @@
   },
   "blocks": [
    {
-    "name": "COURSES REQUIRED FOR THE MAJOR:",
+    "name": "COURSES REQUIRED FOR THE MAJOR",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 9,
-     "max": 9
+     "min": 24,
+     "max": 24
     },
     "courses": [
      {
-      "code": "PHOT 143",
+      "code": "PHOT 100",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PHOT 181",
+      "code": "PHOT 135",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOT 143",
       "units": 3,
       "units_max": null,
       "alternatives": [],
@@ -154,19 +140,7 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Select three courses (9 units) from the following:",
-    "rule": "choose_courses",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": 9,
-     "max": 9
-    },
-    "courses": [
+     },
      {
       "code": "PHOT 150",
       "units": 3,
@@ -181,6 +155,32 @@
       "alternatives": [],
       "catalog_addition": false
      },
+     {
+      "code": "PHOT 181",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOT 268",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select two courses (6 units) from the following",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
      {
       "code": "PHOT 205",
       "units": 3,
@@ -210,6 +210,13 @@
       "catalog_addition": false
      },
      {
+      "code": "PHOT 235",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
       "code": "PHOT 245",
       "units": 3,
       "units_max": null,
@@ -222,40 +229,34 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "PHOT 268",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
      }
     ]
    }
   ],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "PHOT 100",
-    "why": "not in the requirements; named only as a prerequisite/advisory in course descriptions"
-   },
-   {
-    "code": "PHOT 135",
-    "why": "not in the requirements; named only as an advisory in the PHOT 170 description"
-   },
-   {
-    "code": "PHOT 235",
-    "why": "not in the text"
-   }
-  ],
-  "notes": [
-   "The catalog section is titled 'Digital Photography - Certificate of Achievement' and totals 18 units, while the state award is 'Photography' Certificate of Achievement requiring 30 to fewer than 60 units; the page may be a different (revised) certificate than the state record. Reviewer should verify.",
-   "Closed list code 'PHOT215' (no space, units not stored) was matched to the catalog's PHOT 215 Photojournalism and Documentary Photography; recorded as not a catalog addition.",
-   "Catalog titles differ from the closed list for PHOT 181 (Photo Editing: Lightroom and Photoshop), PHOT 220 (Portrait and Fashion Photography) and PHOT 230 (Advertising and Product Photography); codes match.",
-   "Outcomes copied exactly as printed, including apparent typos 'pply', 'roduce', 'colorcorrected' and 'gradschool'. The outcomes are printed for 'the Digital Photography Program'.",
-   "The career entry 'photography' comes from the summary's 'enter the field of photography as a professional'; career mentions in course descriptions were not used.",
-   "The catalog text is cut off in the course descriptions after PHOT 255; the requirements section itself appears complete (Total Units: 18.0)."
-  ]
+  "missing_explained": [],
+  "notes": []
  },
- "extracted_run": "38252422845"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52912168106",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15711",
+  "retrieved": "2026-12-30 21:57-22:06 PT",
+  "match_confidence": 95,
+  "match_why": "the page's heading is the program's title and award, and it prints all 15 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "f5b1826c0ce183b7e11dd2f72d561590c5ef8f9a03f250a718a5e59f576a16e7",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (15 listed)"
+ }
 }

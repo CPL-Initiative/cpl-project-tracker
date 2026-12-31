@@ -4,113 +4,71 @@
  "shape": "adt",
  "title": "Business Administration",
  "award": "A.S. T Degree",
- "source_url": "https://catalog.gcccd.edu//cuyamaca/associate-degree-programs-certificates/business/business/business-administration-2-transfer-as-t/",
+ "source_url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7144,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7144,
-    "output_tokens": 1506,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1506,
-  "output_tokens_details": {
-   "thinking_tokens": 478
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.0587,
- "ms": 12220,
- "seconds": 12.6,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 8,
+   "placed": 0,
    "listed": 9,
-   "share": 0.889,
+   "share": 0.0,
    "missing": [
-    "CIS110"
+    "BUS120",
+    "BUS121",
+    "BUS125",
+    "BUS128",
+    "CIS110",
+    "ECONC2001",
+    "ECONC2002",
+    "MATH178",
+    "STATC1000"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "BUS120",
+    "BUS121",
+    "BUS125",
+    "BUS128",
+    "CIS110",
+    "ECONC2001",
+    "ECONC2002",
+    "MATH178",
+    "STATC1000"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "MATHC2210",
-    "PSY215"
-   ],
-   "flagged": [
-    "MATHC2210",
-    "PSY215"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    28.0,
-    29.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    28.0,
-    29.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     65.0,
-     67.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "overlap": true
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 2,
+   "program": 0,
    "courses": 0,
-   "count": 2,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -120,137 +78,67 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Business Administration 2.0 for Transfer (AS-T)",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 28,
-    "max": 29
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
-    "min": 3,
-    "max": 4
+    "min": null,
+    "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Recognize essential functions and concerns specific to human resources, management, and general business operations.",
-    "Identify and analyze business problems or entrepreneurial opportunities and effectively communicate recommendations for courses of actions."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Associate in Science Degree Requirements",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 28,
-     "max": 29
-    },
-    "courses": [
-     {
-      "code": "BUS-120",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS-121",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS-125",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS-128",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECON-C2001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECON-C2002",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH-178",
-      "units": 4,
-      "units_max": 5,
-      "alternatives": [
-       {
-        "code": "MATH-C2210",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "STAT-C1000",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "PSY-215",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "CIS 110",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The 4-5 units printed beside MATH-178 likely reflect the choice between MATH-178 and MATH-C2210 (no units printed beside MATH-C2210); recorded as printed on MATH-178.",
-   "No units printed beside the alternatives MATH-C2210 and PSY-215.",
-   "Page prints 'Double-Counted Units 6' (major courses also counted toward Cal-GETC); not recorded in any field.",
-   "'Total Transferable Elective Units 3-4' recorded as degree_elective_units since the page prints a major total (28-29) and a degree total (60).",
-   "The general ADT statement 'Minimum of 18 semester or 27 quarter units in the major' was not used as the award total; the page's own 'Units for the Major 28-29' was.",
-   "The description lists business degree options (accounting, finance, human resources management, international business, management, operations management, marketing) as baccalaureate concentrations, not careers; careers left empty."
+   "The 2026-27 catalog prints Business Administration 2.0 in its place.",
+   "The catalog's list of programs prints one degree for transfer in business administration, 'Business Administration 2.0 for Transfer (AS-T)'. That is 41304, which holds its own record and prints 10 of the 11 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "38748833332",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52884639652",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+  "retrieved": "2026-12-30 18:13-18:33 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "c11e7f7feef3f87f3ce73476bb46c72b120e0ed436f5a918f27cdc446dd2d3e5",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
 }

@@ -25,8 +25,8 @@ Pinned here:
   3. The wrong joins: a legacy title on a 2.0 heading, a 2.0 title on a legacy heading, a plural twin, a heading
      that is another program's fuller title, a word the heading does not print at all, another award, and no list
      of the college's programs.
-  4. site_pinned() binds 43057 on the 2.0 page (its list as records/33014.json holds it, the one record read from
-     that page), marked for the reader's page checks as its filed record places none, at coverage 1.0, and moves no
+  4. site_pinned() binds 43057 on the 2.0 page (its list as records/43057.json holds it since the read through the
+     pin; S881 took the same list off the legacy 33014), marked for the reader's page checks as its filed record places none, at coverage 1.0, and moves no
      other program; with the fold off the pin is refused on its heading, as before S742.
   4b. stage_sources() stages a bound pin's page as read (a fixture: the pinned page kept, an unpinned page of a
      refused program held, only= names the pinned program). Paid read 46016403916 sent nothing without it.
@@ -153,7 +153,7 @@ check(plural(PAGE_20, P43057, None) == (None, ""),
 
 # ── 4. site_pinned() on the 2.0 page ──────────────────────────────────────────────────────────────
 print("4. the pin binds through site_pinned()")
-with open(os.path.join(CC_DIR, "records", "33014.json"), encoding="utf-8") as fh:
+with open(os.path.join(CC_DIR, "records", "43057.json"), encoding="utf-8") as fh:
     REC = json.load(fh)["record"]
 body = HEAD_20 + "\n\nProgram Requirements\n"
 for b in REC["blocks"]:

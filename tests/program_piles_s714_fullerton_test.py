@@ -90,8 +90,11 @@ S742_RECONCILE = [[cn, "none", "passes"] for cn in ("33680", "42143")
 # the rule reads them passing once the plan's records are filed.
 S748_RESCORE = [[cn, "none", "passes"] for cn in ("18749", "36863")
                 if (F._load(cn)["score"].get("coverage") or {}).get("rescored")]
-check(pr["read"] == 24 and pr["right"] == 23 - len(S741_READ) - len(S742_RECONCILE) - len(S748_RESCORE)
-      and pr["wrong"] == sorted([["18163", "none", "passes"]] + S741_READ + S742_RECONCILE + S748_RESCORE)
+# S881 read 08422, Musical Theatre Level 1, from its own page (the batch reread_20261231_namesake). It had held the page of
+# Level 2, 46182, which is why it had no total of its own; the page it holds now prints 20.5-25, and its courses add up to that.
+S881_READ = [[cn, "none", "passes"] for cn in ("08422",) if (F._load(cn).get("hand_filed") or {}).get("batch") == "reread_20261231_namesake"]
+check(pr["read"] == 24 and pr["right"] == 23 - len(S741_READ) - len(S742_RECONCILE) - len(S748_RESCORE) - len(S881_READ)
+      and pr["wrong"] == sorted([["18163", "none", "passes"]] + S741_READ + S742_RECONCILE + S748_RESCORE + S881_READ)
       and pr["by_answer"] == {"passes": 11, "none": 13},
       "precision: %r" % pr)
 check({cn for cn, w in F.HAND_HELD.items() if w.startswith("passes")} == PASS, "the eleven passing answers")

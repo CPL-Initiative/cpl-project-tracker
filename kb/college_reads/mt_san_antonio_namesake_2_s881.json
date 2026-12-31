@@ -1,0 +1,33 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page, the second read (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 42022. The first read, run 52912168106, printed too little of these pages. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Mt. San Antonio College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/surveying-technology-certificate/",
+   "why": "42022",
+   "capture_view": true,
+   "part": [
+    {
+     "from": "^Surveying Technology[^\\n]*\\n(?:[^\\n]*\\n){0,14}?(?:Required|Core|Course List|Course Prefix|Program Learning)",
+     "to": "^Covid 19 Updates|^HELP$|^(?:contact|faculty|counsel)",
+     "lines": 80
+    },
+    {
+     "only": "^[A-Z]{2,6}[\\s-]?[A-Z]?\\d{1,3}[A-Z]{0,2}\\b|Total Units|units? required",
+     "lines": 60
+    }
+   ]
+  }
+ ]
+}

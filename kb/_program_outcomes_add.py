@@ -1256,6 +1256,9 @@ LOOKED = {**dict.fromkeys(BY_DEPARTMENT, "2026-12-28"), **dict.fromkeys(P.ROUND_
 # program its catalogs do not print a row (program_not_in_the_catalog), because the college's next catalog may print it.
 BY_HAND = tuple(b for b in HAND.BATCHES if "_missing" in b)
 CATALOG_NONE = ("catalog_prints_none", "the 2026-27 catalog its record was read from prints no outcomes for it")
+# A record whose page was read for its courses alone says so in a note of its own. Its outcomes may print, so the row asks for the same catalog, not the next.
+READ_IN_PART = ("outcomes_page_not_read", "its page was read for its courses, and the outcomes it may print were not read")
+IN_PART, THIS_CATALOG = re.compile(r"\boutcomes\b.* have not been read yet\.$"), "2026-27"
 
 
 def recheck_reason(slug: str, cn: str, why: str) -> str | None:
@@ -1285,8 +1288,10 @@ def by_hand() -> list[dict]:
             for cn in (r["control_number"] for r in c["records"] if r.get("verdict") != "not_in_catalog"):
                 rec = _json(os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"))
                 if not held(rec):
+                    part = any(IN_PART.search(note) for note in rec["record"].get("notes") or [])
+                    reason, why = READ_IN_PART if part else CATALOG_NONE
                     out.append({"college": rec["college"], "slug": slug, "control_number": cn, "title": rec["title"], "award": rec["award"],
-                                "reason": CATALOG_NONE[0], "why": CATALOG_NONE[1], "looked": "-".join(day.groups()), "look_again": NEXT_CATALOG})
+                                "reason": reason, "why": why, "looked": "-".join(day.groups()), "look_again": THIS_CATALOG if part else NEXT_CATALOG})
     return out
 
 

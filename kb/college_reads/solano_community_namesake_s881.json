@@ -1,0 +1,37 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 30671, 38652. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Solano Community College",
+ "questions": {
+  "index": "Which of the program's titles the catalog's own list of programs names, with its award."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf",
+   "why": "30671, 38652: the list of programs by department",
+   "part": [
+    {
+     "span": [
+      98,
+      106
+     ],
+     "only": "mathematics|elementary|education department"
+    },
+    {
+     "span": [
+      335,
+      336
+     ],
+     "only": "2\\.0 (?:\\(AS|for Transfer)|^degrees"
+    }
+   ]
+  }
+ ]
+}

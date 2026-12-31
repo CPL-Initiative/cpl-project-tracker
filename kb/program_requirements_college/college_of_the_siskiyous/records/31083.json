@@ -4,98 +4,74 @@
  "shape": "adt",
  "title": "Business Administration",
  "award": "A.S. T Degree",
- "source_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/business-administration-2-0-as-t-fall-2026",
+ "source_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/degreesandcertificatesa-z",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6986,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6986,
-    "output_tokens": 1395,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1395,
-  "output_tokens_details": {
-   "thinking_tokens": 478
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.05584,
- "ms": 12019,
- "seconds": 12.2,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 7,
+   "placed": 0,
    "listed": 8,
-   "share": 0.875,
+   "share": 0.0,
    "missing": [
-    "CSCI1001"
+    "BA1001",
+    "BA1006",
+    "BA1018",
+    "BA1501",
+    "CSCI1001",
+    "ECONC2001",
+    "ECONC2002",
+    "STATC1000"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "BA1001",
+    "BA1006",
+    "BA1018",
+    "BA1501",
+    "CSCI1001",
+    "ECONC2001",
+    "ECONC2002",
+    "STATC1000"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "MATH1010"
-   ],
-   "flagged": [
-    "MATH1010"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    27.0,
-    27.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    27.0,
-    27.0
-   ],
-   "against": "program",
-   "why": []
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 5,
+   "program": 0,
    "courses": 0,
-   "count": 5,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 1,
+   "count": 0,
    "not_verbatim": [],
    "pass": true
   },
@@ -105,22 +81,22 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Business Administration 2.0 - AS-T",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 27,
-    "max": 27
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC-Breadth",
+   "ge_pattern": null,
    "degree_total": {
     "min": null,
     "max": null
@@ -130,101 +106,37 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Demonstrate the business vocabulary, quantitative and analytical skills necessary to successfully participate in upper division business courses.",
-    "Analyze the potential business impact of relevant financial, economic, legal, managerial and marketing issues, given specific scenarios.",
-    "Quantify the impact of a financial transaction on the primary financial statements.",
-    "Evaluate the potential market impact of various changes in the business environment.",
-    "Present a case study and demonstrate effective communication, time management, organizational and interpersonal skills."
-   ],
-   "careers": [
-    "business environment"
-   ]
+   "outcomes": [],
+   "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Core",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 27,
-     "max": 27
-    },
-    "courses": [
-     {
-      "code": "BA1001",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BA1006",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BA1018",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BA1501",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECONC2001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECONC2002",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH1010",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "STATC1000",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "CSCI 1001",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "Catalog prints codes without a space (e.g. BA1001); recorded as printed.",
-   "MATH1010 Finite Mathematics is required in the core but is not in the closed list; marked as catalog addition.",
-   "The 60 semester unit requirement is a general statement for the degree type, not printed as this award's total; degree_total left null. No unit figure printed for Cal-GETC-Breadth.",
-   "Career entry 'business environment' taken from 'a variety of careers in a business environment' in the description; reviewer may judge whether this names a career field.",
-   "Required core courses sum to 27, matching the printed total."
+   "The 2026-27 catalog prints Business Administration 2.0 in its place.",
+   "The catalog's list of programs prints one degree for transfer in business administration, 'Business Administration 2.0 - AS-T'. That is 42804, which holds its own record and prints 7 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "42354853403"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52751156582",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/degreesandcertificatesa-z",
+  "retrieved": "2026-12-30 04:35-04:43 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "8d6c62513a756186059880793fe1704836cb6e5e9657b231090f07578e5be073",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
 }

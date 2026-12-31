@@ -4,131 +4,59 @@
  "shape": "adt",
  "title": "Business Administration",
  "award": "A.S. T Degree",
- "source_url": "https://catalog.msjc.edu/instructional-programs/business-business-administration/business-administration-ast/",
+ "source_url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9202,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9202,
-    "output_tokens": 1958,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1958,
-  "output_tokens_details": {
-   "thinking_tokens": 581
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.07597,
- "ms": 15393,
- "seconds": 15.7,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 8,
+   "placed": 0,
    "listed": 9,
-   "share": 0.889,
+   "share": 0.0,
    "missing": [
-    "CSIS101"
+    "BADM103",
+    "BADM103H",
+    "BADM201",
+    "CSIS101",
+    "ECON201",
+    "ECON202",
+    "ECONC2002H",
+    "MATH135",
+    "STATC1000"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "course_id": [
-    {
-     "printed": "ECONC2001",
-     "listed": "ECON202",
-     "matched_by": "course_id"
-    },
-    {
-     "printed": "ECONC2002",
-     "listed": "ECON201",
-     "matched_by": "course_id"
-    }
+   "unexplained": [
+    "BADM103",
+    "BADM103H",
+    "BADM201",
+    "CSIS101",
+    "ECON201",
+    "ECON202",
+    "ECONC2002H",
+    "MATH135",
+    "STATC1000"
    ],
-   "pass": true
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 9,
-   "codes": [
-    "ACCT124",
-    "ACCT124H",
-    "ACCT125",
-    "ACCT125H",
-    "BADM104",
-    "BADM104H",
-    "ECONC2001H",
-    "MATHC2210",
-    "STATC1000H"
-   ],
-   "flagged": [
-    "ACCT124",
-    "ACCT124H",
-    "ACCT125",
-    "ACCT125H",
-    "BADM104",
-    "BADM104H",
-    "ECONC2001H",
-    "MATHC2210",
-    "STATC1000H"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    24.0,
-    25.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    24.0,
-    25.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     58.0,
-     59.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "fill": [
-     1.0,
-     2.0
-    ]
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
@@ -150,259 +78,67 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Business Administration 2.0, A.S.-T",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 24,
-    "max": 25
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
-   "electives_fill_degree": true,
-   "outcomes": [
-    "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
-    "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
-    "Identify and solve business problems, assess results, and determine alternative courses of action."
-   ],
+   "electives_fill_degree": false,
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Core Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "ACCT-124",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ACCT-124H",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "ACCT-125",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ACCT-125H",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON-C2001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ECON-C2001H",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON-C2002",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ECON-C2002H",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "BADM-201",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "STAT-C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "STAT-C1000H",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Select One Course",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "MATH-135",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH-C2210",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Select One Course",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "BADM-103",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "BADM-103H",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "BADM-104",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "BADM-104H",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "CSIS 101",
-    "why": "named only in the Program Map as an alternative to BADM-104, not in the Requirements list"
-   },
-   {
-    "code": "ECON 201",
-    "why": "not in the text; requirements list ECON-C2002 (Macroeconomics) instead"
-   },
-   {
-    "code": "ECON 202",
-    "why": "not in the text; requirements list ECON-C2001 (Microeconomics) instead"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The first 'Select One Course' list prints MATH-C2210 followed by a duplicate row 'or MATH-C2210 Calculus I: Early Transcendentals'; recorded MATH-C2210 once.",
-   "Honors alternatives print no units of their own; units left null.",
-   "Requirements print 'Units for Major 24-25', 'Cal-GETC Pattern 34', 'Possible double counting: 6 units', and 'Transferable Electives (as needed to reach 60 transferable units)'; 'Total Units for A.S.-T Degree: 60 units' recorded as degree_total.",
-   "The Program Map tab (recommended sequence, Total Units 62-63) was not used for requirements.",
-   "A 'Career Exploration' tab heading appears but no career content is printed; no program learning outcomes are printed.",
-   "Closed list uses older codes ECON 201/202 while the catalog uses C-ID style ECON-C2001/C2002; reviewer may wish to confirm the mapping."
+   "The 2026-27 catalog prints Business Administration 2.0 in its place.",
+   "The catalog's list of awards prints one degree for transfer in business administration, 'Business Administration 2.0, A.S.-T'. That is 41691, which holds its own record and prints 12 of the 13 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "48077888187",
  "catalog_year": "2026-2027",
- "plo_handover": {
-  "session": "S880",
-  "batch": "plo_mt_san_jacinto_20261227",
-  "flag": "outcomes_set_by_the_department",
-  "confidence": 50,
-  "application": "department_set",
-  "action": "add_outcomes_to_existing_record",
-  "rule": "department_set",
-  "why": "the college puts it in the department Business/Business Administration, as Business Administration 2.0",
-  "source": {
-   "address": "https://catalog.msjc.edu/instructional-programs/business-business-administration/",
-   "heading": "Program Learning Outcomes",
-   "printed_title": "Business/Business Administration",
-   "printed_award": null,
-   "printed_control_number": null,
-   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
-   "key": "business-business-administration"
+ "extracted_run": "52912168106",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+  "retrieved": "2026-12-30 21:57-22:06 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
   },
-  "before": {
-   "outcomes": []
-  },
-  "added": [
-   {
-    "seq": 1,
-    "text": "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
-    "lines": [
-     2
-    ]
-   },
-   {
-    "seq": 2,
-    "text": "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
-    "lines": [
-     3
-    ]
-   },
-   {
-    "seq": 3,
-    "text": "Identify and solve business problems, assess results, and determine alternative courses of action.",
-    "lines": [
-     4
-    ]
-   }
-  ]
+  "staged_sha256": "461e6309b1499a5c43d97ca7e03c1141c77e8127bf277eb48a51cfe56fde5c28",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (13 listed)"
  }
 }

@@ -390,6 +390,62 @@ check(cpr.pdf_section_lines(["LEARNING\nAdvisor: A Name\nAdvisors : Two Names\nC
 check(cpr.pdf_section_lines(["A\nB"], {"from": "LEARNING", "to": "Z"}) == []
       and len(cpr.pdf_section_lines(["LEARNING\n" + "x\n" * 99], {"from": "LEARNING", "to": "Z", "lines": 7})) == 7,
       "a section no line opens prints nothing, and one with no end stops at the plan's line cap")
+# "part" (S881): the lines a page of a plan names, whatever its kind, and no contact line among them.
+print("part")
+def _printed(rec, plan=None):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        cpr.print_page(1, {"url": "https://x.edu/welding/", "answers": [], **rec}, pat, plan or {})
+    return buf.getvalue()
+_page = """Welding Certificate
+
+Physics
+Welding Certificate
+Print Options
+WELD 1 Safety 3
+Program Coordinator: Pat Doe
+Pat Doe, (555) 555-0123
+Pat Doe, 555/555-0123
+Dean: Sam Roe
+Total Units 3
+Contact Us
+Pat Doe"""
+_part = {"from": "^Welding Certificate\\nPrint", "to": "^Contact"}
+_left = "(a line left out: it may name staff)"
+_want = "\n".join(["Welding Certificate", "Print Options", "WELD 1 Safety 3", _left, _left, _left, _left, "Total Units 3"])
+check("Physics" in _printed({"kind": "html", "text": _page}) and "Pat Doe" in _printed({"kind": "html", "text": _page}),
+      "a short page with no part prints whole, so a question that needs a few of its lines names them")
+for _kind in ({"kind": "html", "text": _page}, {"kind": "html", "text": _page, "capture_view": True},
+              {"kind": "html", "text": _page, "cq_view": {"entry": {"id": 7, "text": "Welding Certificate"}, "codes": ["WELD 1"]}}):
+    _out = _printed({**_kind, "part": _part})
+    check("--- the lines the plan names (8 of 12) ---\n%s\n" % _want in _out and "Pat" not in _out and "Physics" not in _out and "Contact" not in _out,
+          "a page's part prints that part alone, with no contact line: %s" % sorted(set(_kind) - {"kind", "text"}))
+_out = _printed({"kind": "html", "text": "x", "part": {"only": "welding"}, "cq_view": {
+    "entry": {"id": 7, "text": "Welding Certificate"}, "rows": ["block 0 depth 1 row WELD 1"], "more_programs": [{"id": 8, "text": "Welding A.S."}, {"id": 9, "text": "Art"}]}})
+check("the entry: id 7 · Welding Certificate · aliaspath None\nblock 0 depth 1 row WELD 1\n" in _out and "(1 of 3) ---\nid 8 · Welding A.S.\n" in _out and "Art" not in _out,
+      "a catalog entry's part stands under its own title and the rows of its course blocks, and names the entries under it")
+check("OUTCOMES\nWeld a joint." in _printed({"kind": "html", "text": "x", "capture_view": True, "dropped_panels": [["OUTCOMES", "Weld a joint.\nend"]],
+                                            "part": {"from": "^OUTCOMES", "to": "^end"}}), "a tab panel the capture leaves out is part of the page")
+_book = {"kind": "pdf", "pages": ["Biology ..... 3\nHistory ..... 4", "Biology\nA degree", "BIOL 1\nTotal\nHistory"], "text": "x"}
+check("[pdf page 2]\nBiology\nA degree\n[pdf page 3]\nBIOL 1\n" in _printed({**_book, "part": {"span": [2, 3], "from": "^Biology", "to": "^Total"}})
+      and "[pdf page 1]" not in _printed({**_book, "part": {"span": [2, 3], "from": "^Biology", "to": "^Total"}}),
+      "a PDF's part says the page of each line, and its span passes the table of contents by")
+check(cpr.part_lines(_book["pages"], {"only": "biol"}, numbered=True) == ["[pdf page 1]", "Biology ..... 3", "[pdf page 2]", "Biology", "[pdf page 3]", "BIOL 1"],
+      "only keeps the lines that match")
+_json = '[{"id":1,"text":"Biology 2.0"},{"id":2,"text":"History"},{"id":3,"text":"Biology"}]'
+check(cpr.part_lines([_json], {"break": '\\{"id"', "only": '"Biology', "width": 27}) == ['{"id":1,"text":"Biology 2.0', '{"id":3,"text":"Biology"}]'],
+      "a vendor's one-line JSON breaks at each entry, and width cuts it")
+check(cpr.part_lines(["A to B\nB\nC"], {"from": "^A", "to": "B"}) == ["A to B"], "the line that opens a part never closes it")
+check(cpr.part_lines(["A\nB"], {"from": "^Z"}) == [] and "(no line opens it)" in _printed({"kind": "html", "text": "A", "part": {"from": "^Z"}})
+      and len(cpr.part_lines(["x\n" * 500], {})) == cpr.PART_LINES and len(cpr.part_lines(["x\n" * 500], {"lines": 7})) == 7,
+      "a part no line opens says so, and one with no end stops at its cap")
+check("the lines" not in _printed({"kind": "html", "access": "refused", "text": "", "part": _part}), "a page that was refused prints no part")
+_sets = [line for line in open(cpr.__file__, encoding="utf-8").read().split("\n") if re.search(r'\["answers"\], .*= ', line)]
+check(len(_sets) == 3 and all('["part"]' in line.split(" = ")[0] and '"part"' in line.split(" = ")[1] for line in _sets),
+      "the plan's part goes with each page the reader prints: a page it asks for or follows, a form's answer, and the pages after it: %r" % _sets)
+check(_printed({"kind": "html", "text": _page, "part": [{"only": "^WELD 1"}, {"only": "^Total"}]}).count("--- the lines the plan names (1 of 12) ---") == 2,
+      "a page may name several parts")
+
 # "markup" (S880): what a click would open, read from the page's own markup (Cerritos's CSLO Statements page).
 print("markup")
 _FAKE = """
