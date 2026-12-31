@@ -63,6 +63,11 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
   check("⭐ (g) and its own Request, spoken with the college", JSON.stringify(askedOf) === JSON.stringify([["Forklift operator", "Norco College"]]) && body(page, 0)[1].querySelector("td button").getAttribute("aria-label") === "Request: Forklift operator at Norco College", askedOf);
   const rel = body(page, 0, 1).map((r) => txt(r.cells[0]));
   check("(g) related credit lists the Catalog's colleges, the picked one first, and passes over a title the Catalog lost", rel[0] === "Chaffey College" && !/lost/.test(txt(part(page, 0))), rel);
+  for (const [name, teaches, want] of [["could not be read", () => Promise.resolve(null), true], ["was refused", () => Promise.reject(new Error("no file")), true], ["names no college", () => Promise.resolve([]), false]]) {
+    page = C.draw(Object.assign(ctxOf(p, c), { name: NONE.t, college: "Norco College " + name, teaches })); await tick(); await tick();
+    const said = /Colleges that teach it ?The colleges did not load\. Reload to try again\./.test(txt(part(page, 0)));
+    check("⭐ (g) a list whose file " + name + (want ? " says so under its heading" : " leaves no heading and no message"), said === want && /Colleges that teach it/.test(txt(part(page, 0))) === want && /Related credit/.test(txt(part(page, 0))), txt(part(page, 0)).slice(0, 220));
+  }
   m = C.model(ctxOf(p), EMT); check("(g) a credential with credit has no related list", m.related.length === 0);
 
   const could = EMT.c.find((x) => name(x[0]) === "Crafton Hills College");
@@ -106,6 +111,14 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
   check("(g) a school that teaches nothing toward it leaves the route as every reader sees it", !page.classList.contains("cplpcr-own") && !stops(page).join().includes("No Such School"), stops(page)[0]);
   c = ctxOf(p); page = C.draw(c); await tick(); part(page, 2).querySelector("tbody button").click();
   check("⭐ (g) a school's name in Classes opens its own route", c.went.pop()[1].school === txt(part(page, 2).querySelector("tbody button")), c.went);
+
+  // ── a college's course list the Catalog shortened ── what it left out is counted wherever the list is said
+  const at = D.colleges.findIndex((x) => x[0] === "Cabrillo College"), LONG = { t: "A Long List", i: "", c: [], a: [[at, 27.5, "KIN 13: 3 hours in Health; FT 183: 7 hours in Fire; FT 183L: 1 hour in Fire; and 3 more"]] };
+  c = ctxOf(p, { name: LONG.t, college: "Cabrillo College", credential: () => LONG, classes: () => null, skills: () => Promise.resolve(null) }); page = C.draw(c); await tick();
+  check("⭐ the credit names its first courses and how many more", /27\.5 units at Cabrillo College: FT 183, FT 183L, KIN 13 and 3 more\./.test(txt(part(page, 0))), txt(part(page, 0)).slice(0, 200));
+  check("⭐ and so do the route's stop and the list of colleges", stops(page).some((t) => /FT 183, FT 183L, KIN 13 and 3 more at /.test(t)), stops(page));
+  c = ctxOf(p, { name: LONG.t, credential: () => LONG, classes: () => null, skills: () => Promise.resolve(null) }); page = C.draw(c); await tick();
+  check("⭐ and a row of the list", txt(body(page, 0)[0].cells[1]) === "FT 183, FT 183L, KIN 13 and 3 more", txt(part(page, 0)).slice(0, 200));
 
   const bad = results.filter((r) => !r[1]);
   bad.forEach((r) => console.log("FAIL  " + r[0] + "  " + JSON.stringify(r[2])));
