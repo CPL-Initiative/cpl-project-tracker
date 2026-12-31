@@ -104,17 +104,19 @@ noncredit page follows, *"integrated and in harmony"*.
   stand on the blue without boxes, and each is a filter (`tileInUse()` in `adopt.js`; a second press lets go of it). The search box shares
   one row and one top edge with the five filters. *About* and its paragraph are gone; *Start with* and the photos stand open. A chip has
   the filter boxes' corners.
-- **NEXT, first: Sierra, as on CPL Pathways** ([#5971](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5971), in tests). A question
-  on the *Ask Sierra* line, or a follow-up in her panel, also filters the list, and a credential's own panel has *Ask Sierra*. Her
-  service is unchanged, so nothing is deployed.
-- **NEXT, second: *Worth a faculty review*,** 28 credentials as cards or a list, in a section the reader resizes (`claude/faculty-review-s881`,
-  `review.js`). A review sets the issuer's own skills beside a common course's outcomes, each with a 0 to 100 bar: how much of the
-  outcome the certification covers. Nothing is checked for the reader; *Check 70 and up* is one press. What is checked fills MAP's
-  exhibit form, field by field, with *Copy*. Its address holds the marks, travels in the request's note and opens again from the
-  Exhibits tab's *Requests*; nothing new is stored, and storing a finished review would go through Governance first. **Certified Welder
-  is first:** its skills in the American Welding Society's words (`claude/review-skills-s881`), and 28 rows beside the welding courses,
-  best match 44, WELD M1014 (`claude/review-matches-s881`, `kb/_build_review_matches.py`). Sam on its picture, 7:48 AM PT, December 31:
-  *"welding mock look wonderful!"* The panel keeps that look (`r-certified-welder-review-look-sam-2026-12-31`).
+- **Sierra, as on CPL Pathways** (#5971): a question on the *Ask Sierra* line, or a follow-up in her panel, also filters the list, and a
+  credential's own panel has *Ask Sierra*. Her service is unchanged.
+- **Worth a faculty review** (#5980; looked at live December 31, 9:25 AM PT, and right): 28 credentials as cards or a list, in a section the
+  reader resizes (`review.js`). A review sets the issuer's own skills beside a common course's outcomes, each with a 0 to 100 bar: how
+  much of the outcome the certification covers. Nothing is checked for the reader; *Check 70 and up* is one press. What is checked fills
+  MAP's exhibit form, field by field, with *Copy*. Its address holds the marks, travels in the request's note and opens again from the
+  Exhibits tab's *Requests*; nothing new is stored, and storing a finished review would go through Governance first. Certified Welder's
+  best match is 44, WELD M1014. Sam on its picture: *"welding mock look wonderful!"* (`r-certified-welder-review-look-sam-2026-12-31`).
+- **NEXT: 21 of the 28 compared** ([#5983](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5983), fifteen more). Seven wait: ASE MLR, ASE AST, CPC, Stukent and CRCST for the
+  issuer's own list of skills, SACA C-101 and C-103 for more than one line each. Then `library/adopt/review_matches.json` joins the
+  nightly build, and Certified Welder gains *personal safety equipment* from the society's standard.
+- **NEXT: *Resource Links* and *CPL* in place of a vague *credit*** (`claude/catalog-links-s881`), on the Catalog, its evidence page and the
+  Library's front page.
 - **A new exhibit in MAP** starts with its title, CPL type and learning mode. The three MAP reports we take each day carry those; none carries
   the status, agency, sector, SOC, CIP, description, hours, dates, notes or competencies. Sam has a draft note to Malone that asks for them.
 - **A request carries its evidence** (`library/adopt/evidence/`; #5893, #5897, #5902): the [CPL Pathways lane](cpl-pathways.md)'s.
