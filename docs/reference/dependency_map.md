@@ -38,7 +38,7 @@ closes the PR path only; THIS lane stays open by design.
 | `cred-rename-apply.yml` | dispatch-only | main | `kb/credentials.json`, `kb/unified_titles.json`, `kb/coci_articulations.json`, `kb/credential_review_overlay.json`, `kb/cred_rename_dryrun/`, `kb/cred_rename_out/`, `kb/credential_title_moves.json`, `kb/remint_blast_worklist.json`, `prototype/ccr_remint_blast.json`, `prototype/ccr_cpl.json`, `kb/exhibit_left_map.json`, `kb/cpl_ai/exhibit_join.json`, `kb/side_by_side.json`, `kb/exhibit_side_by_side.json` |
 | `credential-family-apply.yml` | dispatch-only | main | — |
 | `credential-link-check.yml` | `51 2 * * *` | main (cron checkout) | `kb/reference/credential_link_checks.json` |
-| `daily-dashboard.yml` | `17 6 * * *`; `17 9 * * *`; `17 12 * * *` | main | `index.html`, `CPL_Dashboard.html`, `CPL_Data.js`, `live_metrics.json`, `kpi_history.json`, `statewide_data.js`, `fact-sheet/statewide_recs.js`, `fact-sheet/statewide_catalog.json`, `fact_sheet_metrics.json`, `statewide_prescriptive.js`, `college_activity.js`, `college_activity_template.html`, `kb/coci_curation.json`, `unified_courses_data.js`, `unified_courses_index.js`, `unified_courses_details.js`, `unified_courses_standalone.js`, `unified_courses_members.js`, `unified_courses_member_desc.js`, `unified_courses_suggestions.js`, `unified_courses_aligned.js`, `credential_reference_data.js`, `kb/row_audit/latest.json`, `kb/coci_retired_cards.json`, `kb/coci_inactive_cards.json`, `kb/coci_not_applicable.json`, `exports/unified_courses.xlsx`, `kb/ccr_seed_recheck_dryrun/verdicts.json`, `kb/coci_closest_mid.json`, `kb/status/local_subject_titles.json`, `kb/status/held_subject_codes.json`, `kb/status/subject_decisions.json`, `kb/status/cr_decisions_live.json`, `kb/status/local_subject_recommendations.json`, `kb/status/subject_courses`, `kb/status/program_ladders`, `kb/status/state_list_programs`, `kb/status/program_certs`, `kb/status/noncredit_subject_titles.json`, `kb/status/mid_readiness.json`, `kb/status/outline_hunt.json`, `kb/status/collect_hunts.json`, `kb/status/statewide_subject_codes.json`, `kb/status/statewide_code_courses`, `kb/subject_title_hunt/20261125_stray_code_rescore.csv`, `kb/subject_title_hunt/20261125_stray_codes_a_person_picks.md`, `kb/status/subject_sources.json`, `kb/status/mq_view.json`, `kb/status/csr_proposed_codes.json`, `cpl_pathways_membership_data.js`, `kb/discipline_canonical_subj4.json`, `kb/cid_claim_audit.json`, `kb/college_short_names.json`, `college_short_names.js`, `prototype/ccr_atlas_data.json`, `prototype/skyview.html`, `prototype/ccr_cpl.json`, `prototype/ccr_cpl_universe.json`, `prototype/ccr_cpl_universe_members.json`, `prototype/ccr_sky.json`, `kb/discipline_blanks_worklist.json`, `kb/orphan_parent_worklist.json`, `prototype/ccr_remint_blast.json`, `kb/remint_blast_worklist.json`, `kb/discipline_cpl_rollup.json`, `kb/credential_review_overlay.json`, `kb/governance_candidates.json`, `kb/cr_reference_worklist.json`, `kb/unclassified_assignments.json`, `kb/unified_titles.json`, `kb/credentials.json`, `kb/coci_articulations.json`, `kb/unclassified_fold/`, `kb/exhibit_audit/latest.json`, `kb/exhibit_audit/*.md`, `kb/receipts/left_map_apply_*.json`, `kb/exhibit_left_map.json`, `kb/left_map_decisions.json`, `kb/receipts/exhibit_ai_checked`, `kb/exhibit_ai_checked_hold.json`, `kb/unclassified_suggestions.json`, `kb/exhibit_title_spacing.json`, `kb/exhibits_review.json`, `kb/exhibits_review_courses.json`, `kb/exhibits_adoption.json`, `kb/exhibits_review_subjects.json`, `kb/exhibits_sweep.json`, `kb/exhibits_related.json`, `kb/credential_title_moves.json`, `kb/exhibits_ai_sort.json`, `kb/exhibit_cert_links.json`, `kb/exhibit_slo_neighbors.json`, `kb/exhibit_side_by_side.json`, `kb/side_by_side.json`, `library/cpl-innovation-showcase/index.html`, `library/my-cpl-story/index.html`, `library/adult-ed-cpl-starting-points/caep_core.json`, `library/adult-ed-cpl-starting-points/classes_by_credential.json`, `library/adopt/adopt_data.json`, `library/adopt/adopt_more.json`, `library/adopt/adopt_align.json`, `library/adopt/adopt_ai.json`, `library/adopt/fields`, `kb/coci_title_corrections.json`, `kb/coci_duplicate_control_numbers.json`, `kb/coci_false_college_rows_dropped.json`, `kb/cred_rename_dryrun/report.md`, `kb/cred_rename_dryrun/alias_map.json`, `kb/cred_rename_dryrun/collisions.json`, `cpl_funding_performance.js`, `cpl_funding_ess.js`, `veteran_jst.json`, `dashboard_feed_snapshot.json`, `kb/workplan_goals_snapshot.json`, `kb/projects_snapshot.json`, `kb/status/commons.json`, `kb/status/commons_history.json`, `kb/ccr_doubt.json`, `kb/status/program-requirements-checked.json`, `kb/status/front_week.json`, `kb/status/front_week_days.json`, `kb/csr_out/latest.json`, `kb/project_lifecycle.json`, `kb/budget_snapshot.json`, `reports/CPL_Master_Report.docx`, `reports/projects/*.docx` |
+| `daily-dashboard.yml` | `17 6 * * *`; `17 9 * * *`; `17 12 * * *` | main | `index.html`, `CPL_Dashboard.html`, `CPL_Data.js`, `live_metrics.json`, `kpi_history.json`, `statewide_data.js`, `fact-sheet/statewide_recs.js`, `fact-sheet/statewide_catalog.json`, `fact_sheet_metrics.json`, `statewide_prescriptive.js`, `college_activity.js`, `college_activity_template.html`, `kb/coci_curation.json`, `unified_courses_data.js`, `unified_courses_index.js`, `unified_courses_details.js`, `unified_courses_standalone.js`, `unified_courses_members.js`, `unified_courses_member_desc.js`, `unified_courses_suggestions.js`, `unified_courses_aligned.js`, `kb/reference/cid_pattern_folds.json`, `credential_reference_data.js`, `kb/row_audit/latest.json`, `kb/coci_retired_cards.json`, `kb/coci_inactive_cards.json`, `kb/coci_not_applicable.json`, `exports/unified_courses.xlsx`, `kb/ccr_seed_recheck_dryrun/verdicts.json`, `kb/coci_closest_mid.json`, `kb/status/local_subject_titles.json`, `kb/status/held_subject_codes.json`, `kb/status/subject_decisions.json`, `kb/status/cr_decisions_live.json`, `kb/status/local_subject_recommendations.json`, `kb/status/subject_courses`, `kb/status/program_ladders`, `kb/status/state_list_programs`, `kb/status/program_certs`, `kb/status/noncredit_subject_titles.json`, `kb/status/mid_readiness.json`, `kb/status/outline_hunt.json`, `kb/status/collect_hunts.json`, `kb/status/statewide_subject_codes.json`, `kb/status/statewide_code_courses`, `kb/subject_title_hunt/20261125_stray_code_rescore.csv`, `kb/subject_title_hunt/20261125_stray_codes_a_person_picks.md`, `kb/status/subject_sources.json`, `kb/status/mq_view.json`, `kb/status/csr_proposed_codes.json`, `cpl_pathways_membership_data.js`, `kb/discipline_canonical_subj4.json`, `kb/cid_claim_audit.json`, `kb/college_short_names.json`, `college_short_names.js`, `prototype/ccr_atlas_data.json`, `prototype/skyview.html`, `prototype/ccr_cpl.json`, `prototype/ccr_cpl_universe.json`, `prototype/ccr_cpl_universe_members.json`, `prototype/ccr_sky.json`, `kb/discipline_blanks_worklist.json`, `kb/orphan_parent_worklist.json`, `prototype/ccr_remint_blast.json`, `kb/remint_blast_worklist.json`, `kb/discipline_cpl_rollup.json`, `kb/credential_review_overlay.json`, `kb/governance_candidates.json`, `kb/cr_reference_worklist.json`, `kb/unclassified_assignments.json`, `kb/unified_titles.json`, `kb/credentials.json`, `kb/coci_articulations.json`, `kb/unclassified_fold/`, `kb/exhibit_audit/latest.json`, `kb/exhibit_audit/*.md`, `kb/receipts/left_map_apply_*.json`, `kb/exhibit_left_map.json`, `kb/left_map_decisions.json`, `kb/receipts/exhibit_ai_checked`, `kb/exhibit_ai_checked_hold.json`, `kb/unclassified_suggestions.json`, `kb/exhibit_title_spacing.json`, `kb/exhibits_review.json`, `kb/exhibits_review_courses.json`, `kb/exhibits_adoption.json`, `kb/exhibits_review_subjects.json`, `kb/exhibits_sweep.json`, `kb/exhibits_related.json`, `kb/credential_title_moves.json`, `kb/exhibits_ai_sort.json`, `kb/exhibit_cert_links.json`, `kb/exhibit_slo_neighbors.json`, `kb/exhibit_side_by_side.json`, `kb/side_by_side.json`, `library/cpl-innovation-showcase/index.html`, `library/my-cpl-story/index.html`, `library/adult-ed-cpl-starting-points/caep_core.json`, `library/adult-ed-cpl-starting-points/classes_by_credential.json`, `library/adopt/adopt_data.json`, `library/adopt/adopt_more.json`, `library/adopt/adopt_align.json`, `library/adopt/adopt_ai.json`, `library/adopt/fields`, `kb/coci_title_corrections.json`, `kb/coci_duplicate_control_numbers.json`, `kb/coci_false_college_rows_dropped.json`, `kb/cred_rename_dryrun/report.md`, `kb/cred_rename_dryrun/alias_map.json`, `kb/cred_rename_dryrun/collisions.json`, `cpl_funding_performance.js`, `cpl_funding_ess.js`, `veteran_jst.json`, `dashboard_feed_snapshot.json`, `kb/workplan_goals_snapshot.json`, `kb/projects_snapshot.json`, `kb/status/commons.json`, `kb/status/commons_history.json`, `kb/ccr_doubt.json`, `kb/status/program-requirements-checked.json`, `kb/status/front_week.json`, `kb/status/front_week_days.json`, `kb/csr_out/latest.json`, `kb/project_lifecycle.json`, `kb/budget_snapshot.json`, `reports/CPL_Master_Report.docx`, `reports/projects/*.docx` |
 | `dependency-map.yml` | `43 * * * *` | main | `kb/dependency_map.json`, `docs/reference/dependency_map.md`, `cobi_admin_surface.js` |
 | `esl-sheet-apply.yml` | dispatch-only | main | — |
 | `exhibit-common-subjects-load.yml` | dispatch-only | main | `kb/exhibit_subject_out/production`, `kb/receipts/index` |
@@ -780,18 +780,19 @@ columns. Sam curates these LIVE — check who else reads before any bulk write.
 | `coci_programs_data.js` | `CPL_COCI_PROGRAMS` | `kb/_build_coci_programs.py` | tabs: `cip-crosswalk`, `coci-lookup`, `college-briefing`, `cpl-pathways`, `program-requirements` · modules: `a11y.config.js`, `kb/_college_apprenticeship_cpl_roster.js` · scripts: `kb/_build_coci_programs.py`, `kb/_build_college_offering_crosswalk.py`, `kb/_build_commons_status.py`, `kb/_build_domain_cpl_crosswalk.py`, `kb/_build_oc_medical_assistant_crosswalk.py`, `kb/_build_openclassrooms_crosswalk.py`, `kb/_build_regional_cpl_opportunity.py` |
 | `college_identity_data.js` | `CPL_COLLEGE_IDENTITY` | `kb/_build_college_identity_crosswalk.py` | tabs: `college-identity` · pages: `CPL_Dashboard.html` · scripts: `kb/_build_college_identity_crosswalk.py`, `kb/_identity_daily_check.py` |
 | `college_lookup.js` | `CCC_COLLEGE_LOOKUP` | not stated in header | tabs: `vision-2030` · pages: `CPL_Dashboard.html` · scripts: `excel_to_dashboard.py`, `kb/_apply_asccc_areas.py`, `kb/_build_adopt_page.py` |
-| `cpl_baccalaureates_data.js` | `CPL_BACCALAUREATES` | `kb/_build_baccalaureate_pathways.py` | tabs: `cpl-pathways` · modules: `a11y.config.js` · pages: `CPL_Dashboard.html` · scripts: `kb/_build_baccalaureate_pathways.py`, `kb/_build_cpl_pathway_ccr.py`, `kb/_build_cpl_pathway_membership.py`, `kb/_build_program_ladders.py` |
+| `cpl_baccalaureates_data.js` | `CPL_BACCALAUREATES` | `kb/_build_baccalaureate_pathways.py` | tabs: `cpl-pathways` · modules: `a11y.config.js` · pages: `CPL_Dashboard.html` · scripts: `kb/_build_baccalaureate_pathways.py`, `kb/_build_cpl_pathway_ccr.py`, `kb/_build_cpl_pathway_membership.py`, `kb/_build_cpl_pathways_candidates.py`, `kb/_build_program_ladders.py` |
 | `cpl_coci_course_keys.js` | `CPL_COCI_COURSE_KEYS` | `kb/_build_coci_lookup.py` | tabs: `cpl-pathways` · scripts: `kb/_build_coci_lookup.py` |
 | `cpl_funding_data.js` | `CPL_FUNDING` | not stated in header | tabs: `college-briefing`, `cpl-pathways`, `csm-workspace`, `implementation-funding` · modules: `kb/_build_funding_college_map.js`, `prototype/build_funding_model_explainer.js` · pages: `funding-model/index.html`, `funding-model/memo/index.html` · scripts: `excel_to_dashboard.py`, `funding/_build_funding_ess.py`, `funding/_build_funding_performance.py` |
 | `cpl_funding_ess.js` | `CPL_FUNDING_ESS` | not stated in header | tabs: `college-briefing`, `cpl-pathways`, `csm-workspace`, `implementation-funding` · scripts: `funding/_build_funding_ess.py` |
 | `cpl_funding_performance.js` | `CPL_FUNDING_PERF` | not stated in header | tabs: `college-briefing`, `cpl-pathways`, `csm-workspace`, `implementation-funding` · modules: `a11y.config.js`, `scripts/funding_sierra_note.js` · scripts: `funding/_build_funding_performance.py` |
 | `cpl_pathways_ccr_data.js` | `CPL_PATHWAY_CCR` | `kb/_build_cpl_pathway_ccr.py` | tabs: `cpl-pathways` · pages: `CPL_Dashboard.html` · scripts: `kb/_build_cpl_pathway_ccr.py`, `kb/_mapped_remint.py`, `kb/_subjects_list_recode.py` |
-| `cpl_pathways_data.js` | `CPL_PATHWAYS` | not stated in header | tabs: `cpl-pathways` · pages: `CPL_Dashboard.html` · scripts: `kb/_build_deck_example.py` |
+| `cpl_pathways_data.js` | `CPL_PATHWAYS` | not stated in header | tabs: `cpl-pathways` · pages: `CPL_Dashboard.html` · scripts: `kb/_build_cpl_pathways_candidates.py`, `kb/_build_deck_example.py` |
 | `cpl_pathways_membership_data.js` | `CPL_PATHWAY_MEMBERSHIP` | `kb/_build_cpl_pathway_membership.py` | tabs: `cpl-pathways` · pages: `CPL_Dashboard.html` · scripts: `kb/_build_cpl_pathway_membership.py`, `kb/_mapped_remint.py`, `kb/_subjects_list_recode.py` |
+| `cpl_pathways_partner_facts.js` | `CPL_PARTNER_PATHS` | not stated in header | tabs: `cpl-pathways` |
 | `cpl_pathways_roep_data.js` | `CPL_PATHWAYS_ROEP` | `kb/_build_roep_display.py` | tabs: `cpl-pathways` · modules: `a11y.config.js` · scripts: `kb/_build_deck_example.py`, `kb/_build_program_ladders.py`, `kb/_build_roep_display.py`, `kb/_program_requirements_display_apply.py` |
-| `credential_reference_data.js` | `CPL_CREDENTIAL_REFERENCE` | `excel_to_dashboard.py:export_credential_reference()` | tabs: `cpl-pathways`, `map-export`, `nc-learning-partners` · modules: `a11y.config.js`, `commons_jobs.js`, `kb/_carp_apprentice_plan_s109.js`, `kb/_college_apprenticeship_cpl_roster.js` · pages: `CPL_Dashboard.html`, `fact-sheet/index.html`, `library/cpl-opportunity/index.html` · scripts: `excel_to_dashboard.py`, `funding/_build_funding_ess.py`, `kb/_acct_repoint_dryrun.py`, `kb/_build_adopt_page.py`, `kb/_build_baccalaureate_pathways.py`, `kb/_build_ccr_cpl.py`, `kb/_build_ccr_cpl_universe.py`, `kb/_build_commons_status.py`, `kb/_build_exhibit_cert_links.py`, `kb/_build_exhibits_ai_sort.py`, `kb/_build_exhibits_related.py`, `kb/_build_inactive_cards.py`, `kb/_build_it_ai_credential_catalog.py`, `kb/_build_occupation_cpl_crosswalk.py`, `kb/_build_partner_crosswalk.py`, `kb/_build_peer_articulations.py`, `kb/_build_roep_display.py`, `kb/_exhibit_cip_fill.py`, `kb/_exhibit_common_subjects_load.py`, `kb/_exhibit_reanalysis_checks.py`, `kb/_exhibit_subject_fill.py`, `kb/_mapped_remint.py`, `kb/_preseed_null_issuers.py`, `kb/_reclustering_s648_dryrun.py`, `kb/_seed_college_short_names.py`, `kb/_subjects_list_recode.py`, `kb/_sync_credential_catalog.py`, `kb/_trail_crew.py`, `kb/_trail_crew_assemble.py`, `kb/_verify_issuer_preseed.py`, `pathways_with_cpl.py` |
+| `credential_reference_data.js` | `CPL_CREDENTIAL_REFERENCE` | `excel_to_dashboard.py:export_credential_reference()` | tabs: `cpl-pathways`, `map-export`, `nc-learning-partners` · modules: `a11y.config.js`, `commons_jobs.js`, `kb/_carp_apprentice_plan_s109.js`, `kb/_college_apprenticeship_cpl_roster.js` · pages: `CPL_Dashboard.html`, `fact-sheet/index.html`, `library/cpl-opportunity/index.html` · scripts: `excel_to_dashboard.py`, `funding/_build_funding_ess.py`, `kb/_acct_repoint_dryrun.py`, `kb/_build_adopt_page.py`, `kb/_build_baccalaureate_pathways.py`, `kb/_build_ccr_cpl.py`, `kb/_build_ccr_cpl_universe.py`, `kb/_build_commons_status.py`, `kb/_build_cpl_pathways_candidates.py`, `kb/_build_exhibit_cert_links.py`, `kb/_build_exhibits_ai_sort.py`, `kb/_build_exhibits_related.py`, `kb/_build_inactive_cards.py`, `kb/_build_it_ai_credential_catalog.py`, `kb/_build_occupation_cpl_crosswalk.py`, `kb/_build_partner_crosswalk.py`, `kb/_build_peer_articulations.py`, `kb/_build_roep_display.py`, `kb/_exhibit_cip_fill.py`, `kb/_exhibit_common_subjects_load.py`, `kb/_exhibit_reanalysis_checks.py`, `kb/_exhibit_subject_fill.py`, `kb/_mapped_remint.py`, `kb/_preseed_null_issuers.py`, `kb/_reclustering_s648_dryrun.py`, `kb/_seed_college_short_names.py`, `kb/_subjects_list_recode.py`, `kb/_sync_credential_catalog.py`, `kb/_trail_crew.py`, `kb/_trail_crew_assemble.py`, `kb/_verify_issuer_preseed.py`, `pathways_with_cpl.py` |
 | `fact-sheet/cpl_stories.js` | `CPL_STORIES` | `tools/source_cpl_stories.mjs` | tabs: `college-briefing`, `cpl-pathways`, `cpl-stories`, `csm-workspace`, `first-light`, `implementation-funding` · pages: `fact-sheet/index.html` · scripts: `tools/source_cpl_stories.mjs` |
-| `fact-sheet/statewide_recs.js` | `CPL_STATEWIDE_RECS` | `fact-sheet/_build_statewide_recs.py` | pages: `fact-sheet/index.html` · scripts: `fact-sheet/_build_statewide_recs.py`, `kb/_build_adopt_page.py`, `kb/_build_domain_cpl_crosswalk.py`, `kb/_build_exhibits_review.py`, `kb/_build_occupation_cpl_crosswalk.py` |
+| `fact-sheet/statewide_recs.js` | `CPL_STATEWIDE_RECS` | `fact-sheet/_build_statewide_recs.py` | tabs: `cpl-pathways` · pages: `fact-sheet/index.html` · scripts: `fact-sheet/_build_statewide_recs.py`, `kb/_build_adopt_page.py`, `kb/_build_domain_cpl_crosswalk.py`, `kb/_build_exhibits_review.py`, `kb/_build_occupation_cpl_crosswalk.py` |
 | `funding/nc_outcome_feasibility/2026-10-22/nc_shares_dump.js` | `CPL_FUNDING_NO_REMOTE` | not stated in header | none found |
 | `regional_cpl_opportunity_bay.js` | `CPL_REGIONAL_OPPS_BAY` | `kb/_emit_regional_opps_data.py` | none found |
 | `regional_cpl_opportunity_cvml.js` | `CPL_REGIONAL_OPPS_CVML` | `kb/_emit_regional_opps_data.py` | none found |
@@ -808,7 +809,7 @@ columns. Sam curates these LIVE — check who else reads before any bulk write.
 | `statewide_data.js` | `CPL_STATEWIDE` | not stated in header | tabs: `college-briefing`, `cpl-pathways`, `vision-2030` · scripts: `excel_to_dashboard.py`, `fact-sheet/_build_statewide_catalog.py`, `fact-sheet/_build_statewide_recs.py`, `kb/_build_ccr_cpl.py`, `kb/_build_college_offering_crosswalk.py`, `kb/_build_credential_recs.py`, `kb/_build_domain_cpl_crosswalk.py`, `kb/_build_exhibits_review.py`, `kb/_build_oc_medical_assistant_crosswalk.py`, `kb/_build_occupation_cpl_crosswalk.py`, `kb/_build_openclassrooms_crosswalk.py`, `kb/_build_partner_crosswalk.py`, `kb/_build_regional_cpl_opportunity.py`, `kb/_build_roep_display.py`, `kb/_preseed_unclassified.py`, `kb/_seed_college_short_names.py`, `kb/_seed_statewide_categories.py`, `kb/_suggest_unclassified.py`, `kb/_sweep_exhibit_titles.py`, `kb/_sync_credential_catalog.py`, `kb/_verify_map_exhibit_links.py`, `kb/exhibit_name_check.py` |
 | `statewide_prescriptive.js` | `CPL_STATEWIDE_PRESCRIPTIVE` | not stated in header | tabs: `vision-2030` · scripts: `excel_to_dashboard.py`, `kb/_build_exhibits_review.py` |
 | `swp_region_data.js` | `CPL_SWP_REGIONS` | `kb/_emit_swp_region_data.py` | tabs: `college-briefing`, `cpl-pathways` · pages: `CPL_Dashboard.html` · scripts: `kb/_emit_swp_region_data.py` |
-| `tmc_college_adts.js` | `CPL_TMC_COLLEGE_ADTS` | `tmc/_build_college_adts.py` | tabs: `tmc-builder` · scripts: `tmc/_build_college_adts.py` |
+| `tmc_college_adts.js` | `CPL_TMC_COLLEGE_ADTS` | `tmc/_build_college_adts.py` | tabs: `tmc-builder` · scripts: `kb/_build_cpl_pathways_candidates.py`, `tmc/_build_college_adts.py` |
 | `tmc_college_courses.js` | `CPL_TMC_COLLEGE_COURSES` | `tmc/_build_college_courses.py` | tabs: `tmc-builder` · scripts: `kb/_build_occupation_cpl_crosswalk.py`, `kb/_build_regional_cpl_opportunity.py`, `tmc/_build_college_adts.py`, `tmc/_build_college_courses.py` |
 | `tmc_ge_patterns.js` | `CPL_TMC_GE_PATTERNS` | not stated in header | tabs: `tmc-builder` |
 | `tmc_templates.js` | `CPL_TMC_TEMPLATES` | `tmc/_parse_tmc_pdfs.py` | tabs: `tmc-builder` · scripts: `tmc/_build_college_adts.py`, `tmc/_parse_tmc_pdfs.py` |
@@ -884,7 +885,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `chatbox/build_coci_offerings.py` | workflows: `coci-offerings-sync.yml` | — |
 | `chatbox/build_program_courses.py` | workflows: `coci-offerings-sync.yml` | — |
 | `chatbox/college_geo.json` | scripts: `chatbox/_seed_college_geo.py`, `chatbox/build_coci_offerings.py` | scripts: `chatbox/_seed_college_geo.py` |
-| `chatbox/college_landing_pages.json` | scripts: `chatbox/scrape_landing_pages.py`, `map/sync_landing_contacts.py` | scripts: `chatbox/scrape_landing_pages.py` · committed by: `cpl-landing-pages.yml` |
+| `chatbox/college_landing_pages.json` | scripts: `chatbox/scrape_landing_pages.py`, `kb/_build_adult_ed_could_adopt.py`, `map/sync_landing_contacts.py` | scripts: `chatbox/scrape_landing_pages.py` · committed by: `cpl-landing-pages.yml` |
 | `chatbox/health_check.sh` | workflows: `cpl-chat-health.yml` | — |
 | `chatbox/preflight_bgca.sh` | workflows: `sierra-preflight.yml` | — |
 | `chatbox/scrape_landing_pages.py` | workflows: `cpl-landing-pages.yml` | — |
@@ -916,7 +917,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `college_cpl_workbook.js` | tabs: `college-briefing`, `cpl-pathways` · pages: `library/cpl-opportunity/index.html` | — |
 | `college_identity.js` | pages: `CPL_Dashboard.html` | — |
 | `college_report_generator.js` | pages: `CPL_Dashboard.html` · scripts: `excel_to_dashboard.py` | — |
-| `college_short_names.js` | pages: `CPL_Dashboard.html`, `funding-model/index.html`, `funding-model/memo/index.html`, `library/cpl-opportunity/index.html` · scripts: `kb/_apply_college_short_names.py`, `kb/_seed_college_short_names.py` | scripts: `kb/_seed_college_short_names.py` · committed by: `daily-dashboard.yml` |
+| `college_short_names.js` | pages: `CPL_Dashboard.html`, `funding-model/index.html`, `funding-model/memo/index.html`, `library/adult-ed-cpl-starting-points/index.html`, `library/cpl-opportunity/index.html` · scripts: `kb/_apply_college_short_names.py`, `kb/_seed_college_short_names.py` | scripts: `kb/_seed_college_short_names.py` · committed by: `daily-dashboard.yml` |
 | `commons.js` | tabs: `coci-lookup`, `cpl-pathways`, `program-requirements` · pages: `CPL_Dashboard.html` | — |
 | `commons_addresses.js` | pages: `CPL_Dashboard.html` | — |
 | `commons_ase.js` | modules: `commons_canonical_lists.js` | — |
@@ -951,8 +952,9 @@ collapse to one `<date>` family so writer and reader edges join.
 | `cpl_pathways_front.js` | tabs: `cpl-pathways` | — |
 | `cpl_pathways_guide.js` | tabs: `cpl-pathways` | — |
 | `cpl_pathways_list.js` | tabs: `cpl-pathways` | — |
+| `cpl_pathways_partner.js` | tabs: `cpl-pathways` | — |
 | `cpl_pathways_requests.js` | tabs: `cpl-pathways` | — |
-| `cpl_pathways_say.js` | tabs: `cpl-pathways` | — |
+| `cpl_pathways_say.js` | tabs: `cpl-pathways` · pages: `library/adopt/index.html`, `library/adult-ed-cpl-starting-points/index.html` | — |
 | `cpl_pathways_school.js` | tabs: `cpl-pathways` | — |
 | `cpl_pathways_schools.js` | tabs: `cpl-pathways` | — |
 | `cpl_pathways_search.js` | tabs: `cpl-pathways` | — |
@@ -1045,7 +1047,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `hand_filed_*.json` | scripts: `kb/_program_requirements_hand_filed.py` | — |
 | `index.html` | scripts: `excel_to_dashboard.py`, `fact-sheet/_build_students_units.py`, `kb/_glyph_sweep.py`, `nudges/build_nudges.py`, `prototype/check_contrast.py`, `raci/_seed_team_members.py`, `scripts/build_cr_list_preview.py`, `scripts/innovation_showcase/build.py`, `scripts/library_a11y_line.py`, `scripts/library_publish.py`, `scripts/ui_pass.py` | scripts: `fact-sheet/_build_students_units.py`, `scripts/innovation_showcase/build.py`, `scripts/library_a11y_line.py`, `scripts/library_page.py` · committed by: `daily-dashboard.yml` |
 | `index.json` | pages: `tools/first_light_gallery/gallery.html` | — |
-| `index_*.json` | scripts: `scripts/next_slo_colleges.py` | — |
+| `index_*.json` | scripts: `kb/public_outline_reports.py`, `scripts/next_slo_colleges.py` | — |
 | `inventory_only_round_<date>.json` | scripts: `kb/_program_confidence_bar.py` | — |
 | `issuer_resolution.js` | pages: `CPL_Dashboard.html` | — |
 | `item1_hunt_rows_<date>.json` | scripts: `kb/_collect_hunts.py`, `kb/_item1_round.py` | — |
@@ -1075,6 +1077,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/_build_ccr_cpl_universe_members.py` | workflows: `daily-dashboard.yml` | — |
 | `kb/_build_ccr_sky.py` | workflows: `daily-dashboard.yml` | — |
 | `kb/_build_ccr_universe.py` | workflows: `daily-dashboard.yml`, `skyview-desc-shards.yml` | — |
+| `kb/_build_cid_pattern_folds.py` | workflows: `daily-dashboard.yml` | — |
 | `kb/_build_cobi_admin_surface.py` | workflows: `dependency-map.yml` | — |
 | `kb/_build_college_courses.py` | workflows: `credential-catalog-sync.yml` | — |
 | `kb/_build_commons_data_status.py` | workflows: `commons-data-main.yml`, `harvest-gap-census.yml`, `js-tests.yml`, `live-data-checks.yml`, `receipt-slim.yml`, `test-durations-refresh.yml` | — |
@@ -1233,8 +1236,8 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/blank_stray_remint_out/<date>/alias_map.json` | scripts: `kb/alias_chain.py` | — |
 | `kb/blueprint_rekey_out/<date>/alias_map.json` | scripts: `kb/alias_chain.py` | — |
 | `kb/budget_snapshot.json` | scripts: `kb/_load_budget.py` | scripts: `kb/_load_budget.py` · committed by: `daily-dashboard.yml` |
-| `kb/caep_descriptions.json` | scripts: `kb/_build_caep_offerings.py` | — |
-| `kb/caep_offerings.json` | scripts: `kb/_build_caep_offerings.py`, `kb/_build_deck_numbers.py` | — |
+| `kb/caep_descriptions.json` | scripts: `kb/_build_adult_ed_could_adopt.py`, `kb/_build_caep_offerings.py` | — |
+| `kb/caep_offerings.json` | scripts: `kb/_build_adult_ed_could_adopt.py`, `kb/_build_caep_offerings.py`, `kb/_build_cpl_pathways_candidates.py`, `kb/_build_deck_numbers.py` | — |
 | `kb/catalog_framing.json` | tabs: `program-requirements` | — |
 | `kb/ccr_cpl_funnel.json` | scripts: `kb/_build_ccr_cpl.py` | — |
 | `kb/ccr_curator_precedent.json` | scripts: `kb/_ccr_confidence_score.py` | — |
@@ -1596,7 +1599,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/cid_claim_holds.json` | scripts: `excel_to_dashboard.py`, `kb/_apply_cid_claim_holds.py`, `kb/_audit_cid_claims.py`, `kb/_build_college_courses.py`, `kb/_reclustering_s648_dryrun.py` | — |
 | `kb/reference/cid_descriptors.json` | scripts: `excel_to_dashboard.py`, `kb/_add_descriptions.py`, `kb/_analyze_witness_kinship.py`, `kb/_audit_group_followers.py`, `kb/_build_cr_reference.py`, `kb/_build_deck_bridge.py`, `kb/_build_exhibit_repoint_list.py`, `kb/_build_side_by_side.py`, `kb/_csr_propose_codes.py`, `kb/_jev_agri_families.py`, `kb/_mid_titles.py`, `kb/_overmerge_dryrun.py`, `kb/_preseed_null_issuers.py`, `kb/_reclustering_s648_dryrun.py`, `kb/_row_audit.py`, `kb/_seed_authority_codes.py`, `kb/_seed_coci_courses.py`, `kb/_seed_cx_common_courses.py`, `kb/_subj4_dryrun.py`, `kb/_suggest_unclassified.py`, `kb/_two_course_moves.py`, `kb/exhibit_name_check.py`, `kb/official_descriptions.py`, `kb/slash_titles.py`, `tmc/_parse_tmc_pdfs.py` | — |
 | `kb/reference/cid_group_followers_read.json` | scripts: `kb/_audit_group_followers.py` | — |
-| `kb/reference/cid_pattern_folds.json` | modules: `prototype/ccr_universe.js` · pages: `prototype/skyview.html` · scripts: `kb/_file_courses_dec26.py`, `kb/_mapped_remint.py`, `kb/_subject_unfold.py`, `kb/cid_pattern_folds.py` | — |
+| `kb/reference/cid_pattern_folds.json` | modules: `prototype/ccr_universe.js` · pages: `prototype/skyview.html` · scripts: `kb/_file_courses_dec26.py`, `kb/_mapped_remint.py`, `kb/_subject_unfold.py`, `kb/cid_pattern_folds.py` | committed by: `daily-dashboard.yml` |
 | `kb/reference/cip_cte_certified_260715.json` | scripts: `kb/_build_cip_crosswalk.py` | — |
 | `kb/reference/cip_searchable_260715.xlsx` | scripts: `kb/_build_cip_crosswalk.py` | — |
 | `kb/reference/cip_taxonomy_202609.json` | scripts: `kb/_build_cip_crosswalk.py`, `kb/_parse_cip_taxonomy.py` | scripts: `kb/_parse_cip_taxonomy.py` |
@@ -1615,6 +1618,8 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/courses_rulings_<date>_folds.csv` | scripts: `kb/_file_courses_dec26.py` | — |
 | `kb/reference/courses_rulings_<date>_subjects.csv` | scripts: `kb/_file_courses_dec26.py`, `kb/_file_courses_dec27.py` | — |
 | `kb/reference/courses_rulings_saved_live_<date>.csv` | scripts: `kb/_file_courses_dec26.py` | — |
+| `kb/reference/cpl_pathways_candidate_sources.json` | scripts: `kb/_build_cpl_pathways_candidates.py` | — |
+| `kb/reference/cpl_pathways_candidates.json` | scripts: `kb/_build_cpl_pathways_candidates.py` | scripts: `kb/_build_cpl_pathways_candidates.py` |
 | `kb/reference/cr_review_accepted_d9.json` | scripts: `kb/_extract_cr_review_d9.py`, `kb/cr_review_d9.py` | scripts: `kb/_extract_cr_review_d9.py` |
 | `kb/reference/credential_engine_top50.json` | scripts: `kb/_build_adopt_page.py`, `kb/_build_it_ai_credential_catalog.py`, `kb/_check_credential_links.py`, `kb/_fetch_ce_top50.py` | scripts: `kb/_fetch_ce_top50.py` |
 | `kb/reference/credential_engine_top50_ctids.json` | scripts: `kb/_fetch_ce_top50.py` | — |
@@ -1622,6 +1627,8 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/credential_families.json` | scripts: `kb/_apply_credential_review.py`, `kb/_build_exhibits_related.py`, `kb/_cred_rename_apply.py`, `kb/_cred_rename_apply_supabase.py`, `kb/_cred_rename_dryrun.py`, `kb/_family_tag_plan.py`, `kb/credential_aliases.py` | — |
 | `kb/reference/credential_link_checks.json` | scripts: `kb/_build_adopt_page.py`, `kb/_check_credential_links.py` | committed by: `credential-link-check.yml` |
 | `kb/reference/credential_registry_national_sample.json` | scripts: `kb/_build_it_ai_credential_catalog.py` | — |
+| `kb/reference/credential_skills_base.json` | scripts: `kb/_build_credential_skills_panel.py` | — |
+| `kb/reference/credential_skills_round_*.json` | scripts: `kb/_build_credential_skills_panel.py` | — |
 | `kb/reference/csr_quarterly_baseline.json` | scripts: `kb/_csr_quarterly_probe.py` | — |
 | `kb/reference/cvc_college_ids.json` | tabs: `cpl-pathways` | — |
 | `kb/reference/dash_aug8_baseline.json` | scripts: `excel_to_dashboard.py` | — |
@@ -1718,7 +1725,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/status/collect_hunts.json` | scripts: `kb/_collect_hunts.py`, `scripts/ci_fast_select.py`, `scripts/close_job_rulings.py`, `scripts/pr_change_same.py` | committed by: `commons-data-main.yml`, `course-outline-census.yml`, `daily-dashboard.yml` |
 | `kb/status/collected_first_listed.json` | scripts: `kb/_collected_first_listed.py` | — |
 | `kb/status/commons.json` | tabs: `coci-lookup`, `cpl-pathways`, `library`, `program-requirements` · scripts: `kb/_build_commons_status.py`, `kb/_mapped_remint.py` | committed by: `cer-procedures.yml`, `commons-data-main.yml`, `daily-dashboard.yml` |
-| `kb/status/commons_data.json` | tabs: `coci-lookup`, `commons`, `cpl-pathways`, `program-requirements` · scripts: `kb/_build_commons_data_status.py`, `kb/_build_commons_status.py`, `kb/_build_deck_numbers.py`, `kb/_build_how_numbers.py`, `kb/_collection_paths_from_receipts.py`, `kb/_cor_still_needed.py`, `kb/_outline_read_state.py`, `kb/_subject_sources.py`, `scripts/innovation_showcase/build.py`, `scripts/next_slo_colleges.py`, `scripts/pr_change_same.py` | committed by: `commons-data-main.yml` |
+| `kb/status/commons_data.json` | tabs: `coci-lookup`, `commons`, `cpl-pathways`, `program-requirements` · scripts: `kb/_build_commons_data_status.py`, `kb/_build_commons_status.py`, `kb/_build_deck_numbers.py`, `kb/_build_how_numbers.py`, `kb/_collection_paths_from_receipts.py`, `kb/_cor_still_needed.py`, `kb/_outline_read_state.py`, `kb/_subject_sources.py`, `scripts/close_job_rulings.py`, `scripts/innovation_showcase/build.py`, `scripts/next_slo_colleges.py`, `scripts/pr_change_same.py` | committed by: `commons-data-main.yml` |
 | `kb/status/commons_data_programs` | none found | committed by: `commons-data-main.yml` |
 | `kb/status/commons_history.json` | scripts: `kb/_build_commons_status.py`, `kb/_collected_first_listed.py` | committed by: `cer-procedures.yml`, `daily-dashboard.yml` |
 | `kb/status/confidence_settings.json` | scripts: `kb/_row_audit.py` | — |
@@ -1828,16 +1835,19 @@ collapse to one `<date>` family so writer and reader edges join.
 | `library/adopt/adopt.js` | pages: `library/adopt/index.html` | — |
 | `library/adopt/adopt_ai.json` | scripts: `kb/_build_adopt_page.py` | committed by: `daily-dashboard.yml` |
 | `library/adopt/adopt_align.json` | scripts: `kb/_build_adopt_align.py`, `kb/_build_deck_bridge.py` | committed by: `daily-dashboard.yml` |
-| `library/adopt/adopt_data.json` | tabs: `cpl-pathways`, `exhibits` · pages: `CPL_Dashboard.html`, `library/adopt/index.html` · scripts: `kb/_build_adopt_align.py`, `kb/_build_adopt_page.py`, `kb/_build_adult_ed_could_adopt.py`, `kb/_build_cpl_ai_join.py`, `kb/_build_program_certs.py`, `kb/_build_roep_display.py` | committed by: `daily-dashboard.yml` |
+| `library/adopt/adopt_data.json` | tabs: `cpl-pathways`, `exhibits` · pages: `CPL_Dashboard.html`, `library/adopt/index.html` · scripts: `kb/_build_adopt_align.py`, `kb/_build_adopt_page.py`, `kb/_build_adult_ed_could_adopt.py`, `kb/_build_cpl_ai_join.py`, `kb/_build_program_certs.py`, `kb/_build_review_matches.py`, `kb/_build_roep_display.py` | committed by: `daily-dashboard.yml` |
 | `library/adopt/adopt_more.json` | scripts: `kb/_build_adopt_align.py`, `kb/_build_adopt_page.py` | committed by: `daily-dashboard.yml` |
-| `library/adopt/credential_skills.json` | tabs: `cpl-pathways` · pages: `library/adopt/index.html` · scripts: `kb/_build_commons_status.py`, `kb/_build_credential_skills_panel.py`, `kb/_build_deck_numbers.py` | scripts: `kb/_build_credential_skills_panel.py` |
+| `library/adopt/credential_skills.json` | tabs: `cpl-pathways` · pages: `library/adopt/index.html` · scripts: `kb/_build_commons_status.py`, `kb/_build_credential_skills_panel.py`, `kb/_build_deck_numbers.py`, `kb/_build_review_matches.py` | — |
 | `library/adopt/evidence.js` | pages: `library/adopt/evidence/index.html`, `library/adopt/index.html` | — |
 | `library/adopt/evidence/ratings` | none found | committed by: `typesafe-smoke.yml` |
 | `library/adopt/evidence/ratings.json` | scripts: `kb/_request_evidence_scores.py` | — |
-| `library/adopt/exhibit_draft.js` | pages: `library/adopt/evidence/index.html` | — |
+| `library/adopt/exhibit_draft.js` | pages: `library/adopt/evidence/index.html`, `library/adopt/index.html` | — |
 | `library/adopt/fields` | none found | committed by: `daily-dashboard.yml` |
 | `library/adopt/index.html` | none found | committed by: `first-light-apply.yml` |
-| `library/adult-ed-cpl-starting-points/caep_core.json` | scripts: `kb/_build_adult_ed_noncredit_exam.py` | scripts: `kb/_build_adult_ed_noncredit_exam.py` · committed by: `cer-procedures.yml`, `daily-dashboard.yml` |
+| `library/adopt/review.js` | pages: `library/adopt/index.html` | — |
+| `library/adopt/review_matches.json` | scripts: `kb/_build_review_matches.py` | — |
+| `library/adult-ed-cpl-starting-points/caep_core.json` | scripts: `kb/_build_adult_ed_could_adopt.py`, `kb/_build_adult_ed_noncredit_exam.py` | scripts: `kb/_build_adult_ed_could_adopt.py`, `kb/_build_adult_ed_noncredit_exam.py` · committed by: `cer-procedures.yml`, `daily-dashboard.yml` |
+| `library/adult-ed-cpl-starting-points/caep_details.json` | scripts: `kb/_build_adult_ed_could_adopt.py` | committed by: `cer-procedures.yml` |
 | `library/adult-ed-cpl-starting-points/classes_by_credential.json` | tabs: `cpl-pathways` | committed by: `cer-procedures.yml`, `daily-dashboard.yml` |
 | `library/cpl-innovation-showcase` | none found | committed by: `stories-sync.yml` |
 | `library/cpl-innovation-showcase/index.html` | none found | committed by: `daily-dashboard.yml` |
@@ -1877,6 +1887,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `not_sent_*.json` | scripts: `kb/_program_requirements_college.py`, `kb/_program_requirements_wave.py` | — |
 | `nudges/team_directory.json` | scripts: `nudges/build_nudges.py` | — |
 | `our_process.js` | pages: `CPL_Dashboard.html` | — |
+| `outline_links.js` | pages: `CPL_Dashboard.html`, `library/adopt/evidence/index.html`, `library/adopt/index.html` · scripts: `kb/_build_outline_links.py` | scripts: `kb/_build_outline_links.py` |
 | `overmerge_out/*/alias_map.json` | scripts: `kb/_pile_mint_dryrun.py` | — |
 | `package.json` | scripts: `kb/doctrine.py`, `scripts/ci_fast_select.py` | — |
 | `partners/ctdl-exchange/seed/contract/file_kinds.json` | scripts: `partners/ctdl-exchange/seed/tools/check_drop.py` | — |
@@ -1956,6 +1967,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `reports/CPL_Master_Report.docx` | none found | committed by: `daily-dashboard.yml` |
 | `reports/projects/*.docx` | none found | committed by: `daily-dashboard.yml` |
 | `reports_*.json` | scripts: `kb/_course_outcomes_cerritos.py` | — |
+| `resource_links.js` | tabs: `cpl-pathways` · pages: `CPL_Dashboard.html`, `library/adopt/evidence/index.html`, `library/adopt/index.html`, `library/adult-ed-cpl-starting-points/index.html`, `library/index.html` | — |
 | `review_<date>.json` | scripts: `kb/_program_requirements_load.py` | — |
 | `reviewer_signin.js` | pages: `CPL_Dashboard.html`, `prototype/ccr_atlas_v1.html`, `prototype/skyview.html` · scripts: `kb/_commons_data_live.py`, `scripts/cobix_merge.py` | — |
 | `roadmap_archive*.md` | scripts: `kb/_consolidation_loss_audit.py` | — |
@@ -1968,6 +1980,8 @@ collapse to one `<date>` family so writer and reader edges join.
 | `scripts/census_rebuild_on_tip.sh` | workflows: `harvest-gap-census.yml` | — |
 | `scripts/check_counts_in_logs.js` | workflows: `js-tests.yml` | — |
 | `scripts/check_generated.sh` | workflows: `js-tests.yml` | — |
+| `scripts/ci_fast_py.py` | workflows: `js-tests.yml` | — |
+| `scripts/ci_fast_py_serial.txt` | scripts: `scripts/ci_fast_py.py` | — |
 | `scripts/ci_fast_select.py` | workflows: `js-tests.yml` | — |
 | `scripts/close_job_rulings.py` | workflows: `commons-data-main.yml` | — |
 | `scripts/cobi_snapshot_views.json` | modules: `scripts/cobi_snapshot.js` | — |
@@ -2041,6 +2055,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/adult_ed_could_adopt_nightly_test.py` | workflows: `js-tests.yml` | — |
 | `tests/adult_ed_could_adopt_test.py` | workflows: `js-tests.yml` | — |
 | `tests/adult_ed_noncredit_exam_test.py` | workflows: `js-tests.yml` | — |
+| `tests/adult_ed_rebuild_test.py` | workflows: `js-tests.yml` | — |
 | `tests/alias_chain_single_source_test.py` | workflows: `js-tests.yml` | — |
 | `tests/alignment_remint_apply_test.py` | workflows: `js-tests.yml` | — |
 | `tests/alignment_remint_dryrun_test.py` | workflows: `js-tests.yml` | — |
@@ -2100,8 +2115,10 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/chatbox_ghost_delete_test.py` | workflows: `js-tests.yml` | — |
 | `tests/check_generated_covers_status_test.py` | workflows: `js-tests.yml` | — |
 | `tests/check_generated_vault_absent_test.py` | workflows: `js-tests.yml` | — |
+| `tests/ci_fast_py_test.py` | workflows: `js-tests.yml` | — |
 | `tests/ci_fast_select_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cid_claim_audit_test.py` | workflows: `js-tests.yml` | — |
+| `tests/cid_pattern_folds_groups_current_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cid_pattern_folds_test.py` | workflows: `js-tests.yml` | — |
 | `tests/citrus_courseleaf_objectives_test.py` | workflows: `js-tests.yml` | — |
 | `tests/citrus_subjects_sam_2026_12_07_test.py` | workflows: `js-tests.yml` | — |
@@ -2597,6 +2614,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/rekey_crnc_mirrors_test.py` | workflows: `js-tests.yml` | — |
 | `tests/rekey_kb_curation_chain_test.py` | workflows: `js-tests.yml` | — |
 | `tests/remint_blast_radius_test.py` | workflows: `js-tests.yml` | — |
+| `tests/renamed_course_codes_rccd_reedley_test.py` | workflows: `js-tests.yml` | — |
 | `tests/repo_size_guard_test.py` | workflows: `js-tests.yml` | — |
 | `tests/request_evidence_scores_test.py` | workflows: `js-tests.yml` | — |
 | `tests/retire_stale_titles_test.py` | workflows: `js-tests.yml` | — |
@@ -2746,12 +2764,13 @@ collapse to one `<date>` family so writer and reader edges join.
 | `api.typesafe.ai` | scripts: `kb/_typesafe_smoke.py` |
 | `api.x.ai` | scripts: `kb/_xai_smoke.py` · `edgefn:program-requirements-extract` |
 | `arc.losrios.edu` | tabs: `map-queue`, `map-users` |
-| `assist.org` | tabs: `cpl-pathways` |
+| `assist.org` | tabs: `cpl-pathways` · scripts: `kb/_build_cpl_pathways_candidates.py` |
 | `avc.elumenapp.com` | scripts: `kb/_elumen_own_page_s730.py` |
 | `bakersfield.elumenapp.com` | scripts: `kb/_program_requirements_college.py` |
 | `bsky.app` | `edgefn:cpl-news-harvest` |
 | `c-id.net` | scripts: `kb/_ingest_cid_articulations.py` |
 | `c-idsystem.org` | scripts: `kb/_csr_quarterly_probe.py`, `tmc/_parse_tmc_pdfs.py` |
+| `caladulted.org` | scripts: `kb/_build_cpl_pathways_candidates.py` |
 | `california.public.law` | tabs: `college-briefing`, `cpl-pathways`, `csm-workspace`, `implementation-funding` |
 | `calmatters.org` | `edgefn:cpl-news-harvest` |
 | `calnevjatc.org` | scripts: `kb/fire_electrical_external_credentials.py` |
@@ -2775,15 +2794,16 @@ collapse to one `<date>` family so writer and reader edges join.
 | `claude.ai` | tabs: `admin`, `coci-lookup`, `cpl-pathways` · modules: `a11y.config.js` · scripts: `kb/_build_claude_md_audit_decision_sheet.py`, `kb/_build_esl_followup_decision_sheet.py`, `kb/_build_esl_merging_decision_sheet.py`, `kb/_esl_monthly_pass.py`, `kb/_esl_new_identities_dryrun.py`, `kb/_esl_sheet_apply_build.py`, `scripts/announce_session_hint.py` · workflows: `cpl-chat-health.yml`, `map-users-sync.yml` |
 | `cloudflare-dns.com` | scripts: `kb/_check_credential_links.py` |
 | `coci2.ccctechcenter.net` | scripts: `kb/_write_oc_medical_assistant_html.py`, `kb/_write_oc_medical_assistant_workbook.py` |
+| `coci2.ccctechcenter.org` | scripts: `kb/_build_cpl_pathways_candidates.py` |
 | `code.claude.com` | scripts: `scripts/install_prompt_guards.py` |
 | `commons.wikimedia.org` | tabs: `first-light` · pages: `CPL_Dashboard.html` · scripts: `scripts/fetch_gallery_thumbs.py`, `scripts/fetch_sierra_art.py`, `tools/source_first_light_art.mjs` |
 | `counseling.santarosa.edu` | tabs: `map-queue`, `map-users` |
-| `cpl-initiative.github.io` | tabs: `admin`, `college-briefing`, `cpl-pathways`, `csm-workspace`, `implementation-funding`, `letters`, `library`, `map-queue`, `map-users` · modules: `a11y.config.js`, `commons_canonical_lists.js`, `commons_front.js`, `commons_jobs.js`, `cpl_funding_nudge.js`, `library/cpl-innovation-showcase/cerritos-iron-steel/app.js`, `scripts/build_funding_faq.js`, `scripts/cc_link_map.js`, `scripts/cobi_snapshot.js`, `scripts/funding_sierra_note.js`, `scripts/live_pages.js` · scripts: `chatbox/health_check.sh`, `chatbox/supabase/functions/library-revise-draft/cobi_data.mjs`, `chatbox/supabase/functions/library-revise-draft/page_url.mjs`, `chatbox/supabase/functions/library-revise-draft/reference_data.mjs`, `fact-sheet/_build_statewide_catalog.py`, `kb/_build_commons_status.py`, `kb/_build_partner_crosswalk.py`, `kb/_college_contacts_harvest.py`, `kb/_program_source_census.py`, `prototype/funding_video/build.py`, `prototype/ironworker_video/build.py`, `prototype/mockup_harness/assemble_model_words.py`, `prototype/noncredit_video/build.py`, `scripts/catalog_framing.py`, `scripts/fetch_gallery_thumbs.py`, `scripts/fetch_sierra_art.py`, `scripts/library_page.py`, `scripts/library_publish.py`, `veteran-sprint-map/build_selfcontained.py` · workflows: `daily-dashboard.yml`, `pages.yml` · `edgefn:cpl-chat`, `edgefn:cpl-news-harvest`, `edgefn:funding-door`, `edgefn:handover-try-link`, `edgefn:library-publish-now`, `edgefn:stories-sync-now`, `edgefn:workplan-rebuild`, `worker:cloudflare-worker-proxy.js`, `worker:worker-to-paste.js` |
+| `cpl-initiative.github.io` | tabs: `admin`, `college-briefing`, `cpl-pathways`, `csm-workspace`, `implementation-funding`, `letters`, `library`, `map-queue`, `map-users` · modules: `a11y.config.js`, `commons_canonical_lists.js`, `commons_front.js`, `commons_jobs.js`, `cpl_funding_nudge.js`, `library/cpl-innovation-showcase/cerritos-iron-steel/app.js`, `scripts/build_funding_faq.js`, `scripts/cc_link_map.js`, `scripts/cobi_snapshot.js`, `scripts/funding_sierra_note.js`, `scripts/live_pages.js` · scripts: `chatbox/health_check.sh`, `chatbox/supabase/functions/library-revise-draft/cobi_data.mjs`, `chatbox/supabase/functions/library-revise-draft/page_url.mjs`, `chatbox/supabase/functions/library-revise-draft/reference_data.mjs`, `fact-sheet/_build_statewide_catalog.py`, `kb/_build_commons_status.py`, `kb/_build_cpl_pathways_candidates.py`, `kb/_build_partner_crosswalk.py`, `kb/_college_contacts_harvest.py`, `kb/_program_source_census.py`, `prototype/funding_video/build.py`, `prototype/ironworker_video/build.py`, `prototype/mockup_harness/assemble_model_words.py`, `prototype/noncredit_video/build.py`, `scripts/catalog_framing.py`, `scripts/fetch_gallery_thumbs.py`, `scripts/fetch_sierra_art.py`, `scripts/library_page.py`, `scripts/library_publish.py`, `veteran-sprint-map/build_selfcontained.py` · workflows: `daily-dashboard.yml`, `pages.yml` · `edgefn:cpl-chat`, `edgefn:cpl-news-harvest`, `edgefn:funding-door`, `edgefn:handover-try-link`, `edgefn:library-publish-now`, `edgefn:stories-sync-now`, `edgefn:workplan-rebuild`, `worker:cloudflare-worker-proxy.js`, `worker:worker-to-paste.js` |
 | `cpl-proxy.slee-548.workers.dev` | tabs: `annual-report`, `letters`, `raci` · modules: `commons_refresh.js`, `kb-portal/config.js` · pages: `CPL_Dashboard.html`, `kb-portal/index.html` · scripts: `scripts/daily_build.sh` · workflows: `daily-dashboard.yml` |
-| `cpldashboardcccco.azurewebsites.net` | tabs: `college-briefing`, `cpl-pathways`, `csm-workspace`, `implementation-funding`, `map-queue` · pages: `CPL_Dashboard.html`, `fact-sheet/index.html`, `library/adopt/evidence/index.html`, `library/adopt/index.html`, `library/cpl-opportunity/index.html` · scripts: `chatbox/scrape_landing_pages.py`, `fetch_dashboard_feed.py`, `fetch_veteran_jst.py`, `kb/_build_adult_ed_could_adopt.py`, `kb/_build_futuro_hth_crosswalk.py`, `kb/_verify_map_exhibit_links.py`, `map/sync_landing_contacts.py`, `veteran-sprint-map/build_selfcontained.py` · `edgefn:cpl-chat`, `worker:cloudflare-worker-proxy.js`, `worker:worker-to-paste.js` |
+| `cpldashboardcccco.azurewebsites.net` | tabs: `college-briefing`, `cpl-pathways`, `csm-workspace`, `implementation-funding`, `map-queue` · pages: `CPL_Dashboard.html`, `fact-sheet/index.html`, `library/adopt/evidence/index.html`, `library/adopt/index.html`, `library/adult-ed-cpl-starting-points/index.html`, `library/cpl-opportunity/index.html`, `library/index.html` · scripts: `chatbox/scrape_landing_pages.py`, `fetch_dashboard_feed.py`, `fetch_veteran_jst.py`, `kb/_build_adult_ed_could_adopt.py`, `kb/_build_futuro_hth_crosswalk.py`, `kb/_verify_map_exhibit_links.py`, `map/sync_landing_contacts.py`, `veteran-sprint-map/build_selfcontained.py` · `edgefn:cpl-chat`, `worker:cloudflare-worker-proxy.js`, `worker:worker-to-paste.js` |
 | `crc.losrios.edu` | tabs: `map-queue`, `map-users` |
 | `credentialengineregistry.org` | pages: `library/adopt/index.html` · scripts: `kb/_build_adopt_page.py`, `kb/_fetch_ce_top50.py` |
-| `creditforbeingyou.org` | tabs: `cpl-pathways`, `sierra-training` · modules: `commons_deck.js` · pages: `library/adopt/index.html` · scripts: `veteran-sprint-map/build_selfcontained.py` · `edgefn:cpl-chat` |
+| `creditforbeingyou.org` | tabs: `cpl-pathways`, `sierra-training` · modules: `commons_deck.js` · pages: `library/adopt/evidence/index.html`, `library/adopt/index.html`, `library/adult-ed-cpl-starting-points/index.html`, `library/index.html` · scripts: `veteran-sprint-map/build_selfcontained.py` · `edgefn:cpl-chat` |
 | `cuesta.curriqunet.com` | scripts: `kb/_course_outline_census.py` |
 | `customreportingmodule.azurewebsites.net` | scripts: `kb/_probe_new_custom_reports.py` |
 | `cvc.edu` | tabs: `cpl-pathways` |
@@ -2793,6 +2813,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `docs.google.com` | tabs: `nc-learning-partners` · scripts: `chatbox/supabase/functions/library-revise-draft/new_page.mjs` |
 | `drive.google.com` | scripts: `scripts/library_file.py` |
 | `esm.sh` | pages: `kb-portal/index.html` |
+| `evc.curriqunet.com` | scripts: `scripts/next_slo_colleges.py` |
 | `example.edu` | modules: `a11y.config.js` |
 | `example.org` | modules: `a11y.config.js`, `scripts/build_priority_items.js`, `scripts/cc_link_map.js`, `scripts/funding_map_row_landing.js` |
 | `fhweb.foothill.edu` | tabs: `map-queue`, `map-users` |
@@ -2824,7 +2845,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `map-collegelanding-pages-bkh3ffghf4cqd7fu.westus-01` | scripts: `chatbox/scrape_landing_pages.py` |
 | `map-collegelanding-pages-bkh3ffghf4cqd7fu.westus-01.azurewebsites.net` | scripts: `chatbox/scrape_landing_pages.py` |
 | `map.example` | modules: `a11y.config.js` |
-| `map.rccd.edu` | tabs: `college-briefing`, `cpl-pathways`, `cpl-stories`, `csm-workspace`, `exhibits`, `first-light`, `implementation-funding` · modules: `a11y.config.js`, `commons_canonical_lists.js`, `funding-model/maximize_bar.js` · pages: `library/adopt/evidence/index.html`, `library/adopt/index.html` · scripts: `kb/_build_cpl_ai.py`, `kb/_harvest_cpl_ai_reports.py`, `kb/_seed_statewide_categories.py`, `kb/_write_oc_medical_assistant_html.py`, `kb/_write_oc_medical_assistant_workbook.py`, `tools/source_cpl_stories.mjs`, `veteran-sprint-map/build_selfcontained.py`, `veteran-sprint-map/build_web.py` · `edgefn:cpl-chat` |
+| `map.rccd.edu` | tabs: `college-briefing`, `cpl-pathways`, `cpl-stories`, `csm-workspace`, `exhibits`, `first-light`, `implementation-funding` · modules: `a11y.config.js`, `commons_canonical_lists.js`, `funding-model/maximize_bar.js` · pages: `library/adopt/evidence/index.html`, `library/adopt/index.html`, `library/adult-ed-cpl-starting-points/index.html`, `library/index.html` · scripts: `kb/_build_cpl_ai.py`, `kb/_build_cpl_pathways_candidates.py`, `kb/_harvest_cpl_ai_reports.py`, `kb/_seed_statewide_categories.py`, `kb/_write_oc_medical_assistant_html.py`, `kb/_write_oc_medical_assistant_workbook.py`, `tools/source_cpl_stories.mjs`, `veteran-sprint-map/build_selfcontained.py`, `veteran-sprint-map/build_web.py` · `edgefn:cpl-chat` |
 | `mappingarticulatedpathways.azurewebsites.net` | modules: `funding-model/college_bar.js` |
 | `mapwebapinew.azurewebsites.net` | scripts: `fetch_custom_report.py`, `kb/_discover_map_datasets.py`, `kb/_probe_confirmed_custom_reports.py`, `kb/_probe_exhibit_evidence_fields.py`, `kb/_probe_lifecycle_checks.py`, `kb/_probe_new_custom_reports.py`, `kb/_probe_new_custom_reports_followup.py`, `kb/_probe_student_detail_view.py`, `map/probe_users_schema.py`, `map/sync_map_users.py`, `statewide/_probe_exhibit_authority.py` |
 | `merritt.edu` | tabs: `map-queue`, `map-users` |
@@ -2884,7 +2905,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `www.calbright.edu` | tabs: `map-queue`, `map-users` · scripts: `kb/_calbright_catalog_s793.py` |
 | `www.canyons.edu` | tabs: `map-queue`, `map-users` |
 | `www.careeronestop.org` | scripts: `kb/_sync_cos_certifications.py` |
-| `www.cccco.edu` | tabs: `cip-crosswalk`, `college-briefing`, `cpl-pathways` · scripts: `kb/_csr_quarterly_probe.py`, `kb/_mq_handbook_parse.py`, `kb/_read_ccn_templates.py`, `veteran-sprint-map/build_selfcontained.py` · `edgefn:cpl-news-harvest` |
+| `www.cccco.edu` | tabs: `cip-crosswalk`, `college-briefing`, `cpl-pathways` · scripts: `kb/_build_cpl_pathways_candidates.py`, `kb/_csr_quarterly_probe.py`, `kb/_mq_handbook_parse.py`, `kb/_read_ccn_templates.py`, `veteran-sprint-map/build_selfcontained.py` · `edgefn:cpl-news-harvest` |
 | `www.cerritos.edu` | scripts: `kb/_course_outcomes_cerritos.py` |
 | `www.chaffey.edu` | tabs: `map-queue`, `map-users` |
 | `www.citruscollege.edu` | tabs: `map-queue`, `map-users` |
@@ -2911,6 +2932,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `www.hartnell.edu` | tabs: `map-queue`, `map-users` |
 | `www.imperial.edu` | tabs: `map-queue`, `map-users` |
 | `www.ivc.edu` | tabs: `map-queue`, `map-users` |
+| `www.labormarketinfo.edd.ca.gov` | scripts: `kb/_build_cpl_pathways_candidates.py` |
 | `www.lacc.edu` | tabs: `map-queue`, `map-users` |
 | `www.lahc.edu` | tabs: `map-queue`, `map-users` |
 | `www.lasc.edu` | tabs: `map-queue`, `map-users` |
@@ -2988,9 +3010,10 @@ check these BY HAND before trusting an absence:
 - `kb/_chatbox_ghost_delete.py`
 - `kb/_program_requirements_extract.py`
 - `kb/_row_audit_prune.py`
+- `library/adopt/review.js`
 - `library/story_hero.js`
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 556 Supabase tables · 74 RPCs · 16 edge functions · 1938 file
-datasets · 234 external services · 939 consumers · 89 workflows · 38 tabs.
+Coverage: 556 Supabase tables · 74 RPCs · 16 edge functions · 1956 file
+datasets · 238 external services · 946 consumers · 89 workflows · 38 tabs.

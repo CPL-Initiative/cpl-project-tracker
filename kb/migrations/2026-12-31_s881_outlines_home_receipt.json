@@ -80,7 +80,18 @@
   "Diablo Valley College, HORT 112 (objectives)",
   "Pasadena City College, PHOT 101 (SLOs and objectives)"
  ],
- "applied": null,
+ "applied": {
+  "pull_request": 6008,
+  "run": 53035071186,
+  "at": "2026-12-31T20:43Z",
+  "live_select": {
+   "sql": "select id, college, course_code, kind, confidence, flags from public.course_outcomes where id in (the 12 ids under moved);",
+   "at": "2026-12-31T20:45Z",
+   "rows": 12,
+   "at_their_own_college": 12,
+   "confidence": 70
+  }
+ },
  "moved": [
   {
    "id": 56462,

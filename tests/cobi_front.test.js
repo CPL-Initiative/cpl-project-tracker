@@ -713,6 +713,64 @@ async function looks() {
     check("B2 a link from the site's library leads back to the library; COBI's own page and another site add nothing", begun(lib) === "COBI #dashboard / CPL Library https://example.org/library/" && begun(own) === "COBI #dashboard" && begun(out) === "COBI #dashboard", [begun(lib), begun(own), begun(out)].join(" · "));
   })();
 
+  await (async () => {
+    // ── College Collections: a band with no way back on it. COBI keeps one row over that band, and the rest of its header leaves ──
+    const go = async (p, hash) => { p.w.location.hash = hash; await wait(90); }, shown = (p, q) => { const n = p.$(q); return !!n && p.w.getComputedStyle(n).display !== "none"; };
+    const PARTS = [".cfr-sky", ".cfr-bar", ".cfr-menu", ".cfr-shelf", ".cfr-lead", ".cfr-range"], row = (p) => shown(p, ".header") && shown(p, ".cfr-over") && !PARTS.some((q) => shown(p, q));
+    const full = (p) => shown(p, ".header") && !shown(p, ".cfr-over") && [".cfr-sky", ".cfr-bar", ".cfr-menu", ".cfr-range"].every((q) => shown(p, q));
+    const way = (p) => p.$$(".cfr-over nav li").map((n) => words(n) + (p.$("a", n) ? " " + p.$("a", n).getAttribute("href") : "")).join(" / "), ALONE = "COBI #dashboard / College Collections";
+    const ADDRESSES = ["#commons", "#commons/lists/slos", "#commons/bar/colleges", "#collect/colleges", "#commons/details/decisions", "#cr-reference"], opened = [];
+    let p = null;
+    for (const at of ADDRESSES) { if (p) p.close(); p = await open({ at }); opened.push(at + (row(p) && way(p) === ALONE ? "" : " reads " + p.d.documentElement.getAttribute("data-cfr-bare") + ", " + way(p))); }
+    check("B3 ⭐ every address of College Collections opens with one row in place of COBI's header", opened.join() === ADDRESSES.join(), opened.join(" · "));
+    const early = ["#commons", "#collect/colleges", "#exhibits"].map((at) => {
+      const q = new JSDOM('<html><head></head><body><div class="header"></div></body></html>', { url: "https://example.org/index.html" + at, runScripts: "outside-only" });
+      q.window.fetch = () => new Promise(() => {}); q.window.eval(SOURCE);
+      const v = q.window.document.documentElement.getAttribute("data-cfr-bare"); q.window.close(); return String(v);
+    });
+    check("B3 COBI's header is gone before anything paints, and only there", early.join() === "row,row,null", early.join());
+
+    const links = p.$('.cfr-over [data-cfr-open="links"]'), me = p.$(".cfr-over .cfr-me");
+    check("B3 the row holds Resource Links and the account, in the words of COBI's header", words(links) === "Resource Links" && !!words(me) && words(me) === words(p.$(".cfr-bar .cfr-me")), words(p.$(".cfr-over")));
+    links.click(); await wait(5);
+    const wide = shown(p, "#cfr-panel-links") && !p.$("#cfr-panel-links").hidden && links.getAttribute("aria-expanded") === "true";
+    press(p, "Escape", p.d.body);
+    check("B3 Resource Links opens over the view, and Escape hands the keyboard back to the word", wide && p.$("#cfr-panel-links").hidden && p.d.activeElement === links, words(p.$("#cfr-panel-links")));
+    me.click(); await wait(5);
+    check("B3 the account opens from the row, with the sign-in inside it", !p.$("#cfr-panel-me").hidden && !!p.$("#cfr-panel-me .cobi-ident-btn"), words(p.$("#cfr-panel-me")));
+
+    await go(p, "#exhibits");
+    check("B3 ⭐ COBI's header is whole again on leaving, and nothing is left open", full(p) && p.$("#cfr-panel-me").hidden && !p.d.documentElement.classList.contains("cfr-up"), p.d.documentElement.outerHTML.slice(0, 160));
+    await go(p, "#dashboard");
+    check("B3 and on COBI's own page", full(p));
+
+    await go(p, "#college-briefing"); p.w.history.pushState(null, "", "#college-briefing/actions"); await go(p, "#commons/lists/slos");
+    const from = way(p);
+    check("B3 ⭐ the way back names the view the visit began in, at the place the reader left", row(p) && /^COBI #dashboard \/ \S.* #college-briefing\/actions \/ College Collections$/.test(from), from);
+    p.w.history.pushState(null, "", "#commons/lists/courses"); p.w.dispatchEvent(new p.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } })); await wait(5);
+    check("B3 another list of College Collections leaves the way back as it is", way(p) === from, way(p));
+    await go(p, "#cpl-pathways");
+    const there = p.F.begun().map((x) => x.join(" ")).join(" / ");
+    check("B3 from there to CPL Pathways, the way back is College Collections, at its open list", /^COBI #dashboard \/ \S.* #commons\/lists\/courses$/.test(there), there);
+    await go(p, "#commons/lists/courses");
+    check("B3 ⭐ and back again, the way names where that visit began, never the two views in turn", way(p) === from, way(p));
+
+    const back = p.$(".cfr-over nav a"); back.focus(); back.click(); await wait(90);
+    check("B3 a press on COBI opens its page, and the keyboard goes to the page", p.w.location.hash === "#dashboard" && full(p) && p.d.activeElement === p.$("main.cpl-main"), p.w.location.hash + " " + p.d.activeElement.className);
+    const search = shown(p, ".cfr-dock [data-cfr-search]"); await go(p, "#commons");
+    check("B3 a phone's Search leaves the foot of the window with the search box; Account stays", search && !shown(p, ".cfr-dock [data-cfr-search]") && shown(p, '.cfr-dock [data-cfr-open="me"]'));
+    check("B3 a phone's panels show their Close: the rule that shows it stands after the one that hides it and weighs as much", css.indexOf(".cfr-panel .cfr-close{display:block") > css.indexOf(":is(.cfr-close,.cfr-panel .cfr-site") && css.indexOf(":is(.cfr-close,.cfr-panel .cfr-site") > 0);
+    check("B3 the page draws with no error", !p.errors.length && !p.F.failed, p.errors.join(" | ")); p.close();
+
+    /* a failure once the row stands: nothing of it stays, its height on the page included */
+    const tall = (w) => { w.Element.prototype.getBoundingClientRect = function () { return { left: 0, top: 0, right: 1440, bottom: 48, width: 1440, height: this.classList.contains("cfr-over") ? 48 : 0 }; }; };
+    const plain = await open({ at: "#commons", without: ["cobi_front.js"], before: tall }), READY = 'root.classList.add("cfr-ready");';
+    const broken = await open({ at: "#commons", before: tall, source: SOURCE.replace(READY, 'throw new Error("made up, at " + root.style.getPropertyValue("--cfr-row"));') });
+    const rest = firstDifference(whole(plain), whole(broken));
+    check("B3 ⭐ a failure there puts the whole old front back, to the letter", SOURCE.split(READY).length === 2 && broken.F.on === false && /made up, at 48/.test(String(broken.F.failed)) && !rest, String(broken.F.failed) + " " + rest);
+    plain.close(); broken.close();
+  })();
+
   await looks();
 
   let failedCount = 0;
