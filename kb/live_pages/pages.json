@@ -65,7 +65,7 @@
    "at": "#cpl-pathways/credential/Emergency Medical Technician",
    "must": [
     "Emergency Medical Technician",
-    "\\d+ colleges give credit for it"
+    "\\d+ colleges give CPL for it"
    ],
    "never": [
     "did not load"

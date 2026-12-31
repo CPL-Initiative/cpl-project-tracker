@@ -81,7 +81,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   same("(1) an ROP's own course", has["Creating an Online Business"], "Adult ed, 1 course");
   same("(1) ⭐ a title that says noncredit is no label", has["Noncredit Sewing"], "");
   check("(1) ⭐ a credential with neither has an empty cell, and nothing to press", has["Journeyman Ironworker"] === "" && !row(p, "Journeyman Ironworker").querySelector(".cplpt-label"));
-  same("(1) the lead counts them apart from the credit colleges award", p.lead(), "8 credentials earn credit at a California community college, and adult schools and noncredit programs teach toward 3 more.");
+  same("(1) the lead counts them apart from the credit colleges award", p.lead(), "8 credentials earn CPL at a California community college, and adult schools and noncredit programs teach toward 3 more.");
   check("(1) one read of the file, and no write or database call for it", p.asked.filter((a) => /caep_core/.test(a.url)).length === 1 && p.asked.every((a) => a.method === "GET"), JSON.stringify(p.asked.filter((a) => a.method !== "GET").map((a) => a.url)));
 
   /* (2) the ones no college gives credit for */
@@ -115,7 +115,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   label().click(); await p.settle();
   check("(3) ⭐ its programs open beside the list, its title in the keyboard's hands", panel(p) && p.w.document.activeElement.id === "cplpwc-panel-t" && txt(p.w.document.activeElement) === "Also taught in" && txt(panel(p).querySelector("h2")) === "Medical assistant (CCMA)" && label().getAttribute("aria-expanded") === "true");
   same("(3) ⭐ each with its school or college, its name and its region", programs(panel(p)), ["Amador Adult Education | Medical Assistant | Amador County", "Downey Adult School | Medical Assistant | Los Angeles", "El Camino College | Medical Assistant | Los Angeles", "Turlock Adult School | Clinical Medical Assistant | Central Valley/Mother Lode"]);
-  check("(3) how many of each, and the way to ask", /3 adult ed programs and 1 noncredit program teach toward it\. No California community college awards credit for it yet\. Request/.test(txt(panel(p)).replace(/\.(?=[A-Z])/g, ". ")), txt(panel(p)).slice(0, 260));
+  check("(3) how many of each, and the way to ask", /3 adult ed programs and 1 noncredit program teach toward it\. No California community college gives CPL for it yet\. Request/.test(txt(panel(p)).replace(/\.(?=[A-Z])/g, ". ")), txt(panel(p)).slice(0, 260));
   const away = [...panel(p).querySelectorAll("a")].pop();
   away.click(); await p.settle();
   same("(3) ⭐ its place on the Adult Ed page opens in the bar below", [away.getAttribute("href"), bar(p).querySelector("iframe").getAttribute("src"), txt(bar(p).querySelector("h3")), opened], ["library/adult-ed-cpl-starting-points/#credential-medical-assistant-ccma", "library/adult-ed-cpl-starting-points/#credential-medical-assistant-ccma", "Adult Education and Noncredit CPL Starting Points", 0]);
@@ -129,21 +129,21 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   let words = await says("Basic Computer Keyboarding");
   check("(3) a noncredit course says what its college has for its credit version, and the confidence of a pair matched by title", /has a credit version with exam credit in MAP/.test(words) && /Its course: Keyboarding for the Office/.test(words) && /Its course, confidence \d\d: Keyboarding Practice/.test(words) && !/Office Machines/.test(words), words);
   words = await says("Apparel Construction 1");
-  check("(3) credit earned through noncredit names its college", /At El Camino College, noncredit training earns this credit\./.test(words), words);
+  check("(3) credit earned through noncredit names its college", /At El Camino College, noncredit training earns this CPL\./.test(words), words);
   words = await says("Creating an Online Business");
-  check("(3) an ROP's own course names the ROP and the college", /Colton-Redlands-Yucaipa ROP teaches this course, and Norco College awards credit for it\./.test(words), words);
+  check("(3) an ROP's own course names the ROP and the college", /Colton-Redlands-Yucaipa ROP teaches this course, and Norco College gives CPL for it\./.test(words), words);
 
   /* (4) the filters */
   same("(4) four words above the list, with how many", filters(p), ["All credentials (11)", "Adult ed (6)", "Noncredit (4)", "No CPL yet (3)"]);
   {
     // The mock's Ready to build: what is taught and earns credit nowhere yet, the most taught first (Sam, 2026-12-30).
     const q = await start("credentials/no-credit"), n = cells(q).map((c) => c[1]);
-    check("(4) ⭐ No CPL yet has an address and holds only what no college gives credit for", q.w.location.hash === "#cpl-pathways/credentials/no-credit" && n.length === 3 && n.every((t) => ["Medical assistant (CCMA)", "Notary public", "Tax preparer"].includes(t)) && /3 of 11 credentials\. None of them earns credit at a California community college yet\./.test(txt(q.root)), n.join(" | ") + " · " + q.w.location.hash);
+    check("(4) ⭐ No CPL yet has an address and holds only what no college gives credit for", q.w.location.hash === "#cpl-pathways/credentials/no-credit" && n.length === 3 && n.every((t) => ["Medical assistant (CCMA)", "Notary public", "Tax preparer"].includes(t)) && /3 of 11 credentials\. None of them earns CPL at a California community college yet\./.test(txt(q.root)), n.join(" | ") + " · " + q.w.location.hash);
   }
   await p.press(/^Adult ed \(/);
   same("(4) ⭐ Adult ed: its address, its title and its rows, the most programs first", [p.at(), p.title(), cells(p).map((c) => c[1])],
     ["#cpl-pathways/credentials/adult-ed", "Credentials adult schools teach toward", ["Medical assistant (CCMA)", "OSHA 30 Card", "Certified Nurse Assistant (CNA)", "Notary public", "Tax preparer", "Creating an Online Business"]]);
-  same("(4) its lead says how many already earn credit", p.lead(), "6 of 11 credentials. 3 of them earn credit at a California community college.");
+  same("(4) its lead says how many already earn credit", p.lead(), "6 of 11 credentials. 3 of them earn CPL at a California community college.");
   const foot = [...p.root.querySelectorAll(".cplpw-list > .cplpt-p, #cplpw-list > .cplpt-p")].map(txt).join(" ");
   check("(4) ⭐ the programs that match no single credential are counted under it", /^Another 2 adult ed programs match no single credential here: Welding and Gas metal arc license\. Their starting points$/.test(foot), foot);
   await p.press(/^Noncredit \(/);
@@ -155,7 +155,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
 
   /* (5) at a college */
   p = await start("college/Cerritos%20College/credentials");
-  same("(5) ⭐ the status is a word to press: Adopt, or Request", cells(p).map((c) => [c[1], c[5]]), [["Journeyman Ironworker", "Earns credit here"], ["OSHA 30 Card", "Earns credit here"], ["Basic Computer Keyboarding", "Adopt"], ["Certified Nurse Assistant (CNA)", "Adopt"], ["Medical assistant (CCMA)", "Request"], ["Notary public", "Request"], ["Tax preparer", "Being reviewed"]]);
+  same("(5) ⭐ the status is a word to press: Adopt, or Request", cells(p).map((c) => [c[1], c[5]]), [["Journeyman Ironworker", "Earns CPL here"], ["OSHA 30 Card", "Earns CPL here"], ["Basic Computer Keyboarding", "Adopt"], ["Certified Nurse Assistant (CNA)", "Adopt"], ["Medical assistant (CCMA)", "Request"], ["Notary public", "Request"], ["Tax preparer", "Being reviewed"]]);
   press(p, "Certified Nurse Assistant (CNA)", "Adopt"); await p.settle();
   check("(5) Adopt opens the Catalog for the college", /^library\/adopt\/\?college=Cerritos/.test(bar(p).querySelector("iframe").getAttribute("src")), bar(p).querySelector("iframe").getAttribute("src"));
   press(p, "Medical assistant (CCMA)", "Request"); await p.settle();
@@ -163,11 +163,11 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   cell(p, "Medical assistant (CCMA)", 7).querySelector("button").click(); await p.settle();
   same("(5) ⭐ its own region's programs come first", [...panel(p).querySelectorAll("h3")].map(txt).concat(programs(panel(p))), ["In Los Angeles (2)", "In other regions (2)", "Downey Adult School | Medical Assistant", "El Camino College | Medical Assistant", "Amador Adult Education | Medical Assistant | Amador County", "Turlock Adult School | Clinical Medical Assistant | Central Valley/Mother Lode"]);
   p = await start("college/Cerritos%20College/credentials/adult-ed");
-  same("(5) a college's filter has its address too", [p.title(), p.lead(), cells(p).length], ["Credentials adult schools teach toward", "5 of 7 credentials. 1 of them earns credit at Cerritos College.", 5]);
+  same("(5) a college's filter has its address too", [p.title(), p.lead(), cells(p).length], ["Credentials adult schools teach toward", "5 of 7 credentials. 1 of them earns CPL at Cerritos College.", 5]);
 
   /* (6) a search */
   p = await start("search/medical/credentials");
-  same("(6) a search finds the ones to request, and says no college awards credit yet", [cells(p).map((c) => c[1]), /No college credits it yet\.$/.test(p.lead())], [["Medical assistant (CCMA)"], true]);
+  same("(6) a search finds the ones to request, and says no college awards credit yet", [cells(p).map((c) => c[1]), /No college gives CPL for it yet\.$/.test(p.lead())], [["Medical assistant (CCMA)"], true]);
   same("(6) its filters count what the search keeps", filters(p).map(count), [1, 1, 1, 1]);
   p = await start("search/medical/credentials/noncredit");
   same("(6) and their addresses hold in it", [p.at(), cells(p).length], ["#cpl-pathways/search/medical/credentials/noncredit", 1]);
@@ -181,7 +181,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   p = await start("credentials/adult-ed", { taught: "down" });
   const still = [...p.root.querySelectorAll("#cplpwc-host .cplpwc-hd")].map(txt);
   same("(7) ⭐ no file: the list stands without the column or the filters, whole and at its own address", [still.includes("Also taught in"), filters(p).length, cells(p).length, p.title(), p.at(), p.lead()],
-    [false, 0, 8, "Every credential", "#cpl-pathways/credentials", "8 credentials earn credit at a California community college."]);
+    [false, 0, 8, "Every credential", "#cpl-pathways/credentials", "8 credentials earn CPL at a California community college."]);
   same("(7) nothing on the page went wrong", p.errors, []);
   p = await start("credentials", { loader: true });
   while (p.queue.length) await p.next();

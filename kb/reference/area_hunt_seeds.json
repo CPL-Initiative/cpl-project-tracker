@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 234,
+  "rows": 236,
   "by_area": {
-   "exhibits": 27,
+   "exhibits": 28,
    "subjects": 7,
    "common_crs": 2,
    "courses": 72,
-   "programs": 106,
+   "programs": 107,
    "skyview": 4,
    "library": 4,
    "credentials": 11,
@@ -7303,6 +7303,65 @@
    "from": "S881, 2026-12-31 (COBIx's review of the live counts)"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-complete-pathways-s881",
+   "kind": "complete_pathways",
+   "job": "pathways",
+   "title": "Pathways still to complete, high school to career",
+   "college": null,
+   "pillar": "Connect",
+   "source": "kb/reference/cpl_pathways_candidates.json, built by kb/_build_cpl_pathways_candidates.py from the program, credential, adult education and transfer files",
+   "reason": "CPL Pathways features programs whose whole path is on file: high school, adult school, certificate, associate degree, bachelor's degree and career. As of December 31, 2026, 11 of 424 candidate pathways hold all six stages, and all 11 are one family, Moreno Valley College's Emergency Management. Another 58 are one stage short. Next in line are Santa Ana College's Automotive Technology, Cerritos College's Field Ironworker Supervisor and De Anza College's Automotive Technology Management, each one stage short, and West Los Angeles College's Aviation Maintenance Technology, two stages short.",
+   "examples": [
+    "Santa Ana College, Automotive Technology: the adult school stage is empty, and the file names the college's adult education page to read.",
+    "De Anza College, Automotive Technology Management: the high school stage is empty, and the file names the college's dual enrollment page to read.",
+    "West Los Angeles College, Aviation Maintenance Technology: the high school and adult school stages are empty."
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 413,
+    "what": "programs to make complete pathways: the 424 candidates less the 11 that hold all six stages"
+   },
+   "note": "The unit is programs. The Priority List counts them as the courses of those programs and of the programs that feed them, on programs active in COCI, as it counts every job held in programs (scripts/priority_job_sizes.js). It reads both counts from the candidates file on every build, so the figures here are the day's own.",
+   "leaves_when": "In kb/reference/cpl_pathways_candidates.json, every candidate pathway holds all six stages, or each stage it lacks reads none found after a search of public sources.",
+   "actions": [
+    "Name a pathway to feature",
+    "Paste a source for a stage"
+   ],
+   "from": "S881, 2026-12-31 (Sam, on CPL Pathways' featured programs: \"I'd like you to add to our priorities list the development of more of these complete lifecycle pathways to feature\")",
+   "key": "hunt-programs-complete-pathways-s881"
+  },
+  {
+   "area": "exhibits",
+   "id": "hunt-exhibits-caljac-firefighter-journeyperson-statewide-rec-s881",
+   "kind": "statewide_recommendation_missing",
+   "college": null,
+   "pillar": "Curate",
+   "source": "library/adopt/adopt_data.json (December 31, 2026); Cal-JAC Rules and Regulations, October 2023, page 10: https://caljac.org/wp-content/uploads/2025/11/rules-and-regulations.pdf#page=10",
+   "reason": "The Firefighter Journeyperson Certificate from the California Joint Apprenticeship Committee (Cal-JAC) has no statewide credit recommendation on file. Its four sister certificates each have one: Firefighter EMT, Paramedic Journeyperson, Fire Officer Journeyperson and Fire Fighter Paramedic Journeyperson. Seven colleges already give CPL for it: Bakersfield, Cabrillo, City College of San Francisco, College of the Sequoias, Glendale, Lake Tahoe and San Diego Miramar. Its training outline is public (page 10 of the rules): at least 412.5 academy hours, 6,000 hours at work and 36 months. Next step: discipline faculty review the outline, and the MAP team builds the statewide recommendation. No bot works on it before that.",
+   "examples": [
+    "Firefighter Journeyperson Certificate: 7 colleges give CPL, no statewide recommendation",
+    "Firefighter EMT Certificate: statewide recommendation MAPICA-CFEC-1-001",
+    "Fire Officer Journeyperson Certificate: statewide recommendation MAPICA-CJFO-1-001"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-26",
+   "owner": "The MAP team and discipline faculty",
+   "frees": {
+    "n": 1,
+    "what": "credential with no statewide credit recommendation"
+   },
+   "leaves_when": "library/adopt/adopt_data.json shows a statewide recommendation on the certificate (its sw list is filled), or the MAP team records that faculty decided against one.",
+   "actions": [
+    "Faculty review of the training outline",
+    "Statewide recommendation built by the MAP team"
+   ],
+   "from": "S881, 2026-12-31 (Sam: \"which makes its missing statewide recommendation a ready candidate for MAP\")",
+   "key": "hunt-exhibits-caljac-firefighter-journeyperson-statewide-rec-s881"
+  },
+  {
    "area": "courses",
    "id": "hunt-courses-evergreen-valley-236-empty-objectives-s881",
    "key": "hunt-courses-evergreen-valley-236-empty-objectives-s881",
@@ -8942,6 +9001,19 @@
     "owner": "Sky (Courses)"
    },
    "area": "courses"
+  },
+  {
+   "id": "hunt-courses-statewide-objectives-nightly-schedule-s881",
+   "kind": "correct",
+   "fields": [
+    "actions"
+   ],
+   "reason": "Every hunt row carries one quick action. This row was added with none, and its action was then written in place with no record (COBIx on #5964).",
+   "on": "2026-12-31",
+   "by": "S881",
+   "before": {
+    "actions": []
+   }
   },
   {
    "id": "hunt-courses-evergreen-valley-cor-w1-not-in-index",

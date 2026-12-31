@@ -1,12 +1,11 @@
 // #4478 (Sam, 2026-12-09, 5:31 PM PT): the Colleges and catalogs card's third question and the jobs behind it.
 //
 // WHAT THIS GUARDS, over the committed files (no network):
-//   (A1) the Priority List carries "Catalog data still to collect", its number the catalog_coverage's missing items
-//        (needed less collected), COBI's, with a recheck date of its own, and its metric names the four item types
-//        and the catalog-versus-outline split;
-//   (A2) the old "stuck" job is "Colleges with no course outlines loaded"; its count is the colleges awaiting Sam's call,
-//        and with its Settled and parked groups it accounts for every college with nothing loaded (Sam, 2026-12-12, S802)
-//        (the live outcomes' nothing-loaded test), stuck or not;
+//   (A1) the Priority List carries one job for each field still to collect (objectives, SLOs, program outcomes), its number the
+//        catalog_coverage's missing items (needed less collected), COBI's, with a recheck date of its own, so the largest gap
+//        has a row (Sam, 2026-12-31; it was one job of four fields);
+//   (A2) the old "stuck" job is "Colleges with no course outlines loaded"; its count is every college with nothing loaded
+//        (the live outcomes' nothing-loaded test), and its shares, by who holds each, add up to it (Sam, 2026-12-31);
 //   (A3) outlineState calls a college with nothing loaded stuck when the builder's slo_next says no read can run, and
 //        in progress when one can;
 //   (A4) the plain words: "Catalog websites pre-checked" (never "Scouted for a wave") and "Colleges with every Active
@@ -28,25 +27,25 @@ const COMMITTED = J("kb/status/commons_data.json"), ON_MAIN = !!(COMMITTED.catal
 const PI = !ON_MAIN ? { items: [] } : JSON.parse(execFileSync("node", ["scripts/build_priority_items.js", "--stdout"], { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }));
 const job = (k) => PI.items.filter((x) => x.id === k)[0];
 
-const cd = job("catalogdata");
+const FIELD = { objectives: "Course objectives still to collect", slos: "Course SLOs still to collect", plos: "Program outcomes still to collect" }, KEYS = Object.keys(FIELD);
 check("(A0) the builder files the split and the set-aside", !!cv.split && cv.split.catalog.needed + cv.split.outlines.needed === cv.needed && cv.set_aside >= 0, cv.split);
-if (ON_MAIN) check("(A1) the job is there, COBI's, with a recheck of its own", !!cd && cd.owner === "COBI" && cd.list === "cobi" && /^\d{4}-\d\d-\d\d$/.test(cd.recheck), cd && [cd.owner, cd.list, cd.recheck]);
 /* The job is built from the committed file (scripts/build_priority_items.js reads kb/status/commons_data.json, which
    main rebuilds), so its oracle is that file's own block, not this tree's fresh build: a PR that changes a counting
    rule (the tail set aside, Sam, 2026-12-13) moves the fresh build before main rebuilds the committed file. */
 const cvc = ON_MAIN ? COMMITTED.catalog_coverage.statewide : cv;
-if (ON_MAIN) check("(A1) its number is the missing items statewide", cd && cd.n === cvc.needed - cvc.collected, cd && [cd.n, cvc.needed - cvc.collected]);
 const f = cvc.fields, left = (k) => f[k].needed - f[k].collected, fmt = (n) => n.toLocaleString("en-US");
-if (ON_MAIN) check("(A1) it names the four item types and the catalog/outline split", cd
-  && cd.metric.indexOf(fmt(cvc.split.catalog.needed - cvc.split.catalog.collected) + " from catalogs") >= 0
-  && cd.metric.indexOf(fmt(cvc.split.outlines.needed - cvc.split.outlines.collected) + " from course outlines") >= 0
-  && ["programs", "plos", "slos", "objectives"].every((k) => cd.metric.indexOf(fmt(left(k))) >= 0), cd && cd.metric);
+if (ON_MAIN) KEYS.filter((k) => left(k) > 0).forEach((k) => {
+  const x = job(k);
+  check("(A1) " + k + ": its job is there, COBI's, with a recheck of its own", !!x && x.name === FIELD[k] && x.owner === "COBI" && x.waits_on === "cobi" && /^\d{4}-\d\d-\d\d$/.test(x.recheck), x && [x.name, x.owner, x.waits_on, x.recheck]);
+  check("(A1) " + k + ": its number is the missing items statewide, and its metric what is done of what is needed", x && x.n === left(k) && x.metric.indexOf(fmt(f[k].collected) + " of " + fmt(f[k].needed)) === 0, x && [x.n, left(k), x.metric]);
+});
+if (ON_MAIN) check("(A1) no job pools the fields any more", !job("catalogdata"));
 
 const st = job("stuck");
 const L = D.live.colleges;
 const nothing = D.colleges.filter((c) => { const r = L[String(c.id)], o = r && r.outcomes; return !!r && !(o && (o.slo_courses_on_active || o.objective_courses_on_active)); });
-const stParked = st ? (st.parked || []).reduce((a, g) => a + g.n, 0) : 0;
-if (ON_MAIN) check("(A2) the stuck job is renamed; awaiting plus parked is every college with nothing loaded", !!st && st.name === "Colleges with no course outlines loaded" && st.n + stParked === nothing.length, st && [st.name, st.n, stParked, nothing.length]);
+const stParts = st ? st.parts.reduce((a, p) => a + p.n, 0) : 0;
+if (ON_MAIN) check("(A2) the stuck job is renamed; its count is every college with nothing loaded, and its shares add up to it", !!st && st.name === "Colleges with no course outlines loaded" && st.n === nothing.length && stParts === st.n, st && [st.name, st.n, stParts, nothing.length]);
 
 /* (A3) outlineState over a one-college fixture, through the page's own file. */
 const { JSDOM } = require("jsdom");

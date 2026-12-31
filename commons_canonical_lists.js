@@ -186,7 +186,7 @@
     if (!back) { state.job = id; state.seek = ""; state.query = state.words = ""; state.statusFilter = state.queueFilter = "all"; state.visible = PAGE; }
     state.curateOpen = false;
     delete state.picked[state.tab];
-    state.desk = "assist"; state.ai = { scope: cardOf(state.tab), pillar: "", all: false, prompt: false, said: "", view: "job", job: id };
+    state.desk = "assist"; state.ai = { scope: cardOf(state.tab), pillar: "", who: "", all: false, prompt: false, said: "", view: "job", job: id };
     if (!state.jobRead[id] || state.jobRead[id].failed) readJob(id);
   }
   /* Clear the job filter: the whole list again, and the desk back on its jobs. */
@@ -200,7 +200,7 @@
     var it = state.job && jobHere(state.job), r = jobShows();
     if (!state.job) return null;
     /* Until the Priority List file is in, the job has no name here and nothing is said about it. */
-    var name = it ? (it.list === "sam" ? "job " + it.list_n + ", " : "") + it.name : PRIO.data ? "a job that is no longer on the Priority List" : "this job";
+    var name = it ? (it.list_n ? "job " + it.list_n + ", " : "") + it.name : PRIO.data ? "a job that is no longer on the Priority List" : "this job";
     /* An item the list does not carry is counted here, never dropped in silence. */
     var here = r && r.by ? bagFor(state.tab).rows.filter(function (x) { return r.by[x.code || x.title]; }).length : 0, off = r && r.by && bagFor(state.tab).rows.length ? r.n - here : 0;
     var said = !r ? "Reading " + name + "…" : r.failed ? "Could not read " + name + ". The whole list shows." : r.by
@@ -470,7 +470,7 @@
     tip: null,
     desk: "",         /* the page's own sidebar: "assist", "arrange" or none */
     deskSaid: "",
-    ai: { scope: "", pillar: "", all: false, prompt: false, said: "" },
+    ai: { scope: "", pillar: "", who: "", all: false, prompt: false, said: "" },
     layout: null,
     host: null,
     noted: null
@@ -2691,7 +2691,7 @@
       ".ccol-swap-list p:empty{display:none;}",
       ".ccol-swap-was{color:var(--cmn-muted);}",
       ".ccol-ai-pick select{font:inherit;width:100%;min-height:32px;border:1px solid var(--cmn-muted);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
-      "#ccol-ai-list{margin:0 0 8px;padding-left:22px;line-height:1.45;}",
+      "#ccol-ai-list{margin:0 0 8px;padding-left:28px;line-height:1.45;}#ccol-ai-list>[data-kind=number]{list-style:none;}.ccol-ai-size{font-weight:600;}#ccol-ai>.ccol-ai-picks>:first-child{grid-column:1/-1;}",
       "#ccol-ai-list li{margin:0 0 12px;}",
       ".ccol-ai-name{font-weight:700;}",
       ".ccol-ai-acted{margin:4px 0 0;}.ccol-ai-acted ul,.ccol-ai-jobs [data-parked],#ccol-ai [data-parked]{margin:4px 0 0;padding-left:18px;}.ccol-ai-acted li,#ccol-ai [data-parked] li{margin:0 0 4px;}",
@@ -2795,6 +2795,7 @@
       ".ccol-sum th,.ccol-sum td{border-bottom:1px solid var(--cmn-line);padding:6px 8px;text-align:left;vertical-align:top;}",
       ".ccol-sum th{font-weight:700;}",
       ".ccol-err{color:var(--cmn-ask-fg);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
+      ".ccol-err .ccol-word{color:inherit;font-weight:600;}",   /* the link blue is 1.36:1 on the dark notice's amber */
       ".ccol-table tr[aria-current=true]{background:var(--cmn-head-bg);}",
       ".ccol :focus-visible{outline:2px solid var(--cmn-accent);outline-offset:2px;}",
       /* The debut look (Sam, 2026-12-24): a masthead, the cards as one sheet rising out of it, AI Assist the only gold. */
@@ -3065,8 +3066,9 @@
      connection attention next AND allows for the AI assist to be limited to the card I'm on"; "more key numbers for each
      card if I expand ... only key metrics that we prioritize"; "Allow me to reorder the cards and show or hide them".
      Every figure is read, never typed: kb/status/priority_items.json (the Priority List and each goal's measure, rebuilt on
-     main after each merge) or the rows this page loaded. The order is the Priority List's own, then the key numbers no job
-     covers: set rules, no model call (Commons views retirement plan, P0.4, section 3b). */
+     main after each merge) or the rows this page loaded. The order is the Priority List's own, the job that reaches the most
+     courses of active programs first (Sam, 2026-12-31), then the key numbers no job covers: set rules, no model call (Commons
+     views retirement plan, P0.4, section 3b). */
   var PRIORITY = "kb/status/priority_items.json", LAYOUT_KEY = "cplCommons.listsLayout.v1";
   var PRIO = { data: null, error: "", asked: null };
   var PILLARS = ["Collect", "Curate", "Connect"];
@@ -3096,11 +3098,11 @@
       { card: "programs", metric: "programs_neither", w: "programs still to collect", o: "program still to collect", p: "Collect", href: "#commons/lists/programs/job/programs", by: "programs" },
       { card: "colleges", metric: "catalogs_read_in_full", left: true, w: "colleges with programs left to collect", o: "college with programs left to collect", p: "Collect", href: "#commons/lists/programs/job/topfix", by: "topfix" }],
     course_slos: [
-      { card: "courses-data", metric: "slo_courses", left: true, w: "courses with no SLOs yet", o: "course with no SLOs yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" },
-      { card: "courses-data", metric: "objective_courses", left: true, w: "courses with no objectives yet", o: "course with no objectives yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" },
+      { card: "courses-data", metric: "slo_courses", left: true, w: "courses with no SLOs yet", o: "course with no SLOs yet", p: "Collect", href: "#commons/lists/course_slos/job/slos", by: "slos" },
+      { card: "courses-data", metric: "objective_courses", left: true, w: "courses with no objectives yet", o: "course with no objectives yet", p: "Collect", href: "#commons/lists/course_slos/job/objectives", by: "objectives" },
       { card: "colleges", metric: "outline_sources", left: true, w: "colleges with no course outline source", o: "college with no course outline source", p: "Collect", href: "#commons/lists/course_slos/job/cor", by: "cor" }],
     program_plos: [
-      { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" }],
+      { job: "plos", w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/lists/program_plos/job/plos", by: "plos" }],
     skills: [
       { card: "credentials", metric: "industry_skills", left: true, w: "industry credentials with no issuer skills", o: "industry credential with no issuer skills", p: "Collect", href: "#commons/lists/credentials/noskills", by: "skills" }],
     ppm: [
@@ -3118,7 +3120,7 @@
   /* The lists a job belongs to: by job where its card is wider or narrower than one list, else by its card. A job with
      no list here (a source behind a sign-in) shows under All lists only. */
   var JOB_LISTS = { confirm: ["courses", "subjects"], nosubj: ["exhibits", "subjects"], skills: ["credentials", "skills"], stuck: ["course_slos", "slos"],
-    hunts: ["course_slos", "slos", "programs"], cor: ["course_slos", "slos"], topfix: ["programs"], catalogdata: ["programs", "program_plos", "plos", "course_slos", "slos"], terms: ["courses"] };
+    hunts: ["course_slos", "slos", "programs"], cor: ["course_slos", "slos"], topfix: ["programs"], objectives: ["course_slos", "slos"], slos: ["course_slos", "slos"], plos: ["program_plos", "plos", "programs"], terms: ["courses"] };
   var CARD_LISTS = { colleges: ["programs"], programs: ["programs"], "courses-data": ["course_slos", "slos"], subjects: ["subjects"], courses: ["courses"], exhibit: ["exhibits"], credentials: ["credentials"], cr: ["crs"] };
   /* The work card each list belongs to, for its stage in the order of operations. */
   var LIST_CARD = { programs: "programs", subjects: "subjects", courses: "courses", exhibits: "exhibit", crs: "cr", credentials: "credentials", skills: "credentials", course_slos: "courses-data", connections: "interconnect" };
@@ -3199,7 +3201,10 @@
     var bots = loadBots();
     if (!PRIO.asked) PRIO.asked = getJSON(PRIORITY).then(function (j) {
       if (!j || !Array.isArray(j.items) || !Array.isArray(j.card_items)) throw new Error("shape");
-      return bots.then(function () { PRIO.data = j; PRIO.error = ""; });
+      return bots.then(function () {
+        if (jobTable()) j.items = jobTable().current(j.items);
+        PRIO.data = j; PRIO.error = "";
+      });
     }).catch(function () { PRIO.asked = null; PRIO.error = "The Priority List could not be read. Reload to try again."; })
       .then(function () { paintKeys(); });
     return PRIO.asked;
@@ -3680,32 +3685,29 @@
         wordBtn("Show all lists", function () { L.hidden = []; keepLayout(); repaint("#ccol-arrange"); })]) : null]);
   }
 
-  /* AI Assist: the Priority List's open jobs in its order, then each key number above zero that no open job covers. */
-  function whyOf(it) {
-    var o = it.order || {}, r = it.rank || {}, why = [], stages = (((PRIO.data || {}).order_of_operations || {}).stages || []).length;
-    if (o.gate_job && !o.gate_met) why.push("Holds up stage " + o.stage + " (" + o.stage_name + ")" + (o.stage < stages ? " and later stages." : "."));
-    if (r.unit && r.courses > 0) why.push("About " + fmt(r.courses) + " courses.");
-    return why.join(" ");
+  /* AI Assist: the Priority List's open jobs in its order, then each key number above zero that no open job covers. A job's stage,
+     and that it is the stage's gate until it is met, is a label on its row and never its place (Sam, 2026-12-31). */
+  function stageOf(it) {
+    var o = it.order || {};
+    return o.stage == null || !o.stage_name ? "" : "Stage " + o.stage + (o.gate_job && !o.gate_met ? " gate" : "") + ": " + o.stage_name;
   }
-  /* The Priority List's first open job, when it is off this card and comes before it: an earlier stage, or a gate this
-     card waits on. The order is the list's own (Sam, 2026-12-24, by COBIx: a small optional line, never a picker). */
+  /* The job that needs a person and reaches the most courses, when it is off this card (Sam, 2026-12-24, by COBIx: a small
+     optional line, never a picker). */
   function jobBefore(scope) {
-    var P = PRIO.data || {}, first = (P.items || [])[0], cards = (P.order_of_operations || {}).cards || [];
-    function card(k) { return cards.filter(function (c) { return c.card === k; })[0]; }
-    var mine = card(LIST_CARD[scope]), o = first && first.order, to = first && jobLists(first)[0];
-    if (!scope || !mine || !o || !to || jobLists(first).indexOf(scope) >= 0 || state.stay[scope] === first.id) return null;
-    var waits = [], next = mine.depends_on.slice(), k;
-    while ((k = next.pop())) if (waits.indexOf(k) < 0) { waits.push(k); next = next.concat((card(k) || { depends_on: [] }).depends_on); }
-    var earlier = mine.stage != null && o.stage != null && o.stage < mine.stage, gate = o.gate_job && !o.gate_met && waits.indexOf(o.card) >= 0;
-    return earlier || gate ? { id: first.id, name: first.name, to: to, why: whyOf(first) || "Stage " + o.stage + " (" + o.stage_name + ") comes before this list." } : null;
+    var J = jobTable(), first = J && LIST_CARD[scope] && ((PRIO.data || {}).items || []).filter(function (x) { return J.waitsOn(x) === "person"; })[0], on = first ? jobLists(first) : [];
+    return on.length && first.size && on.indexOf(scope) < 0 && state.stay[scope] !== first.id ? { id: first.id, name: first.name, to: on[0], why: J.sizeSaid(first) + "." } : null;
   }
-  function assistItems(scope, pillar) {
-    var out = [], unread = 0, seen = {}, jobs = (PRIO.data || {}).items || [];
-    jobs.forEach(function (it) {
-      var on = jobLists(it);
+  function assistItems(scope, pillar, who) {
+    var out = [], unread = 0, seen = {}, held = {}, J = jobTable();
+    ((PRIO.data || {}).items || []).forEach(function (it) {
+      var on = jobLists(it), waits = J ? J.waitsOn(it) : "";
       if ((scope && on.indexOf(scope) < 0) || (pillar && it.pillar !== pillar)) return;
-      out.push({ kind: "job", id: it.id, name: it.name, metric: it.metric, lines: it.metric_lines, pillar: it.pillar, lists: on, cobi: it.list !== "sam", acts: it.sam_acted || [], parked: it.parked || [], who: it.list === "sam" ? "needs a person" : "COBI is working on it", why: whyOf(it), href: jobTable() ? jobTable().address(it.id) : "", bot: jobTable() ? jobTable().bot(it).area : "" });
+      held[waits] = (held[waits] || 0) + 1;
+      if (who && waits !== who) return;
+      out.push({ kind: "job", id: it.id, n: it.list_n, name: it.name, metric: it.metric, lines: it.metric_lines, pillar: it.pillar, lists: on, acts: it.sam_acted || [], parked: it.parked || [], waits: waits,
+        who: J && J.WAITS[waits] || "", size: J ? J.sizeSaid(it) : "", from: J ? J.sizeFrom(it) : "", shares: J ? J.shares(it) : [], why: "", stage: stageOf(it), href: J ? J.address(it.id) : "", bot: J ? J.bot(it).area : "" });
     });
+    if (who) return { items: out, unread: 0, held: held };   /* a key number waits on nobody yet */
     layout().order.forEach(function (k) {
       if (scope && k !== scope) return;
       keyNumbers(k).forEach(function (q) {
@@ -3716,26 +3718,29 @@
         out.push({ kind: "number", id: k + ":" + q.words, name: fmt(q.n) + " " + q.words, metric: q.done, pillar: q.pillar, lists: [k], who: "", why: "No job covers this yet.", href: q.href });
       });
     });
-    return { items: out, unread: unread };
+    return { items: out, unread: unread, held: held };
   }
   function listWords(ks) { return ks.map(function (k) { return META[k].label; }).join(", "); }
   function absolute(h) { return !h ? "" : h.charAt(0) === "#" ? "https://cpl-initiative.github.io/cpl-project-tracker/" + h : h; }
   function deskPrompt(L) {
-    var A = state.ai, X = assist(), lines = ["AI Assist on the CPL Commons canonical lists, " + (A.scope ? META[A.scope].label : "all lists") + (A.pillar ? ", " + A.pillar + " only" : "") + ": what needs attention next?",
+    var A = state.ai, X = assist(), lines = ["AI Assist on the CPL Commons canonical lists, " + (A.scope ? META[A.scope].label : "all lists") + (A.pillar ? ", " + A.pillar + " only" : "") + (A.who ? ", " + jobTable().WAITS[A.who] + " only" : "") + ": what needs attention next?",
       "Page: " + absolute("#commons/lists" + (A.scope ? "/" + A.scope : "")), asOfWords(), "Numbers:"];
     (A.scope ? [A.scope] : layout().order).forEach(function (k) {
       var K = keyNumbers(k).filter(function (q) { return !A.pillar || q.pillar === A.pillar; });
       if (K.length) lines.push("- " + META[k].label + ": " + K.map(function (q) { return (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words + (q.done ? " (" + q.done + ")" : ""); }).join("; "));
     });
-    lines.push("Open work, in the page's order:");
-    L.items.forEach(function (x, i) { lines.push((i + 1) + ". " + x.name + " [" + [x.pillar, listWords(x.lists), x.who].filter(Boolean).join("; ") + "]" + (x.metric ? ": " + x.metric + "." : "") + (x.why ? " " + x.why : "") + (x.href ? " " + absolute(x.href) : "")); });
+    lines.push("Open work, the job that reaches the most courses on programs active in COCI first:");
+    L.items.forEach(function (x) {
+      lines.push((x.n ? x.n + ". " : "- ") + x.name + " [" + [x.size, x.who, x.pillar, listWords(x.lists), x.stage].filter(Boolean).join("; ") + "]" + (x.metric ? ": " + x.metric + "." : "") + (x.from ? " " + x.from : "") + (x.why ? " " + x.why : "")
+        + (x.shares || []).map(function (h) { return " " + h.words + (h.lines.length ? " (" + h.lines.join("; ") + ")" : "") + "."; }).join("") + (x.href ? " " + absolute(x.href) : ""));
+    });
     if (!L.items.length) lines.push("None.");
     lines.push("Check this order against the figures and the records behind them. Give me the three to do next and why, what can wait, and what COBI can do without me. Say where you disagree with the page's order.",
       X && X.LIGHTNING || "Go one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.");
     return lines.filter(Boolean).join("\n");
   }
   function openAssist(scope) {
-    state.desk = "assist"; state.ai = { scope: scope, pillar: "", all: false, prompt: false, said: "" };
+    state.desk = "assist"; state.ai = { scope: scope, pillar: "", who: "", all: false, prompt: false, said: "" };
     repaint("#ccol-desk-h");
     if (!AREA.reg) loadBots().then(function () { if (AREA.reg) paintKeys(); });
   }
@@ -3745,6 +3750,16 @@
     return el("div", { class: "ccol-ai-lines" }, x.lines.map(function (l) {
       return Array.isArray(l) ? el("ul", {}, l.map(function (t) { return el("li", { text: t }); })) : el("div", { text: l });
     }));
+  }
+  /* Who holds each share of a job, and the requests on record with their dates (Sam, 2026-12-31). One share says only its requests,
+     as the row's own line says the rest; brief leaves the names to the job's parked groups. */
+  function sharesNode(x, brief) {
+    var S = x.shares || [], kids = [];
+    S.forEach(function (h) {
+      if (S.length > 1) kids.push(el("div", { "data-share": h.who, text: h.words }));
+      if (h.lines.length && !brief) kids.push(el("ul", {}, h.lines.map(function (t) { return el("li", { text: t }); })));
+    });
+    return kids.length ? el("div", { class: "ccol-ai-lines", "data-shares": x.id }, kids) : null;
   }
   /* What the Priority List sidebar held for each job (Sam, 2026-12-25, brief item 15): the latest act and the ones before it, and what
      is settled or parked, with where it lies. An old Collect address opens its table in the Collect bar. */
@@ -3777,6 +3792,11 @@
       state.ai.folds[id + "-b"] ? el("div", {}, [body()]) : null]);
   }
   function countOf(n, one, many) { return fmt(n) + " " + (n === 1 ? one : many); }
+  /* A job's size and who it waits on. What the size counts, and from how much of the job, is behind the hover. */
+  function sizeNode(x) {
+    if (!x.size && !x.who) return null;
+    return el("div", { class: "ccol-ai-size" }, [x.size ? el("span", { title: "Courses on programs active in COCI that the job adds data to or connects." + (x.from ? " " + x.from : ""), text: x.size }) : null, [x.size ? " · " : "", x.who].join("")]);
+  }
   /* A job's two actions, and no link to an old view (Sam, 2026-12-25): its list, filtered to it, with the job beside it;
      or the prompt for the bot that owns it. */
   function jobActs(x) {
@@ -4244,8 +4264,9 @@
     box.appendChild(wordBtn("Back to jobs", function () { A.view = A.job = A.said = ""; repaint("#ccol-desk-h"); }, { id: "ccol-ai-back" }));
     if (!it) { box.appendChild(el("p", { class: PRIO.error ? "ccol-err" : "ccol-src", role: "status", text: PRIO.error || (PRIO.data ? "This job is not on the Priority List now." : "Reading the Priority List…") })); return box; }
     var b = J.bot(it), r = state.jobRead[it.id];
-    box.appendChild(el("div", { class: "ccol-ai-name", text: (it.list === "sam" ? "Job " + it.list_n + ": " : "") + it.name }));
-    box.appendChild(el("div", { class: "ccol-src", text: [it.pillar, it.list === "sam" ? "needs a person" : it.list ? "COBI is working on it" : "not on the Priority List now", b.area + " bot"].join(" · ") }));
+    box.appendChild(el("div", { class: "ccol-ai-name", text: (it.list_n ? "Job " + it.list_n + ": " : "") + it.name }));
+    if (it.list) box.appendChild(sizeNode({ size: J.sizeSaid(it), who: J.WAITS[J.waitsOn(it)] }));
+    box.appendChild(el("div", { class: "ccol-src", text: [it.pillar, it.list ? stageOf(it) : "not on the Priority List now", b.area + " bot"].filter(Boolean).join(" · ") }));
     if (A.view === "prompt") {
       var text = J.prompt(it);
       box.appendChild(el("pre", { class: "ccol-prompt", id: "ccol-ai-prompt", tabindex: "0", role: "region", "aria-label": "The prompt for the " + b.area + " bot", text: text }));
@@ -4265,10 +4286,12 @@
       box.appendChild(el("div", { class: "ccol-ai-name", text: "About this job" }));
     }
     box.appendChild(metricNode({ metric: it.metric, lines: it.metric_lines }) || el("span"));
-    if (whyOf(it)) box.appendChild(el("div", { text: whyOf(it) }));
+    var held = sharesNode({ id: it.id, shares: J.shares(it) }, (it.parked || []).length > 0), from = J.sizeFrom(it);
+    if (held) box.appendChild(held);
+    if (from) box.appendChild(el("p", { class: "ccol-src", text: from }));
     [["Start with", "Start with"], ["Next need", "Next"], ["I can rule on", "Ready for a person's ruling"], ["Holds", "On hold"]].forEach(function (k) {
       /* The round itself starts with its first item, so the line that names one is left to the jobs without a round. */
-      var w = k[0] === "Start with" && r && r.round ? "" : J.said(it, k[0]); if (w) box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
+      var w = k[0] === "Start with" && r && r.round ? "" : J.said(it, k[0]); if (w && w !== "None.") box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
     });
     var hand = it.id === "replace" ? swapNode() : handNode(it.id); if (hand) box.appendChild(hand);
     var acted = actedNode(it); if (acted) box.appendChild(acted);
@@ -4285,7 +4308,7 @@
   }
   function assistDesk() {
     if (state.ai.view && jobTable()) return jobDesk();
-    var A = state.ai, L = assistItems(A.scope, A.pillar), box = el("div", { id: "ccol-ai" });
+    var A = state.ai, J = jobTable(), L = assistItems(A.scope, A.pillar, A.who), box = el("div", { id: "ccol-ai" });
     function choose(id, label, opts, val, on) {
       var s = el("select", { id: id, "aria-label": label });
       opts.forEach(function (o) { s.appendChild(el("option", { value: o[0], text: o[1] })); });
@@ -4295,27 +4318,27 @@
     }
     box.appendChild(el("div", { class: "ccol-ai-picks" }, [
       choose("ccol-ai-scope", "Look at", [["", "All lists"]].concat(layout().order.map(function (k) { return [k, META[k].label]; })), A.scope, function (v) { A.scope = v; }),
-      choose("ccol-ai-pillar", "Needs", [["", "Any attention"]].concat(PILLARS.map(function (p) { return [p, p]; })), A.pillar, function (v) { A.pillar = v; })]));
+      choose("ccol-ai-pillar", "Needs", [["", "Any attention"]].concat(PILLARS.map(function (p) { return [p, p]; })), A.pillar, function (v) { A.pillar = v; }),
+      J ? choose("ccol-ai-who", "Waits on", [["", "Anyone"]].concat(Object.keys(J.WAITS).map(function (k) { return [k, J.WAITS[k] + (PRIO.data ? " (" + fmt(L.held[k] || 0) + ")" : "")]; })), A.who, function (v) { A.who = v; }) : null]));
     if (PRIO.error) box.appendChild(el("p", { class: "ccol-err", role: "status", text: PRIO.error }));
     else if (!PRIO.data) { box.appendChild(el("p", { class: "ccol-src", role: "status", text: "Reading the Priority List…" })); return box; }
     var before = jobBefore(A.scope);
     if (before) box.appendChild(el("p", { class: "ccol-ai-first", "data-first": before.id }, ["Higher-priority job first? " + before.name + ". " + before.why, el("span", {}, [
       wordBtn("Switch", function () { A.scope = before.to; A.pillar = ""; A.all = A.prompt = false; A.said = ""; repaint("#ccol-desk-h"); }, { id: "ccol-ai-switch", "aria-label": "Switch to " + before.name }),
       wordBtn("Stay here", function () { state.stay[A.scope] = before.id; repaint("#ccol-desk-h"); }, { id: "ccol-ai-stay" })])]));
-    var mine = L.items.filter(function (x) { return !x.cobi; }), cobi = L.items.filter(function (x) { return x.cobi; }), parked = L.items.filter(function (x) { return (x.parked || []).length; });
-    var shown = A.all ? mine : mine.slice(0, 5), groups = parked.reduce(function (n, x) { return n + x.parked.length; }, 0);
-    box.appendChild(el("p", { class: "ccol-src", role: "status", text: mine.length ? "Showing " + fmt(shown.length) + " of " + fmt(mine.length) + ", the most pressing first." : L.unread || PRIO.error ? "Nothing to show from the figures this page could read."
-      : cobi.length ? "Nothing here waits on a person." : "Nothing is waiting here." }));
-    function itemLi(x) {
-      return el("li", { "data-ai": x.id, "data-kind": x.kind }, [el("div", { class: "ccol-ai-name", text: x.name }),
-        el("div", { class: "ccol-src", text: [x.pillar, A.scope ? "" : listWords(x.lists), x.who].filter(Boolean).join(" · ") }),
-        metricNode(x), x.why ? el("div", { text: x.why }) : null, x.kind === "job" ? actedNode(x) : null,
+    /* One list in one order: a job keeps its place in the whole list when the picks above leave some out. */
+    var all = L.items, parked = all.filter(function (x) { return (x.parked || []).length; }), sized = all.some(function (x) { return x.size; });
+    var shown = A.all ? all : all.slice(0, 5), groups = parked.reduce(function (n, x) { return n + x.parked.length; }, 0);
+    box.appendChild(el("p", { class: "ccol-src", role: "status", text: all.length ? "Showing " + fmt(shown.length) + " of " + fmt(all.length) + (sized ? ", most courses first." : ".") : L.unread || PRIO.error ? "Nothing to show from the figures this page could read."
+      : A.who === "person" ? "Nothing here waits on a person." : A.who === "college" ? "Nothing here waits on a college." : "Nothing is waiting here." }));
+    function itemLi(x) {   /* a job in shares says who holds each; its other lines are in its own view */
+      return el("li", { "data-ai": x.id, "data-kind": x.kind, "data-waits": x.waits || null, value: x.n || null }, [el("div", { class: "ccol-ai-name", text: x.name }), sizeNode(x),
+        el("div", { class: "ccol-src", text: [x.pillar, A.scope ? "" : listWords(x.lists), x.stage].filter(Boolean).join(" · ") }),
+        metricNode(x.shares && x.shares.length > 1 && x.lines ? { lines: x.lines.slice(0, 1) } : x), sharesNode(x), x.why ? el("div", { text: x.why }) : null, x.kind === "job" ? actedNode(x) : null,
         x.kind === "job" ? jobActs(x) : x.href ? goes(el("a", { class: "ccol-ai-go", href: x.href, text: "Open the list", "aria-label": "Open: " + x.name })) : null]);
     }
     box.appendChild(el("ol", { id: "ccol-ai-list" }, shown.map(itemLi)));
-    if (mine.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(mine.length), function () { A.all = true; repaint("#ccol-desk-h"); }, { id: "ccol-ai-all" }));
-    if (cobi.length) box.appendChild(deskSection("ccol-ai-cobi", "COBI is working on: " + countOf(cobi.length, "job", "jobs"),
-      function () { return el("ul", { class: "ccol-ai-jobs" }, cobi.map(itemLi)); }));
+    if (all.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(all.length), function () { A.all = true; repaint("#ccol-desk-h"); }, { id: "ccol-ai-all" }));
     if (parked.length) box.appendChild(deskSection("ccol-ai-park", "Done and parked: " + countOf(groups, "group", "groups") + " on " + countOf(parked.length, "job", "jobs"),
       function () { return el("ul", { class: "ccol-ai-jobs" }, parked.map(function (x) { return el("li", { "data-ai": x.id }, [el("div", { class: "ccol-ai-name", text: x.name }), parkedNode(x)]); })); }));
     if (L.unread) box.appendChild(el("p", { class: "ccol-src", text: fmt(L.unread) + (L.unread === 1 ? " number is" : " numbers are") + " TBA: not read yet." }));
@@ -4402,7 +4425,7 @@
     return sideGrip;
   }
   function openList(key) {
-    if (state.desk === "assist" && state.ai.scope) state.ai = { scope: cardOf(key), pillar: state.ai.pillar, all: false, prompt: false, said: "" };   /* AI Assist follows the list */
+    if (state.desk === "assist" && state.ai.scope) state.ai = { scope: cardOf(key), pillar: state.ai.pillar, who: state.ai.who, all: false, prompt: false, said: "" };   /* AI Assist follows the list */
     state.tab = key;
     state.query = state.words = state.job = "";
     state.statusFilter = "all";
@@ -5670,7 +5693,7 @@
   }
 
   /* Four addresses name no list. #commons/lists/procedures opens the schematic over the first list, and #commons/lists/slides/<word> the slides. #commons/lists/job/<id> opens a job on the list that carries it; an older #commons/jobs/<n> is the nth
-     job that needs a person, read once the Priority List is in. #commons/lists/assist opens AI Assist on every list, and so does a job
+     job, read once the Priority List is in. #commons/lists/assist opens AI Assist on every list, and so does a job
      nobody knows. */
   function boot(root, tab, opts) {
     var p = String(tab || "").split("/"), at = location.hash, how = document.getElementById("commons-how"), deck = document.getElementById("commons-deck");
@@ -5684,12 +5707,14 @@
     function jobAt(id) { var to = jobTable() ? jobTable().address(id) : ""; return to ? to.slice("#commons/lists/".length) : "assist"; }
     function open(to) { return Promise.resolve(to === "assist" ? boot(root, to, opts) : bootList(root, to, opts)).then(function (v) { if (location.hash === at) noteAddress(); return v; }); }
     if (p[0] === "job" && /^\d+$/.test(p[1] || "")) return loadPriority().then(function () {
-      var it = ((PRIO.data || {}).items || []).filter(function (x) { return x.list === "sam" && x.list_n === Number(p[1]); })[0];
+      var it = ((PRIO.data || {}).items || []).filter(function (x) { return x.list_n === Number(p[1]); })[0];
       return location.hash === at ? open(it ? jobAt(it.id) : "assist") : null;
     });
+    var was = jobTable() && jobTable().RENAMED || {}, old = p[0] === "job" ? p[1] : p[1] === "job" ? p[2] : "";   /* a job that is now several opens the first of them */
+    if (old && Object.prototype.hasOwnProperty.call(was, old)) return open(jobAt(old));
     if (p[0] === "job") return open(jobAt(p[1]));
     if (p[0] !== "assist") return bootList(root, tab, opts);
-    if (state.desk !== "assist" || !state.ai || state.ai.scope || state.ai.view) { state.desk = "assist"; state.ai = { scope: "", pillar: "", all: false, prompt: false, said: "" }; }
+    if (state.desk !== "assist" || !state.ai || state.ai.scope || state.ai.view) { state.desk = "assist"; state.ai = { scope: "", pillar: "", who: "", all: false, prompt: false, said: "" }; }
     return bootList(root, shownLists()[0], opts);
   }
   function bootList(root, tab, opts) {

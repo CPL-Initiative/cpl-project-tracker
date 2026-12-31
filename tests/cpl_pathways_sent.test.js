@@ -252,7 +252,7 @@ const ITEMS = [
     check("⭐ (c) and nothing is stored: the request is this page's memory alone", JSON.stringify([p.local, p.per]) === before && !p.w.document.cookie, [before, p.local, p.per]);
 
     // ── (d) what comes next ──
-    check("⭐ (d) the program's other courses to adopt, without the one sent", cards(p)[0] === "Two more coursesWELD 10 and WELD 30 could take a credential another college credits.", cards(p));
+    check("⭐ (d) the program's other courses to adopt, without the one sent", cards(p)[0] === "Two more coursesWELD 10 and WELD 30 could take a credential that earns CPL at another college.", cards(p));
     check("(d) the credentials to adopt first at this college, the strongest named", cards(p)[1] === "2 credentials to adopt firstNCCER Welding, Level I leads the list.", cards(p));
     const plan = word(page(p), /College CPL Plan/);
     check("(d) the college's plan, in a new tab that says so", plan.getAttribute("href") === "library/cpl-opportunity/?college=Cerritos%20College" && plan.target === "_blank" && /opens in a new tab/.test(said(plan)) && cards(p).length === 3, plan.outerHTML);
@@ -290,7 +290,7 @@ const ITEMS = [
     await click(p, word(side(p), "Close"));
     check("(b) opened by its address, Close leaves the course", p.at() === at("/course/WELD%2030") && head(p) === "WELD 30", p.at());
     await click(p, word(side(p), "Request Adopt")); await send(p);
-    check("(d) a long list names five and says how many more", cards(p)[0] === "Nine more coursesWELD 10, WELD 20, WELD 51, WELD 52, WELD 53 and 4 more could take a credential another college credits.", cards(p));
+    check("(d) a long list names five and says how many more", cards(p)[0] === "Nine more coursesWELD 10, WELD 20, WELD 51, WELD 52, WELD 53 and 4 more could take a credential that earns CPL at another college.", cards(p));
     await click(p, word(page(p), /^4 more courses$/));
     const codes = [...page(p).querySelectorAll(".cplpf-card p button")];
     check("(d) one press names them all, and the reader goes on from the sixth", codes.length === 9 && p.w.document.activeElement === codes[5] && said(codes[5]) === "WELD 54", codes.map(said));

@@ -7,6 +7,7 @@
 // dark differs from its page's.
 //   node tests/resource_links.test.js
 const fs = require("fs");
+const path = require("path");
 const { JSDOM } = require("jsdom");
 const SRC = fs.readFileSync("resource_links.js", "utf8"), SHEET = fs.readFileSync("fact-sheet/index.html", "utf8");
 const results = [];
@@ -97,6 +98,28 @@ const wait = () => new Promise((r) => setTimeout(r, 40));
   check("⭐ (g) a dark device with no theme picked, which COBI leaves unsaid: the section is dark", !v.document.documentElement.hasAttribute("data-theme") && says() === "dark", says());
   now = LIGHT; const l = again(); now = DARK; const k = again();
   check("⭐ (g) a theme picked between two openings is the section's too", l === "light" && k === "dark", [l, k]);
+  // The Fact Sheet's cards and its note are drawn from these two of its names: in dark they take the window's ground, navy on the Library's pages.
+  const own = (t) => inside.documentElement.style.getPropertyValue(t), cards = () => [own("--surface"), !!own("--surface-subtle")].join();
+  now = { color: "rgb(227, 234, 244)", backgroundColor: "rgb(18, 35, 61)" }; again(); const navy = cards(); now = LIGHT; again();
+  check("(g) in dark its cards stand on the window's ground, and in light on its own", navy === "rgb(18, 35, 61),true" && cards() === ",false" && ["--surface", "--surface-subtle"].every((t) => new RegExp("background:\\s*var\\(" + t + "\\)").test(fs.readFileSync("fact-sheet/factsheet.css", "utf8"))), [navy, cards()]);
+
+  // ── (h) each page that loads the file holds a name for every color the window asks for, in light and in dark ──
+  const names = { ground: ["--surface-opaque", "--card", "--surface"], words: ["--text-body", "--ink"], titles: ["--text-strong", "--heading"], links: ["--cobalt", "--link"], lines: ["--border", "--line"] };
+  for (const f of ["library/adopt/index.html", "library/adopt/evidence/index.html", "library/index.html"]) {
+    const html = fs.readFileSync(f, "utf8"), root = (sel) => (html.match(new RegExp("\\n" + sel + " \\{([\\s\\S]*?)\\n\\}")) || [])[1] || "", missing = [];
+    for (const sel of [":root", ':root\\[data-theme="dark"\\]']) for (const k in names) if (!names[k].some((t) => new RegExp("(^|[\\s;])" + t + ":\\s*#").test(root(sel)))) missing.push(sel + " " + k);
+    check("⭐ (h) " + f + " colors the window itself, never the browser", !missing.length, missing);
+  }
+  const chain = (v) => SRC.slice(SRC.indexOf(v + ' = "var(')).split('"')[1];
+  check("⭐ (h) and the window asks for them in that order, the browser's color last", [["bg", "ground"], ["ink", "words"], ["strong", "titles"], ["link", "links"], ["edge", "lines"]].every(([v, k]) => { let at = -1; return names[k].every((t) => { const i = chain(v).indexOf("var(" + t + ","), ok = i > at; at = i; return ok; }) && /, [A-Z]\w+\)+$/.test(chain(v)); }), ["bg", "ink", "strong", "link", "edge"].map(chain));
+
+  // ── (i) a page's word says what its list does: Resource Links exactly where the page loads this file (Sam, 2026-12-31) ──
+  const under = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? under(dir + "/" + e.name) : e.name === "index.html" ? [dir + "/" + e.name] : []);
+  const told = under("library").map((f) => { const h = fs.readFileSync(f, "utf8"), src = (h.match(/<script src="([^"]*resource_links\.js)" defer>/) || [])[1];
+    return { f, word: ((h.match(/<button[^>]*data-cplh-links[^>]*>([^<]*)</) || [])[1] || "").trim(), src, root: !!src && path.join(path.dirname(f), src) === "resource_links.js" }; }).filter((x) => x.word || x.src);
+  const wrong = told.filter((x) => x.src ? !x.root || x.word !== "Resource Links" : x.word !== "Links");
+  check("⭐ (i) every library page's word is Resource Links where it loads this file, and Links where it does not", told.length > 3 && !wrong.length, wrong);
+  check("(i) the Catalog, its evidence page and the Library's front page load it", ["library/adopt/index.html", "library/adopt/evidence/index.html", "library/index.html"].every((f) => told.some((x) => x.f === f && x.root)));
 
   // ── (e) the look ──
   const veil = (SRC.match(/\.cpllk::backdrop \{([^}]*)\}/) || [])[1] || "";

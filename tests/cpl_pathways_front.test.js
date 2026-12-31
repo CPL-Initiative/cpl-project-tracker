@@ -157,7 +157,7 @@ const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
   await p.back(); await find("", "");
   check("(d) nothing typed opens every program", p.at() === "#cpl-pathways/programs" && p.rows().length === V.ROWS.length);
   await p.back(); await find("osha 30");
-  check("⭐ (d) a credential is found by its name where no program has it", p.at() === "#cpl-pathways/search/osha%2030" && p.ways(p.part("Credentials that earn credit")).join() === "OSHA 30", [p.at(), p.ways()]);
+  check("⭐ (d) a credential is found by its name where no program has it", p.at() === "#cpl-pathways/search/osha%2030" && p.ways(p.part("Credentials that earn CPL")).join() === "OSHA 30", [p.at(), p.ways()]);
   await p.back(); await find("zither repair");
   check("(d) words nothing carries say so, and offer the way on", /No program is named \u201czither repair\u201d/.test(txt(p.root)) && !!p.find("See all programs"), p.at());
   await p.back();

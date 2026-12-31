@@ -133,7 +133,7 @@ const FILES = fs.readdirSync(".").filter((f) => /^cpl_pathways(_[a-z]+)?\.js$/.t
   p = await V.open({ hash: CERR + "/record/41001/before/public", records: { "Cerritos College|41001": HS } });
   await p.settle();
   const lead = txt(p.root.querySelector(".cplpy-main .cplpf-big"));
-  check("(f) Before college says what the class can earn, and where", lead === "Tick the class you took. It can earn credit at Cerritos College.", lead);
+  check("(f) Before college says what the class can earn, and where", lead === "Tick the class you took. It can earn CPL at Cerritos College.", lead);
   p.w.close();
 
   let bad = 0;

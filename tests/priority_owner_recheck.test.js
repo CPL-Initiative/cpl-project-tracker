@@ -89,7 +89,8 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const H = d.window.CPL_COLLECT_HUNTS;
   await H.ext.ready(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(HD) }));
   const trs = Array.from(H.ext.view("hunts").querySelectorAll("tbody tr"));
-  check("(4) one table row per committed hunt row", trs.length === HD.rows.length, [trs.length, HD.rows.length]);
+  const sources = HD.rows.filter((r) => !r.job);   /* a row with a job of its own stands on the Priority List instead (tests/priority_pathways_job.test.js) */
+  check("(4) one table row per committed hunt row", trs.length === sources.length, [trs.length, sources.length]);
   check("(4) ⭐ every hunt row draws an owner and a dated recheck", trs.every((tr) => /Owner: \S/.test(txt(tr.querySelector("th")))
     && /\d{4}-\d{2}-\d{2}/.test(txt(tr.querySelector('td[data-label="Recheck"]')))), trs.filter((tr) => !/\d{4}-\d{2}-\d{2}/.test(txt(tr.querySelector('td[data-label="Recheck"]')))).length);
   const fails = trs.filter((tr) => /blocked_site/.test(tr.getAttribute("data-kind") || ""));

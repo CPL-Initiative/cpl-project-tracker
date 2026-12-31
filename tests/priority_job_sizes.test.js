@@ -1,0 +1,95 @@
+// The Priority List's one unit (scripts/priority_job_sizes.js): the courses of active programs a job adds data to or connects.
+// Sam, Dec 31, 2026: "Re-rank the AI Assist panel by how much college data each job adds or connects, in one comparable unit,
+// instead of gate, then stage, then size. Convert credentials before comparing them with courses." "The 13 colleges actually have
+// 8,476 active-program courses (Pasadena alone has 1,318). Show the real count." "Also rank work already under 'COBI is working on'
+// (like objectives and SLOs) alongside the numbered jobs, so the biggest gaps can't hide there."
+//
+// WHAT THIS GUARDS (each a way the biggest job would not stand first):
+//   (C) ⭐ the list runs by courses alone, largest first, and a job of no known size stands last: over the committed files, and
+//       over files where a gate, a stage or a count of credentials would have put another job first;
+//   (F) ⭐ each kind of thing is converted from the files: a credential counts the active-program courses its titles are credited
+//       toward (or the catalog matches), a program its courses, a college its own, a course held twice once;
+//   (D) ⭐ the colleges with no outlines count the sum of their own active-program courses, never the statewide average;
+//   (E) ⭐ a job nothing on which awaits a person stands among the others, at its own size and with a number;
+//   (N) a size a file cannot give is null, never zero and never an average.
+// Run from repo root: node tests/priority_job_sizes.test.js
+const fs = require("fs"), zlib = require("zlib");
+const B = require("../scripts/build_priority_items.js"), SIZES = require("../scripts/priority_job_sizes.js");
+const results = [];
+function check(n, c, why) { results.push([n, !!c, why]); }
+const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+const LIVE = J("kb/status/commons_data.json"), COLLEGES = LIVE.live.colleges;
+const idOf = (name) => (LIVE.colleges.find((x) => x.name === name) || {}).id, activeAt = (name) => { const c = COLLEGES[idOf(name)]; return c ? c.program_courses.active_courses : null; };
+const courses = (x) => (x.size ? x.size.courses : null);
+/* The order, worked out here again: every size at most the one above it, and no size below a job that has none. */
+const sorted = (L) => L.every((x, i) => i === 0 || (courses(L[i - 1]) == null ? courses(x) == null : courses(x) == null || courses(x) <= courses(L[i - 1])));
+
+(async function () {
+  const doc = await B.build({ now: "2026-12-31T00:00:00Z", head: "0".repeat(40) }), items = doc.items, by = (id) => items.find((x) => x.id === id);
+
+  /* ── (C) one order ── */
+  check("(C) ⭐ the list runs by courses, largest first, with no known size last", items.length > 8 && sorted(items) && !B.orderViolations(items).length, items.map((x) => x.id + " " + courses(x)));
+  check("(C) every job has one number, 1 to the last", items.every((x, i) => x.list_n === i + 1), items.map((x) => x.list_n));
+  check("(C) a list out of its order stops the build", B.orderViolations([{ id: "a", size: { courses: 1 } }, { id: "b", size: { courses: 2 } }]).length === 1
+    && B.orderViolations([{ id: "a", size: null }, { id: "b", size: { courses: 2 } }]).length === 1 && !B.orderViolations([{ id: "a", size: { courses: 2 } }, { id: "b", size: null }]).length);
+  /* The gate and stage are labels: in this list a later stage stands above an earlier one, and a job that moves no gate above one that does. */
+  const stages = items.filter((x) => x.order && x.order.stage != null).map((x) => x.order.stage);
+  check("(C) ⭐ a stage never sorts the list", stages.some((s, i) => i && s < stages[i - 1]), stages);
+
+  /* ── (F) the conversions, over small files ── */
+  const Z = SIZES.load(process.cwd(), {}), real = Z.of({ noSkills: true }), skills = by("skills");
+  check("(F) ⭐ the credentials with no skills are compared as courses, never as credentials", skills && skills.n > 1000 && skills.size.by === "credentials" && skills.size.items === skills.n && courses(skills) < skills.n
+    && real.courses === courses(skills), skills && [skills.n, skills.size]);
+  check("(F) it says how many of them reach a course", skills && skills.size.matched > 0 && skills.size.matched < skills.size.items, skills && skills.size);
+  const titles = [].concat(...J("kb/it_ai_credential_catalog.json").credentials.map((c) => (c.map || {}).titles || [])).filter((x) => typeof x === "string"), sized = titles.filter((x) => Z.of({ credentials: [[x]] })), t = sized[0];
+  const one = Z.of({ credentials: [[t]] }), twice = Z.of({ credentials: [[t], [t]] }), nobody = Z.of({ credentials: [["No such credential, S881"]] });
+  const both = Z.of({ credentials: [[t], ["No such credential, S881"]] });
+  check("(F) ⭐ a course two credentials reach counts once", one && one.courses > 0 && twice.courses === one.courses && twice.items === 2 && twice.matched === 2, [t, one, twice]);
+  const sep = sized.slice(0, 40).map((x) => Z.of({ credentials: [[x]] }).courses), joint = Z.of({ credentials: sized.slice(0, 40).map((x) => [x]) }).courses;
+  check("(F) forty credentials together reach at least the largest one's courses and at most their sum", joint >= Math.max(...sep) && joint <= sep.reduce((a, b) => a + b, 0), [joint, sep]);
+  check("(F) ⭐ a credential no course is on file for adds none and is counted as unmatched; alone, its size is not known", both && both.courses === one.courses && both.items === 2 && both.matched === 1 && nobody === null, [both, nobody]);
+  /* A program counts its courses: checked against the course file itself, read here on its own. */
+  const rows = zlib.gunzipSync(fs.readFileSync("kb/reference/coci_program_course_file.csv.gz")).toString("utf8").split(/\r?\n/), head = rows[0];
+  check("(F) the course file is read (it has a header and many rows)", rows.length > 10000 && /,/.test(head), rows.length);
+  const A = Z.active().programs, P1 = Object.keys(A).find((k) => new Set(A[k]).size > 3), all1 = new Set(A[P1]);
+  check("(F) ⭐ a program counts as its courses, and the same program named twice as the same courses", Z.of({ programs: [P1] }).courses === all1.size && Z.of({ programs: [P1, P1] }).courses === all1.size, [P1, all1.size]);
+
+  /* ── (D) the colleges' real count ── */
+  const stuck = by("stuck"), names = stuck ? [].concat(...stuck.parts.map((p) => p.names || [])) : [], sum = names.reduce((s, n) => s + (activeAt(n) == null ? NaN : activeAt(n)), 0);
+  const statewide = Object.values(COLLEGES).map((c) => (c.program_courses || {}).active_courses).filter((n) => n > 0), average = statewide.reduce((s, n) => s + n, 0) / statewide.length;
+  check("(D) ⭐ the colleges with no outlines count the sum of their own active-program courses", stuck && names.length === stuck.n && courses(stuck) === sum, stuck && [stuck.n, names.length, courses(stuck), sum]);
+  check("(D) ⭐ never the statewide average, for one college or for all of them", stuck && courses(stuck) !== Math.round(average) && courses(stuck) !== Math.round(average * stuck.n), [Math.round(average), Math.round(average * (stuck || {}).n)]);
+  check("(D) each share is its own colleges' sum, and the shares add up to the job", stuck && stuck.parts.every((p) => p.courses === p.names.reduce((s, n) => s + activeAt(n), 0)) && stuck.parts.reduce((s, p) => s + p.courses, 0) === courses(stuck), stuck && stuck.parts);
+  check("(D) no item carries an average or an equivalent any more", items.every((x) => !("rank" in x)));
+  /* One college's own count moves the job by exactly that much. */
+  const more = JSON.parse(JSON.stringify(LIVE));
+  more.live.colleges[idOf(names[0])].program_courses.active_courses += 101;
+  const doc2 = await B.build({ now: "2026-12-31T00:00:00Z", head: "0".repeat(40), files: { "kb/status/commons_data.json": more } }), stuck2 = doc2.items.find((x) => x.id === "stuck");
+  check("(D) ⭐ 101 more courses at one of them make the job 101 larger", stuck2 && courses(stuck2) === courses(stuck) + 101, [courses(stuck), stuck2 && courses(stuck2)]);
+
+  /* ── (E) COBI's own work in the same list ── */
+  const obj = by("objectives"), slos = by("slos");
+  check("(E) ⭐ the course objectives and the SLOs each have a row and a number", obj && slos && obj.waits_on === "cobi" && slos.waits_on === "cobi" && obj.list_n > 0 && slos.list_n > 0, items.map((x) => x.id));
+  const above = items.filter((x) => obj && x.list_n < obj.list_n);
+  check("(E) ⭐ they stand where their courses put them, above every job that reaches fewer", obj && above.every((x) => courses(x) >= courses(obj)) && items.filter((x) => courses(x) != null && courses(x) < courses(obj)).every((x) => x.list_n > obj.list_n), above.map((x) => x.id));
+  check("(E) a person's jobs and COBI's share one list, neither kept to the end", (() => { const w = items.map((x) => x.list).join(); return /cobi,sam/.test(w) && /sam,cobi/.test(w); })(), items.map((x) => x.id + ":" + x.list));
+  /* With almost every objective in, the same job drops to its own place: the size ranks it, not its name. */
+  const near = JSON.parse(JSON.stringify(LIVE));
+  const field = near.catalog_coverage.statewide.fields.objectives;
+  check("(E) the coverage figures are where the page reads them", !!field && field.needed > field.collected, field);
+  if (field) {
+    field.collected = field.needed - 5;
+    const d3 = await B.build({ now: "2026-12-31T00:00:00Z", head: "0".repeat(40), files: { "kb/status/commons_data.json": near } }), o3 = d3.items.find((x) => x.id === "objectives");
+    check("(E) ⭐ with 5 courses left it stands below every job that reaches more", o3 && courses(o3) === 5 && o3.list_n > obj.list_n && sorted(d3.items), o3 && [courses(o3), o3.list_n]);
+  }
+
+  /* ── (N) not known ── */
+  check("(N) a job whose size cannot be read says null, and never zero", Z.of(null) === null && Z.of({ colleges: ["No Such College, S881"] }) === null && items.every((x) => x.size === null || x.size.courses >= 0), items.filter((x) => x.size === null).map((x) => x.id));
+  const blank = SIZES.load(process.cwd(), { "kb/status/commons_data.json": null });
+  check("(N) ⭐ with the live counts missing, a college's size is not known, never an average", blank.of({ colleges: [names[0]] }) === null);
+
+  let fail = 0;
+  results.forEach(([n, ok, why]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "\n     " + String(JSON.stringify(why)).slice(0, 600))); if (!ok) fail++; });
+  console.log(results.length - fail + "/" + results.length + " passed");
+  process.exit(fail ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

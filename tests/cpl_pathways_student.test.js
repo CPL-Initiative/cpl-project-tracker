@@ -55,7 +55,7 @@ const LISTS = [
   check("⭐ (b) the sentence opens the college's page on what the reader has, in the reader's own capitals", p.at() === "#cpl-pathways/college/Cerritos%20College/search/OSHA%2030", p.at());
   check("⭐ (b) and Sierra is asked the same words", p.asks.length === 1 && p.asks[0][0] === "I have an OSHA 30 card and want to go to Cerritos", p.asks.map((a) => a[0]));
   const boxes = [...p.root.querySelectorAll(".cplps > .cplpf-box")].filter((b) => txt(b)), first = boxes[0];
-  check("⭐ (d) what the reader holds is the page's first box", /^Credentials that earn credit ?OSHA 30/.test(txt(first)), boxes.map((b) => txt(b).slice(0, 60)));
+  check("⭐ (d) what the reader holds is the page's first box", /^Credentials that earn CPL ?OSHA 30/.test(txt(first)), boxes.map((b) => txt(b).slice(0, 60)));
   check("⭐ (d) with its units and its courses", /Up to 1 unit, WELD 10/.test(txt(first)), txt(first));
   check("(d) the header says it too", p.lead() === "OSHA 30 earns up to 1 unit at Cerritos College.", p.lead());
   const rows = () => [...first.querySelectorAll(".cplps-in li")].map(txt);
@@ -76,7 +76,7 @@ const LISTS = [
   p = await open();
   const requests = [];
   await p.tell("I have an OSHA 30 card and want to go to Santa Ana College");
-  check("⭐ (g) the header answers: none there yet, and how many colleges award it", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/search/OSHA%2030" && p.lead() === "OSHA 30 earns no credit at Santa Ana College yet. 2 colleges award it.", [p.at(), p.lead()]);
+  check("⭐ (g) the header answers: none there yet, and how many colleges award it", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/search/OSHA%2030" && p.lead() === "OSHA 30 earns no CPL at Santa Ana College yet. 2 colleges award it.", [p.at(), p.lead()]);
   check("⭐ (g) the credential is the first box, with the course it could earn", /^Credentials ?OSHA 30 ?OSHA ?Could earn 1 course: CNST 1/.test(txt(blocks()[0])), blocks().map((b) => txt(b).slice(0, 90)));
   check("⭐ (g) no line says that no program has the name", !/No program at/.test(txt(p.root)), txt(p.root).slice(0, 300));
   check("⭐ (g) one filled button, the request", filled() === "Request Adopt", filled());
@@ -96,13 +96,13 @@ const LISTS = [
   check("(g) the courses read in number order, there and in the programs", /Could earn 3 courses: CNST 1, CNST 2 and CNST 10/.test(txt(blocks()[0])) && /Could count in 1 program ?Construction Technology ?A\.S\. ?3 courses: CNST 1, CNST 2 and CNST 10/.test(txt(blocks()[0])), txt(blocks()[0]));
   p.w.close();
   p = await open({ hash: "#cpl-pathways/college/Cerritos%20College/search/welding", credentials: creds([{ t: "Welding Certification", i: "AWS", a: [[1, 1, "WEL 5"]], c: [[0, "WELD 10"]] }]) });
-  check("⭐ (g) a word that names a program there keeps the programs first", !/no credit at/.test(p.lead()) && !/Could earn/.test(txt(p.root)) && /^Welding/.test(txt(blocks()[0])), [p.lead(), txt(blocks()[0]).slice(0, 80)]);
+  check("⭐ (g) a word that names a program there keeps the programs first", !/no CPL at/.test(p.lead()) && !/Could earn/.test(txt(p.root)) && /^Welding/.test(txt(blocks()[0])), [p.lead(), txt(blocks()[0]).slice(0, 80)]);
   p.w.close();
   p = await open({ hash: "#cpl-pathways/college/Cerritos%20College/search/zebra%20card", credentials: creds([{ t: "Zebra Card", i: "ZZ", a: [[1, 1, "ZZ 5"]], c: [[0, ""]] }]) });
   check("⭐ (g) with no course to earn, nothing is promised and no request is offered", /No program at Cerritos College is named/.test(txt(p.root)) && !/Request Adopt|Could earn/.test(txt(p.root)), txt(p.root).slice(0, 300));
   p.w.close();
   p = await open({ hash: "#cpl-pathways/college/Cerritos%20College/search/zebra", credentials: creds([{ t: "Zebra Academy", i: "ZZ", a: [[1, 1, "ZZ 5"], [2, 1, "ZZ 6"]], c: [[0, "ZZ 1"]] }, { t: "Zebra Dispatcher", i: "ZZ", a: [[0, 3, "ZZ 9"]], c: [] }]) });
-  check("⭐ (g) what earns credit there comes before what could, whatever its count", p.lead() === "Zebra Dispatcher earns up to 3 units at Cerritos College." && /^Credentials that earn credit ?Zebra Dispatcher/.test(txt(blocks()[0])), [p.lead(), txt(blocks()[0]).slice(0, 90)]);
+  check("⭐ (g) what earns credit there comes before what could, whatever its count", p.lead() === "Zebra Dispatcher earns up to 3 units at Cerritos College." && /^Credentials that earn CPL ?Zebra Dispatcher/.test(txt(blocks()[0])), [p.lead(), txt(blocks()[0]).slice(0, 90)]);
   p.w.close();
 
   // ── (c) a question at a step ──

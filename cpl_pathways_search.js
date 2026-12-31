@@ -168,9 +168,9 @@
      yet, what earns credit at another college. */
   function credit(p, key, counting) {
     var F = kit(), by = key === "here" ? "here" : "adopt", r = figure(p, by), n = r ? r[by] : 0;
-    if (!r) return [p.stops.some(function (s) { return s.row && s.row[by] == null; }) ? counting ? "Reading the credit" : "Credit not counted yet" : "No courses listed"];
-    if (n) return [F.el("b", null, courses(n, r.courses)), key === "here" ? (n === 1 ? " earns credit" : " earn credit") : key === "there" ? (n === 1 ? " earns" : " earn") + " credit at another college" : " could take " + (r.here * 2 > r.courses ? "another credential" : "credit")];
-    return key === "adopt" && r.here ? credit(p, "here", counting) : ["No course earns credit yet"];
+    if (!r) return [p.stops.some(function (s) { return s.row && s.row[by] == null; }) ? counting ? "Counting CPL" : "CPL not counted yet" : "No courses listed"];
+    if (n) return [F.el("b", null, courses(n, r.courses)), key === "here" ? (n === 1 ? " has CPL" : " have CPL") : key === "there" ? (n === 1 ? " has" : " have") + " CPL at another college" : (r.here * 2 > r.courses ? " could take another credential" : " could take CPL")];
+    return key === "adopt" && r.here ? credit(p, "here", counting) : ["No course has CPL yet"];
   }
   /* A record whose confidence bar is low says so on its row, with what its checks found (Sam, 2026-11-28: a bar and a
      public flag, nothing hidden). A pathway shows its lowest, by the program's own title, or its award where that is the
@@ -261,7 +261,7 @@
     var W = words(), at = {}, on = {}, n, h;
     if (ctx.failed) return "";
     if (!got) return "Reading the programs…";
-    if (credentialLeads(ctx, creds) && !here(creds[0])) return creds[0].t + " earns no credit at " + ctx.college + " yet. " + W.many(creds[0].n, "college") + (creds[0].n === 1 ? " awards it." : " award it.");
+    if (credentialLeads(ctx, creds) && !here(creds[0])) return creds[0].t + " earns no CPL at " + ctx.college + " yet. " + W.many(creds[0].n, "college") + (creds[0].n === 1 ? " awards it." : " award it.");
     if (credentialLeads(ctx, creds)) return creds[0].t + " earns " + (creds[0].u ? "up to " + W.amount(creds[0].u, null, "units") : "credit") + " at " + ctx.college + ".";
     got.named.forEach(function (p) { at[p.college] = true; if (counts(p, "here")) on[p.college] = true; });
     n = Object.keys(at).length; h = Object.keys(on).length;
@@ -270,7 +270,7 @@
       if (n) return W.many(n, "pathway") + " at " + (ctx.college || got.named[0].college) + "." + (h ? " CPL counts in " + (h < n ? num(h) + " of them." : n === 1 ? "it." : "all of them.") : "");
     }
     if (n) return n === 1 ? "One college offers it." + (h ? " CPL counts there." : "") : num(n) + " colleges offer it." + (h ? " CPL counts at " + (h < n ? num(h) + " of them." : n === 2 ? "both." : "all of them.") : "");
-    if (creds && creds.length) return W.many(creds.length, "credential") + " by that name" + (creds.length === 1 ? " earns" : " earn") + " credit" + (ctx.college ? " at a California community college." : ".");
+    if (creds && creds.length) return W.many(creds.length, "credential") + " by that name" + (creds.length === 1 ? " earns" : " earn") + " CPL" + (ctx.college ? " at a California community college." : ".");
     return "";
   }
 
@@ -287,7 +287,7 @@
     host.hidden = !host.firstChild;
   }
   function heading(t) { return kit().el("h3", "cplpf-h2", t); }
-  function here(c) { return c.st === "Earns credit here" ? 1 : 0; }
+  function here(c) { return c.st === "Earns CPL here" ? 1 : 0; }
   // The credentials the words name, by title or issuer, the ones most colleges award first.
   function credentialsOf(ctx) {
     var c = ctx.credentials(ctx.college), has;
@@ -359,12 +359,12 @@
       var by = grantors(c, ctx), names = by.names, b = by.see;
       if (led && !i) return couldEarn(c, ctx, by);
       return F.el("li", null, [F.el("div", null, [named(c, ctx), c.i ? F.el("p", null, c.i) : null]),
-        F.el("p", null, [ctx.college ? (c.st === "Earns credit here" ? "It earns credit here. " : W.short(ctx.college) + " teaches " + taught(c.course) + ". ") : null, F.el("b", null, W.many(c.n, "college")), c.n === 1 ? " awards credit." : " award credit."]),
+        F.el("p", null, [ctx.college ? (c.st === "Earns CPL here" ? "It earns CPL here. " : W.short(ctx.college) + " teaches " + taught(c.course) + ". ") : null, F.el("b", null, W.many(c.n, "college")), c.n === 1 ? " gives CPL." : " give CPL."]),
         c.n ? b : null, names]);
     });
     var as = F.word("See all credentials", function () { ctx.go({ college: ctx.college, words: ctx.words, lens: "creds" }); });
     l.more.appendChild(as);
-    fill(V.creds, [heading(ctx.college && !creds.some(here) ? "Credentials" : "Credentials that earn credit"), l.ul, l.more]);
+    fill(V.creds, [heading(ctx.college && !creds.some(here) ? "Credentials" : "Credentials that earn CPL"), l.ul, l.more]);
   }
   // The adult schools and noncredit programs the words name, each opening its own page (cpl_pathways_school.js).
   function paintSchools(ctx) {
@@ -387,7 +387,7 @@
       b.setAttribute("aria-expanded", open ? "true" : "false");
     });
     names.hidden = true; names.id = "cplps-by-" + (++ids);
-    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", names.id); b.setAttribute("aria-label", "See the colleges that award credit for " + c.t);
+    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", names.id); b.setAttribute("aria-label", "See the colleges that give CPL for " + c.t);
     return { see: b, names: names };
   }
   /* The credential that leads where the college awards no credit for it yet: the courses it could earn there, the programs
@@ -428,7 +428,7 @@
     }
     if (open) show(true);
     return F.el("li", "cplps-here", [F.el("div", null, [named(c, ctx), c.i ? F.el("p", null, c.i) : null]),
-      F.el("p", null, [F.el("b", null, c.u ? "Up to " + W.amount(c.u, null, "units") : "Earns credit"), e.n ? ", " + (e.more ? W.many(e.n, "course") : W.said(e.codes)) : null]), b, box]);
+      F.el("p", null, [F.el("b", null, c.u ? "Up to " + W.amount(c.u, null, "units") : "Earns CPL"), e.n ? ", " + (e.more ? W.many(e.n, "course") : W.said(e.codes)) : null]), b, box]);
   }
   // "CJ 4: 3 hours in Community Relations; CJ 51: 3 hours in Introduction to Corrections; and 6 more", as the Catalog lists them.
   function earned(list) {

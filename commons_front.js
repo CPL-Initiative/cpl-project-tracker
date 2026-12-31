@@ -496,6 +496,7 @@
         catalogOnly: LS.totals.catalog_only, stateOnly: LS.totals.state_only, courses: LS.totals.courses,
         notInCatalog: LS.totals.not_in_catalog || 0, notRead: LS.totals.not_read || 0, blocked: LS.totals.blocked || 0,
         /* S701: the noncredit hold lifted, so every untitled code reads one of the three reasons. */
+        generated: LS.totals.generated || 0, at: untitledAt(LS),
         untitled: LS.totals.not_in_catalog == null ? (LS.totals.codes || 0) - (LS.totals.named || 0)
           : (LS.totals.not_in_catalog || 0) + (LS.totals.not_read || 0) + (LS.totals.blocked || 0) } : null,
       /* Step a's queue (S695): the local subject codes the pile mint holds on, and the held courses they release. */
@@ -642,8 +643,15 @@
      p-decision-never-routes-shell-title-s701). So the ask counts only the courses a decision frees, and the codes
      that hold one. */
   var SHELL_HOLD = "shell_title_no_convention";
+  /* The codes with no title of any kind, each at its college with the reason: kb/status/local_subject_titles.json's rows. */
+  function untitledAt(LS) {
+    var col = LS.columns || [], s = col.indexOf("title_state"), g = col.indexOf("generated"), c = col.indexOf("code"), out = [];
+    if (s < 0 || c < 0 || !Array.isArray(LS.colleges)) return null;
+    LS.colleges.forEach(function (x) { (x.rows || []).forEach(function (r) { if (/^(not_in_catalog|not_read|blocked)$/.test(r[s]) && !(g >= 0 && r[g])) out.push([x.college, r[c], r[s]]); }); });
+    return out;
+  }
   function heldSplit(HS) {
-    var t = HS.totals, d = 0, dc = 0, first = null, best = null, rc = 0, rw = [];
+    var t = HS.totals, d = 0, dc = 0, first = null, best = null, rc = 0, rw = [], at = [];   /* at: each open code at each college, for the job's size */
     (HS.codes || []).forEach(function (c) {
       var n = 0, r = c.by_reason || {};
       for (var k in r) if (k !== SHELL_HOLD) n += r[k] || 0;
@@ -652,7 +660,7 @@
       var rd = heldRuled(c, null, null), was = n;
       n = Math.max(0, n - rd.n);
       if (was > 0 && n === 0 && rd.any) { rc++; rw = rw.concat(rd.entries); }
-      d += n; if (n > 0) dc++;
+      d += n; if (n > 0) { dc++; (c.colleges || []).forEach(function (x) { if (rd.at.indexOf(x.college) < 0) at.push([x.college, c.code]); }); }
       /* The first record is the held view's first row: the most courses a decision
          frees, then the most held, then the key; its college is the first the row lists (Sam, 2026-11-29: the note's
          Start with names the same row the view leads with). */
@@ -661,7 +669,7 @@
     });
     if (best) first = { code: best.code, college: best.college };
     return { held: t.held, codes: t.codes, pairs: t.pairs, decidable: d, decidableCodes: dc, shell: (t.by_reason || {})[SHELL_HOLD] || 0, first: first,
-      ruledCodes: rc, ruledEntries: rw };
+      ruledCodes: rc, ruledEntries: rw, at: at };
   }
   /* ── Jobs (Sam, 2026-11-29: "take Needs you off the page. The ranked Jobs sidebar replaces it. One name, one click,
      land on the work. Don't redesign the cards."; the look, the order and the note column from his mock of the same day)
@@ -703,6 +711,7 @@
     var dueRows = H.rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; });
     var moved = H.rows.filter(function (r) { return r.recheck_was; });
     return { rows: H.rows.length, frees: (H.totals && H.totals.frees) || 0, due: due, first: H.rows[0], next: next,
+      at: H.rows.filter(function (r) { return r.frees && /^course/i.test(String(r.frees.what || "")); }).map(function (r) { return [r.college, r.frees.n]; }),
       dueBy: huntBreakdown(dueRows), moved: moved.length, movedBy: huntBreakdown(moved),
       movedTo: moved.map(function (r) { return r.recheck_on; }).sort()[0] || null };
   }
@@ -775,30 +784,70 @@
   var JOB_OWNER = { held: "CPL curator", hunt: "CPL curator", titles: "CPL curator", doubt: "CPL curator", confirm: "CPL curator", subjrule: "COBI",
     exhibit: "CPL curator", nosubj: "CPL curator", codes: "CPL curator", codenames: "CPL curator", terms: "CPL curator (hands over each term report)",
     signin: "CPL curator (asks the college for access)", catalogs: "COBI", cor: "COBI", stuck: "COBI", hunts: "COBI",
-    programs: "COBI", catalogdata: "COBI", topfix: "COBI", skills: "Credentials bot", foldretire: "CPL curator", foldlook: "CPL curator", misfile: "CPL curator",
+    programs: "COBI", topfix: "COBI", skills: "Credentials bot", foldretire: "CPL curator", foldlook: "CPL curator", misfile: "CPL curator",
     foldstale: "COBI" };
   function jobOwner(it) { return String(it.owner || JOB_OWNER[it.key] || (/^decision-/.test(it.key) ? CURATOR : "COBI")).replace(/\bSky\b/g, "COBI").replace(/^Sam\b/, CURATOR).replace(/\bSam's\b/g, "the CPL curator's").replace(/\bSam\b/g, "a curator"); }   /* Sky is internal; pages say COBI. An owner names a role, never a person */
-  /* A job leaves Sam's numbered list when nothing on it still awaits him (Sam, 2026-12-06, 3:52 PM PT; the drop-when-ruled
-     spec, with Clarity's review relayed by COBIx): a job that reports X (items awaiting his ruling) and Z (items still his,
-     cor's "you'll ask") waits on him while either is above zero. Its remaining n is COBI's hunt or a load, drawn under
-     "COBI is working on" with its owner, recheck date and his acts, and it returns to his list as soon as X or Z rises.
-     A job that reports no X stays on his list. A passed recheck date never brings a job back on its own. */
-  function awaitingSam(it) {
-    if (!it || it.x == null) return true;
-    return it.x > 0 || (it.z || 0) > 0;
+  /* Who a job waits on (Sam, 2026-12-31: "Only use 'needs a person' when a job truly waits on Sam. Label work that waits
+     on colleges and work Sky or a bot can do accordingly"). Three words, from the job's own state:
+       person   the job holds a question no ruling on record answers: X (items awaiting a ruling) or Z (items a person
+                still has to act on) is above zero. A job that reports neither asks nothing, so it is never a person's.
+       college  what is left waits on a college's reply: most of its courses, or of its items where no size is known.
+       cobi     the rest: a hunt, a load, a re-read, a re-mint.
+     it.parts names each share, so a job of two shares says both. A passed recheck date never brings a job back. */
+  var WAITS = ["person", "college", "cobi"];   /* the page's words for each: commons_jobs.js WAITS */
+  function awaitingSam(it) { return !!it && ((it.x || 0) > 0 || (it.z || 0) > 0); }
+  /* A parked group's status as a share: outside is the college's, cobi and ruled are COBI's, settled is nobody's. A share
+     that names its colleges carries its own size, so the larger one names the row. */
+  var PART_OF = { outside: "college", cobi: "cobi", ruled: "cobi" };
+  function partsOf(it, sizeOf) {
+    var by = {}, out = [], open = (it.x || 0) + (it.z || 0), total = it.size ? it.size.courses : null;
+    function part(who, n, names) {
+      if (!by[who]) out.push(by[who] = { who: who, n: 0, names: [] });
+      var p = by[who];
+      p.n += n; p.names = p.names && names ? p.names.concat(names) : null;
+    }
+    if (open > 0) part("person", open, it.openNames || null);
+    (it.parked || []).forEach(function (g) { if (PART_OF[g.status] && g.n > 0) part(PART_OF[g.status], g.n, g.names || null); });
+    if (!out.length) part(it.who || "cobi", it.n || 0, null);
+    out.forEach(function (p) {
+      var z = p.names && p.names.length && typeof sizeOf === "function" ? sizeOf({ colleges: p.names }) : null;
+      p.courses = z ? z.courses : out.length === 1 ? total : null;
+    });
+    return out;
+  }
+  function waitsOnWho(it) {
+    if (awaitingSam(it)) return "person";
+    if (it.who) return it.who;
+    var p = it.parts || partsOf(it), key = p.every(function (x) { return x.courses != null; }) ? "courses" : "n";
+    return p.slice().sort(function (a, b) { return (b[key] || 0) - (a[key] || 0); })[0].who;
   }
   /* A job Sam has ruled whose work waits on a pull request (S777, his team's request of 2026-12-07): an entry in
      kb/reference/rulings_waiting.json with field "job_ruling" and item_key "JOB:<job>|<what he ruled>" (topfix: the lever
      key; programs: "<round key>|<item>"; signin: the college's name; nosubj: the filing, with its "titles"). These
      entries file no kb_curation row, so they stay "waiting" by design and their applies_in names the pull request, branch
      or hunt row. The job's x counts what has no entry, so it leaves his list once every current item is ruled and returns
-     when a new lever, round, college or title lacks one. */
+     when a new lever, round, college or title lacks one.
+     A ruling stays (Sam, 2026-12-31: "A ruling Sam already made must stay ruled when its hunt row closes, and an item comes
+     back to Sam only with a new question"). An entry is read by its own key and by its question, a stored word
+     (the entry's own "question", or its job's in JOB_QUESTION), never by the wording a build prints and never by whether the entry
+     has ended. A new question is filed in the same file under "questions" ({ item_key, question, asked_on, words }): from
+     then the item carries that question, no earlier answer covers it, and it returns to his list until one is filed. */
   var JOB_RULING = "job_ruling";
-  function jobRuling(job, item) {
+  var JOB_QUESTION = { cor: "ask_for_outlines", signin: "ask_for_access", topfix: "run_fix", programs: "round_item", nosubj: "credential_subject",
+    terms: "hand_over_term_files", remint: "remint_go" };
+  function questionOf(job, e) { return String((e && e.question) || JOB_QUESTION[job] || job); }
+  /* The newest question filed for an item since its last answer's, or null when it carries its job's own. */
+  function newQuestion(job, item) {
     var key = "JOB:" + job + "|" + item;
-    return (RULED.list || []).filter(function (e) { return e.field === JOB_RULING && e.job === job && e.item_key === key; })[0] || null;
+    return (RULED.asked || []).filter(function (q) { return q.item_key === key; }).sort(function (a, b) { return String(b.asked_on || "").localeCompare(String(a.asked_on || "")); })[0] || null;
   }
-  function jobRuled(job, item) { return !!jobRuling(job, item); }
+  function questionNow(job, item) { return questionOf(job, newQuestion(job, item)); }
+  function jobRuling(job, item, question) {
+    var key = "JOB:" + job + "|" + item, q = question || questionNow(job, item);
+    return (RULED.list || []).filter(function (e) { return e.field === JOB_RULING && e.job === job && e.item_key === key && questionOf(job, e) === q; })[0] || null;
+  }
+  function jobRuled(job, item, question) { return !!jobRuling(job, item, question); }
+  function askedAgain(job, item) { return !!newQuestion(job, item) && !jobRuled(job, item); }
   /* Where an ended entry's work landed (S778, #4309 section 2): scripts/close_job_rulings.py sets done_at and done_in
      on main once every reference in applies_in is done (a merged pull request, a gone branch, a closed hunt row). */
   function doneIn(e) {
@@ -835,28 +884,43 @@
      reason, with its view one press away. Each group: { k, status (settled · cobi · ruled · outside), reason, n, names,
      to }. Everything here is computed from the files and live rulings on each load, so an item moves the moment it
      loads or is ruled. First proof: the stuck job. */
-  function exportAsk(name) {
-    var e = jobRuling("cor", name);
-    return e && !e.done_at && /export/i.test(String(e.what || "")) ? e : null;
+  /* The request a person sent a college (an entry's own "request": export or access), whether or not the entry has ended:
+     on Dec 19, 2026 a rebuild wrote Pasadena City College's hunt row under another kind, the missing key read as "closed",
+     its two requests ended with no reply, and the college came back as a question already answered. A college leaves once
+     its outlines load. */
+  function askedOf(job, name, question) { var e = jobRuling(job, name, question); return e && requestIn(e) ? e : null; }
+  /* An outline entry filed before "request" was a field names the export in its own what. */
+  function requestIn(e) { return e.request || (e.job === "cor" && /\bexport\b/i.test(String(e.what || "")) ? "export" : ""); }
+  /* Either request answers "how do we get this college's outlines": the reply is the college's. A new question filed for
+     the college ends that. */
+  function collegeAsked(name) { return askedOf("cor", name) || (newQuestion("cor", name) ? null : askedOf("signin", name)); }
+  /* The requests on record to one college, with their dates: access to its system, and an export of its outlines. */
+  function requestsOf(name) {
+    var a = askedOf("signin", name, JOB_QUESTION.signin), x = askedOf("cor", name, JOB_QUESTION.cor), out = { name: name };
+    if (a) out.access = a.date;
+    if (x) out.export = x.date;
+    return out;
   }
   var STUCK_PARK = {
     loaded: { status: "settled", reason: "Loaded since the live count; the next count takes each off" },
     load: { status: "cobi", reason: "A read is on file; queued on COBI to load" },
     elumen: { status: "ruled", reason: "Covered by your eLumen delegate ruling; COBI reads as your delegate" },
-    export: { status: "outside", reason: "Your export request went out; waiting on the college" },
+    export: { status: "outside", reason: "Requests sent" },
     hunt: { status: "cobi", reason: "COBI keeps hunting, by your ruling" },
-    yours: { status: "outside", reason: "You are already on these with the college" }
+    yours: { status: "outside", reason: "You are already on these with the college" },
+    ruled: { status: "ruled", reason: "Covered by your ruling" }
   };
-  var STUCK_ORDER = ["loaded", "load", "elumen", "export", "hunt", "yours"];
+  var STUCK_ORDER = ["loaded", "load", "elumen", "export", "hunt", "yours", "ruled"];
   function stuckKind(c) {
     if (c.why_kind === "loaded_since_count") return "loaded";
     if (c.why_kind === "read_filed" || c.why_kind === "read_on_branch") return "load";
+    if (askedAgain("cor", c.name)) return "";
     if (/^elumen/.test(c.group || "")) return "elumen";
-    if (exportAsk(c.name)) return "export";
+    if (collegeAsked(c.name)) return "export";
     var by = corLatest(), r = by[c.bslug] || by["name:" + normName(c.name)];
     if (r && r.e.ruling === "keep_hunting") return "hunt";
     if (c.group === "sam") return "yours";
-    return "";
+    return jobRuled("cor", c.name) ? "ruled" : "";
   }
   function stuckSplit(list) {
     var active = [], by = {};
@@ -866,7 +930,7 @@
       (by[k] = by[k] || []).push(c.name);
     });
     var parked = STUCK_ORDER.filter(function (k) { return by[k]; }).map(function (k) {
-      return { k: k, status: STUCK_PARK[k].status, reason: STUCK_PARK[k].reason, n: by[k].length, names: by[k], to: "#commons/bar/outlines" };
+      return { k: k, status: STUCK_PARK[k].status, reason: STUCK_PARK[k].reason, n: by[k].length, names: by[k], asks: k === "export" ? by[k].map(requestsOf) : undefined, to: "#commons/bar/outlines" };
     });
     return { active: active, parked: parked };
   }
@@ -913,15 +977,38 @@
   /* The soonest recheck date among the filings owed, or null. */
   function owedCheck(rulings) { return (rulings || []).map(function (r) { return r.recheck_on; }).filter(Boolean).sort()[0] || null; }
   function rulingWords(r) { return "local subject " + r.local_code + " to " + commonSubj(r.common_code, r.common_subject); }
+  /* The cards still to confirm, less each a person ruled on: a ruling to keep, split or cross-list a course answers the same
+     question, its common subject (Sam, 2026-12-31: "an item comes back to Sam only with a new question"). The builder of the
+     list drops them too (kb/_disciplines_to_confirm.py); this covers a list built before the ruling. */
+  function confirmOpen(TC, settled) {
+    if (!TC || !TC.by.length || !TC.by.every(function (r) { return typeof r.courses === "string"; })) return TC;
+    var gone = 0, ids = [], by = TC.by.map(function (r) {
+      var L = r.courses.split(";").map(function (x) { return /^(.+):(\d{1,3})(w?)$/.exec(x); }).filter(Boolean), out = copyOf(r);
+      var open = L.filter(function (m, i) { m.first = i < (r.batch1 || 0); return !settled(m[1]); });   /* batch 1 leads the string */
+      gone += L.length - open.length; ids = ids.concat(open.map(function (m) { return m[1]; }));
+      if (open.length === L.length) return r;
+      out.cards = open.length; out.courses = open.map(function (m) { return m[0]; }).join(";"); out.first = open[0] ? open[0][1] : null;
+      out.batch1 = open.filter(function (m) { return m.first; }).length; out.pending = open.filter(function (m) { return m[3]; }).length;
+      return out;
+    }).filter(function (r) { return r.cards > 0; });
+    var T = copyOf(TC), sum = function (k) { return by.reduce(function (n, r) { return n + (r[k] || 0); }, 0); };
+    T.ids = ids; T.ruled = gone;
+    if (gone) { T.by = by; T.n = sum("cards"); T.subjects = by.length; T.lifts = null; T.pending = sum("pending"); if (T.batch1 != null) T.batch1 = sum("batch1"); }
+    return T;
+  }
   function jobItems(M, N, opts) {
-    var items = [], JOB_RECHECK = jobRecheck(M);
+    var items = [], JOB_RECHECK = jobRecheck(M), saved = (opts || {}).saved, MR0 = (M.misfileRulings || {}).by || {};
+    /* A person's answer on a common course's subject: a ruling on file, or a save in the committed snapshot (opts.saved, the builder's). */
+    function settled(mid) { return !!MR0[mid] || !!(saved && saved(mid)); }
     function add(o) { if (o) items.push(o); }
+    function names(list) { return (list || []).map(function (c) { return typeof c === "string" ? c : c.name || c.college; }); }
+    function outlineAt(O) { return [].concat.apply([], O.colleges.map(function (c) { return (c.still_taught || []).map(function (t) { return [c.college, t.course]; }); })); }
     var C = M.cdc, Cl = M.colleges || {}, P = M.programs || {}, LT = M.localTitles, B = M.building || {};
     var CV = M.coverage, CVs = CV && CV.split && CV.split.catalog && CV.split.outlines && CV.split.catalog.needed != null ? CV.split : null;
     /* What blocks the next wave. */
     var HC = M.heldCodes;
     var dn = HC ? (HC.decidable != null ? HC.decidable : HC.held) : 0, dk = HC ? (HC.decidableCodes != null ? HC.decidableCodes : HC.codes) : 0;
-    if (dn > 0) add({ key: "held", wave: true, pillar: "Curate", n: dn, to: "#commons/subjects/held",
+    if (dn > 0) add({ key: "held", wave: true, pillar: "Curate", n: dn, x: dn, covers: { codes: HC.at || [] }, awaits: { question: "local_code_subject", keys: (HC.at || []).map(function (a) { return a.join("|"); }) }, to: "#commons/subjects/held",
       metric: plural(dk, "local code", "local codes") + "; a decision frees " + plural(dn, "course", "courses") + " for an M-ID"
         + (HC.ruledCodes ? "; " + ruledTail(HC.ruledCodes, HC.ruledEntries) : ""),
       sub: "One save is for one local code at one college.",
@@ -930,13 +1017,14 @@
       rule: "For each code: the common subject code to save at that college (one save releases its held courses with ordinary titles).",
       holds: (HC.shell ? "The " + fmt(HC.shell) + " courses with practicum, seminar, apprenticeship and like titles stay held whatever is decided. " : "") + "A statewide filing decides no M-ID." });
     var O = N.outline;
-    if (O && O.courses > 0) add({ key: "hunt", wave: true, pillar: "Collect", n: O.courses, to: "#collect/slos",
+    if (O && O.courses > 0) add({ key: "hunt", wave: true, pillar: "Collect", n: O.courses, x: O.courses, to: "#collect/slos",
+      covers: { courses: outlineAt(O) }, awaits: { question: "hand_over_outline", keys: outlineAt(O).map(function (a) { return a.join("|"); }) },
       metric: plural(O.courses, "course", "courses") + " at " + plural(O.colleges.length, "college", "colleges"),
       counted: "kb/status/commons_data.json blocked_hunt: the still-taught courses whose outline a person must find, less each course handed over since the build",
       first: O.colleges[0] ? O.colleges[0].college + ": " + O.colleges[0].still_taught.map(function (x) { return x.course; }).slice(0, 3).join(", ") + "." : "The first college on the view.",
       rule: "Per course: hand over the outline, a link to try, or the pasted data.",
       holds: "A hand-over our reader could not read, or one that met a bot check, stays on the list." });
-    if (C && C.catalogs.stuck > 0) add({ key: "catalogs", wave: true, pillar: "Collect", n: C.catalogs.stuck, to: "#collect/catalogs_stuck",
+    if (C && C.catalogs.stuck > 0) add({ key: "catalogs", wave: true, pillar: "Collect", n: C.catalogs.stuck, covers: { colleges: names(C.catalogs.stuckList) }, to: "#collect/catalogs_stuck",
       metric: plural(C.catalogs.stuck, "college", "colleges"),
       counted: "College Data Collection's Catalogs stuck filter (commons_data.js over kb/status/commons_data.json)",
       first: C.catalogs.stuckList[0] ? C.catalogs.stuckList[0].name + (C.catalogs.stuckList[0].fix ? " (" + C.catalogs.stuckList[0].fix + ")" : "") + "." : "The first college on the view.",
@@ -946,9 +1034,9 @@
     /* Sam's hunt-or-ask rulings (kb/reference/cor_source_rulings.json, corTally) annotate the metric and never lower n: a
        college still needs a source after he rules, and only a hand-over, a load or a move to source found clears it. */
     var corT = cor && cor.none > 0 ? corTally(cor.noneList) : null;
-    if (cor && cor.none > 0) add({ key: "cor", pillar: "Collect", n: cor.none, to: "#collect/outlines-blocked", name: "Course outlines (COR): no source found yet",
-      metric: plural(cor.none, "college", "colleges") + ": " + fmt(cor.none - corT.hunt - corT.ask) + " await your ruling, " + fmt(corT.hunt) + " you ruled COBI keeps hunting, "
-        + fmt(corT.ask) + " you'll ask; a hand-over clears a row",
+    if (cor && cor.none > 0) add({ key: "cor", pillar: "Collect", n: cor.none, covers: { colleges: names(cor.noneList) }, to: "#collect/outlines-blocked", name: "Course outlines (COR): no source found yet",
+      metric: plural(cor.none, "college", "colleges") + ": " + [[Math.max(corT.wait.length, cor.none - corT.hunt - corT.ask - corT.exp.length), "await your ruling"], [corT.exp.length, "you asked for an export"],
+        [corT.hunt, "you ruled COBI keeps hunting"], [corT.ask, "you'll ask"]].filter(function (x) { return x[0] > 0; }).map(function (x) { return fmt(x[0]) + " " + x[1]; }).join(", "),
       counted: "COR still needed, its No COR source found yet group (kb/status/commons_data.json cor_needed.groups, kb/_cor_still_needed.py), with the hunt-or-ask rulings in kb/reference/cor_source_rulings.json; one saved since (kb_curation field cor_source_ruling) is not in this count",
       first: corT.wait.length ? corT.wait[0] + (corT.wait.length > 1 ? ", then " + plural(corT.wait.length - 1, "more college", "more colleges") + " with no ruling yet." : ".")
         : cor.none - corT.hunt - corT.ask > 0 ? "The whole group; the view lists each college with its courses on programs active in COCI."
@@ -956,8 +1044,9 @@
       rule: "Which colleges you will ask yourself, and which COBI should keep hunting.",
       holds: "Nothing goes to a college from COBI. A hand-over (file or link) on a college's row clears it.",
       x: Math.max(corT.wait.length, cor.none - corT.hunt - corT.ask - corT.exp.length), z: corT.ask,
-      parked: [corT.hunt ? { k: "hunt", status: "cobi", reason: "COBI keeps hunting, by your ruling", n: corT.hunt, to: "#collect/outlines-blocked" } : null,
-        corT.exp.length ? { k: "export", status: "outside", reason: "Your export request went out; waiting on the college", n: corT.exp.length, names: corT.exp, to: "#collect/outlines-blocked" } : null].filter(Boolean),
+      awaits: { question: JOB_QUESTION.cor, keys: corT.wait }, openNames: corT.wait,
+      parked: [corT.hunt ? { k: "hunt", status: "cobi", reason: "COBI keeps hunting, by your ruling", n: corT.hunt, names: corT.hunts, to: "#collect/outlines-blocked" } : null,
+        corT.exp.length ? { k: "export", status: "outside", reason: STUCK_PARK.export.reason, n: corT.exp.length, names: corT.exp, asks: corT.exp.map(requestsOf), to: "#collect/outlines-blocked" } : null].filter(Boolean),
       cobiLine: plural(cor.none, "college", "colleges") + ", all ruled; COBI keeps hunting" });
     /* #4478 (Sam, 2026-12-09, the catalog card's third question): every college with no course outlines loaded, each
        counted stuck when no read can run (commons_data.js outlineState: a queue verdict, or the nightly scheduler has
@@ -968,94 +1057,121 @@
       var stuckL = C.outlines.stuckList, byFix = {};
       stuckL.forEach(function (c) { var k = c.fix || "no reason recorded"; byFix[k] = (byFix[k] || 0) + 1; });
       var fixes = Object.keys(byFix).sort(function (a, b) { return byFix[b] - byFix[a] || a.localeCompare(b); });
-      var firstL = noL || stuckL;
-      add({ key: "stuck", pillar: "Collect", n: SP ? SP.active.length : noN, to: noL ? "#commons/bar/outlines" : "#collect/outlines_stuck", name: "Colleges with no course outlines loaded",
-        metric: (SP ? fmt(SP.active.length) + " await your call; " + fmt(noN - SP.active.length) + " more are loaded, queued on COBI, covered by a ruling or parked (Done and parked, below). In all, " : "")
-          + plural(noN, "college", "colleges") + " with no SLOs and no objectives on any course on a program active in COCI; " + fmt(stuckL.length) + " of them stuck, with no read that can run"
-          + (fixes.length ? " (" + fixes.slice(0, 4).map(function (k) { return fmt(byFix[k]) + " " + k; }).join("; ") + (fixes.length > 4 ? "; " + fmt(fixes.length - 4) + " other reasons" : "") + ")" : ""),
+      var firstL = noL || stuckL, STUCK_IS = " with no SLOs and no objectives on any course on a program active in COCI";
+      add({ key: "stuck", pillar: "Collect", n: noN, covers: { colleges: names(firstL) }, openNames: SP ? names(SP.active) : null, to: noL ? "#commons/bar/outlines" : "#collect/outlines_stuck", name: "Colleges with no course outlines loaded",
+        metric: plural(noN, "college", "colleges") + STUCK_IS + (SP && SP.active.length ? "; " + fmt(SP.active.length) + (SP.active.length === 1 ? " awaits" : " await") + " your call" : "")
+          + (stuckL.length ? "; " + fmt(stuckL.length) + " with no nightly read" + (fixes.length ? " (" + fixes.slice(0, 4).map(function (k) { return fmt(byFix[k]) + " " + k; }).join("; ") + (fixes.length > 4 ? "; " + fmt(fixes.length - 4) + " other reasons" : "") + ")" : "") : ""),
         /* The same words, one to a line, for AI Assist on the lists page (a reason list is an array). */
-        metricLines: (SP ? [fmt(SP.active.length) + (SP.active.length === 1 ? " awaits" : " await") + " your call",
-            fmt(noN - SP.active.length) + (noN - SP.active.length === 1 ? " more is" : " more are") + " loaded, queued on COBI, covered by a ruling or parked"] : [])
-          .concat([plural(noN, "college", "colleges") + " in all with no SLOs and no objectives on any course on a program active in COCI",
-            fmt(stuckL.length) + " stuck, with no read that can run" + (fixes.length ? ":" : "")])
-          .concat(fixes.length ? [fixes.slice(0, 4).map(function (k) { return fmt(byFix[k]) + ": " + k; }).concat(fixes.length > 4 ? [fmt(fixes.length - 4) + " other reasons"] : [])] : []),
+        metricLines: [plural(noN, "college", "colleges") + STUCK_IS].concat(SP && SP.active.length ? [fmt(SP.active.length) + (SP.active.length === 1 ? " awaits" : " await") + " your call"] : [],
+          stuckL.length ? [fmt(stuckL.length) + " with no nightly read" + (fixes.length ? ":" : "")] : [],
+          fixes.length ? [fixes.slice(0, 4).map(function (k) { return fmt(byFix[k]) + ": " + k; }).concat(fixes.length > 4 ? [fmt(fixes.length - 4) + " other reasons"] : [])] : []),
         counted: "College Data Collection's nothing-loaded list (kb/status/commons_data.json's live outcomes) and its Course outlines stuck filter (commons_data.js outlineState: nothing loaded, and a kb/course_outcomes/queue.json verdict or no read scripts/next_slo_colleges.py can run)",
         first: (SP ? SP.active : firstL).slice(0, 3).map(function (c) { return c.name + (SP && c.why ? " (" + c.why + ")" : ""); }).join(", ") + ((SP ? SP.active : firstL).length > 3 ? ", and " + fmt((SP ? SP.active : firstL).length - 3) + " more on the view." : "."),
-        x: SP ? SP.active.length : undefined, activeList: SP ? SP.active : null, parked: SP ? SP.parked : null,
-        cobiLine: SP ? plural(noN, "college", "colleges") + ", none awaiting your call; each is loaded, queued on COBI, covered by a ruling or parked" : "",
+        x: SP ? SP.active.length : undefined, awaits: { question: JOB_QUESTION.cor, keys: SP ? names(SP.active) : [] }, activeList: SP ? SP.active : null, parked: SP ? SP.parked : null,
+        cobiLine: SP ? plural(noN, "college", "colleges") + ", none awaiting your call" : "",
         rule: "Per college: hand over a link or file, or say COBI may read as your delegate (your eLumen ruling covers eLumen colleges).",
         holds: "A college leaves once its outlines load." });
     }
     var HU = M.hunts;
-    if (HU && HU.rows > 0) add({ key: "hunts", pillar: "Collect", n: HU.rows, frees: HU.frees, to: "#collect/hunts", recheck: HU.next || JOB_RECHECK,
-      metric: plural(HU.rows, "source", "sources") + "; reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck" +
+    if (HU && HU.rows > 0) add({ key: "hunts", pillar: "Collect", n: HU.rows, frees: HU.frees, covers: { lacking: HU.at, items: HU.rows }, to: "#collect/hunts", recheck: HU.next || JOB_RECHECK,
+      metric: plural(HU.rows, "source", "sources") + "; " + fmt(HU.due) + " due for a recheck" +
         (HU.due ? " (" + HU.dueBy + ")" : "") +
         /* The row's recheck is the one date on it (S770: the line said "now set for Dec 9" beside a Dec 4 recheck); the
            moved rows' own new dates stay on the view. */
         (HU.moved ? "; " + fmt(HU.moved) + " whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (" + HU.movedBy + ")" : ""),
-      counted: "kb/status/collect_hunts.json (kb/_collect_hunts.py): one row per source COBI cannot read, each with its reason, the date found and a recheck date",
+      /* The counts alone, one to a line, for AI Assist: the prompt and the view name every reason. */
+      metricLines: [plural(HU.rows, "source", "sources"), fmt(HU.due) + " due for a recheck"].concat(HU.moved ? [plural(HU.moved, "recheck", "rechecks") + " passed with no outcome recorded"] : []),
+      counted: "kb/status/collect_hunts.json (kb/_collect_hunts.py): one row per source COBI cannot read, each with its reason, the date found and a recheck date; the rows name " + plural(HU.frees, "course", "courses") + " in all, and a course two sources hold is named twice",
       first: HU.first ? HU.first.college + ": " + HU.first.reason + "." : "The first row on the view.",
       rule: "Per source: paste a URL, name a contact, say it needs a sign-in, or say there is no source.",
       holds: "A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI." });
+    /* The complete pathways job, named by its hunt row. A build reads its counts from the candidates file (opts.pathways); a page
+       with no such read says the row's own count. */
+    var PJ = (M.rowJobs || {}).pathways, PW = (opts || {}).pathways || null, STAGE = { high_school: "high school", adult_school: "adult school", certificate: "certificate", associate: "associate degree", bachelor: "bachelor's degree", career: "career" };
+    if (PJ && (PW ? PW.left : PJ.frees.n) > 0) add({ key: "pathways", pillar: PJ.pillar, n: PW ? PW.left : PJ.frees.n, covers: PW ? { pathways: true } : null, park: false, to: "#cpl-pathways", name: PJ.title, owner: PJ.owner, recheck: PJ.recheck_on, x: 0,
+      metric: PW ? fmt(PW.complete) + " of " + plural(PW.candidates, "candidate pathway", "candidate pathways") + (PW.complete === 1 ? " holds" : " hold") + " all six stages; " + fmt(PW.oneShort) + (PW.oneShort === 1 ? " is" : " are") + " one stage short" : plural(PJ.frees.n, "program", "programs") + " to make complete pathways",
+      counted: "kb/reference/cpl_pathways_candidates.json: each candidate program and the programs that feed it, by the stages on file",
+      first: PW ? PW.next.map(function (c) { return c.college + ", " + c.title + " (no " + c.lacks.map(function (k) { return STAGE[k] || k; }).join(", no ") + ")"; }).join("; ") + "." : "The first candidate in the file.",
+      rule: "Nothing; the search is COBI's.", holds: "None." });
     /* The Programs card's own denominator (Sam's card goals, 2026-12-02): the target, the Active programs in current
        catalogs, leaving out those found only on the CO curriculum inventory. */
     /* #4478 (Sam, 2026-12-09): the four catalog-data fields still to collect, with the catalog vs outline split; its
        recheck is the earliest of the underlying Collect jobs, never the shared JOB_RECHECK. */
     if (CV && CV.needed != null && CV.collected != null && CV.needed > CV.collected) {
       var miss = CV.needed - CV.collected, fieldsLeft = COVERAGE_FIELDS.map(function (f) {
-        var x = CV.fields[f[0]] || {}; return { key: f[0], name: f[1], left: Math.max(0, (x.needed || 0) - (x.collected || 0)) };
+        var x = CV.fields[f[0]] || {}; return { key: f[0], name: f[1], of: x.needed || 0, done: x.collected || 0, left: Math.max(0, (x.needed || 0) - (x.collected || 0)) };
       }), catL = CVs ? Math.max(0, CVs.catalog.needed - CVs.catalog.collected) : fieldsLeft.slice(0, 2).reduce(function (s, x) { return s + x.left; }, 0),
         outL = CVs ? Math.max(0, CVs.outlines.needed - CVs.outlines.collected) : fieldsLeft.slice(2).reduce(function (s, x) { return s + x.left; }, 0);
       var und = items.filter(function (it) { return /^(programs|stuck|catalogs|cor|hunts|topfix)$/.test(it.key) && it.recheck; })
         .map(function (it) { return it.recheck; }).sort();
-      add({ key: "catalogdata", pillar: "Collect", n: miss, park: false, to: "#commons/bar/catalogs", name: "Catalog data still to collect",
-        metric: fmt(miss) + " items: " + fmt(catL) + " from catalogs, " + fmt(outL) + " from course outlines; "
-          + fieldsLeft.map(function (f) { return f.name + " " + fmt(f.left); }).join(", "),
-        counted: "kb/status/commons_data.json catalog_coverage (kb/_catalog_coverage.py): four fields pooled, every item "
-          + "statewide; programs and program outcomes leave those set aside, college to confirm (ruling, 2026-12-09)",
-        first: "The four fields' lists on the Collect view, weakest college first.",
-        rule: "Mostly machine work. You rule only on pins and paid extracts.", holds: "A paid extract waits on your go.",
-        recheck: und[0] || JOB_RECHECK, x: 0,
-        cobiLine: fmt(miss) + " catalog data items still to collect" });
+      /* One job per field (Sam, 2026-12-31: "Also rank work already under 'COBI is working on' (like objectives and SLOs)
+         alongside the numbered jobs, so the biggest gaps can't hide there"). Pooled as one job of four fields, the
+         31,286 courses with no objectives had no row of their own. Programs keeps its own job, below. */
+      var FIELD_JOB = { objectives: ["Course objectives still to collect", "course outlines"], slos: ["Course SLOs still to collect", "course outlines"],
+        plos: ["Program outcomes still to collect", "catalogs"] };
+      fieldsLeft.forEach(function (f) {
+        var J = FIELD_JOB[f.key], byCourse = J && J[1] === "course outlines";
+        if (!J || !(f.left > 0)) return;
+        add({ key: f.key, pillar: "Collect", n: f.left, park: false, to: "#commons/bar/catalogs", name: J[0],
+          covers: byCourse ? { direct: f.left } : { noOutcomes: true, items: f.left },
+          metric: fmt(f.done) + " of " + fmt(f.of) + (byCourse ? " courses on programs active in COCI" : " programs") + " done, read from " + J[1],
+          counted: "kb/status/commons_data.json catalog_coverage (kb/_catalog_coverage.py), every item statewide"
+            + (byCourse ? "" : "; programs set aside, college to confirm, are left out (ruling, 2026-12-09)"),
+          first: "The field's list on the Collect view, weakest college first.",
+          rule: "Nothing; the read is COBI's.", holds: "A paid extract waits on your go.",
+          recheck: und[0] || JOB_RECHECK, x: 0, cobiLine: fmt(f.left) + (byCourse ? " courses" : " programs") + " still to collect" });
+      });
     }
-    if (P.left > 0) add({ key: "programs", pillar: "Collect", n: P.left, to: "#program-requirements/list", name: "Offered programs not collected yet",
+    var PO = P.round ? P.round.items.map(function (k) { return P.round.key + "|" + k; }).filter(function (k) { return !jobRuled("programs", k); }) : [];
+    if (P.left > 0) add({ key: "programs", pillar: "Collect", n: P.left, covers: { programsLeft: true }, to: "#program-requirements/list", name: "Offered programs not collected yet",
       metric: fmt(P.left) + " of " + fmt(P.target) + " " + CL().of("offered", "programs") + "; " + notInCatalogWords(P),
       counted: "kb/status/program-requirements.json through commons_program_records.js; " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target) + " offered programs collected (complete, or with a gap noted); the " + fmt(P.notInCatalog || 0) + " flagged not in catalog (set aside, college to confirm)" + duplicateMinus(P) + " are left out (rulings, 2026-12-15 and 2026-12-09)",
       first: "The whole list; rank by the M-ID cards each unblocks (your Nov 20 work order).",
       rule: "Mostly machine work. You rule only on pins and paid extracts.", holds: "A paid extract waits on your go.",
-      x: P.round ? P.round.items.filter(function (k) { return !jobRuled("programs", P.round.key + "|" + k); }).length : undefined,
+      x: P.round ? PO.length : undefined, awaits: { question: JOB_QUESTION.programs, keys: PO },
       cobiLine: P.round ? fmt(P.left) + " of " + fmt(P.target) + " offered programs; you ruled the " + P.round.key + " round, " + waitsOn("programs", P.round.items.map(function (k) { return P.round.key + "|" + k; })) : "" });
-    if (C && C.top && C.top.n > 0) add({ key: "topfix", pillar: "Collect", n: C.top.n, to: "#collect/fix_" + C.top.key, name: "Catalog reader: colleges the top fix reaches",
+    if (C && C.top && C.top.n > 0) add({ key: "topfix", pillar: "Collect", n: C.top.n, covers: { lever: C.top.key }, to: "#collect/fix_" + C.top.key, name: "Catalog reader: colleges the top fix reaches",
       metric: plural(C.top.n, "college", "colleges"),
       counted: "College Data Collection's lever filter (commons_data.js over kb/status/commons_data.json)",
       first: "The fix: " + C.top.what + ".", rule: "Go or no-go on the next reader fix run" + (C.top.paid ? " and its spend." : "."),
       holds: C.top.paid ? "A paid run waits on your go." : "This fix is free: a reader change, with nothing to spend.",
-      x: jobRuled("topfix", C.top.key) ? 0 : 1,
+      x: jobRuled("topfix", C.top.key) ? 0 : C.top.n, awaits: { question: JOB_QUESTION.topfix, keys: jobRuled("topfix", C.top.key) ? [] : [C.top.key] },
       cobiLine: plural(C.top.n, "college", "colleges") + "; you ruled this fix, " + waitsOn("topfix", [C.top.key]) });
-    if (N.term.wanted.length) add({ key: "terms", pillar: "Collect", n: N.term.wanted.length, on: { id: "courses-data", ref: "terms" }, name: "Term reports: " + N.term.wanted.join(", "),
-      metric: plural(N.term.wanted.length, "term", "terms") + " wanted",
+    var TR = jobRuling("terms", "handed_over");   /* he handed the files over: reading them is COBI's */
+    if (N.term.wanted.length) add({ key: "terms", pillar: "Collect", n: N.term.wanted.length, x: TR ? 0 : N.term.wanted.length, on: { id: "courses-data", ref: "terms" }, owner: TR ? "COBI" : null, name: "Term reports: " + N.term.wanted.join(", "),
+      metric: TR ? "Term files handed over " + longDay(TR.date) + ", not read yet" : plural(N.term.wanted.length, "term", "terms") + " wanted",
       counted: "the terms the set-aside for courses a college no longer offers compares, newest first, less one for each term report handed over",
-      first: N.term.wanted[0] + ".", rule: "Nothing; the job is a hand-over of each term's course file.", holds: "None." });
+      awaits: { question: JOB_QUESTION.terms, keys: TR ? [] : N.term.wanted }, park: TR ? false : undefined,
+      first: N.term.wanted[0] + ".", rule: TR ? "Nothing; COBI reads the files." : "Nothing; the job is a hand-over of each term's course file.", holds: "None." });
     /* Curate, in Sam's Nov 20 order. */
-    if (LT && LT.untitled > 0) add({ key: "titles", pillar: "Curate", n: LT.untitled, to: "#commons/subjects/disagree",
-      metric: plural(LT.untitled, "code", "codes") + " (" + fmt(LT.notInCatalog) + " not in catalog, " + fmt(LT.notRead) + " not read yet" + (LT.blocked ? ", " + fmt(LT.blocked) + " blocked" : "") + ")",
+    /* A code COBI gave a title is answered (his standing ruling, 2026-12-03, 12:36 PM PT: "give any code without a printed
+       heading a generated title on the fly, chipped generated, so those codes never reach the to-check queue"). */
+    var untold = LT ? Math.max(0, LT.untitled - (LT.generated || 0)) : 0, UT = LT && LT.at && LT.at.length === untold ? LT.at.map(function (a) { return a.slice(0, 2); }) : null;
+    /* Why each has none: from the codes themselves, since the file's totals count the ones with a generated title too. */
+    function untoldBy(state, total) { return UT ? LT.at.filter(function (a) { return a[2] === state; }).length : LT.generated ? 0 : total; }
+    if (untold > 0) add({ key: "titles", pillar: "Curate", n: untold, x: untold, covers: UT ? { codes: UT } : null,
+      awaits: { question: "local_code_title", keys: (UT || []).map(function (a) { return a.join("|"); }) }, to: "#commons/subjects/disagree",
+      metric: plural(untold, "code", "codes") + " with no title" + (function (why) { return why.length ? " (" + why.join(", ") + ")" : ""; })([[untoldBy("not_in_catalog", LT.notInCatalog), "not in catalog"], [untoldBy("not_read", LT.notRead), "not read yet"],
+        [untoldBy("blocked", LT.blocked), "blocked"]].filter(function (w) { return w[0] > 0; }).map(function (w) { return fmt(w[0]) + " " + w[1]; })),
       counted: "kb/status/local_subject_titles.json; a decision saved since is not in this count; the round is at #commons/lists/subjects/job/codes",
       first: "The first row on the view.", rule: "Per code: the local title from the college's own source, or not in catalog; the common subject code; or Not a subject.",
       holds: "Never fill a title from the M-ID or a course title." });
     /* The live overlay (S770): until main's rebuild takes the ruled cards off kb/ccr_doubt.json, a row whose cards were
        all ruled live stays and reads "0 cards to rule on" with Sam's acts, as the doubt page reads "0 wait, 14 ruled".
        Until the live read answers (or when it fails), the file's count names the file's build day. */
-    if (M.doubtN > 0) add({ key: "doubt", pillar: "Curate", n: M.doubtN, to: "#coci-lookup/list/doubt",
-      metric: plural(M.doubtN, "card", "cards") + " to rule on" + doubtAsOf(M),
+    var DL = M.doubtFile && M.doubtFile.length === M.doubtN ? M.doubtFile : null, DO = DL ? DL.filter(function (id) { return !settled(id); }) : M.doubtFile || [];
+    var doubtN = DL ? DO.length : M.doubtN;
+    if (doubtN > 0) add({ key: "doubt", pillar: "Curate", n: doubtN, covers: { mids: DO }, awaits: { question: "common_subject", keys: DO }, to: "#coci-lookup/list/doubt",
+      metric: plural(doubtN, "card", "cards") + " to rule on" + doubtAsOf(M),
       counted: "kb/ccr_doubt.json; a ruling saved since is not in this count",
-      first: M.doubtFile && M.doubtFile[0] ? "Card " + M.doubtFile[0] + "." : "The first card on the view.",
+      first: DO[0] ? "Card " + DO[0] + "." : "The first card on the view.",
       rule: "Per card: keep, move to another common subject, or not sure, with a reason.", holds: "A ruling never changes a college's local subject code.",
-      x: M.doubtN || 0, cobiLine: "every card ruled; the doubt list's next build takes them off" });
+      x: doubtN, cobiLine: "every card ruled; the doubt list's next build takes them off" });
     /* Disciplines to confirm, and the subject rulings that hold some of them (Sam, 2026-12-16). */
-    var TC = M.toConfirm;
+    var TC = confirmOpen(M.toConfirm, settled);
     if (TC && TC.n > 0) {
       var t0 = TC.by[0], batchDone = TC.batch1 === 0;   /* batch 1 confirmed in full: none of it is left to list first */
-      add({ key: "confirm", pillar: "Curate", n: TC.n, to: CONFIRM_TO,
+      add({ key: "confirm", pillar: "Curate", n: TC.n, x: TC.n, covers: TC.ids ? { mids: TC.ids } : null, awaits: { question: "common_subject", keys: TC.ids || [] }, to: CONFIRM_TO,
         metric: plural(TC.n, "card", "cards") + " to confirm" + (TC.subjects ? " under " + plural(TC.subjects, "common subject", "common subjects") : "")
           + (TC.batch1 == null ? "" : batchDone ? "; none left in batch 1 of the content remint" : "; " + fmt(TC.batch1) + " in batch 1 of the content remint, listed first")
           + (TC.lifts != null ? "; a confirm brings " + fmt(TC.lifts) + " to ready" : "")
@@ -1071,12 +1187,12 @@
     }
     if (TC && TC.rulings.length) {
       /* Ruled, statewide filing owed (COBIx's review of #4923): Sam ruled yes on both codes on 2026-12-16, so nothing
-         here awaits a person. The job is COBI's (x: 0 draws it under "COBI is working on"), with the soonest recheck. */
+         here awaits a person (x: 0). The job is COBI's, with the soonest recheck. */
       var RL = TC.rulings, heldBy = RL.every(function (r) { return typeof r.remint_held === "number"; }) && TC.held != null
         ? RL.reduce(function (s, r) { return s + r.remint_held; }, 0) : null;
-      add({ key: "subjrule", pillar: "Curate", n: RL.length, to: "#commons/subjects/statewide", x: 0, owner: "COBI", recheck: owedCheck(RL) || JOB_RECHECK,
+      add({ key: "subjrule", pillar: "Curate", n: RL.length, covers: { letters: RL.map(function (r) { return r.local_code; }) }, to: "#commons/subjects/statewide", x: 0, owner: "COBI", recheck: owedCheck(RL) || JOB_RECHECK,
         name: "Subject rulings made, statewide filing owed: " + RL.map(function (r) { return r.local_code + " to " + r.common_code; }).join(", "),
-        /* What the filings free, for the rank: the cards holding a course under each code. */
+        /* The cards holding a course under each code. */
         frees: RL.reduce(function (s, r) { return s + (r.cards || 0); }, 0),
         metric: plural(RL.length, "ruling", "rulings") + " made, statewide filing owed by COBI: " + RL.map(function (r) {
           return rulingWords(r) + " (ruled" + (r.ruled_on ? " " + r.ruled_on : "") + "; " + (typeof r.remint_held === "number" ? plural(r.remint_held, "held remint group", "held remint groups") + ", " : "")
@@ -1089,40 +1205,40 @@
         holds: "A filing never changes a college's local subject code. Until a filing is saved, its cards stay out of the confirm by common subject action and its remint groups stay held." });
     }
     var L = M.heldLive, open = L ? L.open : (M.held && M.held.n) || 0;
-    if (open > 0) add({ key: "exhibit", pillar: "Curate", n: open, to: HELD_AT,
+    if (open > 0) add({ key: "exhibit", pillar: "Curate", n: open, x: open, covers: { heldExhibits: true }, awaits: { question: "unified_title", keys: [] }, to: HELD_AT,
       metric: plural(open, "title", "titles") + " to name",
       counted: "kb/exhibits_review.json's held titles; one saved since is not in this count",
       first: L && L.first ? "“" + L.first + "”." : "The first title on the view.", rule: "The unified title for each held exhibit title.",
       holds: "A title in conflict with the reference waits in its own list." });
     var LC = M.codes;
-    if (LC && LC.n > 0) add({ key: "codes", pillar: "Curate", n: LC.n, to: "#commons/lists/subjects/job/codes", frees: LC.courses,
-      metric: plural(LC.n, "local code", "local codes") + " at " + plural(LC.pairs, "college listing", "college listings") + "; an answer gives " + plural(LC.courses, "credit course", "credit courses") + " a common subject"
+    if (LC && LC.n > 0) add({ key: "codes", pillar: "Curate", n: LC.n, x: LC.n, covers: { codes: LC.at || [] }, awaits: { question: "local_code_subject", keys: (LC.at || []).map(function (a) { return a.join("|"); }) }, to: "#commons/lists/subjects/job/codes", frees: LC.courses,
+      metric: plural(LC.n, "local code", "local codes") + " at " + plural(LC.pairs, "college listing", "college listings")
         + (LC.sure ? "; COBI is 90 or more sure of " + fmt(LC.sure) + ", listed first" : ""),
       sub: "One answer is for one local code and the name the catalog prints for it, at every college that prints it that way.",
-      counted: "kb/status/local_subject_titles.json: the credit codes with no common subject, or one below 90 that no person gave; a code marked as no subject is left out",
+      counted: "kb/status/local_subject_titles.json: the credit codes with no common subject, or one below 90 that no person gave; a code marked as no subject is left out; they hold " + plural(LC.courses, "credit course", "credit courses") + ", on a program active in COCI or not",
       first: LC.first, rule: "The common subject for each local subject code.",
       holds: "A college that saved its own answer keeps it. TOP never decides a common subject." });
     var LN = LC && LC.names;
-    if (LN && LN.n > 0) add({ key: "codenames", pillar: "Curate", n: LN.n, to: "#commons/lists/subjects/job/codenames", frees: LN.courses,
-      metric: plural(LN.n, "local code", "local codes") + " at " + plural(LN.pairs, "college listing", "college listings") + "; an answer puts " + plural(LN.courses, "credit course", "credit courses") + " under the right common subject"
+    if (LN && LN.n > 0) add({ key: "codenames", pillar: "Curate", n: LN.n, x: LN.n, covers: { codes: LN.at || [] }, awaits: { question: "local_code_subject", keys: (LN.at || []).map(function (a) { return a.join("|"); }) }, to: "#commons/lists/subjects/job/codenames", frees: LN.courses,
+      metric: plural(LN.n, "local code", "local codes") + " at " + plural(LN.pairs, "college listing", "college listings")
         + (LN.sure ? "; COBI is 90 or more sure of " + fmt(LN.sure) + ", listed first" : ""),
       sub: "One statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.",
-      counted: "kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject",
+      counted: "kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject; they hold " + plural(LN.courses, "credit course", "credit courses") + ", on a program active in COCI or not",
       first: LN.first, rule: "The common subject for each of these codes: where its name points, or where it sits now.",
       holds: "A college that saved its own answer keeps it. TOP never decides a common subject." });
     var NS = nosubjFigures(M);
-    if (NS.n > 0) add({ key: "nosubj", pillar: "Curate", n: NS.n, to: "#commons/lists/exhibits/job/nosubj",
+    if (NS.n > 0) add({ key: "nosubj", pillar: "Curate", n: NS.n, covers: { credentials: M.nosubj && M.nosubj.titles || [] }, awaits: { question: JOB_QUESTION.nosubj, keys: NS.unruled }, to: "#commons/lists/exhibits/job/nosubj",
       metric: nosubjMetric(NS),
       counted: "kb/status/commons.json's no-subject count (kb/exhibit_subject_out/worklist.json)" + (M.nosubj ? ", with your rulings in kb/reference/nosubj_subject_rulings.json; a ruling saved since is not in this count" : ""),
       first: NS.x == null ? "The whole filter." : NS.x > 0 ? (NS.unruled.length ? NS.unruled.slice(0, 3).map(function (t) { return "“" + t + "”"; }).join("; ") + "." : "The whole filter.")
         : "No new card: every credential left has your ruling; the work is a load or a worklist rebuild.",
       rule: "The subject code per credential, after the nightly fill takes what courses and issuer families settle.",
       holds: "Comes after subject codes and local titles in your Nov 20 curation order.",
-      x: NS.x, cobiLine: plural(NS.n, "credential", "credentials") + ", all ruled; the work is a load" + (NS.f ? ", " + waitsOnOf(NS.filings) : "") });
+      x: NS.x == null ? NS.n : NS.x, cobiLine: plural(NS.n, "credential", "credentials") + ", all ruled; the work is a load" + (NS.f ? ", " + waitsOnOf(NS.filings) : "") });
     var skillsLeft = B.industry != null && B.skillsCreds != null ? B.industry - B.skillsCreds : null;
     /* Issuer skills are collection work, and the Credentials bot's (Sam, 2026-12-16: the pillar is Collect, the owner
        the Credentials bot). */
-    if (skillsLeft > 0) add({ key: "skills", pillar: "Collect", n: skillsLeft, to: "#commons/card/credentials", name: "Industry credentials with no issuer-published skills",
+    if (skillsLeft > 0) add({ key: "skills", pillar: "Collect", n: skillsLeft, covers: { noSkills: true }, to: "#commons/card/credentials", name: "Industry credentials with no issuer-published skills",
       metric: plural(skillsLeft, "credential", "credentials"),
       counted: "kb/reference/industry_credential_skills.json and library/adopt/credential_skills.json, via kb/status/commons.json (" + fmt(B.skillsCreds) + " of " + fmt(B.industry) + " with skills)",
       first: "The whole set.", rule: "Little to rule on; this is collection work for issuer skills.", holds: "A skill is read from its issuer's own page. Faculty verify how it aligns with course outcomes." });
@@ -1132,7 +1248,7 @@
     var FO = M.folds;
     /* A ruled M-ID leaves the count (foldretireSplit); the job stays at 0 with Sam's acts until the fold file is rebuilt. */
     var FR = FO && FO.emptied.length ? foldretireSplit(FO, M.foldretire || null) : null;
-    if (FR) add({ key: "foldretire", pillar: "Curate", n: FR.open.length, to: "#coci-lookup/courses",
+    if (FR) add({ key: "foldretire", pillar: "Curate", n: FR.open.length, x: FR.open.length, covers: { mids: FR.open.map(function (x) { return x.mid; }), zeroIsKnown: true }, awaits: { question: "retire", keys: FR.open.map(function (x) { return x.mid; }) }, to: "#coci-lookup/courses",
       name: "M-IDs the C-ID pattern folds emptied",
       metric: plural(FR.open.length, "M-ID", "M-IDs") + " with no member left, to retire"
         + (FR.ruled.length ? "; acted on " + fmt(FR.ruled.length) + " more: " + capNames(FR.ruled.map(function (x) { return x.mid + " " + actDay(x.r.date || x.r.at); })) : ""),
@@ -1143,7 +1259,7 @@
       holds: "Nothing is deleted. A retirement goes through the re-mint playbook." });
     /* A ruled course leaves the count (foldlookSplit); the job stays at 0 with Sam's acts until the fold file is rebuilt. */
     var FL = FO && FO.flagged.length ? foldlookSplit(FO, M.foldlook || null) : null;
-    if (FL) add({ key: "foldlook", pillar: "Curate", n: FL.open.length, to: "#coci-lookup/courses",
+    if (FL) add({ key: "foldlook", pillar: "Curate", n: FL.open.length, x: FL.open.length, covers: { courses: FL.open.map(function (x) { return [x.college, x.course]; }) }, awaits: { question: "fold_or_keep", keys: FL.open.map(function (x) { return x.college + "|" + x.course; }) }, to: "#coci-lookup/courses",
       name: "C-ID pattern folds a person flagged",
       metric: plural(FL.open.length, "course", "courses") + " to fold or keep"
         + (FL.ruled.length ? "; acted on " + fmt(FL.ruled.length) + " more: " + capNames(FL.ruled.map(function (x) { return x.row.college + " " + x.row.course + " " + actDay(x.r.date || x.r.at); })) : ""),
@@ -1153,9 +1269,9 @@
       rule: "Per course: fold it into the C-ID group, or keep it in its M-ID.",
       holds: "A With Support course stays separate from the base C-ID group." });
     /* The common courses held on Dec 22 that may sit under the wrong common subject (COBIx's placement, #3055). A ruled
-       course leaves the count; with none left the job goes under COBI is working on, since only the re-mint remains. */
+       course leaves the count; with none left the job is COBI's, since only the re-mint remains. */
     var MF = M.misfile && M.misfile.rows.length ? misfileSplit(M.misfile, M.misfileRulings || null) : null;
-    if (MF) add({ key: "misfile", pillar: "Curate", n: MF.open.length || MF.ruled.length, to: "#coci-lookup/courses",
+    if (MF) add({ key: "misfile", pillar: "Curate", n: MF.open.length || MF.ruled.length, covers: { mids: MF.open.length ? MF.open.map(function (x) { return x.mid; }) : MF.ruled.map(function (x) { return x.row.mid; }) }, to: "#coci-lookup/courses",
       name: "Common courses that may be under the wrong common subject",
       metric: MF.open.length ? plural(MF.open.length, "course", "courses") + " to rule on: " + misfileGroups(MF.open)
           + (MF.ruled.length ? "; acted on " + fmt(MF.ruled.length) + " more: " + capNames(MF.ruled.map(function (x) { return x.row.mid + " " + actDay(x.r.date || x.r.at); })) : "")
@@ -1164,12 +1280,13 @@
       first: MF.open.length ? MF.open.slice(0, 3).map(misfileLine).join("; ") + "." : "No course left to rule on; the next re-mint takes the ruled ones off.",
       rule: "Per course: move it to the subject named, split it, keep it where it is, or keep it and also list it under a second subject.",
       holds: "A ruling is saved for the next re-mint, which runs under the re-mint playbook. Nothing moves before it.",
-      round: MISFILE_ROUND, x: MF.open.length,
+      round: MISFILE_ROUND, x: MF.open.length, awaits: { question: "common_subject", keys: MF.open.map(function (x) { return x.mid; }) },
       cobiLine: "every course ruled; the next re-mint moves them" });
     /* A fold whose course is no longer under its M-ID is not applied, and it is said here, never skipped in silence
        (COBIx's review of #4101): kb/_mid_readiness.py writes the count and up to 3 examples from load_members. */
     var FN = M.foldsNotApplied;
-    if (FN && FN.n > 0) add({ key: "foldstale", pillar: "Curate", n: FN.n, to: "#coci-lookup/courses",
+    if (FN && FN.n > 0) add({ key: "foldstale", pillar: "Curate", n: FN.n,
+      covers: (FN.examples || []).length === FN.n ? { courses: FN.examples.map(function (x) { return [x.college, x.course]; }) } : null, to: "#coci-lookup/courses",
       name: "C-ID pattern folds not applied", owner: "COBI",
       metric: plural(FN.n, "fold", "folds") + " whose course left its M-ID",
       counted: "kb/status/mid_readiness.json folds_not_applied (kb/_mid_outcomes_compare.py load_members over kb/reference/cid_pattern_folds.json)",
@@ -1178,7 +1295,7 @@
       holds: "The course counts in whatever M-ID holds it now until the fold list is rebuilt." });
     (((opts || {}).decisions || {}).open || []).forEach(function (x, i) {
       var t = String(x.title || x.call && x.call.title || "A decision").split(":")[0].replace(/\?$/, "");
-      add({ key: "decision-" + i, pillar: "Curate", n: 1, name: "Decision waiting: " + t, metric: "one decision", to: x.href || "#commons/details/decisions",
+      add({ key: "decision-" + i, pillar: "Curate", n: 1, x: 1, awaits: { question: "decision", keys: [x.call && x.call.todo_id || t] }, name: "Decision waiting: " + t, metric: "one decision", to: x.href || "#commons/details/decisions",
         todo: x.call && x.call.todo_id || null, counted: "an open call in the decision record", first: t + ".", rule: "The decision itself.", holds: "None." });
     });
     /* Connect. */
@@ -1186,39 +1303,41 @@
     /* A college Sam ruled on (a job ruling keyed by its name: he asked for access, or said it is handled another way)
        leaves x; a college with no entry brings the job back to his list (S778, #4309 1.e). */
     var SIopen = SI && SI.length ? SI.filter(function (r) { return !jobRuled("signin", r.college); }) : [];
-    if (SI && SI.length) add({ key: "signin", pillar: "Connect", n: SI.length, to: "#collect/integrations", name: "A curriculum system behind sign-ins",
+    var SIasked = (SI || []).filter(function (r) { return askedOf("signin", r.college); });
+    if (SI && SI.length) add({ key: "signin", pillar: "Connect", n: SI.length, covers: { colleges: names(SI) }, awaits: { question: JOB_QUESTION.signin, keys: names(SIopen) }, openNames: names(SIopen),
+      parked: SIasked.length ? [{ k: "access", status: "outside", reason: STUCK_PARK.export.reason, n: SIasked.length, names: names(SIasked), asks: SIasked.map(function (r) { return requestsOf(r.college); }), to: "#collect/integrations" }] : null, to: "#collect/integrations", name: "A curriculum system behind sign-ins",
       metric: plural(SI.length, "college", "colleges") + " (" + signinWords(SI) + ")",
       counted: "kb/status/commons_data.json cor_needed, the rows of its Behind a sign-in group the course outline census recorded as a sign-in (kb/_cor_still_needed.py)",
       first: signinWords((SIopen.length ? SIopen : SI).slice(0, 1)) + ".", rule: "Ask the college for access or an export, or leave it.",
       holds: "A college leaves the list when the census reads its system, or when its outlines arrive another way.",
       x: SIopen.length,
       cobiLine: plural(SI.length, "college", "colleges") + " (" + signinWords(SI) + "); you ruled each, " + waitsOn("signin", SI.map(function (r) { return r.college; })) });
-    /* Next big move (COBIx's audit, Dec 15; S812): a milestone already met and not yet acted on is pinned first. The
-       mapped remint's trigger is met, and the ready M-IDs off the list pinned for the Dec 9 remint are the second pass. */
+    /* The second mapped remint: its trigger is met, and these ready M-IDs are off the list pinned for the Dec 9 remint. It was
+       pinned first as the Next big move (Dec 15); since Dec 31, 2026 it ranks by its courses like every job. */
     var MR = M.mapped, MP = MR && MR.pinned;
-    if (MR && MR.ready >= MR.trigger && MP && MP.notPinned > 0) add({ key: "remint", pin: true, pillar: "Curate", n: MP.notPinned, to: "#coci-lookup/courses",
+    if (MR && MR.ready >= MR.trigger && MP && MP.notPinned > 0) add({ key: "remint", pillar: "Curate", n: MP.notPinned, x: jobRuled("remint", MP.on || "") ? 0 : MP.notPinned, covers: { mids: MP.ids },
+      awaits: { question: JOB_QUESTION.remint, keys: jobRuled("remint", MP.on || "") ? [] : [MP.on || ""] }, to: "#coci-lookup/courses",
       since: MP.on || null,   /* its current state began when the list was last pinned */
-      name: "Next big move: the second mapped remint", owner: "CPL curator (pulls the trigger; COBI runs the re-mint playbook)",
+      name: "Second mapped remint", owner: "CPL curator (pulls the trigger; COBI runs the re-mint playbook)",
       metric: fmt(MR.ready) + " M-IDs ready against the trigger of " + fmt(MR.trigger) + "; " + plural(MP.notPinned, "ready M-ID is", "ready M-IDs are")
         + " not on the list pinned " + (MP.on ? longDay(MP.on) : "for the first remint") + ", and " + fmt(MP.notReady) + " of the " + fmt(MP.count) + " pinned no longer pass; the remint runs only when the CPL curator says go",
       counted: "kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json",
       first: MP.ids.length ? MP.ids.slice(0, 3).join(", ") + "." : "The ready M-IDs off the pinned list.",
       rule: "Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.",
       holds: "A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted." });
-    var W = rankWeights(M);
+    /* Its size and who it waits on (Sam, 2026-12-31). opts.sizeOf turns what a job holds (covers) into courses of active
+       programs at a college; the builder brings it (scripts/priority_job_sizes.js), since the files behind it are too big for a page. */
+    var sizeOf = typeof (opts || {}).sizeOf === "function" ? opts.sizeOf : function () { return null; };
     items.forEach(function (it, i) {
       it.i = i; it.name = it.name || jobName(it.to, it.key); it.owner = jobOwner(it); it.recheck = it.recheck || JOB_RECHECK; it.cobi = !awaitingSam(it);
-      it.rank = rankOf(it, W);
+      it.size = sizeOf(it.covers || null) || null;
+      it.parts = partsOf(it, sizeOf); it.waits = waitsOnWho(it);
     });
-    /* The order (Sam, 2026-12-16): the order of operations (orderJobs), and inside each of its groups the rank,
-       recomputed on every build: a pinned milestone first, then what a job frees times how ready it is to act on; a tie
-       keeps the order the list is built in (the wave, then each pillar). */
-    function band(it) { return it.wave ? 0 : 1 + PILLARS.indexOf(it.pillar); }
-    var out = orderJobs(items.sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.rank.score - a.rank.score || band(a) - band(b) || a.i - b.i; }), M);
+    var out = orderJobs(items, M);
     out.forEach(function (it) { it.order.stage_name = stageName(M, it.order.stage); });
     return out;
   }
-  /* ── The order of operations (Sam, 2026-12-16) ──
+  /* ── The gates and stages (Sam, 2026-12-16), a label on each row since 2026-12-31, never its place ──
      kb/reference/commons_card_goals.json gives each card its stage, the cards it depends on and unblocks, its gate (a
      metric, a threshold and the jobs that move it) and its hopper mark. Nothing about the order is typed here: the
      gate's figure is computed (GATE_METRICS), and a gate with no figure is never met. */
@@ -1289,21 +1408,13 @@
     var onGate = !hopper && !!at && !!G && !G.met;
     return { card: k, stage: c.stage == null ? null : c.stage, gate_job: !!at, gate_met: G ? G.met : null, hopper: hopper, tier: hopper ? "hopper" : onGate ? "gate" : "mission" };
   }
-  /* The order (Sam, 2026-12-16: "the first unmet gate that blocks the most downstream work goes to #1, with Sam's
-     decisions on that path first. Hopper items go last"; and "sort prerequisites first, then by blast radius"). Over the
-     list as the rank sorted it: the jobs that move an unmet gate first, the gate furthest upstream first (it holds the
-     most stages below it), a curator's decisions ahead of COBI's work on the same gate; then each card's remaining
-     work, upstream stage first; then the hopper. Inside each group the rank's order stands. With no goals file every
-     job is remaining work with no stage, and the order is the rank alone. */
-  var ORDER_TIER = { gate: 0, mission: 1, hopper: 2 };
-  function orderJobs(ranked, M) {
-    var pos = {};
-    ranked.forEach(function (it, i) { pos[it.key] = i; it.order = jobOrder(M || {}, it); });
-    function st(it) { return it.order.stage == null ? 99 : it.order.stage; }
-    return ranked.slice().sort(function (a, b) {
-      return ORDER_TIER[a.order.tier] - ORDER_TIER[b.order.tier] || st(a) - st(b)
-        || (a.order.tier === "gate" ? (a.cobi ? 1 : 0) - (b.cobi ? 1 : 0) : 0) || pos[a.key] - pos[b.key];
-    });
+  /* The order (Sam, 2026-12-31: "Re-rank the AI Assist panel by how much college data each job adds or connects, in one
+     comparable unit, instead of gate, then stage, then size"): the courses a job reaches, most first; a job whose size is
+     not known comes after every job that has one; a tie keeps the order the list is built in. */
+  function orderJobs(items, M) {
+    function courses(it) { return it.size && typeof it.size.courses === "number" ? it.size.courses : -1; }
+    items.forEach(function (it) { it.order = jobOrder(M || {}, it); });
+    return items.slice().sort(function (a, b) { return courses(b) - courses(a) || (a.i || 0) - (b.i || 0); });
   }
   /* The gates, one per card that has one, and the stages, for the data file and the row's words. */
   function orderState(M) {
@@ -1316,44 +1427,24 @@
     var x = S.filter(function (s) { return s.n === n; })[0];
     return x ? x.name : "";
   }
-  /* The rank (COBIx's audit of Dec 15, 2026; S812): what a job frees, in course equivalents, times its readiness. The
-     unit is what the job's count counts; its size in courses is computed from the files the page already read, and a
-     unit with no measured size counts 1. Readiness: a ruling a curator can make now 1 (the job is on the ruling list),
-     COBI is on it 0.5, a college or another outside hand 0.2. */
-  var RANK_UNIT = { held: "course", hunt: "course", hunts: "course", foldlook: "course", catalogs: "college", cor: "college", stuck: "college",
-    topfix: "college", signin: "college", programs: "program", catalogdata: "item", titles: "code", doubt: "M-ID", remint: "M-ID", misfile: "M-ID",
-    confirm: "M-ID", subjrule: "M-ID", codes: "course", codenames: "course" };
-  var RANK_OUTSIDE = { terms: true, signin: true };
-  function rankWeights(M) {
-    var act = (M.courses || {}).active, cols = M.allColleges || (M.colleges || {}).total, progs = (M.programs || {}).active,
-      LT = M.localTitles, cards = (M.cards || {}).total;
-    return { course: 1, college: act > 0 && cols > 0 ? act / cols : 1, program: act > 0 && progs > 0 ? act / progs : 1,
-      item: 0.25,   /* the four catalog-data fields of one course */
-      code: LT && LT.courses > 0 && LT.codes > 0 ? LT.courses / LT.codes : 1, "M-ID": act > 0 && cards > 0 ? act / cards : 1 };
-  }
-  function rankOf(it, W) {
-    var unit = RANK_UNIT[it.key] || null, n = (it.key === "hunts" || it.key === "subjrule" || it.key === "codes" || it.key === "codenames") && it.frees > 0 ? it.frees : it.n || 0, w = unit && W[unit] || 1;
-    var ready = it.cobi ? 0.5 : it.external || RANK_OUTSIDE[it.key] ? 0.2 : 1;
-    return { unit: unit, n: n, weight: Math.round(w * 100) / 100, courses: Math.round(n * w), ready: ready, score: Math.round(n * w * ready), pin: !!it.pin };
-  }
   /* The note a person pastes into COBI's chat for one job: the job, its metric, the view, how it was counted, where to
      start, what Sam can rule on, and what holds. */
   function jobWhere(it) { return it.on ? SITE + "#commons/jobs/" + it.key : it.to && it.to.charAt(0) === "#" ? SITE + it.to : it.to || ""; }
-  /* A job under "COBI is working on" has no number and asks Sam nothing: its Prompt Bot is a sweep note for the area bot,
-     never a lightning round (Clarity's review, relayed by COBIx, 2026-12-07). */
-  function sweepNote(it) {
+  /* A job with nothing awaiting a person asks him nothing: its prompt is a sweep note for the area bot, never a lightning
+     round (Clarity's review, relayed by COBIx, 2026-12-07). It says who the work waits on, share by share. */
+  function sweepNote(it, n, of) {
     var bot = botFor(it.key), acts = rowActs(it);
-    return [(bot ? "COBI " + bot.area + " bot" : "COBI") + ", sweep: " + it.name + " on CPL Commons (" + it.pillar + "), under COBI is working on.",
-      "Nothing on this job awaits a ruling; the work left is yours.",
+    return [(bot ? "COBI " + bot.area + " bot" : "COBI") + ", sweep: " + it.name + " on CPL Commons (" + it.pillar + ")" + (n ? ", job " + n + " of " + of : "") + ".",
+      "Nothing on this job awaits a ruling. " + (it.waits === "college" ? "It waits on the college." : "The work left is yours."),
       "Metric: " + it.metric + "."].concat(acts.length ? ["Acted on this " + longDay(acts[0].date) + ": " + acts[0].what + "."] : [], [
       "View: " + jobWhere(it),
       "Owner: " + it.owner + ". Recheck " + longDay(it.recheck) + ".",
       "Next need: " + nextNeed(it) + ".",
       "Holds: " + it.holds,
-      "Work the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back."]).join("\n");
+      (it.waits === "college" ? "Read each reply when it lands, work the rest" : "Work the rest") + " and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back."]).join("\n");
   }
   function jobNote(it, n, of) {
-    if (it.cobi) return sweepNote(it);
+    if (it.cobi) return sweepNote(it, n, of);
     var where = jobWhere(it);
     /* Once Sam acted on a job (Sam, 2026-12-02, 3:22 PM PT), its prompt opens with what he did, drops the finished parts
        (the metric already counts only what is open) and asks only for the next need, read from the same pillar states
@@ -1561,7 +1652,9 @@
      to apply"); a job with every item ruled leaves the list. The marker names the date and links the source; it never
      counts a person's confirm as progress, and nothing here reads reviewer_email. A failed live read leaves every
      entry waiting, as the file says. Read-only, Range-paged (Rule 10 b), through the anon key the page holds. */
-  var RULED = { file: "kb/reference/rulings_waiting.json", url: CURATION_URL, page: 1000, chunk: 40, list: null, at: null, error: "" };
+  var RULED = { file: "kb/reference/rulings_waiting.json", url: CURATION_URL, page: 1000, chunk: 40, list: null, asked: null, at: null, error: "" };
+  /* The questions filed since an answer (rulings_waiting.json "questions"). */
+  function rulingsAsked(d) { return ((d && d.questions) || []).filter(function (q) { return q && q.item_key && q.question; }).map(copyOf); }
   function rulingsFile(d) {
     return ((d && d.rulings) || []).filter(function (e) { return e && e.job && e.item_key && e.field; })
       .map(function (e) { var x = copyOf(e); x.state = "waiting"; x.live_at = null; return x; });
@@ -1638,10 +1731,10 @@
   }
   /* Sam's actions read as one phrase everywhere (Sam, 2026-12-02, 3:20 PM PT): "Sam acted on this Dec 2, 2026". A
      ruling, a save, an approval or a Replace each counts as acting. One date style on the Priority List (Sam's request
-     of 2026-12-07, #4309 section 3): the long form the COBI is working on rows use, never M-D-YY; data-acted keeps the
+     of 2026-12-07, #4309 section 3): the long form, never M-D-YY; data-acted keeps the
      ISO date for tests and scripts. */
   function actDay(s) { return longDay(s); }
-  /* "Dec 9, 2026": the date form the COBI is working on rows use (Clarity's review, 2026-12-07). */
+  /* "Dec 9, 2026": the date form every row uses (Clarity's review, 2026-12-07). */
   function longDay(s) {   /* MONTHS is the page's one month list, below */
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
     return m && MONTHS[+m[2] - 1] ? MONTHS[+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : String(s || "");
@@ -1671,11 +1764,12 @@
   /* The job's colleges by their ruling: hunt (COBI keeps hunting), ask (Sam asks) and wait (no ruling yet, by name, in
      the group's order). A ruling on a college outside the group (Butte, since #4141) counts nowhere here. */
   function corTally(colleges) {
-    var by = corLatest(), out = { hunt: 0, ask: 0, wait: [], exp: [] };
+    var by = corLatest(), out = { hunt: 0, ask: 0, wait: [], exp: [], hunts: [] };
     (colleges || []).forEach(function (c) {
       var r = by[c.slug] || by["name:" + normName(c.college)];
-      if (exportAsk(c.college)) out.exp.push(c.college || c.slug);
-      else if (r && r.e.ruling === "keep_hunting") out.hunt++;
+      if (collegeAsked(c.college)) out.exp.push(c.college || c.slug);
+      else if (askedAgain("cor", c.college)) out.wait.push(c.college || c.slug);
+      else if ((r && r.e.ruling === "keep_hunting") || jobRuled("cor", c.college)) { out.hunt++; out.hunts.push(c.college || c.slug); }
       else if (r && r.e.ruling === "sam_asks") out.ask++;
       else out.wait.push(c.college || c.slug);
     });
@@ -1739,7 +1833,7 @@
   function rulingsLoad(onChange) {
     if (RULED.promise) return RULED.promise;
     RULED.promise = readJson(RULED.file).then(function (d) {
-      RULED.list = rulingsFile(d);
+      RULED.list = rulingsFile(d); RULED.asked = rulingsAsked(d);
       RULED.live = rulingsLive(RULED.list).then(function (list) { RULED.list = list; RULED.at = new Date().toISOString(); if (onChange) onChange(); return list; },
         function (e) { RULED.error = String(e && e.message || e); return RULED.list; });
       return RULED.list;
@@ -1892,7 +1986,7 @@
      a job can never disagree; a ruled item has already left its job (PR C1), and a fully ruled job is not open. */
   var JOB_CARD = { held: "subjects", codes: "subjects", codenames: "subjects", titles: "subjects", subjrule: "subjects", doubt: "courses", confirm: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "colleges", catalogs: "colleges", programs: "programs", terms: "courses-data", hunt: "courses-data",
-    stuck: "colleges", catalogdata: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect",
+    objectives: "courses-data", slos: "courses-data", plos: "programs", pathways: "programs", stuck: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect",
     foldretire: "courses", foldlook: "courses", misfile: "courses", foldstale: "courses", remint: "courses" };
   function jobCard(it) { return it.card || JOB_CARD[it.key] || null; }
   /* ── One rule for every pillar mark (Sam, 2026-12-01, 3:34 to 3:42 PM PT: one item can need action in all three
@@ -1903,19 +1997,19 @@
      item marks, the card marks, the "Sam acted on this" line and the bot prompt all read jobStates(), so none can
      disagree with another. */
   var JOB_STATES = {};
-  /* A job under "COBI is working on" (it.cobi: nothing on it awaits Sam) reads "COBI is working on it" in the pillar it
-     leads with, never "needs action" or "done"; the later pillars still wait on it (Clarity's review, relayed by COBIx,
-     2026-12-07). A card holding such a job and no other reads the same, so the Colleges card never jumps to done while
-     colleges still need a hunt or a hand-over. */
-  var COBI_STATE = "COBI is working on it";
-  var STATE_RANK = { needs: 2, cobi: 1.5, waits: 1, done: 0 };
+  /* A job with nothing awaiting a person (it.cobi) reads "COBI is working on it" in the pillar it leads with, or "waiting on
+     the college" where that is who holds it (it.waits), never "needs action" or "done"; the later pillars still wait on it
+     (Clarity's review, relayed by COBIx, 2026-12-07; Sam, 2026-12-31). A card holding such a job and no other reads the
+     same, so the Colleges card never jumps to done while colleges still need a hunt or a hand-over. */
+  var COBI_STATE = "COBI is working on it", COLLEGE_STATE = "waiting on the college";
+  var STATE_RANK = { needs: 2, cobi: 1.5, college: 1.25, waits: 1, done: 0 };
   function jobStates(it) {
     if (JOB_STATES[it.key]) return JOB_STATES[it.key];
-    var lead = PILLARS.indexOf(it.pillar), out = {}, own = it.cobi ? COBI_STATE : "needs action";
+    var lead = PILLARS.indexOf(it.pillar), out = {}, own = !it.cobi ? "needs action" : it.waits === "college" ? COLLEGE_STATE : COBI_STATE;
     PILLARS.forEach(function (pl, i) { out[pl] = lead < 0 ? (pl === it.pillar ? own : "done") : i < lead ? "done" : i === lead ? own : "waits on " + it.pillar; });
     return out;
   }
-  function stateKind(st) { return st === "needs action" ? "needs" : st === "done" ? "done" : st === COBI_STATE ? "cobi" : "waits"; }
+  function stateKind(st) { return st === "needs action" ? "needs" : st === "done" ? "done" : st === COBI_STATE ? "cobi" : st === COLLEGE_STATE ? "college" : "waits"; }
   /* A card's state per pillar over its open jobs: needs action if any job needs it, else waits if any waits, else done. */
   function cardStates(items) {
     var by = {};
@@ -2671,8 +2765,11 @@
       M.readiness = subjReadiness(r[7], r[3]);
       M.platforms = {}; M.allColleges = ((r[1] && r[1].colleges) || []).length || null;
       ((r[1] && r[1].colleges) || []).forEach(function (c) { if (c && c.platform) M.platforms[c.platform] = (M.platforms[c.platform] || 0) + 1; });
-      M.hunts = huntsOf(r[12]);
-      M.huntsFile = r[12] && Array.isArray(r[12].rows) ? r[12] : null;
+      /* A hunt row that names a job of its own ("job") stands on the Priority List by itself, so the sources COBI cannot read leave it
+         out: here, in their view (commons_hunts.js) and in their job (commons_jobs.js). */
+      M.huntsFile = r[12] && Array.isArray(r[12].rows) ? Object.assign({}, r[12], { rows: r[12].rows.filter(function (x) { return !x.job; }) }) : null;
+      M.hunts = huntsOf(M.huntsFile);
+      M.rowJobs = {}; (M.huntsFile ? r[12].rows : []).forEach(function (x) { if (x.job) M.rowJobs[x.job] = x; });
       M.integ = r[9] && Array.isArray(r[9].integrations) ? r[9] : null;
       M.goals = r[13] && r[13].cards ? r[13] : null;
       M.cdcWritten = r[1] && r[1].written_at || null;   /* the Collect bar's "as of" */
@@ -2835,7 +2932,7 @@
   window.CPL_COMMONS_FRONT = {
     load: load, over: over, model: model, phaseOne: phaseOne, KEYS: KEYS, botFor: botFor, JOB_NAMES: JOB_NAMES, confirmOf: confirmOf,
     jobItems: jobItems, orderJobs: orderJobs, jobOrder: jobOrder, gateOf: gateOf, orderState: orderState, orderFaults: orderFaults,
-    GATE_METRICS: GATE_METRICS, rowActs: rowActs, jobRecheck: jobRecheck, rankOf: rankOf, RANK_UNIT: RANK_UNIT, foldsOf: foldsOf, jobNote: jobNote,
+    GATE_METRICS: GATE_METRICS, rowActs: rowActs, jobRecheck: jobRecheck, WAITS: WAITS, waitsOnWho: waitsOnWho, jobRuling: jobRuling, JOB_QUESTION: JOB_QUESTION, confirmOpen: confirmOpen, foldsOf: foldsOf, jobNote: jobNote,
     needsModel: needsModel, openCourse: openCourse, closeCourse: closeCourse, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS,
     NOT_MEASURED: NOT_MEASURED, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingsAt: rulingsAt, rulingsApply: rulingsApply, heldRuled: heldRuled, ruledTail: ruledTail,
     actDay: actDay, jobActs: jobActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED,

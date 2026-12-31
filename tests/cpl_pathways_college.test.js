@@ -115,7 +115,7 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   check("⭐ (d) a college sees the credentials to adopt first, then its programs, then My College", boxes().join("|") === "Credentials to adopt first|Programs with CPL to adopt|My College: " + SANTA, boxes());
   check("⭐ (d) with its CPL plan, its extract and My College in sight at the top", tools().join("|") === "Create My College CPL Plan|Download CPL Extract|My College", tools());
   const creds = p.part("Credentials to adopt first"), said = [...creds.querySelectorAll(".cplps-rows > li")].map(txt);
-  check("⭐ (d) the first three, the strongest first, each with the college's own course and the colleges that award it", said.length === 3 && /^OSHA 30/.test(said[0]) && /Santa Ana teaches CNST 1\. 2 colleges award credit\./.test(said[0]) && [...creds.querySelectorAll("button")].some((b) => txt(b) === "See all 6"), said);
+  check("⭐ (d) the first three, the strongest first, each with the college's own course and the colleges that award it", said.length === 3 && /^OSHA 30/.test(said[0]) && /Santa Ana teaches CNST 1\. 2 colleges give CPL\./.test(said[0]) && [...creds.querySelectorAll("button")].some((b) => txt(b) === "See all 6"), said);
   await p.press("See all 6");
   check("⭐ (d) See all opens the rest in place, the keyboard on the first of them", p.ways(creds).length === 6 && creds.querySelectorAll(".cplps-rows > li")[3].contains(p.w.document.activeElement) && p.at() === at(SANTA), [p.ways(creds), p.at()]);
   check("(d) a long list of courses is cut in words, and a course is never cut in half", /Santa Ana teaches AUTO 1, AUTO 2 and AUTO 3\./.test(txt(creds)) && p.w.CPL_PATHWAYS_SEARCH.rows.taught("A 1, B 2, C 3, D 4, E 5, F 6") === "A 1, B 2, C 3 and 3 more courses", p.w.CPL_PATHWAYS_SEARCH.rows.taught("A 1, B 2, C 3, D 4, E 5, F 6"));
@@ -197,7 +197,7 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   check("⭐ (g) and stands once it lands, at the address it was opened by", /^3 programs\./.test(p.lead()) && p.at() === at(NORCO), [p.lead(), p.at()]);
   p.w.close();
   p = await V.open({ hash: at(NORCO), table: true });
-  check("⭐ (g) programs in and their credit not yet: the count of programs stands, and no credit is given as none", p.lead() === "3 programs. Reading the credit…" && !/No course earns credit/.test(txt(p.root)), [p.lead(), txt(p.root).slice(0, 300)]);
+  check("⭐ (g) programs in and their credit not yet: the count of programs stands, and no credit is given as none", p.lead() === "3 programs. Counting CPL…" && !/No course has CPL/.test(txt(p.root)), [p.lead(), txt(p.root).slice(0, 300)]);
   await p.land();
   check("(g) then the credit", p.lead() === "3 programs. CPL counts in 2 of them.", p.lead());
   p.w.close();
@@ -208,7 +208,7 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   check("(g) a college whose catalog has not been read says that, and not zero", /The catalog at Taft College is not read yet\./.test(txt(p.root)) && p.lead() === "" && p.title() === "Taft College", [p.title(), p.lead()]);
   p.w.close();
   p = await V.open({ hash: at("Taft College"), rows: [], list: (l) => { l.colleges.push("Taft College"); l.rows.push([5, "61000", "Welding", 1, 0, 0, 3, 0, 12], [5, "61001", "History", 1, 0, 0, 0, 0, 20]); l.n = l.rows.length; return l; } });
-  check("⭐ (g) where no course earns credit yet, a student sees what already earns it at another college", p.lead() === "2 programs. Another college credits a course in 1 of them." && /3 of 12 courses earn credit at another college/.test(txt(p.root)) && p.ways().join() === "Welding", [p.lead(), p.ways()]);
+  check("⭐ (g) where no course earns credit yet, a student sees what already earns it at another college", p.lead() === "2 programs. Another college gives CPL for a course in 1 of them." && /3 of 12 courses have CPL at another college/.test(txt(p.root)) && p.ways().join() === "Welding", [p.lead(), p.ways()]);
   p.w.close();
   p = await V.open({ hash: at(NORCO), slow: true, ladders: WAYS });
   check("(g) while the college's own pathways are read no row stands, and the figures do", !p.ways().length && /^3 programs\./.test(p.lead()), [p.ways(), p.lead()]);
@@ -238,11 +238,11 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   // ── (i) one row a pathway ──
   p = await V.open({ hash: at(NORCO), ladders: WAYS });
   const li = [...p.root.querySelectorAll(".cplpc .cplps-rows > li")].map(txt);
-  check("⭐ (i) a pathway's programs share a row, most credit first", li.length === 2 && /^Management for Welding Shops.*20 of 21 courses earn credit/.test(li[0]) && /^Construction TechnologyA certificate, an associate degree and a bachelor’s degree3 of 12 courses earn credit/.test(li[1]), li);
+  check("⭐ (i) a pathway's programs share a row, most credit first", li.length === 2 && /^Management for Welding Shops.*20 of 21 courses have CPL/.test(li[0]) && /^Construction TechnologyA certificate, an associate degree and a bachelor’s degree3 of 12 courses have CPL/.test(li[1]), li);
   check("(i) and the first carries the page's one filled button", p.root.querySelectorAll(".cplpc .cplpf-go:not(.second)").length === 1 && txt(p.root.querySelector(".cplpc .cplpf-go:not(.second)")) === "Open the program", [...p.root.querySelectorAll(".cplpc .cplpf-go")].map(txt));
   check("\u2b50 (i) every program is behind a button of its own, outlined beside the filled one (Sam, 2026-12-28)", [...p.root.querySelectorAll(".cplpc button.cplpf-go.second")].filter((b) => !b.closest(".cplpf-guide")).map(txt).join() === "See all 3 programs");
   await p.press("College");
-  check("⭐ (i) as a college, the one with the most credit first, then the most to adopt, and the page says so", p.ways().join("|") === "Management for Welding Shops|Construction Technology" && /Most credit first, then most to adopt/.test(txt(p.part("Programs with CPL to adopt"))), [p.ways(), txt(p.part("Programs with CPL to adopt"))]);
+  check("⭐ (i) as a college, the one with the most credit first, then the most to adopt, and the page says so", p.ways().join("|") === "Management for Welding Shops|Construction Technology" && /Most CPL first, then most to adopt/.test(txt(p.part("Programs with CPL to adopt"))), [p.ways(), txt(p.part("Programs with CPL to adopt"))]);
   p.w.close();
   p = await V.open({ hash: at(CERR), ladders: WAYS });
   await p.press("Field Ironworkers");

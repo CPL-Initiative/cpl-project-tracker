@@ -7,11 +7,14 @@
 // taken out, then add what each check names.
 //
 // WHAT THIS GUARDS (each ⭐ failed on main before its change: T1-T7 on d61e66399, S778's on a11cadb5c):
-//   (T1) ⭐ a job ruling for topfix's current top lever gives topfix x 0 and cobi true, and the built file lists it
-//        under "cobi" with list_n null;
-//   (T2) ⭐ with no entry, or an entry for another lever, topfix stays on Sam's list with x 1;
-//   (T3) ⭐ programs leaves his list when every item of program-requirements.json's round has an entry, and stays with
-//        x = the items without one otherwise;
+// Since Dec 31, 2026 the list is one, by the courses each job reaches (Sam's ruling of that day): a ruled job keeps its place in
+// it, and its row says COBI can do it or that it waits on the college, never that it needs a person.
+//
+//   (T1) ⭐ a job ruling for topfix's current top lever gives topfix x 0 and cobi true, and the built file says it waits
+//        on COBI, at its own place in the list;
+//   (T2) ⭐ with no entry, or an entry for another lever, topfix needs a person, x its colleges;
+//   (T3) ⭐ programs asks nobody once every item of program-requirements.json's round has an entry, or with no round open, and
+//        otherwise needs a person with x = the items without one;
 //   (T4) the "Acted on this" line shows the date, his words and "waiting on <applies_in>";
 //   (T5) ⭐ the live read asks kb_curation for no job_ruling entry;
 //   (T6) every lightning prompt's first line names its job key;
@@ -29,8 +32,8 @@
 //        "waiting on" (issue T4, the page's half; tests/close_job_rulings_test.py holds the script's half);
 //   (D1) ⭐ one date style: actDay reads "Dec 3, 2026", and no M-D-YY date ("12-3-26") is left in the built list
 //        (metrics, prompts, sweeps, acts) or in the drawn page's text (issue T5);
-//   (C1) ⭐ the committed rulings: topfix, nosubj and signin sit under "cobi" with list_n null and an act dated by Sam
-//        (nosubj may be absent only while the committed no-subject count is 0 or its ruling has ended); a worklist
+//   (C1) ⭐ the committed rulings: topfix, nosubj and signin need no person, each with an act dated by Sam, and signin
+//        waits on the college he asked (nosubj may be absent only while the committed no-subject count is 0 or its ruling has ended); a worklist
 //        title the filing does not name puts nosubj on Sam's list, and a sign-in college with no entry puts signin there;
 //        programs' x is the count of round items with no entry, and every job ruling names its date, who, source,
 //        applies_in, and his words or what he did.
@@ -111,8 +114,8 @@ function NSFIX(extra) {
   baseN.w.close();
 
   /* (T2) no entry: on Sam's list, x 1. */
-  check("(T2) ⭐ topfix with no job ruling stays on Sam's list with x 1", t0 && t0.x === 1 && t0.cobi === false, t0 && [t0.x, t0.cobi]);
-  check("(T3) programs with no round stays on Sam's list", p0 && p0.cobi === false, p0 && [p0.x, p0.cobi]);
+  check("(T2) ⭐ topfix with no job ruling needs a person, x its colleges", t0 && t0.x === top.n && t0.cobi === false && t0.waits === "person", t0 && [t0.x, t0.cobi, t0.waits]);
+  check("(T3) ⭐ programs with no round open asks nobody: it is COBI's (Sam, 2026-12-31)", p0 && p0.x == null && p0.cobi === true && p0.waits === "cobi", p0 && [p0.x, p0.cobi, p0.waits]);
   check("(T6) ⭐ the lightning prompt's first line names the job key",
     t0 && /^COBI, lightning round: job 4 of 13 \(topfix\)/.test(base.F.jobNote(t0, 4, 13).split("\n")[0]), t0 && base.F.jobNote(t0, 4, 13).split("\n")[0]);
   const paid = DATA.rule.levers[lever].kind === "paid";
@@ -123,7 +126,7 @@ function NSFIX(extra) {
   /* (T2) an entry for another lever: still on Sam's list. */
   const pOther = await B.loadPage({ files: files([topEntry(other)]) });
   const tOther = job(pOther.F, pOther.M, "topfix");
-  check("(T2) ⭐ a job ruling for another lever leaves topfix on Sam's list with x 1", tOther && tOther.x === 1 && tOther.cobi === false, tOther && [tOther.x, tOther.cobi]);
+  check("(T2) ⭐ a job ruling for another lever answers nothing here: topfix still needs a person", tOther && tOther.x === top.n && tOther.cobi === false && tOther.waits === "person", tOther && [tOther.x, tOther.cobi, tOther.waits]);
   pOther.w.close();
 
   /* (T3) a round with one item ruled: x 1, on Sam's list. */
@@ -140,14 +143,15 @@ function NSFIX(extra) {
   const t1 = job(F, M, "topfix"), p1 = job(F, M, "programs");
   check("(T1) ⭐ a job ruling for the current top lever gives topfix x 0, cobi true", t1 && t1.x === 0 && t1.cobi === true, t1 && [t1.x, t1.cobi]);
   const ti = doc.items.find((x) => x.id === "topfix"), pi = doc.items.find((x) => x.id === "programs");
-  check("(T1) ⭐ the built file lists topfix under cobi with list_n null", ti && ti.list === "cobi" && ti.list_n === null, ti && [ti.list, ti.list_n]);
-  check("(T3) ⭐ programs with every round item ruled: x 0, cobi true, listed under cobi", p1 && p1.x === 0 && p1.cobi === true && pi && pi.list === "cobi" && pi.list_n === null,
-    p1 && [p1.x, p1.cobi, pi && pi.list]);
+  const placed = (d, x) => !!x && x.list_n === d.items.indexOf(x) + 1;
+  check("(T1) ⭐ the built file says topfix waits on COBI, at its own place", ti && ti.list === "cobi" && ti.waits_on === "cobi" && ti.open_question === null && placed(doc, ti), ti && [ti.list, ti.waits_on, ti.open_question, ti.list_n]);
+  check("(T3) ⭐ programs with every round item ruled: x 0, cobi true, and the file says it waits on COBI", p1 && p1.x === 0 && p1.cobi === true && pi && pi.list === "cobi" && pi.waits_on === "cobi" && placed(doc, pi),
+    p1 && [p1.x, p1.cobi, pi && [pi.list, pi.waits_on, pi.list_n]]);
   const line = (ti && ti.prompt || "").split("\n").filter((l) => /^Acted on this /.test(l))[0] || "";
   const day = F.droplist.longDay(SAMPLE.topfix.date);
   check("(T4) ⭐ the Acted on this line names the date, his words and what it waits on",
     line.indexOf(day) > 0 && line.indexOf("sample: go on the free reader fix") > 0 && /waiting on #9001\.$/.test(line), [day, line]);
-  check("(T4) the COBI is working on line says what the job waits on", /waiting on #9001/.test(t1 && t1.cobiLine || "") && /waiting on #9002, #9003/.test(p1 && p1.cobiLine || ""),
+  check("(T4) the job's COBI line says what it waits on", /waiting on #9001/.test(t1 && t1.cobiLine || "") && /waiting on #9002, #9003/.test(p1 && p1.cobiLine || ""),
     [t1 && t1.cobiLine, p1 && p1.cobiLine]);
   check("(T6) every Sam-list prompt's first line names its job key",
     doc.items.filter((x) => x.list === "sam").every((x) => x.prompt.split("\n")[0].indexOf("(" + x.id + ")") > 0), doc.items.filter((x) => x.list === "sam").map((x) => x.prompt.split("\n")[0]));
@@ -245,8 +249,10 @@ function NSFIX(extra) {
   ["topfix", "nosubj", "signin"].filter((id) => (id !== "nosubj" || !nsUnnamed.length) && (id !== "signin" || !siUnruled.length)).forEach((id) => {
     const x = by(id);
     const absentOk = id === "nosubj" && !x && nsGone;
-    check("(C1) ⭐ the committed rulings put " + id + " under cobi with list_n null and Sam's act" + (id === "nosubj" ? " (or leave it off at count 0 or an ended ruling)" : ""),
-      absentOk || (x && x.list === "cobi" && x.list_n === null && x.sam_acted.length > 0), x ? [x.list, x.list_n, x.sam_acted.length] : [x, NOSUBJ_N, nsGone]);
+    /* A college he asked for access holds its sign-in job; the rest is COBI's. */
+    const asked = id === "signin" && siBlocked.some((c) => c.access === "sign_in" && JOBR.some((e) => e.request && e.item_key === "JOB:signin|" + c.college));
+    check("(C1) ⭐ by the committed rulings " + id + " waits on " + (asked ? "the college" : "COBI") + ", at its own place, with Sam's act" + (id === "nosubj" ? " (or is off at count 0 or an ended ruling)" : ""),
+      absentOk || (x && x.list === "cobi" && x.waits_on === (asked ? "college" : "cobi") && placed(now, x) && x.sam_acted.length > 0), x ? [x.list, x.waits_on, x.list_n, x.sam_acted.length] : [x, NOSUBJ_N, nsGone]);
   });
   const round = PR.round || { items: [] };
   const unruled = round.items.filter((k) => !JOBR.some((e) => e.item_key === "JOB:programs|" + round.key + "|" + k));

@@ -59,7 +59,7 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
     // list's own first line counts them, or the ones to adopt first, once all are open; a program or a pathway, its title.
     const first = /college\/[^/]+$/.test(at) && p.part("Credentials to adopt first"), more = first && [...first.querySelectorAll("button")].find((x) => /^See all \d+$/.test(txt(x)));
     if (more) more.click();
-    const one = /\/(pathway|record)\//.test(at), earning = () => +((p.lead().match(/^([\d,]+) credentials? earns? credit/) || [])[1] || 0);
+    const one = /\/(pathway|record)\//.test(at), earning = () => +((p.lead().match(/^([\d,]+) credentials? earns? CPL/) || [])[1] || 0);
     const shown = /college\/[^/]+\/credentials$/.test(at) ? earning() : first ? p.ways(first).length : rows;
     // No figure for a course at another college: it opens every program there, or says that catalog has not been read.
     const every = /^#cpl-pathways\/(programs|college\/[^/]+)$/.test(at) && !n && (rows || p.ways().length ? /^(Each|.+) (C|c)ollege decides on credit from another college\./.test(line) : /is not read yet\.$/.test(line));
@@ -72,17 +72,17 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   const know = (said) => { again(); said.forEach((a) => { if (picks().some((b) => txt(b) === a)) pick(a); else use(a); }); return say(); };
   const student = "Student or future student", trade = "Apprenticeship or job training";
   check("(b) an apprenticeship, any college: the programs so named, and how many count credit", know([student, "Career", trade, ANY]) === "1 apprenticeship program at 1 college. CPL counts in it.", say());
-  check("(b) a card, license or exam: the credentials that earn credit somewhere, and never one that earns none", know([student, "Career", "Safety card, license, exam", ANY]) === "4 credentials earn credit at a California community college.", say());
-  check("⭐ (b) where a college has none, it says so and opens what other colleges have", /^No program at Santiago Canyon College counts credit yet\. 9 at other colleges do\.$/.test(know([student, "Career", "Starting fresh", NONE])), say());
-  check("⭐ (a) someone who served and says they start fresh is shown what their service earns", know(["Service member or veteran", "Credit for experience", "Starting fresh", ANY]) === "1 credential from military training earns credit. Start with Military Police: 1 college credits it.", say());
+  check("(b) a card, license or exam: the credentials that earn credit somewhere, and never one that earns none", know([student, "Career", "Safety card, license, exam", ANY]) === "4 credentials earn CPL at a California community college.", say());
+  check("⭐ (b) where a college has none, it says so and opens what other colleges have", /^No program at Santiago Canyon College counts CPL yet\. 9 at other colleges do\.$/.test(know([student, "Career", "Starting fresh", NONE])), say());
+  check("⭐ (a) someone who served and says they start fresh is shown what their service earns", know(["Service member or veteran", "CPL for experience", "Starting fresh", ANY]) === "1 credential from military training earns CPL. Start with Military Police: 1 college gives CPL for it.", say());
   check("⭐ (a) the question on experience is the mock's: its line, and its six answers in order", G.ASKS[2].say === "Tell me what you have already." &&
     G.ASKS[2].of([student]).join("|") === [trade, "High school, adult school", "Safety card, license, exam", "Military training", COURSE, "Starting fresh"].join("|"), [G.ASKS[2].say, G.ASKS[2].of([student])]);
   const DECIDES = " decides on credit from another college. Ask a counselor there about your courses.";
   check("⭐ (b) a course at another college, at one college: that college decides, and what to do today", know([student, "Degree or certificate", COURSE, "Cerritos College"]) === "Cerritos College" + DECIDES, say());
-  check("(b) and for someone who served, at any college", know(["Service member or veteran", "Credit for experience", COURSE, ANY]) === "Each college" + DECIDES, say());
-  check("(b) staff: the credentials a college could adopt, the most awarded first", know([STAFF, "Credentials to adopt", "Santa Ana College"]) === "1 credential matches a course Santa Ana College teaches. Start with OSHA 30: 2 colleges credit it.", say());
+  check("(b) and for someone who served, at any college", know(["Service member or veteran", "CPL for experience", COURSE, ANY]) === "Each college" + DECIDES, say());
+  check("(b) staff: the credentials a college could adopt, the most awarded first", know([STAFF, "Credentials to adopt", "Santa Ana College"]) === "1 credential matches a course Santa Ana College teaches. Start with OSHA 30: 2 colleges give CPL for it.", say());
   check("(b) staff: a whole pathway where a person drew one", /^Field Ironworkers at Cerritos College\. From high school to a career\. 3 of its courses could take one more credential\.$/.test(know([STAFF, "One program’s pathway", "Cerritos College"])), say());
-  check("(b) staff: else the program most of whose courses earn credit, with one still to adopt", know([STAFF, "One program’s pathway", "Santa Ana College"]) === "Automotive Technology at Santa Ana College. 10 of its 12 courses earn credit, and 4 could take one more credential.", say());
+  check("(b) staff: else the program most of whose courses earn credit, with one still to adopt", know([STAFF, "One program’s pathway", "Santa Ana College"]) === "Automotive Technology at Santa Ana College. 10 of its 12 courses have CPL, and 4 could take one more credential.", say());
   go().click(); await p.settle();
   check("⭐ (b) staff open a program on its college side, a student on the public side", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/record/04207", p.at());
   p.w.close();
@@ -152,7 +152,7 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   const before = card().querySelector(".cplpf-end");
   check("⭐ (f) while the programs are read it says so, with no button to an empty list", /^Reading the programs/.test(say()) && !card().querySelector(".cplpf-go"), body());
   await p.land();
-  check("⭐ (f) and the suggestion fills where it stands, announced", card().querySelector(".cplpf-end") === before && before.getAttribute("role") === "status" && /^Credit for prior learning counts in 9 programs\.$/.test(say()) && !!go(), body());
+  check("⭐ (f) and the suggestion fills where it stands, announced", card().querySelector(".cplpf-end") === before && before.getAttribute("role") === "status" && /^CPL counts in 9 programs\.$/.test(say()) && !!go(), body());
   p.w.close();
   p = await V.open({ down: true, hash: "#cpl-pathways/guide" });
   pick(student); pick("Career"); pick("Starting fresh"); pick(ANY);
@@ -164,7 +164,7 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   pick(student); pick("Career"); pick("Starting fresh"); pick(ANY);
   check("⭐ (f) programs in, their counts still on the way: it waits, and never counts what has not landed", /^Reading the programs/.test(say()) && !card().querySelector(".cplpf-go"), body());
   await p.land();
-  check("(f) then it counts", /^Credit for prior learning counts in 9 programs\.$/.test(say()) && !!go(), body());
+  check("(f) then it counts", /^CPL counts in 9 programs\.$/.test(say()) && !!go(), body());
   p.w.close();
   p = await V.open({ table: "uncounted", hash: "#cpl-pathways/guide" });
   pick(student); pick("Career"); pick("Starting fresh"); pick(ANY);
@@ -172,7 +172,7 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   p.w.close();
   p = await V.open({ noCredentials: true, hash: "#cpl-pathways/guide" });
   pick(student); pick("Career"); pick("Safety card, license, exam"); pick(ANY);
-  check("(f) without the credentials it falls to the programs", /^Credit for prior learning counts in 9 programs\.$/.test(say()) && !!go(), body());
+  check("(f) without the credentials it falls to the programs", /^CPL counts in 9 programs\.$/.test(say()) && !!go(), body());
 
   // ── (h) plain and reachable ──
   const HEAD = /^(How|What|Where|When|Why|Who|Which)\b/;

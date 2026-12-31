@@ -11,7 +11,10 @@ WHAT THIS GUARDS (each failed on main a11cadb5c, where the script did not exist)
        and an ended one names where it was done;
   (C5) commons-data-main.yml runs the script in rebuild(), before the first builder, and stages the file;
   (C6) on a shallow history, an open entry waiting on a #N from before the history's oldest commit prints a ::warning
-       (COBIx on #4313, 2026-12-07: fetch-depth 100 sees about 30 hours of main).
+       (COBIx on #4313, 2026-12-07: fetch-depth 100 sees about 30 hours of main);
+  (C7) an entry that waits on a college ends only when the college's course outlines are loaded, never because its hunt
+       key left a build, and one a build ended that way is reopened (Sam, Dec 31, 2026: Pasadena City, Dec 19);
+  (C8) every job ruling carries its question key, and a request to a college says export or access.
 
 Run from repo root: python3 tests/close_job_rulings_test.py
 """
@@ -63,6 +66,12 @@ with tempfile.TemporaryDirectory() as d:
         json.dump({"rows": [{"id": "hunt-sample-open", "key": "sample|hunt-sample-open"}, {"key": "outline_source|Sample College"}]}, f)
     with open(os.path.join(work, "kb", "reference", "area_hunt_seeds.json"), "w") as f:
         json.dump({"rows": [{"id": "hunt-sample-seeded", "key": "hunt-sample-seeded"}]}, f)
+    # The live counts: Loaded College has an SLO on a course of an active program; Gone College, whose hunt row is on no
+    # build, has nothing (Pasadena City College on Dec 19, 2026).
+    with open(os.path.join(work, "kb", "status", "commons_data.json"), "w") as f:
+        json.dump({"live": {"colleges": {
+            "1": {"names": ["Loaded College"], "outcomes": {"slo_courses_on_active": 3, "objective_courses_on_active": 0}},
+            "2": {"names": ["Gone College"], "outcomes": {"slo_courses_on_active": 0, "objective_courses_on_active": 0}}}}}, f)
     rulings = {"rulings": [
         entry("hunt-seeded", "hunt-sample-seeded"),
         entry("pr-merged", "#9001"),
@@ -73,7 +82,10 @@ with tempfile.TemporaryDirectory() as d:
         entry("branch-open", "claude/sample-open"),
         entry("hunt-open", "hunt-sample-open"),
         entry("hunt-key-open", "reply (hunt key outline_source|Sample College)"),
-        entry("hunt-key-closed", "reply (hunt key outline_source|Gone College)"),
+        entry("hunt-key-gone", "reply (hunt key outline_source|Gone College)"),
+        entry("hunt-key-loaded", "reply (hunt key outline_source|Loaded College)"),
+        entry("ended-by-key", "reply (hunt key outline_source|Gone College)", done_at="2026-12-20T07:58:16Z", done_in=["hunt row outline_source|Gone College closed"]),
+        entry("ended-by-key-loaded", "reply (hunt key outline_source|Loaded College)", done_at="2026-12-20T07:58:16Z", done_in=["hunt row outline_source|Loaded College closed"]),
         entry("mixed-open", "#9001, hunt-sample-open"),
         entry("words", "Sample College's reply to Sam's access request"),
         entry("ended", "#9002", done_at="2026-12-01T00:00:00Z", done_in=["#9000"]),
@@ -105,8 +117,13 @@ with tempfile.TemporaryDirectory() as d:
           out[k("mixed-done")])
     check("(C2) a hunt row seeded in area_hunt_seeds.json but not yet built stays open",
           out[k("hunt-seeded")]["done_at"] is None, out[k("hunt-seeded")])
-    check("(C1) a keyed hunt row gone from collect_hunts.json ends the entry",
-          out[k("hunt-key-closed")]["done_in"] == ["hunt row outline_source|Gone College closed"], out[k("hunt-key-closed")])
+    check("(C7) ⭐ a request to a college stays open when its hunt row leaves a build and nothing is loaded there (Sam, Dec 31, 2026)",
+          out[k("hunt-key-gone")]["done_at"] is None and out[k("hunt-key-gone")]["done_in"] is None, out[k("hunt-key-gone")])
+    check("(C7) it ends once the college's outlines are loaded, and says so",
+          out[k("hunt-key-loaded")]["done_in"] == ["course outlines loaded at Loaded College"], out[k("hunt-key-loaded")])
+    check("(C7) ⭐ an entry a build ended because the key was missing is reopened while nothing is loaded; a loaded college's stays ended",
+          out[k("ended-by-key")]["done_at"] is None and out[k("ended-by-key")]["done_in"] is None
+          and out[k("ended-by-key-loaded")]["done_at"] == "2026-12-20T07:58:16Z", [out[k("ended-by-key")], out[k("ended-by-key-loaded")]])
     for s in ("pr-open", "branch-open", "hunt-open", "hunt-key-open", "mixed-open", "words"):
         check("(C2) %s stays open" % s, out[k(s)]["done_at"] is None and out[k(s)]["done_in"] is None, out[k(s)])
     check("(C2) nothing is deleted", len(out) == len(rulings["rulings"]), len(out))
@@ -135,6 +152,13 @@ with tempfile.TemporaryDirectory() as d:
     check("(C6) an entry ruled after the floor, and every entry on a whole history, get none",
           "new-wait" not in said and whole == [], [said, whole])
 
+    # Live counts that cannot be read end nothing and reopen nothing.
+    os.remove(os.path.join(work, "kb", "status", "commons_data.json"))
+    doc = {"rulings": [entry("no-count", "reply (hunt key outline_source|Loaded College)"),
+                       entry("no-count-ended", "x", done_at="2026-12-20T07:58:16Z", done_in=["hunt row outline_source|Gone College closed"])]}
+    check("(C7) with no live count on file, a college's entry neither ends nor reopens",
+          C.reopen(doc, work) == [] and C.close(doc, work, now="2026-12-08T15:00:00Z") == [] and doc["rulings"][1]["done_at"], doc)
+
     # A remote that cannot be read counts as not done.
     git(work, "remote", "set-url", "origin", os.path.join(d, "missing.git"))
     doc = {"rulings": [entry("unreadable", "claude/sample-gone")]}
@@ -145,9 +169,9 @@ check("(C1) references: #N, a claude/ branch and a hunt row, each once; none in 
       C.references("#4307 (branch claude/s777-gavilan-citrus-cor), hunt-programs-a2. #4307")
       == [("pr", "4307"), ("branch", "claude/s777-gavilan-citrus-cor"), ("hunt", "hunt-programs-a2")]
       and C.references("Pasadena City College's reply to Sam's access request") == [], C.references("#4307 hunt-programs-a2."))
-check("(C1) a hunt row named by its key after the words hunt key is a reference, its college name whole",
+check("(C1) a hunt key after the words hunt key names its college, whole",
       C.references("Pasadena City College's reply to Sam's access request (hunt key outline_source|Pasadena City College)")
-      == [("hunt", "outline_source|Pasadena City College")],
+      == [("college", "Pasadena City College")],
       C.references("Pasadena City College's reply to Sam's access request (hunt key outline_source|Pasadena City College)"))
 
 # ── C4: the committed file ────────────────────────────────────────────────
@@ -161,6 +185,12 @@ check("(C4) an entry that names no reference says its wait in words with no pull
       [e["item_key"] for e in jr if not C.references(e["applies_in"])])
 check("(C4) an ended committed entry names where it was done", all(e.get("done_in") for e in jr if e.get("done_at")),
       [e["item_key"] for e in jr if e.get("done_at") and not e.get("done_in")])
+
+check("(C7) no committed entry is ended by a missing hunt key while its college has nothing loaded", C.reopen(json.loads(json.dumps(R)), ROOT) == [],
+      [e["item_key"] for e in C.reopen(json.loads(json.dumps(R)), ROOT)])
+check("(C8) every job ruling carries its question key, and every request to a college says which it is",
+      all(e.get("question") for e in jr) and all(e.get("request") in ("export", "access") for e in jr if e["job"] == "cor"),
+      [e["item_key"] for e in jr if not e.get("question") or (e["job"] == "cor" and not e.get("request"))])
 
 # ── C5: the workflow ──────────────────────────────────────────────────────
 with open(os.path.join(ROOT, ".github", "workflows", "commons-data-main.yml"), encoding="utf-8") as f:

@@ -98,7 +98,7 @@ let opened = null;
     let want;
     if (c.here && c.here >= c.courses) { kinds.each++; want = c.courses === 1 ? "the one course" : "all " + c.courses + " courses"; }
     else if (f.up_to) { kinds.some++; want = size ? "can earn up to " + f.up_to + " of its " + size : "can earn up to " + amt(f.up_to, null, unit); }
-    else { kinds.none++; want = "No course here earns credit yet."; }
+    else { kinds.none++; want = "No course here has CPL yet."; }
     if (!says.includes(want) || (size && !says.includes(size))) wrong.push(p.key + ": " + says);
   });
   check("(b) every record's sentence states the display build's figures", !wrong.length && kinds.each && kinds.some && kinds.none, wrong.join(" | ") || JSON.stringify(kinds));
@@ -231,7 +231,7 @@ let opened = null;
   const none = w.CPL_PATHWAYS_ROEP.programs.find((p) => !p.display.figure.up_to);
   T._renderRoepProgram(root, none);
   check("(b) a program with no CPL says so instead of printing zero",
-    DRIVE.pageParts(root).says.includes("No course here earns credit yet.") && !/up to 0|\b0 units|0 of \d+ courses/i.test(root.textContent), DRIVE.pageParts(root).says);
+    DRIVE.pageParts(root).says.includes("No course here has CPL yet.") && !/up to 0|\b0 units|0 of \d+ courses/i.test(root.textContent), DRIVE.pageParts(root).says);
   check("(g) a record without outcomes shows no outcomes section",
     (none.record.program.outcomes || []).length > 0 || !root.querySelector(".cplpw-routcomes"));
 

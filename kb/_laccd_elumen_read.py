@@ -300,6 +300,8 @@ def coci_reference(program_file: str = PROGRAM_FILE, xlsx: str | None = COURSE_L
                     "program_keys": {join_key}, "program_controls": {control number}}, from the program file's rows
                     whose program and course are both Active
       ctrl_college: control number -> the MIS college code COCI files it under (any row), to route an outline
+      named:        control number -> (join_key, title) of the course it names (any row, a closed course too), the second
+                    signal a route needs
       slug_of_mis, mis_of_slug, info (slug -> {slug, college, college_id})
 
     The xlsx course list stands in only for a control number the program file lacks (None skips it: the tests)."""
@@ -317,8 +319,8 @@ def coci_reference(program_file: str = PROGRAM_FILE, xlsx: str | None = COURSE_L
         if mis:
             mis_of_slug[slug] = mis
             slug_of_mis.setdefault(mis, slug)
-    ref = {"slugs": {}, "ctrl_college": {}, "slug_of_mis": slug_of_mis, "mis_of_slug": mis_of_slug, "info": info,
-           "courses": CollegeCourses()}
+    ref = {"slugs": {}, "ctrl_college": {}, "named": {}, "slug_of_mis": slug_of_mis, "mis_of_slug": mis_of_slug,
+           "info": info, "courses": CollegeCourses()}
 
     def put(slug, ctrl, key, title):
         s = ref["slugs"].setdefault(slug, {"titles": {}, "controls": {}})
@@ -335,6 +337,7 @@ def coci_reference(program_file: str = PROGRAM_FILE, xlsx: str | None = COURSE_L
                 if not ctrl or not mis:
                     continue
                 ref["ctrl_college"].setdefault(ctrl, mis)
+                ref["named"].setdefault(ctrl, (join_key(r.get("CrsId")), clean(r.get("Title"))))
                 slug = slug_of_mis.get(mis)
                 if slug and r.get("ProgramStatus") == "Active" and r.get("CourseStatus") == "Active":
                     put(slug, ctrl, join_key(r.get("CrsId")), clean(r.get("Title")))
@@ -356,10 +359,11 @@ def coci_reference(program_file: str = PROGRAM_FILE, xlsx: str | None = COURSE_L
             if not ctrl or not mis or ctrl in ref["ctrl_college"]:
                 continue
             ref["ctrl_college"][ctrl] = mis
+            key, title = join_key("%s %s" % (r[ix["Subject"]] or "", r[ix["Course_Number"]] or "")), clean(r[ix["CourseTitle"]])
+            ref["named"][ctrl] = (key, title)
             slug = slug_of_mis.get(mis)
             if slug:
-                put(slug, ctrl, join_key("%s %s" % (r[ix["Subject"]] or "", r[ix["Course_Number"]] or "")),
-                    clean(r[ix["CourseTitle"]]))
+                put(slug, ctrl, key, title)
     return ref
 
 
@@ -449,7 +453,8 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
 def route(control: str | None, home: dict, ref: dict) -> tuple[dict, list[str]]:
     """The college a row files under: the one COCI files its control number under when that is a college with loaded
     records and differs from the tenant's (flag tenant_college_differs; the tenant stays on the row), else the
-    tenant's own. Sam, 2026-11-29: an LACCD mismatch is an exception to save and flag, never to drop."""
+    tenant's own. Sam, 2026-11-29: an LACCD mismatch is an exception to save and flag, never to drop. The number is one
+    signal: scored() asks for a second one before an outline leaves the college that published it."""
     c_mis = (ref.get("ctrl_college") or {}).get((control or "").strip().upper())
     h_mis = (ref.get("mis_of_slug") or {}).get(home["slug"])
     target = (ref.get("slug_of_mis") or {}).get(c_mis) if c_mis and c_mis != h_mis else None
@@ -458,8 +463,28 @@ def route(control: str | None, home: dict, ref: dict) -> tuple[dict, list[str]]:
     return home, []
 
 
+def number_set_aside(code, title, home: dict, active: dict, ref: dict) -> dict:
+    """The score, at the college that published it, of an outline whose printed number names another college's course.
+    That number says nothing here, so the code and the title decide, on an active program or not, and alone they stop at
+    CONF_NO_CONTROL."""
+    mine = confidence_of(code, title, None, home["slug"], active, ref)
+    mine["flags"].remove("control_number_absent")   # it prints a number: another course's (coci_control_elsewhere)
+    own = (((ref.get("slugs") or {}).get(home["slug"]) or {}).get("titles") or {}).get(join_key(code) or "")
+    if mine["record_code"] is None and titles_agree(title, own):
+        mine = {"match": "code_title", "confidence": CONF_NO_CONTROL, "flags": ["outside_active_programs"],
+                "record_code": None, "coci_title": own}
+    return mine
+
+
 def scored(code, title, control, home: dict, active: dict, ref: dict) -> tuple[dict, dict, list[str]]:
     col, flags = route(control, home, ref)
+    there = (ref.get("named") or {}).get((control or "").strip().upper())
+    if col is not home and there and join_key(code) != there[0] and not titles_agree(title, there[1]):
+        # Neither the code nor the title agrees with the course the number names, so the number is the outline's mistake
+        # and the college that published it keeps it (S880: Woodland's PE 11MR, Soccer Skills, printed the number of
+        # Citrus's PMET 130, Product Design and Development; S881: Modesto's PHYS 113 printed the number of Rio Hondo's
+        # AUTO 350, and since that course is on an active program there the outline had gone to Rio Hondo at 95).
+        return home, number_set_aside(code, title, home, active, ref), ["coci_control_elsewhere"]
     conf = confidence_of(code, title, control, col["slug"], active, ref)
     if col is not home and conf["record_code"] is None:
         # The routed college's records hold no such code and the tenant's do: the tenant's course, flagged
@@ -467,11 +492,6 @@ def scored(code, title, control, home: dict, active: dict, ref: dict) -> tuple[d
         # carry no B; COCI files that control number under SBCC).
         mine = confidence_of(code, title, control, home["slug"], active, ref)
         if mine["record_code"] is not None:
-            return home, mine, ["coci_control_elsewhere"]
-        if conf["coci_title"] and not titles_agree(title, conf["coci_title"]):
-            # The number names another course there, so the number is the outline's mistake and the college that filed
-            # it keeps it (S880: Woodland's PE 11MR, Soccer Skills, printed the number of Citrus's PMET 130, Product
-            # Design and Development).
             return home, mine, ["coci_control_elsewhere"]
     return col, conf, flags
 

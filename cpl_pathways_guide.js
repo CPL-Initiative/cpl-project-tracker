@@ -19,7 +19,7 @@
   if (window.CPL_PATHWAYS_GUIDE) return;
   var TITLE = "Guided by Sierra", LEAD = "A few choices, then your pathway.";
   var STAFF = "College staff or faculty", SERVED = "Service member or veteran";
-  var ADOPT = "Credentials to adopt", CREDIT = "Credit for experience";
+  var ADOPT = "Credentials to adopt", CREDIT = "CPL for experience";
   var TRADE = "Apprenticeship or job training", SCHOOL = "High school, adult school", CARD = "Safety card, license, exam",
     MILITARY = "Military training", COURSE = "Courses from another college", FRESH = "Starting fresh", ANY = "Any college";
   function staff(said) { return said[0] === STAFF; }
@@ -56,24 +56,24 @@
     function out(line, button, to) { return { line: line, button: button, to: to }; }
     function programs(c) { return know.failed ? null : know.programs(c); }
     function counts(rows) { return rows.filter(function (r) { return r.h > 0; }); }
-    function first(rows) { return " Start with " + rows[0].t + ": " + many(rows[0].n, "college credits", "colleges credit") + " it."; }
+    function first(rows) { return " Start with " + rows[0].t + ": " + many(rows[0].n, "college gives", "colleges give") + " CPL for it."; }
 
     // Programs that already count credit, at the college named or across the state.
     function counting() {
       var rows = programs(at), all = rows && counts(at ? programs("") : rows).length;
       if (!rows) return wait;
       if (!all) return out("The CPL counts did not load.", "See every program", { college: at });
-      if (!counts(rows).length) return out("No program at " + at + " counts credit yet. " + num(all) + (all === 1 ? " at another college does." : " at other colleges do."), "See those programs", { f: "here" });
-      return out("Credit for prior learning counts in " + many(counts(rows).length, "program", "programs") + (at ? " at " + at : "") + ".", "See the programs", { college: at, f: "here" });
+      if (!counts(rows).length) return out("No program at " + at + " counts CPL yet. " + num(all) + (all === 1 ? " at another college does." : " at other colleges do."), "See those programs", { f: "here" });
+      return out("CPL counts in " + many(counts(rows).length, "program", "programs") + (at ? " at " + at : "") + ".", "See the programs", { college: at, f: "here" });
     }
     // The credentials that earn credit; across the state, the ones a word names in the title or the issuer.
     function credentials(words, from) {
       var set = know.credentials(at);
       if (!set) return know.creditFailed() ? counting() : wait;
       var here = set.here, named = words && !at ? here.filter(know.carries(words)).sort(byMost("n")) : [];
-      if (named.length) return out(many(named.length, "credential from " + from + " earns", "credentials from " + from + " earn") + " credit." + first(named), "See the credentials", { words: words, lens: "creds" });
-      if (at && !here.length) return out("No credential earns credit at " + at + " yet. " + num(know.credentials("").here.length) + (know.credentials("").here.length === 1 ? " does at another college." : " do at other colleges."), "See the credentials", { lens: "creds" });
-      return out((at ? at + " awards credit for " + many(here.length, "credential", "credentials") : many(here.length, "credential earns", "credentials earn") + " credit at a California community college") + ".", "See the credentials", { college: at, lens: "creds" });
+      if (named.length) return out(many(named.length, "credential from " + from + " earns", "credentials from " + from + " earn") + " CPL." + first(named), "See the credentials", { words: words, lens: "creds" });
+      if (at && !here.length) return out("No credential earns CPL at " + at + " yet. " + num(know.credentials("").here.length) + (know.credentials("").here.length === 1 ? " does at another college." : " do at other colleges."), "See the credentials", { lens: "creds" });
+      return out((at ? at + " gives CPL for " + many(here.length, "credential", "credentials") : many(here.length, "credential earns", "credentials earn") + " CPL at a California community college") + ".", "See the credentials", { college: at, lens: "creds" });
     }
     function apprenticeships() {
       var rows = programs(at), test = know.carries("apprenticeship"), seen = {};
@@ -92,7 +92,7 @@
     }
     function fromSchool() {
       var m = whole();
-      return m ? mapOut(m, "A high school or adult school class can earn credit there.") : counting();
+      return m ? mapOut(m, "A high school or adult school class can earn CPL there.") : counting();
     }
     // A course at another college: the college decides on it today, and nothing here matches it yet, so the line promises
     // no credit. It says what the reader can do now.
@@ -125,8 +125,8 @@
       })[0];
       if (!one) return page(rows);
       function of(k) { return k < one.n ? num(k) + " of its " + many(one.n, "course", "courses") : one.n === 1 ? "Its one course" : "All " + num(k) + " of its courses"; }
-      return out((one.t + " at " + at + ". " + (one.h ? of(one.h) + (one.h === 1 ? " earns" : " earn") + " credit" + (one.ad ? ", and " + num(one.ad) + " could take one more credential." : ".")
-        : one.ad ? of(one.ad) + " could take a credential another college credits." : "")).trim(), "Open the program", { college: at, control: one.ctl });
+      return out((one.t + " at " + at + ". " + (one.h ? of(one.h) + (one.h === 1 ? " has" : " have") + " CPL" + (one.ad ? ", and " + num(one.ad) + " could take one more credential." : ".")
+        : one.ad ? of(one.ad) + " could take a credential that earns CPL at another college." : "")).trim(), "Open the program", { college: at, control: one.ctl });
     }
     function page(rows) {
       return out(rows.length ? many(rows.length, "program", "programs") + " at " + at + "." : "The catalog at " + at + " is not read yet.", "Open the college\u2019s page", { college: at });

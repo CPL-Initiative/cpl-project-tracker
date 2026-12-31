@@ -330,9 +330,9 @@
     out.push(h.title(r.t));
     if (all.length) say(listed([w.adult ? many(w.adult, "adult ed program") : "", w.nc ? many(w.nc, "noncredit program") : ""].filter(Boolean)) + (all.length === 1 ? " teaches toward " : " teach toward ")
       + (shared.length ? listed(shared.map(function (g) { return g.name; })) + ". This is one of " + (shared.length === 1 ? shared[0].of + " credentials under that name." : "the credentials under those names.") : "it."));
-    if (r.ask) say([r.ask.review ? "A college\u2019s record of it is being reviewed. " : "No California community college awards credit for it yet. ", asking(r, o)]);
-    if (w.teaches) say(w.teaches.who + " teaches this course, and " + listed(w.teaches.credit) + (w.teaches.credit.length === 1 ? " awards" : " award") + " credit for it.");
-    if (w.noncredit.length) say("At " + listed(w.noncredit) + ", noncredit training earns this credit.");
+    if (r.ask) say([r.ask.review ? "A college\u2019s record of it is being reviewed. " : "No California community college gives CPL for it yet. ", asking(r, o)]);
+    if (w.teaches) say(w.teaches.who + " teaches this course, and " + listed(w.teaches.credit) + (w.teaches.credit.length === 1 ? " gives" : " give") + " CPL for it.");
+    if (w.noncredit.length) say("At " + listed(w.noncredit) + ", noncredit training earns this CPL.");
     if (exam.length) say("A course named under a program has a credit version with exam credit in MAP. A student who completes the noncredit course can ask the college for that credit.");
     if (near.length && near.length < all.length) {
       out.push(h.heading("In " + region + " (" + near.length + ")"));

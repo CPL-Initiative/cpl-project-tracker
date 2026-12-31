@@ -106,7 +106,7 @@ const STOPS = ["Before college", "Apprenticeship", "Associate degree", "Bachelor
     const fig = rec.display.figure, courses = rec.display.counts;
     check("(c) the associate's sentence states the display build's figures",
       p.says === fig.total.min + " to " + fig.total.max + " units in the major. Apprenticeship training or an exam can earn all " + courses.courses + " courses." && courses.here === courses.courses, p.says);
-    check("(c) the stop says the same", p.stops[2].textContent.includes("All " + courses.here + " major courses earn credit"), p.stops[2].textContent);
+    check("(c) the stop says the same", p.stops[2].textContent.includes("All " + courses.here + " major courses have CPL"), p.stops[2].textContent);
     const file = JSON.parse(read(DIR + "cerritos.json")).programs["42158"].comes_from, both = file.filter((e) => /3600[23]/.test(e.control_number));
     const folded = root.querySelector(".cplpw-rstack").textContent;
     check("(c) the two certificates stand in the fold with their units", both.length === 2 && both.every((e) => folded.includes(e.title) && folded.includes(e.units[0] + " units")), folded.slice(0, 200));

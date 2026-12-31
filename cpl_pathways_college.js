@@ -79,13 +79,13 @@
     if (ctx.reading) return "Reading the programs…";
     function part(n) { return n < f.all ? num(n) + " of them" : f.all === 1 ? "it" : "all of them"; }
     var all = [W.many(f.all, "program"), go({ list: true })], here = " CPL counts in ";
-    if (ctx.counting && f.uncounted) return [all, ". Reading the credit…"];
+    if (ctx.counting && f.uncounted) return [all, ". Counting CPL…"];
     if (college && f.adopt) {
       return [[num(f.adopt), go({ f: "adopt" }), W.many(f.adopt, "program") + " with CPL to adopt"], " of ", all,
         (f.adopt === 1 ? " has" : " have") + " CPL to adopt."].concat(f.here ? [here, [W.many(f.here, "program"), go({ f: "here" }), W.many(f.here, "program") + " where CPL counts"], "."] : []);
     }
     return [all, "."].concat(f.here ? [here, [part(f.here), go({ f: "here" })], "."]
-      : f.adopt ? [" Another college credits a course in ", [part(f.adopt), go({ f: "adopt" })], "."] : []);
+      : f.adopt ? [" Another college gives CPL for a course in ", [part(f.adopt), go({ f: "adopt" })], "."] : []);
   }
 
   /* ── The college's programs, each pathway one row ──
@@ -99,7 +99,7 @@
     if (college && f.adopt) {
       on.forEach(function (p, i) { if (K.counts(p, "here") && (first < 0 || K.counts(p, "here") > K.counts(on[first], "here"))) first = i; });
       if (first > 0) on.unshift(on.splice(first, 1)[0]);
-      say = first > 0 ? "Most credit first, then most to adopt" : "Most to adopt first";
+      say = first > 0 ? "Most CPL first, then most to adopt" : "Most to adopt first";
     }
     var l = K.listed(on, college ? FEW.college : FEW.student, function (p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: !i }); }), foot = F.el("p", "cplps-more");
     if (by === "here" && f.here > 1) foot.appendChild(F.word("See all " + num(f.here) + " with CPL", go({ f: "here" })));
@@ -127,7 +127,7 @@
       title.className += " cplps-t";
       ask.setAttribute("aria-label", "Request Adopt: " + c.t);
       return F.el("li", null, [F.el("div", null, [title, c.i ? F.el("p", null, c.i) : null]),
-        F.el("p", null, [name + " teaches " + K.taught(c.course) + ". ", F.el("b", null, W.many(c.n, "college")), c.n === 1 ? " awards credit." : " award credit."]), ask]);
+        F.el("p", null, [name + " teaches " + K.taught(c.course) + ". ", F.el("b", null, W.many(c.n, "college")), c.n === 1 ? " gives CPL." : " give CPL."]), ask]);
     }, "See all " + K.num(n));
     l.more.appendChild(F.word("See all credentials", go({ lens: "creds" })));
     K.fill(V.creds, [K.heading("Credentials to adopt first"), l.ul, l.more]);

@@ -647,6 +647,7 @@ def _two_colleges():
     info = {s: {"slug": s, "college": n, "college_id": i} for s, n, i in (("here", "Here College", 1), ("there", "There College", 2))}
     ref = {"slugs": {"here": {"titles": {}, "controls": {"CCC000000001": R.join_key("WELD 10")}}, "there": {"titles": {}, "controls": {}}},
            "ctrl_college": {"CCC000000001": "111", "CCC000000009": "222"}, "slug_of_mis": {"111": "here", "222": "there"},
+           "named": {"CCC000000001": (R.join_key("WELD 10"), "Welding"), "CCC000000009": (R.join_key("PD 9"), "Product Design")},
            "mis_of_slug": {"here": "111", "there": "222"}, "info": info,
            "courses": {"here": {"CCC000000002": "Ethics in Justice", "CCC000000003": "Pipe Welding"}, "there": {"CCC000000009": "Product Design"}}}
     act = {s: {"by_key": {R.join_key(c): c for c in cs}, "by_norm": {}} for s, cs in (("here", ["WELD 10", "WELD 20"]), ("there", []))}
@@ -679,6 +680,74 @@ def _():
     assert col["slug"] == "here" and flags == ["coci_control_elsewhere"] and m["confidence"] == 30, (col, m, flags)
     col, m, flags = R.scored("PD 1", "Product Design", "CCC000000009", info["here"], act, ref)
     assert col["slug"] == "there" and flags == ["tenant_college_differs"] and m["confidence"] == 90, (col, m, flags)
+
+
+@check("GUARD: the other college holding the course the number names is no second signal: with neither the title nor the code "
+       "agreeing the outline stays with the college that published it, and either one agreeing keeps the route (S881)")
+def _():
+    info, ref, act = _two_colleges()
+    number, auto = "CCC000572195", R.join_key("AUTO 350")   # Rio Hondo's AUTO 350, on an active program there
+    ref["slugs"]["there"] = {"titles": {auto: "Selling Cars"}, "controls": {number: auto}}
+    ref["ctrl_college"][number], ref["named"][number] = "222", (auto, "Selling Cars")
+    act["there"]["by_key"][auto] = "AUTO 350"
+    physics = ("PHYS 113", "Problem Solving for Physics 103", number)   # Modesto's outline prints that number
+    col, m, flags = R.scored(*physics, info["here"], act, ref)
+    assert (col["slug"], flags, m["confidence"], m["flags"]) == ("here", ["coci_control_elsewhere"], 30, ["no_code_match"]), (col, m, flags)
+    # The number says nothing about this course, so the code and the title decide, and alone they stop at 70.
+    ref["slugs"]["here"]["titles"][R.join_key("PHYS 113")] = "Problem Solving for Physics 103"
+    col, m, flags = R.scored(*physics, info["here"], act, ref)
+    assert (col["slug"], m["match"], m["confidence"], m["flags"], m["record_code"]) == ("here", "code_title", 70, ["outside_active_programs"], None), m
+    act["here"]["by_key"][R.join_key("PHYS 113")] = "PHYS 113"
+    col, m, flags = R.scored(*physics, info["here"], act, ref)
+    assert (col["slug"], m["record_code"], m["confidence"], m["flags"]) == ("here", "PHYS 113", 70, []), m
+    for code, title in (("AUTO 350", "Automotive Sales and Service"), ("AUT 35", "Selling Cars")):
+        col, m, flags = R.scored(code, title, number, info["here"], act, ref)
+        assert col["slug"] == "there" and flags == ["tenant_college_differs"] and m["record_code"] == "AUTO 350", (code, col, m, flags)
+    # A filed read scored again moves the row home and keeps the outline's words.
+    row = {"tenant": "t", "code_printed": "PHYS 113", "code": "AUTO 350", "title": physics[1], "control_number": number, "why_none": None,
+           "outcomes": ["Solve problems."], "match": "control_number", "confidence": 95, "flags": ["missing_objectives", "tenant_college_differs"],
+           "college": "There College", "college_id": 2, "named_by": ["there"], "coci_title": "Selling Cars"}
+    assert R.settle_guest([row], {"t": info["here"]}, act, ref) == {("control_number", 95, "code_title", 70): 1}
+    assert (row["college"], row["code"], row["named_by"], row["outcomes"]) == ("Here College", "PHYS 113", ["here"], ["Solve problems."]), row
+    assert row["flags"] == ["missing_objectives", "coci_control_elsewhere"], row["flags"]
+
+
+@check("the ten courses live under another college's outline on 2026-12-31: six of the outlines go home, four stay (S881)")
+def _():
+    # The outline as printed; the course its number names on the state's list (Napa's is a closed one); where it belongs.
+    ten = [("PUBSERV 155", "Custodial Report Writing III", "AUTO 205", "General Motors Braking Systems", "home"),
+           ("FTVM 49", "Film, Television and Media Arts Independent Study", "HORT 112", "Plant Propagation and Production: Summer and Fall", "home"),
+           ("JOURN 106", "Introduction To Broadcast Journalism", "KIN ATH 513", "Intercollegiate Athletics - Swimming and Diving", "home"),
+           ("HISTORY 073", "Race & Racism In United States History", "HISTORY 081", "A HISTORY OF WORKING PEOPLE IN THE UNITED STATES I", "home"),
+           ("JOURNAL 219-3", "Techniques For Staff Editors III", "MATH 93", "Foundational Mathematics for Statistics", "home"),
+           ("BIOL 123H", "Honors Evolution", "PHOT 101", "Film Photography II", "home"),
+           ("CHICANO 008", "The Mexican-American In The History Of The United States II", "CHICANO 8", "THE MEXICAN-AMERICAN IN THE HISTORY OF THE UNITED STATES II", "there"),
+           ("COMM 122", "Intercultural Communication", "COMM 122", "Intercultural Communication", "there"),
+           ("CH DEV 034", "Observing And Recording Children's Behavior", "CH DEV 034", "OBSERVING AND RECORDING CHILDREN'S BEHAVIOR", "there"),
+           ("ECOL 10", "Environment-Concepts and Issues", "ECOL 10", "Environment-Concepts and Issues", "there")]
+    for code, title, named, named_title, want in ten:
+        info, ref, act = _two_colleges()
+        ref["ctrl_college"]["CCC000000777"], ref["named"]["CCC000000777"] = "222", (R.join_key(named), named_title)
+        col, m, flags = R.scored(code, title, "CCC000000777", info["here"], act, ref)
+        assert col["slug"] == {"home": "here", "there": "there"}[want], (code, col, flags)
+        assert flags == [{"home": "coci_control_elsewhere", "there": "tenant_college_differs"}[want]], (code, flags)
+
+
+@check("the move of 2026-12-31: each row's before and after stand in the receipt, the file and its undo alike, and the after is "
+       "the reader's own flags and score (S881)")
+def _():
+    base = os.path.join(ROOT, "kb", "migrations", "2026-12-31_s881_outlines_home")
+    rec = json.load(open(base + "_receipt.json", encoding="utf-8"))
+    there, undo = (open(base + end, encoding="utf-8").read() for end in (".sql", "_rollback.sql"))
+
+    def held(v):
+        return "'%s', '%s', %d, array[%s]::text[]" % (v["college"], v["course_code"], v["confidence"], ",".join("'%s'" % f for f in v["flags"]))
+    assert len(rec["moved"]) == 12 and len(rec["outlines"]) == 6, rec["moved"]
+    for r in rec["moved"]:
+        b, a = held(r["before"]), held(r["after"])
+        assert "(%d, '%s', %s, %s)" % (r["id"], r["md5"], b, a) in there and "(%d, '%s', %s, %s)" % (r["id"], r["md5"], a, b) in undo, r
+        assert "tenant_college_differs" in r["before"]["flags"] and "tenant_college_differs" not in r["after"]["flags"], r
+        assert r["after"]["confidence"] == R.CONF_NO_CONTROL and r["after"]["flags"][0] == "coci_control_elsewhere", r
 
 
 @check("SETTLE scores filed rows again in place: its words and its own flags stay, and a second pass moves nothing")
