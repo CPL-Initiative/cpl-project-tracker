@@ -67,9 +67,9 @@
   var f = { q: "", colleges: {}, regions: {}, areas: {}, sectors: {}, types: {}, rec: {}, standing: { awarded: true }, sort: "field" };
   var FOLD_KEY = "cpl_catalog_folds";
   var folds = (function () {
-    var d = { intro: false, review: true, grp: {}, rv: {} };
+    var d = { review: true, grp: {}, rv: {} };
     try { var v = JSON.parse(localStorage.getItem(FOLD_KEY) || "null"); if (v && typeof v === "object") {
-      if (typeof v.intro === "boolean") d.intro = v.intro; if (typeof v.review === "boolean") d.review = v.review;
+      if (typeof v.review === "boolean") d.review = v.review;
       if (v.grp && typeof v.grp === "object") d.grp = v.grp; if (v.rv && typeof v.rv === "object") d.rv = v.rv; } } catch (e) { /* private window */ }
     return d;
   })();
@@ -1408,15 +1408,9 @@
 
   /* ── Folds (#3405): layout, remembered; filters never are ───────────────────────── */
   function foldSave() {
-    try { localStorage.setItem(FOLD_KEY, JSON.stringify({ intro: folds.intro, review: folds.review, grp: folds.grp, rv: folds.rv })); } catch (e) { /* private window */ }
+    try { localStorage.setItem(FOLD_KEY, JSON.stringify({ review: folds.review, grp: folds.grp, rv: folds.rv })); } catch (e) { /* private window */ }
   }
   function paintFolds() {
-    var hero = document.querySelector(".hero"), ib = document.querySelector('[data-fold="intro"]');
-    if (ib) {
-      ib.setAttribute("aria-expanded", String(folds.intro));
-      $("ad-intro").hidden = !folds.intro; $("ad-hero").hidden = !folds.intro;
-      if (hero) hero.classList.toggle("intro-closed", !folds.intro);
-    }
     var rb = document.querySelector('[data-fold="review"]');
     if (rb) { rb.setAttribute("aria-expanded", String(folds.review)); rb.setAttribute("data-word", folds.review ? "Hide" : "Show"); $("ad-review-body").hidden = !folds.review; }
   }
@@ -1477,16 +1471,31 @@
     $("kpi-harvested").hidden = !state.hasHarvested;
     $("kpi-scope").hidden = !filtered();
     $("ad-clear-top").hidden = atDefault();
+    var on = tileInUse();
+    ["kpi-awarded", "kpi-colleges", "kpi-harvested"].forEach(function (id) { $(id).setAttribute("aria-pressed", String(id === on)); });
   }
-  // A tile opens what it counts: the filters stay, the credit status becomes the tile's.
+  // The figure in use (Sam, 2026-12-31: figures "clickable as filters"): the one credit status the list is held to, or
+  // the colleges' own view of it.
+  function tileInUse() {
+    var ks = keys(f.standing), one = ks.length === 1 ? ks[0] : "";
+    if (one === (state.sc ? "here" : "awarded")) return state.view === "matrix" ? "kpi-colleges" : "kpi-awarded";
+    return one === "harvested" ? "kpi-harvested" : "";
+  }
+  // A tile opens what it counts: the filters stay, the credit status becomes the tile's. A second press lets go of it.
   function wireTiles() {
-    function go(std, view) {
-      if (std) { f.standing = {}; f.standing[std] = true; state.hadScope = !!state.sc; redrawPickers(); }
-      setView(view); $("results").scrollIntoView();
+    function wireOne(id, status, view, after) {
+      $(id).addEventListener("click", function () {
+        var off = tileInUse() === id, std = off ? after() : status();
+        f.standing = {}; if (std) f.standing[std] = true;
+        state.hadScope = !!state.sc; redrawPickers();
+        setView(off && view === "matrix" ? "list" : view);
+        if (!off) $("results").scrollIntoView();
+      });
     }
-    $("kpi-awarded").addEventListener("click", function () { go(state.sc ? "here" : "awarded", "list"); });
-    $("kpi-colleges").addEventListener("click", function () { go(state.sc ? "here" : "awarded", "matrix"); });
-    $("kpi-harvested").addEventListener("click", function () { go("harvested", "table"); });
+    var credit = function () { return state.sc ? "here" : "awarded"; };
+    wireOne("kpi-awarded", credit, "list", function () { return ""; });
+    wireOne("kpi-colleges", credit, "matrix", credit);
+    wireOne("kpi-harvested", function () { return "harvested"; }, "table", credit);
   }
 
   function wire() {

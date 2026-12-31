@@ -1,38 +1,14 @@
 {
  "_about": "Pre-fills for the CER's unclassified titles, written each night by kb/_cer_procedures.py from the procedures in kb/cer_procedures.json and the classifier. No page reads it since the reference tab retired. A pre-fill no reason holds is also saved to kb_curation under its procedure's cohort (Open Asks Sheet 94 card 2, 2026-10-18); a held one waits for the curator's Save. Rows with a saved assignment are never here.",
- "_generated_at": "2026-12-30T15:39:07Z",
- "_queue_count": 4,
+ "_generated_at": "2026-12-31T15:48:25Z",
+ "_queue_count": 1,
  "_counts": {
-  "staged": 4,
+  "staged": 1,
   "needs_you": 1,
   "not_yet_asked": 0
  },
  "_residual": [],
  "staged": {
-  "ACCTG 001-Introductory Accounting I - Credit By Exam": {
-   "title": "Introductory Accounting I",
-   "issuer": "California Community Colleges",
-   "via": "identity",
-   "confidence": 0.8,
-   "note": "Rule 5c: the college's own title for ACCTG 1; issuer = CCC.",
-   "procedure": "course-identity"
-  },
-  "BUS 005-Business Law I - Credit by Exam": {
-   "title": "Business Law I",
-   "issuer": "California Community Colleges",
-   "via": "identity",
-   "confidence": 0.8,
-   "note": "Rule 5c: the college's own title for BUS 5; issuer = CCC.",
-   "procedure": "course-identity"
-  },
-  "CLEP Financial Accounting Examination": {
-   "title": "CLEP Financial Accounting",
-   "issuer": "College Board",
-   "confidence": 0.95,
-   "via": "clep",
-   "note": "College Board's CLEP exam name, levels folded in, read from the title.",
-   "procedure": "brand-family"
-  },
   "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Valley HS": {
    "title": "Automotive Maintenance and Light Repair",
    "issuer": "Valley High School",

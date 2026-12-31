@@ -17978,7 +17978,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "BUSI M1407": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Business",
 "source": null,
 "top": "top_differs",
@@ -28450,7 +28450,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "CRIM M1367": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Administration of Justice",
 "source": null,
 "top": "top_agrees",
@@ -28646,7 +28646,7 @@
 "verdict": "unsettled"
 },
 "CRIM M1396": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Administration of Justice",
 "source": null,
 "top": "top_agrees",
@@ -36836,7 +36836,7 @@
 "verdict": "unsettled"
 },
 "ELEC M1049": {
-"desc": "desc_agrees_thin",
+"desc": "no_desc",
 "discipline": "Electricity",
 "source": null,
 "top": "top_agrees",
@@ -41344,7 +41344,7 @@
 "verdict": "unsettled"
 },
 "ENTR M1003": {
-"desc": "desc_differs_thin",
+"desc": "no_desc",
 "discipline": "Small Business Development",
 "source": "top_code",
 "top": "top_agrees",
@@ -43115,7 +43115,7 @@
 "verdict": "confirmed_by_description"
 },
 "ETHS M1199": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_close",
 "discipline": "Ethnic Studies",
 "source": null,
 "top": "top_agrees",
@@ -45698,7 +45698,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "FIRE M1288": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Fire Technology",
 "source": null,
 "top": "top_agrees",
@@ -46783,7 +46783,7 @@
 "verdict": "for_a_curator"
 },
 "FMED M1032": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Media Production",
 "source": "top_code",
 "top": "top_differs",
@@ -52887,7 +52887,7 @@
 "verdict": "unsettled"
 },
 "HLTH M1199": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Health",
 "source": null,
 "top": "no_top",
@@ -54308,11 +54308,11 @@
 "verdict": "confirmed_by_description"
 },
 "HTEC M1012": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_clear",
 "discipline": "Health Care Ancillaries",
 "source": null,
 "top": "no_top",
-"verdict": "unsettled"
+"verdict": "confirmed_by_description"
 },
 "HTEC M1014": {
 "desc": "desc_differs_clear",
@@ -57626,7 +57626,7 @@
 "verdict": "unsettled"
 },
 "IDST M9021": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Interdisciplinary Studies",
 "source": "top_division",
 "top": "no_top",
@@ -57766,11 +57766,11 @@
 "verdict": "for_a_curator"
 },
 "IDST M9045": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Interdisciplinary Studies",
 "source": "top_division",
 "top": "no_top",
-"verdict": "unsettled"
+"verdict": "for_a_curator"
 },
 "IDST M9048": {
 "desc": "desc_differs_clear",
@@ -57843,11 +57843,11 @@
 "verdict": "unsettled"
 },
 "IDST M9058": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Interdisciplinary Studies",
 "source": "top_division",
 "top": "no_top",
-"verdict": "unsettled"
+"verdict": "for_a_curator"
 },
 "IDST M9059": {
 "desc": "desc_differs_close",
@@ -59551,11 +59551,11 @@
 "verdict": "unsettled"
 },
 "IDST M9344": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Interdisciplinary Studies",
 "source": null,
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "IDST M9345": {
 "desc": "desc_differs_clear",
@@ -69848,7 +69848,7 @@
 "verdict": "unsettled"
 },
 "MATH M1061": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Mathematics",
 "source": null,
 "top": "top_agrees",
@@ -69974,11 +69974,11 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "MATH M1090": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Mathematics",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "MATH M1094": {
 "desc": "desc_agrees_close",
@@ -70345,7 +70345,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "MATH M1231": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Mathematics",
 "source": null,
 "top": "top_agrees",
@@ -70506,7 +70506,7 @@
 "verdict": "unsettled"
 },
 "MATH M1285": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Mathematics",
 "source": null,
 "top": "top_agrees",
@@ -70534,7 +70534,7 @@
 "verdict": "unsettled"
 },
 "MATH M1298": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Mathematics",
 "source": null,
 "top": "top_agrees",
@@ -71220,7 +71220,7 @@
 "verdict": "for_a_curator"
 },
 "MBSK M9061": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Mathematics-Basic Skills: Noncredit",
 "source": null,
 "top": "no_top",
@@ -71318,7 +71318,7 @@
 "verdict": "for_a_curator"
 },
 "MGMT M1016": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Management",
 "source": null,
 "top": "top_agrees",
@@ -94097,9 +94097,9 @@
 }
 },
 "counts": {
-"confirmed_by_description": 1686,
-"confirmed_by_description_and_top": 1829,
-"for_a_curator": 2706,
-"unsettled": 7221
+"confirmed_by_description": 1687,
+"confirmed_by_description_and_top": 1828,
+"for_a_curator": 2707,
+"unsettled": 7220
 }
 }

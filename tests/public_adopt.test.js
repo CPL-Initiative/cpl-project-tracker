@@ -221,6 +221,10 @@ function pick(d, id, key, on) {
   d.getElementById("ad-clear").click();
   check("the tiles count the state with no filter", kpi("kpi-awarded") === "3" && kpi("kpi-colleges") === "3" && kpi("kpi-harvested") === "2"
     && d.querySelector("#kpi-awarded span").textContent === "Credentials with credit" && d.getElementById("kpi-scope").hidden);
+  // Sam, 2026-12-31: figures "clickable as filters". The one in use says so, and a second press lets go of it.
+  const inUse = () => ["kpi-awarded", "kpi-colleges", "kpi-harvested"].filter((id) => d.getElementById(id).getAttribute("aria-pressed") === "true").join(), presses = [inUse()];
+  for (const id of ["kpi-colleges", "kpi-colleges", "kpi-awarded", "kpi-awarded", "kpi-harvested", "kpi-harvested"]) { d.getElementById(id).click(); presses.push(inUse()); }
+  check("a figure in use says so, one at a time, and a second press lets go of it", presses.join("|") === "kpi-awarded|kpi-colleges|kpi-awarded||kpi-awarded|kpi-harvested|kpi-awarded", presses.join("|"));
   pick(d, "pk-sector", "11", true);
   check("the tiles follow the field, whatever the credit status", kpi("kpi-awarded") === "1" && kpi("kpi-colleges") === "2" && kpi("kpi-harvested") === "1");
   d.getElementById("kpi-harvested").click();
@@ -462,13 +466,9 @@ function pick(d, id, key, on) {
       }
     }
   }
-  // #3405: the folds. The introduction starts closed; groups start open; each folds and the state is layout.
-  check("the introduction, photos and Start with start closed", d.getElementById("ad-intro").hidden && d.getElementById("ad-hero").hidden
-    && d.querySelector('[data-fold="intro"]').getAttribute("aria-expanded") === "false" && d.querySelector(".hero").classList.contains("intro-closed"));
-  d.querySelector('[data-fold="intro"]').click();
-  check("About opens the introduction and is remembered", !d.getElementById("ad-intro").hidden && !d.getElementById("ad-hero").hidden
-    && JSON.parse(d.defaultView.localStorage.getItem("cpl_catalog_folds")).intro === true);
-  d.querySelector('[data-fold="intro"]').click();
+  // Sam, 2026-12-31: "delete explainer text". No About word and no introduction; Start with and the photos stand open.
+  check("Start with and the photos stand open, and no About word or explainer is on the page", !d.querySelector('[data-fold="intro"], .lede, #ad-intro')
+    && !d.getElementById("ad-hero").hidden && !d.querySelector(".start").closest("[hidden]"));
   const gb = d.querySelector("#ad-list .grp-h .fold-h");
   check("a field group starts open", gb.getAttribute("aria-expanded") === "true" && !d.getElementById(gb.getAttribute("aria-controls")).hidden);
   gb.click();
@@ -601,7 +601,6 @@ function pick(d, id, key, on) {
   const go = async (sel, view, sign) => { const b = W.querySelector(sel); if (b) b.click(); await tick(40); look(view, sign); };
   await tick(60);
   look("a college", "#ad-adopt .cred");
-  await go(".fold-intro", "About", "#ad-intro:not([hidden])");
   for (const id of ["pk-college", "pk-region", "pk-sector", "pk-type", "pk-standing"]) {
     await go("#" + id + " .pick-btn", id, "#" + id + " .pp-done");
     W.querySelector("#" + id + " .pp-done").click();
@@ -628,7 +627,7 @@ function pick(d, id, key, on) {
     "Show the introduction", "Counted for the filters", "Also matching with another", "A column heading picks", "press it (?:for|to)", "Every line is quoted", "your place here stays", "nightly watch", "could not be read"];
   const back = CUT.filter((x) => new RegExp(x, "i").test(said)), missed = walked.filter((x) => !x[1]).map((x) => x[0]);
   [missed, longs, unspoken, back].filter((x) => x.length).forEach((x) => console.log(x.join(" | ")));
-  check("the words walk reached every view it names", walked.length === 18 && !missed.length);
+  check("the words walk reached every view it names", walked.length === 17 && !missed.length);
   check("no button runs past four words, a name from the data aside", !longs.length);
   check("a short button's spoken name starts with its visible words", !unspoken.length);
   check("the sentences that explained the page stay cut", !back.length);
@@ -638,7 +637,7 @@ function pick(d, id, key, on) {
   check("the Library's tokens, full width", /--heading: #082B61/.test(PAGE) && /--gold: #F4B300/.test(PAGE) && !/1320px/.test(PAGE));
   check("dark only when picked", !/prefers-color-scheme: dark/.test(PAGE));
   check("named the Credential Catalog and indexable (Sheet 148)", /<h1 id="ad-title">Credential Catalog<\/h1>/.test(PAGE) && !/noindex/.test(PAGE));
-  check("the intro says many, and the page's own words carry no bare CPL or MAP", /award credit for many of the credentials/.test(main) && !/\bCPL\b(?!-AI)/.test(main.replace(/<!--[\s\S]*?-->/g, "")) && !/\bMAP\b(?! exhibits)/.test(main.replace(/<!--[\s\S]*?-->/g, "")));
+  check("the page's own words carry no bare CPL or MAP, and none explain the page", !/award credit for many of the credentials/.test(main) && !/\bCPL\b(?!-AI)/.test(main.replace(/<!--[\s\S]*?-->/g, "")) && !/\bMAP\b(?! exhibits)/.test(main.replace(/<!--[\s\S]*?-->/g, "")));
   check("the Library links the Catalog", /href="\.\/adopt\/"[^>]*>Credential Catalog</.test(fs.readFileSync("library/index.html", "utf8")));
   check("a skip link, one h1, three tiles, five Start with words", /class="skip-link"/.test(PAGE) && (PAGE.match(/<h1/g) || []).length === 1 && (PAGE.match(/class="kpi"/g) || []).length === 5 && (PAGE.match(/data-start=/g) || []).length === 5);
   // S815 (2026-12-15): the Library's hero here too, now the My CPL Story students through the shared component.

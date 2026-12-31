@@ -1579,7 +1579,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reclustering_s648_out/<date>/post_read.json` | scripts: `kb/_reclustering_s648_dryrun.py` | — |
 | `kb/reference/CIPCode2020.csv` | scripts: `excel_to_dashboard.py`, `kb/_build_cip_crosswalk.py`, `kb/_build_it_ai_credential_catalog.py` | — |
 | `kb/reference/apprenticeship_sprint_goals.json` | scripts: `excel_to_dashboard.py` | — |
-| `kb/reference/area_hunt_seeds.json` | scripts: `kb/_collect_hunts.py`, `kb/_item1_round.py`, `kb/hunt_rows.py`, `scripts/close_job_rulings.py`, `scripts/cobix_merge.py` | scripts: `kb/_item1_round.py` |
+| `kb/reference/area_hunt_seeds.json` | scripts: `kb/_collect_hunts.py`, `kb/_item1_round.py`, `kb/hunt_rows.py`, `scripts/ci_fast_select.py`, `scripts/close_job_rulings.py`, `scripts/cobix_merge.py` | scripts: `kb/_item1_round.py` |
 | `kb/reference/asccc_area_map.json` | scripts: `kb/_apply_asccc_areas.py` | — |
 | `kb/reference/authority_subject_codes.json` | scripts: `kb/_build_cr_reference.py`, `kb/_seed_authority_codes.py` | scripts: `kb/_seed_authority_codes.py` |
 | `kb/reference/blocked_catalog_hunt.json` | scripts: `kb/_blocked_catalogs.py` | — |
@@ -1610,7 +1610,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/cor_source_found.json` | scripts: `kb/_cor_source_found.py` | — |
 | `kb/reference/cos_certifications.json` | scripts: `kb/_build_it_ai_credential_catalog.py`, `kb/_match_cos_authority.py`, `kb/_suggest_unclassified.py`, `kb/_sync_cos_certifications.py` | scripts: `kb/_sync_cos_certifications.py` · committed by: `cos-authority-sync.yml` |
 | `kb/reference/count_labels.json` | scripts: `kb/_catalog_coverage.py` | — |
-| `kb/reference/course_list_additions.csv` | scripts: `kb/course_list.py` | — |
+| `kb/reference/course_list_additions.csv` | scripts: `kb/course_list.py`, `kb/state_courses.py` | — |
 | `kb/reference/courses_rulings_<date>_cross_listed.csv` | scripts: `kb/_file_courses_dec27.py` | — |
 | `kb/reference/courses_rulings_<date>_folds.csv` | scripts: `kb/_file_courses_dec26.py` | — |
 | `kb/reference/courses_rulings_<date>_subjects.csv` | scripts: `kb/_file_courses_dec26.py`, `kb/_file_courses_dec27.py` | — |
@@ -1715,7 +1715,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/status/canonical_lists_registry.json` | scripts: `kb/_build_deck_numbers.py` | — |
 | `kb/status/cdc_integrations.json` | modules: `commons_data_integrations.js` · scripts: `kb/_build_cdc_sharing.py`, `kb/_build_deck_numbers.py` | — |
 | `kb/status/cdc_sharing.json` | modules: `commons_data_sharing.js` · scripts: `kb/_build_cdc_sharing.py` | — |
-| `kb/status/collect_hunts.json` | scripts: `kb/_collect_hunts.py`, `scripts/close_job_rulings.py`, `scripts/pr_change_same.py` | committed by: `commons-data-main.yml`, `course-outline-census.yml`, `daily-dashboard.yml` |
+| `kb/status/collect_hunts.json` | scripts: `kb/_collect_hunts.py`, `scripts/ci_fast_select.py`, `scripts/close_job_rulings.py`, `scripts/pr_change_same.py` | committed by: `commons-data-main.yml`, `course-outline-census.yml`, `daily-dashboard.yml` |
 | `kb/status/collected_first_listed.json` | scripts: `kb/_collected_first_listed.py` | — |
 | `kb/status/commons.json` | tabs: `coci-lookup`, `cpl-pathways`, `library`, `program-requirements` · scripts: `kb/_build_commons_status.py`, `kb/_mapped_remint.py` | committed by: `cer-procedures.yml`, `commons-data-main.yml`, `daily-dashboard.yml` |
 | `kb/status/commons_data.json` | tabs: `coci-lookup`, `commons`, `cpl-pathways`, `program-requirements` · scripts: `kb/_build_commons_data_status.py`, `kb/_build_commons_status.py`, `kb/_build_deck_numbers.py`, `kb/_build_how_numbers.py`, `kb/_collection_paths_from_receipts.py`, `kb/_cor_still_needed.py`, `kb/_outline_read_state.py`, `kb/_subject_sources.py`, `scripts/innovation_showcase/build.py`, `scripts/next_slo_colleges.py`, `scripts/pr_change_same.py` | committed by: `commons-data-main.yml` |
@@ -2005,7 +2005,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `scripts/pin_status_data.sh` | workflows: `js-tests.yml` | — |
 | `scripts/pr_change_same.py` | workflows: `js-tests.yml` | — |
 | `scripts/publish_skyview_desc_shards.sh` | workflows: `daily-dashboard.yml`, `skyview-desc-shards.yml` | — |
-| `scripts/push_run_files.sh` | workflows: `cer-procedures.yml`, `harvest-gap-census.yml` | — |
+| `scripts/push_run_files.sh` | workflows: `cer-procedures.yml`, `harvest-gap-census.yml`, `mid-outcomes-compare.yml` | — |
 | `scripts/queue_status.py` | workflows: `harvest-gap-census.yml` | — |
 | `scripts/repo_size_guard.py` | workflows: `cor-wave-intake.yml`, `js-tests.yml`, `repo-size-guard.yml` | — |
 | `scripts/report.json` | none found | modules: `scripts/live_pages.js` |
@@ -2375,6 +2375,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/outline_hunt_test.py` | workflows: `js-tests.yml` | — |
 | `tests/outline_read_state_test.py` | workflows: `js-tests.yml` | — |
 | `tests/outline_readers_s791_test.py` | workflows: `js-tests.yml` | — |
+| `tests/outline_reread_opened_pages_test.py` | workflows: `js-tests.yml` | — |
 | `tests/outline_template_hosts_test.py` | workflows: `js-tests.yml` | — |
 | `tests/over_merged_gate_removed_test.py` | workflows: `js-tests.yml` | — |
 | `tests/pages_allowlist.test.js` | scripts: `scripts/ci_fast_select.py` · workflows: `js-tests.yml` | — |
@@ -2585,6 +2586,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/push_run_files_test.py` | workflows: `js-tests.yml` | — |
 | `tests/queue_lock_test.py` | workflows: `js-tests.yml` | — |
 | `tests/queue_status_test.py` | workflows: `js-tests.yml` | — |
+| `tests/reader_notes_test.py` | workflows: `js-tests.yml` | — |
 | `tests/reader_page_checks_recall_test.py` | workflows: `js-tests.yml` | — |
 | `tests/reader_page_checks_test.py` | workflows: `js-tests.yml` | — |
 | `tests/receipt_move_gate_test.py` | workflows: `js-tests.yml`, `receipt-slim.yml` | — |
@@ -2715,6 +2717,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `wrong_page_round_s880_<date>.json` | scripts: `kb/_program_confidence_bar.py` | — |
 | `wrong_page_round_s880b_<date>.json` | scripts: `kb/_program_confidence_bar.py` | — |
 | `wrong_page_round_s881_<date>.json` | scripts: `kb/_program_confidence_bar.py` | — |
+| `wrong_page_round_s881b_<date>.json` | scripts: `kb/_program_confidence_bar.py` | — |
 
 ## External services
 
@@ -2989,5 +2992,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 556 Supabase tables · 74 RPCs · 16 edge functions · 1935 file
-datasets · 234 external services · 938 consumers · 89 workflows · 38 tabs.
+Coverage: 556 Supabase tables · 74 RPCs · 16 edge functions · 1938 file
+datasets · 234 external services · 939 consumers · 89 workflows · 38 tabs.
