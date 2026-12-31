@@ -1145,10 +1145,46 @@ def held_outcomes(out_root: str, folder: str, url: str, slugs: list[str], void=(
     return have
 
 
-def new_only(courses: list[dict], have: dict) -> tuple[list[dict], dict]:
+SETTLED_DAYS = 30   # an opened page that printed nothing is not asked again by the same parser for this long
+
+
+def opened_with_nothing(host_dir: str, fingerprint: str, now: datetime | None = None, void=()) -> dict:
+    """_read_key -> (run, date) for every course whose NEWEST complete filed read under host_dir answered HTTP 200 or
+    404, was parsed by today's parser (the slice's parser_fingerprint is `fingerprint`) and is no older than
+    SETTLED_DAYS. new_only() leaves such a course out of a reread when no filed read holds SLOs for it: the page was
+    opened, this parser read it, and it printed no outcome for the college, or the address holds no page
+    (hunt-courses-reread-repeats-loaded-read: San Diego City's 282 outlines that print none for City, Orange Coast's
+    36 codes that answer 404, Los Medanos's 42 empty pages and 115 of Foothill's were asked again by every reread).
+    Nothing leaves for good: a parser change makes another fingerprint, a failed or timed-out page is another status,
+    and after SETTLED_DAYS the course is asked again (Sam, 2026-12-02: no college leaves the hunt)."""
+    now = now or datetime.now(timezone.utc)
+    newest: dict[tuple, tuple] = {}
+    for path in sorted(glob.glob(os.path.join(host_dir, "read_*_p*of*.json"))):
+        d = json.load(open(path))
+        if not d.get("complete") or str(d.get("run")) in void:
+            continue
+        at = d.get("at") or ""
+        for row in d.get("rows") or []:
+            k = _read_key(row)
+            if k not in newest or at >= newest[k][0]:
+                newest[k] = (at, str(d.get("run")), d.get("parser_fingerprint"), row.get("status"))
+    out = {}
+    for k, (at, run, fp, status) in newest.items():
+        try:
+            age = (now - datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).days
+        except ValueError:
+            continue                                    # an undated read settles nothing
+        if status in (200, 404) and fp and fp == fingerprint and 0 <= age <= SETTLED_DAYS:
+            out[k] = (run, at[:10])
+    return out
+
+
+def new_only(courses: list[dict], have: dict, opened: dict | None = None) -> tuple[list[dict], dict]:
     """(the wanted courses no filed read holds SLOs for, the count line the read's head carries). The reread of a loaded
     college asks only for these (hunt-courses-reread-repeats-loaded-read; #4365: City College of San Francisco's
-    reread asked for 1,422 loaded pages to find 2 new courses). A course a read answered with no SLOs is asked again.
+    reread asked for 1,422 loaded pages to find 2 new courses). A course a read answered with no SLOs is asked again,
+    except one in `opened` (opened_with_nothing): its newest read is recent, by today's parser, and found no outcome
+    or no page, so the same read again would find the same. Those are counted and named on the count line.
     On a district's outlines a course is held once the group of every asked college that names it printed SLOs
     (college_groups, by the outline's own host), so an outline that prints Mesa's alone is still asked for City."""
     slugs = sorted({s for c in courses for s in c.get("named_by") or []})
@@ -1157,9 +1193,21 @@ def new_only(courses: list[dict], have: dict) -> tuple[list[dict], dict]:
     def is_held(c: dict) -> bool:
         titles = [t for s, t in groups[host_slug(c.get("report") or "")].items() if s in (c.get("named_by") or [])]
         return _read_key(c) in have or bool(titles) and all(_read_key(c) + (t,) in have for t in titles)
-    left = [c for c in courses if not is_held(c)]
-    return left, {"wanted_all": len(courses), "already_read": len(courses) - len(left), "asked": len(left),
-                  "why": "a complete filed read already holds SLOs for the courses not asked again"}
+    not_held = [c for c in courses if not is_held(c)]
+    left = [c for c in not_held if _read_key(c) not in (opened or {})]
+    count = {"wanted_all": len(courses), "already_read": len(courses) - len(not_held), "asked": len(left),
+             "why": "a complete filed read already holds SLOs for the courses not asked again"}
+    if opened is not None:
+        aside = [c for c in not_held if _read_key(c) in opened]
+        runs: dict[str, int] = {}
+        for c in aside:
+            runs[opened[_read_key(c)][0]] = runs.get(opened[_read_key(c)][0], 0) + 1
+        count.update(opened_with_nothing=len(aside), opened_runs=dict(sorted(runs.items())),
+                     opened_codes=sorted(c.get("code") or "" for c in aside),
+                     opened_why="its newest read, by this parser and no older than %d days, opened the page and found "
+                                "no outcome for the college, or no page (HTTP 404); asked again after a parser change "
+                                "or %d days" % (SETTLED_DAYS, SETTLED_DAYS))
+    return left, count
 
 
 def college_groups(host: str, slugs: list[str]) -> dict[str, str]:
@@ -4057,10 +4105,16 @@ def main(argv=None) -> int:
                                  a.catalog, os.path.relpath(guest, os.path.dirname(HERE)),
                                  os.path.relpath(os.path.join(OUT_DIR, host), os.path.dirname(HERE)), len(courses)))
         courses, skipped = new_only(courses, held_outcomes(OUT_DIR, host, index["url"],
-                                                           [s for s in a.slugs.split(",") if s], void))
+                                                           [s for s in a.slugs.split(",") if s], void),
+                                    opened_with_nothing(os.path.join(OUT_DIR, host), parser_fingerprint(index["url"]),
+                                                        void=void))
         # Every skip counted and printed with its reason.
         print("--new-only: %d of %d wanted courses are not asked again (%s); %d asked" % (
             skipped["already_read"], skipped["wanted_all"], skipped["why"], skipped["asked"]), flush=True)
+        if skipped["opened_with_nothing"]:
+            print("--new-only: %d more are not asked again (%s): %s; runs %s" % (
+                skipped["opened_with_nothing"], skipped["opened_why"], ", ".join(skipped["opened_codes"]),
+                skipped["opened_runs"]), flush=True)
         # A part past the asked courses reads nothing. It still files its slice, empty and complete, so the queue and
         # the loader's whole_run_problem read the run as filed whole (COBIx on #4770).
         empty_part = a.part > max(1, len(courses))
