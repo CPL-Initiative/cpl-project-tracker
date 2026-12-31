@@ -983,6 +983,10 @@ the trial. #5592: a press on a program always counts. What stands and what is ne
 - **Look at a live page where its database answers.** A session's workspace reaches the site and not Supabase, so its live looks draw stand-in rows. The first look on GitHub's runner found the letter saying *No email on file* at 19 colleges that name two CPL coordinators in one cell ([#5934](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5934)). *Live pages* ([#5935](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5935)) opens 16 pages this way every night.
 - **Read the tab that is showing.** `#coci-lookup/courses` forwards to `#commons/lists/courses`, and the tab it left still holds *Loading the COCI catalog*, so a check that read the old tab reported a list that never loads. A drop-down's options are not words on the page either: every college stands on one.
 
+## S881, December 31 (2026), before 4:30 AM PT: a program with no record, and a stand-in for what is missing ([#5937](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5937), [#5941](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5941))
+
+**Set a count of what is missing against the page's own list before anyone hears it.** The builder found 650 active programs with courses on the state's list and no catalog record, and Sam heard that they were missing from CPL Pathways. The page already listed most of them, among 943 programs its colleges' current catalogs do not print; 222 were left, and he had the right number within minutes. About 80 of those show the state's list now. **A stand-in never joins the count of what is on file.** A program with no record stands in a file of its own, because a row in the records table would count as a catalog record. The statewide outline's objectives had to be rows, 898 of them, so they carry a flag that the counters leave out (`STAND_IN_FLAGS` in `kb/loaded_outranks_notes.py`); without it, ten colleges with no outcomes of their own would have read as loaded. Find who counts a table before you add a stand-in to it.
+
 ## Moved from the My College lane (S881, first checkpoint, December 30, 2026)
 
 These paragraphs stood in [`my-college-action-page`](reference/lanes/my-college-action-page.md) until CPL Pathways took a lane of its own, [`cpl-pathways`](reference/lanes/cpl-pathways.md). They are word for word, with their links pointed from here. What is still true of them is in that lane.
@@ -1016,3 +1020,87 @@ These paragraphs stood in [`my-college-action-page`](reference/lanes/my-college-
 ✅ **The List (`/programs`; Sam, 2026-11-06 and 2026-12-15).** With no college chosen it shows every college. *Programs | Credentials* switches it, on `commons_list.js`; a title opens the pathway at full width, and *Back* returns to the List as left. A count says *Reading* only while a read that fills it is in flight (`roepTable.counted`, `countsFailed`; `r-pathways-cards-resolve-sam-2026-12-15`). The figure cards draw only when the college page's file cannot load. Guards: `tests/cpl_pathways_college_selector.test.js`, `tests/cpl_pathways_table_read.test.js` and the files driven through `tests/cpl_pathways_drive.js`. Its two paragraphs as they stood: [`roadmap_archive_12`](roadmap_archive_12.md), *S880, fifth checkpoint*.
 
 ✅ **Listed on CVC (Sam, 2026-12-15: *"CVC chips on CPL Pathways as a live lookup in the visitor's browser, with no harvest and nothing stored."*; #4867).** A course card and the course sidebar look a course up in the CVC search on open, on hover or focus, and as its card comes into view (#5693), and link `https://search.cvc.edu/courses/<number>`; ids in `kb/reference/cvc_college_ids.json` (115 colleges); a card under 260px says *CVC* (`r-cvc-listed-live-lookup-sam-2026-12-15`, `cvc-card-narrow-says-cvc-s816`). Data source: [`data_sources`](reference/data_sources.md), *CVC course search*. Guard: `tests/cpl_pathways_cvc.test.js`. Seen live (S817, S880). In full: [`roadmap_archive_12`](roadmap_archive_12.md), *S880 checkpoint*.
+
+## Moved from the CPL Pathways lane (S881, fourth checkpoint, December 31, 2026)
+
+Two parts of [`cpl-pathways`](reference/lanes/cpl-pathways.md) as they stood on December 30, 2026, word for word. What is still true of them is in that lane.
+
+### New on December 30 (Sky 881)
+
+- **A page for each credential** ([#5895](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5895)): the route across the
+  top (Class, Certification, Credit, Program, Degree, Work), then the colleges that give credit, the programs it counts in, the
+  classes toward it, the regions and the skills.
+- **A school's own route, a page to hand on, and *No credit yet***
+  ([#5898](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5898)). A school's name leads its own route, with *Copy link*
+  and *Print*. The filter lists 29 of the 2,587 credentials, each taught toward at an adult school or a noncredit program: 27 that no
+  college credits, and 2 that read *Being reviewed*, since a college's exhibit is on file and the Catalog has not settled it (Dental
+  assistant (RDA), West Los Angeles; Tax preparer, Norco). Medical assistant (CCMA) leads with 121 programs, then home health and home
+  care aide with 72. Modesto Junior College holds exhibits for its own medical assisting courses (MDAST 322, 323, 325, 326) whose titles
+  say *Industry Certification* and never name the certification they accept.
+- **Adult ed and noncredit credentials on the Credentials list** ([#5892](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5892)):
+  *Also taught in*, and a filter for each. At Cerritos, 64 of 588.
+- **A credit request carries its evidence** ([#5893](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5893)):
+  `library/adopt/evidence/?credential=<title>&issuer=<issuer>&college=<college>&course=<code>` sets each skill of the certification
+  beside the course outcome that asks for it, with *Copy link* for a message to the college. Every pair with course outcomes carries
+  scores (*Next*, 2).
+- **Match notes are the college's** ([#5887](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5887)): *Catalog check*
+  stands in the College view, open to anyone who chooses it. A student sees the confidence bar, and one short line
+  where the score is low. *Confirmed* is gone; a *Confidence* column and the filter *Low confidence* take its place.
+- **A record with no course shows the state's own list** ([#5890](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5890),
+  [#5889](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5889)), marked *Not matched with the catalog yet*: 165 records at
+  65 colleges. No rule is claimed for those courses, since the state names a program's courses and never which are required.
+- **A follow-up to Sierra opens the college's pathway** ([#5886](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5886)).
+- **The doors to a credential's page** ([#5900](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5900), merged 3:03 PM PT):
+  *Colleges and classes* on a program's certification, *Degree route* on the Adult Ed page and in the Credential Catalog (settled
+  credentials only), and a follow-up to Sierra that names a credential.
+- **The exhibit a request leads to** ([#5902](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5902), merged 3:13 PM PT): the
+  evidence page lists MAP's exhibits to adopt, the college's own first, or answers MAP's own form where MAP holds none, field by field,
+  with *Copy*. It writes nothing in MAP.
+- **Colleges that teach it, where no college gives credit** ([#5915](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5915)): 26 of the 29 certifications on *No credit yet* are already taught
+  for credit, at 112 colleges. A credential's page lists those colleges with their courses and a *Request* to each, then *Related
+  credit*, the Catalog's own credentials in the same work. A school's *No credit yet* names the closest college that teaches it.
+
+### Next, 1 to 8
+
+1. **Looked at live, December 30:** a program's *Colleges and classes*, *Degree route* from a school's panel, a follow-up that names a
+   credential, an exhibit to adopt (EMT at Chaffey), a draft (CompTIA SecurityX at Allan Hancock, AJ 162) and *Colleges that teach it*.
+   What that found: a list that cannot load says so ([#5921](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5921)), a shortened course list says how many more ([#5922](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5922)), and from a
+   school the closest college that gives credit stands first ([#5923](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5923)).
+2. **The scores behind the evidence: live** ([#5897](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5897), [#5906](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5906)): 10,875 pairs, 89,239 rows,
+   $1.13 in all, one file for each certification in `library/adopt/evidence/ratings/`; `evidence.js` reads them, and the hand-written scores
+   in `ratings.json` win. **They were checked against 205 rows marked without seeing them:** 180 stand within 25 points (88%), and each
+   pair's average does on 60 of 60. Low scores run 11 to 15 points under the marks and high ones 9 over.
+3. ***Colleges that teach it* and *Related credit*: built** ([#5915](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5915)).
+   - **The colleges come from course titles,** by the rules in `kb/reference/certification_course_words.json`: every title each rule finds
+     was read. `node scripts/build_pathways_classes.js --titles "Phlebotomy"` prints what a rule finds; the nightly run builds the list again.
+   - **No rule yet:** notary public (taught at West Los Angeles, CAOT 023A to C, and East Los Angeles, LAW 002, by its outcomes and not its
+     title), loan signing agent and dialysis technician.
+   - **Related credit is a short list a person can read** (`RELATED` in `cpl_pathways_taught.js`), each pair checked against the course's
+     own outcomes. Left out: College of the Canyons' *Medical Assisting*, whose units sit in two screenwriting courses (MEA 108, 208);
+     read that exhibit in MAP first. `SAME_CREDENTIAL` in `kb/_build_adult_ed_could_adopt.py` leaves course exhibits out on purpose.
+4. **The adult ed view: live.**
+   - **Students sent to a school** ([#5903](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5903)): a pathway's *Before college* stop lists the classes within
+     about 40 miles that lead to a certification the program gives credit for, adult schools first. A school's name opens the route
+     from its class. Until then only 114 of 3,458 routes named a school, by its agreement.
+   - **A page for each school** ([#5908](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5908)): `#cpl-pathways/schools` lists 175 adult schools and 83
+     colleges by region, with a search, and `/schools/<School>` holds *Classes that lead to credit*, *No credit yet* with *Request*,
+     *Colleges nearby* and *Other classes*; *Copy link* and *Print* carry the whole page. A search finds a school by name.
+   - **The closest college is measured.** Ranked by region and units, Grossmont's CNA class named Lemoore College, while two Los Angeles
+     colleges give the same credit. `classes_by_credential.json` holds a place for each school (its own where on file, else the middle of
+     its consortium's colleges, its county's or its region's), so a page prints a region, never a number of miles.
+   - **The list follows its sources every night** ([#5911](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5911)): `cer-procedures.yml` and
+     `scripts/daily_build.sh` each run `scripts/build_pathways_classes.js` (213 credentials, 4,091 classes, 258 schools and colleges).
+   - **A class takes its group's certifications,** so *Adobe Character Animator* leads to Adobe's Photoshop certification, and *CEUs for
+     CNA* to *CNA*. Two groups held classes of another license (vocational nursing under Psychiatric technician, dental assistants under
+     X-ray technician): the nightly step moves them out ([#5914](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5914)).
+   - **Retiring the Adult Ed page** is Sam's to say.
+5. **A sister college's outcomes** in the College Courses list and Program Requirements: live ([#5924](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5924)). `kb/sister_outcomes.json`
+   (read December 29) is still to follow its sources every night, as the classes do.
+   A common course with no objectives on file shows the statewide outline's (`kb/_statewide_objectives.py`).
+6. **A request reaches the college, and MAP answers: live.** *Draft letter* opens a letter to every CPL coordinator on file, for a person
+   to send ([#5926](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5926), [#5934](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5934)); the evidence page says *In MAP* where the college gives the credit
+   ([#5929](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5929)); the team reads every request, its status and its letter at `#cpl-pathways/requests`, behind the team phrase
+   ([#5930](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5930)). Left: *Request Adopt* on a phone, and `/sent`, which draws only once a request is saved.
+7. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`) opens CPL Pathways' working pages every night with the live database,
+   in place of the walk script. Left: dark and the signed-in views; Safari and Firefox; one CVC chip at rest.
+8. **The employer view** comes last, with one workforce board and one occupation to start.

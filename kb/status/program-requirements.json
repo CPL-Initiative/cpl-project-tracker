@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-30T23:14:20Z",
+  "written_at": "2026-12-31T12:48:22Z",
   "session": 881,
   "moniker": "Sky 881",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_882_handoff.md",
   "next_step": {
-    "title": "Citrus's records, then the others that held no course",
-    "text": "Citrus College's Cal-GETC and Public Works Administration take the courses their own catalog pages print, and the 80 more programs read on December 30 get one answer each. After them come rounds 23 and 24 of the missing catalog records."
+    "title": "The mended records on the live pages, then the programs with no record",
+    "text": "58 colleges are read again, so that 125 programs stop showing another program's page. After that comes a reading list of 222 active programs with no catalog record yet, the ones with no courses on the state's list first."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,38 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-31T12:46:00Z",
+      "text": "125 programs whose record came from another program's page have one answer each: 27 take the courses of their own page, and 90 show the state's list. The pages follow as each college is read again (PR 5953)."
+    },
+    {
+      "at": "2026-12-31T06:47:00Z",
+      "text": "14 programs at six colleges gained a catalog record, Columbia, Cuyamaca and Woodland among them (PR 5938)."
+    },
+    {
+      "at": "2026-12-31T06:27:00Z",
+      "text": "898 common courses at 72 colleges show the objectives of the statewide course outline, each labeled as the statewide outline's. 601 of them had no outcomes or objectives on file before (PRs 5941 and 5945)."
+    },
+    {
+      "at": "2026-12-31T06:24:00Z",
+      "text": "128 programs at 28 colleges gained 520 learning outcomes, each copied from the college's own catalog page (PRs 5940 and 5943)."
+    },
+    {
+      "at": "2026-12-31T05:29:00Z",
+      "text": "About 80 programs with no catalog record yet show the state's course list, marked as not matched with the catalog yet (PR 5937)."
+    },
+    {
+      "at": "2026-12-31T05:25:00Z",
+      "text": "29 programs at American River, Coalinga, Compton, De Anza, Foothill, Madera, Moreno Valley and Reedley gained a catalog record (PR 5933)."
+    },
+    {
+      "at": "2026-12-31T03:33:00Z",
+      "text": "80 programs that showed no course have one answer each: 10 now show the courses of their own catalog page, 45 are not in the current catalog, 15 have a page that prints no list, and 10 stand in a catalog closed to our reader (PRs 5917 and 5932)."
+    },
+    {
+      "at": "2026-12-31T01:10:00Z",
+      "text": "Citrus College's Cal-GETC shows the 237 courses its catalog prints (PR 5896)."
+    },
     {
       "at": "2026-12-30T22:18:00Z",
       "text": "A program page shows how sure its record is, from 0 to 100, in place of a line that a person had confirmed it (PR 5894)."

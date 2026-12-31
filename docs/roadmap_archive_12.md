@@ -1,7 +1,7 @@
 ---
 title: "Roadmap Archive, part 12"
 created: 2026-12-25
-updated: 2026-12-29
+updated: 2026-12-31
 tags: [roadmap, archive]
 kb-status: internal
 ---
@@ -803,3 +803,7 @@ Four lines of the lane, as they stood on December 30, 2026:
 ## Moved from INDEX.md, *Update history* (S881, first checkpoint)
 
 - **2026-12-29 (Sky 880, a fourteenth checkpoint, full, that saves):** the microcopy standard and its skill; CPL Pathways from a student's side; 3,352 outcome lists at 27 colleges without their own label; El Camino's outcomes; 41 more catalog records. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
+
+## Moved from INDEX.md, *Update history* (S881, fourth checkpoint)
+
+- **2026-12-29 (Sky 880, a fifteenth checkpoint, full, that saves):** a program page says what a credential earns; the Credential Catalog, the front page and the sign-in boxes in fewer words; 61 more catalog records; El Camino's 81 rows put right. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
