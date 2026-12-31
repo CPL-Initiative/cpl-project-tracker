@@ -1,11 +1,11 @@
 {
  "run": "53002974932",
- "at": "2026-12-31T16:59:40Z",
+ "at": "2026-12-31T17:01:02Z",
  "tenants": [
   {
-   "tenant": "ltcc",
+   "tenant": "gocolumbia",
    "signed_in": true,
-   "departments": 62,
+   "departments": 49,
    "listed": 4,
    "deactivated": 0,
    "read": 3,
