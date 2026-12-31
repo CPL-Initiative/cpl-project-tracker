@@ -66,6 +66,16 @@
     if (!r.recheck_on) return "Due now (no date recorded)";
     return r.recheck_on <= t ? "Due since " + r.recheck_on : r.recheck_on;
   }
+  /* A row that names a job of its own ("job") stands on the Priority List by itself (commons_front.js), so this view leaves it out, and
+     its count with it. */
+  function sources(d) {
+    var own = d.rows.filter(function (r) { return r.job; }), T = d.totals || {}, u = Object.assign({}, T.frees_by_unit);
+    own.forEach(function (r) {
+      var k = Object.keys(u).filter(function (x) { return String((r.frees || {}).what || "").indexOf(x) === 0; })[0];
+      if (k) u[k] -= r.frees.n;
+    });
+    return own.length ? Object.assign({}, d, { rows: d.rows.filter(function (r) { return !r.job; }), totals: Object.assign({}, T, { frees_by_unit: u }) }) : d;
+  }
   /* The other units the rows free, beside the courses: "and 349 credentials, 31,055 CR rows". */
   function unitsTail(D) {
     var u = (D.totals || {}).frees_by_unit || {}, parts = [];
@@ -140,7 +150,7 @@
     return Promise.resolve().then(function () { return f(FILE, { cache: "no-store" }); }).then(function (r) {
       if (!r || !r.ok) throw new Error(FILE + " answered " + (r ? r.status : "nothing"));
       return r.json();
-    }).then(function (d) { ST.data = d && Array.isArray(d.rows) ? d : null; ST.error = ST.data ? "" : "an empty file"; return ST.data; },
+    }).then(function (d) { ST.data = d && Array.isArray(d.rows) ? sources(d) : null; ST.error = ST.data ? "" : "an empty file"; return ST.data; },
       function (e) { ST.data = null; ST.error = e && e.message ? e.message : String(e); return null; });
   }
 

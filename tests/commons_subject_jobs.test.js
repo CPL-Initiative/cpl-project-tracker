@@ -31,7 +31,15 @@ async function model(file, body) {
 (async function () {
   const t = await model(TITLES, titles), h = await model(HELD, held), s = await model(HELD, shells), noT = await model(TITLES, null), noH = await model(HELD, null);
   const tj = t.titles || {}, hj = h.held || {}, sj = s.held || {};
-  check("(1) ⭐ Subject titles to check counts each reason", tj.name === "Subject titles to check" && tj.n === 3 && tj.metric === "3 codes (1 not in catalog, 2 not read yet)", tj.name + " | " + tj.metric);
+  check("(1) ⭐ Subject titles to check counts each reason", tj.name === "Subject titles to check" && tj.n === 3 && tj.metric === "3 codes with no title (1 not in catalog, 2 not read yet)", tj.name + " | " + tj.metric);
+  /* A title COBI generated answers a code (Sam's standing ruling, 2026-12-03), so it is never asked again; the reasons are the codes' that are left. */
+  const G = JSON.parse(JSON.stringify(titles)), at = (c) => G.columns.indexOf(c), untitled = [].concat.apply([], G.colleges.map((c) => c.rows)).filter((r) => /^(not_in_catalog|not_read|blocked)$/.test(r[at("title_state")]));
+  if (at("generated") < 0) { G.columns.push("generated"); G.colleges.forEach((c) => c.rows.forEach((r) => r.push(null))); }
+  const give = (n) => { const d = JSON.parse(JSON.stringify(G)), L = [].concat.apply([], d.colleges.map((c) => c.rows)).filter((r) => /^(not_in_catalog|not_read|blocked)$/.test(r[at("title_state")]));
+    L.sort((a, b) => String(a[at("title_state")]).localeCompare(b[at("title_state")])).slice(0, n).forEach((r) => { r[at("generated")] = { title: "A generated title", confidence: 80 }; }); d.totals.generated = n; return d; };
+  const g1 = (await model(TITLES, give(1))).titles || {}, g3 = (await model(TITLES, give(3))).titles;
+  check("(1) ⭐ a code with a generated title is not asked about, and every reason counts only the codes left", untitled.length === 3 && g1.n === 2 && g1.x === 2 && g1.metric === "2 codes with no title (2 not read yet)" && g1.covers.codes.length === 2, untitled.length + " | " + g1.metric + " | " + JSON.stringify(g1.covers));
+  check("(1) ⭐ with a title generated for each, the job leaves", !g3, g3 && g3.metric);
   check("(1) and the goal's measure counts the codes with a title", t.titled && t.titled.n === 3 && t.titled.of === 6, JSON.stringify(t.titled));
   check("(1) ⭐ Pick a common subject code names the codes and what a decision frees", hj.name === "Pick a common subject code" && hj.n === 9 && hj.metric === "3 local codes; a decision frees 9 courses for an M-ID", hj.name + " | " + hj.metric);
   check("(1) and the goal's measure counts the courses that wait", h.waits && h.waits.n === 9, JSON.stringify(h.waits));

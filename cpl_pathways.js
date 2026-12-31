@@ -5265,11 +5265,13 @@
      to: { view: "front" | "guide" }, or { college, id | control }, or { college, words, f, lens, list } for a search, a
      college or a List of its rows. still: the control pressed keeps the keyboard. */
   var owed = false;   // a pathway asked for before its files landed: its address waits with it
+  function frontFresh() { var V = window.CPL_PATHWAYS_FRONT; if (V && V.fresh) V.fresh(); }
   function goTo(to) {
     var L = lastRender, F = frame();
     if (!L) return;
     through = to.college && (listMem.college === "" || to.college === pickedCollege) ? cameBy() : null;
     spot = to.view || "list";
+    if (spot === "front") frontFresh();
     pickedCollege = to.college || "";
     wayAt = to.at || ""; part = noPart();
     if (pickedCollege) shareChoice(pickedCollege);
@@ -5727,12 +5729,14 @@
     away = false; seenHash = h;
     if (!visit) return false;
     var plan = planOf(window.CPL_SESSION && CPL_SESSION.arrival ? CPL_SESSION.arrival("cpl-pathways") : null), any = plan.any;
-    // The bare address is the front page, whether pressed in the side menu or reached by Back. A reader who comes by it
-    // from another tab finds the view as they left it.
-    if (!any && came) return false;
+    // The bare address is the front page, whether pressed in the side menu, reached by Back or come to from another tab: a
+    // fresh start each time (Sam, 2026-12-31). A college picked on another tab is still handed over (shareSeen, below).
     spot = plan.words.guide ? "guide" : any ? "list" : "front";
+    if (spot === "front") frontFresh();
     // What the address names is the whole view: the rest takes its default, and a typed search starts fresh.
-    shareSeen = window.CPL_COLLEGE_CHOICE; sharePending = false;   // the address wins over an older shared choice
+    // An address that names a view wins over a college shared before it. The bare one, come to from another tab, still takes a
+    // college picked there since this page last looked.
+    if (any || !came) { shareSeen = window.CPL_COLLEGE_CHOICE; sharePending = false; }
     pickedCollege = plan.college || ""; arrivedCollege = !!plan.college;
     pickedQuery = ""; wayAt = plan.at || ""; part = partIn(plan);
     shownIdent = null; shownItem = null;

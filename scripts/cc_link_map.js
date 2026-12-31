@@ -172,8 +172,8 @@ async function walkCC(P) {
     await press(d.querySelector("#ccol-ai-open"));
     const all = d.querySelector("#ccol-ai-scope"); if (all) { all.value = ""; all.dispatchEvent(new w.Event("change", { bubbles: true })); await settle(4); }
     if (d.querySelector("#ccol-ai-all")) await press(d.querySelector("#ccol-ai-all"));
-    /* COBI's own jobs and the settled and parked groups are closed until a person opens them. */
-    for (const id of ["#ccol-ai-cobi-b", "#ccol-ai-park-b"]) if (d.querySelector(id)) await press(d.querySelector(id));
+    /* The settled and parked groups are closed until a person opens them. */
+    if (d.querySelector("#ccol-ai-park-b")) await press(d.querySelector("#ccol-ai-park-b"));
     collect("AI Assist, all lists");
     if (d.querySelector("#ccol-ai-copy")) await press(d.querySelector("#ccol-ai-copy"));
   }

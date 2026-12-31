@@ -38,6 +38,8 @@ const names = (t) => t.map((x) => x.to + " (" + (x.from || Object.keys(x.files))
   }
   Object.keys(A.CARDS).forEach((k) => check("(H) #commons/card/" + k + " opens a list", P.w.CPL_CANONICAL_LISTS.LISTS.indexOf(A.CARDS[k]) >= 0, A.CARDS[k]));
   const lists = Array.from(P.w.CPL_CANONICAL_LISTS.LISTS);
+  /* Each open job's own address, as the job table gives it: a job file built before a job took another name still opens it. */
+  const homeOf = {}; open.forEach((id) => { homeOf[id] = P.w.CPL_COMMONS_JOBS.address(id); });
   P.w.close();
 
   const map = await M.build({ root: process.cwd() }), t = map.cc.targets, kept = json(M.OUT);
@@ -45,7 +47,7 @@ const names = (t) => t.map((x) => x.to + " (" + (x.from || Object.keys(x.files))
   check("(L) CC holds no old, no waiting and no dead address", !bad.length && !map.cc.addresses.old && !map.cc.addresses.dead, names(bad));
   check("(L) the committed map says the same", !kept.cc.addresses.old && !kept.cc.addresses.dead && !kept.cc.targets.some((x) => /^(parity_pending|old|dead)$/.test(x.class)));
   check("(L) the walk opened every list, by its own address", lists.every((l) => t.some((x) => x.to === "#commons/lists/" + l)), lists.filter((l) => !t.some((x) => x.to === "#commons/lists/" + l)).join(" "));
-  const jobless = open.filter((id) => !t.some((x) => new RegExp("^#commons/lists/[a-z_]+/job/" + id + "$").test(x.to) && x.from.indexOf("AI Assist") >= 0) || !t.some((x) => new RegExp("^https://cpl-initiative\\.github\\.io/cpl-project-tracker/#commons/lists/[a-z_]+/job/" + id + "$").test(x.to)));
+  const jobless = open.filter((id) => !/^#commons\/lists\/[a-z_]+\/job\/[a-z0-9-]+$/.test(homeOf[id]) || !t.some((x) => x.to === homeOf[id] && x.from.indexOf("AI Assist") >= 0) || !t.some((x) => x.to === "https://cpl-initiative.github.io/cpl-project-tracker/" + homeOf[id]));
   check("(L) every open job is linked from AI Assist, and its prompt names its filtered list", !jobless.length, jobless.join(" "));
   check("(L) the walk opened the desk, its prompts, the cards' numbers and rows", map.cc.states_opened > 80 && ["AI Assist", "a prompt", "a card's numbers"].every((w) => t.some((x) => x.from.indexOf(w) >= 0)), map.cc.states_opened);
   /* (B) Sam, 2026-12-25: "include a buttons to open the correct bot so I can paste prompt and work". */

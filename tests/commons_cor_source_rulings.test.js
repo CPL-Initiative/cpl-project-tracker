@@ -2,8 +2,8 @@
 // seven-PR note, item 4, and the Courses spec of 2026-12-06: "Metric: 22 colleges" never showed that he had ruled).
 // Sam's hunt-or-ask rulings live in kb/reference/cor_source_rulings.json, with kb_curation rows (field
 // cor_source_ruling, course_id COR:<slug>) read live on top. A ruling annotates the metric; it never lowers n.
-//   (R1) ⭐ on the Dec 6 group (pinned) the job reads "22 colleges: 0 await your ruling, 22 you ruled COBI keeps hunting,
-//        0 you'll ask; a hand-over clears a row", with n equal to the none_found group's count;
+//   (R1) ⭐ on the Dec 6 group (pinned) the job reads "22 colleges: 22 you ruled COBI keeps hunting", with n equal to the
+//        none_found group's count: a share of none is left out (Sam, 2026-12-29 and 2026-12-31);
 //   (R2) ⭐ with every college ruled, its Prompt Bot is a sweep note for the Courses bot (never a lightning round),
 //        naming Sam's latest act, the owner and the recheck date;
 //   (R3) ⭐ the job is a ruling job with nothing awaiting Sam (needs_sam.ruling true, awaiting false), so its owner bot
@@ -13,10 +13,10 @@
 //   (R6) ⭐ Butte's ruling (Butte left none_found for source_found in #4141) shows in Sam's acts and counts nowhere;
 //   (R8) the rulings file names every college of the Dec 6 none_found group, and Pages serves it.
 // The drop-when-ruled change (Sam, 2026-12-06, 3:52 PM PT; the spec, with Clarity's review relayed by COBIx, 2026-12-07):
-//   (D1) ⭐ on the 22-college group cor leaves Sam's numbered list for "COBI is working on"; "job N of M" counts Sam's
-//        list only (13 on the Dec 6 files, the first job the highest ranked since S812);
-//   (D2) ⭐ one unruled college (X > 0) keeps cor on Sam's list in rank order, counted in "of";
-//   (D3) ⭐ X = 0 with a "you'll ask" (Z > 0) keeps cor on Sam's list;
+//   (D1) ⭐ on the 22-college group cor needs no person; it keeps its place in the one list, which numbers every job by its
+//        courses (Sam, 2026-12-31), and "job N of M" counts them all;
+//   (D2) ⭐ one unruled college (X > 0) makes cor need a person, at the place its courses give it;
+//   (D3) ⭐ X = 0 with a "you'll ask" (Z > 0) still needs a person;
 //   (D4) nosubj with X = 0 and n > 0 moves; with X > 0 it stays; (D5) doubt at 0 cards with a ruled file moves;
 //   (D6) ⭐ the card marks still see cor: its pillar reads "Collect: COBI is working on it", never needs action or done,
 //        and "Collect: needs action" once X > 0;
@@ -68,37 +68,37 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
   const it = corOf(doc), none = { count: PIN22.length, colleges: PIN22 };
   check("(R1) the job is on the list", !!it, doc.items.map((x) => x.id));
   check("(R1) ⭐ n equals the none_found group's count", it && it.n === 22, it && it.n);
-  const want = "22 colleges: 0 await your ruling, 22 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row";
+  const want = "22 colleges: 22 you ruled COBI keeps hunting";
   check("(R1) ⭐ the annotated metric, every college ruled keep hunting", it && it.metric === want, it && it.metric);
   const live = corOf(await B.build({ now: "2026-12-06T00:00:00Z", head: "0".repeat(40) })), LG = group(DATA, "none_found");
-  const parts = live && /^([\d,]+) colleges?: ([\d,]+) await your ruling, ([\d,]+) you ruled COBI keeps hunting, ([\d,]+) you'll ask; a hand-over clears a row$/.exec(live.metric);
-  check("(R1) ⭐ on the committed files n is the none_found count, and the buckets sum to it", !LG.count || (live && live.n === LG.count && parts
-    && +parts[2] + +parts[3] + +parts[4] === LG.count), live && [live.n, LG.count, live.metric]);
+  const parts = live && /^[\d,]+ colleges?: (.+)$/.exec(live.metric), buckets = parts ? parts[1].split(", ").map((b) => /^([\d,]+) (await your ruling|you asked for an export|you ruled COBI keeps hunting|you'll ask)$/.exec(b)) : [];
+  check("(R1) ⭐ on the committed files n is the none_found count, and the buckets sum to it", !LG.count || (live && live.n === LG.count && buckets.length && buckets.every(Boolean)
+    && buckets.reduce((s, b) => s + Number(b[1].replace(/,/g, "")), 0) === LG.count), live && [live.n, LG.count, live.metric]);
   const lines = it ? it.prompt.split("\n") : [];
   /* Changed with the drop-when-ruled PR: the 22 ruled colleges leave Sam's list, so the prompt is the sweep note (it
      opened "COBI, lightning round" with "Acted on this" and "Start with: No new card" before). */
   check("(R2) ⭐ the prompt is a sweep note for the Courses bot, never a lightning round", /^COBI Courses bot, sweep: Course outlines \(COR\)/.test(lines[0] || "")
-    && !/lightning round/i.test(it.prompt) && !/job \d+ of \d+/.test(it.prompt), lines[0]);
+    && !/lightning round/i.test(it.prompt) && lines[0].indexOf(", job " + it.list_n + " of " + doc.items.length + ".") > 0, lines[0]);
   check("(R2) the prompt carries the metric", lines.indexOf("Metric: " + want + ".") >= 0, lines);
   check("(R2) ⭐ the prompt names Sam's latest act, the owner and the recheck date", lines.some((l) => /^Acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}: /.test(l))
     && lines.some((l) => /^Owner: COBI\. Recheck [A-Z][a-z]{2} \d{1,2}, \d{4}\.$/.test(l)), lines);   /* the computed Monday (S812) */
-  check("(R3) ⭐ a ruling job with nothing awaiting Sam carries a sweep prompt, unnumbered", it && it.needs_sam.ruling === true && it.needs_sam.awaiting === false && it.needs_sam.why
-    && /^COBI Courses bot, sweep: on CPL Commons \(Collect\), under COBI is working on: Course outlines \(COR\)/.test(it.sweep_prompt || ""), it && [it.needs_sam, it.sweep_prompt && it.sweep_prompt.split("\n")[0]]);
-  check("(R3) needsSam flags cor and not another Collect job", B.needsSam({ key: "cor", pillar: "Collect", owner: "COBI", rule: "r" }).ruling === true
-    && B.needsSam({ key: "stuck", pillar: "Collect", owner: "COBI", rule: "r" }).ruling === false);
+  check("(R3) ⭐ a ruling job with nothing awaiting Sam carries a sweep prompt, with its place", it && it.needs_sam.ruling === true && it.needs_sam.awaiting === false && it.needs_sam.why
+    && (it.sweep_prompt || "").indexOf("COBI Courses bot, sweep: job " + it.list_n + " of " + doc.items.length + " on CPL Commons (Collect), Course outlines (COR)") === 0, it && [it.needs_sam, it.sweep_prompt && it.sweep_prompt.split("\n")[0]]);
+  check("(R3) needsSam flags the two jobs a person rules on college by college, and not a read that is COBI's", ["cor", "stuck"].every((k) => B.needsSam({ key: k, pillar: "Collect", owner: "COBI", rule: "r", cobi: true }).ruling === true)
+    && B.needsSam({ key: "objectives", pillar: "Collect", owner: "COBI", rule: "r", cobi: true }).ruling === false);
 
   /* ── (R4) a college with no ruling ── */
   const files1 = { "kb/status/commons_data.json": withGroup(FIX), [RFILE]: { rulings: [row("alpha", "Alpha College", "keep_hunting", "2026-11-30T14:04:00-08:00")] } };
   const d1 = await B.build({ files: files1, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) });
   const c1 = corOf(d1);
-  check("(R4) ⭐ two unruled colleges await a ruling and stay in n", c1 && c1.n === 3 && c1.metric === "3 colleges: 2 await your ruling, 1 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row", c1 && [c1.n, c1.metric]);
+  check("(R4) ⭐ two unruled colleges await a ruling and stay in n", c1 && c1.n === 3 && c1.metric === "3 colleges: 2 await your ruling, 1 you ruled COBI keeps hunting", c1 && [c1.n, c1.metric]);
   check("(R4) ⭐ Start with names the first college with no ruling", c1 && /Start with: Beta College, then 1 more college with no ruling yet\./.test(c1.prompt), c1 && c1.prompt);
   const files0 = { "kb/status/commons_data.json": withGroup(FIX), [RFILE]: { rulings: [] } };
   const c0 = corOf(await B.build({ files: files0, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }));
-  check("(R4) with no rulings every college awaits one, and the plain prompt names the rulings file", c0 && c0.metric === "3 colleges: 3 await your ruling, 0 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row"
+  check("(R4) with no rulings every college awaits one, and the plain prompt names the rulings file", c0 && c0.metric === "3 colleges: 3 await your ruling"
     && /How it was counted: .*kb\/reference\/cor_source_rulings\.json/.test(c0.prompt) && /Start with: Alpha College, then 2 more colleges/.test(c0.prompt), c0 && c0.prompt);
   const cx = corOf(await B.build({ files: { "kb/status/commons_data.json": withGroup(FIX), [RFILE]: null }, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }));
-  check("(R4) a missing rulings file reads every college as awaiting, never a broken job", cx && cx.n === 3 && /^3 colleges: 3 await your ruling/.test(cx.metric), cx && cx.metric);
+  check("(R4) a missing rulings file reads every college as awaiting, never a broken job", cx && cx.n === 3 && /^3 colleges: 3 await your ruling$/.test(cx.metric), cx && cx.metric);
 
   /* ── (R5) sam_asks, and a later row wins ── */
   const files2 = { "kb/status/commons_data.json": withGroup(FIX), [RFILE]: { rulings: [
@@ -107,7 +107,7 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
     row("beta", "Beta College", "sam_asks", "2026-12-04T09:00:00-08:00"),
     row("gamma", "Gamma College", "keep_hunting", "2026-11-30T14:04:00-08:00")] } };
   const c2 = corOf(await B.build({ files: files2, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }));
-  check("(R5) a later sam_asks row wins for its college and counts in you'll ask", c2 && c2.n === 3 && c2.metric === "3 colleges: 0 await your ruling, 2 you ruled COBI keeps hunting, 1 you'll ask; a hand-over clears a row", c2 && c2.metric);
+  check("(R5) a later sam_asks row wins for its college and counts in you'll ask", c2 && c2.n === 3 && c2.metric === "3 colleges: 2 you ruled COBI keeps hunting, 1 you'll ask", c2 && c2.metric);
   check("(R5) the acts name what he said", c2 && c2.sam_acted.some((a) => a.date === "2026-12-04" && /said he will ask Beta College/.test(a.what)), c2 && c2.sam_acted);
 
   /* ── (R6) Butte ── */
@@ -128,24 +128,18 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
   check("(R8) Pages serves the file", /^publish kb\/reference\/cor_source_rulings\.json$/m.test(fs.readFileSync(".github/pages_allowlist.txt", "utf8")));
   check("(R8) no rendered act or metric uses an internal name", !/\bSky\b/.test(JSON.stringify(it)));
 
-  /* ── (D1)-(D9) the drop-when-ruled change ── */
-  const samOf = (d) => d.items.filter((x) => x.list === "sam");
-  const S22 = samOf(doc);
-  check("(D1) ⭐ cor is under COBI is working on, not on Sam's list", it && it.list === "cobi" && it.list_n === null && !S22.some((x) => x.id === "cor"), it && [it.list, it.list_n]);
-  check("(D1) ⭐ Sam's list is every other job, numbered 1..M (13 on the Dec 6 files)", S22.length === doc.items.filter((x) => x.list !== "cobi").length && S22.every((x, i) => x.list_n === i + 1), S22.map((x) => x.id).join());
-  check("(D1) ⭐ the first Sam job's prompt reads job 1 of M, M Sam's count", S22[0] && S22[0].prompt.indexOf("job 1 of " + S22.length + " (" + S22[0].id + ") on CPL Commons") > 0, S22[0] && S22[0].prompt.split("\n")[0]);
-  /* Since S812 (COBIx's audit, Dec 15) the order is the rank, not the fixed pillar order: a pin first, then the score. */
-  /* Since Dec 16 (Sam's order of operations) the rank orders each group of the order: the same tier and stage. */
-  const grp = (x) => x.order.tier + ":" + x.order.stage;
-  const inRank = (L) => L.every((x, i) => i === 0 || grp(L[i - 1]) !== grp(x) || L[i - 1].rank.pin || L[i - 1].rank.score >= x.rank.score);
-  check("(D1) Sam's list runs in rank order inside each group of the order", inRank(S22), S22.map((x) => x.id + " " + grp(x) + " " + x.rank.score).join());
-  const d2 = await B.build({ files: files1, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }), S2 = samOf(d2), c2s = corOf(d2);
-  check("(D2) ⭐ one unruled college keeps cor on Sam's list, in rank order", c2s && c2s.list === "sam"
-    && inRank(S2), S2.map((x) => x.id + " " + x.rank.score).join());
-  check("(D2) ⭐ its prompt counts it in of", c2s && c2s.prompt.indexOf("job " + c2s.list_n + " of " + S2.length + " (cor) on CPL Commons") > 0 && S2.length === d2.items.filter((x) => x.list !== "cobi").length, c2s && c2s.prompt.split("\n")[0]);
+  /* ── (D1)-(D9) the drop-when-ruled change, in the one list by courses (Sam, 2026-12-31) ── */
+  const courses = (x) => (x.size ? x.size.courses : -1), inOrder = (L) => L.every((x, i) => x.list_n === i + 1 && (i === 0 || courses(L[i - 1]) >= courses(x)));
+  check("(D1) ⭐ cor waits on COBI, asks nobody, and keeps its place in the list", it && it.list === "cobi" && it.waits_on === "cobi" && it.open_question === null && it.list_n > 0, it && [it.list, it.waits_on, it.list_n]);
+  check("(D1) ⭐ the list numbers every job, 1 to the last, by its courses", doc.items.length > 8 && inOrder(doc.items), doc.items.map((x) => x.id + " " + courses(x)).join());
+  const S0 = doc.items.filter((x) => x.list === "sam")[0];
+  check("(D1) ⭐ a person's job reads its place of them all", S0 && S0.prompt.indexOf("job " + S0.list_n + " of " + doc.items.length + " (" + S0.id + ") on CPL Commons") > 0, S0 && S0.prompt.split("\n")[0]);
+  const d2 = await B.build({ files: files1, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }), c2s = corOf(d2);
+  check("(D2) ⭐ one unruled college makes cor need a person, at its own place", c2s && c2s.list === "sam" && c2s.waits_on === "person" && inOrder(d2.items), d2.items.map((x) => x.id + " " + courses(x)).join());
+  check("(D2) ⭐ its prompt counts it in of", c2s && c2s.prompt.indexOf("job " + c2s.list_n + " of " + d2.items.length + " (cor) on CPL Commons") > 0, c2s && c2s.prompt.split("\n")[0]);
   check("(D2) the job awaits Sam, so no sweep prompt", c2s && c2s.needs_sam.awaiting === true && c2s.sweep_prompt === null);
   const c3 = corOf(await B.build({ files: files2, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }));
-  check("(D3) ⭐ X 0 with one you'll ask keeps cor on Sam's list", c3 && c3.list === "sam" && /0 await your ruling, 2 you ruled COBI keeps hunting, 1 you'll ask/.test(c3.metric), c3 && [c3.list, c3.metric]);
+  check("(D3) ⭐ X 0 with one you'll ask still needs a person", c3 && c3.list === "sam" && c3.waits_on === "person" && /: 2 you ruled COBI keeps hunting, 1 you'll ask$/.test(c3.metric), c3 && [c3.list, c3.metric]);
 
   const P = await B.loadPage({ files: { "kb/status/commons_data.json": withGroup(PIN22) } }), PW = P.w, PF = P.F, DL = PF.droplist;
   const settle = async () => { for (let i = 0; i < 20; i++) await new Promise((r) => setTimeout(r, 0)); };
@@ -162,11 +156,12 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
   /* (D5) doubt at 0 cards: the file's own count is the job's, so an empty list ends it. */
   const Md = copyM(); Md.doubtN = 0; Md.doubtFile = [];
   check("(D5) doubt at 0 cards leaves the list", !pick(Md, "doubt"));
-  check("(D5) a job that reports no X stays on Sam's list", DL.awaitingSam({ key: "stuck", n: 3 }) === true && DL.awaitingSam({ key: "foldretire", n: 85 }) === true);
+  /* Until Dec 31, 2026 a job that reported no open question read as one that waits on him: skills and hunts sat on his list. */
+  check("(D5) ⭐ a job that reports no open question waits on nobody's ruling", DL.awaitingSam({ key: "skills", n: 7206 }) === false && DL.awaitingSam({ key: "foldretire", n: 85, x: 85 }) === true);
 
   /* (D6) the card's states. */
   const all = PF.jobItems(P.M, PF.needsModel(P.M), P.M._opts || {}), two = DL.splitJobs(all), corIt = all.find((x) => x.key === "cor");
-  check("(D6) ⭐ cor is a job under COBI is working on, off the curator's list", corIt && two.cobi.indexOf(corIt) >= 0 && two.sam.indexOf(corIt) < 0);
+  check("(D6) ⭐ cor is a job nothing on which awaits the curator", corIt && two.cobi.indexOf(corIt) >= 0 && two.sam.indexOf(corIt) < 0);
   const onlyCor = (L) => L.filter((x) => PF.jobCard(x) !== "colleges" || x.key === "cor");
   check("(D6) ⭐ cor's own mark reads Collect: COBI is working on it; later pillars still wait on Collect",
     JSON.stringify(PF.jobStates(corIt)) === JSON.stringify({ Collect: "COBI is working on it", Curate: "waits on Collect", Connect: "waits on Collect" }), PF.jobStates(corIt));

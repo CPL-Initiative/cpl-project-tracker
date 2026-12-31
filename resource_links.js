@@ -85,12 +85,16 @@
     if (d.defaultView.ResizeObserver) new d.defaultView.ResizeObserver(function () { fit(sec); }).observe(sec);
   }
   /* The section is dark where the window is: its words lighter than its ground. The page's data-theme cannot say, since COBI
-     leaves it off while it follows the device. */
+     leaves it off while it follows the device. In dark its cards and its note take the window's own ground, which is COBI's gray
+     on one page and navy on another. */
   function sum(color) { return (String(color).match(/[\d.]+/g) || []).slice(0, 3).reduce(function (a, n) { return a + Number(n); }, 0); }
   function tone() {
-    var c = getComputedStyle(D), d = null;
-    try { d = frame.contentDocument; } catch (e) { /* another site's copy */ }
-    if (d && d.documentElement) d.documentElement.setAttribute("data-theme", sum(c.color) > sum(c.backgroundColor) ? "dark" : "light");
+    var c = getComputedStyle(D), dark = sum(c.color) > sum(c.backgroundColor), r = null;
+    try { r = frame.contentDocument.documentElement; } catch (e) { /* another site's copy */ }
+    if (!r) return;
+    r.setAttribute("data-theme", dark ? "dark" : "light");
+    r.style.setProperty("--surface", dark ? c.backgroundColor : "");
+    r.style.setProperty("--surface-subtle", dark ? "color-mix(in srgb, var(--ink) 4%, var(--surface))" : "");
   }
   function fit(sec) {
     frame.style.height = Math.ceil(sec.getBoundingClientRect().bottom + sec.ownerDocument.defaultView.scrollY + 12) + "px";
@@ -137,7 +141,7 @@
   }
   function css() {
     if (document.getElementById("cpllk-css")) return;
-    var s = document.createElement("style"), bg = "var(--surface-opaque, var(--card, Canvas))", ink = "var(--text-body, var(--ink, CanvasText))", strong = "var(--text-strong, var(--heading, CanvasText))", link = "var(--cobalt, var(--link, LinkText))", edge = "var(--border, var(--line, GrayText))";
+    var s = document.createElement("style"), bg = "var(--surface-opaque, var(--card, var(--surface, Canvas)))", ink = "var(--text-body, var(--ink, CanvasText))", strong = "var(--text-strong, var(--heading, CanvasText))", link = "var(--cobalt, var(--link, LinkText))", edge = "var(--border, var(--line, GrayText))";
     s.id = "cpllk-css";
     s.textContent = [
       ".cpllk-vh { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",

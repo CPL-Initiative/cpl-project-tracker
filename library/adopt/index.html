@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Credential Catalog — Credit for Prior Learning Initiative</title>
-<meta name="description" content="Credentials California community colleges already award credit for, the colleges that award it, and how another college requests to adopt it in MAP.">
+<meta name="description" content="Credentials that earn credit for prior learning (CPL) at California community colleges, the colleges that award it, and how another college requests to adopt it in MAP.">
 <link rel="icon" href="../../cccco_seal.png">
 <!-- The public adoption page (Sam, Open Asks Sheet 147, 2026-10-31). Card 3: settled credentials only,
      a person's or a rule's stamp, so the page grows as the CER finishes. Card 4: Malone's CPL/AI look,
@@ -15,7 +15,7 @@
 
      2026-11-06 (Sam, on the mock https://claude.ai/artifact/2r9apBWRRiaYS6CNqYy3Ds, "let's roll with this"):
      the full width, three figure tiles, Start with, multi-select pickers (College with District, Region
-     with the two schemes, Field, Type, Credit status in public words with Show folded in),
+     with the two schemes, Field, Type, CPL status in public words with Show folded in),
      the list grouped by field with the exams last, a List view, a matrix whose cells open a side panel
      (A marks a college that could adopt), the panel resizable from its left edge, every credential's
      Request review (Sam, Sheet 162: a public request to prioritize review,
@@ -374,6 +374,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 .skl .w { color: var(--muted); }
 .conf { display: inline-block; width: 72px; height: 8px; vertical-align: middle; border-radius: 4px; background: var(--line); overflow: hidden; margin-right: 6px; }
 .conf i { display: block; height: 100%; background: var(--accent); }
+.conf-n { white-space: nowrap; }
 .al td.sc { white-space: nowrap; width: 8.5em; font-variant-numeric: tabular-nums; }
 .al td.o { font-size: .86rem; }
 .verdict { margin-top: 10px; padding: 10px 12px; border-left: 4px solid var(--gold); background: var(--grp-bg); font-size: .92rem; }
@@ -489,7 +490,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
     </a>
     <div class="cplh-end">
       <nav class="cplh-links" aria-label="CPL pages">
-        <button type="button" class="word" data-cplh-links aria-expanded="false" aria-controls="cplh-panel">Links</button>
+        <button type="button" class="word" data-cplh-links aria-expanded="false" aria-controls="cplh-panel">Resource Links</button>
         <div class="cplh-panel" id="cplh-panel" hidden>
           <ul class="cplh-nav">
             <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-initiative-overview/" target="_blank" rel="noopener" aria-describedby="cplh-d-about">The CPL Initiative</a><span class="cplh-desc" id="cplh-d-about">What the Chancellor&#x27;s Office CPL Initiative does, in one page</span></li>
@@ -560,8 +561,8 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
       <div class="title-row">
         <div><h1 id="ad-title">Credential Catalog</h1><div class="title-accent" aria-hidden="true"></div></div>
         <div class="kpis" role="group" aria-label="Key figures">
-          <button type="button" class="kpi" id="kpi-awarded" aria-pressed="false"><b>…</b><span>Credentials with credit</span></button>
-          <button type="button" class="kpi" id="kpi-colleges" aria-pressed="false" title="Colleges that award that credit"><b>…</b><span>Colleges</span></button>
+          <button type="button" class="kpi" id="kpi-awarded" aria-pressed="false"><b>…</b><span>Credentials with CPL</span></button>
+          <button type="button" class="kpi" id="kpi-colleges" aria-pressed="false" title="Colleges that award CPL"><b>…</b><span>Colleges</span></button>
           <button type="button" class="kpi" id="kpi-harvested" aria-pressed="false" hidden><b>…</b><span>Not yet evaluated</span></button>
           <button type="button" class="kpi" id="f-sw" data-rec="sw" aria-pressed="false"><b>…</b><span>Statewide recommendations</span></button>
           <button type="button" class="kpi" id="f-ai" data-rec="ai" aria-pressed="false"><b>…</b><span>CPL-AI course matches</span></button>
@@ -605,9 +606,9 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
   <section id="adoptable" class="results wrap shift adoptable" aria-labelledby="ad-adopt-h" hidden>
     <div class="results-bar">
       <h2 id="ad-adopt-h">Recommended for this college</h2>
-      <p class="state" id="ad-adopt-state" role="status" title="A statewide recommendation or a CPL-AI course match, an aligned course here, and no credit yet"></p>
+      <p class="state" id="ad-adopt-state" role="status" title="A statewide recommendation or a CPL-AI course match, an aligned course here, and no CPL yet"></p>
     </div>
-    <p class="sr-only">Each has a statewide recommendation or a CPL-AI course match, an aligned course here, and no credit yet.</p>
+    <p class="sr-only">Each has a statewide recommendation or a CPL-AI course match, an aligned course here, and no CPL yet.</p>
     <div class="list" id="ad-adopt"></div>
     <button type="button" class="word list-more" id="ad-adopt-more" hidden>Show all</button>
   </section>
@@ -620,7 +621,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
         <button type="button" class="word" data-rvv="list" aria-pressed="false">List</button></div>
     </div>
     <div id="ad-review-body">
-    <p class="scope-note" title="These are in the most Credential Engine Registry collections">No college awards credit for these yet.<span class="sr-only"> These are in the most Credential Engine Registry collections.</span></p>
+    <p class="scope-note" title="These are in the most Credential Engine Registry collections">No college awards CPL for these yet.<span class="sr-only"> These are in the most Credential Engine Registry collections.</span></p>
     <div class="review-box" id="ad-review-box" role="region" aria-label="Worth a faculty review, the credentials" tabindex="0"><div class="list" id="ad-review"></div></div>
     <div class="rv-grip" id="ad-review-grip" role="separator" aria-orientation="horizontal" aria-label="Height of the faculty review list" aria-controls="ad-review-box" tabindex="0"></div>
     <p class="empty" id="ad-review-empty" hidden>None match. See the results below.</p>
@@ -659,7 +660,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
       <button type="button" class="word list-more" id="ad-more" hidden>Show more</button>
     </div>
     <div id="ad-table-view" hidden>
-      <div class="tbl-wrap" id="ad-tbl-wrap" role="region" aria-label="Credential list" tabindex="0"><table class="tbl one" id="ad-tbl"><colgroup><col><col style="width:11%"><col style="width:13%"><col style="width:10%"><col style="width:8.3rem"><col style="width:7.4rem"><col style="width:4.9rem"><col style="width:4.35rem"><col style="width:7.7rem"></colgroup><thead><tr><th scope="col">Credential</th><th scope="col">Issuer</th><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Credit status</th><th scope="col">Recommended</th><th scope="col" class="num">Colleges</th><th scope="col" class="num">Median units</th><th scope="col">Request</th></tr></thead><tbody id="ad-tbl-body"></tbody></table></div>
+      <div class="tbl-wrap" id="ad-tbl-wrap" role="region" aria-label="Credential list" tabindex="0"><table class="tbl one" id="ad-tbl"><colgroup><col><col style="width:11%"><col style="width:13%"><col style="width:10%"><col style="width:8.3rem"><col style="width:7.4rem"><col style="width:4.9rem"><col style="width:4.35rem"><col style="width:7.7rem"></colgroup><thead><tr><th scope="col">Credential</th><th scope="col">Issuer</th><th scope="col">Field</th><th scope="col">Type</th><th scope="col">CPL status</th><th scope="col">Recommended</th><th scope="col" class="num">Colleges</th><th scope="col" class="num">Median units</th><th scope="col">Request</th></tr></thead><tbody id="ad-tbl-body"></tbody></table></div>
       <p class="empty" id="ad-tbl-empty" hidden>No matches. Change or clear the filters.</p>
       <button type="button" class="word list-more" id="ad-more-t" hidden>Show more</button>
     </div>
@@ -686,10 +687,11 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 <script src="./exhibit_draft.js"></script>
 <script src="./review.js"></script>
 <script src="./adopt.js"></script>
+<script src="../../resource_links.js" defer></script>
 <script src="../../cpl_pathways_say.js" defer></script>
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 31, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261231-182706Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 31, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261231-185151Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>

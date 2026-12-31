@@ -5,7 +5,8 @@
   (3) the description's cards come first, most colleges first; the counts say which signal put each there;
   (4) the file names its discipline, and the procedures store names the active discipline it reads;
   (6) a card leaves only by a ruling or a curation: one the model stops doubting is carried, marked (S766);
-  (7) each ruling marked for similar cards names an owner and a recheck date (COBIx, 2026-12-02).
+  (7) each ruling marked for similar cards names an owner and a recheck date (COBIx, 2026-12-02);
+  (9) a card an all-cards confirm answered is settled, not asked about again (Sam, 2026-12-31: KINE M9029).
 Pure stdlib; run from the repo root: python3 tests/ccr_doubt_test.py
 """
 import json
@@ -129,6 +130,21 @@ st5 = {s["id"]: s for s in doc5["settled"]}
 check("(8) a saved ruling the model no longer flags is settled by name, with its title and date; an unsaved one is not",
       st5.get("KINE M0951", {}).get("kept") == "Kinesiology" and st5["KINE M0951"].get("at") == "2026-11-28"
       and st5["KINE M0951"].get("title") == "Sport in Film" and "KINE M0952" not in st5 and "ARTS M0953" not in st5)
+# (9) An all-cards confirm (`_bulk_confirms`) is a person's answer: the card leaves, whether the model flags it or the last file
+# carried it, and is named under settled with its date. A confirm of a subject the card no longer carries answers nothing.
+conf = {"KINE M0005": {"discipline": "Kinesiology", "at": "2026-12-27T17:49:24+00:00"}, "KINE M0901": {"discipline": "Kinesiology", "at": "2026-12-27T17:49:24+00:00"},
+        "KINE M0007": {"discipline": "Health", "at": "2026-12-27T17:49:24+00:00"}}
+crs9 = {i: {"discipline": "Kinesiology"} for i in conf}
+with tempfile.TemporaryDirectory() as d:
+    R.HERE = d
+    try:
+        doc9 = R.write_doubt("Kinesiology", rows, cur=R.with_confirms({"KINE M0901": {"title": "Named"}}, conf, crs9), prev=prev, courses=crs9)
+    finally:
+        R.HERE = old
+in9, st9 = {c["id"] for c in doc9["cards"]}, {x["id"]: x for x in doc9["settled"]}
+check("(9) ⭐ a confirmed card leaves the doubt list, flagged or carried, and is named as kept with its date",
+      not {"KINE M0005", "KINE M0901"} & in9 and all(st9.get(i, {}).get("kept") == "Kinesiology" and st9[i].get("at") == "2026-12-27" for i in ("KINE M0005", "KINE M0901")))
+check("(9) a confirm of another subject than the card carries leaves it on the list", "KINE M0007" in in9 and "KINE M0007" not in st9)
 store = json.load(open(os.path.join(ROOT, "kb", "ccr_procedures.json"), encoding="utf-8"))
 check("(7) every ruling marked for similar cards and not yet written has an owner and a recheck date",
       all(q.get("owner") and q.get("recheck_on") for q in store.get("requests") or [] if q.get("state") != "written"))

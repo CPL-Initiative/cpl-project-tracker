@@ -400,8 +400,11 @@
     return V.page;
   }
 
+  /* The general view opens fresh (Sam, 2026-12-31: "it resets the filters to give the fresh start"): the college picked and
+     the words typed before are gone. View as stays, since it says who is reading. */
+  function fresh() { if (V) { V.college.value = ""; V.words.value = ""; said(""); } }
   window.CPL_PATHWAYS_FRONT = {
-    draw: draw, college: function () { return V ? V.college.value : ""; }, page: function () { return V && V.page; },
+    draw: draw, fresh: fresh, college: function () { return V ? V.college.value : ""; }, page: function () { return V && V.page; },
     figures: figures, waysUp: waysUp, firstThree: firstThree, LEAD: LEAD, PARTNERS: PARTNERS
   };
 })();

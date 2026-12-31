@@ -102,7 +102,9 @@ const words = (it) => [it.name, it.metric, it.sub, it.counted, it.first, it.rule
   // ── (2) a finished item leaves its list ──
   const C0 = hunted[0], C1 = hunted[1], outline = (c, at, kind, status) => ({ dataset: "course_outlines", subject_kind: "course", college: c.college, course_code: c.still_taught[at].course, kind: kind, status: status, n: 1 });
   const term = (name, n) => ({ dataset: "term_reports", subject_kind: "dataset", college: null, course_code: null, kind: "file", status: "waiting", n: n, term: name });
-  x = await model(withHunt(OPEN_HUNT));
+  /* The job as it stood before he handed the seven files over (Nov 20, 2026): the record without that answer. */
+  const RW = J("kb/reference/rulings_waiting.json"), NOTERMS = { "kb/reference/rulings_waiting.json": Object.assign({}, RW, { rulings: RW.rulings.filter((r) => r.job !== "terms") }) };
+  x = await model(Object.assign(withHunt(OPEN_HUNT), NOTERMS));
   x.M.handed = [outline(C0, 0, "file", "waiting"), outline(C1, 0, "link", "could_not_read"), term(null, 7)];
   const N = clone(x.F.needsModel(x.M)), courses = (c) => (N.outline.colleges.filter((k) => k.slug === c.slug)[0] || { still_taught: [] }).still_taught.map((s) => s.course);
   check("(2) ⭐ a course handed over leaves the outline list and its job's count", courses(C0).indexOf(C0.still_taught[0].course) < 0 && courses(C0).length === C0.still_taught.length - 1 && x.job("hunt").n === open - 1, courses(C0).join() + " | " + x.job("hunt").metric);
@@ -114,6 +116,11 @@ const words = (it) => [it.name, it.metric, it.sub, it.counted, it.first, it.rule
   check("(2) ⭐ three hand-overs of one named term leave the other two terms wanted", one === "Spring 2025 and Fall 2024; 3 handed over; Term reports: Spring 2025, Fall 2024, 2 terms wanted", one);
   check("(2) two named terms and one more hand-over clear the list", all === "; 3 handed over; no job", all);
   check("(2) one term left reads as one term", last === "Fall 2024; 2 handed over; Term reports: Fall 2024, 1 term wanted", last);
+  x.M.handed = []; const asks = x.job("terms");
+  x.done();
+  x = await model(); x.M.handed = []; const reads = x.job("terms");
+  check("(2) ⭐ the terms wait on a person until the files are handed over; from then the read is COBI's, and no one is asked again (Sam, 2026-12-31)", !!asks && asks.waits === "person" && asks.x === asks.n
+    && !!reads && reads.waits === "cobi" && reads.x === 0 && reads.owner === "COBI" && reads.metric === "Term files handed over Nov 20, 2026, not read yet", JSON.stringify([asks, reads].map((t) => t && [t.waits, t.x, t.owner, t.metric])));
   x.done();
 
   // ── (3) the two estimated dates ──

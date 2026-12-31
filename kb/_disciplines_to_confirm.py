@@ -8,8 +8,9 @@ fires off kb/ccr_doubt.json, which is empty."
 
 WHAT IT COUNTS. Every card the auditor counts (kb/row_audit/latest.json, a row with no `nc`) that carries the tag
 `seed_untouched_discipline`. The tag is the auditor's, so the count follows it: a card a person confirms, or a check
-the auditor credits, loses the tag at the next audit and leaves this count. Nothing here decides a discipline and TOP
-is never read (Rule 7).
+the auditor credits, loses the tag at the next audit and leaves this count. A card a person ruled on (kb/reference/misfile_rulings.json)
+leaves it too, whichever way the ruling went, and is counted beside it (ruled_elsewhere, ruled_here), so the three add up to the
+auditor's tag. Nothing here decides a discipline and TOP is never read (Rule 7).
 
 BATCH 1 FIRST. The content remint's first batch is kb/status/remint_evidence.json (its `mids`). While that file is
 not in the tree, the batch is the committed copy of its ids, kb/reference/remint_batch1_mids.json, which names the
@@ -114,19 +115,28 @@ def _current(ids, live):
     return set(current_map(ids, live).values())
 
 
-def ruled_elsewhere(root, courses):
-    """The courses a misfile ruling takes to another subject than the one they carry today: {id: the subject ruled}.
-
-    A person has already said this subject is wrong for them, so no round offers them for a confirm (Sam's "keep all" of 2026-12-26 on ten
-    subjects still held five he had moved on 2026-12-22). A move names its subject; a split counts where the part that keeps the number goes.
-    A ruling to keep the subject, to list it twice, or to split it and keep the number here agrees with a confirm, so those stay offered. Once
-    the re-mint gives a course its new subject, it is offered again under that one."""
+def rulings(root, courses):
+    """{id: the common subject a person's newest misfile ruling leaves the course's number under}, today's subject where the
+    ruling keeps it (kept, listed twice, or split with the number staying), for each course ruled on in kb/reference/misfile_rulings.json."""
     rows, to = (_maybe(root, MISFILED) or {}).get("rulings") or [], {}
     now = current_map({r["mid"] for r in rows}, courses)   # first, so the newest ruling stands whichever number it was made under
     for r in sorted(rows, key=lambda r: str(r.get("at") or "")):
         where = r.get("to") if r.get("ruling") == "move" else next((p.get("subject") for p in r.get("parts") or [] if p.get("keeps_number")), None) if r.get("ruling") == "split" else None
-        to[now[r["mid"]]] = where
-    return {i: where for i, where in to.items() if where and where != ((courses.get(i) or {}).get("discipline") or "")}
+        to[now[r["mid"]]] = where or (courses.get(now[r["mid"]]) or {}).get("discipline") or ""
+    return to
+
+
+def ruled_elsewhere(root, courses):
+    """The courses a ruling takes to another subject than the one they carry today: {id: the subject ruled}. A person has already said this
+    subject is wrong for them (Sam's "keep all" of 2026-12-26 on ten subjects still held five he had moved on 2026-12-22)."""
+    return {i: where for i, where in rulings(root, courses).items() if where != ((courses.get(i) or {}).get("discipline") or "")}
+
+
+def ruled_here(root, courses):
+    """The courses a ruling leaves under the subject they carry today: kept, listed twice, split with the number staying, or moved and since
+    re-minted there. That ruling answers the question a confirm asks, so no round asks it again (Sam, 2026-12-31: "an item comes back to Sam
+    only with a new question"). Until then these stayed offered, and seven of the eight cards left to confirm were ones he had ruled on."""
+    return {i for i, where in rulings(root, courses).items() if where == ((courses.get(i) or {}).get("discipline") or "")}
 
 
 def filings_owed(root):
@@ -186,13 +196,13 @@ def build(root=ROOT):
             best[i] = r["fts"]
         if TAG in (r.get("tags") or []):
             tagged.add(i)
-    away = tagged & set(ruled_elsewhere(root, courses))
-    tagged -= away
+    away, here = tagged & set(ruled_elsewhere(root, courses)), tagged & ruled_here(root, courses)
+    tagged -= away | here
     batch, batch_source = batch_ids(root)
     if batch:
         batch = _current(batch, courses)
-    rulings = filings_owed(root)
-    open_codes = {r["local_code"] for r in rulings if not r["settled"]}
+    owed = filings_owed(root)
+    open_codes = {r["local_code"] for r in owed if not r["settled"]}
 
     def codes_of(i):
         return ({local_subject(m.get("subject")) for m in mem.get(i) or []}
@@ -218,7 +228,7 @@ def build(root=ROOT):
     rows.sort(key=lambda r: (-r["batch1"], -r["cards"], r["discipline"] or "~"))
     held_ids, held_source = _remint_held(root)
     pend = []
-    for r in rulings:
+    for r in owed:
         mine = [i for i in counted if r["local_code"] in codes_of(i)]
         x = dict(r)
         x["cards"] = len(mine)
@@ -229,6 +239,7 @@ def build(root=ROOT):
     return {
         "cards": len(tagged),
         "ruled_elsewhere": len(away),   # left out: a person ruled them into another subject, and the re-mint has not moved them yet
+        "ruled_here": len(here),        # left out: a person's ruling keeps them under this subject, which is what a confirm asks
         "disciplines": len(rows),
         "batch1": sum(r["batch1"] for r in rows) if batch else None,
         # The tagged cards in batch 1, by id: the Courses List's confirm bar ranks them first without reading the batch file.

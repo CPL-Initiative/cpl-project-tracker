@@ -4,7 +4,8 @@
 // prompt box, grouped by card and reason. First proof: the stuck job ("Colleges with no course outlines loaded").
 //
 // WHAT THIS GUARDS (each ⭐ failed on main before this change):
-//   (P1) ⭐ stuck's x and n count only the colleges with no load, no queued read, no ruling and no parked request;
+//   (P1) ⭐ stuck asks only for the colleges with no load, no queued read, no ruling and no parked request, and counts every
+//        college with nothing loaded (Sam, 2026-12-31: a job's size is all it reaches; its shares say who holds each);
 //   (P2) ⭐ a college whose read loaded after the live count (why loaded_since_count) parks as Settled, and a filed or
 //        branch read parks as Queued on COBI;
 //   (P3) ⭐ an eLumen group college parks under the eLumen delegate ruling;
@@ -12,7 +13,7 @@
 //        no longer counts it;
 //   (P5) ⭐ the drawn page has a Settled and parked section, collapsed, with no Prompt Bot, and a line per reason with
 //        its count; every stuck college appears exactly once, either on Sam's Detailed View list or there;
-//   (P6) with every college parked, stuck leaves Sam's list for COBI's section.
+//   (P6) with every college parked, stuck asks nobody and is COBI's.
 // The fixtures are the committed files with sample outline read states injected; college names are the real ones the
 // files hold. Run from repo root: `node tests/commons_settled_parked.test.js`.
 const fs = require("fs");
@@ -59,8 +60,10 @@ function nothingNames(M) { return (M.cdc && M.cdc.nothing || []).map((c) => c.na
   const files = { "kb/status/commons_data.json": withStates(states), "kb/reference/rulings_waiting.json": R, "kb/reference/cor_source_rulings.json": CR };
   const pg = await B.loadPage({ files });
   const st = job(pg.F, pg.M, "stuck");
-  check("P1 stuck counts only the open colleges", st && st.x === open.length && st.n === open.length, st && [st.x, st.n, open]);
-  check("P1 the metric leads with what awaits Sam", st && /^3 await your call/.test(st.metric), st && st.metric);
+  check("P1 ⭐ stuck asks only for the open colleges, and counts every college with nothing loaded", st && st.x === open.length && st.n === all.length && st.awaits.keys.slice().sort().join() === open.slice().sort().join(), st && [st.x, st.n, st.awaits, open]);
+  check("P1 the metric says how many of them await Sam", st && st.metric.indexOf(all.length + " colleges with no SLOs and no objectives on any course on a program active in COCI; 3 await your call") === 0, st && st.metric);
+  const share = (who) => (st.parts.filter((p) => p.who === who)[0] || { n: 0 }).n;
+  check("P1 ⭐ the job needs a person while any awaits him, and its shares are the open, the college's and COBI's", st.waits === "person" && share("person") === open.length && share("college") === exp.length && share("cobi") === 2, st.parts);
   const g = (k) => (st.parked || []).filter((x) => x.k === k)[0];
   check("P2 loaded since the count is Settled", g("loaded") && g("loaded").status === "settled" && g("loaded").names[0] === loaded, g("loaded"));
   check("P2 a filed read is queued on COBI", g("load") && g("load").status === "cobi" && g("load").names.indexOf(filed) >= 0, g("load"));
@@ -81,7 +84,7 @@ function nothingNames(M) { return (M.cdc && M.cdc.nothing || []).map((c) => c.na
   const st2 = {}; all.forEach((n) => { st2[n] = { why: "group", group: "elumen_possible", words: "eLumen" }; });
   const pg2 = await B.loadPage({ files: { "kb/status/commons_data.json": withStates(st2) } });
   const s2 = job(pg2.F, pg2.M, "stuck");
-  check("P6 with every college parked, stuck awaits nothing and moves to COBI's section", s2 && s2.x === 0 && s2.cobi === true, s2 && [s2.x, s2.cobi]);
+  check("P6 with every college parked, stuck awaits nothing and is COBI's", s2 && s2.x === 0 && s2.cobi === true && s2.waits === "cobi", s2 && [s2.x, s2.cobi, s2.waits]);
   check("P6 its COBI line says none awaits his call", s2 && /none awaiting your call/.test(s2.cobiLine), s2 && s2.cobiLine);
   pg2.w.close();
 

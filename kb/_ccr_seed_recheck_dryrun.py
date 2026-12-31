@@ -220,19 +220,31 @@ def settled_cards(discipline, courses, memberships, topmap, cur, model=None, des
     return out
 
 
+def with_confirms(cur, confirms, courses):
+    """The people's saves, with each card an all-cards confirm answered (kb/coci_curation.json `_bulk_confirms`) read as a save of the
+    common subject it carries. Every Kinesiology card was confirmed on 2026-12-27, KINE M9029 among them, and the doubt list still asked
+    about it on 2026-12-31. A confirm of a subject the card no longer carries answers another question, so it adds nothing."""
+    out = dict(cur or {})
+    for cid, b in (confirms or {}).items():
+        own, d = out.get(cid) or {}, (courses.get(cid) or {}).get("discipline")
+        if d and b.get("discipline") == d and not (own.get("discipline") or own.get("merge_into")):
+            out[cid] = dict(own, discipline=d, reviewed_at=b.get("at"))
+    return out
+
+
 def write_doubt(discipline, rows, generated_at=None, cur=None, settled=None, prev=None, requests=None, courses=None):
-    # Second guard (issue 3447): a card with a ruling never returns to the doubt list, whatever classify() did.
-    ruled = {cid for cid, c in (cur or {}).items() if isinstance(c, dict) and c.get("ruling")}
+    # Second guard (issue 3447): a card with a ruling or a save never returns to the doubt list, whatever classify() did.
+    curd = {cid for cid, c in (cur or {}).items() if isinstance(c, dict) and (c.get("discipline") or c.get("merge_into"))}
+    ruled = curd | {cid for cid, c in (cur or {}).items() if isinstance(c, dict) and c.get("ruling")}
     cards = [c for c in doubt_cards(discipline, rows) if c["id"] not in ruled]
     # A card leaves the doubt list only when a person rules on it or curates it (S766, 2026-12-02): four new rulings
     # retrained the description model and seven untouched Kinesiology cards dropped off with no ruling and no word.
     # A card the last file listed that is neither curated nor ruled now is carried, marked, with its old signals.
-    curd = {cid for cid, c in (cur or {}).items() if isinstance(c, dict) and (c.get("discipline") or c.get("merge_into"))}
     for c in (prev or {}).get("cards") or []:
         named = {x["id"] for x in cards} | {x["id"] for x in (settled or [])}
         if prev.get("discipline") != discipline or not c.get("id") or c["id"] in named:
             continue
-        if c["id"] not in curd and c["id"] not in ruled:
+        if c["id"] not in ruled:
             cards.append(dict(c, carried=True))
         else:
             # A prior card a person ruled on or curated since leaves the list by name (COBIx on #4098): the model may no
@@ -245,8 +257,8 @@ def write_doubt(discipline, rows, generated_at=None, cur=None, settled=None, pre
     cards.sort(key=lambda c: (0 if "description" in c["why"] else 1, -(c.get("colleges") or 0), c["id"]))
     # A card the second guard drops is settled too: its ruling names how.
     known = {s["id"] for s in (settled or [])}
-    settled = list(settled or []) + [{"id": c["id"], "title": c.get("title"), "why": c["why"], "kept": discipline,
-                                      "at": (str((cur or {}).get(c["id"], {}).get("reviewed_at") or "")[:10] or None)}
+    settled = list(settled or []) + [dict({"id": c["id"], "title": c.get("title"), "why": c["why"]},
+                                          **settled_how(c["id"], {"discipline": discipline}, (cur or {}).get(c["id"])))
                                      for c in doubt_cards(discipline, rows) if c["id"] in ruled and c["id"] not in known]
     # A ruling in kb/ccr_procedures.json requests whose save has landed is settled by name too (S769, 2026-12-03): Sam
     # kept KINE M1553 on 2026-11-28 and the save is live, but the model no longer flags the card, so neither list named it.
@@ -303,7 +315,8 @@ def main():
     if not args.no_fill_members:
         # The membership fix (issue 3454): cards with no minted membership read their courses from the List's file.
         mem, _filled = S.fill_memberships(mem, only={k for k in courses if not k.startswith("_")})
-    cur = load("coci_curation.json").get("curations", {})
+    saves = load("coci_curation.json")
+    cur = saves.get("curations", {})
     import _ccr_desc_signal as S
     desc = S.load_descriptions()
     singles = load("coci_minted_singletons.json")["courses"]
@@ -379,7 +392,8 @@ def main():
             prev = load("ccr_doubt.json")
         except (OSError, ValueError):
             prev = None
-        write_doubt(args.discipline, out.get(args.discipline) or {}, plan.get("_generated_at"), cur,
+        write_doubt(args.discipline, out.get(args.discipline) or {}, plan.get("_generated_at"),
+                    with_confirms(cur, saves.get("_bulk_confirms"), courses),
                     settled_cards(args.discipline, courses, mem, topmap, cur, model, desc), prev,
                     load("ccr_procedures.json").get("requests") or [], courses)
     print("seed re-check dry run:", tot)

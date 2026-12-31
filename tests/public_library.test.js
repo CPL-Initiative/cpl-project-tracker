@@ -156,8 +156,10 @@ block("(2d)", function () {
   const links = Array.from(d.querySelectorAll('.cplh nav[aria-label="CPL pages"] a'));
   // Six links since the Credential Catalog joined them (Sam, Open Asks Sheet 148 card 2, 2026-10-31); seven since
   // the CPL Initiative overview led them (Sam, 2026-11-05: "add the link to the ell visual and all other visuals").
-  check("(2d) ⭐ the links sit behind one word, Links, an underlined word button, collapsed over a hidden panel",
-    !!word && word.textContent.trim() === "Links" && word.classList.contains("word") && word.getAttribute("aria-expanded") === "false" &&
+  // A page that loads resource_links.js carries What is CPL? in its list, and its word says Resource Links (Sam, 2026-12-31).
+  const says = /<script src="[^"]*resource_links\.js"/.test(PAGE) ? "Resource Links" : "Links";
+  check("(2d) ⭐ the links sit behind one word, " + says + ", an underlined word button, collapsed over a hidden panel",
+    !!word && word.textContent.trim() === says && word.classList.contains("word") && word.getAttribute("aria-expanded") === "false" &&
     !!panel && panel.hidden && links.length === 7 && links.every(function (a) { return panel.contains(a); }));
   // Every public page with the header leads its links with the CPL Initiative overview (Sam, 2026-11-05).
   const lacking = fs.readdirSync("library").map(function (d) { return path.join("library", d, "index.html"); })

@@ -1,7 +1,7 @@
 ---
 title: Join loose institutional datasets on the coded key, not freehand text
 created: 2026-06-18
-updated: 2026-06-18
+updated: 2026-12-31
 tags: [methodology, data-matching, coci, top-code, entity-resolution]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -62,6 +62,19 @@ must *break the build*, not silently drop a college's data.
 5 rows didn't map (e.g. "Basic Bleeding Control Provider" — not an ADT at all).
 Record them in `_meta.unmatched_*` and move on; forcing a junk row into a real
 bucket corrupts the authoritative set worse than omitting it.
+
+### 4. A code a person typed needs a second signal before it moves a record
+
+A control number in the state's own file is an authority. The same number printed on a
+college's course outline is typed by hand, and one wrong digit still names a real course
+somewhere else. On December 31, 2026, ten course pages held an outline that its number
+alone had filed under another college. Four were right. Six showed another course's
+outcomes, five of them at the top score: a plant propagation course carried the outcomes
+of a film and television course from a different district. So a number read off a page
+joins on its own only inside the college that printed it. Before it moves a record to
+another college, the title or the course code has to agree with the course the number
+names, a closed course included. Otherwise the college that published the outline keeps
+it, flagged, and the number is set aside (`scored()` in `kb/_laccd_elumen_read.py`, #6003).
 
 ## How we got here
 

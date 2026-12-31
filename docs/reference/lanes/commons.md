@@ -1,7 +1,7 @@
 ---
 title: "The Commons — one tracking system for the common references, and a Commons dash — lane state"
 created: 2026-10-18
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [reference, roadmap-lane, commons, program-requirements, cer, ccr, cr-reference, csr]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -44,7 +44,8 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 
 - **The files.** `commons_canonical_lists.js` draws the lists, AI Assist and the job rounds; `commons_jobs.js` is the one job table; `commons_addresses.js` the one table of old addresses; `commons_front.js` holds the model, the Collect bar and a course's panel.
 - **Every link is held.** `tests/cc_link_map.test.js` says where each one ends; `scripts/commons_clickthrough.js` presses 66 every night; `scripts/commons_clickthrough.json` says what each key number opens. A new number or link with no rule fails.
-- **The jobs.** AI Assist hands a job to its area's bot (*Open <area> bot* beside *Copy prompt*), or works it in a round of ten; a save goes where that job's rulings go, with its undo. The Priority List's order (stages, gates, ranking; [`roadmap_archive_10`](../../roadmap_archive_10.md)) lives in `scripts/build_priority_items.js`.
+- **The jobs.** AI Assist hands a job to its area's bot (*Open <area> bot* beside *Copy prompt*), or works it in a round of ten; a save goes where that job's rulings go, with its undo.
+- **RULED (Sam, Dec 31, 2026): one job list, most courses first** (`scripts/priority_job_sizes.js`), COBI's too. The gates and stages of [`roadmap_archive_10`](../../roadmap_archive_10.md) are labels. A ruling outlives its hunt row; an item returns only on a new question (`questions` in `kb/reference/rulings_waiting.json`). A hunt row with a `job` is its own job (pathways).
 - **RULED (Sam, 2026-12-25, `r-skyview-stays-sam-2026-12-25`): SkyView stays,** *"just in case it comes up as a linked view."* Default, his to change: *Open in SkyView* moves to CC's Courses list when the old one goes.
 - **Three editors, each a job round (S879):** a local subject code, `…/subjects/job/codes/<CODE>, <College>`; an exhibit title, `…/exhibits/job/title/<title>`; a common course, `…/courses/job/course/<number>`. What each saves, its filters and files, and the pages it replaced: [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880 checkpoint*.
 - **LIVE (S880): the deck's bridge** (`#commons/lists/slides/bridge`, #5582: courses joined to credentials on CompTIA Linux+ and M-ID ITIS M1050, a certification that needs an M-ID, `r-deck-bridge-example-needs-an-mid-sam-2026-12-27`, held by a test) **and its interactive database schema** (`…/slides/schema`, #5589). `kb/_build_deck_bridge.py` counts every figure at publish. [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880, second checkpoint*.
@@ -60,7 +61,7 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 
 **LOCKED (Sam, 2026-12-19, S844, #5140): the legacy Commons views retire into the one view.** The plan, its dependency audit and the PR order: [`docs/reference/commons_views_retirement_plan.md`](../commons_views_retirement_plan.md). Every item is done. **DECIDED, still in force:** `commons_save.js` is the one save path, where a person outranks a bot and `sam-rulings-s<N>@bot` counts as a person; Undo takes back only the reviewer's own rows, and a CR confirm is changed with Edit; an assisted save also files `_ASSIST::<tab>::<key>`, never under `_CANON_SUBJ4::`; a group needs a signal from its own tab, never shared words alone. The build log and the old front page's paragraphs: [`roadmap_archive_12`](../../roadmap_archive_12.md), *S879* and *S880 checkpoint*.
 
-**LIVE (#5102, S840): the Canonical Lists view** at `#commons/lists` (`commons_canonical_lists.js`, fourteen tabs, one per canonical list, each naming its source), and S842's Subjects tab (#5130; #5131 closed unmerged): verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/commons.md (S865 checkpoint)*. **NEXT:** the drafted PLOs and skills for the other tabs. A label names the thing itself and stands once in its table or panel (Sam, Dec 26: `cc_direct_headings.test.js`).
+**LIVE (#5102, S840): the Canonical Lists view** at `#commons/lists`, and S842's Subjects tab (#5130): verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/commons.md (S865 checkpoint)*. **NEXT:** the drafted PLOs and skills for the other tabs. A label names the thing itself and stands once in its table or panel (Sam, Dec 26: `cc_direct_headings.test.js`).
 
 **The common courses' descriptions (missing pieces, step 4).** Official text first (the DECIDED line above). Open: seven common course number titles differ from the official list, and three carry a broken dash (BIOL C1000H, MATH C2210E, MATH C2211E).
 
@@ -92,7 +93,7 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 
 **LIVE (#3921, S745): Connections, the outside tools:** the paragraph as it stood, its RULED rows and sketch links named, verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S755 checkpoint)*. **NEXT:** the CVC sketch once Sam sends his saved search; send the three request drafts (vault note of 2026-11-27) on Sam's word; then a partner chip on the live cards.
 
-**LIVE (S879): the nightly click-through** (`scripts/commons_clickthrough.js`): each key number and AI Assist link must open what it names, on the first screen, with its rule's count. The deploy builds `kb/status/commons_filters.json` and nothing commits it. In full, with its guards: [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880 checkpoint*. `#commons/lists/held_codes` holds 1,345 practicum, seminar and like courses that no code releases, and the hold stands (Sam, Dec 16, `r-d2-hold-shell-title-courses-sam-2026-12-16`).
+**LIVE (S879): the nightly click-through** (`scripts/commons_clickthrough.js`). The deploy builds `kb/status/commons_filters.json` and nothing commits it. In full: [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880 checkpoint*. `#commons/lists/held_codes` holds 1,345 practicum, seminar and like courses that no code releases, and the hold stands (Sam, Dec 16, `r-d2-hold-shell-title-courses-sam-2026-12-16`).
 
 **LIVE (#3998 to #4042, S757 to S760): the College Collections ETA in one unit and Sam's Phase 1 Dates widget:** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S761 checkpoint)*. **Still open for Sam:** the pace rule for a `counting_change` day (*"hold for new instructions"*); the row-name buttons at 15px (`q-phase1-row-height-target-size-s757d`); *Soonest* dates later than *Latest*.
 

@@ -8,6 +8,7 @@ its flags; a code join that reads the wrong confidence; two versions of one cour
 but the two public APIs; and a read the load cannot take. Every record here is made up. No network. Pure-stdlib
 python.
 """
+import glob
 import importlib.util
 import json
 import os
@@ -314,6 +315,99 @@ RECALL_FLOOR_ALL = 0.91
 RECALL_FLOOR_EACH = 0.89
 
 
+@check("a hyphen between two digits stands inside the number: KIN 386-1 is the program file's KIN3861, never KIN 1 (S881)")
+def _():
+    for a, b in (("KIN 386-1", "KIN3861"), ("CINEMA 009-2", "CINEMA0092"), ("JOURNAL 219-3", "JOURNAL2193")):
+        assert R.join_key(a) == R.join_key(b), (a, b, R.join_key(a), R.join_key(b))
+    assert len({R.join_key(c) for c in ("KIN 386-1", "KIN 392-1", "KIN 301-1", "KIN 386-2", "KIN 1")}) == 5
+    assert (R.join_key("KIN-A11"), R.join_key("PLNT SC 710"), R.join_key("A S L001")) == ("KINA|11", "PLNTSC|710", "ASL|1")
+    assert (R.hyphen_part("JOURNAL 219-3"), R.hyphen_part("JOURNAL 219"), R.hyphen_part("KIN-A11")) == ("3", None, None)
+    act = {"here": {"by_key": {R.join_key("JOURNAL 219-1"): "JOURNAL 219-1"}, "by_norm": {"JOURNAL 219": "JOURNAL 219-1"}}}
+    ref = {"slugs": {"here": {"titles": {}, "controls": {"CCC000000001": R.join_key("JOURNAL 219-1")}}},
+           "ctrl_college": {"CCC000000001": "111"}, "mis_of_slug": {"here": "111"}}
+    for control in (None, "CCC000000001"):   # norm_code drops the part, and a number may name a sibling part
+        m = R.confidence_of("JOURNAL 219-3", "Techniques For Staff Editors III", control, "here", act, ref)
+        assert m["record_code"] is None and "no_code_match" in m["flags"], (control, m)
+    assert R.confidence_of("JOURNAL 219-1", "Techniques", "CCC000000001", "here", act, ref)["confidence"] == 95
+
+
+@check("the letters after a number are part of it, four of them or a space before them: ANT 001 L is the lab, never ANT 001 (S881)")
+def _():
+    assert R.join_key("ANT 001 L") == R.join_key("ANT 001L") == "ANT|1L" and R.join_key("ANT 001") == "ANT|1"
+    assert R.join_key("MATH 300PLUS") == R.join_key("MATH300PLUS") == "MATH|300PLUS"
+    assert R.join_key("PLNT SC 710") == "PLNTSC|710" and R.join_key("ESL PRON") is None
+    act = {"here": {"by_key": {R.join_key(c): c for c in ("ANT 001", "ANT 001L")}, "by_norm": {"ANT 001": "ANT 001"}}}
+    ref = {"slugs": {"here": {"titles": {}, "controls": {}}}, "ctrl_college": {}, "mis_of_slug": {"here": "111"}}
+    m = R.confidence_of("ANT 001 L", "Biological Anthropology Laboratory", None, "here", act, ref)
+    assert m["record_code"] == "ANT 001L" and "code_norm_only" not in m["flags"], m
+
+
+@check("self-recall: each outline of the filed LACCD read with a hyphenated number is filed under the code it prints; by code AND "
+       "title the state's list names one course for at least 430 of the 453, and two for none (S881)")
+def _():
+    import collections
+    import glob
+    ref, act = R.coci_reference(xlsx=None), R.active_courses()
+    state = collections.defaultdict(list)   # (slug, key) -> the titles of the active courses the state lists there
+    for slug in R.TENANTS.values():
+        doc = json.load(open(os.path.join(ROOT, "kb", "status", "subject_courses", slug + ".json"), encoding="utf-8"))
+        at = {c: i for i, c in enumerate(doc["columns"])}
+        for subject, rows in doc["codes"].items():
+            for r in rows:
+                if r[at["control"]]:
+                    state[(slug, R.join_key("%s %s" % (subject, r[at["number"]])))].append(r[at["title"]])
+    n, away = collections.Counter(), []
+    for path in sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "laccd", "read_*.json"))):
+        for row in json.load(open(path, encoding="utf-8"))["rows"]:
+            if not re.search(r"\d-\d", row["code_printed"] or ""):
+                continue
+            home = ref["info"][R.TENANTS[row["tenant"]]]
+            col, m, _flags = R.scored(row["code_printed"], row["title"], row["control_number"], home, act, ref)
+            if R.join_key(m["record_code"] or row["code_printed"]) != R.join_key(row["code_printed"]):
+                away.append((col["slug"], row["code_printed"], m["record_code"]))
+            both = [t for t in state[(col["slug"], R.join_key(row["code_printed"]))] if R.titles_agree(row["title"], t)]
+            n["own" if len(both) == 1 else "two" if both else "not by both"] += 1
+    # Southwest's KIN 217-1, Self Defense Skills I, prints the number of its KIN 217, Self-Defense Skills: the same course.
+    assert away == [("los_angeles_southwest", "KIN 217-1", "KIN 217")], away
+    assert sum(n.values()) == 453 and n["own"] >= 430 and n["two"] == 0, dict(n)
+
+
+@check("a course in the catalog and on the state's list both is one of the college's own, as one on the list alone is (S881)")
+def _():
+    doc = json.load(open(os.path.join(ROOT, "kb", "status", "subject_courses", "los_angeles_city.json"), encoding="utf-8"))
+    at = {c: i for i, c in enumerate(doc["columns"])}
+    listed = {r[at["control"]].strip().upper(): r[at["listed"]] for rows in doc["codes"].values() for r in rows
+              if r[at["control"]] and r[at["title"]] and r[at["listed"]] in ("COCI", "Both")}
+    assert "Both" in listed.values() and set(R.CollegeCourses().get("los_angeles_city")) == set(listed)
+
+
+@check("the move of 2026-12-31: 678 rows of the filed read go to the code their outline prints, each to a course and kind of its own, "
+       "in one UPDATE, and the undo is the same list backward (S881)")
+def _():
+    import glob
+    base = os.path.join(ROOT, "kb", "migrations", "2026-12-31_s881_hyphen_numbers")
+    rec = json.load(open(base + "_receipt.json", encoding="utf-8"))
+    there, undo = (open(base + end, encoding="utf-8").read() for end in (".sql", "_rollback.sql"))
+    printed = {}
+    for path in glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "laccd", "read_46277024152_p*of9.json")):
+        for r in json.load(open(path, encoding="utf-8"))["rows"]:
+            for kind, fp in (("slo", r["fingerprint"]), ("objective", r["objectives_fingerprint"])):
+                printed.setdefault((r["college"], r["code"], kind, fp, r["title"]), set()).add(r["code_printed"])
+
+    def marks(code, confidence, flags):
+        return "'%s', %d, %s" % (code, confidence, "array[%s]::text[]" % ",".join("'%s'" % f for f in flags) if flags else "'{}'::text[]")
+    homes = set()
+    for i, kind, md5, college, title, code, conf, flags, new, new_conf, new_flags in rec["moved"]:
+        before, after = marks(code, conf, flags), marks(new, new_conf, new_flags)
+        assert "(%d, '%s', '%s', %s, %s)" % (i, md5, college, before, after) in there, (i, code, new)
+        assert "(%d, '%s', '%s', %s, %s)" % (i, md5, college, after, before) in undo, (i, code, new)
+        assert R.join_key(new) in {R.join_key(c) for c in printed[(college, code, kind, md5, title)]}, (i, title, code, new)
+        homes.add((college, R.join_key(new), kind))
+    assert len(rec["moved"]) == len(homes) == 678, (len(rec["moved"]), len(homes))
+    for text in (there, undo):
+        assert text.count("update public.course_outcomes") == 1 and "one update from one list" in text.lower(), text[:900]
+
+
 @check("self-recall: COCI's LACCD rows reach 95 at their own college at the floor, and never pass 30 at City")
 def _():
     import csv
@@ -576,7 +670,7 @@ def _():
                                      skipped={}), 1),
                                (dict(signed_in=True, stopped=None, listed=3, read=0, unread=0,
                                      skipped={R.SKIP_HELD: 2}), 0)):
-                R.guest_tenant_courses = lambda rd, t, limit=None, skip=None, m=meta: ([], dict(m, tenant=t))
+                R.guest_tenant_courses = lambda rd, t, limit=None, skip=None, per_department=None, m=meta: ([], dict(m, tenant=t))
                 assert R.guest_main(A(), "1") == want, (meta, want)
     finally:
         (R.guest_colleges, R.active_courses, R.coci_reference, R.GuestReader, R.guest_tenant_courses,
@@ -642,11 +736,25 @@ def _():
     assert not re.search(r"open\([^)]*token|print\([^)]*_token", src), "the token reaches a file or a log"
 
 
+@check("a guest tenant whose catalog pages are filed is the college those pages belong to (S881, the seven)")
+def _():
+    seen = {}
+    for t, slug in R.GUEST_TENANTS.items():
+        for path in glob.glob(os.path.join(ROOT, "kb", "course_outcomes", t, "read_*_p*of*.json")):
+            doc = json.load(open(path))
+            assert slug in str(doc["slugs"]).split(","), "%s names %s, and %s holds %s" % (t, slug, path, doc["slugs"])
+            asked = {m.group(1) for r in doc["rows"] for m in [re.search(r"[?&]tenant=([^&]+)", r.get("report") or "")] if m}
+            assert asked <= {t + ".elumenapp.com"}, (path, asked)
+            seen[t] = slug
+    assert {"cabrillo", "dvc", "mjc", "mission", "lmc", "ltcc", "gocolumbia"} <= set(seen), sorted(seen)
+
+
 def _two_colleges():
     """Two made-up colleges, one course on an active program at each, and the state's active course list for both."""
     info = {s: {"slug": s, "college": n, "college_id": i} for s, n, i in (("here", "Here College", 1), ("there", "There College", 2))}
     ref = {"slugs": {"here": {"titles": {}, "controls": {"CCC000000001": R.join_key("WELD 10")}}, "there": {"titles": {}, "controls": {}}},
            "ctrl_college": {"CCC000000001": "111", "CCC000000009": "222"}, "slug_of_mis": {"111": "here", "222": "there"},
+           "named": {"CCC000000001": (R.join_key("WELD 10"), "Welding"), "CCC000000009": (R.join_key("PD 9"), "Product Design")},
            "mis_of_slug": {"here": "111", "there": "222"}, "info": info,
            "courses": {"here": {"CCC000000002": "Ethics in Justice", "CCC000000003": "Pipe Welding"}, "there": {"CCC000000009": "Product Design"}}}
     act = {s: {"by_key": {R.join_key(c): c for c in cs}, "by_norm": {}} for s, cs in (("here", ["WELD 10", "WELD 20"]), ("there", []))}
@@ -679,6 +787,74 @@ def _():
     assert col["slug"] == "here" and flags == ["coci_control_elsewhere"] and m["confidence"] == 30, (col, m, flags)
     col, m, flags = R.scored("PD 1", "Product Design", "CCC000000009", info["here"], act, ref)
     assert col["slug"] == "there" and flags == ["tenant_college_differs"] and m["confidence"] == 90, (col, m, flags)
+
+
+@check("GUARD: the other college holding the course the number names is no second signal: with neither the title nor the code "
+       "agreeing the outline stays with the college that published it, and either one agreeing keeps the route (S881)")
+def _():
+    info, ref, act = _two_colleges()
+    number, auto = "CCC000572195", R.join_key("AUTO 350")   # Rio Hondo's AUTO 350, on an active program there
+    ref["slugs"]["there"] = {"titles": {auto: "Selling Cars"}, "controls": {number: auto}}
+    ref["ctrl_college"][number], ref["named"][number] = "222", (auto, "Selling Cars")
+    act["there"]["by_key"][auto] = "AUTO 350"
+    physics = ("PHYS 113", "Problem Solving for Physics 103", number)   # Modesto's outline prints that number
+    col, m, flags = R.scored(*physics, info["here"], act, ref)
+    assert (col["slug"], flags, m["confidence"], m["flags"]) == ("here", ["coci_control_elsewhere"], 30, ["no_code_match"]), (col, m, flags)
+    # The number says nothing about this course, so the code and the title decide, and alone they stop at 70.
+    ref["slugs"]["here"]["titles"][R.join_key("PHYS 113")] = "Problem Solving for Physics 103"
+    col, m, flags = R.scored(*physics, info["here"], act, ref)
+    assert (col["slug"], m["match"], m["confidence"], m["flags"], m["record_code"]) == ("here", "code_title", 70, ["outside_active_programs"], None), m
+    act["here"]["by_key"][R.join_key("PHYS 113")] = "PHYS 113"
+    col, m, flags = R.scored(*physics, info["here"], act, ref)
+    assert (col["slug"], m["record_code"], m["confidence"], m["flags"]) == ("here", "PHYS 113", 70, []), m
+    for code, title in (("AUTO 350", "Automotive Sales and Service"), ("AUT 35", "Selling Cars")):
+        col, m, flags = R.scored(code, title, number, info["here"], act, ref)
+        assert col["slug"] == "there" and flags == ["tenant_college_differs"] and m["record_code"] == "AUTO 350", (code, col, m, flags)
+    # A filed read scored again moves the row home and keeps the outline's words.
+    row = {"tenant": "t", "code_printed": "PHYS 113", "code": "AUTO 350", "title": physics[1], "control_number": number, "why_none": None,
+           "outcomes": ["Solve problems."], "match": "control_number", "confidence": 95, "flags": ["missing_objectives", "tenant_college_differs"],
+           "college": "There College", "college_id": 2, "named_by": ["there"], "coci_title": "Selling Cars"}
+    assert R.settle_guest([row], {"t": info["here"]}, act, ref) == {("control_number", 95, "code_title", 70): 1}
+    assert (row["college"], row["code"], row["named_by"], row["outcomes"]) == ("Here College", "PHYS 113", ["here"], ["Solve problems."]), row
+    assert row["flags"] == ["missing_objectives", "coci_control_elsewhere"], row["flags"]
+
+
+@check("the ten courses live under another college's outline on 2026-12-31: six of the outlines go home, four stay (S881)")
+def _():
+    # The outline as printed; the course its number names on the state's list (Napa's is a closed one); where it belongs.
+    ten = [("PUBSERV 155", "Custodial Report Writing III", "AUTO 205", "General Motors Braking Systems", "home"),
+           ("FTVM 49", "Film, Television and Media Arts Independent Study", "HORT 112", "Plant Propagation and Production: Summer and Fall", "home"),
+           ("JOURN 106", "Introduction To Broadcast Journalism", "KIN ATH 513", "Intercollegiate Athletics - Swimming and Diving", "home"),
+           ("HISTORY 073", "Race & Racism In United States History", "HISTORY 081", "A HISTORY OF WORKING PEOPLE IN THE UNITED STATES I", "home"),
+           ("JOURNAL 219-3", "Techniques For Staff Editors III", "MATH 93", "Foundational Mathematics for Statistics", "home"),
+           ("BIOL 123H", "Honors Evolution", "PHOT 101", "Film Photography II", "home"),
+           ("CHICANO 008", "The Mexican-American In The History Of The United States II", "CHICANO 8", "THE MEXICAN-AMERICAN IN THE HISTORY OF THE UNITED STATES II", "there"),
+           ("COMM 122", "Intercultural Communication", "COMM 122", "Intercultural Communication", "there"),
+           ("CH DEV 034", "Observing And Recording Children's Behavior", "CH DEV 034", "OBSERVING AND RECORDING CHILDREN'S BEHAVIOR", "there"),
+           ("ECOL 10", "Environment-Concepts and Issues", "ECOL 10", "Environment-Concepts and Issues", "there")]
+    for code, title, named, named_title, want in ten:
+        info, ref, act = _two_colleges()
+        ref["ctrl_college"]["CCC000000777"], ref["named"]["CCC000000777"] = "222", (R.join_key(named), named_title)
+        col, m, flags = R.scored(code, title, "CCC000000777", info["here"], act, ref)
+        assert col["slug"] == {"home": "here", "there": "there"}[want], (code, col, flags)
+        assert flags == [{"home": "coci_control_elsewhere", "there": "tenant_college_differs"}[want]], (code, flags)
+
+
+@check("the move of 2026-12-31: each row's before and after stand in the receipt, the file and its undo alike, and the after is "
+       "the reader's own flags and score (S881)")
+def _():
+    base = os.path.join(ROOT, "kb", "migrations", "2026-12-31_s881_outlines_home")
+    rec = json.load(open(base + "_receipt.json", encoding="utf-8"))
+    there, undo = (open(base + end, encoding="utf-8").read() for end in (".sql", "_rollback.sql"))
+
+    def held(v):
+        return "'%s', '%s', %d, array[%s]::text[]" % (v["college"], v["course_code"], v["confidence"], ",".join("'%s'" % f for f in v["flags"]))
+    assert len(rec["moved"]) == 12 and len(rec["outlines"]) == 6, rec["moved"]
+    for r in rec["moved"]:
+        b, a = held(r["before"]), held(r["after"])
+        assert "(%d, '%s', %s, %s)" % (r["id"], r["md5"], b, a) in there and "(%d, '%s', %s, %s)" % (r["id"], r["md5"], a, b) in undo, r
+        assert "tenant_college_differs" in r["before"]["flags"] and "tenant_college_differs" not in r["after"]["flags"], r
+        assert r["after"]["confidence"] == R.CONF_NO_CONTROL and r["after"]["flags"][0] == "coci_control_elsewhere", r
 
 
 @check("SETTLE scores filed rows again in place: its words and its own flags stay, and a second pass moves nothing")
@@ -726,6 +902,57 @@ def _():
         assert r["outcomes"] == [] and r["shape"] == "none" and r["fingerprint"] is None and r["heading"] is None, r
         assert r["objectives"] == ["Recognize shapes."] and "missing_slos" in r["flags"] and not r["why_none"], r
         assert r["page_words"] == {"slo": {"empty": ["To be determined"]}} and "missing_objectives" not in r["flags"], r
+
+
+@check("GUARD: a trial says which fields the records fill and where an objectives heading stands, and quotes no other text (S881)")
+def _():
+    record = {"uuid": "u1", "code": "ART 003", "csloList": [{"name": "Draw a hand."}], "courseObjectiveList": [], "equipment": "",
+              "authorList": [{"firstName": "Pat", "lastName": "Objective-Example", "email": "pat.example@college.edu"}],
+              "additionalParts": [{"title": "Course Objectives", "content": "<ol><li>Mix a gray.</li></ol>", "id": 4}],
+              "courseOutline": "<b>Course Objectives by Pat Example</b><p>Objectives:</p>1. Paint a sky. Objective tests, 555-555-5555.",
+              "genEdStatusMap": {"Pat Example": "Area C objective"}}
+    seen = R.fields_seen([(record, "https://x.example.edu/u1"), (dict(record, additionalParts=[]), "https://x.example.edu/u2")])
+    assert seen["filled"]["additionalParts"] == 1 and seen["filled"]["csloList"] == 2, seen["filled"]
+    assert "courseObjectiveList" not in seen["filled"] and "equipment" not in seen["filled"], seen["filled"]
+    said = {(x["at"], x["heading"]): x for x in seen["objective_lines"]}
+    assert said[("additionalParts[].title", "Course Objectives")]["records"] == 1, said
+    assert said[("additionalParts[].title", "Course Objectives")]["beside"] == ["content", "id", "title"], said
+    assert said[("courseOutline", "Objectives:")]["records"] == 2 and said[("courseOutline", None)]["records"] == 2, said
+    assert ("genEdStatusMap.*", None) in said and ("authorList[].lastName", None) in said, said
+    text = json.dumps(seen)
+    for word in ("Pat", "Example", "example", "college.edu", "Mix", "gray", "Paint", "555", "tests", "Area"):
+        assert word not in text, "the trial's report quotes %s: %s" % (word, text)
+
+
+@check("a trial opens one course a department, so it samples the college; a full read opens every course (S881)")
+def _():
+    listed = {11: ["a", "b", "c"], 12: ["d", "e"], 13: ["f"], 14: ["g"]}
+
+    class Two:
+        def __init__(self):
+            self.opened = []
+
+        def sign_in(self, host):
+            return True
+
+        def forget(self):
+            pass
+
+        def get_json(self, path):
+            if path.endswith("/departments"):
+                return 200, [{"orgEntityId": k} for k in listed]
+            if "department=" in path:
+                return 200, [{"uuid": u, "deactivated": u == "a"} for u in listed[int(re.search(r"department=(\d+)", path).group(1))]]
+            self.opened.append(path.rsplit("/", 1)[1])
+            return 200, {"uuid": self.opened[-1], "code": "X " + self.opened[-1]}
+    rd = Two()
+    _, meta = R.guest_tenant_courses(rd, "t", limit=3, log=lambda *a, **k: None, per_department=1)
+    assert rd.opened == ["b", "d", "f"] and meta["read"] == 3 and meta["deactivated"] == 1, (rd.opened, meta)
+    rd = Two()
+    R.guest_tenant_courses(rd, "t", log=lambda *a, **k: None)
+    assert rd.opened == ["b", "c", "d", "e", "f", "g"], rd.opened
+    src = open(os.path.join(ROOT, "kb", "_laccd_elumen_read.py"), encoding="utf-8").read()
+    assert "per_department=1 if a.trial else None" in src and '"fields_seen": fields_seen(courses)' in src
 
 
 def main():

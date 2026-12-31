@@ -4,7 +4,7 @@
   "ruled": "Sam, December 2, 2026, relayed by COBIx to session S764: every Commons card gets a one-line 100 percent means statement with its live metric under it; the goal text lives in this file; every number is computed; a field with no source reads not measured yet.",
   "order_of_operations": {
     "ruled": "Sam, December 16, 2026: the Commons order of operations. Stages run upstream to downstream; each card keeps its 100 percent mission and gets a gate, good enough to move on. On each card: stage, depends_on and unblocks (cards), gate (metric, measure share or count, direction, threshold, counts_manual_grabs, and jobs: the Priority List jobs that move the gate) and hopper (long-term; a hopper card or item never holds a stage). The file holds thresholds and metric names only: the page computes each gate's figure (GATE_METRICS in commons_front.js), and a gate with no figure reads not measured yet and is never met.",
-    "ranking": "Jobs that move an unmet gate come first, the gate furthest upstream first, since it holds the most stages below it, a curator's decisions ahead of COBI's work on the same gate; then each card's remaining work, upstream first, by what it frees; hopper items last.",
+    "ranking": "Labels since December 31, 2026 (Sam: \"Re-rank the AI Assist panel by how much college data each job adds or connects, in one comparable unit, instead of gate, then stage, then size\"): the Priority List runs by the courses each job reaches, most first (scripts/priority_job_sizes.js), and a job's gate, stage and hopper show on its row and move nothing. From December 16 to 31 they were the order: jobs that move an unmet gate come first, the gate furthest upstream first, since it holds the most stages below it, a curator's decisions ahead of COBI's work on the same gate; then each card's remaining work, upstream first, by what it frees; hopper items last.",
     "stages": [
       { "n": 1, "name": "Sources" },
       { "n": 2, "name": "Subjects and disciplines" },
@@ -23,7 +23,7 @@
       "gate": {"metric": "catalogs_collected", "measure": "share", "direction": "at_least", "threshold": 1, "counts_manual_grabs": true, "words": "Every college's catalog collected. An item a curator grabs by hand counts as collected.", "jobs": ["catalogs"]},
       "hopper": false,
       "hopper_items": [
-        {"job": "hunts", "name": "Sources COBI cannot read", "why": "Long-term: each source is read when its recheck comes up, and it never holds a stage."},
+        {"job": "hunts", "name": "Sources COBI cannot read yet", "why": "Long-term: each source is read when its recheck comes up, and it never holds a stage."},
         {"job": null, "name": "Per-college data playbooks", "why": "Long-term: no stage waits on a playbook."}
       ],
       "lines": [
