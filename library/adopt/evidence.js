@@ -36,6 +36,8 @@
   }
   function flat(s) { return String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9+#]+/g, ""); }
   function same(a, b) { return flat(a) === flat(b); }
+  // A course's code however it is written, as the request form matches it (adopt.js codeText): AJ-162, or MA 10 for MA 010.
+  function loose(s) { return flat(s).replace(/([a-z])0+(?=\d)/g, "$1"); }
   function bare(q) { return String(q || "").replace(/^\s*[“"]/, "").replace(/[”"]\s*$/, "").replace(/\s+/g, " ").trim(); }
   function units(u) { return (Math.round(Number(u || 0) * 10) / 10).toString(); }
   function unitWords(u) { return units(u) + (units(u) === "1" ? "\u00a0unit" : "\u00a0units"); }
@@ -89,9 +91,21 @@
       rest: { slo: left(slo), objective: left(obj) }, slo: slo.map(bare), objective: obj.map(bare),
       named: x.course.description ? ((String(x.course.description).match(/[^.!?]+[.!?]+/g) || []).filter(function (s) { return flat(s).indexOf(flat(x.cert.title)) >= 0; })[0] || "").trim() : "",
       about: bare(x.cert.description), card: x.card || null, exam: exam, moved: !!(x.ratings && x.ratings.issuer_lists_other_areas),
-      awards: x.awards || [], status: x.status || "", statewide: x.statewide || [], credit: x.credit || "", caveat: x.caveat || ""
+      here: here(x), awards: x.awards || [], status: x.status || "", statewide: x.statewide || [], credit: x.credit || "", caveat: x.caveat || ""
     };
   }
+
+  /* What MAP holds at this college already. asked: true where it is in the course the page is about, or the page names none.
+     Otherwise the page names the courses and calls none of them another one: the list may be shortened, and a college can
+     write one course two ways (KIN 117 and KIN MAJ 117 at Los Angeles Pierce College, 2026-12-30). */
+  function here(x) {
+    var own = (x.awards || []).filter(function (a) { return same(a.college, x.course.college); })[0], codes = (own && own.codes) || [], code = x.course.code;
+    if (!own) return null;
+    var held = ((x.card && x.card.exhibits) || []), mine = held.filter(function (e) { return same(e.college, x.course.college); }), one = mine[0] || (held.length === 1 ? held[0] : null);
+    return { course: own.course, units: own.units, exhibit: one ? one.id : "", asOf: (x.card && x.card.asOf) || "",
+      asked: !code || codes.some(function (c) { return loose(c) === loose(code); }) };
+  }
+  function settled(m) { return !!(m.here && m.here.asked); }
 
   /* ── The words ── */
   function heading(m) { return "Credit for " + m.cert + (m.code ? " in " + m.code + (m.title ? ", " + m.title : "") : ""); }
@@ -120,6 +134,11 @@
   /* ── The page a college opens ── */
   function day(ts) { var d = new Date(ts); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Los_Angeles" }); }
   function already(m) { var n = m.awards.length; return n === 1 ? "One college credits it already" : n + " colleges credit it already"; }
+  function inMap(m) {
+    var h = m.here, on = h && day(h.asOf);
+    return !h ? "" : '<section class="ev-in"><h2>' + (h.asked ? "In MAP" : "In MAP at this college") + "</h2><p>" + esc(m.college) + " gives this credit in " + esc(h.course) + ", " + esc(unitWords(h.units)) + (on ? ", as of " + esc(on) : "") + "."
+      + (h.exhibit ? " " + out(MAP_PAGE + "?Exhibit=" + encodeURIComponent(h.exhibit) + "&View=Non-Military", "View exhibit") : "") + "</p></section>";
+  }
   function lead(m) {
     var says = esc(count(m)), about = [m.as ? "The comparison is with " + (m.related ? "a related certification, " : "") + esc(m.as) + "." : "",
       m.named ? "The outline names this certification: “" + esc(m.named) + "”" : "", m.awards.length ? '<a href="#ev-who">' + already(m) + "</a>." : ""].filter(Boolean), src = [m.outlineUrl ? out(m.outlineUrl, "the course outline") : "", m.issuerUrl ? out(m.issuerUrl, "the issuer’s page") : ""].filter(Boolean);
@@ -156,14 +175,14 @@
   }
   // No college on the list has three meanings in the Catalog, and each keeps the Catalog's own sentence.
   function colleges(m) {
-    var n = m.awards.length, here = m.awards.some(function (a) { return same(a.college, m.college); }), held = m.status === "held";
+    var n = m.awards.length, held = m.status === "held";
     var html = '<section class="ev-who" id="ev-who"><h2>' + (n ? already(m) : held ? "A college may credit it already" : "No college credits it yet") + "</h2>";
     html += n ? "<ul>" + m.awards.map(function (a) { return "<li><b>" + esc(a.college) + "</b>, " + esc(a.course) + ", " + esc(unitWords(a.units)) + "</li>"; }).join("") + "</ul>"
       : "<p>" + (held ? "A college awards credit for a credential by this name. It may be the same one."
         : m.status === "inmap" ? "A college has it on file and has not set credit for it yet." : esc(m.college) + " would be the first on record in the Mapping Articulated Pathways (MAP) platform.") + "</p>";
     if (m.statewide.length) html += "<p>MAP also holds a statewide recommendation for it: " + m.statewide.map(function (s) {
       var u = asGiven(s.u), t = esc(s.t) + (u ? ", " + esc(u) : ""); return s.id ? out(MAP_PAGE + "?Exhibit=" + encodeURIComponent(s.id) + "&View=Non-Military", t) : t; }).join("; ") + ".</p>";
-    return html + (here ? "<p>" + esc(m.college) + " is one of them.</p>" : "") + "</section>";
+    return html + "</section>";
   }
   function after(m) {
     var rest = items("Outcomes", m.rest.slo) + items("Objectives", m.rest.objective);
@@ -175,7 +194,8 @@
   }
   // The exhibit it leads to in MAP: one to adopt, or MAP's own form answered (exhibit_draft.js).
   function exhibit(m) { var X = window.CPL_EXHIBIT_DRAFT; return X && m.card ? X.html(X.draft(m)) : ""; }
-  function page(m) { return lead(m) + (m.rows.length ? table(m) + after(m) : beside(m)) + exhibit(m) + decide(m); }
+  // Once MAP holds the credit in this course, nothing is left to draft or to decide.
+  function page(m) { return inMap(m) + lead(m) + (m.rows.length ? table(m) + after(m) : beside(m)) + (settled(m) ? "" : exhibit(m) + decide(m)); }
 
   /* ── The same page, small, in the request form ── */
   var FEW = 3;
@@ -199,7 +219,7 @@
     // Side by side with no table: the colleges stand under the issuer's skills, beside the longer list; on a phone they come last.
     ".ev-beside { grid-template-rows: auto 1fr; } .ev-beside > :nth-child(2) { grid-area: 1 / 2 / 3 / 3; } .ev-beside > :nth-child(3) { grid-area: 2 / 1; }",
     ".ev-says { font-family: var(--serif); font-weight: 700; font-size: clamp(1.3rem, 1.1rem + .75vw, 1.7rem); line-height: 1.22; color: var(--heading); text-wrap: balance; } .ev-says a { font-weight: 700; }",
-    ".ev-named, .ev-src, .ev-two h2 + *, .ev-who > * + p { padding-top: 8px; } .ev-two h2 + ul { padding-top: 4px; }",
+    ".ev-named, .ev-src, .ev-in h2 + p, .ev-two h2 + *, .ev-who > * + p { padding-top: 8px; } .ev-two h2 + ul { padding-top: 4px; }",
     ".ev-meter-h { font-weight: 700; color: var(--heading); } .ev-meter-h b { font-family: var(--serif); font-size: 1.9rem; line-height: 1; padding-left: 4px; }",
     ".ev-scale { height: 12px; margin: 8px 0 6px; border-radius: 6px; background: var(--line); overflow: hidden; } .ev-scale i { display: block; height: 100%; background: var(--accent); }",
     ".ev .ev-marks { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(46%) minmax(0, 1fr); gap: 8px; padding: 0; list-style: none; font-size: .84rem; line-height: 1.35; color: var(--muted); } .ev-marks li { margin: 0; } .ev-marks li:nth-child(2) { text-align: center; } .ev-marks li:nth-child(3) { text-align: right; } .ev-marks b { color: var(--heading); }",
@@ -281,10 +301,10 @@
       return (c ? Promise.resolve([c, ""]) : json(BASE + "adopt_more.json").then(function (m) { var h = pick(m.held), n = h ? null : pick(m.harvested); return [h || n, h ? "held" : (n && n.ms) || ""]; })).then(function (got) {
         c = got[0];
         return c && { exhibits: (c.m || []).map(function (e) { return { id: e[0], college: e[1] >= 0 ? d.colleges[e[1]][0] : e[2] || "" }; }), types: (c.y || []).map(function (i) { return d.types[i]; }), sector: (d.sectors || {})[c.s] || "", kind: c.k || "",
-          title: c.t, issuer: c.i || "", url: c.u && c.lk !== "broken" ? c.u : "", at: at, college: d.colleges[at][0], status: got[1], statewide: c.sw || [], awards: (c.a || []).map(function (a) {
+          title: c.t, issuer: c.i || "", url: c.u && c.lk !== "broken" ? c.u : "", at: at, college: d.colleges[at][0], asOf: d.written_at || "", status: got[1], statewide: c.sw || [], awards: (c.a || []).map(function (a) {
           // The Catalog names a college's first courses and ends "; and 3 more", which list() joins with its own "and".
           var codes = String(a[2] || "").replace(/; and (\d+ more)$/, "; $1").split(";").map(function (s) { return s.split(":")[0].replace(/[\s.]+$/, "").trim(); }).filter(function (s, i, all) { return s && all.indexOf(s) === i; });
-          return { college: d.colleges[a[0]][0], course: list(codes), units: a[1] };
+          return { college: d.colleges[a[0]][0], course: list(codes), units: a[1], codes: codes };
         }).sort(function (x, y) { return x.college.localeCompare(y.college); }) };
       });
     });
@@ -293,8 +313,7 @@
   // in the order the request form lists them.
   function strongest(certs, at, code) {
     var best = null, all = (certs || []).reduce(function (a, cert) { return a.concat((cert.by_college || {})[String(at)] || []); }, []);
-    // Its code however it is written, as the form matches it (adopt.js codeText): AJ-162, or MA 10 for MA 010 when no course is MA 10.
-    function loose(s) { return flat(s).replace(/([a-z])0+(?=\d)/g, "$1"); }
+    // Its own code first, then the same code written another way: MA 10 for MA 010 when no course is MA 10.
     var fits = !code ? function () { return true; } : all.some(function (r) { return same(r[0], code); }) ? function (r) { return same(r[0], code); } : function (r) { return loose(r[0]) === loose(code); };
     (certs || []).forEach(function (cert) {
       ((cert.by_college || {})[String(at)] || []).forEach(function (r) {
@@ -350,7 +369,7 @@
     }, function () { return null; });
   }
   function letter(m, url, go, room) {
-    if (!go || !room || !window.CPL_LETTER) return;
+    if (!go || !room || !window.CPL_LETTER || settled(m)) return;
     go.hidden = false;
     go.onclick = function () {
       room.hidden = !room.hidden; go.setAttribute("aria-expanded", String(!room.hidden));
@@ -358,8 +377,8 @@
       room.innerHTML = '<p role="status">Reading the contacts…</p>';
       coordinator(m.college).then(function (contact) {
         room.innerHTML = "";
-        room.appendChild(window.CPL_LETTER.node({ college: m.college, code: m.code, title: m.title, credentials: [{ name: m.cert, at: m.awards.map(function (a) { return a.college; }) }],
-          evidence: { url: new URL(url, location.href).href, compared: m.compared && m.total > 0, confidence: m.overall, draft: !!(window.CPL_EXHIBIT_DRAFT && m.card) } }, contact));
+        room.appendChild(window.CPL_LETTER.node({ college: m.college, code: m.code, title: m.title, credentials: [{ name: m.cert, at: m.awards.map(function (a) { return a.college; }), here: m.here ? m.here.course : "" }],
+          evidence: { url: new URL(url, location.href).href, compared: m.compared && m.total > 0, confidence: m.overall, draft: !!(window.CPL_EXHIBIT_DRAFT && m.card), adopt: !!(window.CPL_EXHIBIT_DRAFT && m.card && m.card.exhibits.length) } }, contact));
       });
     };
   }

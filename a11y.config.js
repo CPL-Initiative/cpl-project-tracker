@@ -3697,6 +3697,15 @@ module.exports = {
     title: "A request's evidence (public)",
     seed: (page) => page.waitForSelector("#ev-rows-h", { timeout: 20000 }),
   },
+  // credit MAP holds at this college already: said first, with no letter, draft or decision after it. The Catalog's nightly file
+  // decides which of the two forms this address shows, so the target asks for either.
+  "public-adopt-evidence-held": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=ASE%20A1%3A%20Engine%20Repair&college=Bakersfield%20College&course=AUTO%20B20",
+    title: "A request's evidence (public), the credit in MAP already",
+    widths: [390, 1280],
+    seed: (page) => page.waitForSelector("#ev-who", { timeout: 20000 }),
+  },
   // a pair the model scored: a number on every row and no written reason beside it
   "public-adopt-evidence-scored": {
     file: "library/adopt/evidence/index.html",
