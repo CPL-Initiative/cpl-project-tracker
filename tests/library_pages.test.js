@@ -11,8 +11,8 @@
 //   (1) a whole document: doctype, lang, charset, viewport, one title, the seal as its icon;
 //   (2) the public header and its Light and Dark words (Sam, 2026-10-21), and the page opens
 //       Light unless the reader picked Dark (Sam, Open Asks Sheet 126 card 2);
-//   (3) self-contained: no script but the library's own Sierra, no Claude runtime call, and no
-//       email address but the people a card names, each its own mailto link (Sam, 2026-10-26);
+//   (3) self-contained: no script but Sierra and the few this site's own pages share (SHARED), no Claude runtime call, and
+//       no email address but the people a card names, each its own mailto link (Sam, 2026-10-26);
 //   (4) the address Sierra reads, and the slug a Library record can carry;
 //   (5) the script: the fragment's head lines move into <head>, the body stays as it was,
 //       a whole document gives the same page, and a page with no title or a bad slug stops;
@@ -43,6 +43,9 @@ const LIB = path.join(ROOT, "library");
 // approved header and an inline Ask Sierra link (the My CPL Story slideshow is script-driven, the showcase one laptop
 // screen); tests/innovation_showcase_pages.test.js guards them.
 const LIVE = ["cpl-opportunity", "adopt", "cpl-innovation-showcase", "my-cpl-story"];
+// The scripts a page may load: Sierra, and the header's Resource Links, the reader of a question and the college names that the
+// Adult Ed page shares with CPL Pathways and the Credential Catalog (Sam, 2026-12-31). Every page sits two folders down.
+const SHARED = ["sierra/sidebar.js", "resource_links.js", "cpl_pathways_say.js", "college_short_names.js"].map((f) => "../../" + f);
 const pages = fs.readdirSync(LIB, { withFileTypes: true })
   .filter((d) => d.isDirectory() && !LIVE.includes(d.name) && fs.existsSync(path.join(LIB, d.name, "index.html")))
   .map((d) => ({ slug: d.name, html: fs.readFileSync(path.join(LIB, d.name, "index.html"), "utf8") }));
@@ -77,8 +80,8 @@ for (const p of pages) {
     head.indexOf("<script>") > -1 && head.indexOf("<script>") < head.indexOf("<style") &&
     theme(null) === "light" && theme("system") === "light" && theme("dark") === "dark" && theme("light") === "light");
   const srcs = (h.match(/<script\b[^>]*\bsrc="[^"]*"/gi) || []).map((t) => t.match(/src="([^"]*)"/)[1]);
-  check(`(3) ${p.slug}: self-contained — no script but the library's own Sierra, no Claude runtime call`,
-    srcs.every((u) => u === "../../sierra/sidebar.js") && !/window\.claude/.test(h),
+  check(`(3) ${p.slug}: self-contained — no script but the site's own shared ones, no Claude runtime call`,
+    srcs.every((u) => SHARED.includes(u)) && !/window\.claude/.test(h),
     "scripts: " + srcs.join(", "));
   // An address appears only among the people a card names (Sam, 2026-10-26: everyone may be
   // named publicly, with email; cpl_memory sam-s483-visual-links-sierra-contacts-2026-10-26),
@@ -154,8 +157,10 @@ for (const p of HEADERED) {
   const panel = word && d.getElementById(word.getAttribute("aria-controls"));
   const nav = d.querySelector('.cplh nav[aria-label="CPL pages"]');
   const links = nav ? Array.from(nav.querySelectorAll("a")) : [];
-  check(`(6) ${p.name}: ⭐ the links sit behind one word, Links: a button, collapsed, controlling a hidden panel`,
-    !!word && word.textContent.trim() === "Links" && word.getAttribute("type") === "button" &&
+  // A page that loads resource_links.js carries What is CPL? in its list, and its word says Resource Links (Sam, 2026-12-31).
+  const says = /<script src="[^"]*resource_links\.js"/.test(p.html) ? "Resource Links" : "Links";
+  check(`(6) ${p.name}: ⭐ the links sit behind one word, ${says}: a button, collapsed, controlling a hidden panel`,
+    !!word && word.textContent.trim() === says && word.getAttribute("type") === "button" &&
     word.getAttribute("aria-expanded") === "false" && !!panel && panel.hidden && nav.contains(word) &&
     d.querySelectorAll("[data-cplh-links]").length === 1 && links.length >= 5 && links.every((a) => panel.contains(a)));
   const described = links.map((a) => {

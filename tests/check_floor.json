@@ -8,6 +8,7 @@
     "admin_blast_radius.test.js": 17,
     "admin_live_banner_control.test.js": 25,
     "admin_tab.test.js": 177,
+    "adult_ed_links_and_sierra.test.js": 23,
     "annual_goals_card_links.test.js": 17,
     "annual_goals_ui_pass.test.js": 74,
     "annual_report.test.js": 36,

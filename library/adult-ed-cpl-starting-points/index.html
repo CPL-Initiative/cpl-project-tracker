@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){var t=null;try{t=localStorage.getItem("cpl_theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})()</script>
 <meta charset="utf-8">
-<title>Adult Education and Noncredit CPL Starting Points</title>
+<title>Adult education and noncredit: CPL starting points</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="../../cccco_seal.png">
 <!-- The CPL Library's public copy of adult-ed-cpl-starting-points; the claude.ai artifact is the editable original. Rebuilt by scripts/library_page.py; edit the source, never this file. -->
@@ -14,9 +14,10 @@
 </head>
 <body>
 <style>
-/* Layout: the Credential Catalog's look (library/adopt): public header, a hero with the title, open figures,
-   lede and pickers; tabs; rounded cards and lists; a side panel beside the view; stacked bottom lists; the footer.
-   Light unless the reader picks Dark (Sam, 2026-10-24). */
+/* Layout: the Credential Catalog's (library/adopt): the public header, then the title, open figures and one row of filters on
+   the blue; a question for Sierra under it; tabs; rounded cards and lists; a side panel beside the view; stacked bottom lists;
+   the footer. Light unless the reader picks Dark (Sam, 2026-10-24). --card is the ground of the What is CPL? window
+   (resource_links.js). */
 :root{
   --page:#F5FAFF;--page-end:#EEF6FB;--surface:#FFFFFF;--hero-end:#EAF4FB;--glow:rgba(205,226,245,.45);--glow-0:rgba(205,226,245,0);
   --ink:#17243B;--muted:#58677D;--heading:#082B61;--title:#072C66;--link:#0D5BC6;--accent:#1671D9;--gold:#F4B300;
@@ -24,7 +25,7 @@
   --pill-bg:#EAF4FE;--pill-fg:#355A80;--row-alt:#F8FBFE;--grp-bg:#EAF2FA;--sel:#DCEBFA;--foot-bg:#082B61;--foot-fg:#DCE9F7;
   --shadow:rgba(8,43,97,.10);--cpl-chip:#002F6D;--map-crimson:#9E2A2B;
   --serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --gutter-l:max(16px,env(safe-area-inset-left,0px));--gutter-r:max(16px,env(safe-area-inset-right,0px));--cpl-measure:none;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px));--gutter-r:max(16px,env(safe-area-inset-right,0px));--cpl-measure:none;--card:var(--surface);
   color-scheme:light}
 :root[data-theme="dark"]{
   --page:#0B1628;--page-end:#0E1D33;--surface:#12233D;--hero-end:#10284A;--glow:rgba(60,100,160,.25);--glow-0:rgba(60,100,160,0);
@@ -44,31 +45,47 @@ a:focus-visible,button:focus-visible,select:focus-visible,[tabindex]:focus-visib
 .word{background:none;border:0;padding:0 2px;min-height:25px;min-width:25px;font:inherit;font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* hero */
 .hero{border-bottom:1px solid var(--line);background:radial-gradient(circle at 80% 40%,var(--glow),var(--glow-0) 32%),linear-gradient(90deg,var(--surface) 0%,var(--surface) 55%,var(--page) 76%,var(--hero-end) 100%)}
-.hero-in{padding-block:22px 18px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:grid;gap:12px;min-width:0}
-.eyebrow{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--heading);font-weight:700}
+.hero-in{container-type:inline-size;padding-block:16px 10px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:grid;gap:12px;min-width:0}
+.top{display:grid;gap:10px}
 .hero h1{color:var(--title);font-size:clamp(1.9rem,1.3rem + 1.6vw,2.6rem);line-height:1.05;letter-spacing:-.02em}
 .title-accent{width:66px;height:4px;background:var(--gold)}
-.lede{max-width:90ch;font-size:1.02rem}
 .facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 14px;align-items:start;margin:8px 0 4px}
 .fact{justify-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:24px;max-width:15rem;margin:0;padding:0 0 6px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:inherit;font:inherit;text-align:left}
 button.fact{cursor:pointer}.fact[aria-pressed="true"]{border-bottom-color:var(--band-gold,var(--accent))}
 .fact b{font-family:var(--serif);font-size:clamp(1.9rem,2.6vw,2.6rem);font-weight:600;line-height:1;letter-spacing:-.012em;font-variant-numeric:lining-nums}
 .fact span{font-size:.92rem;font-weight:600;line-height:1.3}
 button.fact:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:3px}
-.picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 14px;align-items:end}
+/* One row: the search level with the drop-downs, one height and one corner (Sam, 2026-12-31: "align the search box with other
+   filters"). The row follows the room it has, so it folds where a panel stands beside the view. */
+.picker{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(5,minmax(0,1fr));gap:12px 10px;align-items:end}
+@container (max-width:1000px){.picker{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:560px){.picker{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-q{grid-column:1/-1}}
 .pk{display:grid;gap:5px;min-width:0}
 .pk label{color:var(--heading);font-size:.82rem;font-weight:700}
-.pk-q{grid-column:1/-1}.pk input{width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--field);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
-.badges{display:flex;flex-wrap:wrap;gap:6px}.badge{display:inline-flex;align-items:center;min-height:25px;padding:1px 9px;border-radius:999px;font:inherit;font-size:.76rem;font-weight:700;white-space:nowrap;border:1px solid transparent;cursor:pointer}.badge.sw{background:var(--sel);color:var(--heading);border-color:var(--line-strong)}.badge.ai{background:var(--surface);color:var(--pill-fg);border:1px dashed var(--line-strong)}.badge:hover{text-decoration:underline;text-underline-offset:2px}
-.pk select{width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--field);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
-#rnote{grid-column:1/-1}
-@media (max-width:1200px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.picker{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}.picker{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.picker{grid-template-columns:1fr}}
+.pk :is(input,select){width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--field);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
+.pk select{padding-right:6px}.pk input::placeholder{color:var(--muted);opacity:1}
+.sel-row{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;min-height:25px}
+.hero.cpl-band .word{color:var(--on-band)}
+/* A question for Sierra, under the header as on CPL Pathways and the Credential Catalog: she opens beside the page, and the
+   list follows it. */
+.askrow{container-type:inline-size;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.ask{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:10px 14px;margin-top:16px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:10px;background:var(--pill-bg)}
+.ask-face{width:40px;height:40px;border-radius:50%;background:var(--heading)}
+.ask-face::before{content:"";display:block;width:100%;height:100%;background:var(--surface);-webkit-mask:url(../../sierra/whitney-mark.svg) center/68% no-repeat;mask:url(../../sierra/whitney-mark.svg) center/68% no-repeat}
+.ask label{font-weight:700;color:var(--heading)}
+.ask input{width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--field);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit}
+.ask input::placeholder{color:var(--muted);opacity:1}
+.ask-go{min-height:42px;padding:8px 18px;border:2px solid var(--link);border-radius:9px;background:var(--surface);color:var(--link);font:inherit;font-weight:700;cursor:pointer}
+.ask-go:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+.asked[hidden]{display:none}
+.badges{display:flex;flex-wrap:wrap;gap:6px}.badge{display:inline-flex;align-items:center;min-height:25px;padding:1px 9px;border-radius:9px;font:inherit;font-size:.76rem;font-weight:700;white-space:nowrap;border:1px solid transparent;cursor:pointer}.badge.sw{background:var(--sel);color:var(--heading);border-color:var(--line-strong)}.badge.ai{background:var(--surface);color:var(--pill-fg);border:1px dashed var(--line-strong)}.badge:hover{text-decoration:underline;text-underline-offset:2px}
+@container (max-width:1000px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}@container (max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}}
 .note{font-size:.9rem;color:var(--muted)}
 /* Sized in em, so the chip and pointer scale with the credential name beside it (Sam, 2026-11-29: "shrink the CPL
    link and pointer proportionally to the font size of the credential"); the button keeps its 24px target.
    The CPL chip (Sam, 2026-11-27, carried from CPL Pathways' cplControl at his "carry that ver of the chip over to the
    other surfaces"): the word CPL and the MAP pointer on one white tile, no underline, a ruled exception to underlined
-   words. It opens the colleges that give credit in the bar below, and the pointer turns down toward it while open. */
+   words. It opens the colleges that award CPL in the bar below, and the pointer turns down toward it while open. */
 .cplchip{flex:0 0 auto;box-sizing:border-box;min-height:24px;min-width:24px;display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;font:inherit;font-size:1em;line-height:1;font-weight:400;letter-spacing:0;text-transform:uppercase;text-decoration:none;padding:0;margin-left:.5em;border:0;background:none;color:var(--cpl-chip);cursor:pointer}
 .cplchip .ul{display:inline-flex;align-items:baseline;gap:0;line-height:1;background:var(--surface);padding:.19em .38em .19em .44em;border-radius:.31em;box-shadow:0 0 0 1px var(--line-strong)}
 .cplchip:hover .ul{box-shadow:0 0 0 1px var(--cpl-chip)}
@@ -76,9 +93,9 @@ button.fact:is(:hover,:focus-visible) span{text-decoration:underline;text-underl
 .cplchip[aria-expanded="true"] svg{transform:translate(.1em,.02em) rotate(150deg)}
 @media (prefers-reduced-motion:reduce){.cplchip svg{transition:none}}
 /* the chip follows the title's last word */
-.credcell{display:inline-grid;grid-template-columns:minmax(min-content,auto) auto;align-items:start;column-gap:.4em;max-width:100%}.credcell .cplchip{margin-left:0}@media (max-width:900px){.qt .credcell{grid-template-columns:minmax(0,1fr)}.qt .credcell .cplchip{justify-self:start}}.credcell .rowbtn{min-width:0}
+.credcell{display:inline-grid;grid-template-columns:minmax(min-content,auto) auto;align-items:start;column-gap:.4em;max-width:100%}.credcell .cplchip{margin-left:0}@container (max-width:950px){.qt .credcell{grid-template-columns:minmax(0,1fr)}.qt .credcell .cplchip{justify-self:start}}.credcell .rowbtn{min-width:0}
 /* body */
-main{padding-block:16px 28px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:grid;gap:14px;min-width:0}
+.work{padding-block:14px 28px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:grid;gap:14px;min-width:0}
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px}
 [role=tab]{font:inherit;background:none;border:0;padding:0 2px;min-height:25px;font-weight:400;color:var(--link);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 [role=tab][aria-selected=true]{color:var(--heading);text-decoration-thickness:2px}
@@ -88,17 +105,26 @@ main{padding-block:16px 28px;padding-left:var(--gutter-l);padding-right:var(--gu
 .card.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--pill-bg)}.card.dim{opacity:.55}
 .open{font:inherit;font-size:1rem;font-weight:700;color:var(--link);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:24px}
 .row{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}
-.tag{padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--pill-bg);color:var(--pill-fg);white-space:nowrap}
-.nums{font-size:.92rem;font-variant-numeric:tabular-nums}.nums b{color:var(--heading)}
-.prose{display:grid;gap:.8rem;max-width:900px}
-ol.steps,ul.plain{margin:0;padding-left:1.3rem;display:grid;gap:.5rem}
+.tag{padding:2px 9px;border-radius:9px;font-size:.76rem;font-weight:700;background:var(--pill-bg);color:var(--pill-fg);white-space:nowrap}
+.nums{font-size:.92rem;font-variant-numeric:tabular-nums}.card .nums{display:flex;flex-wrap:wrap;gap:0 14px}.nums b{color:var(--heading)}
+.count{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}.count a{display:inline-flex;align-items:center;min-height:25px;font-weight:700}
+/* what a credential opens: its page on CPL Pathways, and the faculty review of it in the Credential Catalog */
+.go{display:flex;flex-wrap:wrap;gap:0 14px;font-size:.88rem}.go a,.qt td > a{display:inline-flex;align-items:center;min-height:25px;font-weight:600}
+.fold{border-top:1px solid var(--line);padding-top:8px}
+.fold summary{display:inline-flex;align-items:center;gap:8px;min-height:25px;font-weight:700;color:var(--link);cursor:pointer;list-style:none}.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"Show";font-size:.8rem;font-weight:600}.fold[open] summary::after{content:"Hide"}
+.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fold dl{display:grid;grid-template-columns:minmax(9rem,15rem) minmax(0,1fr);gap:8px 20px;margin:10px 0 0;font-size:.92rem}.fold dt{font-weight:700;color:var(--heading)}.fold dd{margin:0}
+@container (max-width:560px){.fold dl{grid-template-columns:minmax(0,1fr);gap:2px}.fold dd{margin-bottom:10px}}
 .foot{background:var(--foot-bg);color:var(--foot-fg);margin-top:24px}.foot-in{padding-block:18px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:grid;gap:6px;font-size:.88rem}
 .foot a{color:var(--foot-fg)}
 #side .body{overflow-x:hidden;grid-template-columns:minmax(0,1fr)}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}#side .body > *{min-width:0}.kv{grid-template-columns:auto minmax(0,1fr)!important}.kv > *{min-width:0;overflow-wrap:anywhere}
 #side-body ul.list li:has(.qa-link),#side-body ul.list li:has(.chip){flex-wrap:wrap}#side-body ul.list li > span{min-width:0}
 th{overflow-wrap:normal!important;word-break:normal;hyphens:none}
 /* sidebar */
-#side{position:fixed;top:0;right:0;bottom:0;width:var(--sw,420px);background:var(--surface);border-left:1px solid var(--line-strong);box-shadow:-14px 0 34px var(--shadow);display:flex;flex-direction:column;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px)}
+#side{position:fixed;top:0;right:0;bottom:0;width:var(--sw,420px);background:var(--surface);border-left:1px solid var(--line-strong);box-shadow:-14px 0 34px var(--shadow);display:flex;flex-direction:column;z-index:55;padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px)}
+/* Sierra's bar holds the page's right edge from 1200px, so the panel opens beside it; her button never covers its last line. */
+@media (min-width:1200px){html.sbar-open #side{right:var(--sierra-bar-w,420px)}}html.sbar-chip-on #side .body{padding-bottom:88px}
 #side .head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--surface)}
 #side .body{overflow-y:auto;padding:14px 18px 40px;display:grid;gap:1rem;align-content:start;flex:1}
 .grip{position:absolute;left:-12px;top:0;bottom:0;width:24px;cursor:col-resize;background:transparent;border:0;padding:0}
@@ -111,9 +137,10 @@ ul.list li{display:grid;gap:.05rem}.sub{color:var(--muted);font-size:.84rem}
 #side-body ul.exam li > span .sub,#side-body ul.ncall li > span .sub{display:block}#side-body h4.sublist{font-size:.95rem;margin:.7rem 0 .25rem}#side-body .ncmore{margin-top:.6rem}#side-body .ncmore summary{cursor:pointer;color:var(--link);text-decoration:underline;text-underline-offset:2px;min-height:24px}#side-body .ncmore summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .near{font-weight:700}
 #side-body .chips{display:flex;flex-wrap:wrap;gap:.3rem .9rem}#side-body .chip{font:inherit;font-size:.92rem;background:none;border:0;padding:0;color:var(--link);cursor:pointer;text-decoration:underline;text-underline-offset:2px;min-height:24px}
-#side-body ul.list li:has(.qa-link),#side-body ul.list li:has(.chip){display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}.qa-link{white-space:nowrap;font-size:.88rem}
-.vgrip{position:absolute;bottom:-6px;left:0;right:0;height:10px;cursor:row-resize;background:transparent;border:0;padding:0;z-index:2}
-.vgrip::after{content:"";position:absolute;top:4px;left:50%;width:48px;margin-left:-24px;border-top:2px solid var(--line-strong)}
+#side-body ul.list li:has(.qa-link),#side-body ul.list li:has(.chip){display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}.qa-link{white-space:nowrap;font-size:.88rem}:where(td) .qa-link{display:inline-block;min-height:24px;line-height:24px}
+.nb{white-space:nowrap}.nb .rowbtn{white-space:normal}
+.vgrip{position:absolute;bottom:-14px;left:0;right:0;height:24px;cursor:row-resize;background:transparent;border:0;padding:0;z-index:2}
+.vgrip::after{content:"";position:absolute;top:10px;left:50%;width:48px;margin-left:-24px;border-top:2px solid var(--line-strong)}
 th{position:sticky;top:0}th{padding-right:1rem!important}
 .sortbtn{font:inherit;font-weight:600;color:var(--heading);background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:24px;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
 .sdir{color:var(--muted);font-size:.75em}
@@ -122,18 +149,10 @@ th{position:sticky;top:0}th{padding-right:1rem!important}
 .bbar table,.qt,.nct{min-width:100%}
 #side[hidden],#bars[hidden]{display:none!important}
 .qt details.more{display:block;margin-top:4px}.qt details.more summary{display:inline-block;cursor:pointer;text-decoration:underline;color:var(--link,inherit);min-height:24px;line-height:24px}.qwrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface)}.qt td,.qt th,.nct td,.nct th{padding:8px 10px}
-ol.nlist{list-style:decimal;padding-left:1.6rem}ol.nlist li{display:list-item}ol.nlist .rowbtn{vertical-align:top}.bbar .head > .close{margin-left:auto}ol.nlist li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+ol.nlist{list-style:decimal;margin:0;padding-left:1.6rem}ol.nlist li{display:list-item}ol.nlist .rowbtn{vertical-align:top}.bbar .head > .close{margin-left:auto}ol.nlist li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .fig{font:inherit;background:none;border:0;padding:0;color:var(--link);cursor:pointer;text-decoration:underline;text-underline-offset:2px;min-height:24px;min-width:24px;text-align:center}.fig b{color:inherit}
 .rowbtn{font:inherit;background:none;border:0;padding:0;color:var(--link);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px;min-height:24px;min-width:24px}
-.sash{border:1.5px dashed var(--line-strong);border-radius:10px;padding:.9rem;display:grid;gap:.6rem;background:var(--page)}
-.sash-eye{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.sash-t{font-weight:700;color:var(--heading);font-size:1.02rem}.sash-id{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
-.sash-chips{display:flex;flex-wrap:wrap;gap:.3rem}.sash-chip{font-size:.76rem;border:1px dashed var(--line);padding:0 .4rem;color:var(--muted)}
-.sash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px dashed var(--line)}
-.sash-stats div{background:var(--surface);padding:.4rem .5rem;display:grid}.sash-stats b{color:var(--title);font-variant-numeric:tabular-nums}.sash-stats span{font-size:.76rem;color:var(--muted)}
-.sash-cr{display:grid;gap:.3rem;border-top:1px dashed var(--line);padding-top:.5rem;font-size:.9rem}.sash-crh{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.sash-arts{list-style:none;margin:0;padding:0;display:grid;gap:.3rem;font-size:.84rem}.sash-arts li{display:grid;grid-template-columns:7em 1fr auto;gap:.5rem}
-.sash-btn{justify-self:start;border:1.5px dashed var(--link);color:var(--link);padding:.3rem .8rem;font-size:.88rem;font-weight:600}
+#side-body ul.arts li{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:.5rem}
 tr.cur td{background:var(--sel)!important}
 .back{justify-self:start}
 .bar-name{font-family:var(--serif);font-weight:700;color:var(--heading);margin-right:.4rem}
@@ -141,35 +160,55 @@ tr.cur td{background:var(--sel)!important}
 /* bottom bar */
 #bars{display:flex;flex-direction:column;gap:14px;padding-bottom:max(2rem,env(safe-area-inset-bottom,0px));padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
 .bbar{position:relative;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 10px var(--shadow);display:flex;flex-direction:column}
-.bbar .head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:8px 12px;background:var(--grp-bg);border-left:4px solid var(--gold);border-radius:10px 10px 0 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.btabs{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline}.bar-list{font-weight:600}.bar-more{font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline}
+.bbar .head{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;padding:8px 12px;background:var(--grp-bg);border-left:4px solid var(--gold);border-radius:10px 10px 0 0;border-bottom:1px solid var(--line)}.btabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline}.bar-list{font-weight:600}.bar-more{font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline}
 .bbar .body{overflow:auto;flex:1;border-radius:0 0 11px 11px}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.9rem}tbody tr:nth-child(even) td{background:var(--row-alt)}
 th,td{text-align:left;padding:8px 10px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surface);position:sticky;top:0;z-index:2}
 @media (max-width:899px){#side{width:100%!important;box-shadow:none}.grip{display:none}#view{margin-right:0!important}}
-@media (max-width:560px){.cards{grid-template-columns:1fr}}
-/* Phones (Sam, 2026-12-21: 390px, no page overflow, stacked rows, 44px touch targets). Each table row becomes a card:
-   a cell names its column (data-label, written by enhance()), the header row stays as a wrap of sort buttons, and the
-   explicit table roles enhance() sets keep the rows a table to a screen reader. */
-@media (max-width:560px){
- .qt,.nct,.bbar table{display:block;min-width:0!important;width:100%!important;table-layout:auto}
- .qt colgroup,.nct colgroup,.bbar table colgroup{display:none}
- .qt thead,.nct thead,.bbar thead,.qt tbody,.nct tbody,.bbar tbody{display:block}
- .qt thead tr,.nct thead tr,.bbar thead tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;border-bottom:1px solid var(--line)}
- .qt thead th,.nct thead th,.bbar thead th{display:block;padding:0!important;border:0;background:none;width:auto!important}
- .colgrip{display:none!important}
- .qt tbody tr,.nct tbody tr,.bbar tbody tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}
- .qt tbody td,.nct tbody td,.bbar tbody td{display:block;position:relative;padding:3px 0 3px 38%!important;min-height:44px;box-sizing:border-box;border:0;overflow-wrap:break-word;word-break:normal;hyphens:none}
- .qt tbody td::before,.nct tbody td::before,.bbar tbody td::before{content:attr(data-label);position:absolute;left:0;top:3px;width:calc(38% - 10px);line-height:44px;color:var(--muted);font-size:.85rem;font-weight:600;overflow-wrap:break-word}
- .qt tbody td:first-child,.nct tbody td:first-child,.bbar tbody td:first-child{padding-left:0!important;font-weight:700}
- .qt tbody td:first-child::before,.nct tbody td:first-child::before,.bbar tbody td:first-child::before{content:none}
+@container (max-width:560px){.cards{grid-template-columns:1fr}.ask{grid-template-columns:auto minmax(0,1fr) auto}.ask label{grid-column:2/-1}.ask input{grid-column:1/3}}
+/* Phones (Sam, 2026-12-21: 390px, no page overflow, stacked rows, 44px touch targets), and a view its panels have narrowed.
+   Each table row becomes a card: a cell names its column (data-label, written by enhance()), the header row stays as a wrap
+   of sort buttons, and the explicit table roles enhance() sets keep the rows a table to a screen reader. The credentials'
+   six columns turn at 760px of their own room, the other tables at 560px. */
+:root{--cell:30px}.work,#bars{container-type:inline-size}
+@container (max-width:760px){
+ .qt{display:block;min-width:0!important;width:100%!important;table-layout:auto}
+ .qt colgroup,.qt .colgrip{display:none!important}
+ .qt thead,.qt tbody{display:block}
+ .qt thead tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;border-bottom:1px solid var(--line)}
+ .qt thead th{display:block;padding:0!important;border:0;background:none;width:auto!important}
+ .qt tbody tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}
+ .qt tbody td{display:flow-root;padding:3px 0 3px 38%!important;min-height:var(--cell);box-sizing:border-box;border:0;overflow-wrap:break-word;word-break:normal;hyphens:none}
+ .qt tbody td::before{content:attr(data-label);float:left;margin-left:-61.3%;width:calc(61.3% - 10px);min-height:calc(var(--cell) - 6px);display:flex;align-items:center;line-height:1.25;color:var(--muted);font-size:.85rem;font-weight:600;overflow-wrap:break-word}
+ .qt tbody td:not(:has(button,a)){min-height:0}
+ .qt tbody td:not(:has(button,a))::before{min-height:0;padding-top:3px}
+ .qt tbody td:first-child{padding-left:0!important;font-weight:700}
+ .qt tbody td:first-child::before{content:none}
+ .qt tbody td:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}.qt .credcell{display:contents}.qt .credcell .rowbtn{flex:1 0 100%}
+ .qwrap:has(.qt){overflow-x:visible}
+}
+@container (max-width:560px){
+ .nct,.bbar table{display:block;min-width:0!important;width:100%!important;table-layout:auto}
+ .nct colgroup,.bbar table colgroup,.nct .colgrip,.bbar table .colgrip{display:none!important}
+ .nct thead,.bbar table thead,.nct tbody,.bbar table tbody{display:block}
+ .nct thead tr,.bbar table thead tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;border-bottom:1px solid var(--line)}
+ .nct thead th,.bbar table thead th{display:block;padding:0!important;border:0;background:none;width:auto!important}
+ .nct tbody tr,.bbar table tbody tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}
+ .nct tbody td,.bbar table tbody td{display:flow-root;padding:3px 0 3px 38%!important;min-height:var(--cell);box-sizing:border-box;border:0;overflow-wrap:break-word;word-break:normal;hyphens:none}
+ .nct tbody td::before,.bbar table tbody td::before{content:attr(data-label);float:left;margin-left:-61.3%;width:calc(61.3% - 10px);min-height:calc(var(--cell) - 6px);display:flex;align-items:center;line-height:1.25;color:var(--muted);font-size:.85rem;font-weight:600;overflow-wrap:break-word}
+ .nct tbody td:not(:has(button,a)),.bbar table tbody td:not(:has(button,a)){min-height:0}
+ .nct tbody td:not(:has(button,a))::before,.bbar table tbody td:not(:has(button,a))::before{min-height:0;padding-top:3px}
+ .nct tbody td:first-child,.bbar table tbody td:first-child{padding-left:0!important;font-weight:700}
+ .nct tbody td:first-child::before,.bbar table tbody td:first-child::before{content:none}
  .qwrap{overflow-x:visible}
 }
 /* Touch targets: 44 by 44 on a phone or any coarse pointer (WCAG 2.5.5), on every control the reader taps. */
 @media (max-width:560px),(pointer:coarse){
- #tabs [role=tab],.picker select,.picker input,.rowbtn,.fig,.cplchip,.close,.open,.badge,.sortbtn,.qa-link,.skip,
- details.more summary,.ncmore summary,#side-body a,.prose a{min-height:44px;min-width:44px;box-sizing:border-box}
- .rowbtn,.fig,.close,.open,.sortbtn,.qa-link,#side-body a,.prose a{display:inline-flex;align-items:center}
+ :root{--cell:44px}
+ #tabs [role=tab],.picker select,.picker input,.ask input,.ask-go,.rowbtn,.fig,.cplchip,.close,.word,.open,.badge,.sortbtn,.qa-link,.skip,
+ details.more summary,.ncmore summary,.fold summary,#side-body a,.go a,.qt td > a{min-height:44px;min-width:44px;box-sizing:border-box}
+ .rowbtn,.fig,.close,.word,.open,.sortbtn,.qa-link,#side-body a{display:inline-flex;align-items:center}
  .qt details.more summary,details.more summary,#side-body .ncmore summary{display:inline-flex!important;align-items:center;line-height:1.3!important;min-height:44px;min-width:44px}
  .cplh .cplh-theme button,.cplh button.cplh-word,.cplh a.cplh-logo{min-height:44px;min-width:44px;box-sizing:border-box}
  #tabs [role=tab]{display:inline-flex;align-items:center}
@@ -178,25 +217,6 @@ th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surfac
 </style>
 <a class="skip" href="#tabs">Skip to the credentials</a>
 <div id="view">
-<section class="hero"><div class="hero-in">
-<div class="top" style="display:grid;gap:10px">
-<p class="eyebrow">CPL Initiative · Preliminary scan for the CDE Adult Education Office and LWDA · November 25, 2026, college noncredit added November 29</p>
-<h1>Turn adult education and noncredit training into college credit</h1>
-<div class="title-accent" aria-hidden="true"></div>
-<p class="lede">We read the career programs adult schools, ROPs, county offices of education and college noncredit programs deliver through the California Adult Education Program against the credit colleges record in MAP. Most of the credentials they teach toward already carry college credit somewhere, and a college nearby can adopt it. A noncredit program often sits at a college that already gives credit for its credential, so its completers can move to the credit side without leaving.</p>
-</div>
-<div class="facts">
-<div class="fact"><b>1,733</b><span>adult school programs</span></div>
-<div class="fact"><b>190</b><span>schools in 72 consortia, 14 of them ROPs or county offices</span></div>
-<button type="button" class="fact" data-seg="nc" aria-pressed="false"><b>1,550</b><span>noncredit programs</span></button>
-<button type="button" class="fact" data-seg="nccpl" aria-pressed="false"><b id="fact-nccpl">64</b><span>noncredit programs with CPL</span></button>
-<button type="button" class="fact" data-kind="certlic" aria-pressed="false"><b>667</b><span>prepare for an industry certification or license, at 140 schools</span></button>
-<button type="button" class="fact" data-go="adopt"><b id="fact-pairs">452</b><span>pairings of a credential with a college that gives credit or could adopt it</span></button><button type="button" class="fact" data-go="browse" aria-pressed="false"><b id="fact-adopt">27</b><span>credentials with CPL at colleges</span></button>
-<button type="button" class="fact" data-go="precedent" aria-pressed="false"><b id="fact-thin">12</b><span>credentials only one college gives credit for so far</span></button>
-<button type="button" class="fact" data-go="build" aria-pressed="false"><b id="fact-build">29</b><span>credentials no college gives credit for yet</span></button>
-</div>
-<div class="picker"><span class="pk pk-q"><label for="q">Search programs and credentials</label><input id="q" type="search" placeholder="CompTIA, phlebotomy, Part 107, a school" autocomplete="off"></span><span class="pk"><label for="region">Pick a Strong Workforce region</label><select id="region"><option value="">All of California</option></select></span><span class="pk"><label for="sector">Pick an occupation group</label><select id="sector"><option value="">All occupation groups</option></select></span><span class="pk"><label for="site">Pick a training site</label><select id="site"><option value="">All training sites</option></select></span><span class="pk"><label for="seg">Pick who teaches it</label><select id="seg"><option value="">Every provider</option><option value="ae">Adult schools</option><option value="rop">ROPs and county offices</option><option value="nc">College noncredit</option><option value="nccpl">College noncredit with CPL</option></select></span><span class="pk"><label for="kind">Pick what the program prepares for</label><select id="kind"><option value="">Any program</option><option value="certlic">A certification or license</option></select></span><span class="note" id="rnote"></span></div>
-</div></section>
 <!-- cpl-public-header:start (CPLBrain/04-projects/cpl-initiative/public-header; apply.py writes this block, edit here and re-apply) -->
 <style>
 /* The public header (Sam, 2026-10-21): the CPL Initiative logo to the Chancellor's
@@ -243,10 +263,10 @@ th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surfac
     </a>
     <div class="cplh-end">
       <nav class="cplh-links" aria-label="CPL pages">
-        <button type="button" class="cplh-word" data-cplh-links aria-expanded="false" aria-controls="cplh-panel">Links</button>
+        <button type="button" class="cplh-word" data-cplh-links aria-expanded="false" aria-controls="cplh-panel">Resource Links</button>
         <div class="cplh-panel" id="cplh-panel" hidden>
           <ul class="cplh-nav">
-            <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-initiative-overview/" target="_blank" rel="noopener" aria-describedby="cplh-d-about">The CPL Initiative</a><span class="cplh-desc" id="cplh-d-about">What the Chancellor&#x27;s Office CPL Initiative does, in one page</span></li>
+            <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-initiative-overview/" target="_blank" rel="noopener" aria-describedby="cplh-d-about">The CPL Initiative</a><span class="cplh-desc" id="cplh-d-about">The Chancellor&#x27;s Office CPL Initiative, in one page</span></li>
             <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/fact-sheet/" target="_blank" rel="noopener" aria-describedby="cplh-d-fact">CPL Fact Sheet</a><span class="cplh-desc" id="cplh-d-fact">Credit for prior learning (CPL) in California: goals, live progress and funding</span></li>
             <li><a href="https://map.rccd.edu/" target="_blank" rel="noopener" aria-describedby="cplh-d-map">MAP</a><span class="cplh-desc" id="cplh-d-map">The Mapping Articulated Pathways (MAP) platform, where colleges record the credit they award</span></li>
             <li><a href="https://map.rccd.edu/cpllandingpages/" target="_blank" rel="noopener" aria-describedby="cplh-d-college">Find your college</a><span class="cplh-desc" id="cplh-d-college">Your college's credit for prior learning page and the person to contact</span></li>
@@ -314,37 +334,92 @@ th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surfac
 </script>
 <!-- cpl-public-header:end -->
 <main>
-<div id="tabs" role="tablist" aria-label="Sections"></div>
+<section class="hero" aria-labelledby="pg-title"><div class="hero-in">
+<div class="top"><h1 id="pg-title">Adult education and noncredit: CPL starting points</h1><div class="title-accent" aria-hidden="true"></div></div>
+<div class="facts" role="group" aria-label="Key figures">
+<div class="fact"><b id="fact-ae">1,733</b><span>adult school programs</span></div>
+<div class="fact"><b id="fact-sites">190</b><span id="fact-sites-w">schools in 72 consortia, 14 of them ROPs or county offices</span></div>
+<button type="button" class="fact" data-seg="nc" aria-pressed="false"><b id="fact-nc">1,550</b><span>noncredit programs</span></button>
+<button type="button" class="fact" data-seg="nccpl" aria-pressed="false"><b id="fact-nccpl">…</b><span>noncredit programs with CPL</span></button>
+<button type="button" class="fact" data-kind="certlic" aria-pressed="false"><b id="fact-certlic">667</b><span id="fact-certlic-w">programs toward an industry certification or license, at 140 schools</span></button>
+<button type="button" class="fact" data-go="adopt"><b id="fact-pairs">…</b><span>pairings of a credential with a college that awards CPL or could adopt it</span></button>
+<button type="button" class="fact" data-go="browse" aria-pressed="false"><b id="fact-adopt">…</b><span>credentials with CPL at colleges</span></button>
+<button type="button" class="fact" data-go="precedent" aria-pressed="false"><b id="fact-thin">…</b><span>credentials with CPL at one college</span></button>
+<button type="button" class="fact" data-go="build" aria-pressed="false"><b id="fact-build">…</b><span>credentials with no CPL yet</span></button>
+</div>
+<div class="picker" role="search" aria-label="Find credentials">
+<span class="pk pk-q"><label for="q">Search</label><input id="q" type="search" placeholder="Credential or school" autocomplete="off"></span>
+<span class="pk"><label for="site">Training site</label><select id="site"><option value="">Every site</option></select></span>
+<span class="pk"><label for="region">Region</label><select id="region"><option value="">Every region</option></select></span>
+<span class="pk"><label for="sector">Occupation group</label><select id="sector"><option value="">Every group</option></select></span>
+<span class="pk"><label for="kind">Credential type</label><select id="kind"><option value="">Every type</option><option value="certlic">Certification or license</option></select></span>
+<span class="pk"><label for="seg">Provider</label><select id="seg"><option value="">Every provider</option><option value="ae">Adult schools</option><option value="rop">ROPs and county offices</option><option value="nc">College noncredit</option><option value="nccpl">College noncredit with CPL</option></select></span>
+</div>
+<div class="sel-row"><span class="note" id="rnote"></span><button type="button" class="word" id="clear" hidden>Clear all filters</button></div>
+</div></section>
+<section id="sierra-ask" class="askrow" aria-label="Ask Sierra">
+<form class="ask" id="ask-form"><span class="ask-face" aria-hidden="true"></span><label for="ask-q">Ask Sierra</label><input id="ask-q" type="text" maxlength="300" autocomplete="off" placeholder="I finished EMT training at Chino Valley Adult School"><button type="submit" class="ask-go" aria-label="Ask Sierra">Ask</button></form>
+</section>
+<section class="work" aria-labelledby="work-h">
+<h2 class="sr" id="work-h">Credentials</h2>
+<p class="asked" id="asked" hidden>You asked: <b id="asked-q"></b> <button type="button" class="word" id="asked-clear">Clear</button></p>
+<div id="tabs" role="tablist" aria-label="Views"></div>
 <p id="live" class="sr" aria-live="polite" aria-atomic="true"></p>
 <div id="panels"></div>
+<details class="fold" id="notes" hidden><summary>Method and sources</summary><dl id="notes-list"></dl></details>
+</section>
 </main>
 <div id="bars" hidden></div>
-<footer class="foot"><div class="foot-in"><p>Prepared by the California Community Colleges Chancellor’s Office, Credit for Prior Learning Initiative. Credit data from the Mapping Articulated Pathways (MAP) platform; adult education programs from the CAEP noncredit inventory of November 23, 2026.</p><p>A preliminary scan, November 25, 2026.</p></div></footer>
+<footer class="foot"><div class="foot-in"><p>Prepared by the California Community Colleges Chancellor’s Office, Credit for Prior Learning Initiative. CPL data from the Mapping Articulated Pathways (MAP) platform, read each night; school and noncredit programs from the CAEP noncredit inventory of November 23, 2026.</p><p>Preliminary scan of November 25, 2026.</p></div></footer>
 </div>
-<aside id="side" hidden aria-labelledby="side-title"><button class="grip" id="grip" aria-label="Resize the panel; use the left and right arrow keys"></button>
+<aside id="side" hidden aria-labelledby="side-title"><div class="grip" id="grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the panel" aria-controls="side" aria-valuemin="280" aria-valuemax="2000" aria-valuenow="460"></div>
 <div class="head"><h2 id="side-title"></h2><button class="close" id="side-close">Close</button></div><div class="body" id="side-body"></div></aside>
-
+<!-- The colleges' names, as the rest of the site knows them. -->
+<script src="../../college_short_names.js"></script>
 <script>
 (function(){
 var DET=null;
 function needDet(cb){if(DET)return cb();fetch('caep_details.json').then(function(r){return r.json()}).then(function(d){DET=d;cb()}).catch(function(){})}
+// a file the page can do without: null where it cannot be read
+function extra(u){return new Promise(function(ok){ok(fetch(u))}).then(function(r){return r&&r.ok!==false?r.json():null}).catch(function(){return null})}
+var SITE="https://cpl-initiative.github.io/cpl-project-tracker/";
+/* Sierra (Sam, 2026-12-31: "incorporate sierra as we've done with pathways"). A question asked here opens her beside the page
+   and the list follows it: the credential and the school or college it names become the filters. Her panel hands each later
+   question to CPL_SIERRA_HEARD, so a follow-up moves the list too. She gets the words exactly as typed, and words that name
+   nothing here leave the list as it stands. A question asked before the data lands waits for it. */
+var waiting='',sent='',heard=function(q){waiting=q;return false};
+function plainWords(q){return String(q||'').replace(/\s+/g,' ').trim()}
+document.getElementById('ask-form').addEventListener('submit',function(e){
+ e.preventDefault();e.stopPropagation();
+ var box=document.getElementById('ask-q'),q=plainWords(box.value),B=window.CPL_SIERRA_BAR;
+ if(!q){box.focus();return}
+ box.value='';heard(q);sent=q;
+ if(B)B.ask(q,box);else window.location.href=SITE+'sierra/?ask='+encodeURIComponent(q);
+});
+window.CPL_SIERRA_HEARD=function(q){
+ q=plainWords(q);if(!q)return;
+ if(sent.indexOf(q)===0){sent='';return} // the page's own question comes back once, and is read already
+ heard(q)};
 function start(D){
 var F=D.fams, T=D.totals;
-var CAT="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/";
-var TABS=[["adopt","All credentials"],["browse","Browse by credential"],["precedent","Adopt from one college"],["build","Build first"],["noncredit","College noncredit"],["commons","Join the Commons"],["ask","Ask partners"],["method","Read the method"]];
+var CAT=SITE+"library/adopt/";
+var TABS=[["adopt","All credentials"],["browse","CPL at two or more colleges"],["precedent","CPL at one college"],["build","No CPL yet"],["noncredit","College noncredit"]];
+// the addresses of the page's earlier notes: each opens the list with Method and sources open under it
+var NOTES={method:1,commons:1,ask:1};
 var STATUS={browse:"adopt",precedent:"thin",build:"build"};
 // the list view holds every credential (Sam, 2026-12-22): nothing is filtered when the page opens
 function anyFilter(){return !!(state.region||state.sector||state.site||state.kind||state.seg||state.q)}
-// the linked figures count the data the page loads, never a typed-in number
+function picked(){return JSON.stringify([state.region,state.sector,state.site,state.kind,state.seg,state.q])}
+// every figure counts the data the page loads
 (function(){var pairs={},st={};F.forEach(function(f){(f.credit||[]).concat(f.potential||[]).forEach(function(c){pairs[f.id+"|"+c[0]]=1});st[f.status]=(st[f.status]||0)+1});
  function put(id,n){var e=document.getElementById(id);if(e)e.textContent=Number(n||0).toLocaleString("en-US")}
+ [["fact-ae",T.ae_inhouse],["fact-sites",T.institutions],["fact-nc",T.cc],["fact-certlic",T.certlic]].forEach(function(x){if(x[1])put(x[0],x[1])});
+ document.getElementById("fact-sites-w").textContent="schools in "+T.consortia+" consortia, "+T.rop_inventory+" of them ROPs or county offices";
+ document.getElementById("fact-certlic-w").textContent="programs toward an industry certification or license, at "+T.certlic_schools+" schools";
  put("fact-pairs",Object.keys(pairs).length);put("fact-adopt",st.adopt);put("fact-thin",st.thin);put("fact-build",st.build);
  put("fact-nccpl",F.reduce(function(n,f){return n+f.progs.filter(function(p){return p[15]==="nc"&&ownCollege(f,p[0])==="gives"}).length},0))})();
 var TIER={"1":"Occupational program of study","2":"Targeted occupational training","3":"Occupation-focused preparation","4":"General workforce skills"};
-var INTRO={
- browse:"Two or more colleges award credit for each of these in MAP. Request Quick Adopt asks a college near the school to adopt one, with no MAP sign-in. Click a name or a number to list it below, then a row for its details.",
- precedent:"Only one college gives credit for each of these so far. Another college can adopt that college’s exhibit in MAP with Request Quick Adopt.",
- build:"No college gives credit for these yet. Most are listed in the Credential Catalog, where anyone can ask for a review."};
+var EMPTY='<p class="note">No matches. Change or clear the filters.</p>';
 var state={tab:"adopt",fam:null,region:"",sector:"",site:"",kind:"",seg:"",q:"",list:"schools",side:null,sw:380};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 // a student link to the college's CPL page names the exhibit on the card: MAP's landing page reads ?Exhibit=<MAP ID>
@@ -367,6 +442,40 @@ function studentUrl(landing,mapId){
  return landing+(landing.indexOf("?")>=0?"&":"?")+"Exhibit="+encodeURIComponent(param).replace(/[!'()*]/g,function(c){return "%"+c.charCodeAt(0).toString(16).toUpperCase()});
 }
 function short(c){return c.replace(/ Community College$| College$/,"")}
+/* ── The credential's and the school's own pages ──
+   CPL Pathways has a page for each credential, by its name here (cpl_pathways_taught.js, page); the three groups that name no
+   certification have none. It has a front page for each school with a class on file, by the school's own name there
+   (classes_by_credential.json), and none for the rest, so a school it does not hold gets no link. target=_top: this page also
+   opens inside CPL Pathways' bar. */
+var AWAY='<span class="sr"> (opens in a new tab)</span>';
+var UNNAMED=/\bno single\b|\b(?:certification|manager or handler) not named\b/i;
+var FRONTS=null;
+// a college by the name the rest of the site knows it by: Lemoore College is this page's West Hills Lemoore (college_short_names.js)
+function known(n){return window.cplCollegeShortRecord?window.cplCollegeShortRecord(n):null}
+function front(name,college){
+ if(!FRONTS)return '';
+ if(!college)return FRONTS[name]==='school'?name:'';
+ var r=known(name);
+ return Object.keys(FRONTS).filter(function(k){return FRONTS[k]==='college'&&(k===name||(r&&known(k)===r))})[0]||'';
+}
+function pathways(at,words){return '<a href="../../index.html#cpl-pathways/'+esc(at)+'" target="_top">'+words+'</a>'}
+function pathLink(f){return UNNAMED.test(f.name)?'':pathways('credential/'+encodeURIComponent(f.name),'CPL Pathways<span class="sr">: '+esc(f.name)+'</span>')}
+function frontLink(name,college){var to=front(name,college);return '<span data-front="'+esc(name)+'"'+(college?' data-college="1"':'')+'>'+(to?pathways('schools/'+encodeURIComponent(to),'All classes at '+esc(name)):'')+'</span>'}
+/* ── Faculty review ──
+   The Credential Catalog compares the skills an issuer publishes with matching courses, for faculty to review
+   (library/adopt/review_matches.json; the names of those records are in credential_engine_top50_ctids.json). Where one is ready and
+   no college awards CPL, its link opens it there; any other record of the Catalog opens on its request for a review. */
+var REVIEWS={};
+function sameText(s){return String(s||'').toLowerCase().replace(/[^a-z0-9+#]+/g,'')}
+function record(c){var r=REVIEWS[sameText(c[0])];return '<a class="qa-link" href="'+esc(CAT+'?credential='+encodeURIComponent(c[0])+'&issuer='+encodeURIComponent(c[1]||''))+'" target="_blank" rel="noopener">'+(r?'Faculty review':'Request review')+'<span class="sr">: '+esc(c[0])+'</span>'+AWAY+'</a>'}
+function reviewLink(f){return record(f.catalog.filter(function(c){return REVIEWS[sameText(c[0])]})[0]||f.catalog[0])}
+function reviewSpot(f){return (f.credit||[]).length||!f.catalog.length?'':'<span data-review="'+f.id+'">'+reviewLink(f)+'</span>'}
+function recordSpot(f,i){return '<span data-record="'+f.id+'" data-at="'+i+'">'+record(f.catalog[i])+'</span>'}
+// both land after the list, which stands without them
+function links(){
+ [].forEach.call(document.querySelectorAll('[data-front]'),function(s){s.outerHTML=frontLink(s.dataset.front,!!s.dataset.college)});
+ [].forEach.call(document.querySelectorAll('[data-review]'),function(s){s.innerHTML=reviewLink(famBy(s.dataset.review))});
+ [].forEach.call(document.querySelectorAll('[data-record]'),function(s){s.innerHTML=record(famBy(s.dataset.record).catalog[+s.dataset.at])})}
 function famBy(id){for(var i=0;i<F.length;i++)if(F[i].id===id)return F[i]}
 // one record per school, built from the programs
 F.forEach(function(f){var m={};f.progs.forEach(function(p,i){var s=m[p[0]]||(m[p[0]]={name:p[0],county:p[2],region:p[3],cons:p[4],seg:p[15],idx:[]});s.idx.push(i)});f.schools=Object.keys(m).sort().map(function(k){return m[k]})});
@@ -384,7 +493,7 @@ function L(f,rr){var r=rr===undefined?R():rr;
  all:f.schools.filter(function(s){return have[s.name]}),
  schools:f.schools.filter(function(s){return have[s.name]&&s.seg!=='nc'}),
  progs:pp,
- colleges:f.builders.map(function(b,i){return[b,i]}).filter(function(x){return !r||x[0][1]===r}),
+ colleges:(f.credit||[]).map(function(c,i){return[c,i]}).filter(function(x){return !r||x[0][1]===r}),
  catalog:f.catalog.map(function(c,i){return[c,i]}),
  cc:f.schools.filter(function(s){return have[s.name]&&s.seg==='nc'})}}
 // a noncredit program's own college: gives credit for the credential, could adopt it, or neither
@@ -392,34 +501,37 @@ function ownCollege(f,name){if((f.credit||[]).some(function(c){return c[0]===nam
 var sel=document.getElementById('region'),ssel=document.getElementById('sector'),tsel=document.getElementById('site');
 var used={};F.forEach(function(f){f.progs.forEach(function(p){p[13].split(';').forEach(function(g){if(g)used[g]=1})})});
 Object.keys(SOC).filter(function(k){return used[k]}).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k+' '+SOC[k];ssel.appendChild(o)});
-function fillSites(){var cur=state.site,m={};F.forEach(function(f){f.schools.forEach(function(s){if(!R()||s.region===R())m[s.name]=1})});tsel.innerHTML='<option value="">All training sites</option>'+Object.keys(m).sort().map(function(n){return '<option'+(n===cur?' selected':'')+'>'+esc(n)+'</option>'}).join('');if(cur&&!m[cur]){state.site='';}}
+function fillSites(){var cur=state.site,m={};F.forEach(function(f){f.schools.forEach(function(s){if(!R()||s.region===R())m[s.name]=1})});tsel.innerHTML='<option value="">Every site</option>'+Object.keys(m).sort().map(function(n){return '<option'+(n===cur?' selected':'')+'>'+esc(n)+'</option>'}).join('');if(cur&&!m[cur]){state.site='';}}
 D.regions.forEach(function(r){var o=document.createElement('option');o.value=r;o.textContent=r;sel.appendChild(o)});
 var tl=document.getElementById('tabs');
 TABS.forEach(function(t){var b=document.createElement('button');b.setAttribute('role','tab');b.id='tab-'+t[0];b.setAttribute('aria-controls','panels');b.dataset.k=t[0];b.textContent=t[1]+(STATUS[t[0]]?" ("+F.filter(function(f){return f.status===STATUS[t[0]]}).length+")":t[0]==="adopt"?" ("+F.length+")":"");b.onclick=function(){go(t[0])};tl.appendChild(b)});
 tl.addEventListener('keydown',function(e){var bs=[].slice.call(tl.children),i=bs.indexOf(document.activeElement);if(i<0)return;var j=e.key==='ArrowRight'?(i+1)%bs.length:e.key==='ArrowLeft'?(i+bs.length-1)%bs.length:e.key==='Home'?0:e.key==='End'?bs.length-1:-1;if(j<0)return;e.preventDefault();bs[j].focus();go(bs[j].dataset.k)});
 var PTR='<svg viewBox="0 0 130 144" width="14" height="15" aria-hidden="true" focusable="false"><path d="M126.0 0.0 L129.9 143.2 L84.5 71.9 L0.0 68.2 Z" fill="var(--map-crimson)"/></svg>';
 function cplOpen(id,reg){return BARS.some(function(x){return x.fam===id&&x.list==='colleges'&&(x.region||'')===(reg||'')})}
-function cplChip(f,reg){if(!f.builders.length)return '';if(reg&&!f.builders.some(function(b){return b[1]===reg}))reg='';return '<button type="button" class="cplchip" data-cpl="'+f.id+'" data-creg="'+esc(reg||'')+'" aria-controls="bars" aria-expanded="'+cplOpen(f.id,reg)+'" aria-label="CPL: colleges that give credit for '+esc(f.name)+(reg?' in '+esc(reg):' across California')+', in the bar below"><span class="ul"><span>CPL</span>'+PTR+'</span></button>'}
+function cplChip(f,reg){var by=f.credit||[];if(!by.length)return '';if(reg&&!by.some(function(c){return c[1]===reg}))reg='';return '<button type="button" class="cplchip" data-cpl="'+f.id+'" data-creg="'+esc(reg||'')+'" aria-controls="bars" aria-expanded="'+cplOpen(f.id,reg)+'" aria-label="CPL: colleges that award CPL for '+esc(f.name)+(reg?' in '+esc(reg):' across California')+', in the bar below"><span class="ul"><span>CPL</span>'+PTR+'</span></button>'}
 function syncChips(){[].forEach.call(document.querySelectorAll('.cplchip'),function(b){b.setAttribute('aria-expanded',cplOpen(b.dataset.cpl,b.dataset.creg))})}
 function fig(f,list,n,word){return '<button class="fig" data-fam="'+f.id+'" data-list="'+list+'"><b>'+n+'</b> '+word+'</button>'}
 function plural(n,w){return w+(n===1?'':'s')}
 function cards(k){
  var fs=F.filter(function(f){return f.status===STATUS[k]&&famOK(f)}).map(function(f){return[f,L(f)]}).sort(function(a,b){return b[1].all.length-a[1].all.length});
  var here=R()?' here':'';
+ if(!fs.length)return EMPTY;
  return '<div class="cards">'+fs.map(function(x){var f=x[0],l=x[1];
-  var c=f.builders.length?fig(f,'colleges',l.colleges.length,plural(l.colleges.length,'college')+' to ask'+here):(f.catalog.length?fig(f,'catalog',f.catalog.length,plural(f.catalog.length,'Credential Catalog record')):'<span class="note">Add to the Credential Catalog</span>');
+  var n=l.colleges.length,c=(f.credit||[]).length?fig(f,'colleges',n,plural(n,'college')+(n===1?' that awards':' that award')+' CPL'+here):(f.catalog.length?fig(f,'catalog',f.catalog.length,plural(f.catalog.length,'Credential Catalog record')):'<span class="note">Not in the Credential Catalog yet</span>');
   return '<article class="card'+(state.fam===f.id?' on':'')+(R()&&!l.all.length?' dim':'')+'"><div class="row"><span class="credcell"><button class="open" data-fam="'+f.id+'">'+esc(f.name)+'</button>'+cplChip(f,R())+'</span><span class="tag">'+esc(f.cluster)+'</span></div>'+recBadges(f)+
-  '<p class="nums">'+fig(f,'schools',l.schools.length,plural(l.schools.length,'adult school')+here)+' · '+fig(f,'cc',l.cc.length,plural(l.cc.length,'college')+' teaching it in noncredit')+' · '+fig(f,'progs',l.progs.length,plural(l.progs.length,'program'))+'</p>'+
-  '<p class="nums">'+c+'</p></article>'}).join('')+'</div>';
+  '<p class="nums">'+fig(f,'schools',l.schools.length,plural(l.schools.length,'adult school')+here)+fig(f,'cc',l.cc.length,plural(l.cc.length,'college')+' teaching it in noncredit')+fig(f,'progs',l.progs.length,plural(l.progs.length,'program'))+'</p>'+
+  '<p class="nums">'+c+'</p><p class="go">'+pathLink(f)+reviewSpot(f)+'</p></article>'}).join('')+'</div>';
 }
 
 var QSHOW=100;
+// the nine regions; a school in none of them is read statewide
+function inRegion(r){return D.regions.indexOf(r)>=0?r:''}
+function siteOf(name){var o={};if(name)F.some(function(f){return f.schools.some(function(s){if(s.name===name)o=s;return s.name===name})});return o}
 function queueRows(){
  // one row per credential, every credential (Sam, 2026-12-22: "show all the credentials in the list view"): the colleges
- // that give credit and those that could adopt, statewide or in the region the dropdown picks. A credential no college
- // gives credit for yet still has its row; a filter drops a row only when nothing in it matches.
- var siteReg='';if(state.site)F.forEach(function(f){f.schools.forEach(function(s){if(s.name===state.site)siteReg=s.region})});
- var reg=R()||siteReg,rows=[];
+ // that award CPL and those that could adopt, statewide or in the region the dropdown picks. A credential with no CPL yet
+ // still has its row; a filter drops a row only when nothing in it matches.
+ var reg=R()||inRegion(siteOf(state.site).region),rows=[];
  F.forEach(function(f){if(!famOK(f))return;
   var lr=L(f,reg),gives=[],could=[];
   (f.credit||[]).forEach(function(c){if(c[1]&&(!reg||c[1]===reg)&&!gives.some(function(x){return x[0]===c[0]}))gives.push([c[0],c[2]])});
@@ -431,28 +543,28 @@ function queueRows(){
   gives.sort(function(a,b){return a[0].localeCompare(b[0])});could.sort();
   rows.push({f:f,region:reg,near:lr.schools.length,nc:lr.cc.length,gives:gives,could:could,bi:bi,same:!!(reg&&f.builders[bi]&&f.builders[bi][1]===reg)})});
  // what adult education and noncredit would find most useful first: the credentials the most schools and noncredit
- // colleges teach, then the most colleges that give credit or could adopt
+ // colleges teach, then the most colleges that award CPL or could adopt
  rows.sort(function(a,b){return (b.near+b.nc)-(a.near+a.nc)||(b.gives.length+b.could.length)-(a.gives.length+a.could.length)||a.f.name.localeCompare(b.f.name)});
  return rows;
 }
 // a long list shows its first names and folds the rest, so a statewide row stays readable
 var QNAMES=8;
-function names(list,word){if(list.length<=QNAMES)return list.join(', ');
- return list.slice(0,QNAMES).join(', ')+'<details class="more"><summary>and '+(list.length-QNAMES)+' more<span class="sr"> '+word+'</span></summary>'+list.slice(QNAMES).join(', ')+'</details>'}
-function filt(){var t=[];if(R())t.push(esc(R()));if(state.sector)t.push(esc(SOC[state.sector]||state.sector)+' occupations');if(state.site)t.push('near '+esc(state.site));if(state.kind)t.push('programs that prepare for a certification or license');if(state.seg)t.push(({ae:'adult schools',rop:'ROPs and county offices',nc:'college noncredit',nccpl:'college noncredit with CPL'})[state.seg]);if(state.q)t.push('matching “'+esc(state.q)+'”');return t.length?' for '+t.join(', '):''}
+function commas(a){return a.map(function(x,i){return i===a.length-1?x:x.charAt(0)==='<'?'<span class="nb">'+x+',</span> ':x+', '}).join('')}
+function names(list,word){if(list.length<=QNAMES)return commas(list);
+ return commas(list.slice(0,QNAMES))+'<details class="more"><summary>and '+(list.length-QNAMES)+' more<span class="sr"> '+word+'</span></summary>'+commas(list.slice(QNAMES))+'</details>'}
+function filt(){var t=[];if(state.site)t.push('at '+esc(state.site));else if(R())t.push('in '+esc(R()));if(state.sector)t.push('in '+esc(SOC[state.sector]||state.sector)+' occupations');if(state.kind)t.push('toward a certification or license');if(state.seg)t.push(({ae:'at adult schools',rop:'at ROPs and county offices',nc:'in college noncredit',nccpl:'in college noncredit with CPL'})[state.seg]);if(state.q)t.push('matching “'+esc(state.q)+'”');return t.length?' '+t.join(', '):''}
 function queue(){
  var rows=queueRows(),n=rows.length,shown=rows.slice(0,QSHOW);
- var fams={},ng=0,nc=0;rows.forEach(function(r){fams[r.f.id]=1;ng+=r.gives.length;nc+=r.could.length});
- var h='<p>Every credential, one row each. Pick a region above to narrow each row to that region. Get credit at names the colleges where a completer can bring the credential for credit now; click one to see its exhibit. Could adopt names the colleges that teach a course under the same common course identity (M-ID) as a course the exhibit is articulated to; the exhibit to adopt opens the card to request with Quick Adopt. Schools nearby are adult schools, ROPs and county offices (in the region, when one is picked); noncredit nearby counts the colleges that teach toward the credential in noncredit.</p>';
- var nf=Object.keys(fams).length;h+='<p class="nums"><b>'+nf+'</b> of '+F.length+' credentials'+filt()+': '+ng+' '+plural(ng,'college')+(ng===1?' gives':' give')+' credit, '+nc+' could adopt. The credentials the most adult schools and noncredit colleges teach come first.</p>';
- h+='<p><button class="close" type="button" data-qall="1">Show all '+F.length+' credentials</button>'+(anyFilter()||n>QSHOW?' <span class="sub">Clears the search and every filter.</span>':'')+'</p>';
- if(!n)return h+'<p class="note">No credentials match the filters.</p>';
- h+='<div class="qwrap" role="region" aria-label="Quick Adopt queue" tabindex="0"><table class="qt"><colgroup><col style="width:22%"><col style="width:9%"><col style="width:9%"><col style="width:20%"><col style="width:22%"><col></colgroup><thead><tr><th scope="col">Credential</th><th scope="col">Schools nearby</th><th scope="col">Noncredit nearby</th><th scope="col">Get credit at</th><th scope="col">Could adopt</th><th scope="col">Exhibit to adopt</th></tr></thead><tbody>'+
+ var ng=0,nc=0,site=siteOf(state.site),reg=R()||inRegion(site.region);rows.forEach(function(r){ng+=r.gives.length;nc+=r.could.length});
+ var h='<div class="count"><p class="nums"><b>'+n+'</b> of '+F.length+' credentials'+filt()+'.'+(ng+nc?' '+(ng+nc).toLocaleString('en-US')+' '+plural(ng+nc,'pairing')+' with a college'+(reg?' in '+esc(reg):'')+': '+ng.toLocaleString('en-US')+(ng===1?' awards':' award')+' CPL, '+nc.toLocaleString('en-US')+' could adopt.':'')+(n>1?' Most taught first.':'')+'</p>'+
+  '<button class="word" type="button" data-qall="1">Show all '+F.length+' credentials</button>'+(state.site?frontLink(state.site,site.seg==='nc'):'')+'</div>';
+ if(!n)return h+EMPTY;
+ h+='<div class="qwrap" role="region" aria-label="Credentials" tabindex="0"><table class="qt"><colgroup><col style="width:20%"><col style="width:84px"><col style="width:102px"><col style="width:20%"><col style="width:22%"><col></colgroup><thead><tr><th scope="col">Credential</th><th scope="col" title="ROPs and county offices of education included">Adult schools</th><th scope="col">Noncredit colleges</th><th scope="col">Colleges that award CPL</th><th scope="col" title="Each teaches a course under the same common course identity (M-ID) as a course the exhibit is articulated to">Colleges that could adopt</th><th scope="col">Exhibit to adopt</th></tr></thead><tbody>'+
  shown.map(function(r){var b=r.f.builders[r.bi];
-  return '<tr><td><span class="credcell"><button class="rowbtn" data-qfam="'+r.f.id+'">'+esc(r.f.name)+'</button>'+cplChip(r.f,r.region)+'</span></td><td>'+(r.near?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'"><b>'+r.near+'</b></button>':'0')+'</td><td>'+(r.nc?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'" data-qlist="cc"><b>'+r.nc+'</b></button>':'0')+'</td>'+
-  '<td>'+(r.gives.length?names(r.gives.map(function(x){return '<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+x[1]+'">'+esc(x[0])+'</button>'}),'that give credit for '+esc(r.f.name)):'<span class="sub">None yet</span>')+'</td>'+
+  return '<tr><td><span class="credcell"><button class="rowbtn" data-qfam="'+r.f.id+'">'+esc(r.f.name)+'</button>'+cplChip(r.f,r.region)+'</span><div class="go">'+pathLink(r.f)+'</div></td><td>'+(r.near?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'"><b>'+r.near+'</b></button>':'0')+'</td><td>'+(r.nc?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'" data-qlist="cc"><b>'+r.nc+'</b></button>':'0')+'</td>'+
+  '<td>'+(r.gives.length?names(r.gives.map(function(x){return '<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+x[1]+'" data-qc="'+esc(x[0])+'">'+esc(x[0])+'</button>'}),'that award CPL for '+esc(r.f.name)):'<span class="sub">None yet</span>')+'</td>'+
   '<td>'+(r.could.length?names(r.could.map(esc),'that could adopt '+esc(r.f.name)):'<span class="sub">None listed</span>')+'</td>'+
-  '<td>'+(r.could.length&&b?'<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+r.bi+'">'+esc(b[3])+'</button><span class="sub"> '+esc(short(b[0]))+(r.same?', same region':'')+'</span>':'<span class="sub">'+(r.f.builders.length?'Not needed':'No exhibit yet')+'</span>')+'</td></tr>'}).join('')+'</tbody></table></div>';
+  '<td>'+(b?'<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+r.bi+'" data-qc="'+esc(short(b[0]))+'">'+esc(b[3])+'</button><span class="sub"> '+esc(short(b[0]))+(r.same?', same region':'')+'</span>':'<span class="sub">No exhibit yet</span> '+reviewSpot(r.f))+'</td></tr>'}).join('')+'</tbody></table></div>';
  if(n>QSHOW)h+='<button class="close" data-qmore="1">Show all '+n+'</button>';
  return h;
 }
@@ -477,7 +589,7 @@ function enhance(table,key){
   b.setAttribute('aria-label','Sort by '+label);
   b.onclick=function(){var s=SORT[key];var dir=(s&&s.i===i)?-s.dir:1;SORT[key]={i:i,dir:dir};sortBy(table,key,i,dir)};
   th.appendChild(b);th.setAttribute('aria-sort','none');
-  if(i<ths.length-1){var g=document.createElement('span');g.className='colgrip';g.setAttribute('role','separator');g.setAttribute('aria-orientation','vertical');g.setAttribute('aria-label','Resize '+label+'; use the arrow keys');g.setAttribute('aria-valuemin','60');g.setAttribute('aria-valuemax','2000');g.setAttribute('aria-valuenow',String(Math.round(th.getBoundingClientRect().width)||60));g.tabIndex=0;th.appendChild(g);
+  if(i<ths.length-1){var g=document.createElement('span');g.className='colgrip';g.setAttribute('role','separator');g.setAttribute('aria-orientation','vertical');g.setAttribute('aria-label','Resize '+label);g.setAttribute('aria-valuemin','60');g.setAttribute('aria-valuemax','2000');g.setAttribute('aria-valuenow',String(Math.round(th.getBoundingClientRect().width)||60));g.tabIndex=0;th.appendChild(g);
    function px(){var w=[].map.call(ths,function(h){return h.getBoundingClientRect().width});table.style.width=w.reduce(function(a,b){return a+b},0)+'px';[].forEach.call(cols,function(c,j){c.style.width=w[j]+'px'});return w}
    function set(w){w[i]=Math.max(60,w[i]);g.setAttribute('aria-valuenow',String(Math.round(w[i])));cols[i].style.width=w[i]+'px';table.style.width=w.reduce(function(a,b){return a+b},0)+'px';WID[key]=w}
    g.addEventListener('pointerdown',function(e){e.preventDefault();var w=px(),x0=e.clientX,w0=w[i];g.setPointerCapture(e.pointerId);
@@ -488,15 +600,20 @@ function enhance(table,key){
  });
  var s=SORT[key];if(s)sortBy(table,key,s.i,s.dir);
 }
-var PROSE={
-commons:'<div class="prose"><h2>Join the inventory to the Commons</h2><ol class="steps">'+
-'<li><b>Add a learning partner offerings collection.</b> Key each adult education record by its inventory ID, so a refreshed export updates it in place, beside the noncredit and learning partners register.</li>'+
-'<li><b>Link each offering to its credential.</b> Join the named credential to the Common Exhibit Reference and the Credential Catalog, and show the adult schools that feed each credential in the catalog. Join the online vendor listings once, by credential.</li>'+
-'<li><b>Link occupation and subject.</b> Join SOC codes to the regional occupation register in My College, and CIP codes to the common subjects.</li>'+
-'<li><b>Pair the college noncredit programs.</b> This page now lists them beside the adult schools. The Commons would key them by COCI control number, so a learner’s path from adult school to noncredit to credit can be traced program by program.</li>'+
-'<li><b>Queue Quick Adopt by region.</b> Pair each credential a region’s schools teach with a college in that region that can adopt it, and carry the pairs in the CSM Workspace.</li></ol></div>',
-ask:'<div class="prose"><h2>Ask our partners</h2><ol class="steps"><li>Which credentials matter most to adult education and workforce partners in the coming year?</li><li>Can the consortia share learner counts by program, so a college sees how many completers an adoption would serve?</li><li>Can the inventory keep stable record IDs across refreshes?</li><li>Would a three-region pilot, one consortium and one college on one ready credential each, make a good first step?</li></ol></div>',
-method:'<div class="prose"><h2>Read the method</h2><ul class="plain note"><li>Source: the CAEP noncredit inventory, adult education and community college export of November 23, 2026: '+T.records.toLocaleString()+' records, '+T.ae.toLocaleString()+' adult education and '+T.cc.toLocaleString()+' college noncredit.</li><li>We count the '+T.ae_inhouse.toLocaleString()+' programs the schools deliver themselves; '+T.ed2go.toLocaleString()+' online vendor listings join later by credential. The inventory files ROPs and county offices of education under adult education; we mark the '+T.rop_inventory+' it names so they can be picked out. ROP programs for high school students sit outside the inventory.</li><li>College noncredit programs join a credential the same way, by their own name or stated credential: '+T.nc_programs.toLocaleString()+' programs at '+T.nc_colleges+' of the '+T.cc_colleges+' colleges in the inventory. '+T.nc_own_credit+' sit at a college that already gives credit for the credential, and '+T.nc_own_could+' at a college that could adopt it.</li><li>A program joins a credential when its name, stated credential or CIP title names it. The '+F.length+' credentials here cover '+T.ae_inhouse_matched.toLocaleString()+' of the '+T.ae_inhouse.toLocaleString()+' programs.</li><li>Get credit at lists the colleges that give credit for it in MAP, read each night. Could adopt comes from the Exhibit and CR Adoption view’s list: colleges teaching a course under the same M-ID as an articulated course.</li>'+(function(){var cs=(D.noncredit||{}).colleges||{},n=0,k=0,c=0;Object.keys(cs).forEach(function(x){c++;cs[x].programs.forEach(function(p){n++;if(p[2].length)k++})});return n?'<li>Exam credit through the credit version of a course: a noncredit course and the credit course matched to it by title at the same college, where MAP holds credit by exam or noncredit-sourced credit on the credit course. A pair the college has not confirmed is marked. College noncredit lists the '+n.toLocaleString()+' active or approved noncredit programs COCI holds at '+c+' colleges; '+k+' have exam credit this way.</li>':''})()+'<li>Regions follow the county of the school or noncredit program, and the Strong Workforce region of a college that gives credit. The school programs are a snapshot.</li></ul></div>'};
+// Method and sources: what is counted, from where and as of when. Closed until asked for.
+(function(){var N=function(x){return Number(x||0).toLocaleString('en-US')},cs=(D.noncredit||{}).colleges||{},names=Object.keys(cs),n=0,k=0;
+ names.forEach(function(x){cs[x].programs.forEach(function(p){n++;if(p[2].length)k++})});
+ var rows=[
+ ['School and noncredit programs','The California Adult Education Program (CAEP) noncredit inventory, exported November 23, 2026: '+N(T.records)+' records, '+N(T.ae)+' adult education and '+N(T.cc)+' college noncredit.'],
+ ['Adult school programs','The '+N(T.ae_inhouse)+' programs schools deliver themselves. '+N(T.ed2go)+' online vendor listings are not counted. ROPs and county offices of education stand with the adult schools, as in the inventory; '+T.rop_inventory+' are marked. ROP programs for high school students are not in it.'],
+ ['Programs under a credential','A program’s name, stated credential or CIP title names the credential. The '+F.length+' credentials cover '+N(T.ae_inhouse_matched)+' of the '+N(T.ae_inhouse)+' school programs, and '+N(T.nc_programs)+' noncredit programs at '+T.nc_colleges+' of the '+T.cc_colleges+' colleges in the inventory.'],
+ ['Colleges that award CPL','Colleges with CPL for the credential in the Mapping Articulated Pathways (MAP) platform, read each night.'],
+ ['Noncredit programs with CPL','Noncredit programs at a college that awards CPL for the same credential.'],
+ ['Colleges that could adopt','Colleges that teach a course under the same common course identity (M-ID) as a course the exhibit is articulated to.'],
+ n?['Exam credit in noncredit','A noncredit course and the credit course matched to it by title at the same college, where MAP holds credit by exam or noncredit-sourced credit on the credit course. A match the college has not confirmed is marked. '+N(k)+' of the '+N(n)+' active or approved noncredit programs COCI lists at '+names.length+' colleges have it.']:0,
+ ['Regions','By county for a school or noncredit program, and by Strong Workforce region for a college that awards CPL.']];
+ document.getElementById('notes-list').innerHTML=rows.filter(Boolean).map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
+ document.getElementById('notes').hidden=false})();
 // one polite announcement per change of tab, filter or list (aria-live; the text is what the panel now shows)
 var LIVE_T=null;function announce(t){var el=document.getElementById('live');if(!el)return;clearTimeout(LIVE_T);LIVE_T=setTimeout(function(){el.textContent='';setTimeout(function(){el.textContent=t},30)},120)}
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('details.more,details.ncmore'))announce(d.open?'Showing '+((d.querySelector('summary')||{}).textContent||'more').replace(/^and /,'')+'.':'Fewer shown.')},true);
@@ -514,13 +631,15 @@ function render(){
  [].forEach.call(document.querySelectorAll('.fact[aria-pressed]'),function(b){b.setAttribute('aria-pressed',inUse(b))});
  [].forEach.call(tl.children,function(b){var on=b.dataset.k===state.tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
  var k=state.tab,h='<div class="panel" role="tabpanel" aria-labelledby="tab-'+k+'">';
- h+=k==='adopt'?queue():k==='noncredit'?ncTable():STATUS[k]?'<p>'+INTRO[k]+'</p>'+cards(k):PROSE[k];
+ h+=k==='adopt'?queue():k==='noncredit'?ncTable():cards(k);
  document.getElementById('panels').innerHTML=h+'</div>';
  enhance(document.querySelector('#panels .qt'),'queue');enhance(document.querySelector('#panels .nct'),'noncredit');
  var tot=F.filter(function(f){return famOK(f)&&L(f).all.length}).length;
  var live=k==='noncredit'?((document.querySelector('#panels .nums')||{}).textContent||''):tot+' of '+F.length+' credentials'+(R()?' in '+R():'')+'.';
  announce((TABS.filter(function(t){return t[0]===k})[0]||[,''])[1]+': '+live);
- document.getElementById('rnote').textContent=(R()||state.sector||state.site||state.kind||state.seg||state.q)?tot+' of '+F.length+' credentials match.'+(R()?' Bold colleges sit in this region.':''):'';
+ document.getElementById('rnote').textContent=anyFilter()&&k!=='noncredit'?tot+' of '+F.length+' credentials match.':'';
+ document.getElementById('clear').hidden=!anyFilter();
+ if(state.asked!==picked()){state.asked=null;document.getElementById('asked').hidden=true} // a filter moved by hand: the question no longer says what is listed
  renderBars();if(state.fam&&state.side)showSide()
 }
 document.getElementById('panels').addEventListener('click',function(e){
@@ -533,7 +652,7 @@ document.getElementById('panels').addEventListener('click',function(e){
  var nb=e.target.closest('[data-ncc]');if(nb){anchor(nb);state.hist=[];state.side={k:'ncc',key:nb.dataset.ncc};showSide();document.getElementById('side-close').focus();return}
  var q=e.target.closest('[data-qfam]');
  if(q){state.fam=q.dataset.qfam;state.hist=[];state.barRegion=q.dataset.qreg;
-  if(q.dataset.qb!==undefined){anchor(q);state.side={k:'college',key:q.dataset.qb};addBar(state.fam,'colleges','');showSide();document.getElementById('side-close').focus()}
+  if(q.dataset.qb!==undefined){anchor(q);state.side={k:'college',key:q.dataset.qb,at:q.dataset.qc};addBar(state.fam,'colleges','');showSide();document.getElementById('side-close').focus()}
   else{addBar(state.fam,q.dataset.qlist||'schools',q.dataset.qreg||'')}
   return}
  var rb=e.target.closest('[data-rec]');if(rb){state.fam=rb.dataset.rec;state.hist=[];state.side={k:'rec'};showSide();return}
@@ -545,63 +664,49 @@ document.getElementById('panels').addEventListener('click',function(e){
 // ---- sidebar
 function kv(rows){return '<div class="kv">'+rows.filter(function(r){return r[1]}).map(function(r){return '<span class="sub">'+r[0]+'</span><span>'+r[1]+'</span>'}).join('')+'</div>'}
 function sec(t,h){return '<div class="sec"><h3>'+t+'</h3>'+h+'</div>'}
-function collegeLinks(f,region){
- var b=f.builders.map(function(x,i){return[x,i]}).sort(function(a,c){return (c[0][1]===region)-(a[0][1]===region)||a[0][0].localeCompare(c[0][0])});
- return '<ul class="list">'+b.map(function(x){return '<li><button class="rowbtn'+(region&&x[0][1]===region?' near':'')+'" data-side="college" data-key="'+x[1]+'">'+esc(short(x[0][0]))+'</button><span class="sub">'+esc(x[0][1])+'</span></li>'}).join('')+'</ul>';
-}
-
 function uniq(a){var o=[];a.forEach(function(x){if(x&&o.indexOf(x)<0)o.push(x)});return o}
-function sash(b){
- var c=(DET.cards||{})[b[4]];
- var h='<div class="sash" role="group" aria-label="Wireframe of the MAP exhibit card"><p class="sash-eye">MAP · CPL Opportunities · Non-Military</p>';
- if(!c){return h+'<p class="sash-t">'+esc(b[3])+'</p><p class="note">MAP returned no card for '+esc(b[4])+'.</p></div><p><a href="'+esc(b[2])+'" target="_blank" rel="noopener">Open the exhibit in MAP</a></p>'}
- h+='<p class="sash-t">'+esc(c.title)+'</p><p class="sash-id">'+esc(b[4])+' · Version '+esc(c.version)+' · Built by '+esc(c.college)+'</p>';
- h+='<div class="sash-chips"><span class="sash-chip">'+esc(c.type)+'</span>'+uniq((c.top||'').split('|')).map(function(t){return '<span class="sash-chip">TOP '+esc(t)+'</span>'}).join('')+(c.cid?'<span class="sash-chip">C-ID '+esc(c.cid)+'</span>':'')+'</div>';
- h+='<div class="sash-stats"><div><b>'+esc(c.credits)+'</b><span>eligible units</span></div><div><b>'+esc(c.students)+'</b><span>eligible students</span></div><div><b>'+uniq((c.colleges||'').split('|')).length+'</b><span>colleges articulated</span></div></div>';
+// the exhibit behind a college's CPL, from MAP's public record of it, with the college's own page and the request another college sends
+function exhibitBlock(f,b,at){
+ var c=(DET.cards||{})[b[4]]||null,send=sendUrl(f,at);
+ var h=kv([['Exhibit',esc(c?c.title:b[3])],['Built by',short(b[0])===at?'':esc(short(b[0]))],['MAP ID',esc(b[4])+(c&&c.version?', version '+esc(c.version):'')],['Type',c&&esc(c.type)],['C-ID',c&&esc(c.cid)],['Eligible units',c&&String(c.credits)!=='0'?esc(c.credits):''],['Eligible students',c&&Number(c.students)?esc(c.students):''],['Colleges articulated',c&&String(uniq((c.colleges||'').split('|')).length)]]);
+ h+='<p class="go"><a class="qa-link" href="'+esc(b[2])+'" target="_blank" rel="noopener">Request Quick Adopt<span class="sr"> from '+esc(short(b[0]))+'’s exhibit in MAP</span>'+AWAY+'</a>'+(send?'<a class="qa-link" href="'+esc(send)+'" target="_blank" rel="noopener">Send a student<span class="sr"> to '+esc(at)+'’s CPL page</span>'+AWAY+'</a>':'')+'</p>';
+ if(!c)return h;
  c.crs.forEach(function(cr){
-  h+='<div class="sash-cr"><p class="sash-crh">Credit recommendation</p><p>'+esc(cr.cr)+'</p>';
   var seen={},arts=cr.arts.filter(function(a){var k=a.college+a.course;if(seen[k])return 0;seen[k]=1;return 1});
-  if(arts.length) h+='<ul class="sash-arts">'+arts.slice(0,8).map(function(a){return '<li><span>'+esc(short(a.college||''))+'</span><span>'+esc(a.course)+' '+esc(a.title)+'</span><span class="sub">'+esc(a.status)+'</span></li>'}).join('')+(arts.length>8?'<li class="sub">and '+(arts.length-8)+' more</li>':'')+'</ul>';
-  h+='</div>';
+  h+=sec('Credit recommendation','<p>'+esc(cr.cr)+'</p>'+(arts.length?'<ul class="list arts">'+arts.slice(0,8).map(function(a){return '<li><span>'+esc(short(a.college||''))+'</span><span>'+esc(a.course)+' '+esc(a.title)+'</span><span class="sub">'+esc(a.status)+'</span></li>'}).join('')+(arts.length>8?'<li class="sub">and '+(arts.length-8)+' more</li>':'')+'</ul>':''));
  });
- h+='<div class="sash-btn" aria-hidden="true">Request Quick Adopt</div></div>';
- h+='<p class="note">A wireframe drawn from MAP’s public exhibit data, read November 25, 2026. The button works in MAP.</p><p><a href="'+esc(b[2])+'" target="_blank" rel="noopener">Open the exhibit in MAP to request Quick Adopt</a></p>';
- return h;
+ return h+'<p class="note">MAP’s public record of November 25, 2026.</p>';
 }
 // keep what was clicked at the same place on screen while the sidebar opens, closes or reflows the page
 var ANCH=null;
 function anchor(el){if(!el)return;var t=el.closest('tr')||el;ANCH={el:t,top:t.getBoundingClientRect().top}}
 function settle(){if(ANCH&&ANCH.el.isConnected){var d=ANCH.el.getBoundingClientRect().top-ANCH.top;if(Math.abs(d)>1)window.scrollBy(0,d)}ANCH=null}
 
-// the credential's own page on CPL Pathways, from this school: the class, the credit and the degree on one route, to print or
-// send. A group that names no one certification has none (cpl_pathways_taught.js, page).
-function routeBlock(f,school){
- var all='<p class="note"><a href="../../index.html#cpl-pathways/schools/'+encodeURIComponent(school)+'">All classes at '+esc(school)+'</a></p>';
- if(/\b(?:not named|no single)\b/i.test(f.name)) return sec('CPL Pathways',all);
- return sec('Degree route',all+'<p class="note"><a href="../../index.html#cpl-pathways/credential/'+encodeURIComponent(f.name)+'/class/'+encodeURIComponent(school)+'">CPL Pathways<span class="sr">: '+esc(f.name)+' from '+esc(school)+'</span></a></p>');
+// CPL Pathways from this school: the credential's page, its class, credit and degree on one route to print or send; and every class
+// the school teaches. Neither shows where CPL Pathways has no such page.
+function routeBlock(f,school,college){
+ var to=front(school,college),one=pathLink(f)&&pathways('credential/'+encodeURIComponent(f.name)+(to?'/class/'+encodeURIComponent(to):''),esc(f.name)+(to?' from '+esc(school):'')),all=frontLink(school,college);
+ return one||to?sec('CPL Pathways','<p class="go">'+one+all+'</p>'):'';
 }
-// who gives credit for this credential and who could adopt it, the program's or school's region first
+// who awards CPL for this credential and who could adopt it, the program's or school's region first
 function nearestBi(f,reg,t){var bi=-1;f.builders.forEach(function(b,i){if(bi<0&&b[1]===reg)bi=i});if(bi<0&&t){f.builders.forEach(function(b,i){if(bi<0&&b[3]===t)bi=i})}return bi<0?0:bi}
 function adoptBlock(f,reg){
- if(!f.builders.length){
-  if(f.catalog.length) return sec('Credit','<p class="note">No college gives credit for '+esc(f.name)+' yet. Ask for a review in the <a href="'+CAT+'" target="_blank" rel="noopener">Credential Catalog</a>.</p>');
-  return sec('Credit','<p class="note">No college gives credit for '+esc(f.name)+' yet.</p>');
- }
+ if(!(f.credit||[]).length)return sec('No CPL yet',f.catalog.length?'<ul class="list exam">'+f.catalog.map(function(c,i){return '<li><span>'+esc(c[0])+'<span class="sub">'+esc(c[1])+'</span></span>'+recordSpot(f,i)+'</li>'}).join('')+'</ul>':'<p class="note">Not in the Credential Catalog yet.</p>');
  var gives=(f.credit||[]).slice().sort(function(a,b){return (b[1]===reg)-(a[1]===reg)||a[0].localeCompare(b[0])});
  var here=gives.filter(function(c){return c[1]===reg}).length;
- var h=sec('Get credit at','<p class="note">'+(here?here+' in '+esc(reg)+', listed first. ':'None in '+esc(reg)+' yet. ')+'Click a college to see its exhibit card, or send a student to its CPL page to request credit.</p><ul class="list">'+
-  gives.map(function(c){var b=f.builders[c[2]],u=studentUrl((D.landing||{})[c[0]],b&&b[4]);return '<li><button class="chip'+(c[1]===reg?' near':'')+'" data-side="college" data-key="'+c[2]+'">'+esc(c[0])+'</button>'+(u?'<a class="qa-link" href="'+esc(u)+'" target="_blank" rel="noopener">Send a student<span class="sr"> to '+esc(c[0])+'’s CPL page</span></a>':'<span class="sub">CPL page not on file</span>')+'</li>'}).join('')+'</ul>');
+ var h=sec('Colleges that award CPL',(reg?'<p class="note">'+(here?here+' in '+esc(reg)+', listed first.':'None in '+esc(reg)+' yet.')+'</p>':'')+'<ul class="list">'+
+  gives.map(function(c){var b=f.builders[c[2]],u=studentUrl((D.landing||{})[c[0]],b&&b[4]);return '<li><button class="chip'+(c[1]===reg?' near':'')+'" data-side="college" data-key="'+c[2]+'" data-at="'+esc(c[0])+'">'+esc(c[0])+'</button>'+(u?'<a class="qa-link" href="'+esc(u)+'" target="_blank" rel="noopener">Send a student<span class="sr"> to '+esc(c[0])+'’s CPL page</span>'+AWAY+'</a>':'<span class="sub">CPL page not on file</span>')+'</li>'}).join('')+'</ul>');
  var could=(f.potential||[]).filter(function(p){return p[1]===reg});
  if(could.length){
   var bi=nearestBi(f,reg,could[0][2]&&could[0][2][0]),b=f.builders[bi];
-  h+=sec('Could adopt in '+esc(reg),'<p class="note">Each teaches a course under the same common course identity (M-ID) as the course the exhibit is articulated to. Request Quick Adopt opens '+esc(b[0])+'’s exhibit, '+esc(b[3])+', in MAP, where the request goes to the college with no MAP sign-in.</p><ul class="list">'+
-   could.map(function(p){var bj=nearestBi(f,reg,p[2]&&p[2][0]),bb=f.builders[bj];return '<li><span>'+esc(p[0])+(p[3]&&p[3].length?'<span class="sub"> teaches '+esc(p[3].slice(0,3).join(', '))+(p[3].length>3?' and more':'')+'</span>':'')+'</span><a class="qa-link" href="'+esc(bb[2])+'" target="_blank" rel="noopener">Request Quick Adopt<span class="sr"> for '+esc(p[0])+', from '+esc(bb[0])+'’s exhibit</span></a></li>'}).join('')+'</ul>');
+  h+=sec(esc(reg)+' colleges that could adopt','<p class="note">Exhibit: '+esc(b[3])+', '+esc(b[0])+'. No MAP sign-in needed.</p><ul class="list">'+
+   could.map(function(p){var bj=nearestBi(f,reg,p[2]&&p[2][0]),bb=f.builders[bj];return '<li><span>'+esc(p[0])+(p[3]&&p[3].length?'<span class="sub"> teaches '+esc(p[3].slice(0,3).join(', '))+(p[3].length>3?' and more':'')+'</span>':'')+'</span><a class="qa-link" href="'+esc(bb[2])+'" target="_blank" rel="noopener">Request Quick Adopt<span class="sr"> for '+esc(p[0])+', from '+esc(bb[0])+'’s exhibit</span>'+AWAY+'</a></li>'}).join('')+'</ul>');
  }
  var taken={};gives.forEach(function(c){taken[c[0]]=1});could.forEach(function(p){taken[p[0]]=1});
  var others=((D.regionColleges||{})[reg]||[]).filter(function(c){return !taken[c]});
  if(others.length){var bo=f.builders[nearestBi(f,reg)];
-  h+=sec((could.length?'Other colleges in ':'Colleges in ')+esc(reg),'<p class="note">'+(could.length?'':'MAP lists no college here as able to adopt it yet. ')+'A request asks the college to review '+esc(bo[0])+'’s exhibit, '+esc(bo[3])+', against its own courses.</p><ul class="list">'+
-   others.map(function(c){return '<li><span>'+esc(c)+'</span><a class="qa-link" href="'+esc(bo[2])+'" target="_blank" rel="noopener">Request Quick Adopt<span class="sr"> for '+esc(c)+', from '+esc(bo[0])+'’s exhibit</span></a></li>'}).join('')+'</ul>');
+  h+=sec('Other '+esc(reg)+' colleges','<p class="note">Exhibit: '+esc(bo[3])+', '+esc(bo[0])+'. No MAP sign-in needed.</p><ul class="list">'+
+   others.map(function(c){return '<li><span>'+esc(c)+'</span><a class="qa-link" href="'+esc(bo[2])+'" target="_blank" rel="noopener">Request Quick Adopt<span class="sr"> for '+esc(c)+', from '+esc(bo[0])+'’s exhibit</span>'+AWAY+'</a></li>'}).join('')+'</ul>');
  }
  h+=recBlock(f);
  return h;
@@ -612,18 +717,18 @@ function adoptBlock(f,reg){
 function recBadges(f){var o='';if(f.sw&&f.sw.length)o+='<button type="button" class="badge sw" data-rec="'+f.id+'">Statewide recommendation</button>';if(f.ai&&f.ai.length)o+='<button type="button" class="badge ai" data-rec="'+f.id+'">CPL-AI course match</button>';return o?'<div class="badges">'+o+'</div>':''}
 function recBlock(f){
  var h='';
- if(f.sw&&f.sw.length) h+=sec('Statewide recommendation','<p class="note">A credit recommendation recorded in MAP for every college to adopt.</p><ul class="list">'+f.sw.map(function(x){return '<li>'+esc(x[0])+'<span class="sub">'+esc(x[2])+' units in '+esc(x[3]?x[3]+' ':'')+esc(x[1])+'</span></li>'}).join('')+'</ul>');
- if(f.ai&&f.ai.length) h+=sec('CPL-AI course match','<p class="note">Courses CPL-AI rated against the certification, as evidence for faculty review.</p><ul class="list">'+f.ai.map(function(x){var t=x[3]||{};return '<li>'+esc(x[1])+'<span class="sub">'+(x[4]||0)+' colleges; '+(t['1']||0)+' strong evidence, '+(t['2']||0)+' faculty interpretation, '+(t['3']||0)+' limited evidence</span></li>'}).join('')+'</ul>');
- if(h) h+='<p><a href="'+CAT+'" target="_blank" rel="noopener">See it in the Credential Catalog</a></p>';
+ if(f.sw&&f.sw.length) h+=sec('Statewide recommendation','<ul class="list">'+f.sw.map(function(x){return '<li>'+esc(x[0])+'<span class="sub">'+(x[2]?esc(x[2])+' units in ':'')+esc(x[3]?x[3]+' ':'')+esc(x[1])+'</span></li>'}).join('')+'</ul>');
+ if(f.ai&&f.ai.length) h+=sec('CPL-AI course match','<p class="note">Evidence for faculty review.</p><ul class="list">'+f.ai.map(function(x){var t=x[3]||{};return '<li>'+esc(x[1])+'<span class="sub">'+(x[4]||0)+' colleges; '+(t['1']||0)+' strong evidence, '+(t['2']||0)+' faculty interpretation, '+(t['3']||0)+' limited evidence</span></li>'}).join('')+'</ul>');
+ if(h) h+='<p class="go"><a class="qa-link" href="'+CAT+'" target="_blank" rel="noopener">Credential Catalog'+AWAY+'</a></p>';
  return h;
 }
 function sendUrl(f,name){var land=(D.landing||{})[name];if(!land)return "";
  var row=(f.credit||[]).filter(function(c){return c[0]===name})[0],b=row&&f.builders[row[2]];
  return studentUrl(land,b&&b[4])}
 function ownBlock(f,name){var o=ownCollege(f,name);
- if(o==='gives')return sec('Credit at this college','<p>'+esc(name)+' already gives credit for '+esc(f.name)+'. A student who completes this noncredit program and holds the credential can get credit on the college’s credit side.</p>'+(sendUrl(f,name)?'<p><a href="'+esc(sendUrl(f,name))+'" target="_blank" rel="noopener">Send a student to '+esc(name)+'’s CPL page</a></p>':''));
- if(o)return sec('Credit at this college','<p>'+esc(name)+' could adopt credit for '+esc(f.name)+': it teaches '+esc((o[3]||[]).join(', ')||'a course')+' under the same common course identity as a course another college articulated. Request Quick Adopt below asks it to review that exhibit.</p>');
- return sec('Credit at this college','<p>'+esc(name)+' does not give credit for '+esc(f.name)+' yet. The colleges below can show it how.</p>')}
+ if(o==='gives')return sec('CPL at this college','<p>'+esc(name)+' already awards CPL for '+esc(f.name)+'. A student who completes this noncredit program and holds the credential can request it.</p>'+(sendUrl(f,name)?'<p class="go"><a class="go-a" href="'+esc(sendUrl(f,name))+'" target="_blank" rel="noopener">Send a student to '+esc(name)+'’s CPL page'+AWAY+'</a></p>':''));
+ if(!(f.credit||[]).length)return ''; // No CPL yet, below, says it for every college
+ return sec('CPL at this college','<p>'+esc(name)+(o?' could adopt CPL for '+esc(f.name)+'. It teaches '+esc((o[3]||[]).join(', ')||'a course')+', the same common course as one with CPL at another college.':' awards no CPL for '+esc(f.name)+' yet.')+'</p>')}
 // Exam credit through the credit version of a course (noncredit chip PR C; Sam, Dec 2, 2026): D.noncredit is built by
 // kb/_build_adult_ed_noncredit_exam.py from COCI's Active and Approved noncredit programs and PR B's credit-version rule. A page row
 // joins its COCI program by college and title; tkey() is the builder's title_key().
@@ -631,11 +736,11 @@ function tkey(t){return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').t
 function ncPrograms(name){var c=((D.noncredit||{}).colleges||{})[name];return c?c.programs:[]}
 function ncProgram(name,title){var k=tkey(title);return ncPrograms(name).filter(function(p){return tkey(p[0])===k})[0]}
 var UNCONFIRMED='Matched by course title; the college hasn’t confirmed this match yet.';
-function examLine(e){return esc(e[0])+' '+esc(e[1])+', through '+esc(e[2])+' '+esc(e[3])+': '+esc(e[5])+(e[4]?', exhibit '+esc(e[4]):'')}
+function examLine(e){return esc(e[0])+(e[1]?' '+esc(e[1]):'')+', through '+esc(e[2])+' '+esc(e[3])+': '+esc(e[5])+(e[4]?', exhibit '+esc(e[4]):'')}
 function examBlock(name,title){var p=ncProgram(name,title);if(!p||!p[2].length)return '';
  var land=(D.landing||{})[name];
- return sec('Exam credit through the credit version of a course','<p>'+esc(name)+' has exam credit in MAP for the credit version of '+(p[2].length===1?'this course':'these courses')+'. A student who completes the noncredit course can ask for that credit on the college’s credit side.</p><ul class="list exam">'+p[2].map(function(e){
-  return '<li><span>'+examLine(e)+((e[6]||0)<100?'<span class="sub unconfirmed">'+esc(UNCONFIRMED)+'</span>':'')+'</span>'+(land?'<a class="qa-link" href="'+esc(studentUrl(land,e[4]))+'" target="_blank" rel="noopener">Send a student</a>':'')+'</li>'}).join('')+'</ul>')}
+ return sec('Exam credit through the credit version of a course','<p>A student who completes the noncredit course can request the credit at '+esc(name)+'.</p><ul class="list exam">'+p[2].map(function(e){
+  return '<li><span>'+examLine(e)+((e[6]||0)<100?'<span class="sub unconfirmed">'+esc(UNCONFIRMED)+'</span>':'')+'</span>'+(land?'<a class="qa-link" href="'+esc(studentUrl(land,e[4]))+'" target="_blank" rel="noopener">Send a student<span class="sr"> to '+esc(name)+'’s CPL page for '+esc(e[0])+'</span>'+AWAY+'</a>':'')+'</li>'}).join('')+'</ul>')}
 function allNcBlock(name){var ps=ncPrograms(name);if(!ps.length)return '';
  var yes=ps.filter(function(p){return p[2].length}),no=ps.filter(function(p){return !p[2].length});
  function li(p){return '<li><span>'+esc(p[0])+(p[2].length?'<span class="sub">Exam credit: '+p[2].map(function(e){return esc(e[0])+' through '+esc(e[2])}).join('; ')+'</span>':'')+'</span></li>'}
@@ -650,14 +755,16 @@ function ncRows(){var cs=(D.noncredit||{}).colleges||{},q=(state.q||'').toLowerC
  return Object.keys(cs).filter(function(n){var c=cs[n];return (!R()||c.region===R())&&(!q||n.toLowerCase().indexOf(q)>=0||c.programs.some(function(p){return p[0].toLowerCase().indexOf(q)>=0}))}).map(function(n){var c=cs[n];
   return {name:n,region:c.region||'',progs:c.programs.length,exam:c.programs.filter(function(p){return p[2].length}).length,other:(c.other_exam||[]).length}})}
 function ncTable(){var rs=ncRows(),np=0,ne=0,no=0;rs.forEach(function(r){np+=r.progs;ne+=r.exam;no+=r.other});
- var h='<p>Every college with an active or approved noncredit program in COCI, whether or not the adult education inventory placed one of its programs under a credential on this page. Exam credit through the credit version of a course counts a noncredit course matched to a credit course at the same college, where MAP holds credit by exam on the credit course. Click a college for its programs.</p>'+
-  '<p class="nums"><b>'+rs.length.toLocaleString()+'</b> '+plural(rs.length,'college')+(R()?' in '+esc(R()):'')+': '+np.toLocaleString()+' noncredit '+plural(np,'program')+', '+ne.toLocaleString()+' with exam credit through a credit course, and '+no.toLocaleString()+' more noncredit '+plural(no,'course')+' with exam credit that no program lists.</p>';
- if(!rs.length)return h+'<p class="note">None match the filters.</p>';
- return h+'<div class="qwrap" role="region" aria-label="College noncredit programs" tabindex="0"><table class="nct"><colgroup><col style="width:34%"><col style="width:22%"><col><col><col></colgroup><thead><tr><th scope="col">College</th><th scope="col">Region</th><th scope="col">Noncredit programs</th><th scope="col">With exam credit</th><th scope="col">Courses outside a program</th></tr></thead><tbody>'+
-  rs.map(function(r){return '<tr><td><button class="rowbtn" data-ncc="'+esc(r.name)+'">'+esc(r.name)+'</button></td><td>'+(esc(r.region)||'<span class="sub">Not on this page’s region list</span>')+'</td><td>'+r.progs+'</td><td>'+r.exam+'</td><td>'+r.other+'</td></tr>'}).join('')+'</tbody></table></div>'}
+ var h='<p class="nums"><b>'+rs.length.toLocaleString()+'</b> '+plural(rs.length,'college')+(R()?' in '+esc(R()):'')+': '+np.toLocaleString()+' noncredit '+plural(np,'program')+', '+ne.toLocaleString()+' with exam credit through a credit course, and '+no.toLocaleString()+' more noncredit '+plural(no,'course')+' with exam credit that no program lists.</p>';
+ if(!rs.length)return h+EMPTY;
+ return h+'<div class="qwrap" role="region" aria-label="College noncredit programs" tabindex="0"><table class="nct"><colgroup><col style="width:34%"><col style="width:22%"><col><col><col></colgroup><thead><tr><th scope="col">College</th><th scope="col">Region</th><th scope="col">Noncredit programs</th><th scope="col" title="Through the credit version of a course at the same college">With exam credit</th><th scope="col">Courses outside a program</th></tr></thead><tbody>'+
+  rs.map(function(r){return '<tr><td><button class="rowbtn" data-ncc="'+esc(r.name)+'">'+esc(r.name)+'</button></td><td>'+(esc(r.region)||'<span class="sub">None</span>')+'</td><td>'+r.progs+'</td><td>'+r.exam+'</td><td>'+r.other+'</td></tr>'}).join('')+'</tbody></table></div>'}
 function ncSide(name){var c=((D.noncredit||{}).colleges||{})[name];if(!c)return;var o=ncOther(name),land=(D.landing||{})[name];
- var h=kv([['Region',esc(c.region)],['In the inventory',c.caep?'The adult education inventory places a program here under a credential':'No program here is placed under a credential yet']])+allNcBlock(name);
- if(o.length)h+=sec('Exam credit on a noncredit course no program lists ('+o.length+')','<ul class="list exam">'+o.map(function(e){return '<li><span>'+examLine(e)+((e[6]||0)<100?'<span class="sub unconfirmed">'+esc(UNCONFIRMED)+'</span>':'')+'</span>'+(land?'<a class="qa-link" href="'+esc(studentUrl(land,e[4]))+'" target="_blank" rel="noopener">Send a student</a>':'')+'</li>'}).join('')+'</ul>');
+ var h=kv([['Region',esc(c.region)]]),here=(SCHOOL_FAMS[name]||[]).map(famBy).filter(function(f){return f.schools.some(function(s){return s.name===name&&s.seg==='nc'})});
+ if(front(name,true))h+=sec('CPL Pathways','<p class="go">'+frontLink(name,true)+'</p>');
+ if(here.length)h+=sec('Credentials taught here ('+here.length+')','<ul class="list">'+here.map(function(f){var w=ownCollege(f,name);return '<li><button class="rowbtn" data-gofam="'+f.id+'" data-golist="cc">'+esc(f.name)+'</button><span class="sub">'+(w==='gives'?'Awards CPL':w?'Could adopt':'No CPL yet')+'</span></li>'}).join('')+'</ul>');
+ h+=allNcBlock(name);
+ if(o.length)h+=sec('Exam credit on courses outside a program ('+o.length+')','<ul class="list exam">'+o.map(function(e){return '<li><span>'+examLine(e)+((e[6]||0)<100?'<span class="sub unconfirmed">'+esc(UNCONFIRMED)+'</span>':'')+'</span>'+(land?'<a class="qa-link" href="'+esc(studentUrl(land,e[4]))+'" target="_blank" rel="noopener">Send a student<span class="sr"> to '+esc(name)+'’s CPL page for '+esc(e[0])+'</span>'+AWAY+'</a>':'')+'</li>'}).join('')+'</ul>');
  document.getElementById('side-title').textContent=name;document.getElementById('side-body').innerHTML=h;document.getElementById('side').hidden=false;sizeView();settle()}
 function showSide(){
  if(state.side&&state.side.k==='ncc'){ncSide(state.side.key);return}
@@ -665,20 +772,21 @@ function showSide(){
  var f=famBy(state.fam),s=state.side||{k:'fam'},h='',title=f.name;
  var back=(state.hist&&state.hist.length)?'<button class="close back" data-back="1">Back</button>':'';
  if(s.k==='rec'){title=f.name+': recommendations';h+=recBlock(f);
- } else if(s.k==='catalog'){var c=f.catalog[s.key];title=c[0];h+=back+kv([['Issuer',esc(c[1])],['Kind',esc(c[2])],['Status','Not yet evaluated'],['CTDL',c[3]?'Has a CTDL record':'']])+'<p class="note">No college awards credit for it yet. '+esc(f.programs)+' adult school programs teach toward '+esc(f.name)+'.</p><p><a href="'+CAT+'" target="_blank" rel="noopener">Open the Credential Catalog</a>, find the credential, and ask for review.</p>';
+ } else if(s.k==='catalog'){var c=f.catalog[s.key];title=c[0];h+=back+kv([['Issuer',esc(c[1])],['Kind',esc(c[2])],['CPL status','No CPL yet'],['Adult school programs',esc(f.programs)+' toward '+esc(f.name)]])+'<p class="go">'+recordSpot(f,s.key)+'</p>';
  } else if(s.k==='school'){var sc=f.schools.filter(function(x){return x.name===s.key})[0];title=sc.name;
-  h+=back+kv([['Teaches as',esc(({ae:'Adult school',rop:'ROP or county office',nc:'College noncredit'})[sc.seg]||'')],['County',esc(sc.county)],['Region',esc(sc.region)],['Consortium',esc(sc.cons)]]);
+  h+=back+kv([['Provider',esc(({ae:'Adult school',rop:'ROP or county office',nc:'College noncredit'})[sc.seg]||'')],['County',esc(sc.county)],['Region',esc(inRegion(sc.region))],['Consortium',esc(sc.cons)]]);
+  h+=routeBlock(f,sc.name,sc.seg==='nc');
   if(sc.seg==='nc')h+=ownBlock(f,sc.name);
   h+=sec(esc(f.name)+' programs ('+sc.idx.length+')','<ol class="list nlist">'+sc.idx.map(function(i){return '<li><button class="rowbtn" data-side="prog" data-key="'+i+'">'+esc(f.progs[i][1])+'</button></li>'}).join('')+'</ol>');
   if(sc.seg==='nc')h+=allNcBlock(sc.name);
-  h+=routeBlock(f,sc.name)+adoptBlock(f,sc.region);
+  h+=adoptBlock(f,inRegion(sc.region));
   var other=(SCHOOL_FAMS[sc.name]||[]).filter(function(id){return id!==f.id});
-  if(other.length) h+=sec('Also teaches toward','<ul class="list">'+other.map(function(id){var g=famBy(id);return '<li><button class="rowbtn" data-gofam="'+id+'">'+esc(g.name)+'</button><span class="sub">'+(g.status==='adopt'?'Adopt now':g.status==='thin'?'Adopt from one college':'Build first')+'</span></li>'}).join('')+'</ul>');
+  if(other.length) h+=sec('Other credentials taught here','<ul class="list">'+other.map(function(id){var g=famBy(id);return '<li><button class="rowbtn" data-gofam="'+id+'">'+esc(g.name)+'</button><span class="sub">'+(g.status==='adopt'?'CPL at two or more colleges':g.status==='thin'?'CPL at one college':'No CPL yet')+'</span></li>'}).join('')+'</ul>');
  } else if(s.k==='prog'){var p=f.progs[s.key];title=p[1];
   h+=back+kv([[p[15]==='nc'?'College':'School','<button class="rowbtn" data-side="school" data-key="'+esc(p[0])+'">'+esc(p[0])+'</button>'],['County',esc(p[2])],['Hours',esc(p[5])],['Weeks',esc(p[6])],['Credential',esc(p[7])],['Credential kind',esc(({Certification:'Industry certification',License:'License',CertificateOfCompletion:'Certificate of completion',ProfessionalCertificate:'Professional certificate',Certificate:'Certificate'})[p[14]]||p[14]||'')],['Tier',esc(TIER[p[8]]||p[8])],['CIP',esc(p[9]+' '+p[10])],['Delivery',esc(p[12])]]);
-  var ds=(DET.desc[f.id]||[])[s.key];if(p[15]==='nc')h+=ownBlock(f,p[0])+examBlock(p[0],p[1]);h+=routeBlock(f,p[0])+adoptBlock(f,p[3]);if(ds) h+=sec('Description','<p>'+esc(ds)+(ds.length>=320?'…':'')+'</p>');
- } else if(s.k==='college'){var b=f.builders[s.key];title=b[0];
-  h+=back+sash(b);
+  var ds=(DET.desc[f.id]||[])[s.key];h+=routeBlock(f,p[0],p[15]==='nc');if(p[15]==='nc')h+=ownBlock(f,p[0])+examBlock(p[0],p[1]);h+=adoptBlock(f,inRegion(p[3]));if(ds) h+=sec('Description','<p>'+esc(ds)+(ds.length>=320?'…':'')+'</p>');
+ } else if(s.k==='college'){var b=f.builders[s.key];title=s.at||short(b[0]);
+  h+=back+exhibitBlock(f,b,title);
  }
  document.getElementById('side-title').textContent=title;
  document.getElementById('side-body').innerHTML=h;
@@ -688,71 +796,76 @@ document.getElementById('side-body').addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
  if(b.dataset.back||b.dataset.side)anchor(document.querySelector('#bars tr.cur'));
  if(b.dataset.back){state.side=state.hist.pop();showSide();markRow();return}
- if(b.dataset.gofam){addBar(b.dataset.gofam,'schools','');return}
- if(b.dataset.side){(state.hist=state.hist||[]).push(state.side);state.side={k:b.dataset.side,key:b.dataset.key};showSide();markRow()}
+ if(b.dataset.gofam){addBar(b.dataset.gofam,b.dataset.golist||'schools','');return}
+ if(b.dataset.side){(state.hist=state.hist||[]).push(state.side);state.side={k:b.dataset.side,key:b.dataset.key,at:b.dataset.at};showSide();markRow()}
 });
 // ---- bottom bar
-var LISTS=[["schools","Adult schools, ROPs and county offices"],["progs","Programs"],["colleges","Colleges to ask"],["catalog","Credential Catalog"],["cc","College noncredit"]];
+var LISTS=[["schools","Adult schools, ROPs and county offices"],["progs","Programs"],["colleges","Colleges that award CPL"],["catalog","Credential Catalog"],["cc","College noncredit"]];
 // ---- stacked bottom bars: each list opened adds a bar below the ones open
 var BARS=[],MAXBARS=5,BAREL=document.getElementById('bars');
-function addBar(fam,list,region){
- for(var k=0;k<BARS.length;k++){var x=BARS[k];if(x.fam===fam&&x.list===list&&x.region===region){renderBars();focusBar(k);return}}
+function addBar(fam,list,region,quiet){
+ for(var k=0;k<BARS.length;k++){var x=BARS[k];if(x.fam===fam&&x.list===list&&x.region===region){renderBars();focusBar(k,quiet);return}}
  BARS.push({fam:fam,list:list,region:region,h:0});if(BARS.length>MAXBARS)BARS.shift();
- renderBars();focusBar(BARS.length-1);
+ renderBars();focusBar(BARS.length-1,quiet);
 }
-function focusBar(k){var b=BAREL.querySelectorAll('.bbar .body')[k];if(b){b.focus({preventScroll:true});b.closest('.bbar').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+function focusBar(k,quiet){var b=BAREL.querySelectorAll('.bbar .body')[k];if(b){if(!quiet)b.focus({preventScroll:true});b.closest('.bbar').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 function barHtml(x,k){
  var f=famBy(x.fam),l=L(f,x.region||undefined),list=x.list;
- var avail=LISTS.filter(function(t){return (t[0]!=='colleges'||f.builders.length)&&(t[0]!=='catalog'||f.catalog.length)});
+ var avail=LISTS.filter(function(t){return (t[0]!=='colleges'||(f.credit||[]).length)&&(t[0]!=='catalog'||f.catalog.length)});
  var reg=x.region||R();
  var head='<div class="head"><div class="btabs"><span class="bar-name">'+esc(f.name)+(reg?' · '+esc(reg):'')+'</span><span class="bar-list">'+esc((LISTS.filter(function(t){return t[0]===list})[0]||[])[1])+' ('+l[list].length+')</span>'+
-  '<span class="bar-more">Add below: '+avail.filter(function(t){return t[0]!==list}).map(function(t){return '<button class="close" data-add="'+t[0]+'" data-bi="'+k+'">'+t[1]+' ('+l[t[0]].length+')</button>'}).join('')+'</span></div><button class="close" data-bclose="'+k+'">Close</button></div>';
+  '<span class="bar-more">Other lists: '+avail.filter(function(t){return t[0]!==list}).map(function(t){return '<button class="close" data-add="'+t[0]+'" data-bi="'+k+'">'+t[1]+' ('+l[t[0]].length+')</button>'}).join('')+'</span></div><button class="close" data-bclose="'+k+'">Close</button></div>';
  var cols,hd,rows;
- function btn(kind,key,txt){return '<button class="rowbtn" data-side="'+kind+'" data-key="'+esc(key)+'" data-bi="'+k+'">'+esc(txt)+'</button>'}
+ function btn(kind,key,txt,at){return '<button class="rowbtn" data-side="'+kind+'" data-key="'+esc(key)+'"'+(at?' data-at="'+esc(at)+'"':'')+' data-bi="'+k+'">'+esc(txt)+'</button>'}
  if(list==='schools'){cols=[30,14,30];hd=['School','County','Consortium','Programs'];rows=l.schools.map(function(s){return['school',s.name,[btn('school',s.name,s.name),esc(s.county),esc(s.cons),s.idx.length]]})}
  else if(list==='progs'){cols=[34,26,10,10];hd=['Program','School','Hours','Tier','Credential'];rows=l.progs.map(function(y){var p=y[0];return['prog',y[1],[btn('prog',y[1],p[1]),esc(p[0]),esc(p[5]),esc(p[8]),esc(p[7])]]})}
- else if(list==='colleges'){cols=[30,22];hd=['College','Region','Exhibit'];rows=l.colleges.map(function(y){var b=y[0];return['college',y[1],[btn('college',y[1],b[0]),esc(b[1]),esc(b[3])]]})}
- else if(list==='catalog'){cols=[44,36];hd=['Credential','Issuer','Kind'];rows=l.catalog.map(function(y){var c=y[0];return['catalog',y[1],[btn('catalog',y[1],c[0]),esc(c[1]),esc(c[2])]]})}
- else {cols=[30,14,30];hd=['College','County','Credit at this college','Programs'];rows=l.cc.map(function(s){var o=ownCollege(f,s.name);return['school',s.name,[btn('school',s.name,s.name),esc(s.county),o==='gives'?'Gives credit':(o?'Could adopt':'<span class="sub">Not yet</span>'),s.idx.length]]})}
+ else if(list==='colleges'){cols=[30,22];hd=['College','Region','Exhibit'];rows=l.colleges.map(function(y){var c=y[0],b=f.builders[c[2]];return['college',c[2],[btn('college',c[2],c[0],c[0]),esc(c[1]),esc(b[3])+(short(b[0])===c[0]?'':'<span class="sub"> '+esc(short(b[0]))+'</span>')],c[0]]})}
+ else if(list==='catalog'){cols=[36,30,18];hd=['Credential','Issuer','Kind','Review'];rows=l.catalog.map(function(y){var c=y[0];return['catalog',y[1],[btn('catalog',y[1],c[0]),esc(c[1]),esc(c[2]),recordSpot(f,y[1])]]})}
+ else {cols=[30,14,30];hd=['College','County','CPL status','Programs'];rows=l.cc.map(function(s){var o=ownCollege(f,s.name);return['school',s.name,[btn('school',s.name,s.name),esc(s.county),o==='gives'?'Awards CPL':(o?'Could adopt':'<span class="sub">No CPL yet</span>'),s.idx.length]]})}
  var cg='<colgroup>'+hd.map(function(_,i){return cols[i]?'<col style="width:'+cols[i]+'%">':'<col>'}).join('')+'</colgroup>';
- var body=rows.length?'<table>'+cg+'<thead><tr>'+hd.map(function(t){return '<th scope="col">'+t+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr data-fam="'+f.id+'" data-kind="'+r[0]+'" data-key="'+esc(r[1])+'">'+r[2].map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>':'<p class="note" style="padding:1rem">None match the filters.</p>';
- return '<section class="bbar" data-bi="'+k+'" aria-label="'+esc(f.name)+': '+esc(list)+'"'+(x.h?' style="height:'+x.h+'px"':'')+'><button class="vgrip" data-vg="'+k+'" aria-label="Resize this list; use the up and down arrow keys"></button>'+head+'<div class="body" tabindex="0" role="region" aria-label="'+esc(f.name)+' list">'+body+'</div></section>';
+ var body=rows.length?'<table>'+cg+'<thead><tr>'+hd.map(function(t){return '<th scope="col">'+t+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr data-fam="'+f.id+'" data-kind="'+r[0]+'" data-key="'+esc(r[1])+'" data-at="'+esc(r[3]||'')+'">'+r[2].map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>':'<div style="padding:1rem">'+EMPTY+'</div>';
+ return '<section class="bbar" data-bi="'+k+'" aria-label="'+esc(f.name)+': '+esc(list)+'"'+(x.h?' style="height:'+x.h+'px"':'')+'><div class="vgrip" data-vg="'+k+'" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Resize this list" aria-valuemin="120" aria-valuemax="4000" aria-valuenow="120"></div>'+head+'<div class="body" tabindex="0" role="region" aria-label="'+esc(f.name)+' list">'+body+'</div></section>';
 }
 // a bar is as tall as its rows, up to 15; past that its body scrolls
 var MAXROWS=15;
 function fitBar(el){var body=el.querySelector('.body'),head=el.querySelector('.head'),t=body.querySelector('table'),h=head.offsetHeight+4;
  if(t){h+=t.tHead.offsetHeight;var rs=t.tBodies[0].rows;for(var i=0;i<Math.min(MAXROWS,rs.length);i++)h+=rs[i].offsetHeight;if(rs.length>MAXROWS)h+=8}else h+=body.scrollHeight;
- el.style.height=h+'px'}
+ tall(el,h)}
+function tall(el,h){el.style.height=h+'px';el.querySelector('.vgrip').setAttribute('aria-valuenow',String(Math.round(h)))}
 function renderBars(){
  if(!BARS.length){BAREL.hidden=true;BAREL.innerHTML='';sizeView();syncChips();return}
  BAREL.innerHTML=BARS.map(barHtml).join('');BAREL.hidden=false;
- [].forEach.call(BAREL.querySelectorAll('.bbar'),function(el,k){enhance(el.querySelector('table'),'bar-'+BARS[k].fam+'-'+BARS[k].list);if(!BARS[k].h)fitBar(el)});
+ [].forEach.call(BAREL.querySelectorAll('.bbar'),function(el,k){enhance(el.querySelector('table'),'bar-'+BARS[k].fam+'-'+BARS[k].list);if(BARS[k].h)tall(el,BARS[k].h);else fitBar(el)});
  markRow();sizeView();syncChips();
 }
 function showBar(){renderBars()}
-function markRow(){var s=state.rowSel||{};[].forEach.call(document.querySelectorAll('#bars tr[data-kind]'),function(tr){tr.classList.toggle('cur',tr.dataset.fam===s.fam&&tr.dataset.kind===s.k&&tr.dataset.key===String(s.key))})}
+function markRow(){var s=state.rowSel||{};[].forEach.call(document.querySelectorAll('#bars tr[data-kind]'),function(tr){tr.classList.toggle('cur',tr.dataset.fam===s.fam&&tr.dataset.kind===s.k&&tr.dataset.key===String(s.key)&&tr.dataset.at===(s.at||''))})}
 BAREL.addEventListener('click',function(e){
  var c=e.target.closest('[data-bclose]');if(c){BARS.splice(+c.dataset.bclose,1);renderBars();if(!BARS.length&&document.getElementById('side').hidden)closeAll();return}
  var a2=e.target.closest('[data-add]');if(a2){var x=BARS[+a2.dataset.bi];addBar(x.fam,a2.dataset.add,x.region);return}
- var b=e.target.closest('[data-side]');if(b){anchor(b);state.fam=BARS[+b.dataset.bi].fam;state.rowSel={fam:state.fam,k:b.dataset.side,key:b.dataset.key};state.hist=[];state.side={k:b.dataset.side,key:b.dataset.key};showSide();markRow()}
+ var b=e.target.closest('[data-side]');if(b){anchor(b);state.fam=BARS[+b.dataset.bi].fam;state.rowSel={fam:state.fam,k:b.dataset.side,key:b.dataset.key,at:b.dataset.at};state.hist=[];state.side={k:b.dataset.side,key:b.dataset.key,at:b.dataset.at};showSide();markRow()}
 });
-function setBarH(k,h){h=Math.max(120,h);BARS[k].h=h;var el=BAREL.querySelectorAll('.bbar')[k];if(el)el.style.height=h+'px';sizeView()}
+function setBarH(k,h){h=Math.max(120,Math.min(4000,h));BARS[k].h=h;var el=BAREL.querySelectorAll('.bbar')[k];if(el)tall(el,h);sizeView()}
 BAREL.addEventListener('pointerdown',function(e){var g=e.target.closest('[data-vg]');if(!g)return;e.preventDefault();var k=+g.dataset.vg,el=g.parentNode,y0=e.clientY,h0=el.offsetHeight;g.setPointerCapture(e.pointerId);
  function mv(ev){setBarH(k,h0+(ev.clientY-y0))}function up(){g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up)}g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up)});
 BAREL.addEventListener('keydown',function(e){var g=e.target.closest('[data-vg]');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();var k=+g.dataset.vg;setBarH(k,g.parentNode.offsetHeight+(e.key==='ArrowDown'?40:-40))});
 function closeAll(){state.fam=null;state.side=null;state.hist=[];BARS=[];document.getElementById('side').hidden=true;renderBars();[].forEach.call(document.querySelectorAll('.card.on'),function(c){c.classList.remove('on')})}
 document.getElementById('side-close').onclick=function(){anchor(document.querySelector('#bars tr.cur'));document.getElementById('side').hidden=true;state.side=null;state.rowSel=null;state.hist=[];markRow();sizeView();settle();if(!BARS.length)closeAll()};
-function maxW(){return Math.max(280,window.innerWidth-360)}
+// Sierra's bar, where it is open beside the page, takes its width first
+function beside(){var B=document.documentElement;return window.innerWidth>=1200&&B.classList.contains('sbar-open')?parseFloat(getComputedStyle(B).getPropertyValue('--sierra-bar-w'))||420:0}
+function maxW(){return Math.max(280,window.innerWidth-beside()-360)}
 function sizeView(){
  var side=document.getElementById('side'),open=!side.hidden&&window.innerWidth>=900,w=Math.min(state.sw,maxW());
- document.documentElement.style.setProperty('--sw',w+'px');
+ document.documentElement.style.setProperty('--sw',w+'px');document.getElementById('grip').setAttribute('aria-valuenow',String(Math.round(w)));
  document.getElementById('view').style.marginRight=open?w+'px':'0';
-
+ // the lists below fit their rows again in the room that is left, unless a reader set the height
+ [].forEach.call(BAREL?BAREL.querySelectorAll('.bbar'):[],function(el,k){if(BARS[k]&&!BARS[k].h)fitBar(el)});
 }
 var grip=document.getElementById('grip');
-grip.addEventListener('pointerdown',function(e){e.preventDefault();grip.setPointerCapture(e.pointerId);function mv(ev){anchor(document.querySelector('#bars tr.cur'));state.sw=Math.max(300,Math.min(maxW(),window.innerWidth-ev.clientX));sizeView();settle()}function up(){grip.removeEventListener('pointermove',mv);grip.removeEventListener('pointerup',up)}grip.addEventListener('pointermove',mv);grip.addEventListener('pointerup',up)});
+grip.addEventListener('pointerdown',function(e){e.preventDefault();grip.setPointerCapture(e.pointerId);function mv(ev){anchor(document.querySelector('#bars tr.cur'));state.sw=Math.max(300,Math.min(maxW(),window.innerWidth-beside()-ev.clientX));sizeView();settle()}function up(){grip.removeEventListener('pointermove',mv);grip.removeEventListener('pointerup',up)}grip.addEventListener('pointermove',mv);grip.addEventListener('pointerup',up)});
 grip.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();state.sw=Math.max(300,Math.min(maxW(),state.sw+(e.key==='ArrowLeft'?40:-40)));sizeView()}});
 window.addEventListener('resize',sizeView);
+if(window.MutationObserver)new MutationObserver(sizeView).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(state.fam||state.side))closeAll()});
 sel.onchange=function(){state.region=sel.value;state.barRegion=undefined;QSHOW=100;fillSites();render()};
 ssel.onchange=function(){state.sector=ssel.value;QSHOW=100;render()};
@@ -761,18 +874,78 @@ var qin=document.getElementById('q'),qt=null;qin.addEventListener('input',functi
 var ksel=document.getElementById('kind');ksel.onchange=function(){state.kind=ksel.value;QSHOW=100;render()};
 var gsel=document.getElementById('seg');gsel.onchange=function(){state.seg=gsel.value;QSHOW=100;render()};
 fillSites();
+// the filters as named here, and every other one cleared
+function setFilters(o){['region','sector','site','kind','seg'].forEach(function(id){state[id]=o[id]||''});state.q=o.q||'';state.barRegion=undefined;QSHOW=100;
+ fillSites();['region','sector','site','kind','seg'].forEach(function(id){document.getElementById(id).value=state[id]});qin.value=state.q}
+function clearFilters(){setFilters({});render();var t=tl.querySelector('[aria-selected="true"]');if(t)t.focus({preventScroll:true})}
+document.getElementById('clear').onclick=clearFilters;document.getElementById('asked-clear').onclick=clearFilters;
 // Show all: the search and every filter cleared, the whole list in view
-function showAll(){state.region='';state.sector='';state.site='';state.kind='';state.seg='';state.q='';state.barRegion=undefined;QSHOW=100000;
- ['region','sector','site','kind','seg'].forEach(function(id){var e=document.getElementById(id);if(e)e.value=''});var q=document.getElementById('q');if(q)q.value='';
- fillSites();state.tab='adopt';try{history.replaceState(null,'','#adopt')}catch(e){};render();var b=document.querySelector('[data-qall]');if(b)b.focus()}
+function showAll(){setFilters({});QSHOW=100000;state.tab='adopt';try{history.replaceState(null,'','#adopt')}catch(e){};render();var b=document.querySelector('[data-qall]');if(b)b.focus()}
 function go(k){state.tab=k;try{history.replaceState(null,'','#'+k)}catch(e){};render()}
-function fromHash(){var h=(location.hash||'').slice(1);state.tab=TABS.some(function(t){return t[0]===h})?h:'adopt';render()}
+/* ── A question, read into the filters ──
+   cpl_pathways_say.js names the college and the thing a question holds; this page tells it which names it knows and which words
+   its own search lists. A place is a training site, any college or a region; a site that does not teach the thing gives way to its
+   region, and a region to the state. */
+var PLACES=null,EVERYDAY=/^(?:abc|canyons|central|city|coastline|columbia|desert|evergreen|foothill|glenn|imperial|kings|lake|liberty|mission|orange|paramount|redwoods|sequoias|sierra|siskiyous|skyline|twilight|valley|west)$/i;
+function placeNames(){
+ if(PLACES)return PLACES;
+ var by={},sites={};
+ function put(n,o){n=n.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();if(n.length>2&&!by[n]&&!EVERYDAY.test(n))by[n]=o}
+ F.forEach(function(f){f.schools.forEach(function(s){sites[s.name]=s})});
+ // the colleges first, then the regions and their counties, then the schools: a name two of them share is the first one's
+ Object.keys(D.regionColleges||{}).forEach(function(r){D.regionColleges[r].forEach(function(n){
+  var k=known(n),o={site:(sites[n]||{}).seg==='nc'?n:'',region:r};
+  (k?[k.canonical,k.canonical.replace('Technical','Tech')].concat(k.aliases||[]):[]).concat(/College/.test(n)?n:n+' College').forEach(function(x){if(/\b(?:College|Education)\b/.test(x))put(x,o)})})});
+ D.regions.forEach(function(r){r.split('/').forEach(function(p){if(p.indexOf(' ')>0)put(p,{region:r})})});
+ Object.keys(sites).forEach(function(n){var c=sites[n].county,o={region:inRegion(sites[n].region)};if(c&&o.region){put(c+' County',o);put(c,o)}});
+ // a school also by its own part of a longer name, and by its place: Baldwin Park Adult School for BPUSD: Baldwin Park Adult & Community Education
+ Object.keys(sites).forEach(function(n){var o={site:n,region:inRegion(sites[n].region)};
+  if(sites[n].seg==='nc'){put(n+' College',o);return}
+  put(n,o);
+  n.replace(/\([^)]*\)/g,' ').split(/\s+[-\u2013\u2014]\s+|:\s+/).forEach(function(part){
+   part=part.trim();if(!/\s/.test(part)||/^(?:Adult|Division|School)\b/.test(part))return;
+   var at=/^(.*?\S)\s+(?:Community )?(?:Adult\b|Schools? [Ff]or Adults)|^(.*\S)\s+(?:USD|UHSD|JUHSD|COE)$/.exec(part);
+   put(part,o);if(at){at=at[1]||at[2];put(at+' Adult School',o);put(at+' Adult Education',o);put(at,o)}})});
+ return PLACES={by:by,names:Object.keys(by)};
+}
+function quoted(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+// the words as they were typed (EMT, never emt), where they name a credential here or two of its programs; a plural also as its singular
+// A job's last word alone names no credential: "AWS cloud practitioner" is not the solar installer.
+var LOOSE=/^(?:adult|aide|assistant|associate|installer|manager|noncredit|operator|practitioner|professional|sierra|specialist|teach(?:es|ing)?|technician|worker)s?$/i;
+function searchFor(words,q){
+ if(!words||LOOSE.test(words))return '';
+ var t=new RegExp(words.split(' ').map(quoted).join('[^A-Za-z0-9]+'),'i').exec(q),w=t?t[0]:words;
+ if(t&&/\([^)]*$/.test(w)&&q.charAt(t.index+w.length)===')')w+=')';
+ return [w].concat(/[^s]s$/i.test(w)?w.slice(0,-1):[]).filter(function(x){var re=new RegExp('(?:^|[^a-z0-9])'+quoted(x),'i');
+  return F.some(function(f){return re.test(f.name)||f.progs.filter(function(p){return re.test(p[1])||re.test(p[7]||'')}).length>1})})[0]||'';
+}
+heard=function(q){
+ var S=window.CPL_PATHWAYS_SAY;if(!S)return false;
+ var P=placeNames(),r=S.read(q,{colleges:P.names,finds:function(w){return searchFor(w,q)?1:0}}),words=searchFor(r.have||r.want,q),at=P.by[r.college];
+ if(!words&&!at)return false;
+ (at?[at.site&&{site:at.site},{region:at.region},{}]:[{}]).filter(Boolean).some(function(o){o.q=words;setFilters(o);return queueRows().length});
+ state.asked=picked();document.getElementById('asked-q').textContent='“'+q+'”';document.getElementById('asked').hidden=false;
+ go('adopt');document.querySelector('.work').scrollIntoView();
+ return true};
+// an address names a view, a credential of the list (#credential-<id>, as CPL Pathways links here), or the notes
+function fromHash(){var h=(location.hash||'').slice(1),f=famBy(h.replace(/^credential-/,'')),box=document.getElementById('notes');
+ state.tab=TABS.some(function(t){return t[0]===h})?h:'adopt';render();
+ if(NOTES[h]){box.open=true;box.scrollIntoView()}
+ if(f&&h!==f.id){var l=L(f,'');state.fam=f.id;addBar(f.id,l.schools.length?'schools':l.cc.length?'cc':'progs','',true)}}
 window.addEventListener('hashchange',fromHash);fromHash();
+if(waiting){heard(waiting);waiting=''}
+extra('classes_by_credential.json').then(function(d){if(!d||!Array.isArray(d.schools))return;FRONTS={};d.schools.forEach(function(s){FRONTS[s[0]]=s[2]?'school':'college'});PLACES=null;links();if(state.side)showSide()});
+Promise.all([extra('../adopt/review_matches.json'),extra('../../kb/reference/credential_engine_top50_ctids.json')]).then(function(r){
+ var ready=(r[0]||{}).matches,list=(r[1]||{}).credentials;if(!ready||!Array.isArray(list))return;
+ list.forEach(function(c){if(ready[c.ctid])REVIEWS[sameText(c.name)]=1});links()});
 }
 fetch('caep_core.json').then(function(r){return r.json()}).then(start).catch(function(){document.getElementById('panels').textContent='The data did not load. Reload the page to try again.'});
 })();
 
 </script>
+<!-- What is CPL? and Common terms in the header's list, and the reader of a question for Sierra. -->
+<script src="../../resource_links.js" defer></script>
+<script src="../../cpl_pathways_say.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
 <div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Accessibility: Not yet certified.</p></div>
 <!-- /cpl-library-check -->
