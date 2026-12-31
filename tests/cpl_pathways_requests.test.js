@@ -26,7 +26,9 @@ async function open(o) {
   w.localStorage.removeItem("cpl_team_pass");
   if (o.phrase) w.localStorage.setItem("cpl_team_pass", o.phrase);
   w.CPL_SESSION = { isFresh: () => !!o.signed, authHeaders: () => ({ apikey: "anon", Authorization: "Bearer reader" }) };
+  if (o.form) { w.CPL_SESSION.stashReturnTab = (t) => went.push("back to " + t); w.CPL_SESSION.returnAddress = (t) => t + "/requests"; w.eval(fs.readFileSync("reviewer_signin.js", "utf8")); }   // the sign-in itself, the real one
   w.fetch = (url, init) => {
+    if (/\/auth\/v1\/otp/.test(url)) { went.push("link " + decodeURIComponent(decodeURIComponent(String(url).split("cpl_return")[1] || ""))); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({}) }); }
     const h = (init && init.headers) || {}, pass = h["x-team-pass"] === "right", say = (x) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(x) });
     sent.push([(init && init.method) || "GET", String(url).split("/rest/v1/")[1].split("?")[0], h["x-team-pass"] || "", h.Authorization]);
     if (/team_pass_ok/.test(url)) return say(pass);
@@ -48,9 +50,18 @@ const cell = (tr, l) => txt(tr.querySelector('[data-l="' + l + '"]'));
 (async () => {
   let q = await open({});
   check("⭐ (a) with no phrase and no sign-in nothing is asked for, and the page says why", q.sent.length === 0 && /name the people who asked/.test(txt(q.page)) && !q.page.querySelector("table") && !q.X.open(), [q.sent, txt(q.page)]);
-  const signs = [], word = [].filter.call(q.page.querySelectorAll("button"), (b) => /sign-in/.test(b.textContent))[0], W = q.page.ownerDocument.defaultView;
-  W.COBI_IDENTITY = { _setOpen: (v) => signs.push("open " + v), renderAll: () => signs.push("drawn " + W.location.hash) }; if (word) word.click();
-  check("the words for a reviewer's sign-in lead to COBI's sign-in, open: its header is off on this page", signs.join() === "open true,drawn #dashboard", signs);
+  {
+  // COBI's header, which holds its sign-in, is off on this page: the form opens here, and its link comes back here.
+  const n = await open({ form: true }), W = n.page.ownerDocument.defaultView, before = W.location.hash; await n.press("a reviewer\u2019s sign-in");
+  const mail = n.page.querySelector(".cplprq-sign input[type=email]"), send = [].filter.call(n.page.querySelectorAll(".cplprq-sign button"), (b) => /send|link/i.test(txt(b)))[0];
+  check("⭐ the words for a reviewer's sign-in open the form on the page itself", !!mail && !!send && W.location.hash === before && n.page.querySelectorAll(".cplprq-sign input[type=email]").length === 1, txt(n.page));
+  if (mail && send) { mail.value = "a@example.edu"; mail.dispatchEvent(new W.Event("input", { bubbles: true })); send.click(); const f = mail.closest("form"); if (f && !n.went.length) f.dispatchEvent(new W.Event("submit", { cancelable: true, bubbles: true })); await tick(); }
+  check("its link comes back to the requests", n.went.join(" | ") === "back to cpl-pathways | link =cpl-pathways/requests", n.went);
+  const o2 = { form: true }, m = await open(o2); o2.signed = "reviewer"; m.page.ownerDocument.defaultView.dispatchEvent(new (m.page.ownerDocument.defaultView.Event)("cpl-session-changed")); await tick(); await tick();
+  check("a sign-in made there opens the list without another press", m.rows().length > 0, txt(m.page).slice(0, 160));
+  const y = await open({ signed: true });
+  check("a sign-in that is no reviewer's says so, and the phrase still opens the list", /isn\u2019t on the reviewers\u2019 list/.test(txt(y.page)) && !!y.page.querySelector("input[type=password]"), txt(y.page));
+  }
   // A color a file names and the page does not hold draws nothing: that is how the phrase's field lost its edge.
   const held = new Set(fs.readFileSync("index.html", "utf8").match(/--[a-z0-9-]+(?=\s*:)/g)), lost = [];
   fs.readdirSync(".").filter((f) => /^cpl_pathways.*\.js$/.test(f)).forEach((f) => { const t = fs.readFileSync(f, "utf8"), own = new Set(t.match(/--[a-z0-9-]+(?=\s*:)/g) || []); (t.match(/var\(--[a-z0-9-]+\)/g) || []).forEach((v) => { const n = v.slice(4, -1); if (n !== "--token" && !held.has(n) && !own.has(n)) lost.push(f + " " + n); }); });

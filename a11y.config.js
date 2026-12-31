@@ -485,6 +485,10 @@ async function seedRequests(page, theme, open) {
     await page.waitForFunction(() => /MAP|Open/.test((document.querySelector('.cplprq [data-l="Status"]') || {}).textContent || ""), null, { timeout: 60000 });
     await page.evaluate(() => document.querySelector('.cplprq [data-l="Letter"] button').click());
     await cplpwDrawn(page, ".cplprq-letter textarea");
+  } else {
+    // The sign-in form opens on the page, under the phrase.
+    await page.evaluate(() => Array.prototype.filter.call(document.querySelectorAll(".cplprq .cplpf-word"), (b) => /sign-in/.test(b.textContent))[0].click());
+    await cplpwDrawn(page, ".cplprq-sign input");
   }
   await page.waitForTimeout(400);
 }

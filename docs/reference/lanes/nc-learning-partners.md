@@ -1,7 +1,7 @@
 ---
 title: "NC / Learning Partners — lane state"
 created: 2026-08-28
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -25,9 +25,9 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 
 - **The Adult Ed page follows MAP each night (S881, Dec 30, [#5888](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5888), [#5891](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5891)).** *Get credit at* and the exhibits to adopt had
   been written once, in October. `kb/_build_adult_ed_could_adopt.py` now builds both beside *Could adopt*, from the same file as the
-  Exhibits tab and the Credential Catalog, with each credential's status and the noncredit totals. The first run is tonight's
-  (`cer-procedures.yml`, 07:47 UTC, Dec 31): 255 pairings of a credential with a college become 349, 162 exhibits to adopt become
-  189, and the credentials with no college go from 29 to 27, since OSHA 10 (City College of San Francisco, Copper Mountain,
+  Exhibits tab and the Credential Catalog, with each credential's status and the noncredit totals. Its first run is in (December 31,
+  7:45 AM PT, `cer-procedures.yml` run 52993328892): 255 pairings of a credential with a college became 349, 162 exhibits to adopt
+  became 189, and the credentials with no college went from 29 to 27, since OSHA 10 (City College of San Francisco, Copper Mountain,
   Fullerton, Las Positas) and Community health worker (City College of San Francisco) are joined to MAP by name. A college MAP no
   longer lists leaves, and the run prints it; a run that would take away more than one in ten writes nothing.
 - **Their credentials and classes are on CPL Pathways (S881, Dec 30).** *"both live"* (Sam, about 1:14 PM PT,
@@ -98,7 +98,11 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 
 ## Next
 
-- **A session, first:** the Adult Ed page after tonight's run (349 pairings, 189 exhibits, 27 with no college).
+- **A session, first:** one look at the live Adult Ed page after December 31's run (349 pairings, 189 exhibits, 27 with no college). Then the
+  page takes the good features of CPL Pathways and the Credential Catalog (Sam, December 31;
+  `r-pathways-first-then-catalog-and-adult-ed-in-harmony-sam-2026-12-31`): open figures that filter come first, on
+  `claude/open-figures-s881`. **COBIx has the builder's fault** (#3358, 7:50 AM PT, December 31): a rebuild leaves the *Radiologic* and *X-ray*
+  descriptions out of step with their rows (8 and 2).
 - **A session:** *Closest credit* where no college credits a certification, then a page for each school on CPL Pathways, both designed in
   [`cpl-pathways`](cpl-pathways.md), *Next*, 3 and 4. The Adult Ed page's school panel links there first; retiring the page is Sam's to
   say.

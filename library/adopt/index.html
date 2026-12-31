@@ -136,6 +136,17 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .pp-row .cnt { margin-left: auto; color: var(--muted); font-size: .82rem; font-weight: 400; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pp-row.off { color: var(--muted); }
 .pp-head { padding: 8px 8px 2px; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+/* A question for Sierra, under the header as on CPL Pathways: she opens beside the page, and the list follows it. */
+.ask { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 10px 14px; margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--pill-bg); }
+.ask-face { width: 40px; height: 40px; border-radius: 50%; background: var(--heading); }
+.ask-face::before { content: ""; display: block; width: 100%; height: 100%; background: var(--surface); -webkit-mask: url(../../sierra/whitney-mark.svg) center / 68% no-repeat; mask: url(../../sierra/whitney-mark.svg) center / 68% no-repeat; }
+.ask label { font-weight: 700; color: var(--heading); }
+.ask input { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--field); border-radius: 9px; background: var(--surface); color: var(--ink); font: inherit; }
+.ask input::placeholder { color: var(--muted); opacity: 1; }
+.ask-go { min-height: 42px; padding: 8px 18px; border: 2px solid var(--link); border-radius: 9px; background: var(--surface); color: var(--link); font: inherit; font-weight: 700; cursor: pointer; }
+.ask-go:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.asked { margin: 10px 0 0; }
+.asked[hidden] { display: none; }
 .chips-sel { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 12px; }
 .chips-sel .ch { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 10px; border-radius: 9px; background: var(--pill-bg); color: var(--pill-fg); font-size: .85rem; }
 .chips-sel .ch button { background: none; border: 0; padding: 0 4px; color: var(--pill-fg); cursor: pointer; font-size: 1rem; line-height: 1; min-width: 24px; min-height: 24px; }
@@ -378,6 +389,9 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 }
 @media (max-width: 560px) {
   .filters { grid-template-columns: 1fr 1fr; }
+  .ask { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ask label { grid-column: 2 / -1; }
+  .ask input { grid-column: 1 / 3; }
   /* on a phone the photo stands small beside its story, as on CPL Pathways */
   .hero-visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto; }
   .hero-frame { min-height: 190px; }
@@ -575,6 +589,14 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
       <div class="hero-sig" id="ad-sig" hidden><p class="nm" id="ad-sig-name"></p><p class="cap" id="ad-sig-cap"></p><p class="hd" id="ad-sig-head"></p></div>
     </div>
   </section>
+  <section id="ask" class="wrap shift" aria-label="Ask Sierra">
+    <form class="ask" id="ad-ask">
+      <span class="ask-face" aria-hidden="true"></span>
+      <label for="ad-ask-q">Ask Sierra</label>
+      <input id="ad-ask-q" type="text" maxlength="300" autocomplete="off" placeholder="I have an EMT license and want credit at Fresno City College">
+      <button type="submit" class="ask-go" aria-label="Ask Sierra">Ask</button>
+    </form>
+  </section>
   <section id="adoptable" class="results wrap shift adoptable" aria-labelledby="ad-adopt-h" hidden>
     <div class="results-bar">
       <h2 id="ad-adopt-h">Recommended for this college</h2>
@@ -597,6 +619,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
   </section>
   <section id="results" class="results wrap shift" aria-labelledby="ad-results-h">
     <h2 class="sr-only" id="ad-results-h">The credentials</h2>
+    <p class="asked" id="ad-asked" hidden>You asked: <b id="ad-asked-q"></b> <button type="button" class="word" id="ad-asked-clear">Clear</button></p>
     <div class="results-bar">
       <p class="state" id="ad-state" role="status">Loading credentials…</p>
       <div class="views" role="group" aria-label="View"><span>View</span>
@@ -651,9 +674,10 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 </footer>
 <script src="../story_hero.js"></script>
 <script src="./adopt.js"></script>
+<script src="../../cpl_pathways_say.js" defer></script>
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 31, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261231-150402Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 31, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261231-151527Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>
