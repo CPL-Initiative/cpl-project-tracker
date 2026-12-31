@@ -1,0 +1,406 @@
+{
+ "college": "Cerritos College",
+ "reread_run": "52968397587",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52912168106",
+ "at": "2026-12-31T12:56:03Z",
+ "posted": 2,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 2,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "09907",
+  "42020"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 1,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Cerritos College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52912168106;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "checks": {
+    "listed": 8,
+    "placed": 8,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "State Requirements",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "RE 101",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "RE 120",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "RE 125",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "RE 130",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "RE 131",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "RE 160",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "Electives: Select a minimum of 6 units from the following courses",
+      "rule": "choose_units",
+      "stated": {
+       "max": 7.5,
+       "min": 6
+      },
+      "courses": [
+       {
+        "code": "LAW 111",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ACCT 100",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ACCT 101",
+        "units": 3.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "RE 50",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "RE 52",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "RE 173",
+        "units": 3,
+        "units_max": 4,
+        "alternatives": [
+         {
+          "code": "RE 174",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 6,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "measure": "units",
+     "outcomes": [
+      "Students demonstrate test-taking skills in preparation for the state license exam.",
+      "Students analyze transactional needs of a client and select transactional forms used for that real estate activity.",
+      "Students create a property management file containing an advertisement, the application to rent, and the rental agreement.",
+      "Students differentiate among the three methods of appraisal.",
+      "Students demonstrate effective scientific documentation, safety, communication and appropriate collaboration."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 25.5,
+      "min": 24
+     },
+     "section_heading": "California Real Estate (CERT)",
+     "open_elective_units": null
+    }
+   },
+   "measure": "units",
+   "total_max": 25.5,
+   "total_min": 24,
+   "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/california-real-estate-certificate-achievement/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 37961137169,
+   "program_title": "Real Estate",
+   "control_number": "09907"
+  },
+  {
+   "award": "A.S. T Degree",
+   "checks": {
+    "listed": 21,
+    "placed": 21,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required Core",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "HED 100",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "HED 102",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "HO 102",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "STAT C1000",
+        "units": 4,
+        "units_max": 4.5,
+        "alternatives": [
+         {
+          "code": "STAT C1000E",
+          "units": null,
+          "catalog_addition": false
+         },
+         {
+          "code": "PSYC 210",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "BIOL 120",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "List A (Select one course for 4-5 units)",
+      "rule": "choose_courses",
+      "stated": {
+       "max": 5,
+       "min": 4
+      },
+      "courses": [
+       {
+        "code": "A&P 150",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "A&P 151",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "CHEM 110",
+        "units": 4,
+        "units_max": 5,
+        "alternatives": [
+         {
+          "code": "CHEM 111",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "MICR 200",
+        "units": 5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 1,
+      "option_group": null
+     },
+     {
+      "name": "List B: Select one course - 3 units",
+      "rule": "choose_courses",
+      "stated": {
+       "max": 3,
+       "min": 3
+      },
+      "courses": [
+       {
+        "code": "HED 104",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "HO 103",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "HED 106",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 1,
+      "option_group": null
+     },
+     {
+      "name": "List C - Select one course - 3 units",
+      "rule": "choose_courses",
+      "stated": {
+       "max": 3,
+       "min": 3
+      },
+      "courses": [
+       {
+        "code": "HED 103",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "WGS 103",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "HED 108",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "HED 202",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "HO 245",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "PSYC 245",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 1,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "measure": "units",
+     "outcomes": [
+      "Describe the relationships between the prevention, transmission, intervention, and treatment of chronic and infectious diseases",
+      "Explain methods for tracing chronic and infectious disease outbreaks",
+      "Identify the primary social determinants of health that influence health outcomes in communities",
+      "Identify the impact of economic factors on population demographics and disease outbreaks",
+      "Evaluate the influence of the environment on a community’s health and the role of public policy"
+     ],
+     "ge_pattern": "Cal-GETC",
+     "total_units": {
+      "max": 25.5,
+      "min": 24
+     },
+     "section_heading": "Public Health (AS-T)",
+     "open_elective_units": null
+    }
+   },
+   "measure": "units",
+   "total_max": 25.5,
+   "total_min": 24,
+   "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/public-health-science-as-t/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 37961137169,
+   "program_title": "Public Health Science",
+   "control_number": "42020"
+  }
+ ]
+}
