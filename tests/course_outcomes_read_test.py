@@ -2010,13 +2010,16 @@ def _():
 @check("Shasta's help text and Crafton Hills' and Reedley's lead-ins leave their filed lists, and every other line stays as printed")
 def _():
     from collections import Counter
-    n, leads = Counter(), Counter()
+    n, leads, topics = Counter(), Counter(), []
     for folder, run in (("shasta", "43168135589"), ("shasta", "49236150006"), ("craftonhills", "44509906805"),
                         ("craftonhills", "52067593461"), ("reedley", "47617130972")):
         for r in filed_rows(folder, run):
             got = reader.settle_lists(r)
             for kind, items, lead in (("slo", "outcomes", "lead"), ("objective", "objectives", "objectives_lead")):
                 words = (got.get("page_words") or {}).get(kind) or {}
+                if "content_topic" in words:
+                    topics.append(r["code"])   # its whole list is a topic of the course content (own_heading)
+                    continue
                 gone = [x for lines in words.values() for x in lines]
                 n.update((folder, kind, why) for why in words)
                 # Four Reedley outcomes lose the number printed before them too (S880).
@@ -2032,6 +2035,131 @@ def _():
                  ("craftonhills", "objective", "lead_in"): 559, ("craftonhills", "objective", "base_course"): 27,
                  ("reedley", "objective", "lead_in"): 722}, n
     assert leads == {("shasta", "slo"): 2, ("craftonhills", "slo"): 541, ("craftonhills", "objective"): 559, ("reedley", "objective"): 722}, leads
+    assert topics == ["FIRS 104", "FTWO 125"], topics
+
+
+# Each report whose course content has carried an objectives heading, and the reads on file: how many lists stand under
+# the report's own words and how many under others. Each of the others was read whole on December 31, 2026: topics and
+# assignments, and no objective of the course.
+OWN_WORDS = {"saddleback.curriqunet.com/201": (("saddleback", "44892658073"), 1290, 11),
+             "hancockcollege.curriqunet.com/296": (("hancockcollege", "44252776105", "49315775018", "52529864175"), 903, 6),
+             "shasta.curriqunet.com/1": (("shasta", "43168135589", "49236150006"), 864, 2),
+             "victorvalley.curriqunet.com/270": (("victorvalley", "50213577983", "52536883835"), 841, 5),
+             "riohondo.curriqunet.com/358": (("riohondo", "44893126504"), 875, 1)}
+
+
+@check("of 4,798 filed objective lists of five reports, the 25 that are topics of the course content leave whole and the other 4,773 stay")
+def _():
+    record = reader._OBJ_RECORD
+    left = {}
+    for key, ((folder, *runs), own, others) in OWN_WORDS.items():
+        rows = [r for run in runs for r in filed_rows(folder, run) if record.report_key(r["report"]) == key and r.get("objectives")]
+        out = {r["code"]: r for r in rows if reader._headings._topics_out(r) is not r}
+        assert (len(rows) - len(out), len(out)) == (own, others), (key, len(rows), len(out))
+        assert all(r["objectives_heading"] == record.OWN_OBJECTIVES_HEADING[key] for r in rows if r["code"] not in out), key
+        for code, r in out.items():
+            got = reader.settle_lists(r)
+            assert got["objectives"] == [] and got["objectives_heading"] is None and got["objectives_fingerprint"] is None, code
+            assert got["page_words"]["objective"] == {"content_topic": [r["objectives_heading"]] + r["objectives"]}, code
+            assert {k: got[k] for k in ("code", "report", "status")} == {k: r[k] for k in ("code", "report", "status")}, code
+        left[key] = sorted(out)
+    assert left["riohondo.curriqunet.com/358"] == ["THTR 231"] and "AUTO 180WE" in left["saddleback.curriqunet.com/201"], left
+    # The letters are the template's: Delta's AJ 30 lists "Course objectives" as a topic, and its report prints a capital O.
+    delta = "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/9273?entityType=Course&reportId=248"
+    topic = {"report": delta, "outcomes": [], "objectives": ["Introduction / Syllabus", "Recruiting"], "objectives_heading": "Course objectives"}
+    assert reader.settle_lists(topic)["objectives"] == []
+    for same in ({**topic, "objectives_heading": "Course Objectives"}, {**topic, "objectives_heading": None},
+                 {**topic, "report": delta.replace("248", "249")}, {**topic, "report": ELUMEN_URL}):
+        assert reader.settle_lists(same) is same, same
+
+
+@check("on a page that prints a topic of its content under an objectives heading, the reader files the objectives below the report's own words")
+def _():
+    own = reader._OBJ_RECORD.OWN_OBJECTIVES_HEADING
+
+    def read(report, text):
+        """The row as a full read files it: the base parse, then the host's steps with the page's text."""
+        rows = [{"code": "X 1", "status": 200, "report": report, "outcomes": [], "shape": "none", "maps_to": None, **reader.objectives_of(text)}]
+        reader.settle_row(rows, {**rows[0], "_text": text})
+        return rows[0]
+    wrong = {k: [r for run in runs for r in filed_rows(f, run) if reader._OBJ_RECORD.report_key(r["report"]) == k and r.get("objectives")
+                 and r["objectives_heading"] != own[k]] for k, ((f, *runs), _n, _m) in OWN_WORDS.items()}
+    pages = 0
+    for trial in ("43157883293", "43666464754", "50208672883"):   # Shasta, Allan Hancock, Victor Valley
+        folder = os.path.join(ROOT, "kb", "course_outcomes", "trial_" + trial)
+        for r in json.load(open(os.path.join(folder, "read.json")))["rows"]:
+            key = reader._OBJ_RECORD.report_key(r["report"])
+            if key not in own:
+                continue   # Allan Hancock's noncredit report (503) prints no list under another report's words
+            text = open(os.path.join(folder, reader.page_stem(r) + ".txt")).read()
+            clean = read(r["report"], text)
+            assert clean["objectives"] and clean["objectives_heading"] == own[key] and "page_words" not in clean, r["code"]
+            lines = text.split("\n")
+            at = max(i for i, x in enumerate(lines) if reader.HEAD_NUMBER.sub("", x.strip()).rstrip(": ") == own[key])
+            topics = [[w["objectives_heading"]] + w["objectives"] for w in wrong[key]]
+            if key == "shasta.curriqunet.com/1":
+                topics.append(["Objectives", "Fire service history", "Station duties"])   # the report's own word, as FIRS 70 lists it
+            for topic in topics:
+                # The content stands above the objectives, and at Victor Valley below the outcomes.
+                place = next(i for i, x in enumerate(lines) if x.startswith("17. ")) + 1 if key.startswith("victor") else at
+                page = "\n".join(lines[:place] + topic + [""] + lines[place:])
+                assert reader.objectives_of(page)["objectives_heading"] == topic[0], (r["code"], topic[0])
+                got = read(r["report"], page)
+                assert {k: got[k] for k in clean} == clean, (r["code"], topic[0], got["objectives"][:2])
+                assert got["page_words"]["objective"]["content_topic"][:2] == topic[:2], (r["code"], got["page_words"])
+                pages += 1
+    assert pages == 12 * 3 + 11 * 6 + 12 * 5, pages
+    # San Joaquin Delta's outline as it prints (ECE 21, trial 53031359939), with the topic AJ 30 lists in its content. An
+    # outline that prints nothing under the report's own words files no objective, never the topic.
+    delta = "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/%s?entityType=Course&reportId=248"
+    lead = "Upon successful completion of this course, the student will be able to:"
+    objectives = ["Summarize major theories of child development.", "Identify the typical progression of development across all domains."]
+    page = ["Course Content:", "Lecture Content", "Course objectives", "Introduction / Syllabus", "Recruiting", "Lab Content",
+            "Course Objectives:", lead, *objectives, "Course Learning Outcomes:", lead, "Students will apply knowledge of development.",
+            "Methods of Instruction:", "Lecture"]
+    got = read(delta % "9273", "\n".join(page))
+    assert (got["objectives"], got["objectives_heading"], got["objectives_lead"]) == (objectives, "Course Objectives", lead), got
+    assert got["page_words"] == {"objective": {"content_topic": ["Course objectives", "Introduction / Syllabus", "Recruiting"]}}, got
+    got = read(delta % "9273", "\n".join(x for x in page if x not in objectives))
+    assert got["objectives"] == [] and got["page_words"]["objective"]["content_topic"][0] == "Course objectives", got
+    # Saddleback and Rio Hondo keep no page text. Each read filed its pages' headings: the report's own words stand once,
+    # above the SLO heading, on every page that has objectives, and below the topic's on the 12.
+    for key, prints in (("saddleback.curriqunet.com/201", 1301), ("riohondo.curriqunet.com/358", 876)):
+        (folder, run), _n, _m = OWN_WORDS[key]
+        once = 0
+        for r in filed_rows(folder, run):
+            if reader._OBJ_RECORD.report_key(r["report"]) != key or r["status"] != 200:
+                continue
+            heads = [re.sub(r"^[IVX]+\. ", "", h) for h in r["section_heads"]]
+            slo = max([i for i, h in enumerate(heads) if h.startswith("STUDENT LEARNING OUTCOME")] or [len(heads)])
+            stands = [i < slo for i, h in enumerate(heads) if h == own[key].upper()]
+            assert stands in ([True], []) and (stands or not r.get("objectives")), (r["code"], heads)   # ET 299 prints none
+            once += len(stands)
+            if r.get("objectives") and r["objectives_heading"] != own[key]:
+                assert heads.index(r["objectives_heading"].upper()) < heads.index(own[key].upper()), (r["code"], heads)
+        assert once == prints, (key, once)
+    # A full read hands the page's text over for these reports, and not for Irvine Valley's on Saddleback's site.
+    url = "https://%s/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=%s"
+    assert all(reader.needs_page_text(url % tuple(k.split("/"))) for k in own)
+    assert not reader.needs_page_text(url % ("saddleback.curriqunet.com", "198"))
+
+
+@check("the load files no objectives from a topic of the course content, and its skip says so; the course's outcomes load")
+def _():
+    import tempfile
+    load = module("load_content_topic", "kb", "_course_outcomes_load.py")
+    filed = {r["code"]: r for r in filed_rows("riohondo", "44893126504")}
+    rows = [filed["THTR 230"], filed["THTR 231"]]
+    assert [r["objectives_heading"] for r in rows] == ["Course Objectives", "Objectives"], [r["objectives_heading"] for r in rows]
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({"run": "44893126504", "collects": ["slo", "objective"], "rows": rows}, f)
+    try:
+        got, skipped = load.rows_from([f.name], "riohondo")
+    finally:
+        os.unlink(f.name)
+    assert sorted((r["course_code"], r["kind"]) for r in got) == [("THTR 230", "objective"), ("THTR 230", "slo"), ("THTR 231", "slo")], got
+    assert [(s["course_code"], s["kind"]) for s in skipped] == [("THTR 231", "objective")], skipped
+    assert skipped[0]["why"].startswith("the objective list held only a topic of the course content (Objectives, "), skipped[0]["why"]
 
 
 @check("the load files a list without the form's words, a lead-in as its lead, and prints each count; an outside read and an untitled group too")

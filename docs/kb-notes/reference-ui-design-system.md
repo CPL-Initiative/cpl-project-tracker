@@ -141,13 +141,15 @@ seal"* (`r-funding-page-takes-the-blue-header-sam-2026-12-27`, #5595).
 - **The masthead above it is the same blue, with no logo (Sam, 2026-12-31).** On a
   picture of the Credential Catalog: *"I prefer the blue masthead background we are
   using for cobi front page rather than the white masthead with the CPL Initiative
-  logo...just looks simpler and less distracting."* The Catalog, its evidence page and
-  the Library have it. A page takes it in four lines: the link to `public_band.css` in
-  its head, `cpl-band-mast` beside `cplh` on the header, `<a class="cplh-name">` with
+  logo...just looks simpler and less distracting."* A Library piece needs no line for it:
+  `library/piece_header.js` turns the logo's link into the words, and joins the piece's
+  own header to the masthead where it touches it edge to edge. Another page takes it in
+  four lines, as the Catalog and the Library do: the link to `public_band.css` in its
+  head, `cpl-band-mast` beside `cplh` on the header, `<a class="cplh-name">` with
   *Credit for Prior Learning Initiative* where the logo link stood, and `cpl-band-below`
-  on the band. A piece whose band gets `cpl-band` from `library/piece_header.js` puts
-  only `cpl-band-below` there. The band must be the first thing after the header, since
-  it draws the ground behind both. The words take one line, and two where the page is
+  on the band. The band must be the first thing after the header, since it draws the
+  ground behind both; a page that leaves room there, or puts a control there, has a plain
+  blue masthead over that room. The words take one line, and two where the page is
   under 700px wide; with the team's *Back to Team Library* they take two under 900px and
   three under 560px. A page's skip link needs a `z-index` over 50, or the masthead's
   words show through it. On paper the page's own header rules hold.
