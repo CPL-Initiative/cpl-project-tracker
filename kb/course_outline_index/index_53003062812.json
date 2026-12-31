@@ -1,0 +1,6184 @@
+{
+ "run": "53003062812",
+ "at": "2026-12-31T16:53:50Z",
+ "url": "https://evc.curriqunet.com/",
+ "search": {
+  "url": "https://evc.curriqunet.com/",
+  "status": 200,
+  "title": "Dashboard",
+  "outline_links": [
+   "https://evc.curriqunet.com/Report/Course/GetReport/4953?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5274?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5780?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5870?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5352?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/6110?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/6182?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/6126?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5908?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/6035?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5802?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5808?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5809?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5810?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5811?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5812?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5813?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5814?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/6088?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/5716?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/6097?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/6108?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/6113?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/6098?reportId=41",
+   "https://evc.curriqunet.com/Report/Course/GetReport/6114?reportId=41"
+  ],
+  "total_rows": 585,
+  "rows_read": 585,
+  "search_pages": 3,
+  "page_size": 200
+ },
+ "loads": 1,
+ "status_keep": "Active",
+ "client": null,
+ "rows_seen": {
+  "status_titles": {
+   "Active": 585
+  },
+  "client_labels": {
+   "Evergreen Valley College": 585
+  },
+  "client_status": {
+   "Evergreen Valley College | Active": 585
+  },
+  "row_fields": [
+   "872-67902",
+   "873-67903",
+   "888-67906",
+   "Active",
+   "AllowNonAdminReactivation",
+   "AllowReactivation",
+   "BaseId",
+   "CanOriginate",
+   "ClientAllowMultipleApproved",
+   "ClientEntitySubTypeId",
+   "ClientEntityTypeId",
+   "ClientId",
+   "ClientTitle",
+   "CloneSourceImplementDate",
+   "Code",
+   "CourseId",
+   "CourseNumber",
+   "CreatedOn",
+   "CrossListingNonSource",
+   "Editable",
+   "EntityId",
+   "EntityTypeId",
+   "FamilyHeadByStatusEntityId",
+   "FamilyHeadIsDeactivation",
+   "FormUrl",
+   "HasApprovedInFamily",
+   "HasDeactivateProposalTypes",
+   "HasDraftInFamily",
+   "HasModifyProposalTypes",
+   "HasReviewInFamily",
+   "HeadOfFamily",
+   "ImplementDate",
+   "IsCoContributor",
+   "IsOriginator",
+   "LastModified",
+   "LastUpdated",
+   "LaunchDate",
+   "MetaReports",
+   "MetaTemplateId",
+   "MetaTemplateTypeId",
+   "PTAllowMultipleApproved",
+   "ProcessActionTypeId",
+   "ProposalId",
+   "ProposalTitle",
+   "ProposalTypeId",
+   "ProposalTypeTitle",
+   "PublicEntityTitle",
+   "RowNumber",
+   "StatusAliasId",
+   "StatusBaseId",
+   "StatusTitle",
+   "SubjectCode",
+   "Title",
+   "TotalRows",
+   "status-1"
+  ],
+  "code_from_field": [],
+  "shared_code_fields": []
+ },
+ "report_form": "Report/Course/GetReport/{course_id}?reportId={report_id}",
+ "report_form_from": "the page's own outline links",
+ "report_title": "outline",
+ "report_ids": null,
+ "report_titles": [
+  {
+   "id": 41,
+   "title": "Course Outline",
+   "rows": 585,
+   "comparison": false,
+   "public": true,
+   "read": true
+  },
+  {
+   "id": 52,
+   "title": "All Fields",
+   "rows": 585,
+   "comparison": false,
+   "public": false,
+   "read": false
+  },
+  {
+   "id": 260,
+   "title": "Course Outcome Report",
+   "rows": 585,
+   "comparison": false,
+   "public": true,
+   "read": false
+  },
+  {
+   "id": 348,
+   "title": "DE Addendum",
+   "rows": 585,
+   "comparison": false,
+   "public": false,
+   "read": false
+  },
+  {
+   "id": 3,
+   "title": "Impact",
+   "rows": 585,
+   "comparison": false,
+   "public": false,
+   "read": false
+  },
+  {
+   "id": 258,
+   "title": "Abridged Comparison",
+   "rows": 451,
+   "comparison": true,
+   "public": false,
+   "read": false
+  },
+  {
+   "id": 43,
+   "title": "Comparison",
+   "rows": 451,
+   "comparison": true,
+   "public": false,
+   "read": false
+  }
+ ],
+ "sample_row": {
+  "CourseId": 4953,
+  "SubjectCode": "ACCTG",
+  "CourseNumber": "001A",
+  "StatusTitle": "Active",
+  "ProposalTypeTitle": "Modify Course",
+  "MetaReports": [
+   {
+    "Id": 41,
+    "Title": "Course Outline",
+    "MetaReportTypeId": 1,
+    "ProcessActionTypeId": 2,
+    "MetaTemplateTypeId": 322,
+    "SortOrder": 1,
+    "ClientId": 22,
+    "OutputFormatId": 5,
+    "Url": "<a class=\"dropdown-item\" data-output-format=\"HTML\" href=\"/Report/Course/GetReport/4953?reportId=41\" target=\"_blank\">Course Outline</a>",
+    "IsPublicReport": true,
+    "Heading": null,
+    "Subheading": null,
+    "ReportAttributes": "{\"isPublicReport\":\"true\"}",
+    "ParsedAttributes": [
+     [
+      []
+     ]
+    ]
+   },
+   {
+    "Id": 258,
+    "Title": "Abridged Comparison",
+    "MetaReportTypeId": 2,
+    "ProcessActionTypeId": 2,
+    "MetaTemplateTypeId": 322,
+    "SortOrder": 2,
+    "ClientId": 22,
+    "OutputFormatId": 5,
+    "Url": "<a class=\"dropdown-item comparison-report-link\" data-entity-id=\"4953\" data-entity-type=\"Course\" data-output-format=\"HTML\" data-report-id=\"258\" data-target=\"#select-comparison-target-modal\" data-toggle=\"modal\" href=\"#\" style=\"display: inline-block; width: 100%;\">Abridged Comparison</a>",
+    "IsPublicReport": false,
+    "Heading": null,
+    "Subheading": null,
+    "ReportAttributes": "{\"showDifferencesOnly\":true,\"isPublicReport\":false}",
+    "ParsedAttributes": [
+     [
+      []
+     ],
+     [
+      []
+     ]
+    ]
+   },
+   {
+    "Id": 43,
+    "Title": "Comparison",
+    "MetaReportTypeId": 2,
+    "ProcessActionTypeId": 2,
+    "MetaTemplateTypeId": 322,
+    "SortOrder": 2,
+    "ClientId": 22,
+    "OutputFormatId": 5,
+    "Url": "<a class=\"dropdown-item comparison-report-link\" data-entity-id=\"4953\" data-entity-type=\"Course\" data-output-format=\"HTML\" data-report-id=\"43\" data-target=\"#select-comparison-target-modal\" data-toggle=\"modal\" href=\"#\" style=\"display: inline-block; width: 100%;\">Comparison</a>",
+    "IsPublicReport": false,
+    "Heading": null,
+    "Subheading": null,
+    "ReportAttributes": "{\"isPublicReport\":false}",
+    "ParsedAttributes": [
+     [
+      []
+     ]
+    ]
+   },
+   {
+    "Id": 52,
+    "Title": "All Fields",
+    "MetaReportTypeId": 4,
+    "ProcessActionTypeId": 2,
+    "MetaTemplateTypeId": 322,
+    "SortOrder": 4,
+    "ClientId": 22,
+    "OutputFormatId": 5,
+    "Url": "<a class=\"dropdown-item\" data-output-format=\"HTML\" href=\"/DynamicReports/AllFieldsReportByEntity/4953?entityType=Course&amp;reportId=52\" target=\"_blank\">All Fields</a>",
+    "IsPublicReport": false,
+    "Heading": null,
+    "Subheading": null,
+    "ReportAttributes": "{\"isPublicReport\":false}",
+    "ParsedAttributes": [
+     [
+      []
+     ]
+    ]
+   },
+   {
+    "Id": 260,
+    "Title": "Course Outcome Report",
+    "MetaReportTypeId": 4,
+    "ProcessActionTypeId": 2,
+    "MetaTemplateTypeId": 322,
+    "SortOrder": 4,
+    "ClientId": 22,
+    "OutputFormatId": 5,
+    "Url": "<a class=\"dropdown-item\" data-output-format=\"HTML\" href=\"/DynamicReports/AllFieldsReportByEntity/4953?entityType=Course&amp;reportId=260\" target=\"_blank\">Course Outcome Report</a>",
+    "IsPublicReport": true,
+    "Heading": null,
+    "Subheading": null,
+    "ReportAttributes": "{\"isPublicReport\":true,\"reportTemplateId\":867}",
+    "ParsedAttributes": [
+     [
+      []
+     ],
+     [
+      []
+     ]
+    ]
+   },
+   {
+    "Id": 348,
+    "Title": "DE Addendum",
+    "MetaReportTypeId": 4,
+    "ProcessActionTypeId": 2,
+    "MetaTemplateTypeId": 322,
+    "SortOrder": 4,
+    "ClientId": 22,
+    "OutputFormatId": 5,
+    "Url": "<a class=\"dropdown-item\" data-output-format=\"HTML\" href=\"/DynamicReports/AllFieldsReportByEntity/4953?entityType=Course&amp;reportId=348\" target=\"_blank\">DE Addendum</a>",
+    "IsPublicReport": false,
+    "Heading": null,
+    "Subheading": null,
+    "ReportAttributes": "{\"isPublicReport\":false,\"reportTemplateId\":890}",
+    "ParsedAttributes": [
+     [
+      []
+     ],
+     [
+      []
+     ]
+    ]
+   },
+   {
+    "Id": 3,
+    "Title": "Impact",
+    "MetaReportTypeId": 4,
+    "ProcessActionTypeId": 2,
+    "MetaTemplateTypeId": 322,
+    "SortOrder": 4,
+    "ClientId": 22,
+    "OutputFormatId": 5,
+    "Url": "<a class=\"dropdown-item\" data-output-format=\"HTML\" href=\"/DynamicReports/AllFieldsReportByEntity/4953?entityType=Course&amp;reportId=3\" target=\"_blank\">Impact</a>",
+    "IsPublicReport": false,
+    "Heading": null,
+    "Subheading": null,
+    "ReportAttributes": "{\"isPublicReport\":false,\"reportTemplateId\":916}",
+    "ParsedAttributes": [
+     [
+      []
+     ],
+     [
+      []
+     ]
+    ]
+   }
+  ]
+ },
+ "public_reports_only": true,
+ "not_public": 0,
+ "active_codes": 581,
+ "active_with_report": 581,
+ "wanted_union": 440,
+ "wanted_with_outline": 420,
+ "coverage": {
+  "evergreen_valley": {
+   "courses": 440,
+   "with_outline": 420
+  }
+ },
+ "missing": [
+  "ACCTG 096A",
+  "ACCTG 096B",
+  "ACCTG 096C",
+  "ASTRO 016",
+  "ASTRO 098",
+  "BIM 120",
+  "BIM 121",
+  "BIM 122",
+  "BIM 123",
+  "BIM 124",
+  "BIM 125",
+  "BIM 138",
+  "ENGR 050",
+  "ENGR 050L",
+  "NURS 010",
+  "NURS 011A",
+  "NURS 012",
+  "PSYCH 051",
+  "PSYCH 60",
+  "SERV 002"
+ ],
+ "decimal_codes": true,
+ "index": {
+  "ACCTG 001A": [
+   {
+    "course_id": 4953,
+    "title": "Principles of Financial Accounting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4953?reportId=41"
+    ]
+   }
+  ],
+  "ACCTG 001B": [
+   {
+    "course_id": 5274,
+    "title": "Managerial Accounting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5274?reportId=41"
+    ]
+   }
+  ],
+  "ACCTG 022": [
+   {
+    "course_id": 5780,
+    "title": "Payroll Accounting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5780?reportId=41"
+    ]
+   }
+  ],
+  "ACCTG 030": [
+   {
+    "course_id": 5870,
+    "title": "QuickBooks",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5870?reportId=41"
+    ]
+   }
+  ],
+  "ACCTG 040A": [
+   {
+    "course_id": 5352,
+    "title": "Accounting for Governments & Nonprofits",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5352?reportId=41"
+    ]
+   }
+  ],
+  "ACCTG 062": [
+   {
+    "course_id": 6110,
+    "title": "Cost Accounting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6110?reportId=41"
+    ]
+   }
+  ],
+  "ACCTG 063": [
+   {
+    "course_id": 6182,
+    "title": "Intermediate Accounting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6182?reportId=41"
+    ]
+   }
+  ],
+  "ACCTG 095": [
+   {
+    "course_id": 6126,
+    "title": "Individual Income Tax CTEC Approved",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6126?reportId=41"
+    ]
+   }
+  ],
+  "ACCTG 097": [
+   {
+    "course_id": 5908,
+    "title": "Introduction to Income Tax",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5908?reportId=41"
+    ]
+   }
+  ],
+  "ACCTG 101": [
+   {
+    "course_id": 6035,
+    "title": "Bookkeeping for Small Business",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6035?reportId=41"
+    ]
+   }
+  ],
+  "ACCTG 510": [
+   {
+    "course_id": 5802,
+    "title": "Money Management",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5802?reportId=41"
+    ]
+   }
+  ],
+  "AI 101": [
+   {
+    "course_id": 5808,
+    "title": "Generative AI Foundations",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5808?reportId=41"
+    ]
+   }
+  ],
+  "AI 102": [
+   {
+    "course_id": 5809,
+    "title": "Generative AI Software Foundations",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5809?reportId=41"
+    ]
+   }
+  ],
+  "AI 103": [
+   {
+    "course_id": 5810,
+    "title": "Prompt Engineering",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5810?reportId=41"
+    ]
+   }
+  ],
+  "AI 104": [
+   {
+    "course_id": 5811,
+    "title": "Cloud Foundations for Generative AI",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5811?reportId=41"
+    ]
+   }
+  ],
+  "AI 105": [
+   {
+    "course_id": 5812,
+    "title": "Generative AI Frontend Development",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5812?reportId=41"
+    ]
+   }
+  ],
+  "AI 106": [
+   {
+    "course_id": 5813,
+    "title": "Generative AI Backend Development",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5813?reportId=41"
+    ]
+   }
+  ],
+  "AI 110": [
+   {
+    "course_id": 5814,
+    "title": "Generative AI Entrepreneurship Capstone",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5814?reportId=41"
+    ]
+   }
+  ],
+  "AJ 010": [
+   {
+    "course_id": 6088,
+    "title": "Introduction to Administration of Justice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6088?reportId=41"
+    ]
+   }
+  ],
+  "AJ 011": [
+   {
+    "course_id": 5716,
+    "title": "Criminal Law",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5716?reportId=41"
+    ]
+   }
+  ],
+  "AJ 013": [
+   {
+    "course_id": 6097,
+    "title": "Criminal Procedures",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6097?reportId=41"
+    ]
+   }
+  ],
+  "AJ 014": [
+   {
+    "course_id": 6108,
+    "title": "Contemporary Police Issues",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6108?reportId=41"
+    ]
+   }
+  ],
+  "AJ 015": [
+   {
+    "course_id": 6113,
+    "title": "Introduction to Criminal Investigation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6113?reportId=41"
+    ]
+   }
+  ],
+  "AJ 019": [
+   {
+    "course_id": 6098,
+    "title": "Law Enforcement in Multicultural Communities",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6098?reportId=41"
+    ]
+   }
+  ],
+  "AJ 110": [
+   {
+    "course_id": 6114,
+    "title": "Drugs and Society",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6114?reportId=41"
+    ]
+   }
+  ],
+  "AJ 111": [
+   {
+    "course_id": 6099,
+    "title": "Juvenile Law and Procedures",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6099?reportId=41"
+    ]
+   }
+  ],
+  "AJ 112": [
+   {
+    "course_id": 5743,
+    "title": "Introduction to Evidence",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5743?reportId=41"
+    ]
+   }
+  ],
+  "AJ 113": [
+   {
+    "course_id": 5720,
+    "title": "Crime and Violence in America",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5720?reportId=41"
+    ]
+   }
+  ],
+  "AJ 115": [
+   {
+    "course_id": 6115,
+    "title": "Introduction to Forensic Science",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6115?reportId=41"
+    ]
+   }
+  ],
+  "AJ 116": [
+   {
+    "course_id": 6100,
+    "title": "Introduction to Corrections",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6100?reportId=41"
+    ]
+   }
+  ],
+  "AJ 120": [
+   {
+    "course_id": 5719,
+    "title": "Ethics and Moral Reasoning in Criminal Justice ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5719?reportId=41"
+    ]
+   }
+  ],
+  "AJ 123": [
+   {
+    "course_id": 5744,
+    "title": "Women and Criminal Justice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5744?reportId=41"
+    ]
+   }
+  ],
+  "AJ 125": [
+   {
+    "course_id": 6101,
+    "title": "Probation, Parole, and Intermediate Sanctions",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6101?reportId=41"
+    ]
+   }
+  ],
+  "AJ 139": [
+   {
+    "course_id": 5717,
+    "title": "Introduction to Public Safety Community Service Officer",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5717?reportId=41"
+    ]
+   }
+  ],
+  "ANTH 062": [
+   {
+    "course_id": 3446,
+    "title": "Introduction to Physical Anthropology",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3446?reportId=41"
+    ]
+   }
+  ],
+  "ANTH 062L": [
+   {
+    "course_id": 4454,
+    "title": "Physical Anthropology Laboratory",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4454?reportId=41"
+    ]
+   }
+  ],
+  "ANTH 063": [
+   {
+    "course_id": 3935,
+    "title": "Introduction to Social and Cultural Anthropology",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3935?reportId=41"
+    ]
+   }
+  ],
+  "ANTH 064": [
+   {
+    "course_id": 3939,
+    "title": "Introduction to Archaeology",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3939?reportId=41"
+    ]
+   }
+  ],
+  "ANTH 066": [
+   {
+    "course_id": 3409,
+    "title": "Native Peoples of California",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3409?reportId=41"
+    ]
+   }
+  ],
+  "ANTH 090": [
+   {
+    "course_id": 4897,
+    "title": "Introduction to Mesoamerica",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4897?reportId=41"
+    ]
+   }
+  ],
+  "ART 012": [
+   {
+    "course_id": 5042,
+    "title": "Two Dimensional Design",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5042?reportId=41"
+    ]
+   }
+  ],
+  "ART 013": [
+   {
+    "course_id": 5090,
+    "title": "Three Dimensional Design",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5090?reportId=41"
+    ]
+   }
+  ],
+  "ART 014": [
+   {
+    "course_id": 5581,
+    "title": "Color Theory",
+    "proposal_type": "Course Reactivation",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5581?reportId=41"
+    ]
+   }
+  ],
+  "ART 024": [
+   {
+    "course_id": 5091,
+    "title": "Beginning Drawing",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5091?reportId=41"
+    ]
+   }
+  ],
+  "ART 025": [
+   {
+    "course_id": 5092,
+    "title": "Expressive Drawing",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5092?reportId=41"
+    ]
+   }
+  ],
+  "ART 026A": [
+   {
+    "course_id": 5093,
+    "title": "Representational Drawing",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5093?reportId=41"
+    ]
+   }
+  ],
+  "ART 032": [
+   {
+    "course_id": 5249,
+    "title": "Photoshop 1",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5249?reportId=41"
+    ]
+   }
+  ],
+  "ART 035": [
+   {
+    "course_id": 5880,
+    "title": "Digital Art",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5880?reportId=41"
+    ]
+   }
+  ],
+  "ART 038": [
+   {
+    "course_id": 5250,
+    "title": "Graphic Design II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5250?reportId=41"
+    ]
+   }
+  ],
+  "ART 039": [
+   {
+    "course_id": 5239,
+    "title": "Introduction to Digital Video",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5239?reportId=41"
+    ]
+   }
+  ],
+  "ART 042": [
+   {
+    "course_id": 5094,
+    "title": "Beginning Sculpture I",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5094?reportId=41"
+    ]
+   }
+  ],
+  "ART 043": [
+   {
+    "course_id": 5095,
+    "title": "Sculpture II",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5095?reportId=41"
+    ]
+   }
+  ],
+  "ART 055A": [
+   {
+    "course_id": 5096,
+    "title": "Life Drawing I",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5096?reportId=41"
+    ]
+   }
+  ],
+  "ART 055B": [
+   {
+    "course_id": 5097,
+    "title": "Life Drawing II",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5097?reportId=41"
+    ]
+   }
+  ],
+  "ART 055C": [
+   {
+    "course_id": 5098,
+    "title": "Life Drawing III",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5098?reportId=41"
+    ]
+   }
+  ],
+  "ART 055D": [
+   {
+    "course_id": 5099,
+    "title": "Life Drawing IV",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5099?reportId=41"
+    ]
+   }
+  ],
+  "ART 060A": [
+   {
+    "course_id": 5100,
+    "title": "Painting I",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5100?reportId=41"
+    ]
+   }
+  ],
+  "ART 060B": [
+   {
+    "course_id": 5101,
+    "title": "Painting II",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5101?reportId=41"
+    ]
+   }
+  ],
+  "ART 060C": [
+   {
+    "course_id": 5102,
+    "title": "Painting III",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5102?reportId=41"
+    ]
+   }
+  ],
+  "ART 060D": [
+   {
+    "course_id": 5103,
+    "title": "Painting IV",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5103?reportId=41"
+    ]
+   }
+  ],
+  "ART 062A": [
+   {
+    "course_id": 5104,
+    "title": "Watercolor Painting I",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5104?reportId=41"
+    ]
+   }
+  ],
+  "ART 062B": [
+   {
+    "course_id": 5105,
+    "title": "Watercolor Painting II",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5105?reportId=41"
+    ]
+   }
+  ],
+  "ART 066": [
+   {
+    "course_id": 5106,
+    "title": "Introduction to Metalsmithing",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5106?reportId=41"
+    ]
+   }
+  ],
+  "ART 067": [
+   {
+    "course_id": 5107,
+    "title": "Metalsmithing",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5107?reportId=41"
+    ]
+   }
+  ],
+  "ART 068": [
+   {
+    "course_id": 5108,
+    "title": "Casting for Small Metals",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5108?reportId=41"
+    ]
+   }
+  ],
+  "ART 075": [
+   {
+    "course_id": 5109,
+    "title": "Advanced Small Metals and Jewelry Techniques",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5109?reportId=41"
+    ]
+   }
+  ],
+  "ART 076A": [
+   {
+    "course_id": 5542,
+    "title": "Art and Design Portfolio Preparation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5542?reportId=41"
+    ]
+   }
+  ],
+  "ART 090": [
+   {
+    "course_id": 4497,
+    "title": "Art Appreciation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4497?reportId=41"
+    ]
+   }
+  ],
+  "ART 093": [
+   {
+    "course_id": 5544,
+    "title": "History of Modern Art",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5544?reportId=41"
+    ]
+   }
+  ],
+  "ART 096": [
+   {
+    "course_id": 4501,
+    "title": "History of Asian Art",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4501?reportId=41"
+    ]
+   }
+  ],
+  "ART 097": [
+   {
+    "course_id": 4864,
+    "title": "Women Artists in Art History",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4864?reportId=41"
+    ]
+   }
+  ],
+  "ART 500": [
+   {
+    "course_id": 5426,
+    "title": "Ceramic Arts for Adults",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5426?reportId=41"
+    ]
+   }
+  ],
+  "ART 510": [
+   {
+    "course_id": 4558,
+    "title": "Bridge to the Arts",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4558?reportId=41"
+    ]
+   }
+  ],
+  "ART 562": [
+   {
+    "course_id": 5339,
+    "title": "Watercolor Painting for Lifelong Learning",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5339?reportId=41"
+    ]
+   }
+  ],
+  "ARTH C1100": [
+   {
+    "course_id": 5900,
+    "title": "Survey of Art from Prehistory to the Medieval Era",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5900?reportId=41"
+    ]
+   }
+  ],
+  "ARTH C1200": [
+   {
+    "course_id": 5904,
+    "title": "Survey of Art from the Renaissance to Contemporary",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5904?reportId=41"
+    ]
+   }
+  ],
+  "ASTRO 010": [
+   {
+    "course_id": 3858,
+    "title": "Introduction to Astronomy",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3858?reportId=41"
+    ]
+   }
+  ],
+  "ASTRO 010L": [
+   {
+    "course_id": 5795,
+    "title": "Introductory Astronomy Lab",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5795?reportId=41"
+    ]
+   }
+  ],
+  "ASTRO 014": [
+   {
+    "course_id": 5558,
+    "title": "Solar System Astronomy",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5558?reportId=41"
+    ]
+   }
+  ],
+  "ATH 058": [
+   {
+    "course_id": 5347,
+    "title": "Sports Conditioning for Competitive Athletes",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5347?reportId=41"
+    ]
+   }
+  ],
+  "ATH 062": [
+   {
+    "course_id": 4755,
+    "title": "Soccer Theory",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4755?reportId=41"
+    ]
+   }
+  ],
+  "ATH 064": [
+   {
+    "course_id": 5346,
+    "title": "Competitive Soccer",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5346?reportId=41"
+    ]
+   }
+  ],
+  "ATHM 060": [
+   {
+    "course_id": 3023,
+    "title": "Intercollegiate Men's Soccer",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3023?reportId=41"
+    ]
+   }
+  ],
+  "ATHW 060": [
+   {
+    "course_id": 5350,
+    "title": "Intercollegiate Women's Soccer",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5350?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 102": [
+   {
+    "course_id": 5727,
+    "title": "Automotive Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5727?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 103": [
+   {
+    "course_id": 5728,
+    "title": "Light Line Technician",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5728?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 105": [
+   {
+    "course_id": 5672,
+    "title": "Suspension, Steering, and Alignment",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5672?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 106": [
+   {
+    "course_id": 5665,
+    "title": "Automotive Brake Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5665?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 117": [
+   {
+    "course_id": 5674,
+    "title": "Automotive Principles",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5674?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 118": [
+   {
+    "course_id": 5452,
+    "title": "Fuel Systems/Emission Controls",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5452?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 119": [
+   {
+    "course_id": 5750,
+    "title": "Introduction to Engine Performance",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5750?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 120": [
+   {
+    "course_id": 5681,
+    "title": "Automatic Transmission Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5681?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 121": [
+   {
+    "course_id": 5682,
+    "title": "Manual Transmission and Drivetrain Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5682?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 122": [
+   {
+    "course_id": 5778,
+    "title": "Advanced Electrical Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5778?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 125": [
+   {
+    "course_id": 5779,
+    "title": "Automotive Electronics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5779?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 127": [
+   {
+    "course_id": 5683,
+    "title": "Ignition Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5683?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 132A": [
+   {
+    "course_id": 6022,
+    "title": "Honda Individualized Skills Training (IST) Session A",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6022?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 132B": [
+   {
+    "course_id": 6023,
+    "title": "Honda Individualized Skills Training (IST) Session B",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6023?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 132C": [
+   {
+    "course_id": 6024,
+    "title": "Honda Individualized Skills Training (IST) Session C",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6024?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 135": [
+   {
+    "course_id": 5666,
+    "title": "Air Conditioning Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5666?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 138": [
+   {
+    "course_id": 6025,
+    "title": "Occupational Work Experience",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6025?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 170": [
+   {
+    "course_id": 5679,
+    "title": "Electrical Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5679?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 171": [
+   {
+    "course_id": 5680,
+    "title": "Engine Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5680?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 173": [
+   {
+    "course_id": 5673,
+    "title": "Automotive Service Operations",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5673?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 181A": [
+   {
+    "course_id": 5676,
+    "title": "Introduction to Alternative Fuel and Hybrid/Electric Vehicles",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5676?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 181B": [
+   {
+    "course_id": 5757,
+    "title": "Hybrid Electric Vehicle Maintenance and Repair",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5757?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 182A": [
+   {
+    "course_id": 5938,
+    "title": "Tesla Service Technician Training (Session A)",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5938?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 182B": [
+   {
+    "course_id": 5939,
+    "title": "Tesla Service Technician Training (Session B)",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5939?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 182C": [
+   {
+    "course_id": 6005,
+    "title": "Tesla Service Technician Training (Session C)  ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6005?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 182D": [
+   {
+    "course_id": 6006,
+    "title": "Tesla Service Technician Training (Session D)",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6006?reportId=41"
+    ]
+   }
+  ],
+  "AUTO 204": [
+   {
+    "course_id": 5664,
+    "title": "Driver Assist Technology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5664?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 004A": [
+   {
+    "course_id": 6279,
+    "title": "Cell and Molecular Biology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6279?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 004B": [
+   {
+    "course_id": 5343,
+    "title": "Organismal Biology and Biodiversity",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5343?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 014": [
+   {
+    "course_id": 4104,
+    "title": "Head Smart into the Sciences",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4104?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 020": [
+   {
+    "course_id": 6061,
+    "title": "Human Biology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6061?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 021": [
+   {
+    "course_id": 4476,
+    "title": "General Biology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4476?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 061": [
+   {
+    "course_id": 4375,
+    "title": "Human Heredity",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4375?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 062": [
+   {
+    "course_id": 5185,
+    "title": "Plants and Human Welfare",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5185?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 063": [
+   {
+    "course_id": 4373,
+    "title": "Ecology: Connections of Life, Environment and Humans",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4373?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 064": [
+   {
+    "course_id": 4873,
+    "title": "Marine Biology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4873?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 065": [
+   {
+    "course_id": 6195,
+    "title": "Wildlife Biology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6195?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 071": [
+   {
+    "course_id": 5803,
+    "title": "Human Anatomy",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5803?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 072": [
+   {
+    "course_id": 4825,
+    "title": "Human Physiology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4825?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 074": [
+   {
+    "course_id": 4849,
+    "title": "General Microbiology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4849?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 080A": [
+   {
+    "course_id": 5244,
+    "title": "Field Biology - Canyons and Cliffs",
+    "proposal_type": "Course Reactivation",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5244?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 080B": [
+   {
+    "course_id": 5390,
+    "title": "Field Biology - Birds and Blooms",
+    "proposal_type": "Course Reactivation",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5390?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 080C": [
+   {
+    "course_id": 5300,
+    "title": "Field Biology - Coastal California",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5300?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 080D": [
+   {
+    "course_id": 5301,
+    "title": "Field Biology - Desert and Dunes",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5301?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 080E": [
+   {
+    "course_id": 5245,
+    "title": "Field Biology - Mountains",
+    "proposal_type": "Course Reactivation",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5245?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 080F": [
+   {
+    "course_id": 5302,
+    "title": "Field Biology - Forest and River Ecology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5302?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 080G": [
+   {
+    "course_id": 5303,
+    "title": "Field Biology - Volcanoes of California",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5303?reportId=41"
+    ]
+   }
+  ],
+  "BIOL 098": [
+   {
+    "course_id": 4382,
+    "title": "Directed Study in Biology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4382?reportId=41"
+    ]
+   }
+  ],
+  "BIS 007": [
+   {
+    "course_id": 6128,
+    "title": "Business Writing Skills",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6128?reportId=41"
+    ]
+   }
+  ],
+  "BIS 012": [
+   {
+    "course_id": 5248,
+    "title": "Business Document Production",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5248?reportId=41"
+    ]
+   }
+  ],
+  "BIS 016": [
+   {
+    "course_id": 6133,
+    "title": "Electronic Health Records",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6133?reportId=41"
+    ]
+   }
+  ],
+  "BIS 017": [
+   {
+    "course_id": 6168,
+    "title": "Medical Terminology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6168?reportId=41"
+    ]
+   }
+  ],
+  "BIS 039": [
+   {
+    "course_id": 1982,
+    "title": "Professional Image",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/1982?reportId=41"
+    ]
+   }
+  ],
+  "BIS 101": [
+   {
+    "course_id": 6130,
+    "title": "Global Communication in the Workplace",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6130?reportId=41"
+    ]
+   }
+  ],
+  "BIS 102": [
+   {
+    "course_id": 5556,
+    "title": "Microsoft Excel",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5556?reportId=41"
+    ]
+   }
+  ],
+  "BIS 109": [
+   {
+    "course_id": 6169,
+    "title": "Microsoft Office ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6169?reportId=41"
+    ]
+   }
+  ],
+  "BIS 135": [
+   {
+    "course_id": 5554,
+    "title": "Human Relations in the Workplace",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5554?reportId=41"
+    ]
+   }
+  ],
+  "BIS 138": [
+   {
+    "course_id": 5570,
+    "title": "Work Experience",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5570?reportId=41"
+    ]
+   }
+  ],
+  "BIS 160": [
+   {
+    "course_id": 6136,
+    "title": "Computerized Medical Billing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6136?reportId=41"
+    ]
+   }
+  ],
+  "BIS 161": [
+   {
+    "course_id": 6137,
+    "title": "Computerized Medical Office Procedures",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6137?reportId=41"
+    ]
+   }
+  ],
+  "BIS 162": [
+   {
+    "course_id": 6134,
+    "title": "Medical Coding",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6134?reportId=41"
+    ]
+   }
+  ],
+  "BIS 535": [
+   {
+    "course_id": 5638,
+    "title": "Human Relations in the Workplace",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5638?reportId=41"
+    ]
+   }
+  ],
+  "BUS 004": [
+   {
+    "course_id": 5410,
+    "title": "Business Plan Development",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5410?reportId=41"
+    ]
+   }
+  ],
+  "BUS 006": [
+   {
+    "course_id": 5411,
+    "title": "Introduction to Small Business Management",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5411?reportId=41"
+    ]
+   }
+  ],
+  "BUS 009": [
+   {
+    "course_id": 5409,
+    "title": "Introduction to Entrepreneurship",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5409?reportId=41"
+    ]
+   }
+  ],
+  "BUS 060": [
+   {
+    "course_id": 4993,
+    "title": "Fundamentals of Business Statistics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4993?reportId=41"
+    ]
+   }
+  ],
+  "BUS 071": [
+   {
+    "course_id": 5407,
+    "title": "Legal Environment of Business",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5407?reportId=41"
+    ]
+   }
+  ],
+  "BUS 082": [
+   {
+    "course_id": 5406,
+    "title": "Introduction to Business",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5406?reportId=41"
+    ]
+   }
+  ],
+  "BUS 084": [
+   {
+    "course_id": 5408,
+    "title": "Introduction to Marketing Principles",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5408?reportId=41"
+    ]
+   }
+  ],
+  "CADD 130": [
+   {
+    "course_id": 4878,
+    "title": "Fundamentals of AutoCAD",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4878?reportId=41"
+    ]
+   }
+  ],
+  "CADD 133": [
+   {
+    "course_id": 4879,
+    "title": "Fundamentals of Autodesk Inventor",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4879?reportId=41"
+    ]
+   }
+  ],
+  "CADD 134": [
+   {
+    "course_id": 4896,
+    "title": "Advanced CAD Modeling Using Solidworks",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4896?reportId=41"
+    ]
+   }
+  ],
+  "CADD 136A": [
+   {
+    "course_id": 4910,
+    "title": "Fundamentals of Creo",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4910?reportId=41"
+    ]
+   }
+  ],
+  "CADD 139": [
+   {
+    "course_id": 4881,
+    "title": "Fundamentals of Solidworks",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4881?reportId=41"
+    ]
+   }
+  ],
+  "CADD 140A": [
+   {
+    "course_id": 5889,
+    "title": "Technical Graphics - Using CAD Tools",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5889?reportId=41"
+    ]
+   }
+  ],
+  "CADD 140B": [
+   {
+    "course_id": 4893,
+    "title": "Advanced Technical Graphics - Using CAD Tools",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4893?reportId=41"
+    ]
+   }
+  ],
+  "CADD 141": [
+   {
+    "course_id": 4894,
+    "title": "Design and Analysis Using SolidWorks",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4894?reportId=41"
+    ]
+   }
+  ],
+  "CADD 142": [
+   {
+    "course_id": 4895,
+    "title": "Geometrical Dimensioning and Tolerancing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4895?reportId=41"
+    ]
+   }
+  ],
+  "CHEM 001A": [
+   {
+    "course_id": 5709,
+    "title": "General Chemistry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5709?reportId=41"
+    ]
+   }
+  ],
+  "CHEM 001B": [
+   {
+    "course_id": 6123,
+    "title": "General Chemistry ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6123?reportId=41"
+    ]
+   }
+  ],
+  "CHEM 012A": [
+   {
+    "course_id": 6021,
+    "title": "Organic Chemistry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6021?reportId=41"
+    ]
+   }
+  ],
+  "CHEM 012B": [
+   {
+    "course_id": 6109,
+    "title": "Organic Chemistry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6109?reportId=41"
+    ]
+   }
+  ],
+  "CHEM 015": [
+   {
+    "course_id": 5655,
+    "title": "Fundamentals of Chemistry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5655?reportId=41"
+    ]
+   }
+  ],
+  "CHEM 030A": [
+   {
+    "course_id": 5377,
+    "title": "Introduction to Chemistry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5377?reportId=41"
+    ]
+   }
+  ],
+  "CHEM 030B": [
+   {
+    "course_id": 5661,
+    "title": "Introduction to Chemistry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5661?reportId=41"
+    ]
+   }
+  ],
+  "CIT 010": [
+   {
+    "course_id": 5237,
+    "title": "Computer and Information Technology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5237?reportId=41"
+    ]
+   }
+  ],
+  "CIT 020": [
+   {
+    "course_id": 4812,
+    "title": "Program Design and Development",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4812?reportId=41"
+    ]
+   }
+  ],
+  "CIT 040": [
+   {
+    "course_id": 4911,
+    "title": "Web Design I: Internet Publishing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4911?reportId=41"
+    ]
+   }
+  ],
+  "CIT 041J": [
+   {
+    "course_id": 4917,
+    "title": "JavaScript/Dynamic HTML",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4917?reportId=41"
+    ]
+   }
+  ],
+  "CIT 043A": [
+   {
+    "course_id": 4918,
+    "title": "PHP and MySQL",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4918?reportId=41"
+    ]
+   }
+  ],
+  "CIT 044": [
+   {
+    "course_id": 4912,
+    "title": "Java Programming",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4912?reportId=41"
+    ]
+   }
+  ],
+  "CIT 050": [
+   {
+    "course_id": 4915,
+    "title": "Introduction to UNIX/Linux",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4915?reportId=41"
+    ]
+   }
+  ],
+  "CIT 130A": [
+   {
+    "course_id": 4914,
+    "title": "Introduction to Programming Concepts and Methodologies in C++",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4914?reportId=41"
+    ]
+   }
+  ],
+  "CIT 134A": [
+   {
+    "course_id": 4913,
+    "title": "Programming in Python",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4913?reportId=41"
+    ]
+   }
+  ],
+  "COMM C1000": [
+   {
+    "course_id": 5733,
+    "title": "Introduction to Public Speaking",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5733?reportId=41"
+    ]
+   }
+  ],
+  "COMS 010": [
+   {
+    "course_id": 5333,
+    "title": "Interpersonal Communication",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5333?reportId=41"
+    ]
+   }
+  ],
+  "COMS 018": [
+   {
+    "course_id": 5332,
+    "title": "Introduction to Communication Studies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5332?reportId=41"
+    ]
+   }
+  ],
+  "COMS 035": [
+   {
+    "course_id": 5428,
+    "title": "Intercultural Communication",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5428?reportId=41"
+    ]
+   }
+  ],
+  "COMS 040": [
+   {
+    "course_id": 5319,
+    "title": "Introduction to Argumentation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5319?reportId=41"
+    ]
+   }
+  ],
+  "COMS 045": [
+   {
+    "course_id": 5323,
+    "title": "Small Group Communication",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5323?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 010": [
+   {
+    "course_id": 5781,
+    "title": "Introduction to Computer Science",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5781?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 020": [
+   {
+    "course_id": 3572,
+    "title": "Introduction to Programming Concepts and Methodologies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3572?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 028": [
+   {
+    "course_id": 5393,
+    "title": "Foundations of Data Science",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5393?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 041": [
+   {
+    "course_id": 5032,
+    "title": "Programming Concepts and Methodology I",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5032?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 042": [
+   {
+    "course_id": 5315,
+    "title": "Programming Concepts and Methodology II",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5315?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 050": [
+   {
+    "course_id": 5782,
+    "title": "Introduction to Linux/UNIX",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5782?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 075": [
+   {
+    "course_id": 6076,
+    "title": "Computer Science I: Introduction to Program Structures",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6076?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 076": [
+   {
+    "course_id": 6073,
+    "title": "Computer Science II: Introduction to Data Structures",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6073?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 077": [
+   {
+    "course_id": 5376,
+    "title": "Introduction to Computer Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5376?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 078": [
+   {
+    "course_id": 6074,
+    "title": "Structure and Interpretation of Computer Programs",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6074?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 079C": [
+   {
+    "course_id": 6075,
+    "title": "Programming in C",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6075?reportId=41"
+    ]
+   }
+  ],
+  "COMSC 080": [
+   {
+    "course_id": 5387,
+    "title": "Discrete Structures",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5387?reportId=41"
+    ]
+   }
+  ],
+  "COUNS 001": [
+   {
+    "course_id": 5427,
+    "title": "Cross-Cultural Perspectives in Identity Development",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5427?reportId=41"
+    ]
+   }
+  ],
+  "COUNS 012": [
+   {
+    "course_id": 6090,
+    "title": "Service-Learning: Personal and Career Development",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6090?reportId=41"
+    ]
+   }
+  ],
+  "COUNS 013": [
+   {
+    "course_id": 6093,
+    "title": "Career Planning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6093?reportId=41"
+    ]
+   }
+  ],
+  "COUNS 014": [
+   {
+    "course_id": 5926,
+    "title": "College Success",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5926?reportId=41"
+    ]
+   }
+  ],
+  "COUNS 018": [
+   {
+    "course_id": 6051,
+    "title": "Planning an Educational Future: EVC to SJSU",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6051?reportId=41"
+    ]
+   }
+  ],
+  "DANCE 002": [
+   {
+    "course_id": 4484,
+    "title": "Dance Appreciation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4484?reportId=41"
+    ]
+   }
+  ],
+  "DANCE 015": [
+   {
+    "course_id": 4880,
+    "title": "Hip-Hop Dance, Beginning",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4880?reportId=41"
+    ]
+   }
+  ],
+  "DANCE 016": [
+   {
+    "course_id": 4867,
+    "title": "Hip-Hop Dance, Intermediate",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4867?reportId=41"
+    ]
+   }
+  ],
+  "DANCE 020": [
+   {
+    "course_id": 4935,
+    "title": "Jazz Dance, Beginning",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4935?reportId=41"
+    ]
+   }
+  ],
+  "DANCE 021": [
+   {
+    "course_id": 4936,
+    "title": "Jazz Dance, Intermediate",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4936?reportId=41"
+    ]
+   }
+  ],
+  "DANCE 022": [
+   {
+    "course_id": 4823,
+    "title": "Social Dance",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4823?reportId=41"
+    ]
+   }
+  ],
+  "DANCE 022B": [
+   {
+    "course_id": 4824,
+    "title": "Intermediate Social Dance",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4824?reportId=41"
+    ]
+   }
+  ],
+  "DANCE 022C": [
+   {
+    "course_id": 5370,
+    "title": "High-Intermediate Social Dance ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5370?reportId=41"
+    ]
+   }
+  ],
+  "DANCE 050": [
+   {
+    "course_id": 4930,
+    "title": "Modern Dance, Beginning",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4930?reportId=41"
+    ]
+   }
+  ],
+  "DANCE 051": [
+   {
+    "course_id": 4931,
+    "title": "Modern Dance, Intermediate",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4931?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 101": [
+   {
+    "course_id": 5316,
+    "title": "Introduction to Digital Literacy",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5316?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 102": [
+   {
+    "course_id": 5820,
+    "title": "Basic Computers and Devices ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5820?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 103": [
+   {
+    "course_id": 5337,
+    "title": "MS Office 365 Basic ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5337?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 104": [
+   {
+    "course_id": 5317,
+    "title": "Introduction to Online Learning",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5317?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 105": [
+   {
+    "course_id": 5321,
+    "title": "Virtual Online Meeting Tools/Zoom ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5321?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 107": [
+   {
+    "course_id": 5327,
+    "title": "Getting Started with Mobile Devices",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5327?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 110": [
+   {
+    "course_id": 5923,
+    "title": "Adobe Acrobat and Google Apps Essentials",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5923?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 111": [
+   {
+    "course_id": 5635,
+    "title": "AI Basics for Digital Literacy",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5635?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 501": [
+   {
+    "course_id": 5318,
+    "title": "Introduction to Digital Literacy",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5318?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 502": [
+   {
+    "course_id": 5821,
+    "title": "Basic Computers and Devices",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5821?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 503": [
+   {
+    "course_id": 5628,
+    "title": "MS Office 365 Basic",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5628?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 504": [
+   {
+    "course_id": 5629,
+    "title": "Introduction to Online Learning",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5629?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 505": [
+   {
+    "course_id": 5630,
+    "title": "Virtual Online Meeting Tools/Zoom",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5630?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 507": [
+   {
+    "course_id": 5634,
+    "title": "Getting Started with Mobile Devices",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5634?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 510": [
+   {
+    "course_id": 6259,
+    "title": "Adobe Acrobat and Google Apps Essentials",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6259?reportId=41"
+    ]
+   }
+  ],
+  "DLIT 511": [
+   {
+    "course_id": 5786,
+    "title": "AI Basics for Digital Literacy",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5786?reportId=41"
+    ]
+   }
+  ],
+  "ECON 020": [
+   {
+    "course_id": 5752,
+    "title": "Health Economics",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5752?reportId=41"
+    ]
+   }
+  ],
+  "ECON C2001": [
+   {
+    "course_id": 5868,
+    "title": "Principles of Microeconomics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5868?reportId=41"
+    ]
+   }
+  ],
+  "ECON C2002": [
+   {
+    "course_id": 5867,
+    "title": "Principles of Macroeconomics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5867?reportId=41"
+    ]
+   }
+  ],
+  "EDIT 010": [
+   {
+    "course_id": 5930,
+    "title": "Computers and Digital Media in Education",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5930?reportId=41"
+    ]
+   }
+  ],
+  "EDIT 015": [
+   {
+    "course_id": 5623,
+    "title": "Online Course Design: Theory and Practice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5623?reportId=41"
+    ]
+   }
+  ],
+  "EDIT 022": [
+   {
+    "course_id": 5561,
+    "title": "Online Course Development",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5561?reportId=41"
+    ]
+   }
+  ],
+  "EDIT 023": [
+   {
+    "course_id": 6175,
+    "title": "Creating Accessible Course Content",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6175?reportId=41"
+    ]
+   }
+  ],
+  "EDIT 025": [
+   {
+    "course_id": 5622,
+    "title": "Copyright and Creativity in Digital Learning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5622?reportId=41"
+    ]
+   }
+  ],
+  "EDIT 026": [
+   {
+    "course_id": 5909,
+    "title": "Women in STEM",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5909?reportId=41"
+    ]
+   }
+  ],
+  "EDIT 027": [
+   {
+    "course_id": 6174,
+    "title": "Adopting and Integrating Open Education Resources (OER)",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6174?reportId=41"
+    ]
+   }
+  ],
+  "EDIT 502": [
+   {
+    "course_id": 5722,
+    "title": "Adult Education Foundations",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5722?reportId=41"
+    ]
+   }
+  ],
+  "EDIT 503": [
+   {
+    "course_id": 5721,
+    "title": "Adult Education Curriculum and Instruction",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5721?reportId=41"
+    ]
+   }
+  ],
+  "EDIT 504": [
+   {
+    "course_id": 5729,
+    "title": "Professionalism in Adult Education",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5729?reportId=41"
+    ]
+   }
+  ],
+  "EDIT 505": [
+   {
+    "course_id": 5799,
+    "title": "Adult Education Portfolio",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5799?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 028": [
+   {
+    "course_id": 5853,
+    "title": "Introduction to World Mythology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5853?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 032": [
+   {
+    "course_id": 5857,
+    "title": "Gender in Literature",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5857?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 052": [
+   {
+    "course_id": 5391,
+    "title": "Children's/Adolescent Literature",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5391?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 062": [
+   {
+    "course_id": 5850,
+    "title": "Asian/Asian-American Literature",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5850?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 072": [
+   {
+    "course_id": 5856,
+    "title": "Fundamentals of Creative Writing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5856?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 073": [
+   {
+    "course_id": 5855,
+    "title": "Introduction to Shakespeare",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5855?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 080": [
+   {
+    "course_id": 5859,
+    "title": "Mexican-American Literature",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5859?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 082A": [
+   {
+    "course_id": 5640,
+    "title": "African-American Literature",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5640?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 084A": [
+   {
+    "course_id": 5861,
+    "title": "Survey of American Literature I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5861?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 084B": [
+   {
+    "course_id": 5862,
+    "title": "Survey of American Literature II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5862?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 086A": [
+   {
+    "course_id": 5854,
+    "title": "Survey of English Literature I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5854?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 086B": [
+   {
+    "course_id": 5858,
+    "title": "Survey of English Literature II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5858?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 105": [
+   {
+    "course_id": 5361,
+    "title": "English Support Course",
+    "proposal_type": "SLO Only Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5361?reportId=41"
+    ]
+   }
+  ],
+  "ENGL 501L": [
+   {
+    "course_id": 4950,
+    "title": "English Composition Support Lab",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4950?reportId=41"
+    ]
+   }
+  ],
+  "ENGL C1000": [
+   {
+    "course_id": 6047,
+    "title": " Academic Reading and Writing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6047?reportId=41"
+    ]
+   }
+  ],
+  "ENGL C1001": [
+   {
+    "course_id": 6071,
+    "title": "Critical Thinking and Writing ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6071?reportId=41"
+    ]
+   }
+  ],
+  "ENGL C1002": [
+   {
+    "course_id": 5903,
+    "title": "Introduction to Literature",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5903?reportId=41"
+    ]
+   }
+  ],
+  "ENGR 010": [
+   {
+    "course_id": 5529,
+    "title": "Introduction to Engineering",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5529?reportId=41"
+    ]
+   }
+  ],
+  "ENGR 010A": [
+   {
+    "course_id": 5523,
+    "title": "Introduction to Engineering ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5523?reportId=41"
+    ]
+   }
+  ],
+  "ENGR 010L": [
+   {
+    "course_id": 5524,
+    "title": "Introduction to Engineering Laboratory",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5524?reportId=41"
+    ]
+   }
+  ],
+  "ENGR 018": [
+   {
+    "course_id": 6112,
+    "title": "Engineering Graphics and Computer-Aided Design",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6112?reportId=41"
+    ]
+   }
+  ],
+  "ENGR 030": [
+   {
+    "course_id": 5526,
+    "title": "Programming and Problem-Solving in MATLAB",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5526?reportId=41"
+    ]
+   }
+  ],
+  "ENGR 061": [
+   {
+    "course_id": 5533,
+    "title": "Plane Surveying",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5533?reportId=41"
+    ]
+   }
+  ],
+  "ENGR 066A": [
+   {
+    "course_id": 5527,
+    "title": "Introduction to Materials",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5527?reportId=41"
+    ]
+   }
+  ],
+  "ENGR 066L": [
+   {
+    "course_id": 5528,
+    "title": "Introduction to Materials Laboratory",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5528?reportId=41"
+    ]
+   }
+  ],
+  "ENGR 069": [
+   {
+    "course_id": 5530,
+    "title": "Statics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5530?reportId=41"
+    ]
+   }
+  ],
+  "ENGR 071": [
+   {
+    "course_id": 5531,
+    "title": "Introduction to Circuit Analysis",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5531?reportId=41"
+    ]
+   }
+  ],
+  "ENVIR 010": [
+   {
+    "course_id": 6203,
+    "title": "Environmental Science",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6203?reportId=41"
+    ]
+   }
+  ],
+  "ESL 352": [
+   {
+    "course_id": 5072,
+    "title": "Basic Writing Skills 2",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5072?reportId=41"
+    ]
+   }
+  ],
+  "ESL 353": [
+   {
+    "course_id": 5073,
+    "title": "Basic Reading Skills 2 ",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5073?reportId=41"
+    ]
+   }
+  ],
+  "ESL 354": [
+   {
+    "course_id": 5074,
+    "title": "Basic Listening/Speaking 2",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5074?reportId=41"
+    ]
+   }
+  ],
+  "ESL 357": [
+   {
+    "course_id": 5075,
+    "title": "English Pronunciation 1",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5075?reportId=41"
+    ]
+   }
+  ],
+  "ESL 362": [
+   {
+    "course_id": 5446,
+    "title": "Paragraph Development ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5446?reportId=41"
+    ]
+   }
+  ],
+  "ESL 363": [
+   {
+    "course_id": 5447,
+    "title": "Reading and Vocabulary Development ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5447?reportId=41"
+    ]
+   }
+  ],
+  "ESL 364": [
+   {
+    "course_id": 5448,
+    "title": "Listening and Speaking Skills Development ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5448?reportId=41"
+    ]
+   }
+  ],
+  "ESL 367": [
+   {
+    "course_id": 5071,
+    "title": "English Pronunciation 2 ",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5071?reportId=41"
+    ]
+   }
+  ],
+  "ESL 372": [
+   {
+    "course_id": 5441,
+    "title": "Introduction to Essay Writing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5441?reportId=41"
+    ]
+   }
+  ],
+  "ESL 372L": [
+   {
+    "course_id": 5057,
+    "title": "ESL Skills Development Lab",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5057?reportId=41"
+    ]
+   }
+  ],
+  "ESL 373": [
+   {
+    "course_id": 5442,
+    "title": "Introduction to Academic Reading",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5442?reportId=41"
+    ]
+   }
+  ],
+  "ESL 374": [
+   {
+    "course_id": 5443,
+    "title": "Intermediate-High Listening and Speaking Skills",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5443?reportId=41"
+    ]
+   }
+  ],
+  "ESL 376": [
+   {
+    "course_id": 5445,
+    "title": "Grammar for Writers 1",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5445?reportId=41"
+    ]
+   }
+  ],
+  "ESL 377": [
+   {
+    "course_id": 5444,
+    "title": "English Pronunciation 3 ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5444?reportId=41"
+    ]
+   }
+  ],
+  "ESL 380": [
+   {
+    "course_id": 5439,
+    "title": "Academic Reading & Writing 1",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5439?reportId=41"
+    ]
+   }
+  ],
+  "ESL 380L": [
+   {
+    "course_id": 5056,
+    "title": "ESL Skills Development Lab",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5056?reportId=41"
+    ]
+   }
+  ],
+  "ESL 386": [
+   {
+    "course_id": 5440,
+    "title": "Editing and Grammar for Writers",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5440?reportId=41"
+    ]
+   }
+  ],
+  "ESL 390": [
+   {
+    "course_id": 5342,
+    "title": "Academic Reading and Writing 2",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5342?reportId=41"
+    ]
+   }
+  ],
+  "ESL 390L": [
+   {
+    "course_id": 5055,
+    "title": "ESL Skills Development Lab",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5055?reportId=41"
+    ]
+   }
+  ],
+  "ESL 396": [
+   {
+    "course_id": 5438,
+    "title": "Grammar for Writers 2",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5438?reportId=41"
+    ]
+   }
+  ],
+  "ESL 501": [
+   {
+    "course_id": 5304,
+    "title": "Reading and Writing 1",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5304?reportId=41"
+    ]
+   }
+  ],
+  "ESL 502": [
+   {
+    "course_id": 5309,
+    "title": "Listening and Speaking 1",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5309?reportId=41"
+    ]
+   }
+  ],
+  "ESL 505": [
+   {
+    "course_id": 5973,
+    "title": "English for Career and Technical Education",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5973?reportId=41"
+    ]
+   }
+  ],
+  "ESL 506": [
+   {
+    "course_id": 5875,
+    "title": "Introduction to Citizenship",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5875?reportId=41"
+    ]
+   }
+  ],
+  "ESL 511": [
+   {
+    "course_id": 5114,
+    "title": "Reading and Writing 2 ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5114?reportId=41"
+    ]
+   }
+  ],
+  "ESL 512": [
+   {
+    "course_id": 5112,
+    "title": "Listening and Speaking 2",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5112?reportId=41"
+    ]
+   }
+  ],
+  "ESL 516": [
+   {
+    "course_id": 5876,
+    "title": "Advanced Citizenship",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5876?reportId=41"
+    ]
+   }
+  ],
+  "ESL 521": [
+   {
+    "course_id": 5115,
+    "title": "Reading and Writing 3 ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5115?reportId=41"
+    ]
+   }
+  ],
+  "ESL 522": [
+   {
+    "course_id": 5113,
+    "title": "Listening and Speaking 3 ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5113?reportId=41"
+    ]
+   }
+  ],
+  "ESL 572": [
+   {
+    "course_id": 5960,
+    "title": "Introduction to Essay Writing",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5960?reportId=41"
+    ]
+   }
+  ],
+  "ESL 572L": [
+   {
+    "course_id": 5963,
+    "title": "ESL Skills Development Lab ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5963?reportId=41"
+    ]
+   }
+  ],
+  "ESL 573": [
+   {
+    "course_id": 5957,
+    "title": "Introduction to Academic Reading",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5957?reportId=41"
+    ]
+   }
+  ],
+  "ESL 574": [
+   {
+    "course_id": 5951,
+    "title": "Intermediate-High Listening and Speaking Skills",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5951?reportId=41"
+    ]
+   }
+  ],
+  "ESL 576": [
+   {
+    "course_id": 5952,
+    "title": "Grammar for Writers 1",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5952?reportId=41"
+    ]
+   }
+  ],
+  "ESL 577": [
+   {
+    "course_id": 5954,
+    "title": "English Pronunciation 3 ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5954?reportId=41"
+    ]
+   }
+  ],
+  "ESL 580": [
+   {
+    "course_id": 5936,
+    "title": "Academic Reading & Writing 1",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5936?reportId=41"
+    ]
+   }
+  ],
+  "ESL 580L": [
+   {
+    "course_id": 5966,
+    "title": "ESL Skills Development Lab",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5966?reportId=41"
+    ]
+   }
+  ],
+  "ESL 586": [
+   {
+    "course_id": 5967,
+    "title": "Editing and Grammar for Writers",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5967?reportId=41"
+    ]
+   }
+  ],
+  "ESL 590": [
+   {
+    "course_id": 5969,
+    "title": "Academic Reading and Writing 2",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5969?reportId=41"
+    ]
+   }
+  ],
+  "ESL 590L": [
+   {
+    "course_id": 5971,
+    "title": "ESL Skills Development Lab",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5971?reportId=41"
+    ]
+   }
+  ],
+  "ESL 596": [
+   {
+    "course_id": 5972,
+    "title": "Grammar for Writers 2",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5972?reportId=41"
+    ]
+   }
+  ],
+  "ETH 010": [
+   {
+    "course_id": 5023,
+    "title": "Introduction to Ethnic Studies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5023?reportId=41"
+    ]
+   }
+  ],
+  "ETH 011": [
+   {
+    "course_id": 4545,
+    "title": "Ethnic Images in Film ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4545?reportId=41"
+    ]
+   }
+  ],
+  "ETH 020": [
+   {
+    "course_id": 6165,
+    "title": "African American Culture",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6165?reportId=41"
+    ]
+   }
+  ],
+  "ETH 022": [
+   {
+    "course_id": 4664,
+    "title": "African American Music",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4664?reportId=41"
+    ]
+   }
+  ],
+  "ETH 025": [
+   {
+    "course_id": 4751,
+    "title": "The Afro-Latinx American Experience",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4751?reportId=41"
+    ]
+   }
+  ],
+  "ETH 029": [
+   {
+    "course_id": 4506,
+    "title": "Women of Color in the United States",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4506?reportId=41"
+    ]
+   }
+  ],
+  "ETH 030": [
+   {
+    "course_id": 5286,
+    "title": "Chicana/o Culture",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5286?reportId=41"
+    ]
+   }
+  ],
+  "ETH 035": [
+   {
+    "course_id": 4550,
+    "title": "Sociology of the Chicanx Experience",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4550?reportId=41"
+    ]
+   }
+  ],
+  "ETH 040": [
+   {
+    "course_id": 4546,
+    "title": "Vietnamese American Culture and Experience",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4546?reportId=41"
+    ]
+   }
+  ],
+  "ETH 042": [
+   {
+    "course_id": 4544,
+    "title": "Asian American Experience",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4544?reportId=41"
+    ]
+   }
+  ],
+  "ETH 050": [
+   {
+    "course_id": 4663,
+    "title": "California Native American Culture",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4663?reportId=41"
+    ]
+   }
+  ],
+  "ETH 056": [
+   {
+    "course_id": 4754,
+    "title": "Native Americans of North America",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4754?reportId=41"
+    ]
+   }
+  ],
+  "ETH 510": [
+   {
+    "course_id": 4528,
+    "title": "Bridge to Ethnic Studies  ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4528?reportId=41"
+    ]
+   }
+  ],
+  "FCS 019": [
+   {
+    "course_id": 3534,
+    "title": "Nutrition",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3534?reportId=41"
+    ]
+   }
+  ],
+  "FCS 050": [
+   {
+    "course_id": 5383,
+    "title": "Life Management",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5383?reportId=41"
+    ]
+   }
+  ],
+  "FCS 070": [
+   {
+    "course_id": 3885,
+    "title": "Child Development",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3885?reportId=41"
+    ]
+   }
+  ],
+  "FMT 105": [
+   {
+    "course_id": 5625,
+    "title": "Green Cleaning and Ergonomics",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5625?reportId=41"
+    ]
+   }
+  ],
+  "FMT 106": [
+   {
+    "course_id": 5626,
+    "title": "Workplace Safety and Infectious Disease Prevention",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5626?reportId=41"
+    ]
+   }
+  ],
+  "FMT 505": [
+   {
+    "course_id": 5631,
+    "title": "Green Cleaning and Ergonomics",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5631?reportId=41"
+    ]
+   }
+  ],
+  "FMT 506": [
+   {
+    "course_id": 5632,
+    "title": "Workplace Safety and Infectious Disease Prevention",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5632?reportId=41"
+    ]
+   }
+  ],
+  "GEOG 010": [
+   {
+    "course_id": 4306,
+    "title": "Introduction to Physical Geography",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4306?reportId=41"
+    ]
+   }
+  ],
+  "HED 010": [
+   {
+    "course_id": 4964,
+    "title": "Introduction to Public Health",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4964?reportId=41"
+    ]
+   }
+  ],
+  "HED 011": [
+   {
+    "course_id": 4547,
+    "title": "Dynamic Health Concepts",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4547?reportId=41"
+    ]
+   }
+  ],
+  "HIST 001": [
+   {
+    "course_id": 5740,
+    "title": "Survey of American History",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5740?reportId=41"
+    ]
+   }
+  ],
+  "HIST 003A": [
+   {
+    "course_id": 4640,
+    "title": "World History to 1500",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4640?reportId=41"
+    ]
+   }
+  ],
+  "HIST 003B": [
+   {
+    "course_id": 4654,
+    "title": "World History From 1500",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4654?reportId=41"
+    ]
+   }
+  ],
+  "HIST 010A": [
+   {
+    "course_id": 4927,
+    "title": "Development of Western Culture I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4927?reportId=41"
+    ]
+   }
+  ],
+  "HIST 010B": [
+   {
+    "course_id": 4928,
+    "title": "Development of Western Culture II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4928?reportId=41"
+    ]
+   }
+  ],
+  "HIST 014": [
+   {
+    "course_id": 5209,
+    "title": "Women in American History",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5209?reportId=41"
+    ]
+   }
+  ],
+  "HIST 021": [
+   {
+    "course_id": 5190,
+    "title": "African American History",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5190?reportId=41"
+    ]
+   }
+  ],
+  "HIST 022": [
+   {
+    "course_id": 5235,
+    "title": "Mexican-American History",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5235?reportId=41"
+    ]
+   }
+  ],
+  "HIST 023": [
+   {
+    "course_id": 5314,
+    "title": "Asian American History ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5314?reportId=41"
+    ]
+   }
+  ],
+  "HIST 035": [
+   {
+    "course_id": 3798,
+    "title": "California History",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3798?reportId=41"
+    ]
+   }
+  ],
+  "HIST 040": [
+   {
+    "course_id": 4926,
+    "title": "United States Military History",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4926?reportId=41"
+    ]
+   }
+  ],
+  "HIST 045": [
+   {
+    "course_id": 5210,
+    "title": "Modern America",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5210?reportId=41"
+    ]
+   }
+  ],
+  "HIST 047": [
+   {
+    "course_id": 4444,
+    "title": "History of Indigenous Peoples of North America",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4444?reportId=41"
+    ]
+   }
+  ],
+  "HIST C1001": [
+   {
+    "course_id": 5902,
+    "title": "United States History to 1877",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5902?reportId=41"
+    ]
+   }
+  ],
+  "HIST C1002": [
+   {
+    "course_id": 5901,
+    "title": "United States History since 1865",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5901?reportId=41"
+    ]
+   }
+  ],
+  "HUMNT 002": [
+   {
+    "course_id": 5860,
+    "title": "Introduction to World Literature",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5860?reportId=41"
+    ]
+   }
+  ],
+  "II 090": [
+   {
+    "course_id": 4956,
+    "title": "Tutor Training",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4956?reportId=41"
+    ]
+   }
+  ],
+  "II 210": [
+   {
+    "course_id": 4955,
+    "title": "Supervised Tutoring",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4955?reportId=41"
+    ]
+   }
+  ],
+  "JOURN 010": [
+   {
+    "course_id": 4401,
+    "title": "Media Technologies and Society in the Digital Age",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4401?reportId=41"
+    ]
+   }
+  ],
+  "KINS 008A": [
+   {
+    "course_id": 5582,
+    "title": "Pickleball Beginning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5582?reportId=41"
+    ]
+   }
+  ],
+  "KINS 008B": [
+   {
+    "course_id": 5583,
+    "title": "Pickleball Intermediate",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5583?reportId=41"
+    ]
+   }
+  ],
+  "KINS 008C": [
+   {
+    "course_id": 5584,
+    "title": "Pickleball Advanced",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5584?reportId=41"
+    ]
+   }
+  ],
+  "KINS 009A": [
+   {
+    "course_id": 5624,
+    "title": "Badminton, Beginning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5624?reportId=41"
+    ]
+   }
+  ],
+  "KINS 009B": [
+   {
+    "course_id": 5585,
+    "title": "Badminton Intermediate",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5585?reportId=41"
+    ]
+   }
+  ],
+  "KINS 009C": [
+   {
+    "course_id": 5586,
+    "title": "Badminton Advanced",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5586?reportId=41"
+    ]
+   }
+  ],
+  "KINS 009D": [
+   {
+    "course_id": 5587,
+    "title": "Badminton Tournament Play",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5587?reportId=41"
+    ]
+   }
+  ],
+  "KINS 012A": [
+   {
+    "course_id": 5588,
+    "title": "Beginning Basketball",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5588?reportId=41"
+    ]
+   }
+  ],
+  "KINS 012B": [
+   {
+    "course_id": 5589,
+    "title": "Intermediate Basketball",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5589?reportId=41"
+    ]
+   }
+  ],
+  "KINS 012C": [
+   {
+    "course_id": 5590,
+    "title": "Advanced Basketball",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5590?reportId=41"
+    ]
+   }
+  ],
+  "KINS 012D": [
+   {
+    "course_id": 5591,
+    "title": "Basketball Tournament Play",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5591?reportId=41"
+    ]
+   }
+  ],
+  "KINS 022": [
+   {
+    "course_id": 5592,
+    "title": "Ultimate Fitness",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5592?reportId=41"
+    ]
+   }
+  ],
+  "KINS 023": [
+   {
+    "course_id": 5593,
+    "title": "Cardio Kickboxing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5593?reportId=41"
+    ]
+   }
+  ],
+  "KINS 025": [
+   {
+    "course_id": 4667,
+    "title": "First Aid, CPR & AED",
+    "proposal_type": "SLO Only Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4667?reportId=41"
+    ]
+   }
+  ],
+  "KINS 033": [
+   {
+    "course_id": 6027,
+    "title": "Introduction to Kinesiology and Physical Education",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6027?reportId=41"
+    ]
+   }
+  ],
+  "KINS 034": [
+   {
+    "course_id": 4128,
+    "title": "Fit Camp",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4128?reportId=41"
+    ]
+   }
+  ],
+  "KINS 037": [
+   {
+    "course_id": 5608,
+    "title": "Beginning Futsal ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5608?reportId=41"
+    ]
+   }
+  ],
+  "KINS 037B": [
+   {
+    "course_id": 4410,
+    "title": "Intermediate, Futsal",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4410?reportId=41"
+    ]
+   }
+  ],
+  "KINS 037C": [
+   {
+    "course_id": 4430,
+    "title": "Advanced Futsal ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4430?reportId=41"
+    ]
+   }
+  ],
+  "KINS 038A": [
+   {
+    "course_id": 5606,
+    "title": "Soccer, Beginning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5606?reportId=41"
+    ]
+   }
+  ],
+  "KINS 038B": [
+   {
+    "course_id": 5607,
+    "title": "Soccer, Intermediate ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5607?reportId=41"
+    ]
+   }
+  ],
+  "KINS 038C": [
+   {
+    "course_id": 4411,
+    "title": "Soccer, Advanced",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4411?reportId=41"
+    ]
+   }
+  ],
+  "KINS 039A": [
+   {
+    "course_id": 5627,
+    "title": "Hatha Yoga",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5627?reportId=41"
+    ]
+   }
+  ],
+  "KINS 039B": [
+   {
+    "course_id": 3166,
+    "title": "Hatha Yoga Intermediate",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3166?reportId=41"
+    ]
+   }
+  ],
+  "KINS 039C": [
+   {
+    "course_id": 5610,
+    "title": "Mindfulness Fitness",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5610?reportId=41"
+    ]
+   }
+  ],
+  "KINS 043": [
+   {
+    "course_id": 4434,
+    "title": "Pilates Mat Workout",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4434?reportId=41"
+    ]
+   }
+  ],
+  "KINS 047A": [
+   {
+    "course_id": 5611,
+    "title": "Tennis, Beginning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5611?reportId=41"
+    ]
+   }
+  ],
+  "KINS 047B": [
+   {
+    "course_id": 5612,
+    "title": "Tennis, Intermediate",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5612?reportId=41"
+    ]
+   }
+  ],
+  "KINS 047C": [
+   {
+    "course_id": 5613,
+    "title": "Tennis, Advanced",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5613?reportId=41"
+    ]
+   }
+  ],
+  "KINS 051A": [
+   {
+    "course_id": 5615,
+    "title": "Table Tennis Beginning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5615?reportId=41"
+    ]
+   }
+  ],
+  "KINS 051B": [
+   {
+    "course_id": 5616,
+    "title": "Table Tennis Intermediate",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5616?reportId=41"
+    ]
+   }
+  ],
+  "KINS 051C": [
+   {
+    "course_id": 5617,
+    "title": "Table Tennis Advanced",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5617?reportId=41"
+    ]
+   }
+  ],
+  "KINS 052A": [
+   {
+    "course_id": 5618,
+    "title": "Beginning Volleyball",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5618?reportId=41"
+    ]
+   }
+  ],
+  "KINS 052B": [
+   {
+    "course_id": 5619,
+    "title": "Intermediate Volleyball",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5619?reportId=41"
+    ]
+   }
+  ],
+  "KINS 052C": [
+   {
+    "course_id": 5637,
+    "title": "Advanced Volleyball",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5637?reportId=41"
+    ]
+   }
+  ],
+  "KINS 052D": [
+   {
+    "course_id": 5620,
+    "title": "Volleyball Tournament Play",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5620?reportId=41"
+    ]
+   }
+  ],
+  "KINS 053A": [
+   {
+    "course_id": 5603,
+    "title": "Walk/Jog Beginning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5603?reportId=41"
+    ]
+   }
+  ],
+  "KINS 053B": [
+   {
+    "course_id": 5604,
+    "title": "Jogging for Fitness",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5604?reportId=41"
+    ]
+   }
+  ],
+  "KINS 053C": [
+   {
+    "course_id": 5605,
+    "title": "Jogging for Fitness Intermediate",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5605?reportId=41"
+    ]
+   }
+  ],
+  "KINS 054": [
+   {
+    "course_id": 5602,
+    "title": "Indoor Cycling",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5602?reportId=41"
+    ]
+   }
+  ],
+  "KINS 055": [
+   {
+    "course_id": 5601,
+    "title": "Aerobics with Music",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5601?reportId=41"
+    ]
+   }
+  ],
+  "KINS 056A": [
+   {
+    "course_id": 5600,
+    "title": "Weight Training Beginning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5600?reportId=41"
+    ]
+   }
+  ],
+  "KINS 056B": [
+   {
+    "course_id": 5599,
+    "title": "Weight Training Intermediate",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5599?reportId=41"
+    ]
+   }
+  ],
+  "KINS 056C": [
+   {
+    "course_id": 5598,
+    "title": "Weight Training Advanced",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5598?reportId=41"
+    ]
+   }
+  ],
+  "KINS 070A": [
+   {
+    "course_id": 5596,
+    "title": "Fitness Walking for Beginners",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5596?reportId=41"
+    ]
+   }
+  ],
+  "KINS 500": [
+   {
+    "course_id": 5595,
+    "title": "EVC Wellness Fitness Center",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5595?reportId=41"
+    ]
+   }
+  ],
+  "LA 010": [
+   {
+    "course_id": 5748,
+    "title": "Introduction to Law, Legal Research, the Constitution, and Ethics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5748?reportId=41"
+    ]
+   }
+  ],
+  "LA 014": [
+   {
+    "course_id": 5749,
+    "title": "Civil Litigation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5749?reportId=41"
+    ]
+   }
+  ],
+  "LA 016": [
+   {
+    "course_id": 5753,
+    "title": "California Courts and Litigation Practice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5753?reportId=41"
+    ]
+   }
+  ],
+  "LA 033": [
+   {
+    "course_id": 5754,
+    "title": "Tort and Personal Injury Law",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5754?reportId=41"
+    ]
+   }
+  ],
+  "LA 034": [
+   {
+    "course_id": 5758,
+    "title": "Wills, Trusts, and Estate Planning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5758?reportId=41"
+    ]
+   }
+  ],
+  "LA 036": [
+   {
+    "course_id": 5759,
+    "title": "Real Estate and Property Law",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5759?reportId=41"
+    ]
+   }
+  ],
+  "LA 038": [
+   {
+    "course_id": 5760,
+    "title": "Family Law",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5760?reportId=41"
+    ]
+   }
+  ],
+  "LA 040": [
+   {
+    "course_id": 5761,
+    "title": "Criminal Law",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5761?reportId=41"
+    ]
+   }
+  ],
+  "LA 044": [
+   {
+    "course_id": 5768,
+    "title": "Intellectual Property Law",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5768?reportId=41"
+    ]
+   }
+  ],
+  "LA 046": [
+   {
+    "course_id": 5769,
+    "title": "Immigration Law",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5769?reportId=41"
+    ]
+   }
+  ],
+  "LA 050": [
+   {
+    "course_id": 5770,
+    "title": "Constitutional Law",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5770?reportId=41"
+    ]
+   }
+  ],
+  "LA 071": [
+   {
+    "course_id": 5771,
+    "title": "Legal Research",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5771?reportId=41"
+    ]
+   }
+  ],
+  "LA 072": [
+   {
+    "course_id": 5772,
+    "title": "Advanced Legal Analysis & Writing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5772?reportId=41"
+    ]
+   }
+  ],
+  "LIB 015": [
+   {
+    "course_id": 5877,
+    "title": "Electronic Research and the Internet",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5877?reportId=41"
+    ]
+   }
+  ],
+  "LIB 020": [
+   {
+    "course_id": 6198,
+    "title": "Critical Thinking Through Academic Writing and Research",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6198?reportId=41"
+    ]
+   }
+  ],
+  "MATH 020": [
+   {
+    "course_id": 5718,
+    "title": "College Algebra ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5718?reportId=41"
+    ]
+   }
+  ],
+  "MATH 021": [
+   {
+    "course_id": 6243,
+    "title": "Precalculus Algebra",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6243?reportId=41"
+    ]
+   }
+  ],
+  "MATH 021L": [
+   {
+    "course_id": 6002,
+    "title": "Precalculus Support",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6002?reportId=41"
+    ]
+   }
+  ],
+  "MATH 022": [
+   {
+    "course_id": 5994,
+    "title": "Trigonometry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5994?reportId=41"
+    ]
+   }
+  ],
+  "MATH 025": [
+   {
+    "course_id": 6265,
+    "title": "Precalculus Algebra and Trigonometry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6265?reportId=41"
+    ]
+   }
+  ],
+  "MATH 061": [
+   {
+    "course_id": 5996,
+    "title": "Finite Mathematics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5996?reportId=41"
+    ]
+   }
+  ],
+  "MATH 062": [
+   {
+    "course_id": 5525,
+    "title": "Calculus for Business and Social Science",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5525?reportId=41"
+    ]
+   }
+  ],
+  "MATH 066": [
+   {
+    "course_id": 4402,
+    "title": "Calculus I Late Transcendentals for STEM",
+    "proposal_type": "SLO Only Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4402?reportId=41"
+    ]
+   }
+  ],
+  "MATH 066L": [
+   {
+    "course_id": 5647,
+    "title": "Support for Calculus I Late Transcendentals for STEM",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5647?reportId=41"
+    ]
+   }
+  ],
+  "MATH 067": [
+   {
+    "course_id": 4197,
+    "title": "Calculus II Late Transcendentals for STEM",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4197?reportId=41"
+    ]
+   }
+  ],
+  "MATH 067L": [
+   {
+    "course_id": 5817,
+    "title": "Support for Calculus II Late Transcendentals for STEM",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5817?reportId=41"
+    ]
+   }
+  ],
+  "MATH 070": [
+   {
+    "course_id": 3514,
+    "title": "Discrete Mathematics",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3514?reportId=41"
+    ]
+   }
+  ],
+  "MATH 071": [
+   {
+    "course_id": 4871,
+    "title": "Calculus I with Analytic Geometry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4871?reportId=41"
+    ]
+   }
+  ],
+  "MATH 071L": [
+   {
+    "course_id": 5646,
+    "title": "Support for Calculus I with Analytic Geometry",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5646?reportId=41"
+    ]
+   }
+  ],
+  "MATH 072": [
+   {
+    "course_id": 3870,
+    "title": "Calculus II with Analytic Geometry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3870?reportId=41"
+    ]
+   }
+  ],
+  "MATH 072L": [
+   {
+    "course_id": 5805,
+    "title": "Support for Calculus II with Analytic Geometry",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5805?reportId=41"
+    ]
+   }
+  ],
+  "MATH 073": [
+   {
+    "course_id": 4044,
+    "title": "Multivariable Calculus",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4044?reportId=41"
+    ]
+   }
+  ],
+  "MATH 078": [
+   {
+    "course_id": 4443,
+    "title": "Differential Equations",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4443?reportId=41"
+    ]
+   }
+  ],
+  "MATH 079": [
+   {
+    "course_id": 5460,
+    "title": "Linear Algebra",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5460?reportId=41"
+    ]
+   }
+  ],
+  "MFGT 101": [
+   {
+    "course_id": 5296,
+    "title": "Introduction to Advanced Manufacturing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5296?reportId=41"
+    ]
+   }
+  ],
+  "MFGT 102": [
+   {
+    "course_id": 4447,
+    "title": "Math for Manufacturing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4447?reportId=41"
+    ]
+   }
+  ],
+  "MFGT 103": [
+   {
+    "course_id": 4452,
+    "title": "Introduction to Assembly",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4452?reportId=41"
+    ]
+   }
+  ],
+  "MFGT 201": [
+   {
+    "course_id": 4448,
+    "title": "Fundamentals of Electronics for Manufacturing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4448?reportId=41"
+    ]
+   }
+  ],
+  "MFGT 202": [
+   {
+    "course_id": 4449,
+    "title": "Properties of Materials for Manufacturing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4449?reportId=41"
+    ]
+   }
+  ],
+  "MFGT 203": [
+   {
+    "course_id": 5295,
+    "title": "Data Analytics for Manufacturing and Quality Control",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5295?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 010A": [
+   {
+    "course_id": 3877,
+    "title": "Music Theory I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3877?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 010B": [
+   {
+    "course_id": 5499,
+    "title": "Music Theory II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5499?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 010C": [
+   {
+    "course_id": 4045,
+    "title": "Music Theory III",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4045?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 010D": [
+   {
+    "course_id": 4046,
+    "title": "Music Theory IV",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4046?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 011A": [
+   {
+    "course_id": 4982,
+    "title": "Musicianship I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4982?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 011B": [
+   {
+    "course_id": 5579,
+    "title": "Musicianship II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5579?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 011C": [
+   {
+    "course_id": 5577,
+    "title": "Musicianship III",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5577?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 011D": [
+   {
+    "course_id": 5578,
+    "title": "Musicianship IV",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5578?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 020": [
+   {
+    "course_id": 5496,
+    "title": "Class Piano",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5496?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 020B": [
+   {
+    "course_id": 5497,
+    "title": "Class Piano B",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5497?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 023": [
+   {
+    "course_id": 5498,
+    "title": "Class Voice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5498?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 050A": [
+   {
+    "course_id": 3680,
+    "title": "Beginning Piano I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3680?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 050B": [
+   {
+    "course_id": 3681,
+    "title": "Beginning Piano II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3681?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 052A": [
+   {
+    "course_id": 3443,
+    "title": "Beginning Guitar I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3443?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 052B": [
+   {
+    "course_id": 3992,
+    "title": "Beginning Guitar II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3992?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 052C": [
+   {
+    "course_id": 3993,
+    "title": "Beginning Guitar III",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3993?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 052D": [
+   {
+    "course_id": 3994,
+    "title": "Beginning Guitar IV",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3994?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 053A": [
+   {
+    "course_id": 3690,
+    "title": "Beginning Voice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3690?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 053B": [
+   {
+    "course_id": 3691,
+    "title": "Beginning Voice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3691?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 083": [
+   {
+    "course_id": 6104,
+    "title": "Exploring the World of Music",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6104?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 091": [
+   {
+    "course_id": 6105,
+    "title": "Music Appreciation: Western Civilization",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6105?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 093": [
+   {
+    "course_id": 5492,
+    "title": "Introduction to Film Music",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5492?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 180": [
+   {
+    "course_id": 4980,
+    "title": "Ensemble ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4980?reportId=41"
+    ]
+   }
+  ],
+  "MUSIC 190": [
+   {
+    "course_id": 4981,
+    "title": "Applied Music: Strings, Winds, Brass, Percussion, Piano, Voice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4981?reportId=41"
+    ]
+   }
+  ],
+  "NURS 011B": [
+   {
+    "course_id": 4138,
+    "title": "Nursing of the Pediatric Family Unit",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4138?reportId=41"
+    ]
+   }
+  ],
+  "NURS 013": [
+   {
+    "course_id": 4139,
+    "title": "Nursing Care of Adults I",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4139?reportId=41"
+    ]
+   }
+  ],
+  "NURS 014A": [
+   {
+    "course_id": 4151,
+    "title": "Mental Health Nursing",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4151?reportId=41"
+    ]
+   }
+  ],
+  "NURS 014B": [
+   {
+    "course_id": 5896,
+    "title": "Nursing Care of Adults II with Transition to Practice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5896?reportId=41"
+    ]
+   }
+  ],
+  "NURS 109": [
+   {
+    "course_id": 5653,
+    "title": "Nurse Assistant Training/Home Health Aide Training",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5653?reportId=41"
+    ]
+   }
+  ],
+  "NURS 119": [
+   {
+    "course_id": 5894,
+    "title": "Pathophysiology for Allied Health",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5894?reportId=41"
+    ]
+   }
+  ],
+  "NURS 120": [
+   {
+    "course_id": 3792,
+    "title": "Pharmacology in Nursing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3792?reportId=41"
+    ]
+   }
+  ],
+  "OCEAN 010": [
+   {
+    "course_id": 5644,
+    "title": "Descriptive Oceanography",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5644?reportId=41"
+    ]
+   }
+  ],
+  "PED 022A": [
+   {
+    "course_id": 5330,
+    "title": "Adapted Cross Training",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5330?reportId=41"
+    ]
+   }
+  ],
+  "PED 056A": [
+   {
+    "course_id": 5331,
+    "title": "Adapted Strength Conditioning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5331?reportId=41"
+    ]
+   }
+  ],
+  "PHIL 010": [
+   {
+    "course_id": 5130,
+    "title": "Introduction to Philosophy",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5130?reportId=41"
+    ]
+   }
+  ],
+  "PHIL 030": [
+   {
+    "course_id": 4502,
+    "title": "History of Ancient and Medieval Philosophy",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4502?reportId=41"
+    ]
+   }
+  ],
+  "PHIL 040": [
+   {
+    "course_id": 4294,
+    "title": "History of Modern Philosophy",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4294?reportId=41"
+    ]
+   }
+  ],
+  "PHIL 055": [
+   {
+    "course_id": 5815,
+    "title": "Critical Thinking and Writing",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5815?reportId=41"
+    ]
+   }
+  ],
+  "PHIL 060": [
+   {
+    "course_id": 5931,
+    "title": "The Art of Reasoning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5931?reportId=41"
+    ]
+   }
+  ],
+  "PHIL 065": [
+   {
+    "course_id": 5131,
+    "title": "Introduction to Ethics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5131?reportId=41"
+    ]
+   }
+  ],
+  "PHIL 070": [
+   {
+    "course_id": 5132,
+    "title": "Comparative Religions",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5132?reportId=41"
+    ]
+   }
+  ],
+  "PHIL 090": [
+   {
+    "course_id": 5134,
+    "title": "Introduction to Logic",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5134?reportId=41"
+    ]
+   }
+  ],
+  "PHOTO 022": [
+   {
+    "course_id": 4892,
+    "title": "Beginning Photography",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4892?reportId=41"
+    ]
+   }
+  ],
+  "PHOTO 062": [
+   {
+    "course_id": 1849,
+    "title": "Intermediate Photography",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/1849?reportId=41"
+    ]
+   }
+  ],
+  "PHYS 001": [
+   {
+    "course_id": 6011,
+    "title": "Introductory Physics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6011?reportId=41"
+    ]
+   }
+  ],
+  "PHYS 002A": [
+   {
+    "course_id": 3784,
+    "title": "Algebra/Trigonometry-Based Physics I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3784?reportId=41"
+    ]
+   }
+  ],
+  "PHYS 002B": [
+   {
+    "course_id": 3785,
+    "title": "Algebra/Trigonometry-Based Physics II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3785?reportId=41"
+    ]
+   }
+  ],
+  "PHYS 007A": [
+   {
+    "course_id": 5639,
+    "title": "Calculus - Based General Physics for Scientists and Engineers - I ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5639?reportId=41"
+    ]
+   }
+  ],
+  "PHYS 007B": [
+   {
+    "course_id": 5766,
+    "title": "Calculus-Based General Physics for Scientists and Engineers - II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5766?reportId=41"
+    ]
+   }
+  ],
+  "PHYS 007C": [
+   {
+    "course_id": 5767,
+    "title": "Calculus-Based General Physics for Scientists and Engineers - III",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5767?reportId=41"
+    ]
+   }
+  ],
+  "PHYSC 012": [
+   {
+    "course_id": 3132,
+    "title": "Earth Science",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3132?reportId=41"
+    ]
+   }
+  ],
+  "POLS C1000": [
+   {
+    "course_id": 5736,
+    "title": "American Government and Politics",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5736?reportId=41"
+    ]
+   }
+  ],
+  "POLSC 002": [
+   {
+    "course_id": 3337,
+    "title": "Introduction to Comparative Government and Politics",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3337?reportId=41"
+    ]
+   }
+  ],
+  "POLSC 003": [
+   {
+    "course_id": 3342,
+    "title": "Introduction to Political Thought and Theory",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3342?reportId=41"
+    ]
+   }
+  ],
+  "POLSC 004": [
+   {
+    "course_id": 3291,
+    "title": "Introduction to International Relations",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3291?reportId=41"
+    ]
+   }
+  ],
+  "PSYC C1000": [
+   {
+    "course_id": 5734,
+    "title": "Introduction to Psychology",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5734?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 012": [
+   {
+    "course_id": 5423,
+    "title": "Introduction to Social Psychology",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5423?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 018": [
+   {
+    "course_id": 5836,
+    "title": "Introduction to Research Methods",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5836?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 020": [
+   {
+    "course_id": 4995,
+    "title": "Psychology of Stress Reduction",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4995?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 025": [
+   {
+    "course_id": 4996,
+    "title": "Psychology of Women: Global Perspective",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4996?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 026": [
+   {
+    "course_id": 3627,
+    "title": "Violence Against Women: Cross-Cultural Perspective",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3627?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 027": [
+   {
+    "course_id": 4997,
+    "title": "Introduction to LGBTQ Studies",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4997?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 028": [
+   {
+    "course_id": 5833,
+    "title": "LGBTQ+ Psychology",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5833?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 030": [
+   {
+    "course_id": 5837,
+    "title": "Introduction to Biological Psychology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5837?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 052": [
+   {
+    "course_id": 5762,
+    "title": "Drug Intake and Assessment Screening ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5762?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 053": [
+   {
+    "course_id": 5763,
+    "title": "Foundation of Mental and Behavioral Health Services",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5763?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 054": [
+   {
+    "course_id": 5764,
+    "title": "Introduction to Drug Use and Recovery ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5764?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 055": [
+   {
+    "course_id": 5765,
+    "title": "Best Practices: At-Risk Population",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5765?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 060": [
+   {
+    "course_id": 5566,
+    "title": "Personal Growth and Adjustment",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5566?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 092": [
+   {
+    "course_id": 5001,
+    "title": "Developmental Psychology",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5001?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 096": [
+   {
+    "course_id": 5002,
+    "title": "Marriage, Family, and Intimate Relationships",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5002?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 099": [
+   {
+    "course_id": 5003,
+    "title": "Abnormal Psychology",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5003?reportId=41"
+    ]
+   }
+  ],
+  "PSYCH 100": [
+   {
+    "course_id": 5004,
+    "title": "Human Sexuality",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5004?reportId=41"
+    ]
+   }
+  ],
+  "SL 001A": [
+   {
+    "course_id": 5388,
+    "title": "Introduction to American Sign Language",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5388?reportId=41"
+    ]
+   }
+  ],
+  "SL 001B": [
+   {
+    "course_id": 5458,
+    "title": "Intermediate American Sign Language",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5458?reportId=41"
+    ]
+   }
+  ],
+  "SL 010A": [
+   {
+    "course_id": 5334,
+    "title": "American Sign Language (ASL) 1",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5334?reportId=41"
+    ]
+   }
+  ],
+  "SL 010B": [
+   {
+    "course_id": 5338,
+    "title": "American Sign Language (ASL) 2",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5338?reportId=41"
+    ]
+   }
+  ],
+  "SOC 010": [
+   {
+    "course_id": 4822,
+    "title": "Introduction to Sociology",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4822?reportId=41"
+    ]
+   }
+  ],
+  "SOC 011": [
+   {
+    "course_id": 4379,
+    "title": "Social Problems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4379?reportId=41"
+    ]
+   }
+  ],
+  "SOC 018": [
+   {
+    "course_id": 4870,
+    "title": "Sociology of Race & Ethnicity",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4870?reportId=41"
+    ]
+   }
+  ],
+  "SOC 019": [
+   {
+    "course_id": 4869,
+    "title": "Sociology of Sex and Gender",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4869?reportId=41"
+    ]
+   }
+  ],
+  "SOC 088": [
+   {
+    "course_id": 5294,
+    "title": "Sociology Work Experience",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5294?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 001A": [
+   {
+    "course_id": 5043,
+    "title": "Elementary Spanish 1",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5043?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 001B": [
+   {
+    "course_id": 5451,
+    "title": "Elementary Spanish 2",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5451?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 020A": [
+   {
+    "course_id": 6141,
+    "title": "Spanish for Heritage Speakers I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6141?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 020B": [
+   {
+    "course_id": 5046,
+    "title": "Spanish for Heritage Speakers II",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5046?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 031": [
+   {
+    "course_id": 5384,
+    "title": "Introduction to Translation and Interpreting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5384?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 032": [
+   {
+    "course_id": 5395,
+    "title": "Spanish Grammar and Composition",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5395?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 033": [
+   {
+    "course_id": 5396,
+    "title": "Spanish/English Linguistics Analysis",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5396?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 035": [
+   {
+    "course_id": 5397,
+    "title": "Sight Translation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5397?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 036A": [
+   {
+    "course_id": 5398,
+    "title": "Consecutive Interpretation I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5398?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 036B": [
+   {
+    "course_id": 5399,
+    "title": "Consecutive Interpretation II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5399?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 037A": [
+   {
+    "course_id": 5400,
+    "title": "Simultaneous Interpretation I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5400?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 037B": [
+   {
+    "course_id": 5401,
+    "title": "Simultaneous Interpretation II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5401?reportId=41"
+    ]
+   }
+  ],
+  "STAT 1000": [
+   {
+    "course_id": 5776,
+    "title": "Statistics Support",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5776?reportId=41"
+    ]
+   }
+  ],
+  "STAT C1000": [
+   {
+    "course_id": 5732,
+    "title": "Introduction to Statistics",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5732?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 002": [
+   {
+    "course_id": 3450,
+    "title": "Beginning Acting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3450?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 003": [
+   {
+    "course_id": 3594,
+    "title": "Intermediate Acting",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3594?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 020": [
+   {
+    "course_id": 3893,
+    "title": "Introduction to Theatre Arts",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3893?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 025A": [
+   {
+    "course_id": 4358,
+    "title": "Theatres of Diversity: Chicanx/Latinx Theatre",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4358?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 033A": [
+   {
+    "course_id": 3597,
+    "title": "Technical Theatre in Production A",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3597?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 033B": [
+   {
+    "course_id": 3723,
+    "title": "Technical Theatre in Production B",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3723?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 033C": [
+   {
+    "course_id": 3724,
+    "title": "Technical Theatre in Production C",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3724?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 033D": [
+   {
+    "course_id": 3725,
+    "title": "Technical Theatre in Production D",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3725?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 035A": [
+   {
+    "course_id": 3559,
+    "title": "Rehearsal and Performance in Production A",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3559?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 035B": [
+   {
+    "course_id": 3590,
+    "title": "Rehearsal and Performance in Production B",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3590?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 035C": [
+   {
+    "course_id": 3591,
+    "title": "Rehearsal and Performance in Production C",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3591?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 035D": [
+   {
+    "course_id": 3722,
+    "title": "Rehearsal and Performance in Production D",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3722?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 040": [
+   {
+    "course_id": 3895,
+    "title": "Introduction to Film",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/3895?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 050": [
+   {
+    "course_id": 5824,
+    "title": "Introduction to Theatre Design",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5824?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 051": [
+   {
+    "course_id": 5825,
+    "title": "Costume Design",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5825?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 052": [
+   {
+    "course_id": 5826,
+    "title": "Stage Makeup",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5826?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 053": [
+   {
+    "course_id": 5827,
+    "title": "Introduction to Stage Lighting",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5827?reportId=41"
+    ]
+   }
+  ],
+  "THEAT 060": [
+   {
+    "course_id": 5774,
+    "title": "Script Analysis",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5774?reportId=41"
+    ]
+   }
+  ],
+  "TI 041": [
+   {
+    "course_id": 5914,
+    "title": "Vietnamese Grammar for Translation & Interpreting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5914?reportId=41"
+    ]
+   }
+  ],
+  "TI 042": [
+   {
+    "course_id": 5907,
+    "title": "Fundamentals for Vietnamese Translation & Interpreting ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5907?reportId=41"
+    ]
+   }
+  ],
+  "TI 043": [
+   {
+    "course_id": 5915,
+    "title": "Vietnamese/English Linguistic Analysis for Translation & Interpreting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5915?reportId=41"
+    ]
+   }
+  ],
+  "TI 044": [
+   {
+    "course_id": 5913,
+    "title": "Vietnamese Sight Translation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5913?reportId=41"
+    ]
+   }
+  ],
+  "TI 045A": [
+   {
+    "course_id": 5916,
+    "title": "Vietnamese Consecutive Interpreting 1",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5916?reportId=41"
+    ]
+   }
+  ],
+  "TI 045B": [
+   {
+    "course_id": 5917,
+    "title": "Vietnamese Consecutive Interpreting 2",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5917?reportId=41"
+    ]
+   }
+  ],
+  "TI 046A": [
+   {
+    "course_id": 5918,
+    "title": "Vietnamese Simultaneous Interpreting 1",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5918?reportId=41"
+    ]
+   }
+  ],
+  "TI 046B": [
+   {
+    "course_id": 5919,
+    "title": "Vietnamese Simultaneous Interpreting 2",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5919?reportId=41"
+    ]
+   }
+  ],
+  "TI 051": [
+   {
+    "course_id": 5522,
+    "title": "Fundamentals of Spanish Translation and Interpreting",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5522?reportId=41"
+    ]
+   }
+  ],
+  "TI 052": [
+   {
+    "course_id": 5362,
+    "title": "Spanish Grammar for Translation and Interpreting",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5362?reportId=41"
+    ]
+   }
+  ],
+  "TI 053": [
+   {
+    "course_id": 5500,
+    "title": "Spanish/English Linguistic Analysis for Translation and Interpreting",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5500?reportId=41"
+    ]
+   }
+  ],
+  "TI 055": [
+   {
+    "course_id": 5510,
+    "title": "Sight Translation",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5510?reportId=41"
+    ]
+   }
+  ],
+  "TI 056A": [
+   {
+    "course_id": 5541,
+    "title": "Consecutive Interpreting I",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5541?reportId=41"
+    ]
+   }
+  ],
+  "TI 056B": [
+   {
+    "course_id": 5545,
+    "title": "Consecutive Interpreting II",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5545?reportId=41"
+    ]
+   }
+  ],
+  "TI 057A": [
+   {
+    "course_id": 5517,
+    "title": "Simultaneous Interpreting I",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5517?reportId=41"
+    ]
+   }
+  ],
+  "TI 057B": [
+   {
+    "course_id": 5520,
+    "title": "Simultaneous Interpreting II",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5520?reportId=41"
+    ]
+   }
+  ],
+  "VIET 001A": [
+   {
+    "course_id": 5049,
+    "title": "Elementary Vietnamese",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5049?reportId=41"
+    ]
+   }
+  ],
+  "VIET 001B": [
+   {
+    "course_id": 5050,
+    "title": "Elementary Vietnamese",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5050?reportId=41"
+    ]
+   }
+  ],
+  "VIET 091A": [
+   {
+    "course_id": 5051,
+    "title": "Conversational Vietnamese and Culture",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5051?reportId=41"
+    ]
+   }
+  ],
+  "WE 088": [
+   {
+    "course_id": 5569,
+    "title": "Work Experience",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5569?reportId=41"
+    ]
+   }
+  ],
+  "WOMS 010": [
+   {
+    "course_id": 5694,
+    "title": "Introduction to Women's and Gender Studies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5694?reportId=41"
+    ]
+   }
+  ],
+  "WOMS 027": [
+   {
+    "course_id": 5801,
+    "title": "Introduction to LGBTQ Studies",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5801?reportId=41"
+    ]
+   }
+  ],
+  "WWT 100": [
+   {
+    "course_id": 4308,
+    "title": "Calculations in Water/Wastewater Technology",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4308?reportId=41"
+    ]
+   }
+  ],
+  "WWT 101": [
+   {
+    "course_id": 1457,
+    "title": "Fundamentals of Water Quality and Wastewater Technology",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/1457?reportId=41"
+    ]
+   }
+  ],
+  "WWT 102": [
+   {
+    "course_id": 2825,
+    "title": "Introduction to Electrical and Instrumentation Processes",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/2825?reportId=41"
+    ]
+   }
+  ],
+  "WWT 103": [
+   {
+    "course_id": 2826,
+    "title": "Basic Plant Operations: Water Treatment",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/2826?reportId=41"
+    ]
+   }
+  ],
+  "WWT 104": [
+   {
+    "course_id": 4238,
+    "title": "Basic Plant Operations: Wastewater Treatment",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/4238?reportId=41"
+    ]
+   }
+  ],
+  "WWT 105": [
+   {
+    "course_id": 2828,
+    "title": "Water Distribution Systems",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/2828?reportId=41"
+    ]
+   }
+  ],
+  "WWT 106": [
+   {
+    "course_id": 2829,
+    "title": "Wastewater Collection Systems",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/2829?reportId=41"
+    ]
+   }
+  ]
+ }
+}
