@@ -1,0 +1,7 @@
+{"schema":1,"college":"Foothill College","slug":"foothill","basis":"live","census_at":"2026-12-31 04:32Z","correction_rules":false,"programs":[
+{"cn":"34003","title":"Dental Hygiene","award":"Baccalaureate of Science (B.S.) Degree.","cause":"not_loaded","lever":"load","url":"https://catalog.foothill.edu/degrees-certificates/dental-hygiene/"},
+{"cn":"11042","title":"Diagnostic Medical Sonography","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"not_loaded","lever":"reconcile_then_load","url":"https://catalog.foothill.edu/degrees-certificates/diagnostic-medical-sonography/"},
+{"cn":"06104","title":"General Studies: Humanities","award":"A.A. Degree","cause":"not_loaded","lever":"load","url":"https://catalog.foothill.edu/degrees-certificates/humanities/","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
+{"cn":"31970","title":"Sheet Metal Building Trades","award":"A.S. Degree","cause":"not_loaded","lever":"load","url":"https://catalog.foothill.edu/degrees-certificates/apprenticeship-sheet-metal/"},
+{"cn":"45361","title":"Transfer Studies: Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"not_loaded","lever":"reconcile_then_load","url":"https://catalog.foothill.edu/degrees-certificates/transfer-studies-cal-getc/"}
+]}
