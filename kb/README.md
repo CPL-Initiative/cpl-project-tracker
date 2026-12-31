@@ -222,6 +222,28 @@ cited the wrong page, and keeps the old file's hash for the undo
 scores each row of the evidence a credit request carries, on GitHub's runner, and
 stops at $3.50 over all its runs.
 
+`kb/_build_state_list_programs.py`
+([#5937](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5937))
+writes `kb/status/state_list_programs/`: every active program with no catalog
+record of its own, from the state's course file, with each course's credit. It
+runs in the nightly build (`scripts/daily_build.sh`). CPL Pathways reads the
+files, marks each card as not matched with the catalog yet, and skips a program
+whose record was filed since, so a pull request that files records does not
+rebuild them.
+
+`kb/_statewide_objectives.py`
+([#5941](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5941))
+writes the migration of `add_statewide_objectives()`, which gives a common course
+with no objectives on file the words of the statewide course outline
+(`source_system = 'ccn_template'`, flag `statewide_template`). It adds rows only,
+so a college's own objectives always win.
+
+`kb/_sister_outcomes.py --live` rebuilds `kb/sister_outcomes.json` each night in
+`cer-procedures.yml`
+([#5939](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5939)): for a
+course with no outcomes on file, the college of the same district whose outcomes
+the page may show, labeled as that college's.
+
 ## Governance register (added Session 120, 2026-08-05)
 
 `kb/governance_register.json` backs the team-gated **⚖️ Governance** tab

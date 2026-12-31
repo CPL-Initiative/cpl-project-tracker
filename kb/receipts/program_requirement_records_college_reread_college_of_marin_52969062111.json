@@ -1,0 +1,1636 @@
+{
+ "college": "College of Marin",
+ "reread_run": "52969062111",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52914381649",
+ "at": "2026-12-31T13:01:00Z",
+ "posted": 7,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 7,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "03375",
+  "12469",
+  "12470",
+  "21935",
+  "21947",
+  "21948",
+  "21961"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 0,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'College of Marin' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52914381649;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.S. Degree",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "item1_candidate_uncertain",
+      "words": "Uncertain candidate page: a title-and-award search of the college's catalog found this page with a confidence under 85, so it may be a neighboring program's page."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "unequal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 60
+    },
+    "confidence_bar": {
+     "value": 20,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "item1_candidate": 68,
+      "unit_arithmetic": 20
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "1. Required Core",
+      "rule": "all",
+      "stated": {
+       "max": 13.5,
+       "min": 13.5
+      },
+      "courses": [
+       {
+        "code": "CIS102",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS103",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS110",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS113",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS117",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS118",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS127",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS128",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "2. Electives",
+      "rule": "all",
+      "stated": {
+       "max": 7.5,
+       "min": 7.5
+      },
+      "courses": [
+       {
+        "code": "CIS100",
+        "units": 1,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS101",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS111",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS120",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS126",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS137",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS141",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS142",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS155A",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS215",
+        "units": 3.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS237",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS275",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Perform the duties typically assigned an entry-level computer programmer position in a business or non-profit organization.",
+      "Use object oriented programming, database, and Web programming software to support business information needs.",
+      "Analyze a problem, and identify and define the computing requirements appropriate to its solution.",
+      "Design, implement, and evaluate a computer-based system, process, component, or program to meet desired needs.",
+      "Use best practices and standards to integrate computer-based solutions into the user environment, with particular concern for systems and data security and integrity."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 21,
+      "min": 21
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "A.S. in Computer Information Systems",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 21,
+   "total_min": 21,
+   "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-computer-information-systems-summer-2020-credit-noncredit",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Computer Information Systems: Desktop Publishing Specialty",
+   "control_number": "03375"
+  },
+  {
+   "award": "A.S. Degree",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "item1_candidate_uncertain",
+      "words": "Uncertain candidate page: a title-and-award search of the college's catalog found this page with a confidence under 85, so it may be a neighboring program's page."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "unequal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 60
+    },
+    "confidence_bar": {
+     "value": 20,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "item1_candidate": 68,
+      "unit_arithmetic": 20
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "1. Required Core",
+      "rule": "all",
+      "stated": {
+       "max": 13.5,
+       "min": 13.5
+      },
+      "courses": [
+       {
+        "code": "CIS102",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS103",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS110",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS113",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS117",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS118",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS127",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS128",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "2. Electives",
+      "rule": "all",
+      "stated": {
+       "max": 7.5,
+       "min": 7.5
+      },
+      "courses": [
+       {
+        "code": "CIS100",
+        "units": 1,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS101",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS111",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS120",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS126",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS137",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS141",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS142",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS155A",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS215",
+        "units": 3.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS237",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS275",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Perform the duties typically assigned an entry-level computer programmer position in a business or non-profit organization.",
+      "Use object oriented programming, database, and Web programming software to support business information needs.",
+      "Analyze a problem, and identify and define the computing requirements appropriate to its solution.",
+      "Design, implement, and evaluate a computer-based system, process, component, or program to meet desired needs.",
+      "Use best practices and standards to integrate computer-based solutions into the user environment, with particular concern for systems and data security and integrity."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 21,
+      "min": 21
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "A.S. in Computer Information Systems",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 21,
+   "total_min": 21,
+   "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-computer-information-systems-summer-2020-credit-noncredit",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Computer Information Systems: Microcomputer Manager Specialt",
+   "control_number": "12469"
+  },
+  {
+   "award": "A.S. Degree",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "item1_candidate_uncertain",
+      "words": "Uncertain candidate page: a title-and-award search of the college's catalog found this page with a confidence under 85, so it may be a neighboring program's page."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "unequal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 60
+    },
+    "confidence_bar": {
+     "value": 20,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "item1_candidate": 70,
+      "unit_arithmetic": 20
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "1. Required Core",
+      "rule": "all",
+      "stated": {
+       "max": 13.5,
+       "min": 13.5
+      },
+      "courses": [
+       {
+        "code": "CIS102",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS103",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS110",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS113",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS117",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS118",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS127",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS128",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "2. Electives",
+      "rule": "all",
+      "stated": {
+       "max": 7.5,
+       "min": 7.5
+      },
+      "courses": [
+       {
+        "code": "CIS100",
+        "units": 1,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS101",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS111",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS120",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS126",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS137",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS141",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS142",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS155A",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS215",
+        "units": 3.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS237",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS275",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Perform the duties typically assigned an entry-level computer programmer position in a business or non-profit organization.",
+      "Use object oriented programming, database, and Web programming software to support business information needs.",
+      "Analyze a problem, and identify and define the computing requirements appropriate to its solution.",
+      "Design, implement, and evaluate a computer-based system, process, component, or program to meet desired needs.",
+      "Use best practices and standards to integrate computer-based solutions into the user environment, with particular concern for systems and data security and integrity."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 21,
+      "min": 21
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "A.S. in Computer Information Systems",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 21,
+   "total_min": 21,
+   "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-computer-information-systems-summer-2020-credit-noncredit",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Computer Information Systems: Microcomputer Programmer",
+   "control_number": "12470"
+  },
+  {
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "checks": {
+    "listed": 12,
+    "placed": 8,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "1. Required Core",
+      "rule": "all",
+      "stated": {
+       "max": 17,
+       "min": 16
+      },
+      "courses": [
+       {
+        "code": "BUS 101",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "BUS 112",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 163",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "MATH 121",
+          "units": 3,
+          "catalog_addition": true
+         }
+        ],
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 113",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "BUS 107",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": true
+       },
+       {
+        "code": "ECON C2001",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "ECON C2002",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "2. Electives (may use course from Required Core not previously used)",
+      "rule": "choose_units",
+      "stated": {
+       "max": 6,
+       "min": 6
+      },
+      "courses": [
+       {
+        "code": "BUS 108",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 110",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 115",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 121",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "BUS 124",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "BUS 127",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 128",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 134",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 144",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "BUS 150",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 160",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 161",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 162",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS 110",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 6,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Demonstrate foundational business knowledge in accounting, economics, finance, management, and marketing in application of concepts and theories.",
+      "Demonstrate an ability to engage in critical thinking by analyzing situations and constructing and selecting viable solutions to solve problems.",
+      "Develop an understanding of both corporate social responsibility while also demonstrating skills that promote inclusiveness and fairness in business decision-making"
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 23,
+      "min": 22
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Certificate of Achievement in Business, General",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 23,
+   "total_min": 22,
+   "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-business-general-fall-2026-credit-noncredit",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38984695817,
+   "program_title": "Business: Business Administration",
+   "control_number": "21935"
+  },
+  {
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "item1_candidate_uncertain",
+      "words": "Uncertain candidate page: a title-and-award search of the college's catalog found this page with a confidence under 85, so it may be a neighboring program's page."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "unequal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 60
+    },
+    "confidence_bar": {
+     "value": 20,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "item1_candidate": 75,
+      "unit_arithmetic": 20
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "1. Required Core",
+      "rule": "all",
+      "stated": {
+       "max": 13.5,
+       "min": 13.5
+      },
+      "courses": [
+       {
+        "code": "CIS102",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS103",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS110",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS113",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS117",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS118",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS127",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS128",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "2. Electives",
+      "rule": "all",
+      "stated": {
+       "max": 7.5,
+       "min": 7.5
+      },
+      "courses": [
+       {
+        "code": "CIS100",
+        "units": 1,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS101",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS111",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS120",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS126",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS137",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS141",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS142",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS155A",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS215",
+        "units": 3.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS237",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS275",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Perform the duties typically assigned an entry-level computer programmer position in a business or non-profit organization.",
+      "Use object oriented programming, database, and Web programming software to support business information needs.",
+      "Analyze a problem, and identify and define the computing requirements appropriate to its solution.",
+      "Design, implement, and evaluate a computer-based system, process, component, or program to meet desired needs.",
+      "Use best practices and standards to integrate computer-based solutions into the user environment, with particular concern for systems and data security and integrity."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 21,
+      "min": 21
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Certificate of Achievement, Computer Information Systems",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 21,
+   "total_min": 21,
+   "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-computer-information-systems-fall-2019-credit-noncredit",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Computer Information Systems: Microcomputer Manager Specialt",
+   "control_number": "21947"
+  },
+  {
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "item1_candidate_uncertain",
+      "words": "Uncertain candidate page: a title-and-award search of the college's catalog found this page with a confidence under 85, so it may be a neighboring program's page."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "unequal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 60
+    },
+    "confidence_bar": {
+     "value": 20,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "item1_candidate": 78,
+      "unit_arithmetic": 20
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "1. Required Core",
+      "rule": "all",
+      "stated": {
+       "max": 13.5,
+       "min": 13.5
+      },
+      "courses": [
+       {
+        "code": "CIS102",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS103",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS110",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS113",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS117",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS118",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS127",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS128",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "2. Electives",
+      "rule": "all",
+      "stated": {
+       "max": 7.5,
+       "min": 7.5
+      },
+      "courses": [
+       {
+        "code": "CIS100",
+        "units": 1,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS101",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS111",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS120",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS126",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS137",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS141",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS142",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS155A",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS215",
+        "units": 3.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS237",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS275",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Perform the duties typically assigned an entry-level computer programmer position in a business or non-profit organization.",
+      "Use object oriented programming, database, and Web programming software to support business information needs.",
+      "Analyze a problem, and identify and define the computing requirements appropriate to its solution.",
+      "Design, implement, and evaluate a computer-based system, process, component, or program to meet desired needs.",
+      "Use best practices and standards to integrate computer-based solutions into the user environment, with particular concern for systems and data security and integrity."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 21,
+      "min": 21
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Certificate of Achievement, Computer Information Systems",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 21,
+   "total_min": 21,
+   "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-computer-information-systems-fall-2019-credit-noncredit",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Computer Information Systems: Microcomputer Programmer",
+   "control_number": "21948"
+  },
+  {
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "item1_candidate_uncertain",
+      "words": "Uncertain candidate page: a title-and-award search of the college's catalog found this page with a confidence under 85, so it may be a neighboring program's page."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "unequal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 60
+    },
+    "confidence_bar": {
+     "value": 35,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "item1_candidate": 79,
+      "unit_arithmetic": 35
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "1. Choose one of the following courses",
+      "rule": "all",
+      "stated": {
+       "max": 3,
+       "min": 3
+      },
+      "courses": [
+       {
+        "code": "ECE101",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ECE110",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "2. Required Core",
+      "rule": "all",
+      "stated": {
+       "max": 9,
+       "min": 9
+      },
+      "courses": [
+       {
+        "code": "ECE112",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ECE114",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ECE115",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Integrate understanding of the needs, characteristics, and multiple influences on the development of children birth to age eight as related to high quality care and education.",
+      "Design, implement, and evaluate environments and activities that support positive, developmental play and learning outcomes for all young children.",
+      "Apply effective guidance and interaction strategies that support all children’s social learning, identity and self-confidence.",
+      "Develop strategies that promote partnerships between programs, teachers, families and their communities.",
+      "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment to the EC/CD profession."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 12,
+      "min": 12
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Certificate of Achievement, Foundations in Early Childhood Education",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 12,
+   "total_min": 12,
+   "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-foundations-in-early-childhood-education-fall-2025-credit-noncredit",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Early Childhood Education",
+   "control_number": "21961"
+  }
+ ]
+}

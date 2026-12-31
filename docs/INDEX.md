@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- **2026-12-31 UTC (Sky 881, a fourth checkpoint, full, that saves):** a program with no catalog record shows the state's course list; the statewide outline's objectives on 898 common courses at 72 colleges; outcomes for 128 programs at 28 colleges; 43 more catalog records; 125 records read from another program's page, one verdict each. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
 - **2026-12-30 UTC (Sky 881, a first checkpoint, full, that saves):** CPL Pathways as one pathway for every view, with a page for each credential and its evidence; 165 programs that show the state's course list where the catalog record held none; the Adult Ed page that follows MAP each night; each unique learning outcome once, on its way. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
 - **2026-12-30 UTC (Sky 880, a twenty-first checkpoint, full, that closes):** a printed common course number finds its card at every college, Sierra names the credit already on record, 44 more catalog records, the missing courses plan past its second step, and Sam's words on the SLO and PLO lists. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-30 UTC (Sky 880, a twentieth checkpoint, full, that saves):** 61 catalog records at 14 colleges, Sierra's count of colleges worked out in code, and 1,540 courses that programs name and our course list lacks. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
@@ -140,4 +141,3 @@ Authoritative external sources we've cached:
 - **2026-12-30 UTC (Sky 880, an eighteenth checkpoint, full, that saves):** the refresh that writes only what changed, proven on every college; 102 catalog records at 13 colleges and 47 read again; Sierra's exhibit search in 76 ms. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-29 (Sky 880, a seventeenth checkpoint, full, that saves):** one answer on a credential from the page and from Sierra; no page waits without end; a refresh that stopped the database, and the rule it leaves; rounds 12, 13 and 15 of the missing catalog records. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-29 (Sky 880, a sixteenth checkpoint, full, that saves):** College Collections and CPL Pathways in fewer words; letters a page broke made whole in 83 outcome lists; 59 records that look like another program's page found and in hand. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
-- **2026-12-29 (Sky 880, a fifteenth checkpoint, full, that saves):** a program page says what a credential earns; the Credential Catalog, the front page and the sign-in boxes in fewer words; 61 more catalog records; El Camino's 81 rows put right. The handoff is [`session_881_handoff.md`](session_881_handoff.md).

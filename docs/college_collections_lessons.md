@@ -1,7 +1,7 @@
 ---
 title: "College Collections (CC): lessons"
 date: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-31
 tags: [lessons, commons, college-collections]
 artifacts:
   - commons_canonical_lists.js
@@ -115,3 +115,6 @@ The writer in the test of 20 descriptions named 18 college courses as filed unde
 - **A dry run lists what passes, under the evidence that passed it.** COBIx asked for it on #5583. A reviewer now reads one list of 73 names and the MAP titles behind each.
 - **Two costs compare only when they count the same tokens.** A cheaper way to draft course descriptions first read 3,450 tokens a course against 219,812. It was a different count. With every token of every call counted, as the first test did, it is about 9,300 (`claude/lean-descriptions-s880`). Sam's go for 2,514 drafts rests on the second figure.
 - **A goal someone else decides reads *Envisioned*, never *Planned*.** The slide on the life of an M-ID ends with a model curriculum for a new C-IDx. The Academic Senate would decide that, so its label says so, and `tests/cc_slide_deck.test.js` holds the word (#5614).
+
+## A title alone picks the wrong edition (S881, December 31, 2026)
+**Where a college lists two programs under nearly one name, a title match can hand both the same page.** A check of every live program record named 125, at 61 colleges, that had been read from the page of a second program of the same college. In 77 cases the catalog prints another program in its place, most often the newer version of a transfer degree, so a student who opened the older degree saw the newer one's courses. Each program has one verdict now, with its page quoted beside it ([#5953](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5953)): 27 take the courses of their own page, and 90 show the state's list, marked *Not matched with the catalog yet*. **Mending the records is half of it.** The page reader still sets a version aside when it matches a title, and it does not look at the answers on file, so the next paid read of those colleges could hand the newer page to 40 of the older degrees again. That look at the answers comes before such a read.

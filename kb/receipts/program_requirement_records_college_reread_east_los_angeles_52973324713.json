@@ -1,0 +1,194 @@
+{
+ "college": "East Los Angeles College",
+ "reread_run": "52973324713",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52685684387",
+ "at": "2026-12-31T13:30:40Z",
+ "posted": 1,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 1,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "38093"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 0,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'East Los Angeles College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52685684387;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.S. T Degree",
+   "checks": {
+    "listed": 6,
+    "placed": 6,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required Core Courses",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "PHYSICS 101",
+        "units": 5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "PHYSICS 102",
+        "units": 5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "PHYSICS 103",
+        "units": 5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "MATH 261",
+        "units": 5,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "MATH 261S",
+          "units": 5,
+          "catalog_addition": true
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "MATH 262",
+        "units": 5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "MATH 263",
+        "units": 5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "MATH 275",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "MATH 270",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CS 113",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "CS 116",
+          "units": 3,
+          "catalog_addition": true
+         },
+         {
+          "code": "CS 111",
+          "units": 3,
+          "catalog_addition": true
+         },
+         {
+          "code": "CS 119",
+          "units": 3,
+          "catalog_addition": true
+         },
+         {
+          "code": "CS 136",
+          "units": 3,
+          "catalog_addition": true
+         },
+         {
+          "code": "CS 216",
+          "units": 3,
+          "catalog_addition": true
+         },
+         {
+          "code": "ENG GEN 121",
+          "units": 3,
+          "catalog_addition": true
+         },
+         {
+          "code": "ENG GEN 122",
+          "units": 3,
+          "catalog_addition": true
+         }
+        ],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": 34,
+      "min": 34
+     },
+     "outcomes": [
+      "Apply knowledge of physics principles, concepts and equations to solve a wide variety of problems in physics including mechanics, thermodynamics, waves, optics, electricity, magnetism & modern physics using calculus.",
+      "Demonstrate an ability to effectively collect, record and analyze data, as well as to express their findings in written form."
+     ],
+     "ge_pattern": "Cal-GETC",
+     "total_units": {
+      "max": 39,
+      "min": 39
+     },
+     "degree_total": {
+      "max": 66,
+      "min": 66
+     },
+     "section_heading": "Associate in Science in Physics 2.0 for Transfer",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 39,
+   "total_min": 39,
+   "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=311",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39063389278,
+   "program_title": "Physics",
+   "control_number": "38093"
+  }
+ ]
+}

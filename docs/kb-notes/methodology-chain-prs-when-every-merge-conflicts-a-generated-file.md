@@ -1,7 +1,7 @@
 ---
 title: When every merge conflicts a generated file, land the work as one wave pull request, not a chain
 created: 2026-11-18
-updated: 2026-12-01
+updated: 2026-12-31
 tags: [methodology, merging, generated-files, ci, conductor]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -17,6 +17,7 @@ artifacts:
   - kb/_build_commons_status.py
   - kb/_build_commons_data_status.py
   - .github/workflows/commons-data-main.yml
+  - kb/_program_outcomes_add.py
 ---
 
 # When every merge conflicts a generated file, land the work as one wave pull request, not a chain
@@ -98,6 +99,25 @@ merge main or rebuild these files. A cleared PR merges as it stands
 
 The same move took the dependency map out of PRs on 2026-11-18. Any file that every PR of a kind rewrites, and that
 can be rebuilt from committed inputs, belongs on `main`.
+
+## Two rounds of records in one evening (S881, 2026-12-30)
+
+#5933 and #5938 each filed program records, and #5940 filed a round of program outcomes over the same colleges. Main now
+owns the Commons files, and the rounds' other built files (the page file, the certifications, the outcome receipts) still
+conflict when the first of them merges. What it took to bring #5938 in after the others, in order:
+
+1. **Merge `main`, resolve, and commit the merge before anything is checked.** `scripts/check_generated.sh` compares the
+   staged files with the point where the branch left `main`, and while a merge is uncommitted that point is still the old
+   one. Every file `main` rebuilt since then reads as the branch's own change: *Commons data left to main: STALE, 44
+   Commons data file(s) changed on this branch*. The command it prints would put `main`'s old copies back into the merge.
+   Commit the merge, then run the check again; the 44 are gone.
+2. **Then run the builders,** the page file last, on the merged inputs.
+3. **A record filed on an outcomes round's own day belongs to that round.** `filed_after()` in
+   `kb/_program_outcomes_add.py` leaves a record out of a round only when its batch carries a later day than the round's
+   live read, so records filed that same evening enter the round's own counts (Modesto Junior 190 to 193, Woodland 65 to
+   69) and its receipts go stale. Rebuild those receipts on the branch that files the records. A record the round never
+   looked at is named, with its reason, under `outside` in `kb/program_outcomes_places/<college>.json`: Modesto Junior's
+   44877, from a catalog that prints no outcomes for it.
 
 ## When it does not apply
 

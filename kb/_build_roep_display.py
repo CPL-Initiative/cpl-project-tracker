@@ -104,6 +104,7 @@ from _program_requirements_score import degree_reading, places_none  # noqa: E40
 import _program_confidence_bar as B  # noqa: E402
 from _program_requirements_college import file_code  # noqa: E402  (the one rewrite of a stored code)
 from _exhibit_title_spacing import find_title, title_lookup  # noqa: E402  (the one lookup of a MAP title)
+from reader_notes import beside_outcomes  # noqa: E402  (what a reader's note says beside a record's outcomes)
 from pg_jsonb_md5 import jsonb_text  # noqa: E402,F401  (a JSON value as Postgres prints it; the loader takes it from here)
 
 PILOT = os.path.join(HERE, "program_requirements_pilot")
@@ -1123,8 +1124,12 @@ def gaps_for(college: str, platform: str, award: str, measure: str, filed: dict,
     if verdict == "fix":
         g.append({"kind": "Fixed by a rerun", "owner": "procedure", "where": proc,
                   "text": "A person's reading found a misread; the fix went into the procedure, and the rerun's record is the one shown."})
+    # A record that holds outcomes shows no note that its page prints none (S881, American River 04536).
+    outcomes = (rec.get("program") or {}).get("outcomes")
     for n in rec.get("notes") or []:
-        g.append({"kind": "Reader's note", "owner": "procedure", "where": proc, "text": n})
+        said = beside_outcomes(n) if outcomes else n
+        if said:
+            g.append({"kind": "Reader's note", "owner": "procedure", "where": proc, "text": said})
     return g
 
 

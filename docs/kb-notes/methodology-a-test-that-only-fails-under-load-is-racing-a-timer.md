@@ -1,7 +1,7 @@
 ---
 title: A test that only fails under load is racing a timer the product owns
 created: 2026-09-06
-updated: 2026-09-06
+updated: 2026-12-31
 tags: [methodology, testing, jsdom, flake, ci]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -11,6 +11,7 @@ related:
   - "[[methodology-a-check-that-never-registers-can-never-fail]]"
 artifacts:
   - tests/ccr_skyview_search_show.test.js
+  - tests/program_requirements.test.js
   - prototype/ccr_atlas_v1.html
 ---
 
@@ -96,6 +97,33 @@ crosses a `.then()` into a `setTimeout`, any debounce, any deliberate delay, and
 one tick is a coin flip whose bias is the machine's current load. When a block
 depends on state that a *timer* controls rather than a synchronous handler, wait
 for the timer, not for a turn.
+
+## When the test itself is the load: count the looks, never the clock (S881, 2026-12-31)
+
+The mirror image: here the product's timer is the one that starves. In
+`tests/program_requirements.test.js`, check (25b) waits for a line the page
+draws after one retry, 600 ms after a failed read. The wait looked every 50 ms
+and gave up once 3 seconds had passed by the clock. The other blocks of that
+file can hold the event loop for seconds at a time, so on a busy runner the 3
+seconds ran out before the page's 600 ms timer had a turn, and the check failed
+on a page that was right.
+
+A wait that counts its looks cannot run out that way, because timers fire in
+the order they fall due: when the loop is free again, the retry's timer comes
+before the later looks.
+
+```js
+// before: gives up by the clock, however few looks it had
+const until = function (t0) { return failLine() || Date.now() - t0 > 3000 ? Promise.resolve()
+  : new Promise(function (r) { setTimeout(r, 50); }).then(function () { return until(t0); }); };
+// after: up to 80 looks of 50 ms, however long each one takes to come round
+const until = function (looks) { return failLine() || !looks ? Promise.resolve()
+  : new Promise(function (r) { setTimeout(r, 50); }).then(function () { return until(looks - 1); }); };
+```
+
+**Prove it with the loop held on purpose.** With 3.5 seconds of busy work placed
+before the wait, the old form fails and the new one passes. That is one run in
+place of a pile of repeats (#5942).
 
 ## Do not stop at "flake"
 

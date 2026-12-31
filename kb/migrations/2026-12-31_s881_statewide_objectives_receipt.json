@@ -25,5 +25,27 @@
   "tests/statewide_objectives_sql_proof.py",
   "tests/loaded_outranks_notes_test.py"
  ],
- "applied": null
+ "applied": {
+  "function": {
+   "pull_request": 5945,
+   "run": 52915671370,
+   "at": "2026-12-31T06:26Z"
+  },
+  "call": {
+   "sql": "select public.add_statewide_objectives();",
+   "at": "2026-12-31T06:27Z",
+   "answer": {
+    "added": 898,
+    "colleges": 72
+   }
+  },
+  "live_select": {
+   "sql": "select count(*), count(distinct college), count(distinct course_code) from public.course_outcomes where flags @> array['statewide_template'];",
+   "at": "2026-12-31T12:17Z",
+   "rows": 898,
+   "colleges": 72,
+   "course_codes": 54
+  },
+  "schedule": "not set yet: the job file waits for Sam's one approval in the Claude app, and until then a new college course takes the text at the next call by hand. Tracked as hunt-courses-statewide-objectives-nightly-schedule-s881, back on January 4, 2027; the live read of cron.job goes here once the job stands"
+ }
 }

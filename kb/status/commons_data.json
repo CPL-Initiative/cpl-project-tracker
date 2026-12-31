@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-31T12:17:54Z",
+  "written_at": "2026-12-31T14:15:27Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -200,11 +200,11 @@
   },
   "census_check": {
     "universe": 22335,
-    "passing": 17484,
+    "passing": 17412,
     "gap": 526,
-    "collected_with_gaps": 3300,
+    "collected_with_gaps": 3282,
     "discontinued": 0,
-    "set_aside": 1025
+    "set_aside": 1115
   },
   "census_live": {
     "basis": "live",
@@ -5210,10 +5210,11 @@
         "program_reader": {
           "records": 218,
           "models": {
-            "claude-opus-5-5": 169,
+            "claude-opus-5-5": 168,
             "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)": 40,
             "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)": 8,
-            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29 and 2026-12-30; not an extraction run)": 1
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29 and 2026-12-30; not an extraction run)": 1,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "48968299341",
           "at": "2026-12-12T09:19:24Z",
@@ -5227,7 +5228,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/hancockcollege/read_52529864175_p1of1.json"
         },
-        "plo_programs": 217,
+        "plo_programs": 216,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -5321,10 +5322,11 @@
         "program_reader": {
           "records": 367,
           "models": {
-            "claude-opus-5-5": 354,
+            "claude-opus-5-5": 353,
             "none (deterministic parse of the 2026-27 web catalog page text, staged 2026-12-14; not an extraction run)": 6,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 4,
-            "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)": 3
+            "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)": 3,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "45970104024",
           "at": "2026-11-27T08:48:49Z",
@@ -5338,7 +5340,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json"
         },
-        "plo_programs": 367,
+        "plo_programs": 366,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -5427,9 +5429,9 @@
         "program_reader": {
           "records": 197,
           "models": {
-            "claude-opus-5-5": 195,
-            "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)": 1,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
+            "claude-opus-5-5": 193,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 3,
+            "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)": 1
           },
           "run": "47302584683",
           "at": "2026-12-04T06:21:29Z",
@@ -5443,7 +5445,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/elumen_avc/read_50883119244_p1of1.json"
         },
-        "plo_programs": 195,
+        "plo_programs": 193,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -5527,8 +5529,9 @@
         "program_reader": {
           "records": 246,
           "models": {
-            "claude-opus-5-5": 238,
+            "claude-opus-5-5": 235,
             "none (deterministic parse of the 2026-2027 catalog's own pages, staged 2026-12-30; not an extraction run)": 5,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 3,
             "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)": 2,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
           },
@@ -5565,7 +5568,7 @@
       "census_set_aside": 2,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 934 of 945 Active-program courses, 11 left (live count 2026-12-31T10:10:10Z); no reread to offer: its SLOs came from the eLumen guest read 46306454606 (kb/course_outcomes/elumen_bakersfield), which a catalog reread does not count, so it would ask for all 1422 record courses; the reread is a full guest read of tenant bakersfield (course-outcomes-read.yml, road guest)",
+        "why": "loaded: SLOs on 934 of 945 Active-program courses, 11 left (live count 2026-12-31T10:10:10Z); no reread to offer: its SLOs came from the eLumen guest read 46306454606 (kb/course_outcomes/elumen_bakersfield), which a catalog reread does not count, so it would ask for all 1435 record courses; the reread is a full guest read of tenant bakersfield (course-outcomes-read.yml, road guest)",
         "runnable": false
       }
     },
@@ -5631,8 +5634,9 @@
         "program_reader": {
           "records": 74,
           "models": {
-            "claude-opus-5-5": 68,
-            "none (deterministic parse of the catalog PDF text, staged 2026-12-14; not an extraction run)": 6
+            "claude-opus-5-5": 67,
+            "none (deterministic parse of the catalog PDF text, staged 2026-12-14; not an extraction run)": 6,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "44687777798",
           "at": "2026-11-20T06:32:05Z",
@@ -5646,7 +5650,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json"
         },
-        "plo_programs": 73,
+        "plo_programs": 72,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -5730,8 +5734,8 @@
         "program_reader": {
           "records": 91,
           "models": {
-            "claude-opus-5-5": 90,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
+            "claude-opus-5-5": 89,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
           },
           "run": "49096388993",
           "at": "2026-12-13T09:30:21Z",
@@ -5927,8 +5931,8 @@
         "program_reader": {
           "records": 284,
           "models": {
-            "claude-opus-5-5": 282,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
+            "claude-opus-5-5": 281,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 3
           },
           "run": "47076021007",
           "at": "2026-12-03T07:17:42Z",
@@ -5942,7 +5946,7 @@
           "source_kind": "catalog",
           "file": "kb/course_outcomes/cabrillo/read_52524918952_p1of1.json"
         },
-        "plo_programs": 281,
+        "plo_programs": 280,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -6210,10 +6214,12 @@
         "program_reader": {
           "records": 313,
           "models": {
-            "claude-opus-5-5": 302,
+            "claude-opus-5-5": 300,
             "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)": 8,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29 and 2026-12-30; not an extraction run)": 2,
-            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 1,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "46828866280",
           "at": "2026-12-02T06:26:13Z",
@@ -6227,7 +6233,7 @@
           "source_kind": "other",
           "file": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json"
         },
-        "plo_programs": 296,
+        "plo_programs": 295,
         "ppm_member": {
           "host": "programmap.cerritos.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -6738,10 +6744,10 @@
         "program_reader": {
           "records": 327,
           "models": {
-            "claude-opus-5-5": 315,
-            "none (deterministic layout-aware parse of the 2026-27 catalog PDF section, staged 2026-12-14; not an extraction run)": 6,
-            "none (deterministic parse of the 2026-27 catalog PDF's text, staged 2026-12-28; not an extraction run)": 4,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
+            "claude-opus-5-5": 313,
+            "none (deterministic layout-aware parse of the 2026-27 catalog PDF section, staged 2026-12-14; not an extraction run)": 5,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 5,
+            "none (deterministic parse of the 2026-27 catalog PDF's text, staged 2026-12-28; not an extraction run)": 4
           },
           "run": "45132633405",
           "at": "2026-11-23T07:39:49Z",
@@ -6755,7 +6761,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/ccsf/read_52535582937_p1of1.json"
         },
-        "plo_programs": 324,
+        "plo_programs": 321,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -6960,9 +6966,9 @@
         "program_reader": {
           "records": 62,
           "models": {
-            "claude-opus-5-5": 56,
+            "claude-opus-5-5": 55,
             "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-30; not an extraction run)": 5,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
           },
           "run": "48957742118",
           "at": "2026-12-12T09:28:50Z",
@@ -6976,7 +6982,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json"
         },
-        "plo_programs": 61,
+        "plo_programs": 60,
         "ppm_member": {
           "host": "programmapper.coalingacollege.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -7065,8 +7071,8 @@
         "program_reader": {
           "records": 164,
           "models": {
-            "claude-opus-5-5": 147,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 15,
+            "claude-opus-5-5": 146,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 16,
             "none (deterministic parse of the 2026-2027 catalog's own pages, staged 2026-12-30; not an extraction run)": 2
           },
           "run": "46373735661",
@@ -7081,7 +7087,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/cccd/read_52540760915_p1of1.json"
         },
-        "plo_programs": 147,
+        "plo_programs": 146,
         "ppm_member": {
           "host": "programmap.coastline.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -7272,10 +7278,12 @@
         "program_reader": {
           "records": 131,
           "models": {
-            "claude-opus-5-5": 100,
-            "none (deterministic parse of the eLumen catalog program page via its public content feed, staged 2026-12-14; not an extraction run)": 26,
+            "claude-opus-5-5": 99,
+            "none (deterministic parse of the eLumen catalog program page via its public content feed, staged 2026-12-14; not an extraction run)": 20,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 6,
             "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)": 3,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 1,
             "none (deterministic parse of the eLumen catalog program page via its public content feed, staged 2026-12-15; not an extraction run)": 1
           },
           "run": "46371045074",
@@ -7290,7 +7298,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/elumen_marin/read_50883119244_p1of1.json"
         },
-        "plo_programs": 130,
+        "plo_programs": 124,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -7308,7 +7316,7 @@
       "census_set_aside": 21,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 670 of 676 Active-program courses, 6 left (live count 2026-12-31T10:10:10Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 833 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
+        "why": "loaded: SLOs on 670 of 676 Active-program courses, 6 left (live count 2026-12-31T10:10:10Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 832 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
         "runnable": false
       }
     },
@@ -7593,9 +7601,9 @@
         "program_reader": {
           "records": 363,
           "models": {
-            "claude-opus-5-5": 343,
+            "claude-opus-5-5": 341,
             "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)": 13,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 5,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 7,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29 and 2026-12-30; not an extraction run)": 2
           },
           "run": "43421133593",
@@ -7610,7 +7618,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json"
         },
-        "plo_programs": 323,
+        "plo_programs": 322,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -7690,8 +7698,8 @@
         "program_reader": {
           "records": 76,
           "models": {
-            "claude-opus-5-5": 75,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
+            "claude-opus-5-5": 74,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
           },
           "run": "47298569630",
           "at": "2026-12-04T08:20:00Z",
@@ -7705,7 +7713,7 @@
           "source_kind": "catalog",
           "file": "kb/course_outcomes/redwoods/read_52533187671_p1of1.json"
         },
-        "plo_programs": 72,
+        "plo_programs": 71,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -7785,8 +7793,9 @@
         "program_reader": {
           "records": 134,
           "models": {
-            "claude-opus-5-5": 127,
-            "none (deterministic parse of the 2026-27 catalog page, staged 2026-12-30; not an extraction run)": 7
+            "claude-opus-5-5": 126,
+            "none (deterministic parse of the 2026-27 catalog page, staged 2026-12-30; not an extraction run)": 7,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "47296390931",
           "at": "2026-12-04T06:21:49Z",
@@ -7800,7 +7809,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/cos/read_48490909051_p1of1.json"
         },
-        "plo_programs": 134,
+        "plo_programs": 133,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -7884,7 +7893,8 @@
         "program_reader": {
           "records": 74,
           "models": {
-            "claude-opus-5-5": 74
+            "claude-opus-5-5": 73,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "49095053113",
           "at": "2026-12-13T09:30:13Z",
@@ -7898,7 +7908,7 @@
           "source_kind": "catalog",
           "file": "kb/course_outcomes/siskiyous/read_52549949956_p1of1.json"
         },
-        "plo_programs": 72,
+        "plo_programs": 71,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -8364,10 +8374,10 @@
         "program_reader": {
           "records": 225,
           "models": {
-            "claude-opus-5-5": 208,
+            "claude-opus-5-5": 204,
             "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)": 8,
-            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 5,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 4
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 8,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 5
           },
           "run": "45972311864",
           "at": "2026-11-27T09:17:16Z",
@@ -8381,7 +8391,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json"
         },
-        "plo_programs": 209,
+        "plo_programs": 206,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -8465,7 +8475,8 @@
         "program_reader": {
           "records": 106,
           "models": {
-            "claude-opus-5-5": 102,
+            "claude-opus-5-5": 97,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 5,
             "none (deterministic parse of the 2026-27 SmartCatalog program page, staged 2026-12-14; not an extraction run)": 4
           },
           "run": "46594911879",
@@ -8480,7 +8491,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/craftonhills/read_52067593461_p1of1.json"
         },
-        "plo_programs": 104,
+        "plo_programs": 99,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -8564,9 +8575,9 @@
         "program_reader": {
           "records": 188,
           "models": {
-            "claude-opus-5-5": 185,
-            "none (deterministic parse of the 2026-27 catalog's entries and pages, staged 2026-12-29; not an extraction run)": 2,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
+            "claude-opus-5-5": 183,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 3,
+            "none (deterministic parse of the 2026-27 catalog's entries and pages, staged 2026-12-29; not an extraction run)": 2
           },
           "run": "48269383757",
           "at": "2026-12-09T06:38:53Z",
@@ -8580,7 +8591,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/cuesta/read_49320820407_p1of1.json"
         },
-        "plo_programs": 186,
+        "plo_programs": 184,
         "ppm_member": {
           "host": "programmap.cuesta.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -8667,9 +8678,9 @@
         "program_reader": {
           "records": 183,
           "models": {
-            "claude-opus-5-5": 177,
+            "claude-opus-5-5": 176,
             "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-31; not an extraction run)": 3,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 2,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 3,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
           },
           "run": "48057993131",
@@ -8684,7 +8695,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json"
         },
-        "plo_programs": 181,
+        "plo_programs": 180,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -8770,8 +8781,8 @@
         "program_reader": {
           "records": 274,
           "models": {
-            "claude-opus-5-5": 269,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 4,
+            "claude-opus-5-5": 268,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 5,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 1
           },
           "run": "46370268608",
@@ -8780,7 +8791,7 @@
           "platform": "courseleaf"
         },
         "slo_read": null,
-        "plo_programs": 242,
+        "plo_programs": 241,
         "ppm_member": {
           "host": "programmap.cypresscollege.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -8985,8 +8996,9 @@
         "program_reader": {
           "records": 242,
           "models": {
-            "claude-opus-5-5": 240,
+            "claude-opus-5-5": 239,
             "none (deterministic parse of the 2026-27 catalog's program page, staged 2026-12-29; not an extraction run)": 1,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 1,
             "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "51741922844",
@@ -9098,12 +9110,12 @@
         "program_reader": {
           "records": 222,
           "models": {
-            "claude-opus-5-5": 133,
+            "claude-opus-5-5": 132,
             "none (deterministic layout-aware parse of the owner-uploaded 2026-27 catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)": 82,
             "none (deterministic layout-aware parse of the owner-uploaded 2026-27 catalog PDF; staged 2026-12-14)": 3,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 2,
-            "none (deterministic layout-aware read of the owner-uploaded 2026-27 catalog PDF, two columns read separately, transcribed by hand; staged 2026-12-15; not an extraction run)": 1,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2,
+            "none (deterministic layout-aware read of the owner-uploaded 2026-27 catalog PDF, two columns read separately, transcribed by hand; staged 2026-12-15; not an extraction run)": 1
           },
           "run": "45773506402",
           "at": "2026-11-26T07:12:50Z",
@@ -9117,7 +9129,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json"
         },
-        "plo_programs": 217,
+        "plo_programs": 216,
         "ppm_member": {
           "host": "programmap.elac.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -9316,7 +9328,8 @@
         "program_reader": {
           "records": 89,
           "models": {
-            "claude-opus-5-5": 89
+            "claude-opus-5-5": 88,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 1
           },
           "run": "45787017784",
           "at": "2026-11-26T08:54:30Z",
@@ -9330,7 +9343,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/grok_evergreen_valley/read_20261205122401_p1of1.json"
         },
-        "plo_programs": 88,
+        "plo_programs": 87,
         "ppm_member": {
           "host": "programmap.evc.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -9515,7 +9528,8 @@
         "program_reader": {
           "records": 107,
           "models": {
-            "claude-opus-5-5": 107
+            "claude-opus-5-5": 106,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "45768555107",
           "at": "2026-11-26T06:32:14Z",
@@ -9529,7 +9543,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json"
         },
-        "plo_programs": 106,
+        "plo_programs": 105,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -9812,8 +9826,8 @@
         "program_reader": {
           "records": 330,
           "models": {
-            "claude-opus-5-5": 328,
-            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 2
+            "claude-opus-5-5": 326,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 4
           },
           "run": "48048832137",
           "at": "2026-12-08T11:26:50Z",
@@ -9821,7 +9835,7 @@
           "platform": "courseleaf"
         },
         "slo_read": null,
-        "plo_programs": 328,
+        "plo_programs": 330,
         "ppm_member": {
           "host": "pathways.fullcoll.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -9904,8 +9918,9 @@
         "program_reader": {
           "records": 129,
           "models": {
-            "claude-opus-5-5": 109,
-            "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)": 20
+            "claude-opus-5-5": 108,
+            "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)": 20,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 1
           },
           "run": "48048836196",
           "at": "2026-12-08T11:24:34Z",
@@ -10118,8 +10133,8 @@
         "program_reader": {
           "records": 145,
           "models": {
-            "claude-opus-5-5": 133,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 6,
+            "claude-opus-5-5": 130,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 9,
             "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)": 5,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
           },
@@ -10135,7 +10150,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/cccd/read_52527816898_p1of1.json"
         },
-        "plo_programs": 136,
+        "plo_programs": 133,
         "ppm_member": {
           "host": "programmap.goldenwestcollege.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -10156,7 +10171,7 @@
       "census_set_aside": 38,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 545 of 620 Active-program courses, 75 left (live count 2026-12-31T10:10:10Z); no reread to offer: a new-only reread would ask for 0 courses (the records name 638 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 589; 49 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52527816898: 49))",
+        "why": "loaded: SLOs on 545 of 620 Active-program courses, 75 left (live count 2026-12-31T10:10:10Z); no reread to offer: a new-only reread would ask for 0 courses (the records name 637 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 589; 48 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52527816898: 48))",
         "runnable": false
       }
     },
@@ -10443,8 +10458,9 @@
         "program_reader": {
           "records": 137,
           "models": {
-            "claude-opus-5-5": 125,
-            "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)": 12
+            "claude-opus-5-5": 124,
+            "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)": 12,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "44545048735",
           "at": "2026-11-19T14:12:35Z",
@@ -10458,7 +10474,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/imperial/read_52118488036_p1of1.json"
         },
-        "plo_programs": 133,
+        "plo_programs": 132,
         "ppm_member": {
           "host": "programmap.imperial.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -10545,9 +10561,10 @@
         "program_reader": {
           "records": 162,
           "models": {
-            "claude-opus-5-5": 154,
+            "claude-opus-5-5": 152,
             "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)": 7,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 1
           },
           "run": "46590378324",
           "at": "2026-11-30T06:20:50Z",
@@ -11058,7 +11075,8 @@
         "program_reader": {
           "records": 72,
           "models": {
-            "claude-opus-5-5": 70,
+            "claude-opus-5-5": 68,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2,
             "none (deterministic parse of the 2026-2027 catalog's program page, staged 2026-12-30; not an extraction run)": 1,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
           },
@@ -11074,7 +11092,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/elumen_westhillslemoore/read_50883119244_p1of1.json"
         },
-        "plo_programs": 70,
+        "plo_programs": 68,
         "ppm_member": {
           "host": "programmap.lemoorecollege.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -11095,7 +11113,7 @@
       "census_set_aside": 6,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 274 of 288 Active-program courses, 14 left (live count 2026-12-31T10:10:10Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 318 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
+        "why": "loaded: SLOs on 274 of 288 Active-program courses, 14 left (live count 2026-12-31T10:10:10Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 315 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
         "runnable": false
       }
     },
@@ -11170,8 +11188,9 @@
         "program_reader": {
           "records": 371,
           "models": {
-            "claude-opus-5-5": 352,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 13,
+            "claude-opus-5-5": 343,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 15,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 7,
             "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)": 3,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 2,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29 and 2026-12-30; not an extraction run)": 1
@@ -11188,7 +11207,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/lbcc_public/read_49326428411_p1of1.json"
         },
-        "plo_programs": 352,
+        "plo_programs": 350,
         "ppm_member": {
           "host": "programmap.lbcc.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -11374,9 +11393,9 @@
         "program_reader": {
           "records": 118,
           "models": {
-            "claude-opus-5-5": 109,
+            "claude-opus-5-5": 108,
             "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)": 8,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
           },
           "run": "44687664966",
           "at": "2026-11-20T06:26:12Z",
@@ -11390,7 +11409,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
         },
-        "plo_programs": 116,
+        "plo_programs": 115,
         "ppm_member": {
           "host": "programmapper.lahc.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -11578,8 +11597,9 @@
         "program_reader": {
           "records": 206,
           "models": {
-            "claude-opus-5-5": 186,
+            "claude-opus-5-5": 184,
             "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)": 19,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
           },
           "run": "44475498778",
@@ -11594,7 +11614,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
         },
-        "plo_programs": 206,
+        "plo_programs": 204,
         "ppm_member": {
           "host": "programmapper.piercecollege.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -11777,9 +11797,11 @@
         "program_reader": {
           "records": 199,
           "models": {
-            "claude-opus-5-5": 168,
-            "none (deterministic layout-aware parse of the owner-uploaded 2026-27 catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)": 29,
-            "none (owner-saved program page, read by hand-checked parse; staged 2026-12-14; not an extraction run)": 2
+            "claude-opus-5-5": 167,
+            "none (deterministic layout-aware parse of the owner-uploaded 2026-27 catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)": 28,
+            "none (owner-saved program page, read by hand-checked parse; staged 2026-12-14; not an extraction run)": 2,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "48058926652",
           "at": "2026-12-02T06:26:14Z",
@@ -11793,7 +11815,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
         },
-        "plo_programs": 193,
+        "plo_programs": 192,
         "ppm_member": {
           "host": "programmap.lattc.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -11880,9 +11902,9 @@
         "program_reader": {
           "records": 230,
           "models": {
-            "claude-opus-5-5": 215,
+            "claude-opus-5-5": 212,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 8,
             "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)": 7,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 5,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 3
           },
           "run": "41188677929",
@@ -11897,7 +11919,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
         },
-        "plo_programs": 220,
+        "plo_programs": 217,
         "ppm_member": {
           "host": "programmap.lavc.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -12279,7 +12301,8 @@
         "program_reader": {
           "records": 176,
           "models": {
-            "claude-opus-5-5": 175,
+            "claude-opus-5-5": 173,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 2,
             "none (deterministic parse of the 2026-2027 catalog's own pages, staged 2026-12-30; not an extraction run)": 1
           },
           "run": "46256358412",
@@ -12575,9 +12598,9 @@
         "program_reader": {
           "records": 117,
           "models": {
-            "claude-opus-5-5": 108,
+            "claude-opus-5-5": 107,
             "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-30; not an extraction run)": 6,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 2,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 3,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
           },
           "run": "47296654382",
@@ -12592,7 +12615,7 @@
           "source_kind": "catalog",
           "file": "kb/course_outcomes/mission/read_52539516426_p1of1.json"
         },
-        "plo_programs": 115,
+        "plo_programs": 114,
         "ppm_member": {
           "host": "programmaps.missioncollege.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -13092,9 +13115,11 @@
         "program_reader": {
           "records": 417,
           "models": {
-            "claude-opus-5-5": 401,
+            "claude-opus-5-5": 397,
             "none (deterministic parse of the 2026-27 Courseleaf catalog program page, staged 2026-12-14; not an extraction run)": 9,
-            "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-28; not an extraction run)": 7
+            "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-28; not an extraction run)": 7,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 3,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 1
           },
           "run": "47108482082",
           "at": "2026-12-03T09:49:33Z",
@@ -13108,7 +13133,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/mtsac/read_52521928043_p3of3.json"
         },
-        "plo_programs": 292,
+        "plo_programs": 291,
         "ppm_member": null,
         "maps": {
           "held": 2,
@@ -13197,9 +13222,9 @@
         "program_reader": {
           "records": 127,
           "models": {
-            "claude-opus-5-5": 113,
+            "claude-opus-5-5": 111,
             "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)": 11,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 3
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 5
           },
           "run": "48077888187",
           "at": "2026-12-08T13:21:39Z",
@@ -13213,7 +13238,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/msjc_crosslist/read_20261207103000_p1of1.json"
         },
-        "plo_programs": 117,
+        "plo_programs": 115,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -13298,8 +13323,9 @@
         "program_reader": {
           "records": 114,
           "models": {
-            "claude-opus-5-5": 108,
-            "none (deterministic parse of the 2026-27 catalog's program page, staged 2026-12-29; not an extraction run)": 6
+            "claude-opus-5-5": 106,
+            "none (deterministic parse of the 2026-27 catalog's program page, staged 2026-12-29; not an extraction run)": 6,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
           },
           "run": "47059689995",
           "at": "2026-12-03T07:12:51Z",
@@ -13313,7 +13339,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json"
         },
-        "plo_programs": 112,
+        "plo_programs": 110,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -13686,8 +13712,9 @@
         "program_reader": {
           "records": 293,
           "models": {
-            "claude-opus-5-5": 282,
-            "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)": 11
+            "claude-opus-5-5": 280,
+            "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)": 11,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
           },
           "run": "47280171486",
           "at": "2026-12-03T12:46:23Z",
@@ -13701,7 +13728,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/cccd/read_52531386556_p1of1.json"
         },
-        "plo_programs": 289,
+        "plo_programs": 287,
         "ppm_member": {
           "host": "programmap.orangecoastcollege.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -13792,8 +13819,8 @@
         "program_reader": {
           "records": 120,
           "models": {
-            "claude-opus-5-5": 118,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
+            "claude-opus-5-5": 117,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 3
           },
           "run": "46368782907",
           "at": "2026-11-30T06:22:00Z",
@@ -13807,7 +13834,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json"
         },
-        "plo_programs": 116,
+        "plo_programs": 115,
         "ppm_member": {
           "host": "oxnard.programmapper.com",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -13895,7 +13922,8 @@
         "program_reader": {
           "records": 67,
           "models": {
-            "claude-opus-5-5": 67
+            "claude-opus-5-5": 65,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
           },
           "run": "46367340730",
           "at": "2026-11-30T06:21:24Z",
@@ -13909,7 +13937,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json"
         },
-        "plo_programs": 65,
+        "plo_programs": 63,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -13995,9 +14023,9 @@
         "program_reader": {
           "records": 291,
           "models": {
-            "claude-opus-5-5": 283,
+            "claude-opus-5-5": 282,
             "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)": 7,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
           },
           "run": "47304645287",
           "at": "2026-12-04T08:19:52Z",
@@ -14011,7 +14039,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/palomar/read_50750366432_p1of1.json"
         },
-        "plo_programs": 267,
+        "plo_programs": 266,
         "ppm_member": {
           "host": "programmap.palomar.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -14106,11 +14134,11 @@
         "program_reader": {
           "records": 335,
           "models": {
-            "claude-opus-5-5": 304,
+            "claude-opus-5-5": 303,
             "none (deterministic parse of the 2026-27 Courseleaf catalog program page, staged 2026-12-14; not an extraction run)": 21,
             "none (deterministic parse of the 2026-27 Courseleaf catalog program page, staged 2026-12-15; not an extraction run)": 5,
             "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)": 4,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2
           },
           "run": "46378934113",
           "at": "2026-11-30T07:26:20Z",
@@ -14124,7 +14152,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json"
         },
-        "plo_programs": 333,
+        "plo_programs": 332,
         "ppm_member": {
           "host": "pasadena-city.programmapper.ws",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -14213,8 +14241,9 @@
         "program_reader": {
           "records": 86,
           "models": {
-            "claude-opus-5-5": 79,
-            "none (deterministic parse of the 2026-27 catalog PDF and its addendum of 2026-09-10, staged 2026-12-30; not an extraction run)": 7
+            "claude-opus-5-5": 75,
+            "none (deterministic parse of the 2026-27 catalog PDF and its addendum of 2026-09-10, staged 2026-12-30; not an extraction run)": 7,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 4
           },
           "run": "44477695238",
           "at": "2026-11-19T08:09:02Z",
@@ -14228,7 +14257,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/elumen_porterville/read_46312672023_p1of1.json"
         },
-        "plo_programs": 83,
+        "plo_programs": 80,
         "ppm_member": {
           "host": "pathwaysmap.portervillecollege.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -14513,8 +14542,9 @@
         "program_reader": {
           "records": 259,
           "models": {
-            "claude-opus-5-5": 246,
-            "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)": 13
+            "claude-opus-5-5": 241,
+            "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)": 13,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 5
           },
           "run": "46826951662",
           "at": "2026-12-02T06:22:38Z",
@@ -14528,7 +14558,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/rccd/read_43532407553_p4of4.json"
         },
-        "plo_programs": 259,
+        "plo_programs": 254,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -14612,10 +14642,10 @@
         "program_reader": {
           "records": 223,
           "models": {
-            "claude-opus-5-5": 198,
+            "claude-opus-5-5": 197,
             "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)": 19,
-            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 3,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 3
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 4,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 3
           },
           "run": "45771862247",
           "at": "2026-11-26T06:59:07Z",
@@ -14629,7 +14659,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json"
         },
-        "plo_programs": 219,
+        "plo_programs": 218,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -14832,7 +14862,8 @@
         "program_reader": {
           "records": 223,
           "models": {
-            "claude-opus-5-5": 222,
+            "claude-opus-5-5": 220,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 2,
             "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-31; not an extraction run)": 1
           },
           "run": "46121983588",
@@ -14847,7 +14878,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/grok_san_bernardino_valley/read_20261210185101_p1of1.json"
         },
-        "plo_programs": 222,
+        "plo_programs": 220,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -14931,9 +14962,10 @@
         "program_reader": {
           "records": 177,
           "models": {
-            "claude-opus-5-5": 171,
+            "claude-opus-5-5": 170,
             "none (the 2026-27 catalog names no such program; not an extraction run)": 5,
-            "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)": 1
+            "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)": 1,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 1
           },
           "run": "48961000950",
           "at": "2026-12-12T08:19:29Z",
@@ -15132,8 +15164,9 @@
         "program_reader": {
           "records": 191,
           "models": {
-            "claude-opus-5-5": 183,
+            "claude-opus-5-5": 181,
             "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)": 6,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 2,
             "none (the 2026-27 catalog names no such program; not an extraction run)": 2
           },
           "run": "48946604660",
@@ -15232,8 +15265,9 @@
         "program_reader": {
           "records": 138,
           "models": {
-            "claude-opus-5-5": 133,
+            "claude-opus-5-5": 132,
             "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)": 4,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 1,
             "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "48957911682",
@@ -15867,9 +15901,9 @@
         "program_reader": {
           "records": 262,
           "models": {
-            "claude-opus-5-5": 254,
+            "claude-opus-5-5": 251,
             "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)": 5,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 2,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 5,
             "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
           },
           "run": "44701011374",
@@ -15884,7 +15918,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/santarosa/read_52532535870_p2of2.json"
         },
-        "plo_programs": 258,
+        "plo_programs": 256,
         "ppm_member": {
           "host": "programmap.santarosa.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -15905,7 +15939,7 @@
       "census_set_aside": 21,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 1534 of 1540 Active-program courses, 6 left (live count 2026-12-31T10:10:10Z); a new-only reread asks for 31 courses (the records name 1627 courses and the filed reads under kb/course_outcomes/santarosa hold SLOs for 1586; 10 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52532535870: 10))",
+        "why": "loaded: SLOs on 1534 of 1540 Active-program courses, 6 left (live count 2026-12-31T10:10:10Z); a new-only reread asks for 31 courses (the records name 1626 courses and the filed reads under kb/course_outcomes/santarosa hold SLOs for 1585; 10 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52532535870: 10))",
         "runnable": true
       }
     },
@@ -16305,12 +16339,13 @@
         "program_reader": {
           "records": 94,
           "models": {
-            "claude-opus-5-5": 75,
+            "claude-opus-5-5": 73,
             "none (deterministic parse of the 2026-27 web catalog program page, staged 2026-12-14; not an extraction run)": 7,
             "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-28; not an extraction run)": 4,
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 4,
             "none (deterministic parse of the 2026-27 web catalog program page, staged 2026-12-15; not an extraction run)": 4,
-            "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)": 3,
-            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "46590587809",
           "at": "2026-12-01T06:28:36Z",
@@ -16318,7 +16353,7 @@
           "platform": "custom_html"
         },
         "slo_read": null,
-        "plo_programs": 87,
+        "plo_programs": 86,
         "ppm_member": {
           "host": "programmapper.skylinecollege.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -16415,9 +16450,9 @@
         "program_reader": {
           "records": 164,
           "models": {
-            "claude-opus-5-5": 153,
+            "claude-opus-5-5": 151,
             "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)": 8,
-            "none (the 2026-27 catalog names no such program; not an extraction run)": 3
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 5
           },
           "run": "45840125172",
           "at": "2026-11-26T14:33:58Z",
@@ -16431,7 +16466,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json"
         },
-        "plo_programs": 159,
+        "plo_programs": 157,
         "ppm_member": null,
         "maps": {
           "held": 0,
@@ -16941,10 +16976,11 @@
         "program_reader": {
           "records": 228,
           "models": {
-            "claude-opus-5-5": 202,
+            "claude-opus-5-5": 201,
             "none (deterministic layout-aware parse of the 2026-27 WLAC catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)": 21,
             "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)": 4,
-            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
+            "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "44883863572",
           "at": "2026-11-21T07:32:27Z",
@@ -16958,7 +16994,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
         },
-        "plo_programs": 225,
+        "plo_programs": 224,
         "ppm_member": {
           "host": "programmap.wlac.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -17045,8 +17081,9 @@
         "program_reader": {
           "records": 136,
           "models": {
-            "claude-opus-5-5": 135,
-            "none (deterministic layout parse of the owner-uploaded West Valley 2026-27 catalog PDF; staged 2026-12-14; not an extraction run)": 1
+            "claude-opus-5-5": 134,
+            "none (deterministic layout parse of the owner-uploaded West Valley 2026-27 catalog PDF; staged 2026-12-14; not an extraction run)": 1,
+            "none (the 2026-27 catalog names no such program; not an extraction run)": 1
           },
           "run": "45602612349",
           "at": "2026-11-25T11:15:42Z",
@@ -17060,7 +17097,7 @@
           "source_kind": "course_outline",
           "file": "kb/course_outcomes/elumen_westvalley/read_46312672023_p1of1.json"
         },
-        "plo_programs": 136,
+        "plo_programs": 135,
         "ppm_member": {
           "host": "programmapper.westvalley.edu",
           "by": "programmapper.org/ppm-schools, copied 2026-10-21"

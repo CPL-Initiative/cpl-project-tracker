@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1816,
-    "bytes": 22377942,
+    "bytes": 22395564,
     "over_budget": 9,
     "handoff_max": 882,
     "always_loaded_files": 1,
@@ -26,32 +26,32 @@
       },
       "other": {
         "files": 203,
-        "bytes": 8344922,
+        "bytes": 8350847,
         "over": 4
       },
       "index": {
         "files": 1,
-        "bytes": 10912,
+        "bytes": 11003,
         "over": 0
       },
       "lessons": {
         "files": 91,
-        "bytes": 3090201,
+        "bytes": 3102179,
         "over": 2
       },
       "kb_note": {
         "files": 643,
-        "bytes": 3110433,
+        "bytes": 3115057,
         "over": 0
       },
       "roadmap_lane": {
         "files": 46,
-        "bytes": 553957,
+        "bytes": 551055,
         "over": 2
       },
       "handoff": {
         "files": 831,
-        "bytes": 7215702,
+        "bytes": 7213608,
         "over": 1
       }
     },
@@ -62,9 +62,9 @@
       "vault_heavy_path": 126
     },
     "vault": {
-      "files": 38384,
-      "bytes": 1907754662,
-      "heavy_bytes": 1252892933,
+      "files": 38423,
+      "bytes": 1908117577,
+      "heavy_bytes": 1252864415,
       "heavy_share": 0.657,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -166,11 +166,11 @@
         "cpl-project-tracker/kb/unified_titles.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json",
         "cpl-project-tracker/kb/reference/cip_taxonomy_2026-09.pdf",
-        "cpl-project-tracker/kb/status/program_ladders/search.json",
         "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json",
         "cpl-project-tracker/kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json",
         "cpl-project-tracker/kb/receipts/course_outcomes_laccd_46294292032.json",
         "cpl-project-tracker/kb/remint_out/alias_map.json",
+        "cpl-project-tracker/kb/status/program_ladders/search.json",
         "cpl-project-tracker/kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json",
         "cpl-project-tracker/coci_programs_data.js",
@@ -342,10 +342,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 183551848,
+        "bytes": 183531223,
         "kind": "dir"
       },
-      "message": "directory totals 183,551,848 B inside the vault"
+      "message": "directory totals 183,531,223 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1330,16 +1330,6 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "kb/status/program_ladders/search.json",
-      "detail": {
-        "bytes": 2508776,
-        "kind": "file"
-      },
-      "message": "2,508,776 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
       "path": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json",
       "detail": {
         "bytes": 2507228,
@@ -1376,6 +1366,16 @@
         "kind": "file"
       },
       "message": "2,501,051 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "kb/status/program_ladders/search.json",
+      "detail": {
+        "bytes": 2500883,
+        "kind": "file"
+      },
+      "message": "2,500,883 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",

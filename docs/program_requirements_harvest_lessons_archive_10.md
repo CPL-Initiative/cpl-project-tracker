@@ -1,7 +1,7 @@
 ---
 title: "Program requirements harvest lessons — archive 10 (S747 onward)"
 created: 2026-11-29
-updated: 2026-12-10
+updated: 2026-12-31
 tags: [lessons, archive, program-requirements, catalog-harvest]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/lessons
@@ -294,3 +294,38 @@ Sam's evening session ran as S759 too (#4027, #4030, #4031 closed into #4032, #4
 - **COBIx's check came once, six hours later.** #4032 was asked 06:18Z and merged by `cobi-cto` at 12:19Z; every data PR waited behind it. Ask early and batch (`f-cobix-check-arrives-hours-later-s759`).
 - **The five S758 memory receipts were applied** at about 06:55Z as committed; three summaries are dated as written (Pierce's migration, the read ranking, the COR-wave row).
 - Spend from committed accounts (collection only): Nov 28 $0.91; Nov 29 $8.02; Nov 30 $14.14.
+
+## Moved from the lane (S881, December 31)
+
+Paragraphs of [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md) as they stood on December 30, 2026, word for word, with their links pointed from here. What is still true of them is in the lane.
+
+### Superseded by the day's work
+
+- **Counted again (live, Dec 30, 11:14 AM PT):** 19,105 of 20,282 active programs hold a catalog record and 1,177 do not; 16,156 pass every check, at 118 colleges. On Dec 29, 17,548 held program outcomes and 71,907 of 88,735 courses held outcomes; fifteen colleges hold no course outcomes. By college: the plan.
+
+- **OUTCOME LISTS, CLEANED:** printed headings, a page's own words, three colleges' form words ([#5750](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5750)) and the label before an outcome (3,352 lists, [#5781](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5781)) no longer stand as outcomes. One rule for every reader and the load: `heading_only()` and `PAGE_BUTTON`. **NEXT:** the `.apply` for the outline form's own words, 3,393 lists at 40 colleges ([#5901](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5901), merged), before those colleges load again; El Camino. The unique lists: [`commons`](reference/lanes/commons.md).
+
+- **PROGRAM OUTCOMES, five rounds, are LIVE:** 1,888 records at 17 colleges, then 549 at five (#5686). A round only adds; its `_rollback.sql` takes it back. The rest wait in `rechecks` (`kb/program_outcomes_leads.json`) for the 2027-28 catalogs; Southwestern and Clovis refuse the read, and nobody asks again; North Orange stays Sam's. As they stood: [`roadmap_archive_12`](roadmap_archive_12.md), *S880, tenth checkpoint*.
+
+- **641 CATALOG RECORDS are LIVE, in 21 rounds:** the last are #5855 (16), #5858 (21), #5871 (23); undo: `kb/program_requirements_college/hand_filed_*`. Every program read there has a verdict (`kb/reference/programs/catalog_check_round_s880*`). 38 records with no course or another program's have their own ([#5748](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5748)); round 2 (#5835) read 81 more: 11 mended, 58 emptied, 4 right. **NEXT:** rounds 23 and 24, program outcomes 6 and 7, and [the missing courses plan](plans/missing_courses_plan.md), step 3 (handoff, *In flight*).
+
+- **RECORDS THAT HOLD NO COURSE (S881, Dec 30): 230 files.** Where the state lists the courses, the page shows that list ([#5889](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5889)). Most were read from a neighboring page; the way back is [a playbook](kb-notes/playbook-put-right-a-record-read-from-the-wrong-page.md). Citrus's two are filed ([#5896](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5896); then `step=reread`, `force=52838713431`). Next, `claude/no-course-records-s881`: 80 programs, 10 filed, 45 not in the catalog (the state marks 38 as teach-out: check that first), 15 with no list, 10 closed.
+
+### Older standing pieces, kept in the lane in fewer words
+
+🔨 **Phase 0 (the census) built (S320, #1836; reader corrections S321-S322),
+and the registry filled by apply on `main`.** Sam's three
+statements that opened the lane are verbatim in the vault:
+`CPLBrain/03-professional/braindumps/braindump-2026-10-03-1433-program-requirements-from-local-catalogs.md`.
+The plan is a Claude Doc Sam edits and comments on:
+[Program Requirements Harvest Plan](https://claude.ai/code/artifact/77ae8cb2-443b-45e3-b287-594c9c9b8744).
+
+**The registry** (`kb/supabase_program_source_registry.sql`, four migrations applied live 2026-10-03): one row per college, a history table, one write path (`program_source_census_apply`, service role only), anon SELECT. Columns and Sam's 2026-10-03 rulings: lessons, S419.
+
+**The census** (`kb/_program_source_census.py`, `program-source-census.yml`): reads each college's homepage on a runner, scores and dates its catalog link, applies weekly on `main` (Sundays 10:29 UTC). Its rules, politeness limits and governance note: lessons archive, S334. Guard: `tests/program_source_census_test.py`.
+
+**Standing rulings, slices and decisions, S334 to S668** (Sheets 23 to 77; Phase 2; catalog-first collection; slices A, B and C; the course-id rescore; a GE-pattern page's one owner; the catalog sweep; Grok; the passing dry run; the structured-fields design; S639's five decisions): every pointer and slug as it stood, lessons archive 9, *Moved from the lane (S714 checkpoint)*. They stand.
+
+**Older standing pieces** (the pilot, Phase 1: 20 records pass all four checks, capture `kb/_program_requirements_pilot.py`, guard `tests/program_requirements_pilot_test.py`; catalog addenda, `program_source_addenda`; outcomes beside the credential skills; the Cerritos Ironworker proof, the page reader `kb/_college_page_read.py` and `program_source_procedure_set`): each as it stood, lessons archive 9, *Moved from the lane (S714 checkpoint)*.
+
+**CPL Pathways (S744 to S747):** verbatim in [`roadmap_archive_10`](roadmap_archive_10.md), *Moved from lanes/program-requirements-harvest.md (S856 checkpoint)*; the record is [`cpl_pathways_lessons`](cpl_pathways_lessons.md). Standing: **DECIDED** `d-trained-by-committees-only-s746`, `r-request-adopt-one-form-sam-2026-11-28`.

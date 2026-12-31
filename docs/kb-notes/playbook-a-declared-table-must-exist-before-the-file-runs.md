@@ -1,7 +1,7 @@
 ---
 title: A declared table must exist before the migration file runs
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-31
 tags: [playbook, supabase, migrations]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -11,6 +11,7 @@ related:
 artifacts:
   - scripts/supabase_migrate.py
   - kb/migrations/2026-12-09_sierra_chat_retention.sql
+  - kb/_statewide_objectives.py
 ---
 
 # A declared table must exist before the migration file runs
@@ -42,6 +43,25 @@ So the work splits:
 A drop has the mirror rule: the runner refuses to drop a table that existed before the file. Dropping a backup table
 after a verified apply goes through `apply_migration`, and the file is committed afterwards as the record (S789:
 #4514).
+
+## When the words are fixed and the count is not (S881, 2026-12-31)
+
+The statewide objectives needed 66 fixed texts and about 900 rows, and the number of rows depended on what the live table held
+at that minute. Neither of the runner's counts fits that:
+
+- a holding table filled by the file that creates it is refused, for the reason above;
+- `<N> max`, which takes any count up to N, is for a file of plain inserts that end `on conflict (<key>) do nothing`. A file
+  that carries a function or a `DO` block may not declare it (`insert_only()`), so it needs an exact count, and that count
+  would have been wrong by the apply.
+
+The file that merged builds **one function that holds the words** and changes no table, so it declares nothing (#5941). The
+writing is a second step: one call of the function, by the connector, after the apply (#5945).
+
+The function then carries the nets the runner would have given. It only adds rows, it leaves a course that has a row alone, and
+it **raises and adds nothing past a stated most** (`add_statewide_objectives(most default 1100)`). Each row carries one flag, and
+the rollback file takes the rows out by it. The call's answer and one live SELECT go on the receipt. Prove the function on a
+local Postgres before the pull request (`tests/statewide_objectives_sql_proof.py`), and close it with
+`revoke all ... from public, anon, authenticated`.
 
 ## How we got here
 
