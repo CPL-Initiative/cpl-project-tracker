@@ -1,0 +1,28 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 30577. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Gavilan College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4100/4175",
+   "why": "30577",
+   "cq_view": true,
+   "cq_catalog": 19344,
+   "part": {
+    "from": "^Communication Studies",
+    "to": "^(?:contact|faculty)",
+    "lines": 160
+   }
+  }
+ ]
+}

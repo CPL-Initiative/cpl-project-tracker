@@ -1,0 +1,59 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 09258, 33173, 40359. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Bakersfield College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "elumenapp.com": "Bakersfield College's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/elementary-teacher-education-associate-in-arts-for-transfer-summer-2020",
+   "why": "33173",
+   "capture_view": true,
+   "expand": true,
+   "part": {
+    "from": "^Elementary Teacher Education Associate in Arts for Transfer\\nPrint",
+    "to": "^STEPS TO APPLY",
+    "lines": 260
+   }
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/child-development-teacher-certificate-of-achievement-summer-2019",
+   "why": "09258",
+   "capture_view": true,
+   "expand": true,
+   "part": {
+    "from": "^Child Development Teacher Certificate of Achievement\\nPrint",
+    "to": "^STEPS TO APPLY",
+    "lines": 260
+   }
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrical-safety-certificate-of-completion-summer-2021",
+   "why": "40359",
+   "capture_view": true,
+   "expand": true,
+   "part": {
+    "from": "^Electrical Safety Certificate of Completion\\nPrint",
+    "to": "^STEPS TO APPLY",
+    "lines": 260
+   }
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 22724, 22731, 32868. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "City College of San Francisco",
+ "questions": {
+  "index": "Which of the program's titles the catalog's own list of programs names, with its award."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf",
+   "why": "22724, 22731, 32868: the headings and the list of programs",
+   "hand_filed": true,
+   "part": [
+    {
+     "span": [
+      131,
+      131
+     ],
+     "only": "Business Administration 2\\.0 ."
+    },
+    {
+     "span": [
+      189,
+      197
+     ],
+     "only": "(?:child development|ECE|early childhood)[^.]* . (?:AS|AA|AS-T|AA-T|certificate|associate)"
+    },
+    {
+     "span": [
+      431,
+      434
+     ],
+     "only": "business admin|child dev|ECE|early child"
+    }
+   ]
+  }
+ ]
+}

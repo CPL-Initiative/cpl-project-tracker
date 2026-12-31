@@ -1,0 +1,30 @@
+{
+ "_readme": "S881, 2026-12-31, program records read from a neighbor's page (Sam on 2026-12-30: a program shows a confidence score and several measures, and a wrong one is put right at its source): 30699, 31036, 32740. Each page prints the lines the plan names and nothing else (\"part\", kb/_college_page_read.py). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles Valley College",
+ "questions": {
+  "index": "Which of the program's titles the catalog's own list of programs names, with its award."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+   "why": "30699, 31036, 32740: the list of programs",
+   "part": [
+    {
+     "span": [
+      41,
+      48
+     ],
+     "only": "communication studies|mathematics|physics"
+    }
+   ]
+  }
+ ]
+}
