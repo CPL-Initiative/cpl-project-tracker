@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-31_s881_hyphen_numbers.sql
-name=s881_hyphen_numbers
+file=kb/migrations/2026-12-31_s881_subject_decisions_dec31.sql
+name=s881_subject_decisions_dec31
