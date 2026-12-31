@@ -80,7 +80,7 @@
      One card for each family of complete pathways (Sam, 2026-12-31: "Featured programs showing all stages, from high school
      to Bachelor's and Career"), each stage a way to its page. kb/_build_cpl_pathways_candidates.py holds the rule for a
      stage and writes the file: the families with every stage on file, the most courses with CPL first, and the page that
-     shows each stage. No title and no college is typed here. The row is away where the file does not load. */
+     shows each stage. No title and no college is typed here. The row is hidden when the file does not load. */
   var FAMILIES = "kb/reference/cpl_pathways_families.json";
   var STAGES = [["high_school", "High school"], ["adult_school", "Adult school"], ["certificate", "Certificate"], ["associate", "Associate degree"], ["bachelor", "Bachelor\u2019s degree"], ["career", "Career"]];
   function familyCard(f) {
