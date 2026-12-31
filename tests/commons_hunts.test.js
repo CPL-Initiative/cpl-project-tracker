@@ -24,6 +24,10 @@ check("(1) the committed file holds hunt rows", rows.length > 0, rows.length);
 check("(1) every row has a source, a reason, a recheck date or none with no found date, what it frees and its quick actions",
   rows.every((r) => r.source && r.reason && (r.recheck_on || !r.found_on) && r.frees && typeof r.frees.n === "number"
     && Array.isArray(r.actions) && r.actions.length > 0));
+// A seed row that leans on a derived row of the same college and kind goes bare the day that row leaves (Madera, 2026-12-31).
+const SEEDS = JSON.parse(fs.readFileSync("kb/reference/area_hunt_seeds.json", "utf8")).rows;
+check("(1) every seed row brings its own quick action", SEEDS.length > 0 && SEEDS.every((r) => Array.isArray(r.actions) && r.actions.length > 0),
+  SEEDS.filter((r) => !(r.actions || []).length).map((r) => r.id || r.key));
 check("(1) a derived row offers the four quick actions (a seed row brings its own)",
   rows.filter((r) => !r.area).every((r) => JSON.stringify(r.actions) === JSON.stringify(["Paste a URL", "Name a contact", "Needs a sign-in", "No source"])));
 check("(1) every row names its owner and carries up to three examples",
