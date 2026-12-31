@@ -202,7 +202,7 @@ CALBRIGHT_ROUND = os.path.join(HERE, "reference", "programs", "calbright_catalog
 # no catalog page found, handoffs/20261215/inventory-only on cobix/handoff-20261215-commons-cards). Read first, so its
 # letter replaces an earlier round's B or C. D: not in the catalog, set aside (303). E: a second COCI listing of a
 # program already loaded, out of the denominator and flagged Duplicate in COCI (18). R: a probable rename, which stays
-# in the count and the gap until a person checks it (22). The 49 the catalog prints carry no letter.
+# in the count and the gap at a low score (22). The 49 the catalog prints carry no letter.
 INVENTORY_ONLY_ROUND = os.path.join(HERE, "reference", "programs", "inventory_only_round_2026-12-15.json")
 # The missing-records rounds (S880; Sam, 2026-12-26: "another run at the missing pieces of our college collections"): one
 # verdict for each active program that held no record, from the college's 2026-27 catalog, each with its evidence, date,
@@ -298,7 +298,7 @@ FLAG_WORDS.update({
     "duplicate_in_coci": "Duplicate in COCI: the CO curriculum inventory lists this program twice, and the other "
                          "listing is already collected from the same catalog page.",
     "probable_rename_verify": "Probable rename, to verify: the current catalog prints a program that looks like this "
-                              "one under another title. It stays in the count until a person checks it.",
+                              "one under another title. It stays in the count.",
     CLOSE_MATCH: "Close match, verify: the catalog prints a program close to this one under another title.",
     ITEM1_UNCERTAIN: "Uncertain candidate page: a title-and-award search of the college's catalog found this page "
                      "with a confidence under 85, so it may be a neighboring program's page.",
