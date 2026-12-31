@@ -1,0 +1,146 @@
+{
+ "about": "Pages scripts/live_places.js opens on the published site. must and never are patterns, read without regard to case; quiet files the verdict alone.",
+ "places": [
+  {
+   "name": "The front page",
+   "at": "#cpl-pathways",
+   "must": [
+    "CPL Pathways"
+   ],
+   "never": [
+    "did not load"
+   ]
+  },
+  {
+   "name": "Citrus College's Cal-GETC, as a student sees it",
+   "at": "#cpl-pathways/college/Citrus College/record/45031",
+   "must": [
+    "Cal-GETC",
+    "BIOL"
+   ],
+   "never": [
+    "to reconcile",
+    "Catalog and state file differ"
+   ]
+  },
+  {
+   "name": "Citrus College's Cal-GETC on a phone",
+   "at": "#cpl-pathways/college/Citrus College/record/45031",
+   "width": 390,
+   "must": [
+    "Cal-GETC",
+    "All \\d+ courses"
+   ],
+   "never": [
+    "to reconcile",
+    "Catalog and state file differ"
+   ]
+  },
+  {
+   "name": "Fire technology at Moreno Valley College",
+   "at": "#cpl-pathways/college/Moreno Valley College/record/41745",
+   "must": [
+    "Fire Technology",
+    "Emergency Management"
+   ],
+   "never": [
+    "to reconcile",
+    "Catalog and state file differ"
+   ]
+  },
+  {
+   "name": "A program read again: Fullerton College 18750",
+   "at": "#cpl-pathways/college/Fullerton College/record/18750",
+   "must": [
+    "Theat"
+   ],
+   "never": [
+    "to reconcile",
+    "Catalog and state file differ",
+    "did not load"
+   ]
+  },
+  {
+   "name": "A credential: Emergency Medical Technician",
+   "at": "#cpl-pathways/credential/Emergency Medical Technician",
+   "must": [
+    "Emergency Medical Technician",
+    "Moreno Valley College"
+   ],
+   "never": [
+    "did not load"
+   ]
+  },
+  {
+   "name": "A credential: OSHA 30",
+   "at": "#cpl-pathways/credential/OSHA 30",
+   "must": [
+    "OSHA 30"
+   ],
+   "never": [
+    "did not load"
+   ]
+  },
+  {
+   "name": "An adult school: Chino Valley Adult School",
+   "at": "#cpl-pathways/school/Chino Valley Adult School",
+   "must": [
+    "Chino Valley Adult School"
+   ],
+   "never": [
+    "did not load"
+   ]
+  },
+  {
+   "name": "Credit requests, closed to a visitor",
+   "at": "#cpl-pathways/requests",
+   "must": [
+    "Credit requests",
+    "phrase"
+   ],
+   "never": [
+    "\\[email\\]",
+    "No requests yet"
+   ]
+  },
+  {
+   "name": "The evidence page, where MAP holds the credit",
+   "at": "library/adopt/evidence/?credential=ASE A1: Engine Repair&college=Bakersfield College&course=AUTO B20",
+   "must": [
+    "In MAP",
+    "AUTO B20",
+    "as of"
+   ],
+   "never": [
+    "Draft letter",
+    "did not load"
+   ]
+  },
+  {
+   "name": "The letter to a college, with its contact",
+   "at": "library/adopt/evidence/?credential=CompTIA PenTest%2B&issuer=CompTIA&college=Allan Hancock College&course=AJ 162",
+   "press": [
+    "Draft letter"
+   ],
+   "must": [
+    "Dear",
+    "\\[email\\]"
+   ],
+   "never": [
+    "did not load"
+   ],
+   "quiet": true
+  },
+  {
+   "name": "Program Requirements",
+   "at": "#program-requirements/list",
+   "root": "body",
+   "must": [
+    "Program Requirements"
+   ],
+   "never": [
+    "did not load"
+   ]
+  }
+ ]
+}

@@ -36,7 +36,7 @@ async function visit(browser, row, base, out, i) {
   const settle = async () => { let last = "", still = 0; for (let n = 0; n < 90 && still < 4; n++) { await page.waitForTimeout(400); const t = clean((await read()).words); still = t === last && t.length > 40 && !/\bLoading\b/.test(t) ? still + 1 : 0; last = t; } return still >= 4; };
   const got = { name: row.name, at: row.at, width: row.width || 1440, ok: false };
   try {
-    await page.goto(base + encodeURI(row.at), { waitUntil: "domcontentloaded", timeout: 45000 });
+    await page.goto(base + row.at.replace(/ /g, "%20"), { waitUntil: "domcontentloaded", timeout: 45000 });
     const first = page.getByText("Begin the day"); await page.waitForTimeout(1500); if (await first.count()) await first.first().click();
     got.settled = await settle();
     for (const words of row.press || []) { await page.getByRole("button", { name: words }).filter({ visible: true }).first().click({ timeout: 8000 }); got.settled = await settle(); }

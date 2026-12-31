@@ -1,0 +1,38 @@
+name: Live places
+# Opens the pages on kb/live_places/places.json as a visitor, on the published site with its live database, and files what
+# each one showed (scripts/live_places.js). It reads only: the script stops every request that would write, and masks email
+# addresses. A push that changes kb/live_places/.run on a claude/** branch runs it and commits the report there; so does a
+# dispatch on such a branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['kb/live_places/.run']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-places-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  open:
+    if: github.actor != 'github-actions[bot]' && startsWith(github.ref, 'refs/heads/claude/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install the browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.62.1
+          bash scripts/install_browser.sh node
+      - name: Open the places
+        run: node scripts/live_places.js kb/live_places/latest kb/live_places/places.json
+      - name: File the report
+        run: |
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add kb/live_places/latest && git commit -q -m "Live places: the report" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
