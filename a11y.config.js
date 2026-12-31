@@ -818,7 +818,8 @@ async function seedPathways(page, theme, what, view) {
     if (!b) throw new Error("no button: " + w);
     b.click();
   }, words);
-  if (view) await press(view);
+  // The front page asks who is reading first; a view named here is that answer.
+  if (view) await page.evaluate((w) => { const b = Array.from(document.querySelectorAll("#cpl-pathways-root .cplpf-side")).find((x) => x.querySelector("b").textContent === w); if (!b) throw new Error("no side: " + w); b.click(); }, view);
   if (what === "guide" || what === "end") for (const w of ["Student or future student", "Career", "Starting fresh"].concat(what === "end" ? ["Any college"] : [])) await press(w);
   await page.waitForTimeout(400);
 }
@@ -5497,7 +5498,23 @@ module.exports = {
     title: "CPL Pathways: the front page",
     routes: [{ hash: "cpl-pathways", name: "front" }],
     widths: [320, 390, 768, 1024, 1440],
+    seed: (page) => seedPathways(page, "light", "front", "Student"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-front-ask": {
+    file: "index.html",
+    title: "CPL Pathways: Student, College or Partner, the first question of a visit",
+    routes: [{ hash: "cpl-pathways", name: "front-ask" }],
+    widths: [320, 390, 768, 1440],
     seed: (page) => seedPathways(page, "light", "front"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-front-partner": {
+    file: "index.html",
+    title: "CPL Pathways: the front page, viewed as a partner",
+    routes: [{ hash: "cpl-pathways", name: "front-partner" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedPathways(page, "light", "front", "Partner"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-front-dark": {

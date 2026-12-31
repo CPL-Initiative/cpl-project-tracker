@@ -207,7 +207,9 @@
   function peak() { return el("span", "cplpf-peak", ["Sierra", ridge("cplpf-ridge")]); }
   function face() { var f = el("span", "cplpf-face", [ridge()]); f.setAttribute("aria-hidden", "true"); return f; }
 
-  var say = { view: "student", guided: true };
+  // chosen: a side was pressed, or an address named one; until then the front page asks. A partner reads the college's
+  // pages with a front page of its own, so say.view stays one of two and say.partner tells them apart (Sam, 2026-12-31).
+  var say = { view: "student", guided: true, chosen: false, partner: false };
   var F = { say: say, change: null };
   function changed(what) { if (typeof F.change === "function") F.change(what); }
 
@@ -221,15 +223,16 @@
     P.ask = word(["Ask ", peak()], function () { guided(true); });
     P.student = word("Student", function () { view("student"); });
     P.college = word("College", function () { view("college"); });
+    P.partner = word("Partner", function () { view("partner"); });
     var lab = el("span", null, "View as");
     lab.id = "cplpf-as";
-    P.as = el("span", "cplpf-as", [lab, P.student, P.college]);
+    P.as = el("span", "cplpf-as", [lab, P.student, P.college, P.partner]);
     P.as.setAttribute("role", "group"); P.as.setAttribute("aria-labelledby", "cplpf-as");
     P.who = el("div", "cplpf-who", [P.ask, P.as]);
     P.bar = el("div", "cplpf-bar", [P.way, P.who]);
     P.title = el("h2", "cplpf-title"); P.title.tabIndex = -1;
     P.lead = el("p", "cplpf-lead");
-    P.tools = null;
+    P.tools = null; P.door = null;
     P.head = el("div", "cplpf-head", [P.title, P.lead]);
     P.page = el("h1", "cplpf-page"); P.page.hidden = true;
     P.band = el("div", "cplpf-band cpl-band", [P.page, P.bar, P.head]);
@@ -238,18 +241,20 @@
   }
   function guided(on) { say.guided = on; paint(); changed("guide"); }
   function view(v) {
-    if (say.view === v) return;
-    say.view = v;
+    var partner = v === "partner", side = partner ? "college" : v;
+    if (say.chosen && say.view === side && say.partner === partner) return;
+    say.view = side; say.partner = partner; say.chosen = true;
     paint();
     changed("view");
   }
   function paint() {
     var p = parts();
     p.ask.hidden = !(now && now.ask) || say.guided;
-    p.as.hidden = !(now && now.views);
+    p.as.hidden = !(now && now.views) || !!(now.door && !say.chosen);   // the front page's own question comes first
     p.who.hidden = p.ask.hidden && p.as.hidden;
     p.student.setAttribute("aria-pressed", say.view === "student" ? "true" : "false");
-    p.college.setAttribute("aria-pressed", say.view === "college" ? "true" : "false");
+    p.college.setAttribute("aria-pressed", say.view === "college" && !say.partner ? "true" : "false");
+    p.partner.setAttribute("aria-pressed", say.partner ? "true" : "false");
   }
   // The story stands in the header, and the title moves into it; every other header takes the title back.
   function seatHero(hero) {
@@ -285,11 +290,14 @@
     }
     // The standard's shade lies under a line of words that crosses the light on the header's floor; a story stands on the light itself.
     var tall = o.shape === "tall";
-    p.band.className = "cplpf-band cpl-band " + (tall ? "" : "cpl-band-words ") + "is-" + o.shape + (tall && o.hero === false ? " no-story" : "") + (from.length ? " has-start" : "");
+    p.band.className = "cplpf-band cpl-band " + (tall ? "" : "cpl-band-words ") + "is-" + o.shape + (tall && o.hero === false ? " no-story" : "") + (from.length ? " has-start" : "") + (o.door ? " has-door" : "");
     // COBI's header held the page's first heading. With it off the page, a reader who listens hears the view's name there.
     p.page.hidden = !from.length;
     if (from.length) p.page.textContent = o.title === "CPL Pathways" ? "Credit for Prior Learning Initiative" : "CPL Pathways";
     seatHero(o.shape === "tall" ? o.hero || null : null);
+    // A page's own prompts stand on the blue, under its title and its story.
+    if (p.door !== (o.door || null)) { if (p.door) p.band.removeChild(p.door); p.door = o.door || null; }
+    if (p.door && p.band.lastChild !== p.door) p.band.appendChild(p.door);
     p.head.hidden = !o.title;
     if (p.title.textContent !== (o.title || "")) p.title.textContent = o.title || "";
     paintLead([].concat(o.lead || []));
@@ -437,7 +445,7 @@
 
   F.seek = seek; F.wordsOf = wordsOf; F.sameWork = named;
   F.set = set; F.seat = seat; F.arriveAt = arriveAt; F.strip = strip; F.parts = parts; F.ensureCss = ensureCss;
-  F.el = el; F.clear = clear; F.slashed = slashed; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
+  F.view = view; F.el = el; F.clear = clear; F.slashed = slashed; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
   F.onScreen = function (page) { return !!(P && P.band.isConnected && page && page.parentNode === P.band.parentNode); };
   F.CSS = CSS;
   window.CPL_PATHWAYS_FRAME = F;

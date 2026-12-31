@@ -64,7 +64,8 @@ const cell = (tr, l) => txt(tr.querySelector('[data-l="' + l + '"]'));
   }
   // A color a file names and the page does not hold draws nothing: that is how the phrase's field lost its edge.
   const held = new Set(fs.readFileSync("index.html", "utf8").match(/--[a-z0-9-]+(?=\s*:)/g)), lost = [];
-  fs.readdirSync(".").filter((f) => /^cpl_pathways.*\.js$/.test(f)).forEach((f) => { const t = fs.readFileSync(f, "utf8"), own = new Set(t.match(/--[a-z0-9-]+(?=\s*:)/g) || []); (t.match(/var\(--[a-z0-9-]+\)/g) || []).forEach((v) => { const n = v.slice(4, -1); if (n !== "--token" && !held.has(n) && !own.has(n)) lost.push(f + " " + n); }); });
+  const ours = fs.readdirSync(".").filter((f) => /^cpl_pathways.*\.js$/.test(f)), own = new Set(ours.flatMap((f) => fs.readFileSync(f, "utf8").match(/--[a-z0-9-]+(?=\s*:)/g) || []));   // the frame holds the page's own gutter
+  ours.forEach((f) => { const t = fs.readFileSync(f, "utf8"); (t.match(/var\(--[a-z0-9-]+\)/g) || []).forEach((v) => { const n = v.slice(4, -1); if (n !== "--token" && !held.has(n) && !own.has(n)) lost.push(f + " " + n); }); });
   check("every color the CPL Pathways files name is one the page holds, so the phrase's field has its edge", lost.length === 0 && /cplprq-shut input \{[^}]*border:1px solid var\(--text-muted\)/.test(fs.readFileSync("cpl_pathways_requests.js", "utf8")), lost);
   await q.enter("wrong");
   check("⭐ (b) a phrase that does not match is said, is not kept, and reads no row", /That phrase doesn.t match\./.test(txt(q.page)) && !q.w.localStorage.getItem("cpl_team_pass") && !q.sent.some((s) => s[1] === "cpl_adoption_interest"), [q.sent, txt(q.page)]);

@@ -26,24 +26,39 @@ const V = require("./cpl_pathways_views_page.js");
 const results = [];
 function check(name, ok, why) { results.push([name, !!ok, why]); }
 const txt = V.txt, FILES = ["cpl_pathways_frame.js", "cpl_pathways_front.js", "cpl_pathways_guide.js"];
-const COUNTS = "programs where credit counts", ALL = "programs in all", ADOPT = "programs with credit to adopt";
+const COUNTS = "programs where CPL counts", ALL = /^programs at /, ADOPT = "programs with CPL to adopt";
 const above0 = (k) => V.ROWS.filter((r) => r[k] > 0).length;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
 (async () => {
+  // ── (q) the visit's first question (Sam, 2026-12-31: "require users to select Student or College/Partner") ──
+  let q = await V.open({ unasked: true });
+  const asks = () => [...q.door().querySelectorAll(".cplpf-side")].filter(q.shown).map((b) => txt(b.querySelector("b"))).join();
+  check("⭐ (q) the front page asks who is reading, and nothing else shows until one is pressed", asks() === "Student,College,Partner" && !q.shown(q.root.querySelector(".cplpf-front")) && !q.find("Search") && !q.shown(q.root.querySelector(".cplpf-as")));
+  await q.side("Partner");
+  check("⭐ (q) a partner gets four cards of their own, and reads the college's pages", asks() === "" && [...q.root.querySelectorAll(".cplpf-kinds h3")].filter(q.shown).length === F0(q).PARTNERS.length && q.w.CPL_PATHWAYS_FRAME.say.view === "college" && q.find("Partner").getAttribute("aria-pressed") === "true" && q.find("College").getAttribute("aria-pressed") === "false");
+  check("(q) each word of a card opens something: a view of this tab, or a page that is on the site", F0(q).PARTNERS.every((k) => k[1].every((x) => typeof x[1] === "string" ? fs.existsSync(x[1] + "index.html") : x[1] && x[1].college === "")));
+  await q.press("Certifications with no CPL yet");
+  check("(q) Certifications with no CPL yet is that list", /^#cpl-pathways\/credentials/.test(q.at()), q.at());
+  await q.back(); await q.press("Student");
+  check("⭐ (q) View as goes back to the student's page, with no partner's card", !q.shown(q.root.querySelector(".cplpf-kinds")) && q.w.getComputedStyle(q.root.querySelector(".cplpf-kinds")).display === "none" && q.w.CPL_PATHWAYS_FRAME.say.partner === false);
+  check("(q) the choice is in memory alone", !Object.keys(q.local).length && !Object.keys(q.per).length);
+  q.w.close();
+
   // ── (a) the figures ──
   let p = await V.open({ hold: true });
   const front = p.root.querySelector(".cplpf-front");
   const waits = () => [...front.querySelectorAll(".cplpf-wait")].map(txt);
-  check("⭐ (a) the bare address opens the front page, on every college", front && p.title() === "CPL Pathways" && front.querySelector("select").value === "" && !p.root.querySelector("#cplpw-list"));
+  check("⭐ (a) the bare address opens the front page, on every college", front && p.title() === "CPL Pathways" && p.door().querySelector("select").value === "" && !p.root.querySelector("#cplpw-list"));
   check("(a) while the list is read, each figure and each pathway says Reading, and no figure shows a number", waits().length === 6 && waits().every((t) => t === "Reading") && !front.querySelector(".cplpf-fig"), waits());
-  await p.type(front.querySelector("input"), "weld");
+  await p.type(p.door().querySelector("input"), "weld");
   await p.land();
-  const seen = () => [...front.querySelectorAll(".cplpf-three")][1].textContent.replace(/\s+/g, " ").trim();
+  const seen = () => front.querySelector(".cplpf-figs").textContent.replace(/\s+/g, " ").trim();
   check("⭐ (a) counted from the programs once they land", txt(p.figure(COUNTS)) === String(above0(5)) && txt(p.figure(ALL)) === String(V.ROWS.length) && txt(p.figure("colleges")) === String(V.COLLEGES.length), seen());
   check("(a) nothing still says Reading", !waits().length, waits());
-  check("(a) the colleges counted are those with programs read, never the whole roster", /^Across 5 colleges$/.test(txt([...front.querySelectorAll(".cplpf-h3")].find((h) => /^Across /.test(txt(h))))) && front.querySelectorAll("select option").length > 100);
-  check("⭐ (a) the page took its rows where it stood: the words typed meanwhile are still there", p.root.querySelector(".cplpf-front") === front && front.querySelector("input").value === "weld");
+  check("(a) the colleges counted are those with programs read, never the whole roster", !!p.figure("programs at 5 colleges") && p.door().querySelectorAll("select option").length > 100);
+  check("⭐ (a) the page took its rows where it stood: the words typed meanwhile are still there", p.root.querySelector(".cplpf-front") === front && p.door().querySelector("input").value === "weld");
   p.w.close();
   p = await V.open({ down: true });
   const said = txt(p.root.querySelector(".cplpf-front"));
@@ -72,7 +87,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   for (const [label, at, n] of [[COUNTS, "#cpl-pathways/programs/here", above0(5)], [ALL, "#cpl-pathways/programs", V.ROWS.length], ["colleges", "#cpl-pathways/colleges", V.COLLEGES.length]]) {
     p.figure(label).click(); await p.settle();
     check("⭐ (b) " + label + ": its own address, and as many rows as the figure says", p.at() === at && p.rows().length === n, [p.at(), p.rows().length, n]);
-    check("(b) and the trail names that list", trail() === "CPL Pathways, " + { [COUNTS]: "Programs where credit counts", [ALL]: "Every program", colleges: "Every college" }[label], trail());
+    check("(b) and the trail names that list", trail() === "CPL Pathways, " + { [COUNTS]: "Programs where CPL counts", [ALL]: "Every program", colleges: "Every college" }[label], trail());
     if (label === "colleges") {   // the spreadsheet named each college twice (2026-12-29)
       const files = []; p.w.URL.createObjectURL = (b) => { files.push(b); return "blob:x"; }; p.w.URL.revokeObjectURL = () => {};
       await p.press(/^Download CSV \(/);
@@ -86,7 +101,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   check("⭐ (b) and still names it when another list is opened from there", trail() === "CPL Pathways, Every credential" && p.at() === "#cpl-pathways/credentials", [trail(), p.at()]);
   await p.press("CPL Pathways");
   await p.press("College");
-  check("(b) as a college, the programs it could add to come first", txt(p.figure(ADOPT)) === String(above0(6)) && [...p.root.querySelectorAll(".cplpf-three")][1].firstChild.contains(p.figure(ADOPT)));
+  check("(b) as a college, the programs it could add to come first", txt(p.figure(ADOPT)) === String(above0(6)) && p.root.querySelector(".cplpf-figs").firstChild.contains(p.figure(ADOPT)));
   p.figure(ADOPT).click(); await p.settle();
   check("⭐ (b) and that figure opens them", p.at() === "#cpl-pathways/programs/adopt" && p.rows().length === above0(6), [p.at(), p.rows()]);
   p.w.close();
@@ -125,12 +140,12 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   // ── (d) a search ──
   p = await V.open();
-  let page = p.root.querySelector(".cplpf-front"), box = page.querySelector(".cplpf-own input"), sel = page.querySelector("select");
+  let page = p.root.querySelector(".cplpf-front"), box = p.door().querySelector("input"), sel = p.door().querySelector("select");
   const found = () => p.ways(p.root.querySelector(".cplps > .cplpf-box"));   // the rows of a search (tests/cpl_pathways_search.test.js guards the rest of it)
-  const find = async (words, college) => { box.value = words; sel.value = college || ""; page.querySelector(".cplpf-own").dispatchEvent(new p.w.Event("submit", { bubbles: true, cancelable: true })); await p.settle(); };
+  const find = (words, college) => p.look(words, college || "");
   await find("ironworker");
   check("⭐ (d) the words open the search, on every college's pathways that name the work, the most credit first", p.at() === "#cpl-pathways/search/ironworker" && found().join("|") === "Field Ironworkers|Construction Technology|Ironworker Safety", [p.at(), found()]);
-  check("(d) its title is the search, its line counts the colleges in the rows", p.title() === "Ironworker" && p.lead() === "2 colleges offer it. Credit counts at both.", p.lead());
+  check("(d) its title is the search, its line counts the colleges in the rows", p.title() === "Ironworker" && p.lead() === "2 colleges offer it. CPL counts at both.", p.lead());
   await p.back();
   check("⭐ (i) Back returns to the front page with the words still typed", p.at() === "#cpl-pathways" && p.root.querySelector(".cplpf-front") === page && box.value === "ironworker");
   await find("iron");
@@ -144,43 +159,37 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   await p.back(); await find("osha 30");
   check("⭐ (d) a credential is found by its name where no program has it", p.at() === "#cpl-pathways/search/osha%2030" && p.ways(p.part("Credentials that earn credit")).join() === "OSHA 30", [p.at(), p.ways()]);
   await p.back(); await find("zither repair");
-  check("(d) words nothing carries say so, and offer the way on", /No program is named \u201czither repair\u201d/.test(txt(p.root)) && !!p.find("Find pathways") && !!p.find("See all programs"), p.at());
+  check("(d) words nothing carries say so, and offer the way on", /No program is named \u201czither repair\u201d/.test(txt(p.root)) && !!p.find("See all programs"), p.at());
   await p.back();
-  check("(d) four searches one press away", F.SEARCHES.length === 4 && F.SEARCHES.every((w) => !!p.find(w)));
-  sel.value = "Cerritos College";
-  await p.press("Welding");
-  check("⭐ (d) a popular search keeps the college chosen", p.at() === "#cpl-pathways/college/Cerritos%20College/search/Welding" && found().join() === "Welding", [p.at(), found()]);
-
   // ── (f) nothing stored, nothing sent ──
   check("⭐ (f) nothing is stored", !Object.keys(p.local).length && !Object.keys(p.per).length, [p.local, p.per]);
   check("⭐ (f) no request holds the words typed, and none writes", !p.asked.some((a) => /iron|welding|osha|zither/i.test(decodeURIComponent(a.url + a.body)) || a.method !== "GET"), p.asked.map((a) => a.url).filter((u) => /iron|weld|osha/i.test(u)));
   p.w.close();
   p = await V.open();
-  check("(f) a new visit starts empty, on every college", [...p.root.querySelectorAll(".cplpf-front input")].every((i) => i.value === "") && p.root.querySelector(".cplpf-front select").value === "");
+  check("(f) a new visit starts empty, on every college", [...p.door().querySelectorAll("input")].every((i) => i.value === "") && p.root.querySelector(".cplpf-door select").value === "");
 
   // ── (e) as a college ──
-  page = p.root.querySelector(".cplpf-front"); box = page.querySelector(".cplpf-own input"); sel = page.querySelector("select");
-  const order = () => [...page.querySelectorAll(".cplpf-own label")].map((l) => l.firstChild.nodeValue).join(" | ");
-  check("(e) a student is asked for the career first", order() === "Career, program or credential | College" && !!p.find("Find pathways"), order());
+  page = p.root.querySelector(".cplpf-front"); box = p.door().querySelector("input"); sel = p.door().querySelector("select");
+  check("(e) a student may search every college", txt(sel.options[0]) === "Every college");
   box.value = "nursing";
   await p.press("College");
-  check("⭐ (e) a college is asked for its name first, and the words typed stay", order() === "Your college | Program or credential" && !!p.find("Open my college") && box.value === "nursing", order());
+  check("⭐ (e) a college is asked for its name, and the words typed stay", txt(sel.options[0]) === "Choose your college" && box.value === "nursing", txt(sel.options[0]));
   check("(e) View as says which, with no color alone", p.find("College").getAttribute("aria-pressed") === "true" && p.find("Student").getAttribute("aria-pressed") === "false");
   box.value = "";
-  await p.press("Open my college");
-  const note = page.querySelector("#cplpf-ask-say");
+  await p.press("Search");
+  const note = p.door().querySelector("#cplpf-ask-say");
   check("⭐ (e) without a college it says so, stays, and puts the keyboard on the list of colleges", p.at() === "#cpl-pathways" && txt(note) === "Choose your college first." && p.w.document.activeElement === sel && sel.getAttribute("aria-describedby") === note.id, [p.at(), txt(note)]);
   await p.choose(sel, "Cerritos College");
   check("(e) choosing one takes the note away", txt(note) === "" && !sel.hasAttribute("aria-invalid"));
-  await p.press("Open my college");
+  await p.press("Search");
   check("(e) then it opens the college's page", p.at() === "#cpl-pathways/college/Cerritos%20College", p.at());
 
   // ── (i) Back, the side menu, another tab ──
   await p.back();
   check("(i) Back keeps the college and the side picked", p.at() === "#cpl-pathways" && sel.value === "Cerritos College" && p.find("College").getAttribute("aria-pressed") === "true");
-  await p.press("Open my college"); await p.menu();
+  await p.press("Search"); await p.menu();
   check("⭐ (i) the side menu's press on the open tab opens the front page", p.at() === "#cpl-pathways" && p.title() === "CPL Pathways" && !!p.root.querySelector(".cplpf-front"), [p.at(), p.title()]);
-  await p.press("Open my college"); await p.leave("exhibits"); await p.menu();
+  await p.press("Search"); await p.leave("exhibits"); await p.menu();
   check("⭐ (i) a reader back from another tab finds the view as they left it, under its own address", p.title() === "Cerritos College" && !!p.root.querySelector(".cplpc") && p.at() === "#cpl-pathways/college/Cerritos%20College", [p.at(), p.title()]);
   p.w.CPL_SESSION.stashReturnTab("cpl-pathways");
   check("(i) a sign-in link returns to the view on screen", JSON.parse(p.local.cpl_sb_return_tab).tab === "cpl-pathways/college/Cerritos%20College", p.local.cpl_sb_return_tab);
@@ -190,7 +199,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   // A press that opens a list under another title is a step of its own; a change inside a list rewrites the step in hand.
   p = await V.open();
   const LISTED = /^See (all 2 programs|as a list)$/;   // one program found has nothing to count
-  await p.press("Welding"); await p.press(LISTED);
+  await p.look("Welding"); await p.press(LISTED);
   let was = [p.at(), p.title(), p.rows().join()].join(" ");
   const back = async () => { await p.back(); return [p.at(), p.title(), p.rows().join()].join(" "); };
   await p.press("See all programs");
@@ -199,7 +208,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   check("⭐ (i) and Back from there is the search's list again, not the page before it", now === was, [now, was]);
   await p.back(); await p.back();
   check("(i) then the search, then the front page", p.at() === "#cpl-pathways", p.at());
-  await p.choose(p.root.querySelector(".cplpf-front select"), "Cerritos College"); await p.press("Welding"); await p.press(LISTED);
+  await p.choose(p.root.querySelector(".cplpf-door select"), "Cerritos College"); await p.look("Welding"); await p.press(LISTED);
   was = [p.at(), p.title(), p.rows().join()].join(" ");
   for (const [words, name, opens] of [["All of Cerritos College", "the link beside the switch", "/programs"], ["Cerritos College", "the trail", ""]]) {
     await p.press(words);
@@ -239,14 +248,18 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   // ── (g) a reviewer's part ──
   p = await V.open();
   check("⭐ (g) signed out: no record check on the front page, and none among the List's filters", !/Catalog check|low confidence|confirmed/i.test(txt(p.root.querySelector(".cplpf-front"))));
-  await p.press("Find pathways");
+  await p.press("Search");
   check("(g) a student's List has no Low confidence and no Fails a check, and nobody's has Confirmed", !/Confirmed|Low confidence|Fails a check/.test(txt(p.root.querySelector("#cplpwl-filters"))));
   p.w.close();
   const lowOne = (l) => { l.low = [[2, 62, [0]]]; l.flags = ["Few of its courses match."]; return l; };
   p = await V.open({ reviewer: true, list: lowOne });
   page = p.root.querySelector(".cplpf-front");
-  const heads = [...page.querySelectorAll("h3")].map(txt);
-  check("⭐ (g) signed in: the record checks, last on the page", heads[heads.length - 1] === "Catalog checks, for signed-in reviewers" && txt(p.figure("programs with low confidence")) === "1", heads);
+  const heads = () => [...page.querySelectorAll("h3")].filter(p.shown).map(txt), CHECKS = "Catalog checks, for signed-in reviewers";
+  check("⭐ (g) a reviewer who reads as a student sees no check (Sam, 2026-12-31: \"not the sections on low confidence and gaps showing to students\")", !heads().includes(CHECKS) && !p.figure("programs with low confidence"), heads());
+  await p.press("Partner");
+  check("⭐ (g) nor as a partner", !heads().includes(CHECKS) && !p.figure("programs with low confidence"), heads());
+  await p.press("College");
+  check("⭐ (g) as a college: the record checks, last on the page", heads()[heads().length - 1] === CHECKS && txt(p.figure("programs with low confidence")) === "1", heads());
   p.figure("programs with low confidence").click(); await p.settle();
   check("(g) the figure opens the programs it counts", p.at() === "#cpl-pathways/programs/low" && p.rows().join() === "Ironworker Safety", [p.at(), p.rows()]);
   await p.back();
@@ -265,7 +278,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   check("(h) the stories turn while the header is on screen", running() === 1, running());
   await p.press("Pause photos");
   check("⭐ (h) Pause photos stops them and offers Play photos", running() === 0 && !!p.find("Play photos"));
-  await p.press("Welding");
+  await p.look("Welding");
   check("(h) the story leaves with the front page, and the title comes with the header", !p.root.querySelector(".shh") && p.title() === "Welding");
   p.w.close();
   p = await V.open({ still: true });
@@ -322,8 +335,8 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   check("(l) and Sierra stands beside it, her box and nothing to read", /^Ask Sierra ?Hide ?Ask$/.test(txt(p.root.querySelector(".cplpf-guide"))), txt(p.root.querySelector(".cplpf-guide")));
   await p.press("CPL Pathways");
   check("(l) and the visit stays on that side", p.find("College").getAttribute("aria-pressed") === "true");
-  await p.choose(p.root.querySelector(".cplpf-front select"), "Cerritos College");
-  await p.press("Open my college"); await p.press("Apprenticeship: Field Ironworkers");
+  await p.choose(p.root.querySelector(".cplpf-door select"), "Cerritos College");
+  await p.press("Search"); await p.press("Apprenticeship: Field Ironworkers");
   check("⭐ (l) so the next program opens on it", ON(p)[1] === "College", ON(p));
   p.w.close();
   p = await arriveLate("#cpl-pathways/college/Cerritos%20College/record/42158/public");
@@ -357,7 +370,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   check("(k) the story's header stands on the light as the funding page's does", !shaded(), bandOf());
   await p.press("Guided choices");
   const guideShade = shaded();
-  await p.press("CPL Pathways"); await p.press("Welding");
+  await p.press("CPL Pathways"); await p.look("Welding");
   check("⭐ (k) and where a line of words crosses the light on the header's floor, the standard's shade lies under it", guideShade && shaded(), bandOf());
   await p.press("CPL Pathways");
   const all = FILES.map((f) => fs.readFileSync(f, "utf8"));

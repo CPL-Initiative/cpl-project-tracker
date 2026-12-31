@@ -102,6 +102,7 @@
     }
     yours();
     add(who);
+    if (t.sure) add(t.sure(code));   // the overall confidence, for a student (cpl_pathways_way.js)
 
     var learn = section(t, "learn", "Learning outcomes"), aims = el("section", "aims");
     add(learn);

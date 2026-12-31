@@ -111,7 +111,7 @@
     if (c) stop("Class", c.school, m.school || m.classes.length < 2 ? c.name : some(m.classes, "program"), function () { reveal(V.classes); });
     out.push({ name: "Certification", strong: m.title, text: m.issuer, at: true });
     if (m.here) stop("Credit", m.here.units ? "Up to " + w.amount(m.here.units, null, "units") : "Credit", (m.here.codes.length ? w.said(few(m.here.codes, m.here.more)) + " at " : "At ") + w.short(ctx.college), function () { reveal(V.credit); });
-    else if (ctx.college) stop("Credit", "No credit yet", m.could.length ? w.said(few(m.could)) + (m.could.length === 1 ? " fits it" : " fit it") : "", function () { reveal(V.credit); });
+    else if (ctx.college) stop("Credit", "No CPL yet", m.could.length ? w.said(few(m.could)) + (m.could.length === 1 ? " fits it" : " fit it") : "", function () { reveal(V.credit); });
     else stop("Credit", n ? w.many(n, "college") : "No college yet", n ? w.short(m.credit[0].college) + (n > 1 ? " " + some(m.credit, "college") : "") : "", n ? function () { reveal(V.credit); } : null);
     if (!ctx.college) { if (n || m.fits.length) stop("Program", "Pick a college", "", ctx.pick); return out; }
     if (!p) return out;

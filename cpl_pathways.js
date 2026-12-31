@@ -3915,7 +3915,7 @@
     return {
       rec: rec, college: college, control: control, title: prog.title || "", award: prog.award || "", way: wayWith(college, control), at: wayAt, part: part, openPart: openPart, closePart: closePart, hand: hand && hand.way, entry: hand, bs: bs || null,
       facts: function (c) { return wayFacts(college, c); }, field: fieldPage, trained: rec ? certGroups(rec, certCache.colleges[college]).trained : [],
-      student: roepView.who === "public", reviewer: !!roepSession(), note: more.note || "", failed: more.failed || "",
+      student: roepView.who === "public", staff: roepView.who !== "public" && !(frame() && frame().say.partner), reviewer: !!roepSession(), note: more.note || "", failed: more.failed || "",
       again: function () { openRoepProgram(page.host, page.prog); }, bare: !home, open: openStop, P: PARTS, said: sierraBeside,
       ask: function () { return askAbout(rec); }, toCollege: function () { goTo({ college: college }); }, toCredential: function (names) { return credentialDoor(college, names); },
       classes: function (title) { var S = window.CPL_PATHWAYS_SCHOOL; return S ? S.near(title, college) : null; }, toClass: function (title, school) { goTo({ college: college, cred: title, school: school }); },
@@ -4703,13 +4703,15 @@
     return readOnce(collegeReads, college, function () { return readCollegeStatusWith(college, readCollegeRows(college)); });
   }
   var CPLPW_FILTERS = [["", "All"], ["degree", "Degrees"], ["cert", "Certificates"], ["noncredit", "Noncredit"],
-    ["map", "Course maps"], ["here", "CPL here"], ["none", "No credit yet"], ["adopt", "Could adopt"], ["consider", "For consideration"],
+    ["map", "Course maps"], ["here", "CPL here"], ["none", "No CPL yet"], ["adopt", "Could adopt"], ["consider", "For consideration"],
     ["low", "Low confidence"], ["fail", "Fails a check"]];
   // Low confidence is among the filters of the College view and of a reviewer; its address opens it for anyone. Fails a
   // check is a reviewer's, and the checks are read one college at a time, so it needs one.
   function filtersShown() {
-    return CPLPW_FILTERS.filter(function (f) { return f[0] === "low" ? listMem.L.f === "low" || !!roepSession() || !!frame() && frame().say.view === "college" : f[0] !== "fail" || !!roepSession() && !!listMem.college; });
+    return CPLPW_FILTERS.filter(function (f) { return f[0] === "low" ? listMem.L.f === "low" || checksShow() : f[0] !== "fail" || checksShow() && !!roepSession() && !!listMem.college; });
   }
+  // What the catalog checks found is a college's to read, never a student's or a partner's, signed in or not (Sam, 2026-12-31).
+  function checksShow() { var f = frame(); return f ? f.say.view === "college" && !f.say.partner : !!roepSession(); }
   function filterShown(id) { return id === "low" || filtersShown().some(function (f) { return f[0] === id; }); }
   function pathwayRows(items, idxs, dir, directory, recs) {
     var byCtl = {};
@@ -5225,7 +5227,7 @@
   function viewerAsSaid() {
     var F = frame();
     if (!F) return;
-    if (sideNamed) F.say.view = sideNamed;
+    if (sideNamed) { F.say.view = sideNamed; F.say.chosen = true; }
     sideNamed = null;
     roepView.who = F.say.view === "student" ? "public" : "college";
   }
@@ -5502,10 +5504,10 @@
     return trail;
   }
   // A List by what it shows.
-  var LISTS = { degree: "Degrees", cert: "Certificates", noncredit: "Noncredit programs", map: "Course maps", here: "Programs where credit counts", adopt: "Programs with credit to adopt",
+  var LISTS = { degree: "Degrees", cert: "Certificates", noncredit: "Noncredit programs", map: "Course maps", here: "Programs where CPL counts", adopt: "Programs with CPL to adopt",
     consider: "Programs for consideration", low: "Programs with low confidence", fail: "Programs that fail a check" };
-  var CREDS = { "adult-ed": "Credentials adult schools teach toward", noncredit: "Credentials noncredit programs teach toward", "no-credit": "Credentials with no credit yet" };
-  var CRED_FILTERS = [["", "All credentials"], ["adult-ed", "Adult ed"], ["noncredit", "Noncredit"], ["no-credit", "No credit yet"]];
+  var CREDS = { "adult-ed": "Credentials adult schools teach toward", noncredit: "Credentials noncredit programs teach toward", "no-credit": "Credentials with no CPL yet" };
+  var CRED_FILTERS = [["", "All credentials"], ["adult-ed", "Adult ed"], ["noncredit", "Noncredit"], ["no-credit", "No CPL yet"]];
   function listTitle(L) { return L.lens === "creds" ? CREDS[filterOn(L)] || "Every credential" : L.lens === "colleges" ? "Every college" : LISTS[L.f] || "Every program"; }
   /* A view just opened starts at the top, with its title, or its way back, in the keyboard's hands. A List opened on some
      of its rows starts at the figure or the word that names them, so the rows are in sight. */
@@ -6277,7 +6279,7 @@
         header(typed() ? sentence(typed()) : listTitle(L), reading ? readingLine
           : L.lens === "creds" ? (none ? "No program" + at + " is named \u201c" + typed() + "\u201d. " : "") + credsFound(none, at)
           : !rs.length ? "" : statNum(rs.length) + (rs.length === 1 ? " program" : " programs") + (college ? at : " at " + statNum(n) + (n === 1 ? " college" : " colleges")) + "." +
-            (here ? " Credit counts in " + (here === rs.length ? (here === 1 ? "it." : "all of them.") : statNum(here) + " of them.") : " None counts credit yet."));
+            (here ? " CPL counts in " + (here === rs.length ? (here === 1 ? "it." : "all of them.") : statNum(here) + " of them.") : " None counts credit yet."));
       }
       /* The List's own lead, counted from the rows it shows: "16 of 305 programs at Cerritos College." */
       function listLead() {
@@ -6308,7 +6310,7 @@
           return L.f === "map" ? many(n, "course map") + " or " + (n === 1 ? "degree" : "degrees") + " with no catalog record" + of + "." : statNum(n) + " of " + many(rs.length, "program") + of + ".";
         }
         here = rs.filter(function (r) { return r.h > 0; }).length;
-        return many(rs.length, "program") + of + "." + (here && roepTable.counted ? " Credit counts in " + statNum(here) + " of them." : "");
+        return many(rs.length, "program") + of + "." + (here && roepTable.counted ? " CPL counts in " + statNum(here) + " of them." : "");
       }
       /* No program carries every word typed: what does, the credentials first and then each word alone, with its count. The
          search box stays, and the empty table and its filters step aside. */
@@ -6467,8 +6469,8 @@
         card(cs ? statNum(cs.here.length) : adoptState.error ? "TBA" : "Reading", "Credentials", state
           ? "Earn credit"
           : "Earn credit here" + (cs ? "; " + statNum(cs.could.length) + " more to adopt" : ""), "creds");
-        card(fig(count(function (r) { return r.h > 0; })), "CPL here", "Programs where credit counts", "here", notYet);
-        card(fig(count(function (r) { return r.ad > 0; })), "Could adopt", "Programs with credit to adopt", "adopt", notYet);
+        card(fig(count(function (r) { return r.h > 0; })), "CPL here", "Programs where CPL counts", "here", notYet);
+        card(fig(count(function (r) { return r.ad > 0; })), "Could adopt", "Programs with CPL to adopt", "adopt", notYet);
         // The fourth card counts programs too (Sam, 2026-11-06, call 1: "Yes to all"), so every card opens the List.
         card(fig(count(function (r) { return r.c > 0; })), "For consideration", "Programs a statewide recommendation names", "consider", notYet);
         // No Confirmed card: a person's confirm is a score input, never a count on the front (Sam, 2026-11-30; S758).
@@ -6591,7 +6593,7 @@
     var F = frame(), was = part, who = roepView.who, lay = roepView.lay, held;
     part = partIn(plan);
     roepView.lay = plan.words.term ? "term" : "req";
-    F.say.view = plan.words.public ? "student" : "college";
+    F.say.view = plan.words.public ? "student" : "college"; F.say.chosen = true;
     viewerAsSaid();
     held = holdPart(page.rec);
     if (who !== roepView.who || lay !== roepView.lay) redrawWay();

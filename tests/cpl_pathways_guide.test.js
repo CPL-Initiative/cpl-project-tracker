@@ -71,7 +71,7 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   check("⭐ (b) the figure said is the figure the opened page shows", !differ.length, differ.slice(0, 5));
   const know = (said) => { again(); said.forEach((a) => { if (picks().some((b) => txt(b) === a)) pick(a); else use(a); }); return say(); };
   const student = "Student or future student", trade = "Apprenticeship or job training";
-  check("(b) an apprenticeship, any college: the programs so named, and how many count credit", know([student, "Career", trade, ANY]) === "1 apprenticeship program at 1 college. Credit counts in it.", say());
+  check("(b) an apprenticeship, any college: the programs so named, and how many count credit", know([student, "Career", trade, ANY]) === "1 apprenticeship program at 1 college. CPL counts in it.", say());
   check("(b) a card, license or exam: the credentials that earn credit somewhere, and never one that earns none", know([student, "Career", "Safety card, license, exam", ANY]) === "4 credentials earn credit at a California community college.", say());
   check("⭐ (b) where a college has none, it says so and opens what other colleges have", /^No program at Santiago Canyon College counts credit yet\. 9 at other colleges do\.$/.test(know([student, "Career", "Starting fresh", NONE])), say());
   check("⭐ (a) someone who served and says they start fresh is shown what their service earns", know(["Service member or veteran", "Credit for experience", "Starting fresh", ANY]) === "1 credential from military training earns credit. Start with Military Police: 1 college credits it.", say());
@@ -120,12 +120,12 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   check("⭐ (c) Go on alone, in the guide, is the front page", p.at() === "#cpl-pathways" && !!p.root.querySelector(".cplpf-front"));
   await p.press("Guided choices");
   check("(c) a guide opened again starts at the first question", q() === "About you");
-  await p.back(); await p.press("Welding");
+  await p.back(); await p.look("Welding");
   check("(c) a reader on their own is offered Sierra on the page, once", !strip() && p.buttons().filter((b) => /^Ask Sierra$/.test(txt(b))).length === 1);
 
   // ── (e) the college step ──
   await p.back();
-  const front = p.root.querySelector(".cplpf-front select");
+  const front = p.root.querySelector(".cplpf-door select");
   await p.choose(front, "Norco College");
   await p.press("Guided choices");
   pick(student); pick("Career"); pick("Starting fresh");
@@ -168,7 +168,7 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   p.w.close();
   p = await V.open({ table: "uncounted", hash: "#cpl-pathways/guide" });
   pick(student); pick("Career"); pick("Starting fresh"); pick(ANY);
-  check("(f) counts that never come: the programs are offered, and no count is made up", /^The credit counts did not load\.$/.test(say()) && !!go(), body());
+  check("(f) counts that never come: the programs are offered, and no count is made up", /^The CPL counts did not load\.$/.test(say()) && !!go(), body());
   p.w.close();
   p = await V.open({ noCredentials: true, hash: "#cpl-pathways/guide" });
   pick(student); pick("Career"); pick("Safety card, license, exam"); pick(ANY);

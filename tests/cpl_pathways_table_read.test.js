@@ -134,8 +134,8 @@ function recordTexts(w, root, colleges) {
 }
 // The program on screen: its name in the header, how many of its courses are drawn, and what the page says of the record.
 function onScreen(root) {
-  const p = DRIVE.pageParts(root), src = root.querySelector(".cplpy-source");
-  return { title: p.title, cards: p.tiles.length, says: src ? src.textContent : "", main: (root.querySelector(".cplpy-main") || { textContent: "" }).textContent };
+  const p = DRIVE.pageParts(root), said = [...root.querySelectorAll(".cplpy-main .cplpy-sure, .cplpy-source")];
+  return { title: p.title, cards: p.tiles.length, says: said.map((x) => x.textContent).join(" "), main: (root.querySelector(".cplpy-main") || { textContent: "" }).textContent };
 }
 function pickRecord(w, root, title) {
   if (DRIVE.openPathway(w, root, null, title)) return true;

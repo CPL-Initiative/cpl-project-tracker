@@ -36,20 +36,19 @@ const LISTS = [
     p.w.matchMedia = (q) => ({ matches: wide !== false && /min-width/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
     p.w.fetch = (url, x) => { const u = decodeURIComponent(String(url)); if (!/courses:display->courses/.test(u)) return was(url, x); reads.push(u); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(/courses=match\./.test(u) ? LISTS : COUNTS))) }); };
     const send = async (form, words) => { form.querySelector("input").value = words; form.dispatchEvent(new p.w.Event("submit", { bubbles: true, cancelable: true })); await p.settle(); await p.settle(); };
-    return Object.assign(p, { asks, reads, strip: () => p.root.querySelector(".cplpf-guide"), tell: (words) => send(p.root.querySelector(".cplpf-doors form"), words), ask: (words) => send(p.root.querySelector(".cplpf-gask"), words) });
+    return Object.assign(p, { asks, reads, strip: () => p.root.querySelector(".cplpf-guide"), tell: (words) => send(p.root.querySelector(".cplpf-row"), words), ask: (words) => send(p.root.querySelector(".cplpf-gask"), words) });
   }
 
   // ── (a) one way in ──
   let p = await open();
-  const doors = p.root.querySelector(".cplpf-doors"), forms = [...doors.querySelectorAll("form")];
-  check("⭐ (a) one box holds both ways, Sierra's first", p.root.querySelectorAll(".cplpf-doors").length === 1 && forms.length === 2 && /^Start with/.test(txt(forms[0])) && /^Or look on your own/.test(txt(forms[1])), forms.map(txt));
-  check("⭐ (a) one filled button, hers", [...p.root.querySelectorAll(".cplpf-front .cplpf-go:not(.second)")].map(txt).join() === "Ask Sierra", [...p.root.querySelectorAll(".cplpf-front .cplpf-go")].map(txt));
-  const hers = forms[0].querySelector("input");
-  check("(a) her field has a label, and an example that names a college on the list", txt(forms[0].querySelector("label")) === "Tell Sierra what you have and where you want to go" && [...p.root.querySelectorAll(".cplpf-own option")].some((o) => o.value && hers.placeholder === "I have a POST certificate and want to go to " + o.value), hers.placeholder);
+  const oneRow = p.root.querySelector(".cplpf-row"), hers = oneRow.querySelector("input"), acts = [...p.door().querySelectorAll(".cplpf-row button")].map(txt);
+  check("⭐ (a) one row in the header holds both ways, Sierra's first (Sam, 2026-12-31)", !!p.root.querySelector(".cplpf-band .cplpf-door .cplpf-row") && acts.join() === "Ask Sierra,Search" && !p.root.querySelector(".cplpf-front form"), acts);
+  check("⭐ (a) one filled button, hers", [...p.door().querySelectorAll(".cplpf-go:not(.second)")].map(txt).join() === "Ask Sierra", acts);
+  check("(a) her field has a label, and an example that names a college on the list", hers.getAttribute("aria-label") === "What you have, and where you want to go" && [...oneRow.querySelectorAll("option")].some((o) => o.value && hers.placeholder.endsWith(" " + o.value)), hers.placeholder);
   check("(a) the few choices to tap stay one press away", !!p.find("Guided choices"));
   check("(a) no line about her stands on the home screen, whose first box is hers", !p.strip());
   await p.tell("  ");
-  check("⭐ (a) nothing typed says what to type, and stays", p.at() === "#cpl-pathways" && txt(p.root.querySelector("#cplpf-say-note")) === "Type what you have, or where you want to go." && p.w.document.activeElement === hers && !p.asks.length, p.at());
+  check("⭐ (a) nothing typed says what to type, and stays", p.at() === "#cpl-pathways" && txt(p.root.querySelector("#cplpf-ask-say")) === "Type what you have, or where you want to go." && p.w.document.activeElement === hers && !p.asks.length, p.at());
 
   // ── (b) the sentence, and (d) what the reader holds ──
   await p.tell("I have an OSHA 30 card and want to go to Cerritos");
@@ -121,7 +120,7 @@ const LISTS = [
   await p.press("Hide");
   const kept = p.at();
   check("⭐ (c) Hide takes her line away and moves nothing", !p.strip() && p.at() === kept);
-  await p.press("CPL Pathways"); await p.press("Welding");
+  await p.press("CPL Pathways"); await p.side("Student"); await p.look("Welding");
   check("(c) for the visit, with one way to bring her back", !p.strip() && p.buttons().filter((b) => txt(b) === "Ask Sierra").length === 1, p.buttons().map(txt));
   check("⭐ (c) nothing typed is stored", !Object.keys(p.local).length && !Object.keys(p.per).length, [p.local, p.per]);
   p.w.close();
