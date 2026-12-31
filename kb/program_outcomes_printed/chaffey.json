@@ -1,0 +1,72 @@
+{
+ "_readme": "The learning outcomes Chaffey College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Chaffey College",
+ "slug": "chaffey",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726"
+ ],
+ "places": "kb/program_outcomes_places/chaffey.json",
+ "counts": {
+  "programs": 2,
+  "with_outcomes": 2,
+  "with_control_number": 2,
+  "outcomes": 6
+ },
+ "programs": [
+  {
+   "key": "Nursing: Vocational – A.S. Degree",
+   "title": "Nursing: Vocational",
+   "award": "A.S. Degree",
+   "control_number": "04789",
+   "department": null,
+   "address": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19130",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon the successful completion of this program, students should be able to:",
+    "Demonstrate the knowledge and skills to provide safe and effective nursing care.",
+    "Identify vital questions, problems or issues and communicate effectively other members of the health care team.",
+    "Demonstrate academic skills that prepare them to participate in all domains of society: civically, economically, and politically."
+   ],
+   "outcomes": [
+    "Demonstrate the knowledge and skills to provide safe and effective nursing care.",
+    "Identify vital questions, problems or issues and communicate effectively other members of the health care team.",
+    "Demonstrate academic skills that prepare them to participate in all domains of society: civically, economically, and politically."
+   ],
+   "named": [
+    "Nursing: Vocational - A.S. Degree",
+    "Program Control Number: 04789"
+   ],
+   "page_sha256": "37052ae7a30d7b7b1e3b7a54f1bbabe79399b7084b9b908bbab3654348c9ed79"
+  },
+  {
+   "key": "Nursing: Vocational – Certificate of Achievement",
+   "title": "Nursing: Vocational",
+   "award": "Certificate of Achievement",
+   "control_number": "20722",
+   "department": null,
+   "address": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19128",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon the successful completion of this program, students should be able to:",
+    "Demonstrate the knowledge and skills necessary to provide safe and effective nursing care.",
+    "Demonstrate the skills needed to pass the NCLEX State Board Examination.",
+    "Identify vital questions, problems or issues and communicate effectively with other members of the health care team."
+   ],
+   "outcomes": [
+    "Demonstrate the knowledge and skills necessary to provide safe and effective nursing care.",
+    "Demonstrate the skills needed to pass the NCLEX State Board Examination.",
+    "Identify vital questions, problems or issues and communicate effectively with other members of the health care team."
+   ],
+   "named": [
+    "Nursing: Vocational - Certificate of Achievement",
+    "Program Control Number: 20722"
+   ],
+   "page_sha256": "702e6e823c4050633778259eeb24aeb3c699492227138f320daae7633a0f0f6d"
+  }
+ ]
+}

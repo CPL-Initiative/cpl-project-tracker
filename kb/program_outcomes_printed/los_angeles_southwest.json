@@ -1,0 +1,49 @@
+{
+ "_readme": "The learning outcomes Los Angeles Southwest College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Los Angeles Southwest College",
+ "slug": "los_angeles_southwest",
+ "road": "catalog_pdf",
+ "source": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+ "read_date": "2026-12-28",
+ "read_runs": [
+  "52430618297"
+ ],
+ "places": "kb/program_outcomes_places/los_angeles_southwest.json",
+ "text_sha256": "355cd5432cca17293d65f8c48287120cda46bb0d2c7e4e3afe49a1845b574f54",
+ "counts": {
+  "programs": 1,
+  "with_outcomes": 1,
+  "with_control_number": 0,
+  "outcomes": 3
+ },
+ "programs": [
+  {
+   "key": "p.160 ACADEMIC SUCCESS – CERTIFICATE OF COMPETENCY",
+   "title": "ACADEMIC SUCCESS",
+   "award": "CERTIFICATE OF COMPETENCY",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=160",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Demonstrate basic reading and writing skills to successfully undertake or",
+    "progress in college level courses",
+    "2. Demonstrate basic math skills to successfully undertake or progress in",
+    "college level courses",
+    "3. Document their educational goals and develop and utilize an action plan",
+    "to undertake and progress in an academic or CTE program."
+   ],
+   "outcomes": [
+    "Demonstrate basic reading and writing skills to successfully undertake or progress in college level courses",
+    "Demonstrate basic math skills to successfully undertake or progress in college level courses",
+    "Document their educational goals and develop and utilize an action plan to undertake and progress in an academic or CTE program."
+   ],
+   "named": [
+    "CERTIFICATE OF COMPETENCY",
+    "ACADEMIC SUCCESS"
+   ]
+  }
+ ]
+}

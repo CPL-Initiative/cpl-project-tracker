@@ -1,0 +1,100 @@
+{
+ "_readme": "The learning outcomes Lemoore College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Lemoore College",
+ "slug": "lemoore",
+ "road": "catalog_page",
+ "source": "https://westhillslemoore.elumenapp.com/catalog/26-27/",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52889235215"
+ ],
+ "places": "kb/program_outcomes_places/lemoore.json",
+ "counts": {
+  "programs": 3,
+  "with_outcomes": 3,
+  "with_control_number": 0,
+  "outcomes": 11
+ },
+ "programs": [
+  {
+   "key": "Information Technology – A.A. Degree",
+   "title": "Information Technology",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,information-technology-aa-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Information Technology (AA)",
+    "PSLO 1: Students will be able to describe the role of information technology professionals in an organization.",
+    "PSLO 2: Students will be able to demonstrate competency in one of the three information technology concentrations.",
+    "PSLO 3: Students will be able to apply knowledge of information technology to evaluate current processes and provide meaningful input in a technology-centered team setting."
+   ],
+   "outcomes": [
+    "Students will be able to describe the role of information technology professionals in an organization.",
+    "Students will be able to demonstrate competency in one of the three information technology concentrations.",
+    "Students will be able to apply knowledge of information technology to evaluate current processes and provide meaningful input in a technology-centered team setting."
+   ],
+   "named": [
+    "Information Technology (AA)",
+    "A.A. Degree (60.0 units)"
+   ],
+   "page_sha256": "9910244f0926414d20aca7f4fa095508f0701ca79312dfe6513681ed24a01f97"
+  },
+  {
+   "key": "Liberal Arts: Arts & Humanities – A.A. Degree",
+   "title": "Liberal Arts: Arts & Humanities",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,liberal-arts-arts-and-humanities-aa-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Liberal Arts: Arts & Humanities, A.A. Degree",
+    "PSLO 1: Students will be able to articulate knowledge about various cultural, literary, humanistic activities, and artistic expression of human beings throughout history.",
+    "PSLO 2: Students will be able to demonstrate an understanding of the ways in which people, through the ages in different cultures, have responded to themselves and the world around them in artistic and cultural creation.",
+    "PSLO 3: Students will be able to demonstrate an understanding of aesthetics and be capable of incorporating these concepts when constructing value judgments.",
+    "PSLO 4: Students will be able to demonstrate an understanding of how historical context has influenced the development of various achievements in western culture, including religion, art, literature, drama, music, architecture and philosophy."
+   ],
+   "outcomes": [
+    "Students will be able to articulate knowledge about various cultural, literary, humanistic activities, and artistic expression of human beings throughout history.",
+    "Students will be able to demonstrate an understanding of the ways in which people, through the ages in different cultures, have responded to themselves and the world around them in artistic and cultural creation.",
+    "Students will be able to demonstrate an understanding of aesthetics and be capable of incorporating these concepts when constructing value judgments.",
+    "Students will be able to demonstrate an understanding of how historical context has influenced the development of various achievements in western culture, including religion, art, literature, drama, music, architecture and philosophy."
+   ],
+   "named": [
+    "Liberal Arts: Arts & Humanities, A.A. Degree"
+   ],
+   "page_sha256": "1d441f669b1691b3e9e969c10ba271e80172c49f086605d5abb24fec84ef941a"
+  },
+  {
+   "key": "Liberal Arts: Math & Science – A.A. Degree",
+   "title": "Liberal Arts: Math & Science",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,liberal-arts-math-and-science-aa-spring-2026?tenant=westhillslemoore.elumenapp.com",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Liberal Arts: Math & Science, A.A. Degree",
+    "PSLO 1: Student will be able to identify and describe the structures and functions of living organisms.",
+    "PSLO 2: Student will be able to identify the composition of matter and types of energy.",
+    "PSLO 3: Student will be able to use mathematics to understand and interpret the world around them.",
+    "PSLO 4: Student will be able to perform quantitative analysis on sampled data."
+   ],
+   "outcomes": [
+    "Student will be able to identify and describe the structures and functions of living organisms.",
+    "Student will be able to identify the composition of matter and types of energy.",
+    "Student will be able to use mathematics to understand and interpret the world around them.",
+    "Student will be able to perform quantitative analysis on sampled data."
+   ],
+   "named": [
+    "Liberal Arts: Math & Science, A.A. Degree"
+   ],
+   "page_sha256": "67bf24815e372e94243a904e2558f3d0dc7379f4dc54566185acdded5d9c543a"
+  }
+ ]
+}

@@ -144,7 +144,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain core concepts of anthropology including biological, archaeological, and social cultural subfields.",
+    "Demonstrate skills in the scientific methods used by contemporary anthropologists.",
+    "Describe an appreciation for the biological, historical, and cultural diversity of our world."
+   ],
    "careers": []
   },
   "blocks": [
@@ -325,5 +329,49 @@
    "combined": "General Education (CalGETC) and Electives / 41-42"
   }
  ],
- "read_run": "39891604919"
+ "read_run": "39891604919",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_berkeley_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40065",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Anthropology",
+   "printed_award": "AA-T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/berkeley_city.json",
+   "key": "Anthropology – AA-T Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain core concepts of anthropology including biological, archaeological, and social cultural subfields.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate skills in the scientific methods used by contemporary anthropologists.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe an appreciation for the biological, historical, and cultural diversity of our world.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

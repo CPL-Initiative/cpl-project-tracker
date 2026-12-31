@@ -1,0 +1,987 @@
+{
+ "session": "S880",
+ "college": "Folsom Lake College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 7,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_7.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql",
+ "batch": "plo_folsom_lake_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_folsom_lake_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/folsom_lake.json"
+ ],
+ "counts": {
+  "records": 107,
+  "programs_filled": 5,
+  "outcomes_added": 19,
+  "by_rule": {
+   "own_page": {
+    "programs": 4,
+    "outcomes": 15,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_title_spelled": {
+    "programs": 1,
+    "outcomes": 4,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 80,
+    "rule": "the record's own catalog page spells or prefixes the title differently; the award is the same"
+   }
+  },
+  "kept_as_they_are": 101,
+  "left_with_none": 1,
+  "left_with_none_by_reason": {
+   "outside the round: the state lists the program as active for teach-out only, not active": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "15335",
+   "title": "Biological Sciences",
+   "award": "A.S. Degree",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15338",
+   "title": "Business: General",
+   "award": "A.A. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15340",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15341",
+   "title": "Accounting",
+   "award": "A.A. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15343",
+   "title": "Accounting Computer Applications",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15345",
+   "title": "Small Business Management: Entrepreneurship",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15360",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15361",
+   "title": "Computer Programming",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15366",
+   "title": "Art History",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15368",
+   "title": "Studio Art",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15370",
+   "title": "Early Childhood Education",
+   "award": "A.A. Degree",
+   "holds": 9,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15373",
+   "title": "ECE Infant Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15374",
+   "title": "ECE-Master Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15376",
+   "title": "ECE Site Supervisor",
+   "award": "A.A. Degree",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15377",
+   "title": "Early Childhood Education Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15385",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15388",
+   "title": "Social Work/Human Services, General",
+   "award": "A.A. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15395",
+   "title": "Liberal Studies for Elementary Education",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16186",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18836",
+   "title": "Project Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18841",
+   "title": "Public Management/Civil Service",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18934",
+   "title": "Interdisciplinary Studies: Arts and Humanities",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18935",
+   "title": "Interdisciplinary Studies: Communication and English",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18937",
+   "title": "Interdisciplinary Studies: Math and Science",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19184",
+   "title": "Water/Wastewater Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21193",
+   "title": "Small Business Management/Entrepreneurship",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21196",
+   "title": "Human Services Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30792",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30801",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31174",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 9,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31623",
+   "title": "Dance Studies",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31783",
+   "title": "Medical Laboratory Technician",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32032",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32254",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32447",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32474",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as active for teach-out only, not active"
+  },
+  {
+   "control_number": "32546",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32547",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33146",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33210",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33235",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33236",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33791",
+   "title": "Theatre Arts: Technical",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33883",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35014",
+   "title": "Heritage Interpretation",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35015",
+   "title": "Interdisciplinary Studies: Pre-Law",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35158",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35171",
+   "title": "Clay Arts",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35268",
+   "title": "Computed Tomagraphy",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35523",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35575",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35577",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35681",
+   "title": "Magnetic Resonance Imaging",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36508",
+   "title": "Pre-Health Occupations",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37124",
+   "title": "Viticulture and Enology",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37165",
+   "title": "Information Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37166",
+   "title": "Nutrition Science",
+   "award": "A.S. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37417",
+   "title": "Public Management/Civil Service",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37420",
+   "title": "Interdisciplinary Studies: STEM for Trans.",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37917",
+   "title": "Nutrition Education",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38631",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38702",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38736",
+   "title": "Business Analyst/Data Analytics",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38741",
+   "title": "New World of Work",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38744",
+   "title": "Modern Making",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38897",
+   "title": "STEM Math",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38898",
+   "title": "Pre-Clinical Laboratory Scientist Trainee",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39117",
+   "title": "Social Justice Studies",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39137",
+   "title": "Social Work & Human Services",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39574",
+   "title": "Environmental Science",
+   "award": "A.S. Degree",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39579",
+   "title": "Biology UC Preparation",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39580",
+   "title": "Environmental Science",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39664",
+   "title": "Commercial Music: Multimedia Music Composition",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40325",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40763",
+   "title": "Business Analyst",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40859",
+   "title": "Commercial Music: Performance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42293",
+   "title": "Food Science",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42502",
+   "title": "Quality Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42554",
+   "title": "Human Services Paraprofessional",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42566",
+   "title": "Manufacturing and Industrial Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42567",
+   "title": "Production Planning",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42602",
+   "title": "CAD/CAM Programming",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42612",
+   "title": "Manufacturing and Industrial Technology",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42655",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42911",
+   "title": "Business Information Professional I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43272",
+   "title": "Art Education for Children",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43728",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43872",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43878",
+   "title": "Certified Nurse Assistant",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43881",
+   "title": "Algorithmic and Logical Thinking",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43900",
+   "title": "Artificial Intelligence and Machine Learning",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44580",
+   "title": "Business Information Technology",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44855",
+   "title": "Public Health",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44970",
+   "title": "Business Information Professional II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45305",
+   "title": "Commercial Music, Entrepreneurship",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45555",
+   "title": "Commercial Music: World Music",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45556",
+   "title": "Commercial Music: Music Entrepreneurship",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45568",
+   "title": "Commercial Music: Live Sound Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45569",
+   "title": "Information Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45570",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45612",
+   "title": "Fire Technology",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46145",
+   "title": "Radiologic Technology",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "15382",
+   "title": "English",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.263 English – A.A.",
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=263",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "analyze poetry, drama, and prose (fiction and non-fiction) based on a knowledge of the fundamental elements of literature.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "identify and distinguish major literary developments in British and American literature, identifying key authors and their major works, and recognize their historical, cultural, and literary significance.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "assess relevant opposing views and respond critically to the arguments of others.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "synthesize relevant material to compose academic essays that support insightful thesis statements with appropriate evidence and that develop arguments with analysis and relevant external sources, all with a concern for audience.",
+     "lines": [
+      10,
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "evaluate and integrate print and electronic sources in their essays, applying current MLA standards of documentation.",
+     "lines": [
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18936",
+   "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.295 Interdisciplinary Studies: Social and Behavioral Sciences – Associate in Arts (A.A.)",
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=295",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "evaluate how societies and social subgroups operate (Social and Behavioral Sciences).",
+     "lines": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37340",
+   "title": "Law, Public Policy, and Society",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.324 Law, Public Policy, and Society – A.A.-T",
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=324",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "communicate complex ideas clearly and persuasively in written and oral forms.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate knowledge and understanding of public policy.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "evaluate arguments using evidence-based reasoning.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate high - level critical thinking and analytical skills.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45247",
+   "title": "Honors",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.313 Honors – Certificate of Achievement",
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=313",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "analyze the broad areas of human knowledge that contribute to purposeful and meaningful lives.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "incorporate argumentative reasoning and logic involved in the process of advanced problem-solving in an academic setting.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "investigate advanced methods of inquiry and analysis employed in a variety of disciplines.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "justify personal accomplishments as a highly motivated, self-directed individual in an advanced academic setting.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "demonstrate cultural competence in a diverse academic setting.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45328",
+   "title": "California General Education  Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says California General Education Transfer Curriculum (Cal-GETC)",
+   "printed": "p.291 California General Education Transfer Curriculum (Cal-GETC) – Certificate of Achievement",
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=291",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "develop a reasoned solution to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "explain the values of a culture as expressed through its art or language.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "evaluate the methods of inquiry and evidence used in the behavioral and social sciences.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "evaluate new and accepted ideas about the natural universe using testable methodology.",
+     "lines": [
+      8,
+      9
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql through kb/migrations/.apply: its Folsom Lake College statement empties the 5 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_folsom_lake_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-31T03:07Z",
+  "rows_with_no_outcome": 6,
+  "same_records_as_committed": true
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_folsom_lake_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 5,
+  "with_outcomes": 5,
+  "outcomes": 19
+ },
+ "live_select_result": null
+}

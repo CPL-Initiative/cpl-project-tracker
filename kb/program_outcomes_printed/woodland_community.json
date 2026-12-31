@@ -1,0 +1,20 @@
+{
+ "_readme": "The learning outcomes Woodland Community College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Woodland Community College",
+ "slug": "woodland_community",
+ "road": "catalog_pdf",
+ "source": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884639652"
+ ],
+ "places": "kb/program_outcomes_places/woodland_community.json",
+ "text_sha256": "9cb7c6ac1e062bb372e5f0f73770b022adcf4d3bb81afd15a8ec605d8f166b2e",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}

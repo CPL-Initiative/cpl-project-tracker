@@ -147,7 +147,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Explain four transitions that the United States has undergone from colonization to the present. Examples may include but are not limited to: the colonial period to the revolutionary period; launching a new government to the growth of a union; the civil war to reconstruction; the U.S. industrial revolution to the U.S. as a world power; WWI and WWII; or WWII to the age of affluence.",
+    "Analyze the American political system including the reasons behind the separation of power and the constant struggle between the executive, legislative, and judicial branches of government.",
+    "Given a current historical topic, demonstrate the ability to conduct research using traditional and technological skills to write an organized, factually correct, well-documented paper.",
+    "Develop an appropriate and factually correct theme on a specific topic comparing and contrasting works, events or values of two eras or cultures of Western Civilization.",
+    "Given an era in time, explain the differences between the ideas and cultural values of Western and non-Western societies."
+   ],
    "careers": [
     "Government Service",
     "Historian",
@@ -283,5 +289,68 @@
    "words": "Cal-GETC (https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=72: Cal-GETC General Education Certificate of Achievement requires 34 Units.)"
   }
  ],
- "read_run": "39006337658"
+ "read_run": "39006337658",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_lassen_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=78",
+   "heading": "Program Student Learning Outcomes",
+   "printed_title": "History for Transfer",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/lassen.json",
+   "key": "p.78 History for Transfer – Associate in Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain four transitions that the United States has undergone from colonization to the present. Examples may include but are not limited to: the colonial period to the revolutionary period; launching a new government to the growth of a union; the civil war to reconstruction; the U.S. industrial revolution to the U.S. as a world power; WWI and WWII; or WWII to the age of affluence.",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze the American political system including the reasons behind the separation of power and the constant struggle between the executive, legislative, and judicial branches of government.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Given a current historical topic, demonstrate the ability to conduct research using traditional and technological skills to write an organized, factually correct, well-documented paper.",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop an appropriate and factually correct theme on a specific topic comparing and contrasting works, events or values of two eras or cultures of Western Civilization.",
+    "lines": [
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Given an era in time, explain the differences between the ideas and cultural values of Western and non-Western societies.",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

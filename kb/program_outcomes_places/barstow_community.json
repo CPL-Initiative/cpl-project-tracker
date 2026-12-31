@@ -1,0 +1,31 @@
+{
+ "_readme": "Where Barstow Community College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/barstow_community.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Barstow Community College",
+ "slug": "barstow_community",
+ "source": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884639652"
+ ],
+ "lists": [
+  {
+   "heading": "118:47",
+   "lead": "118:48",
+   "outcomes": "118:49-50; 51-52; 53-54",
+   "then": "Subject Course Title Units",
+   "programs": [
+    {
+     "record": "39360",
+     "title": "Computer Science",
+     "award": "Associate of Science Degree for Transfer",
+     "control_number": null,
+     "named": "118:31"
+    }
+   ]
+  }
+ ],
+ "without": {},
+ "outside": {
+  "41251": "the state lists the program as approved, not active"
+ }
+}

@@ -79,6 +79,8 @@ TESTED = re.compile(r"certif|licens|\bexam|\btests?\b|qualif|study guide", re.I)
 WELD_TESTED = re.compile(r"(?=.*weld)(?=.*(?:certif|licens|\bexam|\btests?\b|qualif))", re.I | re.S)
 LICENSED = re.compile(r"certif|licens|registry|\bNREMT\b|National Registry", re.I)
 ELECTRICIAN = re.compile(r"\belectricians?\b", re.I)
+VOCATIONAL_NURSING = re.compile(r"\b(?:vocational|practical) nurs|\bnurs\w*\W+(?:vocational|practical)\b|\bLVN\b", re.I)
+REGISTERED_NURSE = re.compile(r"\bregistered nurs|\bRN\b", re.I)
 
 I = re.I
 
@@ -160,8 +162,10 @@ CERTS = [
      _c(r"\bpesticide (?:applicator|advisor|adviser)\b|\bpest management\b[^.;]{0,80}\blicens|\bDepartment of Pesticide Regulation\b|\bQualified Applicator\b", I), _c(r"certif|licens|\bexam|applicator", I)),
     ("nremt", "NREMT certification", "National Registry of Emergency Medical Technicians",
      _c(r"\bNREMT\b|\bNational Registry\b", I), None),
+    # The registry's own name holds the words Emergency Medical Technicians: a paramedic program that names the registry names
+    # no EMT certification by it (S881).
     ("emt", "EMT certification", "California EMS Authority",
-     _c(r"\bEMTs?(?:-B|-Basic|-1)?\b|\bEmergency Medical Technicians?\b"), LICENSED),
+     _c(r"\bEMTs?(?:-B|-Basic|-1)?\b|(?<!National Registry of )(?<!National Registry for )\bEmergency Medical Technicians?\b"), LICENSED),
     ("paramedic", "Paramedic license", "California EMS Authority", _c(r"\bParamedics?\b", I), LICENSED),
     ("ecg", "ECG or telemetry technician certification", "a national certifying body",
      _c(r"\b(?:ECG|EKG|telemetry)\b[^.;]{0,50}\bcertif", I), None),
@@ -240,7 +244,8 @@ CERT_BY_KEY = {c[0]: c for c in CERTS}
 
 def find_certs(line, title=""):
     """[(key, start, end)] for each closed-list certification this line names, a family's general key dropped when
-    a specific one of that family matched. title is the program's, for the entries of TITLE_MAY_SAY."""
+    a specific one of that family matched. title is the program's, for the entries of TITLE_MAY_SAY and for a line that says
+    NCLEX alone: a vocational nursing program's exam is the NCLEX-PN, unless the line or the title says registered nurse (S881)."""
     text = str(line or "")
     hits = []
     for key, _name, _issuer, pat, needs in CERTS:
@@ -249,7 +254,10 @@ def find_certs(line, title=""):
             continue
         if needs is not None and not needs.search(text) and not (key in TITLE_MAY_SAY and needs.search(str(title or ""))):
             continue
-        hits.append((key, m.start(), m.end()))
+        if m.group(0) == "NCLEX" and VOCATIONAL_NURSING.search(str(title or "")) and not REGISTERED_NURSE.search("%s %s" % (title, text)):
+            key = "nclex_pn"
+        if key not in [h[0] for h in hits]:
+            hits.append((key, m.start(), m.end()))
     keys = {k for k, _, _ in hits}
     return [h for h in hits if not any(o != h[0] and o.startswith(h[0] + "_") for o in keys)
             and SUPERSEDED.get(h[0]) not in keys]

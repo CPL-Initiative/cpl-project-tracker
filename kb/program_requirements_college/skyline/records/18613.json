@@ -262,7 +262,10 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply scientific concepts and principles to explain physical processes in the world.",
+    "Demonstrate effective communication through written and oral forms, and through other forms as appropriate."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -1481,5 +1484,43 @@
    "filed_by": "S811 (SkyPlover's worker)"
   },
   "staged_sha256": "fa294cc39c10d5f2b0ba5f4ec4e6446cd3ca6968c29982d5f3ccba1c2b982b14"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_skyline_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its options II, III and IV",
+  "source": {
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-letters-and-science-aa.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Interdisciplinary Studies: Letters and Science",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/skyline.json",
+   "key": "Interdisciplinary Studies: Letters and Science – Associate in Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply scientific concepts and principles to explain physical processes in the world.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate effective communication through written and oral forms, and through other forms as appropriate.",
+    "lines": [
+     4
+    ]
+   }
+  ]
  }
 }

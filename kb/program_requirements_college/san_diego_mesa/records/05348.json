@@ -103,7 +103,13 @@
    },
    "open_elective_units": null,
    "ge_pattern": null,
-   "outcomes": [],
+   "outcomes": [
+    "Apply all required health care documentation policies and procedures that ensure the highest quality of healthcare delivery.",
+    "Utilize the evolving information technology in the completion of health information management processes.",
+    "Ensure compliance with all payment systems, such as Medicare, Medicaid, managed care and other sources of reimbursement.",
+    "Produce data required for healthcare quality improvement, utilization management, risk management and other related activities.",
+    "Protect the privacy, confidentiality, and security of health information as well as promote legal and ethical standards of practice for health information professionals."
+   ],
    "careers": [
     "release of information specialist",
     "document imaging specialist",
@@ -258,5 +264,64 @@
    "No general education pattern is named; the award note states only the 60-unit associate degree minimum."
   ]
  },
- "extracted_run": "38322747831"
+ "extracted_run": "38322747831",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_san_diego_mesa_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "program_page_of_several_awards",
+  "why": "the college's page of health information technology prints one list and names its two awards, this degree among them",
+  "source": {
+   "address": "https://www.sdmesa.edu/academics/v2/programs/health-information-technology",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Health Information Technology",
+   "printed_award": "Associate of Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/san_diego_mesa.json",
+   "key": "Health Information Technology – Associate of Science Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply all required health care documentation policies and procedures that ensure the highest quality of healthcare delivery.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize the evolving information technology in the completion of health information management processes.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Ensure compliance with all payment systems, such as Medicare, Medicaid, managed care and other sources of reimbursement.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Produce data required for healthcare quality improvement, utilization management, risk management and other related activities.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Protect the privacy, confidentiality, and security of health information as well as promote legal and ethical standards of practice for health information professionals.",
+    "lines": [
+     11
+    ]
+   }
+  ]
+ }
 }

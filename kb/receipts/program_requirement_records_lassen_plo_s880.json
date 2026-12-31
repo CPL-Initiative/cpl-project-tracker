@@ -1,0 +1,727 @@
+{
+ "session": "S880",
+ "college": "Lassen College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 7,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_7.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql",
+ "batch": "plo_lassen_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_lassen_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/lassen.json"
+ ],
+ "counts": {
+  "records": 65,
+  "programs_filled": 5,
+  "outcomes_added": 24,
+  "by_rule": {
+   "own_page": {
+    "programs": 2,
+    "outcomes": 9,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_title_spelled": {
+    "programs": 3,
+    "outcomes": 15,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 80,
+    "rule": "the record's own catalog page spells or prefixes the title differently; the award is the same"
+   }
+  },
+  "kept_as_they_are": 54,
+  "left_with_none": 6,
+  "left_with_none_by_reason": {
+   "outside the round: the state lists the program as approved, not active": 4,
+   "outside the round: the state lists the program as active for teach-out only, not active": 1,
+   "outside the round: its record holds no course list": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "02121",
+   "title": "Agriculture Science and Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02133",
+   "title": "Vocational Nursing",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02134",
+   "title": "Administration of Justice",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09308",
+   "title": "Welding Technology",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09316",
+   "title": "Child Development",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12201",
+   "title": "Welding Technology - 1 Year",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17742",
+   "title": "Fire Technology",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18751",
+   "title": "General Studies Natural Science",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18752",
+   "title": "University Studies Natural Science",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18756",
+   "title": "University Studies Agriculture Science",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18758",
+   "title": "University Studies Humanities",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "18848",
+   "title": "University Studies Allied Health",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19375",
+   "title": "Child Development",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19377",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21595",
+   "title": "Agriculture Science and  Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21602",
+   "title": "Welding Technology-Two Year",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21606",
+   "title": "Administration of Justice",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30947",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31015",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31037",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31132",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31178",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as active for teach-out only, not active"
+  },
+  {
+   "control_number": "31297",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32083",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33263",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33322",
+   "title": "Engine Repair",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33323",
+   "title": "Advance Mechanics",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33388",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33661",
+   "title": "Automotive Technology",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33729",
+   "title": "Agriculture Animal Science",
+   "award": "A.S. T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33730",
+   "title": "Agriculture Business",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35106",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35216",
+   "title": "High School Equivalency",
+   "award": null,
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36554",
+   "title": "Medical Assisting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36681",
+   "title": "Automotive Chassis and Maintenance",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37760",
+   "title": "Small Business Management",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40089",
+   "title": "Geographic Information Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40731",
+   "title": "Basic Wildland Firefighter",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41739",
+   "title": "Computer Support Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41912",
+   "title": "Social Work and Human Services",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42300",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42929",
+   "title": "Computer Information Systems",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43471",
+   "title": "Cal Fire Academy",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43543",
+   "title": "Forestry Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43544",
+   "title": "Forestry Management",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43571",
+   "title": "Student Success Preparation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43938",
+   "title": "Registered Dental Assisting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "outside the round: its record holds no course list"
+  },
+  {
+   "control_number": "44266",
+   "title": "Commercial Driver's Training",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44457",
+   "title": "Advanced Placement Registered Nursing",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44495",
+   "title": "Nursing Assistant",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "45318",
+   "title": "Social Work and Human Services",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45344",
+   "title": "Biology/Chemistry",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45346",
+   "title": "Natural Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45524",
+   "title": "Administration of Justice - Law Enforcement",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45525",
+   "title": "Administration of Justice - Corrections",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45611",
+   "title": "Social Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "45924",
+   "title": "Registered Nursing Prerequisite",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45926",
+   "title": "Humanities",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "outside the round: the state lists the program as approved, not active"
+  },
+  {
+   "control_number": "45927",
+   "title": "Registered Nursing Advanced Placement Prerequisite",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46345",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "18753",
+   "title": "General Studies Social Science",
+   "award": "A.A. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page names it Social Science General Studies, and gives one list for that degree, the University Studies degree and the certificate",
+   "printed": "p.95 Science General Studies – Associate in Arts Degree",
+   "address": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of human beings, their actions and interactions, decision-making processes, communication strategies, and the methods of scientific inquiry.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze patterns of social problems, which are based on ethnic and cultural differences in the United States.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the influence of culture, family, society, and environment on an individual’s development.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine human diversity in relation to psychological theory.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18754",
+   "title": "University Studies Social Science",
+   "award": "A.A. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page names it Social Science University Studies, and gives one list for that degree, the General Studies degree and the certificate",
+   "printed": "p.95 Social Science University Studies – Associate in Arts Degree",
+   "address": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of human beings, their actions and interactions, decision-making processes, communication strategies, and the methods of scientific inquiry.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze patterns of social problems, which are based on ethnic and cultural differences in the United States.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the influence of culture, family, society, and environment on an individual’s development.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine human diversity in relation to psychological theory.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19321",
+   "title": "University Studies Physical Education",
+   "award": "A.A. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page names it University Studies: Emphasis in Physical Education",
+   "printed": "p.91 University Studies: Emphasis in Physical Education – Associate in Arts Degree",
+   "address": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=91",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop and apply techniques and strategies for development of personal physical fitness.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Think critically and apply logic to situational game play through intercollegiate athletics.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Cooperate with others in a collaborative environment for accomplishment of personal fitness and/or team goals.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Implement a healthy lifestyle/physical fitness plan to enhance physical health and fitness.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze trends and problems in physical education through historical comparisons; draw conclusions relevant to today’s population and society.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate mastery of a variety of skills and techniques specific to sport and fitness.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Demonstrate an understanding of the basic methodologies of science.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31379",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.78 History for Transfer – Associate in Arts Degree",
+   "address": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=78",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain four transitions that the United States has undergone from colonization to the present. Examples may include but are not limited to: the colonial period to the revolutionary period; launching a new government to the growth of a union; the civil war to reconstruction; the U.S. industrial revolution to the U.S. as a world power; WWI and WWII; or WWII to the age of affluence.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze the American political system including the reasons behind the separation of power and the constant struggle between the executive, legislative, and judicial branches of government.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Given a current historical topic, demonstrate the ability to conduct research using traditional and technological skills to write an organized, factually correct, well-documented paper.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop an appropriate and factually correct theme on a specific topic comparing and contrasting works, events or values of two eras or cultures of Western Civilization.",
+     "lines": [
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Given an era in time, explain the differences between the ideas and cultural values of Western and non-Western societies.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42798",
+   "title": "Registered Nursing",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.86 Registered Nursing – Associate in Science Degree",
+   "address": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "The graduate will integrate physiological and psychosocial concepts, along with clinical judgment to apply nursing process and provide quality, safe, patient centered care.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "The graduate will promote and maintain a safe environment by integrating current evidenced based practice, information technology, and skill competency to deliver quality health care.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "The graduate will therapeutically communicate and collaborate with culturally diverse patients, families, and the inter-professional health care team to achieve quality patient centered care.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "The graduate will demonstrate the knowledge, skills, and attitudes required of the professional nurse, embracing lifelong learning to improve the quality of health care.",
+     "lines": [
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql through kb/migrations/.apply: its Lassen College statement empties the 5 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_lassen_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-31T03:07Z",
+  "rows_with_no_outcome": 11,
+  "same_records_as_committed": true
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_lassen_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 5,
+  "with_outcomes": 5,
+  "outcomes": 24
+ },
+ "live_select_result": null
+}

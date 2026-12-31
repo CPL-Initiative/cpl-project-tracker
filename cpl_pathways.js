@@ -1278,9 +1278,44 @@
         if (i === undefined) { index.push(r); added++; }
         else if (says(index[i]) !== says(r)) { index[i] = r; changed++; }
       });
-      if (added) index.sort(function (a, b) { return a.college < b.college ? -1 : a.college > b.college ? 1 : a.control_number < b.control_number ? -1 : 1; });
+      if (added) index.sort(byCollegeAndNumber);
       return changed + added > 0;
     }).catch(function () { return false; });
+  }
+  /* Programs with no catalog record (Sam, 2026-12-30, on Citrus's Cal-GETC: "shouldn't we list the course cards from coci but
+     note that they aren't matched with the catalog yet?"). The state lists each one and its courses; kb/_build_state_list_programs.py
+     files them with each course's credit: index.json for this list, one file a college for the program's page. The table's record
+     always wins, a program its catalog no longer prints stays off the list, and so does one the state lists no course for. */
+  var STATE_DIR = "kb/status/state_list_programs/", STATE_BAR = 40, stateReads = {};
+  function stateJson(name) {
+    return stateReads[name] || (stateReads[name] = Promise.resolve().then(function () { return window.fetch(STATE_DIR + name + "?h=" + Math.floor(Date.now() / 3600000)); })
+      .then(function (r) { if (!r || !r.ok) throw new Error("the state's list did not load"); return r.json(); })
+      .catch(function (e) { delete stateReads[name]; throw e; }));
+  }
+  function byCollegeAndNumber(a, b) { return a.college < b.college ? -1 : a.college > b.college ? 1 : a.control_number < b.control_number ? -1 : 1; }
+  // Puts them in the list, in place. Says whether it added any; a failed read leaves the list as it was.
+  function addStatePrograms(index, absent) {
+    return stateJson("index.json").then(function (d) {
+      var held = {}, added = 0;
+      index.forEach(function (r) { held[roepId(r.college, r.control_number)] = true; });
+      (absent || []).forEach(function (a) { held[roepId(a.college, a.control)] = true; });
+      ((d && d.programs) || []).forEach(function (p) {
+        if (!p[4] || held[roepId(p[0], p[1])]) return;
+        index.push({ college: p[0], control_number: p[1], program_title: p[2], award: p[3], bar: STATE_BAR, state: true,
+                     counts: { courses: p[4], here: p[5], adopt: p[6], consider: p[7] } });
+        added++;
+      });
+      if (added) index.sort(byCollegeAndNumber);
+      return added > 0;
+    }).catch(function () { return false; });
+  }
+  function isStateProgram(college, control) {
+    return (roepTable.index || []).some(function (r) { return r.state && r.college === college && String(r.control_number) === String(control); });
+  }
+  function readStateProgram(college, control) {
+    return stateJson("index.json").then(function (d) { return stateJson(d.files[college] + ".json"); }).then(function (d) {
+      return d.programs.filter(function (p) { return String(p.control_number) === String(control); });
+    });
   }
   // The list of programs, and each college's catalog platform for the record's
   // provenance line. Resolves when the list is in, or failed; a failure leaves the index null.
@@ -1294,7 +1329,10 @@
     var S = window.CPL_SESSION;
     var ready = roepSession() && S && typeof S.ensureFresh === "function"
       ? Promise.resolve(S.ensureFresh()).catch(function () { return null; }) : Promise.resolve(null);
+    // The state's own programs join before the list lands, so a direct link to one opens it; the list never waits long for them.
     return ready.then(readRoepFile).then(function (file) {
+      return file ? inTime(addStatePrograms(file.index, file.absent)).then(function () { return file; }) : null;
+    }).then(function (file) {
       if (token !== roepReads) return;
       var reviewer = !!roepSession();
       if (file) {
@@ -1318,6 +1356,10 @@
         var plat = {};
         (got[1] || []).forEach(function (r) { if (r && r.college) plat[r.college] = r.catalog_platform; });
         var index = (got[0] || []).filter(function (r) { return r && r.college && r.control_number; });
+        return inTime(addStatePrograms(index, null)).then(function () { return { index: index, plat: plat }; });
+      }).then(function (got) {
+        if (!got || token !== roepReads) return;
+        var index = got.index, plat = got.plat;
         roepTable.index = index;
         roepTable.platforms = plat;
         roepTable.reviewer = reviewer;
@@ -1440,7 +1482,7 @@
     drawWay(root, prog, null);
     var path = "/program_requirement_records?select=" + ROEP_RECORD_SELECT +
       "&college=eq." + encodeURIComponent(college) + "&control_number=eq." + encodeURIComponent(control);
-    var record = have ? Promise.resolve(have) : roepGet(path).then(function (rows) {
+    var record = have ? Promise.resolve(have) : (isStateProgram(college, control) ? readStateProgram(college, control) : roepGet(path)).then(function (rows) {
       var row = (rows || [])[0];
       if (!row) throw new Error("the table holds no readable record for it");
       return (roepTable.records[id] = roepFromRow(row));

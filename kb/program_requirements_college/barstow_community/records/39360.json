@@ -140,7 +140,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design and implement algorithms using pseudocode computer program to solve real world applications.",
+    "Demonstrate knowledge of basic concepts in Data Structures; such as linked lists, stacks, queues, and hash tables.",
+    "Understand the organizational structure of computer hardware and its relation to computer software."
+   ],
    "careers": []
   },
   "blocks": [
@@ -222,5 +226,52 @@
   ]
  },
  "extracted_run": "39006332820",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_barstow_community_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=118",
+   "heading": "Program Level Outcomes",
+   "printed_title": "Computer Science",
+   "printed_award": "Associate of Science Degree for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/barstow_community.json",
+   "key": "p.118 Computer Science – Associate of Science Degree for Transfer"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and implement algorithms using pseudocode computer program to solve real world applications.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge of basic concepts in Data Structures; such as linked lists, stacks, queues, and hash tables.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Understand the organizational structure of computer hardware and its relation to computer software.",
+    "lines": [
+     7,
+     8
+    ]
+   }
+  ]
+ }
 }

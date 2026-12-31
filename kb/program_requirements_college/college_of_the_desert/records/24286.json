@@ -117,7 +117,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "English language learners will be able to orally communicate with others in basic social, family, community, and work situations.",
+    "English language learners will be able to apply basic reading and writing skills to be active members of the community and/or work place."
+   ],
    "careers": []
   },
   "blocks": [
@@ -220,5 +223,45 @@
    "No program outcomes or careers for this award appear in the provided text."
   ]
  },
- "extracted_run": "39056007346"
+ "extracted_run": "39056007346",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_the_desert_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=190",
+   "heading": "Learning Outcomes",
+   "printed_title": "English Proficiency Certificate of Completion: Life & Work Skills",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_the_desert.json",
+   "key": "p.190 English Proficiency Certificate of Completion: Life & Work Skills – Certificate of Completion"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "English language learners will be able to orally communicate with others in basic social, family, community, and work situations.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "English language learners will be able to apply basic reading and writing skills to be active members of the community and/or work place.",
+    "lines": [
+     5,
+     6,
+     7
+    ]
+   }
+  ]
+ }
 }

@@ -258,7 +258,10 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Explain how to maintain physical and mental health by drawing from theoretical and practical knowledge pertaining to the health sciences, kinesiology, and psychology.",
+    "Apply, through participation in a range of physical activity, principles of personal, intellectual, social and emotional development."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -1348,5 +1351,43 @@
   "parser_notes": [],
   "found_in_catalog_after_all": true,
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_skyline_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set for the degree, and the state lists the degree by its general education options; this is its option I",
+  "source": {
+   "address": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-health-and-physical-education-aa.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Interdisciplinary Studies: Health and Physical Education",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/skyline.json",
+   "key": "Interdisciplinary Studies: Health and Physical Education – Associate in Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain how to maintain physical and mental health by drawing from theoretical and practical knowledge pertaining to the health sciences, kinesiology, and psychology.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply, through participation in a range of physical activity, principles of personal, intellectual, social and emotional development.",
+    "lines": [
+     4
+    ]
+   }
+  ]
  }
 }

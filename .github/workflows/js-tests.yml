@@ -803,7 +803,11 @@ jobs:
       # never by TOP, links written both ways, the curated Cerritos B.S.; the committed files current. Pure stdlib.
       - name: Program ladders (kb/_build_program_ladders.py)
         if: matrix.shard == 6
-        run: python3 tests/program_ladders_test.py
+        run: |
+          source scripts/test_group.sh
+          python3 tests/program_ladders_test.py
+          python3 tests/state_list_programs_test.py
+          test_group_end
       # CPL Pathways' industry certifications (Sam, 2026-11-27): the credit lines' course codes (the "(CIS) 062A"
       # form), this college's credentials and exhibit codes only, both-marking, the matcher's known false hits kept
       # out; the committed files current. Pure stdlib.
@@ -2128,7 +2132,11 @@ jobs:
       # on the college's own domain and prints the part that answers.
       - name: College page read (own-site follow, excerpts, plans)
         if: matrix.shard == 5
-        run: python3 tests/college_page_read_test.py
+        run: |
+          source scripts/test_group.sh
+          python3 tests/college_page_read_test.py
+          python3 tests/text_only_log_test.py
+          test_group_end
       - name: College page read, the frame verdict (S745)
         if: matrix.shard == 5
         run: python3 tests/college_page_read_frame_test.py

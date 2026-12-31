@@ -328,7 +328,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Aesthetic Responsiveness: Value and interpret a range of cultural expression in the arts and humanities to generate useful and original ideas.",
+    "Communication Skills: Apply skills to effectively communicate with, and respond to, varied audiences in written, spoken, signed, or artistic forms.",
+    "Critical Thinking, Problem Solving, and Information Literacy: Demonstrate critical thinking, problem-solving, and diagnostics skills with an understanding of research, science, information literacy, and/or quantitative reasoning.",
+    "Global Awareness: Display critical and ethical engagement in global and local issues with sensitivity to the diversity of individuals, groups, and cultures.",
+    "Professional and Personal Skills: Demonstrate the skills required to successfully enter and advance in the workforce, fulfill one’s educational goals, and make lifestyle choices that promote personal well-being."
+   ],
    "careers": []
   },
   "blocks": [
@@ -1880,5 +1886,64 @@
    "No program learning outcomes or careers are printed for this award."
   ]
  },
- "extracted_run": "39891611701"
+ "extracted_run": "39891611701",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_long_beach_city_20261227",
+  "flag": "outcomes_of_the_college_itself",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_names_the_colleges_set",
+  "why": "its own catalog page says: The Program Student Learning Outcomes for this certificate are the same as the College’s Institutional Student Learning Outcomes",
+  "source": {
+   "address": "https://lbcc-public.courseleaf.com/academic-requirements/general-education-transfer-degree-certificate-requirements/islos/",
+   "heading": "Institutional Student Learning Outcomes (ISLOs)",
+   "printed_title": "Cal-GETC",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/long_beach_city.json",
+   "key": "Cal-GETC – None"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Aesthetic Responsiveness: Value and interpret a range of cultural expression in the arts and humanities to generate useful and original ideas.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communication Skills: Apply skills to effectively communicate with, and respond to, varied audiences in written, spoken, signed, or artistic forms.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Critical Thinking, Problem Solving, and Information Literacy: Demonstrate critical thinking, problem-solving, and diagnostics skills with an understanding of research, science, information literacy, and/or quantitative reasoning.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Global Awareness: Display critical and ethical engagement in global and local issues with sensitivity to the diversity of individuals, groups, and cultures.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Professional and Personal Skills: Demonstrate the skills required to successfully enter and advance in the workforce, fulfill one’s educational goals, and make lifestyle choices that promote personal well-being.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

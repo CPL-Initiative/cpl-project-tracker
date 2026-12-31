@@ -1,0 +1,27 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: American River College. Nine active programs hold a catalog record with a course list and no outcomes. Eight of the nine are read (run 52886227726); this certificate's entry stands some pages on. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "American River College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|\\bPh\\. ?D|Emerit))"
+ ],
+ "stop_on_refusal": true,
+ "pdf_unfolded": true,
+ "pdf_span": [
+  373,
+  378
+ ],
+ "pdf_page_cap": 8,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
+   "why": "20119 Automotive Component Service Technician Certificate: the certificates' pages after the automotive degrees",
+   "hand_filed": true
+  }
+ ]
+}
