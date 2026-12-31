@@ -41,4 +41,5 @@ jobs:
         if: ${{ !cancelled() && startsWith(github.ref, 'refs/heads/claude/') }}
         run: |
           git config user.name github-actions; git config user.email github-actions@github.com
-          git add kb/live_pages/latest && git commit -q -m "Live pages: the report" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+          git add kb/live_pages/latest && git commit -q -m "Live pages: the report"
+          for n in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1

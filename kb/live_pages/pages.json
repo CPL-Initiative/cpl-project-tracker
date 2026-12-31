@@ -119,15 +119,15 @@
   {
    "name": "The letter to a college, with its contact",
    "at": "library/adopt/evidence/?credential=CompTIA PenTest%2B&issuer=CompTIA&college=Allan Hancock College&course=AJ 162",
-   "press": [
-    "Draft letter"
-   ],
    "must": [
     "Dear",
     "\\[email\\]"
    ],
    "never": [
     "did not load"
+   ],
+   "steps": [
+    "Draft letter"
    ]
   },
   {
@@ -136,6 +136,78 @@
    "root": "body",
    "must": [
     "Program Requirements"
+   ],
+   "never": [
+    "did not load"
+   ]
+  },
+  {
+   "name": "A sister college's outcomes on a program: Madera College 39725",
+   "at": "#cpl-pathways/college/Madera College/record/39725",
+   "must": [
+    "BA 27",
+    "Reedley"
+   ],
+   "never": [
+    "did not load"
+   ]
+  },
+  {
+   "name": "A sister college's outcomes in the College Courses list: Madera BA 27",
+   "at": "#coci-lookup/courses",
+   "root": "#coci-lookup-root",
+   "steps": [
+    {
+     "into": "#coci-lookup-root input[type=search]",
+     "type": "BA 27"
+    },
+    {
+     "row": "#coci-lookup-root .ccl-table tbody tr",
+     "with": "Madera"
+    }
+   ],
+   "must": [
+    "Reedley College, in the same district"
+   ]
+  },
+  {
+   "name": "A program's panel in Program Requirements: Madera College 39725",
+   "at": "#program-requirements/list",
+   "root": "body",
+   "steps": [
+    {
+     "into": "input[aria-label='Find in the list'], input[placeholder^='Program, college']",
+     "type": "39725"
+    },
+    {
+     "row": "tr",
+     "with": "39725"
+    }
+   ],
+   "must": [
+    "BA 27",
+    "Reedley"
+   ]
+  },
+  {
+   "name": "A certification no college gives credit for: phlebotomy technician",
+   "at": "#cpl-pathways/credential/Phlebotomy technician (CPT1)",
+   "must": [
+    "Phlebotomy",
+    "\\d+ colleges",
+    "Request"
+   ],
+   "never": [
+    "did not load"
+   ]
+  },
+  {
+   "name": "The Adult Ed and noncredit page",
+   "at": "library/adult-ed-cpl-starting-points/",
+   "root": "body",
+   "must": [
+    "adult education and noncredit training",
+    "Cerritos College"
    ],
    "never": [
     "did not load"

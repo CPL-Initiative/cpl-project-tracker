@@ -4,8 +4,9 @@
 // It runs on GitHub's runner (live-pages.yml), where the live database answers; a session's own workspace cannot reach it.
 //
 //   node scripts/live_pages.js OUT_DIR LIST.json [BASE_URL]
-// A row: { name, at, must: [patterns], never?: [patterns], press?: [button words], width?, root? }. A page that fails is
-// opened a second time, and the second answer stands. The command fails when a page still does.
+// A row: { name, at, must: [patterns], never?: [patterns], steps?, width?, root? }. A step is a button's words, or
+// { into: selector, type: words } for a box, or { row: selector, with: pattern } for the first row that says it (its button,
+// else the row). A page that fails is opened a second time, and the second answer stands. The command fails when a page still does.
 // It reads only. A request that is not a GET is stopped and listed, so nothing is written, sent or paid for, and an email
 // address is masked before the words are read or the picture is taken.
 const fs = require("fs"), path = require("path");
@@ -35,6 +36,15 @@ async function openAll(rows, open, said = () => {}) {
   return got;
 }
 
+async function act(page, step) {
+  const on = (l) => l.filter({ visible: true }).first();
+  if (typeof step === "string") return on(page.getByRole("button", { name: step })).click({ timeout: 8000 });
+  if (step.type) return on(page.locator(step.into)).fill(step.type, { timeout: 8000 });
+  const at = on(page.locator(step.row).filter({ hasText: new RegExp(step.with, "i") })), b = at.locator("button, a").filter({ visible: true });
+  await at.waitFor({ timeout: 15000 });
+  return ((await b.count()) ? b.first() : at).click({ timeout: 8000 });
+}
+
 async function visit(browser, row, base, out, i) {
   const t0 = Date.now(), errors = [], stopped = [], ctx = await browser.newContext({ viewport: { width: row.width || 1440, height: 900 } }), page = await ctx.newPage();
   const root = row.root || (/^#cpl-pathways/.test(row.at) ? "#cpl-pathways-root" : "main"), read = () => page.evaluate(look, [root, EMAIL]);
@@ -47,7 +57,7 @@ async function visit(browser, row, base, out, i) {
     await page.goto(base + row.at.replace(/ /g, "%20"), { waitUntil: "domcontentloaded", timeout: 45000 });
     const first = page.getByText("Begin the day"); await page.waitForTimeout(1500); if (await first.count()) await first.first().click();
     got.settled = await settle();
-    for (const words of row.press || []) { await page.getByRole("button", { name: words }).filter({ visible: true }).first().click({ timeout: 8000 }); got.settled = await settle(); }
+    for (const step of row.steps || []) { await act(page, step); got.settled = await settle(); }
     const seen = await read(), words = clean(seen.words), v = judge(row, words);
     Object.assign(got, v, { sideways: seen.sideways, ok: !v.missing.length && !v.found.length && seen.sideways <= 1 && !errors.length, words: words.slice(0, 700), picture: String(i + 1).padStart(2, "0") + ".jpg" });
     await page.screenshot({ path: path.join(out, got.picture), type: "jpeg", quality: 60, fullPage: true });

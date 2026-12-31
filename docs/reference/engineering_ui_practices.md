@@ -54,7 +54,7 @@ lightweight standing practices — honor them in normal work.
 - **Look at the live page, with its database (Sky 881, 2026-12-30).** A session's workspace reaches the published site and not
   Supabase, so a live page there draws stand-in rows and hides a fault in the real ones. *Live pages*
   (`.github/workflows/live-pages.yml`) opens each page on `kb/live_pages/pages.json` on GitHub's runner. On a `claude/**`
-  branch of its own, add a row (`at`, `must`, `never`, `press`, `width`), change `kb/live_pages/.run` and push: the report and
+  branch of its own, add a row (`at`, `must`, `never`, `steps`, `width`), change `kb/live_pages/.run` and push: the report and
   its pictures come back on that branch in about two minutes. It reads only. A page that matters stays on the list, and the
   nightly run fails when one breaks. Its first run found *No email on file* at 19 colleges that name two CPL coordinators.
 - **Fix it as high up as you can (Sam, 2026-11-29).** When you correct a mistake, make the next copy of it fail. First make it impossible in the code. Then add a test or a lint that guards that failure mode. A rule or a note to the next session comes last. Same idea as change the generator, not the HTML, and fix the reading procedure, never by hand. This does not move a fix ahead of a data wave (collection comes first).
