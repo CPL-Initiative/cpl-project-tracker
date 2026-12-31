@@ -112,6 +112,16 @@ missing = sorted(want - {r[1] for r in listed})
 check("every course the state's list or a program names is on the College Courses list (rebuild it: "
       "python3 kb/_build_coci_lookup.py)", (len(missing), missing[:3]), (0, []))
 
+# The common course numbers' own titles: the state's summary misreads a dash in three, and the site showed them so (S881).
+with open(os.path.join(ROOT, "kb", "reference", "ccn_courses.json"), encoding="utf-8") as f:
+    raw = json.load(f)["courses"]
+shown = gen._ccn_reference_courses({"courses": raw})
+check("no common course number's title is garbled on the site",
+      [c["title"] for c in shown if norm.fix_mojibake(c.get("title") or "") != (c.get("title") or "")], [])
+check("a title with nothing to mend, and every other field, stays as the state prints it",
+      [c["ccn"] for c, r in zip(shown, raw) if {**c, "title": 0} != {**r, "title": 0}
+       or (norm.fix_mojibake(r.get("title") or "") == (r.get("title") or "") and c.get("title") != r.get("title"))], [])
+
 print()
 if failures:
     print(f"{len(failures)} FAILURE(S)")

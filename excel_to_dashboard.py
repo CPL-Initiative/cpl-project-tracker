@@ -9572,6 +9572,19 @@ def _fix_text_encoding(s):
     return s, s != orig
 
 
+def _ccn_reference_courses(doc):
+    """The common course numbers on file (kb/reference/ccn_courses.json), each title mended. The state's summary misreads a
+    dash in three of them ("Calculus I: Early Transcendentals â€“ Embedded Support"), and the common course list copies
+    this title (S881). The reference keeps the state's own text."""
+    out = []
+    for c in (doc or {}).get("courses", []):
+        c = dict(c)
+        if c.get("title"):
+            c["title"] = _fix_text_encoding(c["title"])[0]
+        out.append(c)
+    return out
+
+
 def flatten_merge_chains(merge_into):
     """Resolve each merge source to the END of its chain, in place.
 
@@ -10188,7 +10201,7 @@ def export_unified_courses():
     # Gives CCN-ID a Source-filter value and a merge target. Skips any CCN already
     # present in the staging/anchor sets so a future CCN promotion doesn't double-emit.
     ccn_doc = _load(os.path.join("reference", "ccn_courses.json")) or {}
-    ccn_courses = ccn_doc.get("courses", [])
+    ccn_courses = _ccn_reference_courses(ccn_doc)
     # Authoritative CCN id → title (the official-row title source + the kinship
     # gate's official-title branch; the C-ID mirror is _cid_desc_rec below).
     _ccn_title = {" ".join(c["ccn"].split()).upper(): (c.get("title") or "")
