@@ -24,7 +24,7 @@ block("lift", () => {
   M = liftBlock(FN, "// ── The courses a program lists, at the one college asked",
     "// ── Prospective credit: the courses a held credential could count toward",
     ["asksProgramCourses", "programTerms", "titleCoverage", "buildProgramCoursesContext",
-     "PROGRAM_COURSES_LISTED", "PROGRAM_COURSES_PER_LIST", "requirementLines", "fmtAmount", "courseKey"]);
+     "PROGRAM_COURSES_LISTED", "PROGRAM_COURSES_PER_LIST", "requirementLines", "fmtAmount", "courseKey", "fromCollege"]);
 });
 
 const MTSAC = "Mt. San Antonio College";
@@ -236,7 +236,7 @@ block("13. Sierra reads complete records only, by her own filter", () => {
   check("the handler passes the records into the block",
     /fetchCheckedRequirements\(singleProfile\.college, listRows, sb\),/.test(FN)
     && /const plain = settled && reqs \? new Map\(.*\) : reqs;/.test(FN)
-    && /singleProfile\.college, listRows, expandWithSynonyms\(asked\), plain as any, named\);/.test(FN));
+    && /singleProfile\.college, listRows, expandWithSynonyms\(asked\), plain as any, named,\s+fromCollege\(/.test(FN));
   const { execFileSync } = require("child_process");
   let out = "";
   try { out = execFileSync("python3", ["kb/_program_requirements_load.py", "--check"], { encoding: "utf8" }); }
@@ -324,22 +324,39 @@ block("14. the display facts render on a checked program, quoted, never recomput
   const mi = withDisplay("miramar_41496");
   const mctx = M.buildProgramCoursesContext("San Diego Miramar College", rowsOf(mi.src, mi.d.control_number), ["business"],
     new Map([[mi.d.control_number, mi.rec]]));
+  // Sam, 2026-12-30: "I don't think we want the students viewing all the notes on what does and doesn't match up...but we
+  // do want the citrus folks to see it."
+  const forCollege = (r, terms) => M.buildProgramCoursesContext("San Diego Miramar College", rowsOf(r.src, r.d.control_number), terms,
+    new Map([[r.d.control_number, r.rec]]), undefined, true);
+  const mcol = forCollege(mi, ["business"]);
+  check("⭐ a student's lists carry no note on what a college has yet to match, and no word of one", !/to reconcile/.test(mctx)
+    && /the catalog's version stands\. Answer from the catalog's version and leave any difference out\./.test(mctx), mctx);
+  check("⭐ a visitor from a college has the notes, and the rule that says when to tell one",
+    /This visitor works at a college: when they ask about a course that a line marked "to reconcile" touches, tell them what the line says\./.test(mcol), mcol);
   check("a catalog and state-file difference is the college's to reconcile",
-    mctx.includes("Catalog and state file differ (San Diego Miramar College's to reconcile): The state's Program Course File lists ECON 120"), mctx);
+    mcol.includes("Catalog and state file differ (San Diego Miramar College's to reconcile): The state's Program Course File lists ECON 120"), mcol);
 
   // S335: a MAP articulation that names a second course is the college's too, under its own name.
   const en = withDisplay("miramar_35030");
-  const ectx = M.buildProgramCoursesContext("San Diego Miramar College", rowsOf(en.src, en.d.control_number), ["entrepreneurship"],
-    new Map([[en.d.control_number, en.rec]]));
-  // Sam, 2026-12-30: "I don't think we want the students viewing all the notes on what does and doesn't match up...but we
-  // do want the citrus folks to see it."
-  check("a difference is told to a visitor from a college, and left out for anyone else",
-    /Mention a difference only to a visitor who says they work at a college\./.test(mctx)
-    && /For anyone else, answer from the catalog's version and leave the difference out\./.test(mctx)
-    && !/Mention a difference when the visitor asks/.test(mctx), mctx);
+  const ectx = forCollege(en, ["entrepreneurship"]);
+  check("⭐ a second course MAP names stays out of a student's lists too", !/MAP names a second course|to reconcile/.test(
+    M.buildProgramCoursesContext("San Diego Miramar College", rowsOf(en.src, en.d.control_number), ["entrepreneurship"], new Map([[en.d.control_number, en.rec]]))));
   check("a second course MAP names is labeled as that, never as a catalog difference",
     ectx.includes("MAP names a second course (San Diego Miramar College's to reconcile): MAP lists AUTO 156G")
     && !/Catalog and state file differ[^\n]*MAP lists AUTO 156G/.test(ectx), ectx);
+});
+
+block("14b. a visitor from a college is known by the audience they chose or by their own words", () => {
+  const yes = (w, a) => M.fromCollege(a || null, w, "Citrus College");
+  for (const w of ["I'm a counselor at Citrus. Which courses does Cal-GETC list?", "As the articulation officer, I want to check BIOL 105",
+    "We are faculty in the nursing department", "I\u2019m the CPL coordinator", "I am a full-time welding instructor", "I teach welding at Citrus",
+    "I work at Citrus College in the records office", "does our catalog match the state's list for BIOL 105?"])
+    check("a college: " + w, yes(w));
+  for (const w of ["What courses are in Cal-GETC at Citrus College?", "I work at Walmart and want to go to Citrus College", "I am a student and my counselor sent me here",
+    "I'm talking to a counselor tomorrow", "I work full time and go to Citrus", "my catalog says BIOL 105", "I want to be a dean", "I'm studying to be an instructor", ""])
+    check("not a college: " + w, !yes(w));
+  check("the audience a visitor chose settles it", yes("", "faculty") && yes("", "administrator") && !yes("", "student") && !yes("", "employer") && !yes("", "civic"));
+  check("the live answer passes the visitor's words and audience", /fromCollege\(audienceKey, `\$\{trimmedQuery\}\. \$\{priorUserText\}`, singleProfile\.college\)/.test(FN));
 });
 
 block("15. without display facts the block is unchanged, and the read asks for them", () => {
