@@ -107,9 +107,11 @@ if (!vault) {
   console.log("NOT RUN  the copy against the vault's header.html (attach CPLBrain, or set CPL_VAULT_ROOT)");
 } else {
   const src = fs.readFileSync(path.join(vault, "04-projects", "cpl-initiative", "public-header", "header.html"), "utf8");
-  const pairs = (s) => [...s.matchAll(/<li><a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => m[2] + " " + m[1]).join("\n");
-  check("the Links list matches the vault's header.html, the one source", pairs(src) === pairs(block), "re-copy header.html into build_selfcontained.py");
-  check("the logo's link matches the vault's header.html", src.includes('class="cplh-logo" href="' + CO_CPL + '"'), "the source's logo link changed");
+  // The vault's header takes COBI's blue masthead: What is CPL? comes first in its list, and plain words open the page the logo opened (Sam,
+  // 2026-12-31). The map keeps the header it has, so the two lists are compared without that link, and the source may hold the logo or the words.
+  const pairs = (s) => [...s.matchAll(/<li><a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].filter((m) => m[2] !== "What is CPL?").map((m) => m[2] + " " + m[1]).join("\n");
+  check("the Links list matches the vault's header.html, the one source", pairs(src) === pairs(block) && !!pairs(src), "re-copy header.html into build_selfcontained.py");
+  check("the link of its logo, or of the words in its place, matches the vault's header.html", (/class="cplh-(?:logo|name)" href="([^"]+)"/.exec(src) || [])[1] === CO_CPL, "the source's link changed");
 }
 
 let failed = 0;

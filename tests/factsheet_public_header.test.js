@@ -207,7 +207,9 @@ if (!vault) {
   console.log("NOT RUN  the copy against the vault's header.html (attach CPLBrain, or set CPL_VAULT_ROOT)");
 } else {
   const src = fs.readFileSync(path.join(vault, "04-projects", "cpl-initiative", "public-header", "header.html"), "utf8");
-  check("the list of links matches the vault's header.html, the one source", pairs(src) === pairs(block), "re-copy header.html into fact-sheet/index.html");
+  // A claude.ai page holds What is CPL? as a link of its own (Sam, 2026-12-31). Here resource_links.js adds it, with the window it opens.
+  const shared = (s) => pairs(s).split("\n").filter((l) => !l.startsWith("What is CPL? ")).join("\n");
+  check("the list of links matches the vault's header.html, the one source", shared(src) === shared(block) && !!shared(src), "re-copy header.html into fact-sheet/index.html");
 }
 
 let failed = 0;
