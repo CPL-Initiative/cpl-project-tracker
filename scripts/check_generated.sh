@@ -107,6 +107,10 @@ report "status: commons_data.json"   "python3 kb/_build_commons_data_status.py -
 # after each merge. A PR leaves the file as main has it; the guard at the top fails one that does not.
 report "status: collect_hunts.json"   "python3 kb/_collect_hunts.py --check" \
   "behind this tree (notice only: the main job rebuilds it after each merge; do not commit it)"
+# The Agency Issuers list of College Collections (S881) follows the credential catalog, MAP's reference and
+# kb/reference/issuer_tags.json; commons-data-main.yml rebuilds it too. The file's two other lists are kept by hand.
+report "status: canonical_lists_registry.json" "python3 kb/_build_agency_issuers.py --check" \
+  "behind this tree (notice only: the main job rebuilds it after each merge; a PR need not commit it)"
 # The M-ID readiness count (COBIx relay, 2026-12-05) and Ready to remint as mapped (#4414) are main's to build too;
 # their report lines start in the background group above.
 run "exhibit title spacing"     "python3 kb/_exhibit_title_spacing.py --check"

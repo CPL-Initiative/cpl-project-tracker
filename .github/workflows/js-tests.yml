@@ -3739,6 +3739,10 @@ jobs:
       - name: Example pathway of the slide deck (kb/_build_deck_example.py)
         if: matrix.shard == 4
         run: python3 tests/deck_example_test.py
+      # The Agency Issuers list of College Collections: one row an issuer, In MAP or Not in MAP, built from the data (S881).
+      - name: Agency Issuers list (kb/_build_agency_issuers.py)
+        if: matrix.shard == 4
+        run: python3 tests/agency_issuers_build_test.py
       # The slide deck's paired totals, outcomes and card counts, counted at each publish; no figure typed (Sam, 2026-12-26).
       - name: Figures of the slide deck (kb/_build_deck_numbers.py)
         if: matrix.shard == 4
