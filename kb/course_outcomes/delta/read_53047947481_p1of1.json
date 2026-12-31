@@ -1,0 +1,160 @@
+{
+ "run": "53047947481",
+ "index": "kb/course_outline_index/index_delta_objectives_s881.json",
+ "host": "https://delta.curricunet.com/",
+ "system": "curricunet",
+ "source_kind": "course_outline",
+ "slugs": "san_joaquin_delta",
+ "part": 1,
+ "of": 1,
+ "wanted": 2,
+ "slice": 2,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": null,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2026-12-31T22:26:42Z",
+ "complete": true,
+ "summary": {
+  "read": 2,
+  "shapes": {
+   "list": 2
+  },
+  "status_not_200": 0,
+  "outcomes": 4
+ },
+ "rows": [
+  {
+   "code": "AJ 30",
+   "title": "Critical Issues in the Justice System",
+   "course_id": 9273,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/9273?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/9273?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6574,
+   "text_cut": false,
+   "html_chars": 661678,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Students will be able to analyze contemporary issues in the field of administration of justice.",
+    "Apply critical data to aid in the recruitment and retention of identified protected groups."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a03f28951891d80a33630736f0e91e62",
+   "objectives": [
+    "Identify and prioritize critical issues facing the criminal justice system.",
+    "Analyze specific critical issues by reading and discussing the works of criminal justice professionals.",
+    "Evaluate current philosophy and policy for dealing with the critical issues.",
+    "Compare and contrast current policy and proposals suggested by various experts."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "279377bc3cc1737014bf94afe84e1cc7",
+   "page_words": {
+    "objective": {
+     "content_topic": [
+      "Course objectives",
+      "Introduction / Syllabus",
+      "Course Overview / Review",
+      "Critical Issues in the Justice System",
+      "Recruiting",
+      "Retention",
+      "Resiliency/Wellness",
+      "Lesser Critical Issues",
+      "The Victims / Victimology",
+      "Rehabilitation",
+      "Community Corrections",
+      "The Courts",
+      "The Adversarial System",
+      "Plea Bargaining",
+      "The Supreme Courts: Federal and State",
+      "Corrections",
+      "Parole",
+      "Jail Overcrowding"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ECE 32B",
+   "title": "Advanced ECE Practicum",
+   "course_id": 11013,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11013?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11013?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8896,
+   "text_cut": false,
+   "html_chars": 666171,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Demonstrate proficiency in the six early childhood competency areas through the compilation of a professional portfolio.",
+    "Plan, implement, and evaluate a series of developmentally, linguistically, and culturally appropriate activities for young children in their practicum settings."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d2fbca25eceac06c857a8d49aea42ca2",
+   "objectives": [
+    "compile a professional portfolio which documents skills required to work as a teacher in an early childhood setting including the six competency areas.",
+    "apply guidance strategies with children appropriate to their temperament styles to help them to be caring, fair-minded, and respectful of others.",
+    "plan developmentally, linguistically and culturally appropriate curriculum based on the individual and group needs of children.",
+    "conduct observations and developmentally appropriate assessments of young children.",
+    "demonstrate an understanding of age-appropriate environmental planning for early childhood settings.",
+    "build professional and positive relationships with children and adults through respectful interactions and active listening.",
+    "plan a parent conference with supportive documentation including observations, assessments and referral resources.",
+    "develop learning objectives for young children that build upon current skills and knowledge."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "05b75f2269c9795b0d1fda950466a5f4",
+   "page_words": {
+    "objective": {
+     "content_topic": [
+      "Learning Objectives",
+      "Reasons for having learning objectives",
+      "Formulating learning objectives",
+      "Writing learning objectives",
+      "Achieving learning objectives through planned activities",
+      "Assessing children's progress",
+      "Meeting Individual Needs",
+      "Writing child-specific learning objectives",
+      "Implementing child-specific learning objectives",
+      "Meeting Group Needs",
+      "Skills appropriate for children at various developmental levels",
+      "Ways to teach appropriate skills through planned group activities",
+      "Curriculum Implementation",
+      "Implementing activity plans with young children",
+      "Assessing implementation through self-evaluation",
+      "Portfolio Development",
+      "Importance of portfolios",
+      "Appropriate content including the six early childhood education competency areas",
+      "Preparing for Work",
+      "Resume Building",
+      "Interviewing Skills"
+     ]
+    }
+   }
+  }
+ ]
+}
