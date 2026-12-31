@@ -55,7 +55,7 @@
     ".cpl-figs > * > :is(b, .n, .cpl-fig-n) { display:block; font-family:'Playfair Display', Georgia, serif; font-size:clamp(1.9rem, 2.6vw, 2.6rem); font-weight:600; line-height:1; letter-spacing:-.012em; font-variant-numeric:lining-nums; color:inherit; }",
     ".cpl-figs > :is(a, button) > :is(b, .n, .cpl-fig-n) { color:var(--fig-act); }",
     ".cpl-figs > * > :is(b, .n, .cpl-fig-n) > small { font-size:.5em; letter-spacing:0; white-space:nowrap; }",
-    ".cpl-figs > * > .cpl-fig-date { display:flex; align-items:flex-end; min-height:clamp(1.9rem, 2.6vw, 2.6rem); font-size:1.45rem; line-height:1.25; }",
+    ".cpl-figs > * > .cpl-fig-date { display:flex; align-items:flex-end; min-height:clamp(1.9rem, 2.6vw, 2.6rem); font-size:clamp(1.1rem, .8rem + 1.2vw, 1.3rem); line-height:1.25; }",
     ".cpl-figs > * > :is(.l, .cpl-fig-l, b + span) { display:block; font-size:.92rem; font-weight:600; line-height:1.3; }",
     ".cpl-figs > * > .s { display:block; font-size:.86rem; line-height:1.4; color:var(--fig-soft); }",
     ".cpl-figs > :is(a, button):is(:hover, :focus-visible) > :is(.l, .cpl-fig-l, b + span) { text-decoration:underline; text-underline-offset:3px; }",
