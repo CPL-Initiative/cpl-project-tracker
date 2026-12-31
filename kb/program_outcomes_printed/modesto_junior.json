@@ -1,0 +1,48 @@
+{
+ "_readme": "The learning outcomes Modesto Junior College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Modesto Junior College",
+ "slug": "modesto_junior",
+ "road": "catalog_page",
+ "source": "https://mjc.elumenapp.com/catalog/2026-2027/programs",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884639652"
+ ],
+ "places": "kb/program_outcomes_places/modesto_junior.json",
+ "counts": {
+  "programs": 1,
+  "with_outcomes": 1,
+  "with_control_number": 0,
+  "outcomes": 4
+ },
+ "programs": [
+  {
+   "key": "Respiratory Care – A.S. Degree",
+   "title": "Respiratory Care",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,respiratory-care-mjc-fall-2026v2?tenant=mjc.elumenapp.com",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon satisfactory completion of this award, the student should be prepared to:",
+    "Competently perform the duties and functions delegated to registered respiratory care practitioners in a proficient and ethical manner.",
+    "Demonstrate knowledge and clinical skill in Respiratory Care.",
+    "Evaluate habits, interests, and attitudes which promote lifelong learning.",
+    "Successfully pass the National Board for Respiratory Care (NBRC) Therapist Multiple Choice Exam (TMC) and Clinical Simulation (CSE) Exam as a Registered Respiratory Therapist (RRT) and be eligible for licensure in the State of California."
+   ],
+   "outcomes": [
+    "Competently perform the duties and functions delegated to registered respiratory care practitioners in a proficient and ethical manner.",
+    "Demonstrate knowledge and clinical skill in Respiratory Care.",
+    "Evaluate habits, interests, and attitudes which promote lifelong learning.",
+    "Successfully pass the National Board for Respiratory Care (NBRC) Therapist Multiple Choice Exam (TMC) and Clinical Simulation (CSE) Exam as a Registered Respiratory Therapist (RRT) and be eligible for licensure in the State of California."
+   ],
+   "named": [
+    "Respiratory Care",
+    "A.S. Degree"
+   ],
+   "page_sha256": "59807584440e2801c19f40cdf584287076a19a0b8aaf73ef3d9bbb0815cf920e"
+  }
+ ]
+}

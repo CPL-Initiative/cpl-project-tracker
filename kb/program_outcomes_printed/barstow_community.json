@@ -1,0 +1,48 @@
+{
+ "_readme": "The learning outcomes Barstow Community College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Barstow Community College",
+ "slug": "barstow_community",
+ "road": "catalog_pdf",
+ "source": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884639652"
+ ],
+ "places": "kb/program_outcomes_places/barstow_community.json",
+ "text_sha256": "69fbb628ee91a0681dd6650e93fa1c2e56aad51d7c16a1261a25cdb62f8f8766",
+ "counts": {
+  "programs": 1,
+  "with_outcomes": 1,
+  "with_control_number": 0,
+  "outcomes": 3
+ },
+ "programs": [
+  {
+   "key": "p.118 Computer Science – Associate of Science Degree for Transfer",
+   "title": "Computer Science",
+   "award": "Associate of Science Degree for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=118",
+   "heading": "Program Level Outcomes",
+   "lines": [
+    "Program Level Outcomes",
+    "Upon successful completion, the student will be able to:",
+    "• Design and implement algorithms using pseudocode computer program to solve real world",
+    "applications.",
+    "• Demonstrate knowledge of basic concepts in Data Structures; such as linked lists, stacks,",
+    "queues, and hash tables.",
+    "• Understand the organizational structure of computer hardware and its relation to computer",
+    "software."
+   ],
+   "outcomes": [
+    "Design and implement algorithms using pseudocode computer program to solve real world applications.",
+    "Demonstrate knowledge of basic concepts in Data Structures; such as linked lists, stacks, queues, and hash tables.",
+    "Understand the organizational structure of computer hardware and its relation to computer software."
+   ],
+   "named": [
+    "Associate of Science Degree for Transfer, Computer Science"
+   ]
+  }
+ ]
+}

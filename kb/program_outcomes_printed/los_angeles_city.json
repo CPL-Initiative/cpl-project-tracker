@@ -11,12 +11,49 @@
  "places": "kb/program_outcomes_places/los_angeles_city.json",
  "text_sha256": "81c82277764dc7fe3a4c0595d3aba1acc0236f592c2cef254f6dec046595f8de",
  "counts": {
-  "programs": 1,
-  "with_outcomes": 1,
-  "with_control_number": 1,
-  "outcomes": 3
+  "programs": 2,
+  "with_outcomes": 2,
+  "with_control_number": 2,
+  "outcomes": 7
  },
  "programs": [
+  {
+   "key": "p.215 Cal-GETC – Certificate of Achievement",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement",
+   "control_number": "44946",
+   "department": null,
+   "address": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=215",
+   "heading": "PROGRAM STUDENT LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM STUDENT LEARNING OUTCOMES",
+    "Upon successful completion of this program, students will be able",
+    "to:",
+    "1. Select, evaluate, and use information to solve problems, investi-",
+    "gate a point of view, support a conclusion, or engage in creative",
+    "expression.",
+    "2. Use language to effectively convey an idea or set of facts, includ-",
+    "ing the ability to use source material and evidence according to",
+    "institutional and discipline standards.",
+    "3. Understand and interpret various points of view that emerge",
+    "from a diverse world of peoples and/or cultures.",
+    "4. Represent complex data in various mathematical forms (e.g.,",
+    "equations, graphs, diagrams, tables, and words) and ana-",
+    "lyze these data to make judgments and draw appropriate",
+    "conclusions."
+   ],
+   "outcomes": [
+    "Select, evaluate, and use information to solve problems, investigate a point of view, support a conclusion, or engage in creative expression.",
+    "Use language to effectively convey an idea or set of facts, including the ability to use source material and evidence according to institutional and discipline standards.",
+    "Understand and interpret various points of view that emerge from a diverse world of peoples and/or cultures.",
+    "Represent complex data in various mathematical forms (e.g., equations, graphs, diagrams, tables, and words) and analyze these data to make judgments and draw appropriate conclusions."
+   ],
+   "named": [
+    "Cal-GETC",
+    "Certificate of Achievement",
+    "(State Code: 44946; TOP Code: 490110; Academic Plan: C044946D)"
+   ]
+  },
   {
    "key": "p.237 Vocational English as a Second Language I – Certificate of Competency",
    "title": "Vocational English as a Second Language I",

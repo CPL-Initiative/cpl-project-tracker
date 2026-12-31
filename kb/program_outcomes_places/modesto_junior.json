@@ -1,0 +1,29 @@
+{
+ "_readme": "Where Modesto Junior College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/modesto_junior.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Modesto Junior College",
+ "slug": "modesto_junior",
+ "source": "https://mjc.elumenapp.com/catalog/2026-2027/programs",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884639652"
+ ],
+ "lists": [
+  {
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,respiratory-care-mjc-fall-2026v2?tenant=mjc.elumenapp.com",
+   "heading": "20",
+   "lead": "22",
+   "outcomes": "24; 26; 28; 30",
+   "then": "Award Instructions",
+   "programs": [
+    {
+     "record": "06683",
+     "title": "Respiratory Care",
+     "award": "A.S. Degree",
+     "control_number": null,
+     "named": "1; 3"
+    }
+   ]
+  }
+ ],
+ "without": {}
+}

@@ -1,0 +1,171 @@
+{
+ "_readme": "The learning outcomes Folsom Lake College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Folsom Lake College",
+ "slug": "folsom_lake",
+ "road": "catalog_pdf",
+ "source": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884639652"
+ ],
+ "places": "kb/program_outcomes_places/folsom_lake.json",
+ "text_sha256": "6394c27cd9fca3d8bda03eab1607b9ea2f8dd1fef14a3c53a83c06548a364c14",
+ "counts": {
+  "programs": 5,
+  "with_outcomes": 5,
+  "with_control_number": 0,
+  "outcomes": 19
+ },
+ "programs": [
+  {
+   "key": "p.263 English – A.A.",
+   "title": "English",
+   "award": "A.A.",
+   "control_number": null,
+   "department": null,
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=263",
+   "heading": "Student Learning Outcomes",
+   "lines": [
+    "Student Learning Outcomes",
+    "Upon completion of this program, the student will be able to:",
+    "• analyze poetry, drama, and prose (fiction and non-fiction) based on a",
+    "knowledge of the fundamental elements of literature.",
+    "• identify and distinguish major literary developments in British and",
+    "American literature, identifying key authors and their major works,",
+    "and recognize their historical, cultural, and literary significance.",
+    "• assess relevant opposing views and respond critically to the",
+    "arguments of others.",
+    "• synthesize relevant material to compose academic essays that",
+    "support insightful thesis statements with appropriate evidence and",
+    "that develop arguments with analysis and relevant external sources,",
+    "all with a concern for audience.",
+    "• evaluate and integrate print and electronic sources in their essays,",
+    "applying current MLA standards of documentation."
+   ],
+   "outcomes": [
+    "analyze poetry, drama, and prose (fiction and non-fiction) based on a knowledge of the fundamental elements of literature.",
+    "identify and distinguish major literary developments in British and American literature, identifying key authors and their major works, and recognize their historical, cultural, and literary significance.",
+    "assess relevant opposing views and respond critically to the arguments of others.",
+    "synthesize relevant material to compose academic essays that support insightful thesis statements with appropriate evidence and that develop arguments with analysis and relevant external sources, all with a concern for audience.",
+    "evaluate and integrate print and electronic sources in their essays, applying current MLA standards of documentation."
+   ],
+   "named": [
+    "A.A. in English"
+   ]
+  },
+  {
+   "key": "p.291 California General Education Transfer Curriculum (Cal-GETC) – Certificate of Achievement",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=291",
+   "heading": "Student Learning Outcomes",
+   "lines": [
+    "Student Learning Outcomes",
+    "Upon completion of this program, the student will be able to:",
+    "• develop a reasoned solution to a problem.",
+    "• explain the values of a culture as expressed through its art or",
+    "language.",
+    "• evaluate the methods of inquiry and evidence used in the behavioral",
+    "and social sciences.",
+    "• evaluate new and accepted ideas about the natural universe using",
+    "testable methodology."
+   ],
+   "outcomes": [
+    "develop a reasoned solution to a problem.",
+    "explain the values of a culture as expressed through its art or language.",
+    "evaluate the methods of inquiry and evidence used in the behavioral and social sciences.",
+    "evaluate new and accepted ideas about the natural universe using testable methodology."
+   ],
+   "named": [
+    "Certificate of Achievement",
+    "California General Education Transfer",
+    "Curriculum (Cal-GETC) Certificate"
+   ]
+  },
+  {
+   "key": "p.295 Interdisciplinary Studies: Social and Behavioral Sciences – Associate in Arts (A.A.)",
+   "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+   "award": "Associate in Arts (A.A.)",
+   "control_number": null,
+   "department": null,
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=295",
+   "heading": "Student Learning Outcomes",
+   "lines": [
+    "Student Learning Outcomes",
+    "Upon completion of this program, the student will be able to:",
+    "• evaluate how societies and social subgroups operate (Social and",
+    "Behavioral Sciences)."
+   ],
+   "outcomes": [
+    "evaluate how societies and social subgroups operate (Social and Behavioral Sciences)."
+   ],
+   "named": [
+    "The Interdisciplinary Studies: Social and Behavioral Sciences Associate in",
+    "Arts (A.A.) degree may be obtained by completion of the required program,"
+   ]
+  },
+  {
+   "key": "p.313 Honors – Certificate of Achievement",
+   "title": "Honors",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=313",
+   "heading": "Student Learning Outcomes",
+   "lines": [
+    "Student Learning Outcomes",
+    "Upon completion of this program, the student will be able to:",
+    "• analyze the broad areas of human knowledge that contribute to",
+    "purposeful and meaningful lives.",
+    "• incorporate argumentative reasoning and logic involved in the",
+    "process of advanced problem-solving in an academic setting.",
+    "• investigate advanced methods of inquiry and analysis employed in a",
+    "variety of disciplines.",
+    "• justify personal accomplishments as a highly motivated, self-",
+    "directed individual in an advanced academic setting.",
+    "• demonstrate cultural competence in a diverse academic setting."
+   ],
+   "outcomes": [
+    "analyze the broad areas of human knowledge that contribute to purposeful and meaningful lives.",
+    "incorporate argumentative reasoning and logic involved in the process of advanced problem-solving in an academic setting.",
+    "investigate advanced methods of inquiry and analysis employed in a variety of disciplines.",
+    "justify personal accomplishments as a highly motivated, self-directed individual in an advanced academic setting.",
+    "demonstrate cultural competence in a diverse academic setting."
+   ],
+   "named": [
+    "Honors Certificate",
+    "Certificate of Achievement",
+    "Honors Certificate"
+   ]
+  },
+  {
+   "key": "p.324 Law, Public Policy, and Society – A.A.-T",
+   "title": "Law, Public Policy, and Society",
+   "award": "A.A.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=324",
+   "heading": "Student Learning Outcomes",
+   "lines": [
+    "Student Learning Outcomes",
+    "Upon completion of this program, the student will be able to:",
+    "• communicate complex ideas clearly and persuasively in written and",
+    "oral forms.",
+    "• demonstrate knowledge and understanding of public policy.",
+    "• evaluate arguments using evidence-based reasoning.",
+    "• demonstrate high - level critical thinking and analytical skills."
+   ],
+   "outcomes": [
+    "communicate complex ideas clearly and persuasively in written and oral forms.",
+    "demonstrate knowledge and understanding of public policy.",
+    "evaluate arguments using evidence-based reasoning.",
+    "demonstrate high - level critical thinking and analytical skills."
+   ],
+   "named": [
+    "A.A.-T. in Law, Public Policy, and Society"
+   ]
+  }
+ ]
+}

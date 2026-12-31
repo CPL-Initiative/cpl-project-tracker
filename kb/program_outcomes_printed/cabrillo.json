@@ -1,0 +1,19 @@
+{
+ "_readme": "The learning outcomes Cabrillo College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Cabrillo College",
+ "slug": "cabrillo",
+ "road": "catalog_page",
+ "source": "https://cabrillo.elumenapp.com/catalog/2026-2027/welcome",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884639652"
+ ],
+ "places": "kb/program_outcomes_places/cabrillo.json",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}

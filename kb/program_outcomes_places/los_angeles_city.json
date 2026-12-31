@@ -22,11 +22,24 @@
      "named": "237:78-80; 82"
     }
    ]
+  },
+  {
+   "heading": "215:37",
+   "lead": "215:38-39",
+   "outcomes": "215:40-42; 43-45; 46-47; 48-51",
+   "then": "PROGRAM REQUIREMENTS",
+   "programs": [
+    {
+     "record": "44946",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement",
+     "control_number": "44946",
+     "named": "215:20-21; 23"
+    }
+   ]
   }
  ],
- "without": {
-  "44946": "it is a general education pattern, and its entry in the catalog prints no outcomes"
- },
+ "without": {},
  "outside": {
   "19842": "the state lists the program as active for teach-out only, not active"
  }
