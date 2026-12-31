@@ -1156,13 +1156,17 @@ def opened_with_nothing(host_dir: str, fingerprint: str, now: datetime | None = 
     (hunt-courses-reread-repeats-loaded-read: San Diego City's 282 outlines that print none for City, Orange Coast's
     36 codes that answer 404, Los Medanos's 42 empty pages and 115 of Foothill's were asked again by every reread).
     Nothing leaves for good: a parser change makes another fingerprint, a failed or timed-out page is another status,
-    and after SETTLED_DAYS the course is asked again (Sam, 2026-12-02: no college leaves the hunt)."""
+    and after SETTLED_DAYS the course is asked again (Sam, 2026-12-02: no college leaves the hunt). Only a read that
+    collected SLOs counts (`collects`, read as the loader reads it: a read that names none collected them), so an
+    objectives-only read neither settles a page nor hides the SLO read before it (COBIx on #5947)."""
     now = now or datetime.now(timezone.utc)
     newest: dict[tuple, tuple] = {}
     for path in sorted(glob.glob(os.path.join(host_dir, "read_*_p*of*.json"))):
         d = json.load(open(path))
         if not d.get("complete") or str(d.get("run")) in void:
             continue
+        if "slo" not in (d.get("collects") or ["slo"]):
+            continue                                    # a read that collected no SLOs says nothing about a page's SLOs
         at = d.get("at") or ""
         for row in d.get("rows") or []:
             k = _read_key(row)
