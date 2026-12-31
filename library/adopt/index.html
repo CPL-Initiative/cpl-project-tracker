@@ -247,7 +247,12 @@ table.dom td, table.dom th { vertical-align: top; }
 
 /* Worth a faculty review */
 .review { padding-block-end: 8px; }
-.review-box { max-height: min(112px, 18vh); overflow-y: auto; padding: 2px; border-radius: 11px; }
+/* As tall as the reader sets it (Sam, 2026-12-31: "make the section resizable"): drag the bar under it, or press the arrow keys on it. */
+.review-box { max-height: var(--review-h, 300px); overflow-y: auto; padding: 2px; border-radius: 11px; }
+.rv-grip { position: relative; height: 24px; cursor: ns-resize; touch-action: none; }
+.rv-grip::before { content: ""; position: absolute; left: 50%; top: 10px; width: 64px; height: 4px; margin-left: -32px; border-radius: 2px; background: var(--line-strong); }
+.rv-grip:hover::before, .rv-grip:focus-visible::before { background: var(--link); }
+body.review-resizing { cursor: ns-resize; user-select: none; }
 .cred dl.tags { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; margin: 2px 0 0; font-size: .86rem; }
 .cred dl.tags dt { color: var(--muted); font-weight: 600; }
 .cred dl.tags dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
@@ -610,10 +615,14 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
     <div class="results-bar">
       <h2 id="ad-review-h"><button type="button" class="fold-h" data-fold="review" aria-expanded="true" aria-controls="ad-review-body">Worth a faculty review</button></h2>
       <p class="state" id="ad-review-state" role="status"></p>
+      <div class="views" id="ad-review-views" role="group" aria-label="Faculty review view"><span>View</span>
+        <button type="button" class="word" data-rvv="cards" aria-pressed="true">Cards</button>
+        <button type="button" class="word" data-rvv="list" aria-pressed="false">List</button></div>
     </div>
     <div id="ad-review-body">
     <p class="scope-note" title="These are in the most Credential Engine Registry collections">No college awards credit for these yet.<span class="sr-only"> These are in the most Credential Engine Registry collections.</span></p>
-    <div class="review-box" role="region" aria-label="Worth a faculty review, the credentials" tabindex="0"><div class="list" id="ad-review"></div></div>
+    <div class="review-box" id="ad-review-box" role="region" aria-label="Worth a faculty review, the credentials" tabindex="0"><div class="list" id="ad-review"></div></div>
+    <div class="rv-grip" id="ad-review-grip" role="separator" aria-orientation="horizontal" aria-label="Height of the faculty review list" aria-controls="ad-review-box" tabindex="0"></div>
     <p class="empty" id="ad-review-empty" hidden>None match. See the results below.</p>
     </div>
   </section>
@@ -673,11 +682,13 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
   </div>
 </footer>
 <script src="../story_hero.js"></script>
+<script src="./exhibit_draft.js"></script>
+<script src="./review.js"></script>
 <script src="./adopt.js"></script>
 <script src="../../cpl_pathways_say.js" defer></script>
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 31, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261231-151527Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 31, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261231-163433Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>

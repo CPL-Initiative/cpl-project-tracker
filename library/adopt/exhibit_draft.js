@@ -14,7 +14,8 @@
   "use strict";
 
   var MAP_PAGE = "https://cpldashboardcccco.azurewebsites.net/insights/exhibit-courses", VIEW = "&View=Non-Military";  // map_links.js
-  var GUIDE = "../../the-new-exhibit-module-training-guide-mxhsklz6/";
+  var me = document.currentScript && document.currentScript.src, HERE = me ? me.split("?")[0].replace(/[^\/]*$/, "") : "../";  // library/adopt/, from whichever page reads this
+  var GUIDE = HERE + "../the-new-exhibit-module-training-guide-mxhsklz6/";
   // MAP's CPL types, the likeliest for a certification first, and the learning mode most of its exhibits of that type carry
   // (chatbox_exhibits, read 2026-12-30: Industry training on 1,764 of 2,253 industry certifications).
   var MODE = { "Industry Certification": "Industry training (I)", "Credit By Exam": "Self-study, exam preparation, other (S)",

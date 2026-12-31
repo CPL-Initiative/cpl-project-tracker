@@ -1,0 +1,231 @@
+{
+ "credential": "Certified Welder (CW)",
+ "issuer": "American Welding Society",
+ "k": "ce-696bd64f-5cf2-413b-90e6-8d9e4f94f6c5",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "american welding society|certified welder cw", "commit": "f6662ef87d0861cdfc9c1acbb8e2132562cb4651", "url": "https://credentialengineregistry.org/resources/ce-96959c9d-10a7-456d-8186-33740db4badc"},
+ "skills": [
+  ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", ""],
+  ["Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements", ""],
+  ["Fit-up, assembly, and positioning", ""],
+  ["Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries", ""],
+  ["QC7, Standard for AWS Certified Welders", ""],
+  ["QC7, Supplement C, Welder Performance Qualification Sheet Metal Test Requirements", ""],
+  ["QC7, Supplement F, Chemical Plant and Petroleum Refinery Piping", ""],
+  ["QC7, Supplement G, AWS Performance Qualification Test (generic supplement)", ""]
+ ],
+ "courses": [
+  {
+   "id": "WELD M1120",
+   "title": "Heavy Plate, Structural Steel and Welding Certification",
+   "fits": "The structural steel course that ends in an AWS welding certification.",
+   "on_file": ["Bakersfield College", "Butte College", "Cuesta College", "Fresno City College", "Santiago Canyon College", "Shasta College", "Ventura College"],
+   "rows": [
+    {"says": "Demonstrate welding skills that meet AWS certification standards.", "score": 100, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements", "Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries", "QC7, Standard for AWS Certified Welders"], "why": "The certification is this standard, met in a weld an AWS inspector judged.",
+     "asked_by": [
+      {"college": "Fresno City College", "code": "WELD 4A", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Demonstrate welding skills that meet AWS certification standards."},
+      {"college": "Butte College", "code": "WLD 30", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Master the skills needed to pass certification on heavy plate as per the requirements set by the AWS."},
+      {"college": "Cuesta College", "code": "WELD 280A", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Fabricate and Complete wedling certification test plates using the shielded metal arc (SMAW) welding process in the vertical and overhead welding positions on grooved plates. The tests shall conform to the requirements of the AWS D1.1/D1.1M Structural Steel Welding Code."},
+      {"college": "Cuesta College", "code": "WELD 280A", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Fabricate and Complete welding certification test plates using the flux cored arc (FCAW) welding process in the vertical and overhead welding positions on grooved plates. The tests shall conform to the requirements of the AWS D1.1/D1.1M Structural Steel Welding Code."},
+      {"college": "Cuesta College", "code": "WELD 780A", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Fabricate and complete welding certification test plates using the shielded metal arc (SMAW) welding process in the vertical and overhead welding positions on grooved plates. The tests shall conform to the requirements of the AWS D1.1/D1.1M Structural Steel Welding Code."}
+     ]},
+    {"says": "Students will demonstrate welding procedures using AWS D 1.1 structural steel welding code.", "score": 70, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements", "Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries"], "why": "Covers welding to a written AWS procedure, judged by an AWS inspector; the D1.1 structural steel code is not named.",
+     "asked_by": [
+      {"college": "Fresno City College", "code": "WELD 4A", "kind": "outcome", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Students will demonstrate welding procedures using AWS D 1.1 structural steel welding code."},
+      {"college": "Cuesta College", "code": "WELD 280A", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Interpret and apply Clause 3, 4, 5, and 6 of the AWS D1.1 Structural Steel Welding Code to the physical welding tests required for welder qualification, weld procedure specifications and general structural steel fabrication."},
+      {"college": "Santiago Canyon College", "code": "AOE 073A", "kind": "outcome", "read": "kb/course_outcomes/elumen_sccollege/read_47765423972_p2of2.json", "says": "Research, identify, and implement codes, standards, and specifications to assess and perform structural steel welding inspections, and solve specific plan set problems as they arise.", "printed_code": "AOE073A"}
+     ]},
+    {"says": "Safely operate SMAW units to weld in the flat, horizontal, vertical, and overhead positions.", "score": 50, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements", "Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries"], "why": "Covers a sound weld to the one procedure the welder chose; the other positions and safe operation are left out.",
+     "asked_by": [
+      {"college": "Butte College", "code": "WLD 30", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Safely operate SMAW units to weld in the flat, horizontal, vertical, and overhead positions."},
+      {"college": "Fresno City College", "code": "WELD 4A", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Weld in all welding positions."},
+      {"college": "Cuesta College", "code": "WELD 280A", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Fabricate and Complete wedling certification test plates using the shielded metal arc (SMAW) welding process in the vertical and overhead welding positions on grooved plates. The tests shall conform to the requirements of the AWS D1.1/D1.1M Structural Steel Welding Code."},
+      {"college": "Cuesta College", "code": "WELD 280A", "kind": "objective", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Fabricate and Complete welding certification test plates using the flux cored arc (FCAW) welding process in the vertical and overhead welding positions on grooved plates. The tests shall conform to the requirements of the AWS D1.1/D1.1M Structural Steel Welding Code."}
+     ]},
+    {"says": "Prepare heavy plate and structural steel members in accordance with the AWS code welding specifications.", "score": 50, "skills": ["Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements", "Fit-up, assembly, and positioning"], "why": "Covers fit-up, assembly and positioning of the test piece; cutting and preparing heavy plate are left out.",
+     "asked_by": [
+      {"college": "Fresno City College", "code": "WELD 4A", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Prepare heavy plate and structural steel members in accordance with the AWS code welding specifications."},
+      {"college": "Butte College", "code": "WLD 30", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Demonstrate proper base metal and bead qualification procedures per requirements set by the American Welding Society (AWS)."}
+     ]},
+    {"says": "Use proper hand, measuring and layout tools to fabricate welding projects.", "score": 25, "skills": ["Fit-up, assembly, and positioning"], "why": "Covers fit-up and assembly of the test piece; measuring, layout and building a project are left out.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "WELD 280A", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Use proper hand, measuring and layout tools to fabricate welding projects."},
+      {"college": "Shasta College", "code": "WELD 73", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Demonstrate and proper use of hand cutting, measuring, comparison measuring, layout, hand and power tools."},
+      {"college": "Shasta College", "code": "WELD 73", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Fabrications of Student Projects: Fabricate a project from a set of plans created by the student."}
+     ]},
+    {"says": "Identify and use the AWS classification of electrodes in selecting the correct electrode for the job.", "score": 20, "skills": ["Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements"], "why": "The welder uses the electrode the procedure names; choosing one by its AWS classification is left out.",
+     "asked_by": [
+      {"college": "Butte College", "code": "WLD 30", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Identify and use the AWS classification of electrodes in selecting the correct electrode for the job."}
+     ]},
+    {"says": "Demonstrate the ability to read technical drawings using orthographic projection.", "score": 0, "skills": [], "why": "Drawings and welding symbols are not among the skills AWS lists.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "WELD 73", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Demonstrate the ability to read technical drawings using orthographic projection."},
+      {"college": "Fresno City College", "code": "WELD 4A", "kind": "objective", "read": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json", "says": "Demonstrate sound knowledge of AWS welding symbols."},
+      {"college": "Santiago Canyon College", "code": "AOE 073A", "kind": "objective", "read": "kb/course_outcomes/elumen_sccollege/read_47765423972_p2of2.json", "says": "Demonstrate and practice knowledge of welding design plan sets.", "printed_code": "AOE073A"},
+      {"college": "Ventura College", "code": "CT V65", "kind": "objective", "read": "kb/course_outcomes/vcccd_ventura/read_52112888985_p1of1.json", "says": "Analyze and appraise architectural drawings for steel-frame buildings."}
+     ]},
+    {"says": "Demonstrate proper safety practices when working in a welding environment.", "score": 0, "skills": [], "why": "Safety is not among the skills AWS lists.",
+     "asked_by": [
+      {"college": "Cuesta College", "code": "WELD 280A", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Demonstrate proper safety practices when working in a welding environment."},
+      {"college": "Bakersfield College", "code": "WELD B55A", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "Students will be able to demonstrate an understanding of safety in welding and the hazards in the welding lab", "printed_code": "WELDB55A"},
+      {"college": "Butte College", "code": "WLD 30", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Safely operate SMAW units to weld in the flat, horizontal, vertical, and overhead positions."}
+     ]},
+    {"says": "evaluate weld joint configurations for discontinuities and defects.", "score": 0, "skills": [], "why": "An AWS inspector judges the weld; the welder is not asked to find or name defects.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "WELD B55A", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "evaluate weld joint configurations for discontinuities and defects.", "printed_code": "WELDB55A"},
+      {"college": "Santiago Canyon College", "code": "AOE 073A", "kind": "outcome", "read": "kb/course_outcomes/elumen_sccollege/read_47765423972_p2of2.json", "says": "Research, identify, and implement codes, standards, and specifications to assess and perform/inspect structural steel welds.", "printed_code": "AOE073A"}
+     ]},
+    {"says": "solve math problems related to welding.", "score": 0, "skills": [], "why": "Math is not among the skills AWS lists.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "WELD B55A", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "solve math problems related to welding.", "printed_code": "WELDB55A"},
+      {"college": "Cuesta College", "code": "WELD 280A", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Apply academic skills in reading, mathematics, chemistry and physics to the application of welding skills."}
+     ]}
+   ]},
+  {
+   "id": "WELD M1015",
+   "title": "Advanced Shielded Metal Arc Welding",
+   "fits": "The advanced stick welding course, with vertical and overhead welds and AWS tests. More colleges teach it than any other of the three.",
+   "on_file": ["American River College", "Antelope Valley College", "College of the Canyons", "College of the Desert", "Imperial Valley College", "Laney College", "Lassen College", "Long Beach City College", "Los Angeles Pierce College", "Los Medanos College", "Merced College", "Riverside City College", "San Bernardino Valley College", "Victor Valley College"],
+   "rows": [
+    {"says": "Identify and apply the correct electrode type, electrode size, current setting, polarity, and welding technique for a given Welding Procedure Specification (WPS).", "score": 80, "skills": ["Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements"], "why": "Covers holding to the settings a procedure names; the welder's procedure may be for another process.",
+     "asked_by": [
+      {"college": "Imperial Valley College", "code": "WELD 135", "kind": "outcome", "read": "kb/course_outcomes/imperial/read_52118488036_p1of1.json", "says": "Identify and apply the correct electrode type, electrode size, current setting, polarity, and welding technique for a given Welding Procedure Specification (WPS)."},
+      {"college": "Riverside City College", "code": "WEL 65B", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p2of4.json", "says": "Distinguish the allowable parameters that could be used for a plate test weld."},
+      {"college": "Riverside City College", "code": "WEL 65B", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p2of4.json", "says": "List the parameters included in a welding procedure specification (WPS)."},
+      {"college": "Lassen College", "code": "WT 43", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Demonstrate the set up of a specified welding qualification procedure."}
+     ]},
+    {"says": "Apply and demonstrate welding skills to meet American Welding Society D1.1 Code Book requirements.", "score": 70, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements", "Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries"], "why": "Covers welding to a written AWS procedure, judged by an AWS inspector; the D1.1 code book is not named.",
+     "asked_by": [
+      {"college": "Antelope Valley College", "code": "WELD 130", "kind": "outcome", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Apply and demonstrate welding skills to meet American Welding Society D1.1 Code Book requirements."},
+      {"college": "College of the Canyons", "code": "WELD 101C", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Perform welds in the horizontal and vertical position in accordance with AWS and NC3 standards using SMAW", "printed_code": "WELD-101C"},
+      {"college": "College of the Desert", "code": "WELD 011C", "kind": "outcome", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Prepare all sample welds for SMAW certification as defined in the SENSE certification."},
+      {"college": "Lassen College", "code": "WT 43", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Complete two limited thickness AWS qualifications, using the SMAW process."},
+      {"college": "Los Angeles Pierce College", "code": "WELDING 461", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Students will prepare, and weld on materials 3/16” up to 1” thick v-groove in both 3G-4G position. (Vertical and Overhead for certification for AWS D1.1 Certification)."},
+      {"college": "Los Medanos College", "code": "WELD 21", "kind": "outcome", "read": "kb/course_outcomes/lmc/read_44253304246_p1of2.json", "says": "Safely set-up the SMAW welding equipment to perform groove-welding with backing in all positions using E7018 filler metal to meet or exceed the minimum acceptance of the American Welding Society (AWS) and industry standards. (PSLO 1, 3)", "printed_code": "WELD 021"},
+      {"college": "Victor Valley College", "code": "WELD 53", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Perform and meet the standards of acceptabilty to pass an American Welding Society's Unlimited structural welding performance test with a backing strip."}
+     ]},
+    {"says": "Safely and correctly perform the necessary metal preparation, welding, and cleaning of a weldment which simulates a task commonly done in industry.", "score": 65, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Fit-up, assembly, and positioning", "Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries"], "why": "Covers fit-up, assembly, positioning and the weld; preparing and cleaning the metal are not named.",
+     "asked_by": [
+      {"college": "Los Medanos College", "code": "WELD 21", "kind": "outcome", "read": "kb/course_outcomes/lmc/read_44253304246_p1of2.json", "says": "Safely and correctly perform the necessary metal preparation, welding, and cleaning of a weldment which simulates a task commonly done in industry.", "printed_code": "WELD 021"},
+      {"college": "College of the Canyons", "code": "WELD 101C", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Set up and prepare plate coupons for shielded metal arc welding for vertical and overhead position welding.", "printed_code": "WELD-101C"},
+      {"college": "College of the Desert", "code": "WELD 011C", "kind": "outcome", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Prepare all sample welds for SMAW certification as defined in the SENSE certification."},
+      {"college": "Laney College", "code": "WELD 211C", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Use fit-up gauges and measuring devices to check joint fit-up."},
+      {"college": "Los Angeles Pierce College", "code": "WELDING 461", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Students will set up 1\" Vee-groove carbon steel plates, in preparation for the structural steel test needed for certification."}
+     ]},
+    {"says": "Demonstrate advanced welding skills using the Shielded Metal Arc Welding process in the vertical and overhead positions.", "score": 60, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements", "Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries"], "why": "Covers a sound weld to the one procedure the welder chose, which may be another process or position.",
+     "asked_by": [
+      {"college": "Antelope Valley College", "code": "WELD 130", "kind": "outcome", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Demonstrate advanced welding skills using the Shielded Metal Arc Welding process in the vertical and overhead positions."},
+      {"college": "American River College", "code": "WELD 320", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "demonstrate welding skills on joint designs and positions used in industry."},
+      {"college": "College of the Canyons", "code": "WELD 101C", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lab: Demonstrate proficiency in completing vertical and overhead welds using shielded metal arc welding.", "printed_code": "WELD-101C"},
+      {"college": "College of the Desert", "code": "WELD 011C", "kind": "outcome", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Demonstrate proper welding techniques using SMAW welding equipment in the overhead position."},
+      {"college": "Laney College", "code": "WELD 211C", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Perform (SMAW), Open-Root,V-groove welds, with E6010 & E7018 electrodes, on Steel plates, in the following positions: (1G-Flat, 2G-Horizontal, 3G-Vertical, 4G-OverHead)."},
+      {"college": "Lassen College", "code": "WT 43", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Safely setup and perform ten open-root groove welds in the 3G (vertical) position using the gas tungsten arc welding (GTAW) and SMAW processes on 3/8” plate."},
+      {"college": "Los Angeles Pierce College", "code": "WELDING 461", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Students will weld, vertical and overhead positions using E-7018 low hydrogen electrodes."},
+      {"college": "Los Medanos College", "code": "WELD 21", "kind": "outcome", "read": "kb/course_outcomes/lmc/read_44253304246_p1of2.json", "says": "Safely set-up the SMAW welding equipment to perform groove-welding with backing in all positions using E7018 filler metal to meet or exceed the minimum acceptance of the American Welding Society (AWS) and industry standards. (PSLO 1, 3)", "printed_code": "WELD 021"},
+      {"college": "Riverside City College", "code": "WEL 65B", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p2of4.json", "says": "Demonstrate the techniques for out-of-position welding using a low hydrogen electrode."},
+      {"college": "Victor Valley College", "code": "WELD 53", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Produce quality multi-pass all position groove welds with a backing strip."}
+     ]},
+    {"says": "Students will set up and operate shielded metal arc welding machines.", "score": 50, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements"], "why": "Covers running a machine well enough to make a sound weld; setting the machine up is not named.",
+     "asked_by": [
+      {"college": "Los Angeles Pierce College", "code": "WELDING 461", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Students will set up and operate shielded metal arc welding machines."},
+      {"college": "Antelope Valley College", "code": "WELD 130", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Analyze the setup and operation of the shielded metal arc welding (SMAW) equipment."},
+      {"college": "Imperial Valley College", "code": "WELD 135", "kind": "objective", "read": "kb/course_outcomes/imperial/read_52118488036_p1of1.json", "says": "Understand and explain the set-up and operation of welding circuits and power sources."},
+      {"college": "Laney College", "code": "WELD 211C", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "SMAW – OPEN V-GROOVE WELDS: Preparing Shielded Metal Arc Welding (SMAW) equipment for open-root V-groove welds."},
+      {"college": "Lassen College", "code": "WT 43", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Demonstrate the skills and knowledge needed to set up and operate the SMAW equipment safely."},
+      {"college": "Los Medanos College", "code": "WELD 21", "kind": "outcome", "read": "kb/course_outcomes/lmc/read_44253304246_p1of2.json", "says": "Safely set-up the SMAW welding equipment to perform groove-welding with backing in all positions using E7018 filler metal to meet or exceed the minimum acceptance of the American Welding Society (AWS) and industry standards. (PSLO 1, 3)", "printed_code": "WELD 021"},
+      {"college": "Merced College", "code": "WELD 6", "kind": "outcome", "read": "kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json", "says": "Set up welding equipment safely to preform entry level operations."}
+     ]},
+    {"says": "Demonstrate safe work practices at all times.", "score": 0, "skills": [], "why": "Safety is not among the skills AWS lists.",
+     "asked_by": [
+      {"college": "Antelope Valley College", "code": "WELD 130", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Demonstrate safe work practices at all times."},
+      {"college": "Imperial Valley College", "code": "WELD 135", "kind": "outcome", "read": "kb/course_outcomes/imperial/read_52118488036_p1of1.json", "says": "Explain the legal responsibilities of Employers, Supervisors, and Welding Personnel with regard to “Right to Know” OSHA regulations."},
+      {"college": "Laney College", "code": "WELD 211C", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Pass the Welding Department written Safety Exam with a 90% score or higher."},
+      {"college": "Lassen College", "code": "WT 43", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Demonstrate the skills and knowledge needed to set up and operate the SMAW equipment safely."},
+      {"college": "Long Beach City College", "code": "WELD 211", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p4of4.json", "says": "Recognize, analyze, and apply a standard of safety rules and practices given in this course pertaining to welding equipment, work habits, and an industrial environment."},
+      {"college": "Los Angeles Pierce College", "code": "WELDING 461", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Student will conduct and demonstrate safety inspections."},
+      {"college": "Los Medanos College", "code": "WELD 21", "kind": "outcome", "read": "kb/course_outcomes/lmc/read_44253304246_p1of2.json", "says": "Safely set-up the SMAW welding equipment to perform groove-welding with backing in all positions using E7018 filler metal to meet or exceed the minimum acceptance of the American Welding Society (AWS) and industry standards. (PSLO 1, 3)", "printed_code": "WELD 021"},
+      {"college": "Merced College", "code": "WELD 6", "kind": "outcome", "read": "kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json", "says": "Set up welding equipment safely to preform entry level operations."},
+      {"college": "San Bernardino Valley College", "code": "WELD 12", "kind": "outcome", "read": "kb/course_outcomes/grok_san_bernardino_valley/read_20261210185101_p1of1.json", "says": "Show an understanding of the safety for welding cutting, and allied processes and demonstrate the importance of safety in welding.", "printed_code": "WELD 012"},
+      {"college": "Victor Valley College", "code": "WELD 53", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Show an understanding of the safety percautions for arc welding and demonstrate the importance of safety in welding."}
+     ]},
+    {"says": "Safely use the required cutting equipment for preparing the metal for welding according to the task specifications.", "score": 0, "skills": [], "why": "Cutting is not among the skills AWS lists.",
+     "asked_by": [
+      {"college": "Los Medanos College", "code": "WELD 21", "kind": "outcome", "read": "kb/course_outcomes/lmc/read_44253304246_p1of2.json", "says": "Safely use the required cutting equipment for preparing the metal for welding according to the task specifications.", "printed_code": "WELD 021"},
+      {"college": "College of the Canyons", "code": "WELD 101C", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "List and identify the components and techniques used for Air Carbon Arc and Plasma cutting processes.", "printed_code": "WELD-101C"},
+      {"college": "College of the Desert", "code": "WELD 011C", "kind": "objective", "read": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json", "says": "Explain how a plasma torch works and properly set up and use a plasma torch using proper personal protective equipment appropriate for plasma torch use."},
+      {"college": "Laney College", "code": "WELD 211C", "kind": "objective", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Use CAC-A equipment for washing and gouging activities."},
+      {"college": "Long Beach City College", "code": "WELD 211", "kind": "outcome", "read": "kb/course_outcomes/lbcc_public/read_47279910629_p4of4.json", "says": "Demonstrate the safe use of an oxy-acetylene torch by successfully starting and shutting down the torch using 3/8in A36 hot rolled steel (HRS) plate, and lay out and cut a straight line and a circle using an oxy-acetylene cutting torch."},
+      {"college": "Merced College", "code": "WELD 6", "kind": "outcome", "read": "kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json", "says": "Operate carbon arc cutting (CAC) equipment safely according to industry standards."},
+      {"college": "San Bernardino Valley College", "code": "WELD 12", "kind": "outcome", "read": "kb/course_outcomes/grok_san_bernardino_valley/read_20261210185101_p1of1.json", "says": "Demonstrate the ability to perform both straight and circular cuts using a handheld oxy-fuel torch.", "printed_code": "WELD 012"},
+      {"college": "Victor Valley College", "code": "WELD 53", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Demonstrate a technical understanding of the equipment and operation of air arc cutting and gouging process."}
+     ]},
+    {"says": "evaluate a weld according to a given standard or code.", "score": 0, "skills": [], "why": "An AWS inspector judges the weld; the welder is not asked to judge one.",
+     "asked_by": [
+      {"college": "American River College", "code": "WELD 320", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "evaluate a weld according to a given standard or code."},
+      {"college": "College of the Canyons", "code": "WELD 101C", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lecture: Apply knowledge of codes, standards, and specifications for the purposes of inspecting and testing welds.", "printed_code": "WELD-101C"},
+      {"college": "Imperial Valley College", "code": "WELD 135", "kind": "objective", "read": "kb/course_outcomes/imperial/read_52118488036_p1of1.json", "says": "Understand and demonstrate the principles of Quality Assurance and Weld Inspection."},
+      {"college": "Laney College", "code": "WELD 211C", "kind": "outcome", "read": "kb/course_outcomes/lan/read_45031089800_p2of5.json", "says": "Identify and explain weld imperfections and their possible causes."},
+      {"college": "Riverside City College", "code": "WEL 65B", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p2of4.json", "says": "Identify Typical types of weld cracks."},
+      {"college": "Victor Valley College", "code": "WELD 53", "kind": "objective", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Evaluate welds for acceptability based on their size, profile and dicontinuities."}
+     ]},
+    {"says": "Identify a selected group of symbols, which are commonly used for structural steel applications.", "score": 0, "skills": [], "why": "Welding symbols are not among the skills AWS lists.",
+     "asked_by": [
+      {"college": "Riverside City College", "code": "WEL 65B", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p2of4.json", "says": "Identify a selected group of symbols, which are commonly used for structural steel applications."},
+      {"college": "American River College", "code": "WELD 320", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "evaluate welding symbols standards used in the industry."},
+      {"college": "Antelope Valley College", "code": "WELD 130", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Read and interpret in more depth the American Welding Society Welding Symbol System of identifying, joints and the type of weld to be applied."},
+      {"college": "Imperial Valley College", "code": "WELD 135", "kind": "objective", "read": "kb/course_outcomes/imperial/read_52118488036_p1of1.json", "says": "Understand and apply SMAW terminology and weld/welding symbols."}
+     ]},
+    {"says": "explain the characteristics of the four filler metal groups for steel.", "score": 0, "skills": [], "why": "The properties of filler metals are not among the skills AWS lists.",
+     "asked_by": [
+      {"college": "American River College", "code": "WELD 320", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "explain the characteristics of the four filler metal groups for steel."},
+      {"college": "Antelope Valley College", "code": "WELD 130", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Explain the operating characteristics and limitations of the four F-Groups of mild steel and low alloy."},
+      {"college": "Imperial Valley College", "code": "WELD 135", "kind": "objective", "read": "kb/course_outcomes/imperial/read_52118488036_p1of1.json", "says": "Understand and apply the principles of filler materials science and welding metallurgy."}
+     ]}
+   ]},
+  {
+   "id": "WELD M1014",
+   "title": "Advanced Arc Welding Specialty Lab",
+   "fits": "The lab course whose catalog text prepares the student for the AWS structural steel practical exam.",
+   "on_file": ["El Camino College", "Shasta College"],
+   "rows": [
+    {"says": "At the completion of this course, students will be prepared to take the practical exam for their D1.1 certification.", "score": 85, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements", "Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries"], "why": "The certification is an AWS performance test already passed; it may be to a procedure other than D1.1.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "WELD 23", "kind": "outcome", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "At the completion of this course, students will be prepared to take the practical exam for their D1.1 certification."},
+      {"college": "Shasta College", "code": "WELD 183", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p2of2.json", "says": "successfully complete the American Welding Society's Certification test for the following welding processes: SMAW, GMAW, FCAW, pipe."}
+     ]},
+    {"says": "Students will have a developed understanding of the importance of joint fit up", "score": 85, "skills": ["Fit-up, assembly, and positioning"], "why": "Covers fit-up, assembly and positioning in the test; explaining why fit-up matters is left out.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "WELD 23", "kind": "outcome", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Students will have a developed understanding of the importance of joint fit up"}
+     ]},
+    {"says": "Welding students will produce quality weld in the 3G And 4G positions", "score": 60, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements", "Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries"], "why": "Covers a sound weld to the one procedure the welder chose, which may be another position.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "WELD 23", "kind": "outcome", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Welding students will produce quality weld in the 3G And 4G positions"},
+      {"college": "Shasta College", "code": "WELD 183", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p2of2.json", "says": "Illustrate and perform AWS certified test positions 3G and 4G on 1\" plate."},
+      {"college": "Shasta College", "code": "WELD 183", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p2of2.json", "says": "Weld vee-grooves in the 3G and 4G positions with E7018 electrodes in preparation for AWS Structural Steel Certification with the SMAW (manual) process."}
+     ]},
+    {"says": "Illustrate and perform welds at a level required to pass the AWS D1.1 guided V side bend test for one inch plate.", "score": 60, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries"], "why": "Covers a weld an inspector judged sound; the bend test and one-inch plate are not named.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "WELD 183", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p2of2.json", "says": "Illustrate and perform welds at a level required to pass the AWS D1.1 guided V side bend test for one inch plate."},
+      {"college": "El Camino College", "code": "WELD 23", "kind": "objective", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Pass the coupon bend stress test used for the practical exam portion of the Los Angeles Building and Safety (LABS) structural welding certification / AWS D1.1 welding certification examinations."}
+     ]},
+    {"says": "Select the proper current, polarity setting, and manipulation techniques for any given electrode.", "score": 40, "skills": ["Properly adhere to the Welding Procedure Specification, selected from available QC7 Supplements"], "why": "The welder uses the settings the procedure names; choosing them for any electrode is left out.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "WELD 23", "kind": "objective", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Select the proper current, polarity setting, and manipulation techniques for any given electrode."}
+     ]},
+    {"says": "Strengthen welding skills using SMAW, FCAW, GTAW, GMAW, and pipe welding processes.", "score": 25, "skills": ["Deposit a sound weld that is inspected by an AWS Certified Welding Inspector (CWI)", "Satisfactorily produce welds following procedures used in the structural steel, petroleum pipelines, sheet metal, chemical processing, and other industries"], "why": "Covers the one process the welder tested in; the others are left out.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "WELD 183", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p2of2.json", "says": "Strengthen welding skills using SMAW, FCAW, GTAW, GMAW, and pipe welding processes."}
+     ]},
+    {"says": "Utilize safety procedures for safe operation of tools, machines and welding equipment found in a welding facility.", "score": 0, "skills": [], "why": "Safety is not among the skills AWS lists.",
+     "asked_by": [
+      {"college": "El Camino College", "code": "WELD 23", "kind": "objective", "read": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json", "says": "Utilize safety procedures for safe operation of tools, machines and welding equipment found in a welding facility."}
+     ]},
+    {"says": "Assess the quality and reliability of welded test samples.", "score": 0, "skills": [], "why": "An AWS inspector judges the weld; the welder is not asked to judge test samples.",
+     "asked_by": [
+      {"college": "Shasta College", "code": "WELD 183", "kind": "objective", "read": "kb/course_outcomes/shasta/read_43168135589_p2of2.json", "says": "Assess the quality and reliability of welded test samples."}
+     ]}
+   ]}
+ ]
+}

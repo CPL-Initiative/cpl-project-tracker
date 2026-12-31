@@ -1236,7 +1236,10 @@ async function seedExhibitsRequests(page, theme) {
     body: JSON.stringify([
       { credential: "CompTIA Security+", issuer: "CompTIA", college: "Norco College", email: "a@example.edu", note: null, source: "catalog", status: "new", created_at: "2026-11-06T17:00:00Z" },
       { credential: "CompTIA Security+", issuer: "CompTIA", college: null, email: null, note: null, source: "catalog", status: "noted", created_at: "2026-11-05T09:00:00Z" },
-      { credential: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", college: null, email: null, note: null, source: "catalog", status: "new", created_at: "2026-11-06T12:00:00Z" }]) }));
+      { credential: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", college: null, email: null, note: null, source: "catalog", status: "new", created_at: "2026-11-06T12:00:00Z" },
+      // A faculty review, sent with a request (Sam, 2026-12-31): its own list above the requests.
+      { credential: "Certified Welder (CW)", issuer: "American Welding Society", college: "Fresno City College", email: "b@example.edu", source: "catalog", status: "new", created_at: "2026-12-31T17:00:00Z",
+        note: "Faculty review\nLink: library/adopt/?credential=Certified%20Welder%20(CW)&college=Fresno%20City%20College&review=WELD%20M1015&met=a1b2.c3d4&units=3\nCertified Welder (CW), American Welding Society\nCourse: WELD 3A Advanced Shielded Metal Arc Welding, Fresno City College (common course WELD M1015)\nMatch: 33\n2 of 10 outcomes met, 3 units\nMet\n- Produce a sound weld.\n- Fit and tack a joint." }]) }));
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "exhibits/requests") location.hash = "exhibits/requests"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.waitForFunction(() => Array.prototype.some.call(document.querySelectorAll("#exhibits-root .exh-views button"),
@@ -3713,6 +3716,40 @@ module.exports = {
       await page.waitForFunction(() => !document.getElementById("kpi-harvested").hidden, null, { timeout: 20000 });
       await page.evaluate(() => { document.getElementById("kpi-harvested").click(); });
       await page.waitForSelector("#ad-tbl-body .req-w", { timeout: 20000 });
+    },
+  },
+
+  /* ── Worth a faculty review (Sam, 2026-12-31) ── the list, a course's outcomes beside the issuer's words, one checked,
+     and MAP's exhibit form filled from it. */
+  "public-adopt-review": {
+    file: "library/adopt/index.html",
+    query: "?college=Fresno%20City%20College",
+    title: "Credential Catalog (public), a faculty review open from the list",
+    widths: [390, 1280],
+    seed: async (page) => {
+      await page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 });
+      await page.evaluate(() => document.querySelector('[data-rvv="list"]').click());   // a pointer press would hide every focus ring
+      await page.waitForSelector("#ad-review .conf", { timeout: 20000 });
+      await page.evaluate(() => document.querySelector("#ad-review [data-review]").click());
+      await page.waitForSelector("#rv-match [data-rv-met]", { timeout: 20000 });
+      await page.evaluate(() => document.querySelector("#rv-match [data-rv-met]").click());
+      await page.waitForSelector("#rv-exhibit .exd-t", { timeout: 20000 });
+    },
+  },
+  "public-adopt-review-dark": {
+    file: "library/adopt/index.html",
+    query: "?college=Fresno%20City%20College",
+    title: "Credential Catalog (public), a faculty review, dark",
+    widths: [390, 1280],
+    seed: async (page) => {
+      await page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 });
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+      await page.evaluate(() => document.querySelector('[data-rvv="list"]').click());   // a pointer press would hide every focus ring
+      await page.waitForSelector("#ad-review .conf", { timeout: 20000 });
+      await page.evaluate(() => document.querySelector("#ad-review [data-review]").click());
+      await page.waitForSelector("#rv-match [data-rv-met]", { timeout: 20000 });
+      await page.evaluate(() => document.querySelector("#rv-match [data-rv-met]").click());
+      await page.waitForSelector("#rv-exhibit .exd-t", { timeout: 20000 });
     },
   },
 
