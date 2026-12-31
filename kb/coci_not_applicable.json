@@ -23,7 +23,7 @@
 },
 "coci_courses":{
 "path":"coci_lookup_data.js",
-"sha256":"c5cfb3ca8916c1102023ae1101ff856779870f7ce835a50ad74d864c8005dda7"
+"sha256":"d096ba8658c04a93d44b7d561850bc5634c2226e2493ed13255d8504b7d9c7f1"
 },
 "curation":{
 "path":"kb/coci_curation.json",
@@ -7256,11 +7256,11 @@
 ],
 "Calbright College Credit|CCC000644188":[
 "internship",
-"Community-Based Organizations and Internship Placement Ã¢â‚¬â€œ Noncredit"
+"Community-Based Organizations and Internship Placement – Noncredit"
 ],
 "Calbright College Credit|CCC000644189":[
 "internship",
-"Community Health Worker Internship Completion and Career Readiness Ã¢â‚¬â€œ Noncredit"
+"Community Health Worker Internship Completion and Career Readiness – Noncredit"
 ],
 "CaÃ±ada College|CCC000001313":[
 "independent",
@@ -15444,7 +15444,7 @@
 ],
 "Lake Tahoe Community College|CCC000608266":[
 "topics",
-"Special Topics: ISSI: The Film: ArrÃƒÂ¡ncame la vida"
+"Special Topics: ISSI: The Film: Arráncame la vida"
 ],
 "Lake Tahoe Community College|CCC000608468":[
 "topics",
@@ -17416,7 +17416,7 @@
 ],
 "Madera College|CCC000652413":[
 "internship",
-"Field Studies Seminar Ã¢â‚¬â€œ Internship"
+"Field Studies Seminar – Internship"
 ],
 "Mendocino College|CCC000375009":[
 "topics",

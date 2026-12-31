@@ -4,14 +4,14 @@
  "measured_on_titled_codes": {
   "course_joins": {
    "few or mixed": {
-    "right": 2034,
-    "asked": 4190,
-    "share": 0.485,
-    "score": 49
+    "right": 2131,
+    "asked": 4291,
+    "share": 0.497,
+    "score": 50
    },
    "most courses agree": {
-    "right": 3981,
-    "asked": 4543,
+    "right": 3995,
+    "asked": 4558,
     "share": 0.876,
     "score": 88
    }
@@ -132,7 +132,7 @@
  "common_code": {
   "scores": {
    "title": 95,
-   "own_courses": 93,
+   "own_courses": 94,
    "same_code_statewide": 59,
    "family_rule": 90
   },
@@ -145,12 +145,12 @@
    ],
    "by_source": {
     "own_courses": {
-     "right": 11,
-     "asked": 14
+     "right": 12,
+     "asked": 15
     },
     "same_code_statewide": {
-     "right": 4,
-     "asked": 5
+     "right": 3,
+     "asked": 4
     },
     "title": {
      "right": 9,
@@ -203,12 +203,12 @@
   },
   "rows_the_subject_map_settles": {
    "own_courses": {
-    "right": 31,
-    "asked": 31
+    "right": 33,
+    "asked": 33
    },
    "same_code_statewide": {
-    "right": 9,
-    "asked": 9
+    "right": 8,
+    "asked": 8
    },
    "title": {
     "right": 139,
@@ -2145,7 +2145,7 @@
      "noncredit_decision",
      "Noncredit English as a Second Language",
      0,
-     35,
+     38,
      "English as a Second Language (ESL)"
     ],
     [
@@ -20859,19 +20859,19 @@
  },
  "web_searches_filed": 313,
  "totals": {
-  "common_90_plus": 156,
+  "common_90_plus": 157,
   "common_no_code_yet": 100,
-  "common_none": 118,
-  "common_under_60": 93,
-  "no_common": 467,
-  "no_title": 12,
+  "common_none": 125,
+  "common_under_60": 94,
+  "no_common": 476,
+  "no_title": 81,
   "noncredit_common": 71,
-  "noncredit_no_common": 254,
-  "noncredit_no_title": 3,
+  "noncredit_no_common": 259,
+  "noncredit_no_title": 8,
   "noncredit_title_unused_condition": 1,
-  "title_60_to_89": 2,
-  "title_90_plus": 1,
-  "title_none": 7,
+  "title_60_to_89": 8,
+  "title_90_plus": 59,
+  "title_none": 12,
   "title_under_60": 2
  },
  "colleges": [
@@ -20976,7 +20976,7 @@
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "5 of 6 of its courses with an M-ID sit under CULN."
      }
@@ -21018,7 +21018,7 @@
      "common": {
       "code": "RADT",
       "discipline": "Radiological Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "2 of 2 of its courses with an M-ID sit under RADT."
      }
@@ -21044,7 +21044,7 @@
      "common": {
       "code": "WEXP",
       "discipline": "Work Experience Instructors",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "2 of 2 of its courses with an M-ID sit under WEXP."
      }
@@ -21060,11 +21060,39 @@
      }
     },
     {
+     "code": "GLST",
+     "title": {
+      "title": "Global Studies",
+      "confidence": 97,
+      "from": "other_colleges",
+      "why": "other colleges: 19 of 19 other colleges (all agree, right 94% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Global Studies",
+        "confidence": 97,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 19 of 19 other colleges (all agree, right 94% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     },
+     "common": {
+      "code": "SOCS",
+      "discipline": "Social Science",
+      "confidence": 59,
+      "from": "same_code_statewide",
+      "why": "31 of 36 courses under this code statewide sit under SOCS."
+     }
+    },
+    {
      "code": "INSTL",
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "18 of 21 of its courses with an M-ID sit under INDT."
      }
@@ -21074,7 +21102,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "10 of 11 of its courses with an M-ID sit under INDT."
      }
@@ -21084,7 +21112,7 @@
      "common": {
       "code": "SOCS",
       "discipline": "Social Science",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "5 of 5 of its courses with an M-ID sit under SOCS."
      }
@@ -21094,7 +21122,7 @@
      "common": {
       "code": "CARP",
       "discipline": "Carpentry",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "13 of 15 of its courses with an M-ID sit under CARP."
      }
@@ -21104,7 +21132,7 @@
      "common": {
       "code": "STMF",
       "discipline": "Steamfitting",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "25 of 31 of its courses with an M-ID sit under STMF."
      }
@@ -21114,6 +21142,28 @@
   {
    "slug": "antelope_valley",
    "rows": [
+    {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
     {
      "code": "CA",
      "common": {
@@ -21155,6 +21205,28 @@
       "from": "title",
       "why": "The title names the discipline Nursing Science/Clinical Practice."
      }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
     }
    ]
   },
@@ -21170,6 +21242,28 @@
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (4 of 5 noncredit courses, 80%)."
+     }
+    },
+    {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     },
     {
@@ -21203,7 +21297,7 @@
      "common": {
       "code": "ELCT",
       "discipline": "Electronic Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "7 of 7 of its courses with an M-ID sit under ELCT."
      }
@@ -21218,7 +21312,7 @@
      "common": {
       "code": "FDNT",
       "discipline": "Nutritional Science/Dietetics",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 5 of its courses with an M-ID sit under FDNT."
      }
@@ -21239,9 +21333,35 @@
      "common": {
       "code": "RSPT",
       "discipline": "Respiratory Technologies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "10 of 11 of its courses with an M-ID sit under RSPT."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "ca_ada",
+   "rows": [
+    {
+     "code": "CDEV",
+     "title": {
+      "title": "Child Development",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Child Development",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -21254,7 +21374,7 @@
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "2 of 2 of its courses with an M-ID sit under IDST."
      }
@@ -21264,7 +21384,7 @@
      "common": {
       "code": "RADT",
       "discipline": "Radiological Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "36 of 37 of its courses with an M-ID sit under RADT."
      }
@@ -21290,7 +21410,7 @@
      "common": {
       "code": "EMST",
       "discipline": "Emergency Medical Technologies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under EMST."
      }
@@ -21300,7 +21420,7 @@
      "common": {
       "code": "ITIS",
       "discipline": "Computer Information Systems",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "29 of 34 of its courses with an M-ID sit under ITIS."
      }
@@ -21315,7 +21435,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "5 of 5 of its courses with an M-ID sit under ELEC."
      }
@@ -21325,7 +21445,7 @@
      "common": {
       "code": "OSHA",
       "discipline": "Industrial Safety",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "6 of 7 of its courses with an M-ID sit under OSHA."
      }
@@ -21335,7 +21455,7 @@
      "common": {
       "code": "MACH",
       "discipline": "Machine Tool Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "14 of 21 of its courses with an M-ID sit under MACH."
      }
@@ -21345,7 +21465,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "9 of 11 of its courses with an M-ID sit under INDT."
      }
@@ -21355,7 +21475,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "7 of 10 of its courses with an M-ID sit under INDT."
      }
@@ -21365,7 +21485,7 @@
      "common": {
       "code": "HLTH",
       "discipline": "Health",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under HLTH."
      }
@@ -21375,7 +21495,7 @@
      "common": {
       "code": "KINE",
       "discipline": "Kinesiology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "97 of 99 of its courses with an M-ID sit under KINE."
      }
@@ -21385,7 +21505,7 @@
      "common": {
       "code": "PLMB",
       "discipline": "Plumbing",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "8 of 8 of its courses with an M-ID sit under PLMB."
      }
@@ -21395,7 +21515,7 @@
      "common": {
       "code": "PLMB",
       "discipline": "Plumbing",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "14 of 15 of its courses with an M-ID sit under PLMB."
      }
@@ -21405,7 +21525,7 @@
      "common": {
       "code": "HVAC",
       "discipline": "Air Conditioning, Refrigeration, Heating",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "8 of 9 of its courses with an M-ID sit under HVAC."
      }
@@ -21489,7 +21609,7 @@
      "common": {
       "code": "BUSI",
       "discipline": "Business",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "10 of 12 of its courses with an M-ID sit under BUSI."
      }
@@ -21509,7 +21629,7 @@
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "4 of 5 of its courses with an M-ID sit under IDST."
      }
@@ -21529,7 +21649,7 @@
      "common": {
       "code": "COUN",
       "discipline": "Counseling",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "2 of 2 of its courses with an M-ID sit under COUN."
      }
@@ -21539,7 +21659,7 @@
      "common": {
       "code": "ITIS",
       "discipline": "Computer Information Systems",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "21 of 24 of its courses with an M-ID sit under ITIS."
      }
@@ -21600,9 +21720,36 @@
      "common": {
       "code": "ITIS",
       "discipline": "Computer Information Systems",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "13 of 17 of its courses with an M-ID sit under ITIS."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "college_of_alameda",
+   "rows": [
+    {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -21611,11 +21758,33 @@
    "slug": "college_of_marin",
    "rows": [
     {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "BOAP",
      "common": {
       "code": "TRNS",
       "discipline": "Transportation",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "5 of 5 of its courses with an M-ID sit under TRNS."
      }
@@ -21625,7 +21794,7 @@
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "5 of 7 of its courses with an M-ID sit under CULN."
      }
@@ -21644,6 +21813,69 @@
    ]
   },
   {
+   "slug": "college_of_san_mateo",
+   "rows": [
+    {
+     "code": "LIT",
+     "title": {
+      "title": "Literature",
+      "confidence": 89,
+      "from": "other_colleges",
+      "why": "other colleges: 5 of 5 other colleges (all agree, right 94% of the time); sibling: code LIT. at the same college (same letters, right 78% of the time). Another source reads differently.",
+      "also": [
+       {
+        "title": "English",
+        "from": "program_titles"
+       }
+      ],
+      "candidates": [
+       {
+        "title": "Literature",
+        "confidence": 89,
+        "from": [
+         "other_colleges",
+         "sibling"
+        ],
+        "why": "other colleges: 5 of 5 other colleges (all agree, right 94% of the time); sibling: code LIT. at the same college (same letters, right 78% of the time)."
+       },
+       {
+        "title": "English",
+        "confidence": 78,
+        "from": [
+         "program_titles",
+         "course_joins"
+        ],
+        "why": "program titles: 1 of 1 programs (one or mixed, right 56% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "MUS",
+     "title": {
+      "title": "Electronic Music",
+      "confidence": 99,
+      "from": "other_colleges",
+      "why": "other colleges: 57 of 58 other colleges (mixed, right 87% of the time); sibling: code MUS. at the same college (same letters, right 78% of the time); program titles: 1 of 1 programs (one or mixed, right 56% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Electronic Music",
+        "confidence": 99,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "program_titles",
+         "course_joins"
+        ],
+        "why": "other colleges: 57 of 58 other colleges (mixed, right 87% of the time); sibling: code MUS. at the same college (same letters, right 78% of the time); program titles: 1 of 1 programs (one or mixed, right 56% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
    "slug": "college_of_the_canyons",
    "rows": [
     {
@@ -21651,7 +21883,7 @@
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under CULN."
      }
@@ -21957,12 +22189,78 @@
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (1 of 1 noncredit courses, 100%)."
      }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
     }
    ]
   },
   {
    "slug": "college_of_the_redwoods",
    "rows": [
+    {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "ASTR",
+     "title": {
+      "title": "Astronomy",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 72 of 73 other colleges (mixed, right 87% of the time); sibling: code ASTRO at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Astronomy",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 72 of 73 other colleges (mixed, right 87% of the time); sibling: code ASTRO at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
     {
      "code": "AT",
      "common": {
@@ -21974,6 +22272,27 @@
      }
     },
     {
+     "code": "CDEV",
+     "title": {
+      "title": "Child Development",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Child Development",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "IT",
      "common": {
       "code": "INDT",
@@ -21981,6 +22300,28 @@
       "confidence": 95,
       "from": "title",
       "why": "The title names the discipline Industrial Technology."
+     }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     },
     {
@@ -22000,6 +22341,27 @@
    "slug": "college_of_the_sequoias",
    "rows": [
     {
+     "code": "CDEV",
+     "title": {
+      "title": "Child Development",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Child Development",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "IS",
      "common": {
       "code": "IDST",
@@ -22007,6 +22369,28 @@
       "confidence": 95,
       "from": "title",
       "why": "The title names the discipline Interdisciplinary Studies."
+     }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -22019,7 +22403,7 @@
      "common": {
       "code": "BUSI",
       "discipline": "Business",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "9 of 12 of its courses with an M-ID sit under BUSI."
      }
@@ -22074,6 +22458,97 @@
       "from": "noncredit_category",
       "category": "Health & Safety",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Health & Safety (6 of 8 noncredit courses, 75%)."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contra_costa",
+   "rows": [
+    {
+     "code": "ASTR",
+     "title": {
+      "title": "Astronomy",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 72 of 73 other colleges (mixed, right 87% of the time); sibling: code ASTRO at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Astronomy",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 72 of 73 other colleges (mixed, right 87% of the time); sibling: code ASTRO at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "BIOL",
+     "title": {
+      "title": "Biology",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 86 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Biology",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 86 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "CDEV",
+     "title": {
+      "title": "Child Development",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Child Development",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOCIO at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOCIO at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -22178,6 +22653,28 @@
    "slug": "crafton_hills",
    "rows": [
     {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 99,
+      "from": "course_joins",
+      "why": "course joins: 4 of 4 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 99,
+        "from": [
+         "course_joins",
+         "other_colleges",
+         "sibling"
+        ],
+        "why": "course joins: 4 of 4 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "ASL/N",
      "common": {
       "code": null,
@@ -22186,6 +22683,27 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (3 of 3 noncredit courses, 100%)."
+     }
+    },
+    {
+     "code": "THARTS",
+     "title": {
+      "title": "Theatre Arts",
+      "confidence": 97,
+      "from": "course_joins",
+      "why": "course joins: 3 of 4 joined courses (most courses agree, right 88% of the time); sibling: code THART at the same college (one letter apart, right 76% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Theatre Arts",
+        "confidence": 97,
+        "from": [
+         "course_joins",
+         "sibling"
+        ],
+        "why": "course joins: 3 of 4 joined courses (most courses agree, right 88% of the time); sibling: code THART at the same college (one letter apart, right 76% of the time)."
+       }
+      ]
      }
     },
     {
@@ -22266,25 +22784,25 @@
      "code": "C",
      "title": {
       "title": "Business",
-      "confidence": 49,
+      "confidence": 50,
       "from": "course_joins",
-      "why": "course joins: 1 of 1 joined courses (few or mixed, right 48% of the time).",
+      "why": "course joins: 1 of 1 joined courses (few or mixed, right 50% of the time).",
       "also": [],
       "candidates": [
        {
         "title": "Business",
-        "confidence": 49,
+        "confidence": 50,
         "from": [
          "course_joins"
         ],
-        "why": "course joins: 1 of 1 joined courses (few or mixed, right 48% of the time)."
+        "why": "course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
        }
       ]
      },
      "common": {
       "code": "BUSI",
       "discipline": "Business",
-      "confidence": 49,
+      "confidence": 50,
       "from": "title",
       "why": "The title names the discipline Business."
      }
@@ -22294,7 +22812,7 @@
      "common": {
       "code": "HLTH",
       "discipline": "Health",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "9 of 14 of its courses with an M-ID sit under HLTH."
      }
@@ -22343,6 +22861,56 @@
    ]
   },
   {
+   "slug": "east_los_angeles",
+   "rows": [
+    {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 99,
+      "from": "district",
+      "why": "district: 7 of 7 colleges in the district (all agree, right 99% of the time); other colleges: 68 of 80 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 99,
+        "from": [
+         "district",
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "district: 7 of 7 colleges in the district (all agree, right 99% of the time); other colleges: 68 of 80 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "HIST",
+     "title": {
+      "title": "History",
+      "confidence": 99,
+      "from": "district",
+      "why": "district: 7 of 7 colleges in the district (all agree, right 99% of the time); other colleges: 102 of 103 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "History",
+        "confidence": 99,
+        "from": [
+         "district",
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "district: 7 of 7 colleges in the district (all agree, right 99% of the time); other colleges: 102 of 103 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
    "slug": "el_camino",
    "rows": [
     {
@@ -22350,7 +22918,7 @@
      "common": {
       "code": "HLTH",
       "discipline": "Health",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "2 of 3 of its courses with an M-ID sit under HLTH."
      }
@@ -22400,6 +22968,33 @@
    ]
   },
   {
+   "slug": "folsom_lake",
+   "rows": [
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
    "slug": "foothill",
    "rows": [
     {
@@ -22407,7 +23002,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "26 of 27 of its courses with an M-ID sit under ELEC."
      }
@@ -22427,7 +23022,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "6 of 6 of its courses with an M-ID sit under ELEC."
      }
@@ -22437,7 +23032,7 @@
      "common": {
       "code": "PLMB",
       "discipline": "Plumbing",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "2 of 3 of its courses with an M-ID sit under PLMB."
      }
@@ -22447,7 +23042,7 @@
      "common": {
       "code": "RADT",
       "discipline": "Radiological Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "35 of 35 of its courses with an M-ID sit under RADT."
      }
@@ -22464,7 +23059,7 @@
       "discipline": "Automotive Technology",
       "confidence": 59,
       "from": "same_code_statewide",
-      "why": "183 of 253 courses under this code statewide sit under AUTO."
+      "why": "181 of 253 courses under this code statewide sit under AUTO."
      }
     },
     {
@@ -22472,7 +23067,7 @@
      "common": {
       "code": "BUSI",
       "discipline": "Business",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "13 of 15 of its courses with an M-ID sit under BUSI."
      }
@@ -22482,7 +23077,7 @@
      "common": {
       "code": "FDNT",
       "discipline": "Nutritional Science/Dietetics",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "6 of 6 of its courses with an M-ID sit under FDNT."
      }
@@ -22492,7 +23087,7 @@
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "4 of 5 of its courses with an M-ID sit under IDST."
      }
@@ -22506,25 +23101,25 @@
      "code": "F",
      "title": {
       "title": "Kinesiology",
-      "confidence": 49,
+      "confidence": 50,
       "from": "course_joins",
-      "why": "course joins: 6 of 44 joined courses (few or mixed, right 48% of the time).",
+      "why": "course joins: 6 of 44 joined courses (few or mixed, right 50% of the time).",
       "also": [],
       "candidates": [
        {
         "title": "Kinesiology",
-        "confidence": 49,
+        "confidence": 50,
         "from": [
          "course_joins"
         ],
-        "why": "course joins: 6 of 44 joined courses (few or mixed, right 48% of the time)."
+        "why": "course joins: 6 of 44 joined courses (few or mixed, right 50% of the time)."
        }
       ]
      },
      "common": {
       "code": "KINE",
       "discipline": "Kinesiology",
-      "confidence": 49,
+      "confidence": 50,
       "from": "title",
       "why": "The title names the discipline Kinesiology."
      }
@@ -22568,7 +23163,7 @@
       "discipline": "Automotive Technology",
       "confidence": 59,
       "from": "same_code_statewide",
-      "why": "181 of 225 courses under this code statewide sit under AUTO."
+      "why": "179 of 225 courses under this code statewide sit under AUTO."
      }
     },
     {
@@ -22641,7 +23236,7 @@
       "discipline": "Fire Technology",
       "confidence": 59,
       "from": "same_code_statewide",
-      "why": "118 of 144 courses under this code statewide sit under FIRE."
+      "why": "115 of 144 courses under this code statewide sit under FIRE."
      }
     },
     {
@@ -22664,7 +23259,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under INDT."
      }
@@ -22674,7 +23269,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under INDT."
      }
@@ -22684,7 +23279,7 @@
      "common": {
       "code": "ELET",
       "discipline": "Electronics",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under ELET."
      }
@@ -22694,7 +23289,7 @@
      "common": {
       "code": "ELET",
       "discipline": "Electronics",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under ELET."
      }
@@ -22704,7 +23299,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under ELEC."
      }
@@ -22714,7 +23309,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under INDT."
      }
@@ -22724,7 +23319,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under INDT."
      }
@@ -22734,7 +23329,7 @@
      "common": {
       "code": "ELET",
       "discipline": "Electronics",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under ELET."
      }
@@ -22756,6 +23351,28 @@
      }
     },
     {
+     "code": "BIOL",
+     "title": {
+      "title": "Biology",
+      "confidence": 99,
+      "from": "course_joins",
+      "why": "course joins: 3 of 3 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 86 other colleges (mixed, right 87% of the time); sibling: code BIO at the same college (one letter apart, right 76% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Biology",
+        "confidence": 99,
+        "from": [
+         "course_joins",
+         "other_colleges",
+         "sibling"
+        ],
+        "why": "course joins: 3 of 3 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 86 other colleges (mixed, right 87% of the time); sibling: code BIO at the same college (one letter apart, right 76% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "ET",
      "common": {
       "code": "ELCT",
@@ -22763,6 +23380,55 @@
       "confidence": 95,
       "from": "title",
       "why": "The title names the discipline Electronic Technology."
+     }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "lake_tahoe_community",
+   "rows": [
+    {
+     "code": "ECON",
+     "title": {
+      "title": "Economics",
+      "confidence": 99,
+      "from": "other_colleges",
+      "why": "other colleges: 110 of 110 other colleges (all agree, right 94% of the time); sibling: code ECO at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Economics",
+        "confidence": 99,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 110 of 110 other colleges (all agree, right 94% of the time); sibling: code ECO at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -22775,7 +23441,7 @@
      "common": {
       "code": "CNST",
       "discipline": "Construction Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "15 of 18 of its courses with an M-ID sit under CNST."
      }
@@ -22785,7 +23451,7 @@
      "common": {
       "code": "TRNS",
       "discipline": "Transportation",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "8 of 9 of its courses with an M-ID sit under TRNS."
      }
@@ -22795,7 +23461,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under INDT."
      }
@@ -22805,7 +23471,7 @@
      "common": {
       "code": "FIRE",
       "discipline": "Fire Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "29 of 31 of its courses with an M-ID sit under FIRE."
      }
@@ -22897,7 +23563,7 @@
      "common": {
       "code": "AUTO",
       "discipline": "Automotive Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "16 of 20 of its courses with an M-ID sit under AUTO."
      }
@@ -22907,7 +23573,7 @@
      "common": {
       "code": "BSOT",
       "discipline": "Office Technologies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "7 of 8 of its courses with an M-ID sit under BSOT."
      }
@@ -22938,11 +23604,33 @@
    "slug": "lemoore",
    "rows": [
     {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "HS",
      "common": {
       "code": "HLTH",
       "discipline": "Health",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "4 of 6 of its courses with an M-ID sit under HLTH."
      }
@@ -23069,7 +23757,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "10 of 10 of its courses with an M-ID sit under ELEC."
      }
@@ -23080,6 +23768,29 @@
    "slug": "los_angeles_valley",
    "rows": [
     {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 99,
+      "from": "district",
+      "why": "district: 7 of 7 colleges in the district (all agree, right 99% of the time); other colleges: 68 of 80 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 99,
+        "from": [
+         "district",
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "district: 7 of 7 colleges in the district (all agree, right 99% of the time); other colleges: 68 of 80 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "BSICSKL",
      "common": {
       "code": null,
@@ -23088,6 +23799,28 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (10 of 17 noncredit courses, 59%)."
+     }
+    },
+    {
+     "code": "HIST",
+     "title": {
+      "title": "History",
+      "confidence": 99,
+      "from": "district",
+      "why": "district: 7 of 7 colleges in the district (all agree, right 99% of the time); other colleges: 102 of 103 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "History",
+        "confidence": 99,
+        "from": [
+         "district",
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "district: 7 of 7 colleges in the district (all agree, right 99% of the time); other colleges: 102 of 103 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -23100,7 +23833,7 @@
      "common": {
       "code": "BUSI",
       "discipline": "Business",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "10 of 12 of its courses with an M-ID sit under BUSI."
      }
@@ -23110,7 +23843,7 @@
      "common": {
       "code": "FDNT",
       "discipline": "Nutritional Science/Dietetics",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "2 of 2 of its courses with an M-ID sit under FDNT."
      }
@@ -23120,7 +23853,7 @@
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "5 of 6 of its courses with an M-ID sit under IDST."
      }
@@ -23130,7 +23863,7 @@
      "common": {
       "code": "ITIS",
       "discipline": "Computer Information Systems",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "19 of 22 of its courses with an M-ID sit under ITIS."
      }
@@ -23150,9 +23883,37 @@
      "common": {
       "code": "BSOT",
       "discipline": "Office Technologies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "10 of 14 of its courses with an M-ID sit under BSOT."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "mendocino",
+   "rows": [
+    {
+     "code": "ECON",
+     "title": {
+      "title": "Economics",
+      "confidence": 99,
+      "from": "other_colleges",
+      "why": "other colleges: 110 of 110 other colleges (all agree, right 94% of the time); sibling: code ECO at the same college (one letter apart, right 76% of the time); program titles: 1 of 1 programs (one or mixed, right 56% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Economics",
+        "confidence": 99,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "program_titles",
+         "course_joins"
+        ],
+        "why": "other colleges: 110 of 110 other colleges (all agree, right 94% of the time); sibling: code ECO at the same college (one letter apart, right 76% of the time); program titles: 1 of 1 programs (one or mixed, right 56% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -23172,11 +23933,45 @@
      }
     },
     {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 89,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). Another source reads differently.",
+      "also": [
+       {
+        "title": "Art, Fine",
+        "from": "sibling"
+       }
+      ],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 89,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       },
+       {
+        "title": "Art, Fine",
+        "confidence": 76,
+        "from": [
+         "sibling"
+        ],
+        "why": "sibling: code ART at the same college (one letter apart, right 76% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "ELCT",
      "common": {
       "code": "ELCT",
       "discipline": "Electronic Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "21 of 23 of its courses with an M-ID sit under ELCT."
      }
@@ -23186,9 +23981,30 @@
      "common": {
       "code": "PHIL",
       "discipline": "Philosophy",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under PHIL."
+     }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     },
     {
@@ -23219,11 +24035,55 @@
    "slug": "miracosta",
    "rows": [
     {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "CDEV",
+     "title": {
+      "title": "Child Development Associate Teacher",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); program titles: 2 of 10 programs (several agree, right 65% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Child Development Associate Teacher",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "program_titles",
+         "course_joins"
+        ],
+        "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); program titles: 2 of 10 programs (several agree, right 65% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "HOSP",
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "2 of 3 of its courses with an M-ID sit under CULN."
      }
@@ -23282,12 +24142,99 @@
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (9 of 9 noncredit courses, 100%)."
      }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
     }
    ]
   },
   {
    "slug": "mission",
    "rows": [
+    {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "ECON",
+     "title": {
+      "title": "Economics",
+      "confidence": 97,
+      "from": "other_colleges",
+      "why": "other colleges: 110 of 110 other colleges (all agree, right 94% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Economics",
+        "confidence": 97,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 110 of 110 other colleges (all agree, right 94% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "HIST",
+     "title": {
+      "title": "History",
+      "confidence": 99,
+      "from": "course_joins",
+      "why": "course joins: 4 of 4 joined courses (most courses agree, right 88% of the time); other colleges: 109 of 110 other colleges (mixed, right 87% of the time); sibling: code HIS at the same college (one letter apart, right 76% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "History",
+        "confidence": 99,
+        "from": [
+         "course_joins",
+         "other_colleges",
+         "sibling"
+        ],
+        "why": "course joins: 4 of 4 joined courses (most courses agree, right 88% of the time); other colleges: 109 of 110 other colleges (mixed, right 87% of the time); sibling: code HIS at the same college (one letter apart, right 76% of the time)."
+       }
+      ]
+     }
+    },
     {
      "code": "NCE",
      "common": {
@@ -23347,6 +24294,16 @@
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (4 of 5 noncredit courses, 80%)."
      }
+    },
+    {
+     "code": "VETT",
+     "common": {
+      "code": "AGRI",
+      "discipline": "Agriculture",
+      "confidence": 94,
+      "from": "own_courses",
+      "why": "2 of 2 of its courses with an M-ID sit under AGRI."
+     }
     }
    ]
   },
@@ -23358,7 +24315,7 @@
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "24 of 24 of its courses with an M-ID sit under CULN."
      }
@@ -23373,7 +24330,7 @@
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "2 of 2 of its courses with an M-ID sit under CULN."
      }
@@ -23383,7 +24340,7 @@
      "common": {
       "code": "HLTH",
       "discipline": "Health",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "2 of 3 of its courses with an M-ID sit under HLTH."
      }
@@ -23397,12 +24354,67 @@
       "from": "title",
       "why": "The title names the discipline Nursing Science/Clinical Practice."
      }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
     }
    ]
   },
   {
    "slug": "moreno_valley",
    "rows": [
+    {
+     "code": "CSC",
+     "title": {
+      "title": "Computer Science",
+      "confidence": 87,
+      "from": "other_colleges",
+      "why": "other colleges: 4 of 5 other colleges (mixed, right 87% of the time). Another source reads differently.",
+      "also": [
+       {
+        "title": "Computer Information Systems",
+        "from": "course_joins"
+       }
+      ],
+      "candidates": [
+       {
+        "title": "Computer Science",
+        "confidence": 87,
+        "from": [
+         "other_colleges"
+        ],
+        "why": "other colleges: 4 of 5 other colleges (mixed, right 87% of the time)."
+       },
+       {
+        "title": "Computer Information Systems",
+        "confidence": 50,
+        "from": [
+         "course_joins"
+        ],
+        "why": "course joins: 1 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
     {
      "code": "FST",
      "common": {
@@ -23445,7 +24457,7 @@
      "common": {
       "code": "BRDC",
       "discipline": "Broadcasting Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "21 of 26 of its courses with an M-ID sit under BRDC."
      }
@@ -23634,7 +24646,7 @@
      "common": {
       "code": "BUSI",
       "discipline": "Business",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "8 of 9 of its courses with an M-ID sit under BUSI."
      }
@@ -23654,7 +24666,7 @@
      "common": {
       "code": "RSPT",
       "discipline": "Respiratory Technologies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "32 of 36 of its courses with an M-ID sit under RSPT."
      }
@@ -23664,6 +24676,28 @@
   {
    "slug": "orange_coast",
    "rows": [
+    {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 99,
+      "from": "course_joins",
+      "why": "course joins: 4 of 4 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 99,
+        "from": [
+         "course_joins",
+         "other_colleges",
+         "sibling"
+        ],
+        "why": "course joins: 4 of 4 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time)."
+       }
+      ]
+     }
+    },
     {
      "code": "CA",
      "common": {
@@ -23679,7 +24713,7 @@
      "common": {
       "code": "FDNT",
       "discipline": "Nutritional Science/Dietetics",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "10 of 10 of its courses with an M-ID sit under FDNT."
      }
@@ -23721,6 +24755,61 @@
    "slug": "oxnard",
    "rows": [
     {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 89,
+      "from": "course_joins",
+      "why": "course joins: 4 of 4 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 87 other colleges (mixed, right 87% of the time). Another source reads differently.",
+      "also": [
+       {
+        "title": "Art + Design",
+        "from": "sibling"
+       }
+      ],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 89,
+        "from": [
+         "course_joins",
+         "other_colleges"
+        ],
+        "why": "course joins: 4 of 4 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 87 other colleges (mixed, right 87% of the time)."
+       },
+       {
+        "title": "Art + Design",
+        "confidence": 76,
+        "from": [
+         "sibling"
+        ],
+        "why": "sibling: code ART at the same college (one letter apart, right 76% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "ASTR",
+     "title": {
+      "title": "Astronomy",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 72 of 73 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Astronomy",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 72 of 73 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "AT",
      "common": {
       "code": "AUTO",
@@ -23728,6 +24817,28 @@
       "confidence": 95,
       "from": "title",
       "why": "The title names the discipline Automotive Technology."
+     }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     },
     {
@@ -23762,7 +24873,7 @@
      "common": {
       "code": "FIRE",
       "discipline": "Fire Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "71 of 89 of its courses with an M-ID sit under FIRE."
      }
@@ -23788,7 +24899,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "8 of 8 of its courses with an M-ID sit under ELEC."
      }
@@ -23798,7 +24909,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "10 of 11 of its courses with an M-ID sit under ELEC."
      }
@@ -23808,7 +24919,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "8 of 8 of its courses with an M-ID sit under ELEC."
      }
@@ -23909,7 +25020,7 @@
      "common": {
       "code": "HLTH",
       "discipline": "Health",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "10 of 11 of its courses with an M-ID sit under HLTH."
      }
@@ -23930,7 +25041,7 @@
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "11 of 12 of its courses with an M-ID sit under CULN."
      }
@@ -23978,7 +25089,7 @@
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 3 of its courses with an M-ID sit under CULN."
      }
@@ -23989,11 +25100,33 @@
    "slug": "reedley",
    "rows": [
     {
+     "code": "ANTH",
+     "title": {
+      "title": "Anthropology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 79 of 80 other colleges (mixed, right 87% of the time); sibling: code ANTHR at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Anthropology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 79 of 80 other colleges (mixed, right 87% of the time); sibling: code ANTHR at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "BA",
      "common": {
       "code": "BUSI",
       "discipline": "Business",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "15 of 17 of its courses with an M-ID sit under BUSI."
      }
@@ -24014,7 +25147,7 @@
      "common": {
       "code": "FDNT",
       "discipline": "Nutritional Science/Dietetics",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 3 of its courses with an M-ID sit under FDNT."
      }
@@ -24024,7 +25157,7 @@
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "5 of 6 of its courses with an M-ID sit under IDST."
      }
@@ -24034,7 +25167,7 @@
      "common": {
       "code": "ITIS",
       "discipline": "Computer Information Systems",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "22 of 25 of its courses with an M-ID sit under ITIS."
      }
@@ -24054,7 +25187,7 @@
      "common": {
       "code": "BSOT",
       "discipline": "Office Technologies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "18 of 23 of its courses with an M-ID sit under BSOT."
      }
@@ -24069,7 +25202,7 @@
      "common": {
       "code": "ENVS",
       "discipline": "Environmental Technologies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "22 of 26 of its courses with an M-ID sit under ENVS."
      }
@@ -24089,7 +25222,7 @@
      "common": {
       "code": "HLTH",
       "discipline": "Health",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "8 of 9 of its courses with an M-ID sit under HLTH."
      }
@@ -24192,7 +25325,7 @@
      "common": {
       "code": "FTVE",
       "discipline": "Film and Media Studies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "5 of 5 of its courses with an M-ID sit under FTVE."
      }
@@ -24207,7 +25340,7 @@
      "common": {
       "code": "ELET",
       "discipline": "Electronics",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "20 of 29 of its courses with an M-ID sit under ELET."
      }
@@ -24264,7 +25397,7 @@
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under IDST."
      }
@@ -24274,9 +25407,9 @@
      "common": {
       "code": "COUN",
       "discipline": "Counseling",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
-      "why": "15 of 18 of its courses with an M-ID sit under COUN."
+      "why": "14 of 18 of its courses with an M-ID sit under COUN."
      }
     }
    ]
@@ -24289,7 +25422,7 @@
      "common": {
       "code": "FDNT",
       "discipline": "Nutritional Science/Dietetics",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 5 of its courses with an M-ID sit under FDNT."
      }
@@ -24299,7 +25432,7 @@
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "5 of 5 of its courses with an M-ID sit under CULN."
      }
@@ -24329,7 +25462,7 @@
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "10 of 13 of its courses with an M-ID sit under CULN."
      }
@@ -24382,7 +25515,7 @@
      "common": {
       "code": "PLMB",
       "discipline": "Plumbing",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "7 of 10 of its courses with an M-ID sit under PLMB."
      }
@@ -24392,7 +25525,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "7 of 7 of its courses with an M-ID sit under ELEC."
      }
@@ -24402,9 +25535,37 @@
      "common": {
       "code": "MANU",
       "discipline": "Manufacturing Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "25 of 28 of its courses with an M-ID sit under MANU."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "san_jose_city",
+   "rows": [
+    {
+     "code": "ART",
+     "title": {
+      "title": "Art",
+      "confidence": 99,
+      "from": "other_colleges",
+      "why": "other colleges: 95 of 104 other colleges (mixed, right 87% of the time); sibling: code ARTH at the same college (one letter apart, right 76% of the time); program titles: 1 of 4 programs (one or mixed, right 56% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art",
+        "confidence": 99,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "program_titles",
+         "course_joins"
+        ],
+        "why": "other colleges: 95 of 104 other colleges (mixed, right 87% of the time); sibling: code ARTH at the same college (one letter apart, right 76% of the time); program titles: 1 of 4 programs (one or mixed, right 56% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -24417,7 +25578,7 @@
      "common": {
       "code": "BUSI",
       "discipline": "Business",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "47 of 63 of its courses with an M-ID sit under BUSI."
      }
@@ -24687,7 +25848,7 @@
      "common": {
       "code": "MULT",
       "discipline": "Multimedia",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "7 of 9 of its courses with an M-ID sit under MULT."
      }
@@ -24719,13 +25880,78 @@
      }
     },
     {
+     "code": "BIOL",
+     "title": {
+      "title": "Biology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 86 other colleges (mixed, right 87% of the time); sibling: code BIO at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Biology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 86 other colleges (mixed, right 87% of the time); sibling: code BIO at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "CDEV",
+     "title": {
+      "title": "Child Development",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Child Development",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "HOSP",
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under CULN."
+     }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -24738,7 +25964,7 @@
      "common": {
       "code": "CARP",
       "discipline": "Carpentry",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "13 of 20 of its courses with an M-ID sit under CARP."
      }
@@ -24748,7 +25974,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "27 of 29 of its courses with an M-ID sit under ELEC."
      }
@@ -24758,7 +25984,7 @@
      "common": {
       "code": "CARP",
       "discipline": "Carpentry",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "11 of 13 of its courses with an M-ID sit under CARP."
      }
@@ -24768,7 +25994,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "39 of 47 of its courses with an M-ID sit under INDT."
      }
@@ -24778,7 +26004,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "9 of 10 of its courses with an M-ID sit under ELEC."
      }
@@ -24788,9 +26014,30 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "14 of 15 of its courses with an M-ID sit under INDT."
+     }
+    },
+    {
+     "code": "ECON",
+     "title": {
+      "title": "Economics",
+      "confidence": 97,
+      "from": "other_colleges",
+      "why": "other colleges: 110 of 110 other colleges (all agree, right 94% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Economics",
+        "confidence": 97,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 110 of 110 other colleges (all agree, right 94% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     },
     {
@@ -24798,9 +26045,30 @@
      "common": {
       "code": "ELCT",
       "discipline": "Electronic Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "21 of 25 of its courses with an M-ID sit under ELCT."
+     }
+    },
+    {
+     "code": "POLS",
+     "title": {
+      "title": "Political Science",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 112 of 113 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Political Science",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 112 of 113 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     },
     {
@@ -24824,7 +26092,7 @@
      "common": {
       "code": "CULN",
       "discipline": "Culinary Arts/Food Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "6 of 9 of its courses with an M-ID sit under CULN."
      }
@@ -24849,9 +26117,56 @@
      "common": {
       "code": "ITIS",
       "discipline": "Computer Information Systems",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "16 of 17 of its courses with an M-ID sit under ITIS."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "skyline",
+   "rows": [
+    {
+     "code": "BUS",
+     "title": {
+      "title": "Business",
+      "confidence": 95,
+      "from": "other_colleges",
+      "why": "other colleges: 65 of 73 other colleges (mixed, right 87% of the time); sibling: code BUS. at the same college (same letters, right 78% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Business",
+        "confidence": 95,
+        "from": [
+         "other_colleges",
+         "sibling"
+        ],
+        "why": "other colleges: 65 of 73 other colleges (mixed, right 87% of the time); sibling: code BUS. at the same college (same letters, right 78% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "MUS",
+     "title": {
+      "title": "Music",
+      "confidence": 95,
+      "from": "other_colleges",
+      "why": "other colleges: 57 of 58 other colleges (mixed, right 87% of the time); sibling: code MUS. at the same college (same letters, right 78% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Music",
+        "confidence": 95,
+        "from": [
+         "other_colleges",
+         "sibling"
+        ],
+        "why": "other colleges: 57 of 58 other colleges (mixed, right 87% of the time); sibling: code MUS. at the same college (same letters, right 78% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -24860,13 +26175,103 @@
    "slug": "solano_community",
    "rows": [
     {
+     "code": "BIOL",
+     "title": {
+      "title": "Biology",
+      "confidence": 89,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 86 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). Another source reads differently.",
+      "also": [
+       {
+        "title": "Entomology",
+        "from": "sibling"
+       },
+       {
+        "title": "Biomedical Sciences",
+        "from": "program_titles"
+       }
+      ],
+      "candidates": [
+       {
+        "title": "Biology",
+        "confidence": 89,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 86 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       },
+       {
+        "title": "Entomology",
+        "confidence": 76,
+        "from": [
+         "sibling"
+        ],
+        "why": "sibling: code BIO at the same college (one letter apart, right 76% of the time)."
+       },
+       {
+        "title": "Biomedical Sciences",
+        "confidence": 65,
+        "from": [
+         "program_titles"
+        ],
+        "why": "program titles: 2 of 4 programs (several agree, right 65% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "CDEV",
+     "title": {
+      "title": "Child Development",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Child Development",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "OT",
      "common": {
       "code": "BSOT",
       "discipline": "Office Technologies",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "13 of 15 of its courses with an M-ID sit under BSOT."
+     }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 99,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); program titles: 1 of 1 programs (one or mixed, right 56% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 99,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "program_titles",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); program titles: 1 of 1 programs (one or mixed, right 56% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -24899,7 +26304,7 @@
      "common": {
       "code": "FIRE",
       "discipline": "Fire Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "24 of 30 of its courses with an M-ID sit under FIRE."
      }
@@ -24909,6 +26314,49 @@
   {
    "slug": "ventura",
    "rows": [
+    {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 99,
+      "from": "course_joins",
+      "why": "course joins: 3 of 5 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 99,
+        "from": [
+         "course_joins",
+         "other_colleges",
+         "sibling"
+        ],
+        "why": "course joins: 3 of 5 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "ASTR",
+     "title": {
+      "title": "Astronomy",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 72 of 73 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Astronomy",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 72 of 73 other colleges (mixed, right 87% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
     {
      "code": "ATEB",
      "common": {
@@ -24921,11 +26369,32 @@
      }
     },
     {
+     "code": "CDEV",
+     "title": {
+      "title": "Child Development",
+      "confidence": 94,
+      "from": "other_colleges",
+      "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Child Development",
+        "confidence": 94,
+        "from": [
+         "other_colleges",
+         "course_joins"
+        ],
+        "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
      "code": "HS",
      "common": {
       "code": "NRSR",
       "discipline": "Nursing",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "2 of 3 of its courses with an M-ID sit under NRSR."
      }
@@ -24938,6 +26407,28 @@
       "confidence": 95,
       "from": "title",
       "why": "The title names the discipline Nursing Science/Clinical Practice."
+     }
+    },
+    {
+     "code": "SOCI",
+     "title": {
+      "title": "Sociology",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Sociology",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
@@ -24972,7 +26463,7 @@
      "common": {
       "code": "ELCT",
       "discipline": "Electronic Technology",
-      "confidence": 93,
+      "confidence": 94,
       "from": "own_courses",
       "why": "39 of 45 of its courses with an M-ID sit under ELCT."
      }
@@ -25105,6 +26596,67 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (12 of 12 noncredit courses, 100%)."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "yuba",
+   "rows": [
+    {
+     "code": "ARTH",
+     "title": {
+      "title": "Art History",
+      "confidence": 98,
+      "from": "other_colleges",
+      "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time). The sources agree.",
+      "also": [],
+      "candidates": [
+       {
+        "title": "Art History",
+        "confidence": 98,
+        "from": [
+         "other_colleges",
+         "sibling",
+         "course_joins"
+        ],
+        "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
+     }
+    },
+    {
+     "code": "FTVE",
+     "title": {
+      "title": "Film, Television, and Electronic Media",
+      "confidence": 89,
+      "from": "other_colleges",
+      "why": "other colleges: 6 of 6 other colleges (all agree, right 94% of the time); program titles: 2 of 2 programs (several agree, right 65% of the time). Another source reads differently.",
+      "also": [
+       {
+        "title": "Broadcasting",
+        "from": "course_joins"
+       }
+      ],
+      "candidates": [
+       {
+        "title": "Film, Television, and Electronic Media",
+        "confidence": 89,
+        "from": [
+         "other_colleges",
+         "program_titles"
+        ],
+        "why": "other colleges: 6 of 6 other colleges (all agree, right 94% of the time); program titles: 2 of 2 programs (several agree, right 65% of the time)."
+       },
+       {
+        "title": "Broadcasting",
+        "confidence": 50,
+        "from": [
+         "course_joins"
+        ],
+        "why": "course joins: 1 of 4 joined courses (few or mixed, right 50% of the time)."
+       }
+      ]
      }
     }
    ]
