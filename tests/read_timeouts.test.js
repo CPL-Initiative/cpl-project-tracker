@@ -22,7 +22,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       if (opts && opts.signal) opts.signal.addEventListener("abort", function () { aborted = true; });
       return new Promise(function () {});
     };
-    w.eval(fs.readFileSync("commons_canonical_lists.js", "utf8"));
+    w.eval(fs.readFileSync("credential_key.js", "utf8")); w.eval(fs.readFileSync("commons_canonical_lists.js", "utf8"));
     w.CPL_CANONICAL_LISTS.boot(w.document.getElementById("commons-root"), "crs");
     const root = w.document.getElementById("commons-root");
     const before = root.textContent;

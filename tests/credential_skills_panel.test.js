@@ -20,7 +20,7 @@ const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
 
 const PAGE = fs.readFileSync("library/adopt/index.html", "utf8");
-const JS = fs.readFileSync("library/adopt/adopt.js", "utf8");
+const JS = fs.readFileSync("credential_key.js", "utf8") + "\n" + fs.readFileSync("library/adopt/adopt.js", "utf8");
 
 const DATA = {
   counts: { settled: 5 },

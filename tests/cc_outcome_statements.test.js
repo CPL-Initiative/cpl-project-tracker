@@ -52,7 +52,7 @@ function mount(mode) {
     if (/program_requirement_records/.test(p)) return /control_number=in\./.test(q) ? answer(200, PROGRAMS.filter((x) => list(q).includes(x.control_number))) : answer(200, PROGRAMS, 3);
     return answer(200, []);
   };
-  const s = w.document.createElement("script"); s.textContent = read("commons_canonical_lists.js"); w.document.body.appendChild(s);
+  const s = w.document.createElement("script"); s.textContent = read("credential_key.js") + "\n" + read("commons_canonical_lists.js"); w.document.body.appendChild(s);
   const $ = (q) => w.document.querySelector(q), $$ = (q) => Array.from(w.document.querySelectorAll(q));
   const settle = async (n) => { for (let i = 0; i < (n || 12); i++) await new Promise((r) => setTimeout(r, 15)); };
   const go = async (tab) => {

@@ -640,6 +640,7 @@ check("the membership gap is the minted cards with no published membership",
 # Until 2026-12-26 the count and the list behind it read the reference's own lines, which know only the credit tied to a common
 # course: "No college gives credit yet" held 1,457 titles whose details named a college. The three readers share one rule now.
 import _build_commons_filters as _F  # noqa: E402
+from credential_key import credential_key  # noqa: E402
 _none = _F.build(ROOT)["exhibits"]["nocredit"]
 check("the list of titles no college gives credit for is the count's own remainder, and MAP names a college for none of them",
       len(_none) == CL.get("of") - CL.get("credit") > 0 and not any((_map.get(t) or {}).get("a") for t in _none), len(_none))
@@ -699,7 +700,7 @@ with tempfile.TemporaryDirectory() as _td:
                               "org|framework only": {"t": "C", "s": [["z", "domain", ""]]}, "org|empty": {"t": "A", "s": []}}}, _fh)
     check("the issuer's statements and exam areas count, once a row; a framework link and an empty entry never do (fixture)", _got() == (3, 2, 3), _got())
 _sp = B.load_json(ROOT, "library/adopt/credential_skills.json")["skills"]
-_own = {r["id"] for r in _rows if r.get("skills") or (_sp.get(("%s|%s" % (r.get("issuer"), r.get("name"))).lower()) or {}).get("t") in ("A", "B")}
+_own = {r["id"] for r in _rows if r.get("skills") or (_sp.get(credential_key(r.get("issuer"), r.get("name"))) or {}).get("t") in ("A", "B")}
 check("the skills goal counts the credentials the Credentials list shows skills for", _cf.get("with_issuer_skills") == len(_own) > 252, (_cf.get("with_issuer_skills"), len(_own)))
 _r = B.outcomes_reading(ROOT)
 _cd = B.load_json(ROOT, B.COMMONS_DATA)["live"]

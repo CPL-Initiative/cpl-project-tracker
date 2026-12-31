@@ -1789,8 +1789,7 @@
     ]).then(function (pair) {
       var cat = pair[0] || {}, extra = (pair[1] && pair[1].skills) || {};
       var rows = (cat.credentials || []).map(function (c) {
-        var key = (esc(c.issuer) + "|" + esc(c.name)).toLowerCase();
-        var more = extra[key];
+        var more = extra[window.CPL_CREDENTIAL_KEY.key(c.issuer, c.name)];
         var skills = skillLines(c.skills);
         if (more) skillLines(more).forEach(function (s) { skills.push({ text: s.text, source: more.u || "The issuer's published standards" }); });
         var articulated = c.map_status === "articulated";

@@ -5,7 +5,7 @@ const ROOT = path.resolve(__dirname, ".."), read = (f) => fs.readFileSync(path.j
 const results = [], check = (name, ok, seen) => results.push([name, !!ok, seen]);
 const RULES = JSON.parse(read("scripts/commons_clickthrough.json")).numbers, script = read("scripts/commons_clickthrough.js");
 const { window: w } = new JSDOM("<!doctype html><body></body>", { runScripts: "outside-only", url: "https://example.org/" });
-w.eval(read("commons_canonical_lists.js"));
+w.eval(read("credential_key.js")); w.eval(read("commons_canonical_lists.js"));
 const K = w.CPL_CANONICAL_LISTS.KEYS, all = Object.keys(K).reduce((a, k) => a.concat(K[k]), []), words = all.map((q) => q.w);
 check("the cards hold their key numbers", all.length > 20, all.length);
 check("\u2b50 every key number has a rule", words.every((x) => RULES[x]), words.filter((x) => !RULES[x]));

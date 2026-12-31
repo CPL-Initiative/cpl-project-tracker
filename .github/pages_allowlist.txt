@@ -464,6 +464,7 @@ publish cpl_session.js
 publish cpl_stories.js
 publish cpl_theme.js
 publish cpl_writer.js
+publish credential_key.js
 publish credential_reference_data.js
 publish csm_workspace.js
 publish? dashboard_feed_snapshot.json

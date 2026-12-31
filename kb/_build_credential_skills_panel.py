@@ -26,6 +26,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from credential_key import credential_key  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = "library/adopt/credential_skills.json"
 BASE = "kb/reference/credential_skills_base.json"
@@ -34,14 +37,8 @@ ORDER = {"A": 0, "B": 1, "C": 2, "None": 3}
 FOUND = re.compile(r"found word for word on the live source, \d{4}-\d\d-\d\d")
 
 
-def norm(s):
-    """skillsKey's own folding: case, punctuation and the ® ™ © marks go, & reads as and, + and # stay."""
-    s = re.sub("[\u00ae\u2122\u00a9]", "", str(s or "").lower().replace("&", "and"))
-    return re.sub(r"[^a-z0-9+#]+", " ", s).strip()
-
-
 def key_of(row):
-    return row["norm_issuer"] + "|" + row["norm_name"] if "norm_name" in row else norm(row["issuer"]) + "|" + norm(row["name"])
+    return row["norm_issuer"] + "|" + row["norm_name"] if "norm_name" in row else credential_key(row["issuer"], row["name"])
 
 
 def entry(c):
