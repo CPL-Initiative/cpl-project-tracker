@@ -428,6 +428,17 @@ function D_names(T) { return H.D.colleges.map((c) => c.college); }
     chip().textContent === "Confirm by 03-07-99" &&
     Array.from(doc.querySelectorAll("#cplFundTable button.cplfund-optin-jump")).every((b) => b.textContent === "Confirm by 03-07-99") &&
     rowOf(doc, HELD).querySelector("g.cf-slice:nth-of-type(2) > title").textContent === "2. Confirmation not yet on file (due 03-07-2099)");
+  // The due date runs to its last minute in California (S881): read as UTC it ended at 3:59 PM Pacific.
+  shared.participationDeadline = "2099-12-15";
+  const clock = window.Date.now;
+  window.Date.now = () => Date.UTC(2099, 11, 16, 7, 59);      // 11:59 PM Pacific on the due date
+  T.render();
+  check("6d2: at 11:59 PM Pacific on the due date the chip still reads Confirm by",
+    chip().textContent === "Confirm by 12-15-99");
+  window.Date.now = () => Date.UTC(2099, 11, 16, 8, 1);       // 12:01 AM Pacific, the day after
+  T.render();
+  check("6d3: a minute past midnight Pacific it reads Confirm now", chip().textContent === "Confirm now");
+  window.Date.now = clock;
   shared.participationDeadline = "2020-01-15";
   T.render();
   check("6e: after the deadline the chip reads Confirm now",
