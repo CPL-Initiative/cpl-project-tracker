@@ -33,9 +33,11 @@ NOW = datetime(2026, 12, 31, 8, 0, tzinfo=timezone.utc)
 FP = "today"
 
 
-def slice_(d, run, at, rows, fp=FP, complete=True):
-    json.dump({"run": run, "at": at, "complete": complete, "parser_fingerprint": fp, "collects": ["slo", "objective"],
-               "rows": rows}, open(os.path.join(d, "read_%s_p1of1.json" % run), "w"))
+def slice_(d, run, at, rows, fp=FP, complete=True, collects=("slo", "objective")):
+    head = {"run": run, "at": at, "complete": complete, "parser_fingerprint": fp, "rows": rows}
+    if collects is not None:
+        head["collects"] = list(collects)
+    json.dump(head, open(os.path.join(d, "read_%s_p1of1.json" % run), "w"))
 
 
 def row(code, status, outcomes=None):
@@ -51,8 +53,17 @@ with tempfile.TemporaryDirectory() as d:
     slice_(d, "110", "2026-12-25T00:00:00Z", [row("LATER 1", 502)])
     slice_(d, "120", "2026-12-26T00:00:00Z", [row("PARTIAL 1", 200)], complete=False)
     slice_(d, "130", "2026-12-27T00:00:00Z", [row("VOID 1", 404)])
+    # COBIx on #5947: an objectives-only read collected no SLOs, so it settles nothing for an SLO reread, and it does
+    # not stand in front of the SLO read before it. A read that names no `collects` collected SLOs, as the loader reads it.
+    slice_(d, "140", "2026-12-28T00:00:00Z", [row("OBJONLY 1", 200), row("EMPTY 1", 500)], collects=("objective",))
+    slice_(d, "150", "2026-12-28T00:00:00Z", [row("NOCOLLECTS 1", 200)], collects=None)
     opened = rd.opened_with_nothing(d, FP, NOW, void={"130"})
     codes = sorted(k[0] for k in opened)
+    check("GUARD: an objectives-only read settles no page for an SLO reread", "OBJONLY 1" not in codes, codes)
+    check("GUARD: an objectives-only read does not hide the SLO read before it",
+          opened.get(("EMPTY 1", "", "")) == ("100", "2026-12-20"), opened)
+    check("a read that names no collects collected SLOs, as the loader reads it", "NOCOLLECTS 1" in codes, codes)
+    codes.remove("NOCOLLECTS 1")
     check("a page that answered 200 or 404 to today's parser within the window is set aside, held or not",
           codes == ["EMPTY 1", "GONE 1", "HELD 1"], codes)
     check("each names the run and date of its newest read", opened[("GONE 1", "", "")] == ("100", "2026-12-20"), opened)

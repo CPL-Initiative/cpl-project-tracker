@@ -742,12 +742,12 @@ def queue(root=KB):
                     newest = ((gains.get(slug) or {}).get("reads") or [{}])[-1]
                     said = "index %s of %s holds an outline for %d of its record courses and the filed reads from %s hold SLOs for %d" % (
                         have["run"], (have["at"] or "undated")[:10], a["wanted"], where, a["held"])
-                    if a["held"] * 2 < a["wanted"] or not a["wanted"]:
+                    under_half = a["held"] * 2 < a["wanted"] or not a["wanted"]
+                    if not under_half:
+                        said += aside_words(a)
+                    if under_half:
                         row["why"] += "; no reread to offer: %s%s, under half, so a reread there would find few SLOs" % (
                             census_says + "; " if census_says else "", said)
-                    said += aside_words(a)
-                    if a["held"] * 2 < a["wanted"] or not a["wanted"]:
-                        pass
                     elif a["asks"]:
                         row["asks"] = a["asks"]
                         row["trigger"] = trigger("read", slug, a["asks"], index=have["path"], new_only=True)
