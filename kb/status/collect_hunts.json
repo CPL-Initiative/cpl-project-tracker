@@ -2,16 +2,16 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 335,
-    "frees": 21613,
+    "rows": 336,
+    "frees": 21611,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 21613,
+      "courses": 21611,
       "credentials": 847,
       "other": 5003,
-      "programs": 2365
+      "programs": 2368
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -28,7 +28,7 @@
       },
       "outline_source": {
         "rows": 12,
-        "frees": 9304
+        "frees": 9302
       },
       "programs_tool_gap": {
         "rows": 7,
@@ -191,8 +191,8 @@
         "frees": 19
       },
       "programs_record_from_another_page": {
-        "rows": 3,
-        "frees": 28
+        "rows": 4,
+        "frees": 31
       },
       "programs_item1_short_listing": {
         "rows": 1,
@@ -513,7 +513,7 @@
       "found_on": "2026-12-27",
       "path_state": "blocked",
       "frees": {
-        "n": 1507,
+        "n": 1505,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -2529,7 +2529,7 @@
       "kind": "outline_reread",
       "college": "Golden West College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 638 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 589; 49 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52527816898: 49))",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 637 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 589; 48 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52527816898: 48))",
       "found_on": "2026-12-27",
       "frees": {
         "n": 75,
@@ -4752,7 +4752,7 @@
       "kind": "outline_reread",
       "college": "Lemoore College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 318 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 315 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
       "found_on": "2026-12-27",
       "frees": {
         "n": 14,
@@ -5016,7 +5016,7 @@
       "kind": "outline_reread",
       "college": "Bakersfield College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46306454606 (kb/course_outcomes/elumen_bakersfield), which a catalog reread does not count, so it would ask for all 1422 record courses; the reread is a full guest read of tenant bakersfield (course-outcomes-read.yml, road guest)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46306454606 (kb/course_outcomes/elumen_bakersfield), which a catalog reread does not count, so it would ask for all 1435 record courses; the reread is a full guest read of tenant bakersfield (course-outcomes-read.yml, road guest)",
       "found_on": "2026-12-27",
       "frees": {
         "n": 11,
@@ -5959,7 +5959,7 @@
       "kind": "outline_reread",
       "college": "College of Marin",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 833 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 832 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
       "found_on": "2026-12-27",
       "frees": {
         "n": 6,
@@ -7194,6 +7194,35 @@
         "No source"
       ],
       "from": "S775 (SkyQuokka), COBIx's blocker 1 on #4204"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-neighbor-page-closed-catalogs-s881",
+      "key": "hunt-programs-neighbor-page-closed-catalogs-s881",
+      "kind": "programs_record_from_another_page",
+      "college": "Statewide",
+      "pillar": "Build",
+      "source": "kb/program_requirements_college/reread_20261231_namesake.json, the three records its verdict calls closed",
+      "reason": "Three program records at two colleges hold the courses of the program beside them in the catalog, and each college's catalog is closed to our page reader. Southwestern's site answers our reader with a bot check, and a standing rule of December 8, 2026 keeps every automated read off Santa Monica's. No read could say whether the college still prints the program, so each record stays as it is.",
+      "examples": [
+        "Santa Monica 31449 Business Administration, A.S.-T holds the courses of Business Administration 2.0 (41376).",
+        "Southwestern 08156 Accounting, A.A. holds the courses of Business Administration (08159). Southwestern 20622 OIS: Office Information Systems Professional-Advanced holds the courses of its bilingual certificate (20623)."
+      ],
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-07",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 3,
+        "what": "programs whose record holds another program's page"
+      },
+      "leaves_when": "Each of the three has a record read from its own page, or a person at the college says that the current catalog does not print the program.",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S881, 2026-12-31 (the round of 125 records read from a neighbor's page)"
     },
     {
       "area": "programs",
