@@ -140,7 +140,7 @@
       IN + ".cplppt-dl { display:grid; grid-template-columns:minmax(170px, 240px) minmax(0, 1fr); gap:10px 18px; margin:0 0 10px; line-height:1.5; } " + IN + ".cplppt-dl :is(dt, dd) { margin:0; } " + IN + ".cplppt-dl dt a { display:inline-block; min-height:24px; }",
       IN + ".cplppt-certs th:nth-child(1) { width:21%; } " + IN + ".cplppt-certs th:nth-child(2) { width:22%; } " + IN + ".cplppt-certs th:nth-child(3) { width:33%; } " + IN + ".cplppt-certs th:nth-child(n+4) { width:12%; }",
       IN + ".cplppt-page { display:inline-block; min-height:24px; line-height:24px; } " + IN + ".cplppt-in { list-style:none; margin:0; padding:0; } " + IN + ".cplppt-in li { padding:0 0 4px; }",
-      "@media (max-width:560px) { " + IN + ".cplppt-certs th:nth-child(n) { width:auto; } " + IN + ".cplppt-dl { grid-template-columns:minmax(0, 1fr); gap:2px; } " + IN + ".cplppt-dl dd { padding-bottom:10px; } " + IN + ":is(.cplppt-certs, .cplppt-degree) td[data-l]:not(:empty)::before { content:attr(data-l); display:block; font-size:13px; color:var(--text-muted); } }"
+      "@media (max-width:560px) { " + IN + ".cplppt-certs th:nth-child(n) { width:auto; } " + IN + ".cplppt-dl { grid-template-columns:minmax(0, 1fr); gap:2px; } " + IN + ".cplppt-dl dd { padding-bottom:10px; } " + "}"
     ].join("\n");
     document.head.appendChild(s);
   }
