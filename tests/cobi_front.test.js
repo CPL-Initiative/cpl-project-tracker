@@ -427,10 +427,17 @@ async function looks() {
   let bad = agree(p);
   check("B ⭐ every view of the old menu is in the new one: same name, address, group and order", !bad.length && Object.values(newMenu(p)).flat().length > 35, bad.join("; "));
   const all = Object.values(newMenu(p)).flat(), made = all.find((v) => v.name === "A View Made Up");
+  // Resource Links beside All views (Sam, 2026-12-31): the list is resource_links.js's own, and a phone finds it in Views.
+  const res = p.$('.cfr-menu [data-cfr-open="links"]');
+  check("B ⭐ Resource Links stands on the menu, just before All views", res && words(res) === "Resource Links" && res.nextElementSibling && words(res.nextElementSibling) === "All views" && p.$('#cfr-panel-views > [data-cfr-open="links"]'));
+  p.w.eval(read("resource_links.js")); res.click();
+  check("B ⭐ it opens the list, What is CPL? first, each item with its line", !p.$("#cfr-panel-links").hidden && words(p.$("#cfr-panel-links li button")) === "What is CPL?" && p.$$("#cfr-panel-links li").length === 10 && p.$$("#cfr-panel-links li").every((li) => words(li.children[1])) && res.getAttribute("aria-expanded") === "true" && res.getAttribute("aria-controls") === "cfr-panel-links");
+  res.click();
+  check("B and the same word closes it", p.$("#cfr-panel-links").hidden && res.getAttribute("aria-expanded") === "false");
   check("B a view with no written line shows by its name", made && made.line === "" && made.href === "#made-up-view", JSON.stringify(made));
   check("B every other view has a line on what it holds, on its hover", all.filter((v) => !v.line && v !== made).length === 0, all.filter((v) => !v.line).map((v) => v.name).join(", "));
   check("B ⭐ the panel shows names alone: no line stands under a view", !p.$("#cfr-panel-views li span:not(.cfr-vh)") && p.$$("#cfr-panel-views li").every((li) => words(li).split(" ").length <= 10), words(p.$("#cfr-panel-views li")));
-  const before = p.$$('nav.cpl-tabs a[target="_blank"]').map((x) => x.getAttribute("href")), apart = p.$$('a.cfr-w[target="_blank"]');
+  const before = p.$$('nav.cpl-tabs a[target="_blank"]').map((x) => x.getAttribute("href")), apart = p.$$('a.cfr-w[target="_blank"]').filter((x) => !x.closest("#cfr-panel-links") || !/opens in a new tab/.test(x.textContent));   // Resource Links leads away, and says so
   check("B no link opens a separate tab that did not before, and one that does says so", before.length > 3 && apart.length >= before.length && apart.every((x) => before.includes(x.getAttribute("href"))) && apart.filter((x) => !x.closest("[aria-hidden]")).every((x) => /opens in a new tab/.test(x.textContent)), apart.map((x) => x.getAttribute("href")).join(", "));
   const tabs = all.filter((v) => v.href[0] === "#").map((v) => v.href.slice(1)), missed = [], lost = [];
   for (const t of tabs) {

@@ -760,6 +760,7 @@ publish regional_cpl_opportunity_sdi.js
 publish report_generator.js
 publish reports
 publish requirements.txt
+publish resource_links.js
 publish reviewer_signin.js
 publish sierra
 publish sierra_rule_defaults.js
