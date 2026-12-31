@@ -1,7 +1,7 @@
 ---
 title: "Data sources: the register of datasets that could fill a Commons gap"
 created: 2026-11-04
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [reference, commons, data-sources, wishlist, procedures]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -79,6 +79,7 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | The public eLumen views of Merced, Glendale, Antelope Valley and Contra Costa | Read once (S880) | Programs (outcomes and state control numbers) | Read each again with the 2027-28 catalog, for the records it leaves empty |
 | City College of San Francisco's catalog PDFs, by page | Read in part (S880) | Programs (outcomes) | Read the 2027-28 PDF whole, so no list is cut at a page's end |
 | Program pages that print their outcomes away from their courses, eight colleges | Read once (S880) | Programs (outcomes) | Read Hartnell's and Foothill's pages again with the 2027-28 catalogs; the college reader now keeps the other colleges' outcomes with a page's text |
+| Sixteen catalogs that print a list of outcomes in each program's own section, read line by line | Read once (S880) | Programs (outcomes) | Read them again with the 2027-28 catalogs, for the records they leave empty |
 | CSU San Bernardino's list of course outline sites | Connected, read once (S880) | Courses | Look a college up here before asking it where its outlines are |
 | Colleges' own CPL standing for each course | Found (S880) | Courses, CPL Pathways | Read Madera's report 511 whole, then show Sam what it would add |
 | El Camino's one PDF of program outcomes, by department | Read once (S880) | Programs (outcomes) | Read it again when the college prints a new one |
@@ -336,7 +337,7 @@ visitor's browser on sidebar open, hover or focus; the ids are `kb/reference/cvc
 CVC's College filter, read 2026-12-15; Calbright, North Orange Continuing Education and San Diego College of Continuing
 Education are not in the filter). A harvest was deliberately not built: nothing is stored. Connection: none needed;
 `search.cvc.edu` is on the Default cloud environment's allowed hosts (Sam approved, 2026-12-15). Lane:
-[`my-college-action-page`](lanes/my-college-action-page.md).
+[`cpl-pathways`](lanes/cpl-pathways.md).
 
 ### The CAEP noncredit inventory
 Handed over by Sam for the meeting of 2026-11-25 with the CDE Adult Education Office and LWDA (S735); registered by S860,
@@ -463,6 +464,18 @@ department's certificates and degrees. Plug-in: 2,289 outcomes for 401 records o
 from the receipts), nearly all under the flag `outcomes_set_by_the_department`. Connection: one read of each page through
 `kb/_college_page_read.py`, filed by `kb/_program_outcomes_printed.py`. `kb/reference/college_collection_paths.json` names each
 college's page. Lane: [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+
+### Sixteen catalogs that print a list in each program's own section
+Found by Sky 880, 2026-12-30. Holders: the colleges, in their 2026-27 catalogs. Los Angeles Trade-Technical, Shasta, Los Angeles
+Pierce, Cosumnes River, Santa Rosa, Ohlone, Sacramento City, Copper Mountain and Mendocino print the list in a PDF; San Diego
+City, College of San Mateo, MiraCosta, Allan Hancock, Imperial Valley, San Diego Miramar and Norco print it on a web page.
+What they hold: a list for most programs, in a layout that differs by college. The college reader took the courses and left
+the list. A session read each list by eye, and `kb/program_outcomes_places/<slug>.json` names the lines it stands on, the
+record it is for, and the reason for each record that takes none. Plug-in: 741 outcomes for 151 records that held none, and
+65 records left empty (as of 2026-12-30, from the receipts). Connection: one read of each page through
+`kb/_college_page_read.py`, filed by `kb/_program_outcomes_printed.py`, which stops when a page no longer holds what the
+places file says. `kb/reference/college_collection_paths.json` names each college's page. Lane:
+[`program-requirements-harvest`](lanes/program-requirements-harvest.md).
 
 ### San Diego College of Continuing Education's outcomes page
 Found by Sky 880 on 2026-12-27, after its course outlines turned out to print no outcomes. Holder: the college, at

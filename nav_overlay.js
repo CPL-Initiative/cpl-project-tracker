@@ -165,6 +165,19 @@
     return null;
   }
 
+  /* ── The front page's choice ──
+   *
+   * What On view hangs on COBI's front (cobi_front.js), chosen on the Admin tab's Front page card. One row holds it:
+   * kind "tab", key "front-page", the views listed in `orgs` in the order they hang. It is the same kind of choice as
+   * the menu's, made by the same people for everyone, so it keeps the menu's table, rights and history. No tab has
+   * this key, so plan() and the site filter never meet the row. */
+  var FRONT_KEY = "front-page";
+  function isFront(r) { return r.kind === "tab" && r.key === FRONT_KEY; }
+  function front() {
+    var r = get("tab", FRONT_KEY);
+    return (r && r.orgs && r.orgs.length) ? r.orgs.slice() : null;
+  }
+
   /* ── plan() — the whole arrangement, as a pure function ─────────────────────
    *
    * codeGroups : [{id, label, tabs:[tabId, …]}]  the nav_groups.js defaults
@@ -446,8 +459,14 @@
     window.addEventListener("cpl-tab-activated", recheckViewer);
   } catch (e) { /* a missing listener costs the live refresh, never the menu */ }
 
+  var reading = null;     // the latest read: its rows, or null when it failed
+
   window.CPL_NAV_OVERLAY = {
-    load: load,
+    load: function () { return (reading = load()); },
+    // A failed read tells no listener, so a caller that must know asks here.
+    whenRead: function () { return reading; },
+    front: front,
+    FRONT_KEY: FRONT_KEY,
     recheckViewer: recheckViewer,
     plan: plan,
     labelFor: labelFor,
@@ -464,12 +483,21 @@
     rows: function () { return rows; },
     isLoaded: function () { return loaded; },
     onChange: function (fn) { if (typeof fn === "function") listeners.push(fn); },
-    // Admin writes through here so the cache and every listener stay in step
-    // with what was just saved, without a page reload.
-    _set: function (list) { rows = sanitize(list) || []; writeCache(rows); notify(); },
+    // Admin writes through these two so the cache and every listener stay in step
+    // with what was just saved, without a page reload. A save of the menu answers
+    // with the menu's rows alone, so the front page's row stays as it was.
+    _set: function (list) {
+      var next = sanitize(list) || [];
+      if (!next.some(isFront)) next = next.concat((rows || []).filter(isFront));
+      rows = next; writeCache(rows); notify();
+    },
+    _setFront: function (row) {
+      rows = (rows || []).filter(function (r) { return !isFront(r); }).concat(sanitize([row]) || []);
+      writeCache(rows); notify();
+    },
     _sanitize: sanitize,
     _clearCache: function () { try { localStorage.removeItem(CACHE_KEY); } catch (e) {} },
   };
 
-  load();
+  reading = load();
 })();

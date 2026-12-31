@@ -1,0 +1,120 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 6 of the program outcomes: College of San Mateo. The records that hold no outcomes and whose own page no saved read holds. Two pages read on December 29 (05789, 05748) print them. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "College of San Mateo",
+ "questions": {
+  "outcomes": "The program's title and award, and its learning outcomes, line for line, or that the page prints none."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 20000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/building-inspection-as.php",
+   "why": "05770 Building Inspection Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/administration-of-justice-as.php",
+   "why": "05795 Administration of Justice: 1 General",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php",
+   "why": "09103 Electronic Music",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/basic-police-academy-ajps-ca.php",
+   "why": "09110 Basic Police Academy",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/management-ca.php",
+   "why": "21843 Business Management",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/computer-science-applications-and-development-ca.php",
+   "why": "21925 CIS: Applications and Development",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/building-inspection-ca.php",
+   "why": "21965 Building Inspection Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/administration-of-justice-ca.php",
+   "why": "22218 Administration of Justice: 1 General",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/history-aa-t.php",
+   "why": "31435 History",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/english-aa-t.php",
+   "why": "32203 English",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/international-business-ca.php",
+   "why": "41970 International Business",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/international-business-as.php",
+   "why": "42023 International Business",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/business-analytics-ca.php",
+   "why": "42137 Business Analytics",
+   "capture_view": true
+  }
+ ]
+}

@@ -126,7 +126,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Utilize mathematical techniques for analytical problem solving.",
+    "Apply statistical analyses to address practical problems.",
+    "Utilize natural science laboratory and field methods to study physical problems.",
+    "Work on practical problems in geology and related physical science fields that have applications to the earth."
+   ],
    "careers": []
   },
   "blocks": [
@@ -334,5 +339,57 @@
    "No program learning outcomes or careers are printed in this section."
   ]
  },
- "extracted_run": "39006339282"
+ "extracted_run": "39006339282",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mendocino_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=148",
+   "heading": "Program Level Student Learning Outcomes:",
+   "printed_title": "EARTH SCIENCE",
+   "printed_award": "ASSOCIATE OF SCIENCE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mendocino.json",
+   "key": "p.148 EARTH SCIENCE – ASSOCIATE OF SCIENCE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Utilize mathematical techniques for analytical problem solving.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply statistical analyses to address practical problems.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize natural science laboratory and field methods to study physical problems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Work on practical problems in geology and related physical science fields that have applications to the earth.",
+    "lines": [
+     5,
+     6
+    ]
+   }
+  ]
+ }
 }

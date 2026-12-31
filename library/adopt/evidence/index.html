@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Credit for a certification in a course, Credit for Prior Learning Initiative</title>
+<meta name="description" content="One certification beside one course at one college: each skill area, the certification's words, the outline's words and a confidence from 0 to 100, for the faculty who decide.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../cccco_seal.png">
+<!-- The evidence a request carries (Sam, 2026-12-28: "the request would be strong if it came to the college showing the skill and slo/objective
+     alignment and confidence score"). ?credential=&issuer=&college=&course= names the pair; without a course it opens the college's strongest.
+     ../evidence.js reads the data and draws the page, and draws the small copy the Catalog's request form shows. Hand-maintained and static, in the
+     Credential Catalog's look; it writes nothing and remembers nothing but the theme. -->
+<script>(function(){function a(t){document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}
+try{a(localStorage.getItem("cpl_theme"))}catch(e){a(null)}
+window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newValue)})})()</script>
+<style>
+/* The Credential Catalog's tokens (../index.html), the ones this page uses. */
+:root {
+  --page: #F5FAFF; --page-end: #EEF6FB; --surface: #FFFFFF; --hero-end: #EAF4FB;
+  --ink: #17243B; --muted: #58677D; --heading: #082B61; --title: #072C66;
+  --link: #0D5BC6; --accent: #1671D9; --gold: #F4B300;
+  --line: #D9E4EF; --line-strong: #A9C8E5; --header-line: #E8EEF5; --grp-bg: #EAF2FA; --b-sw-bg: #DCEBFA;
+  --foot-bg: #082B61; --foot-fg: #DCE9F7; --shadow: rgba(8, 43, 97, .10);
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gutter-l: max(16px, 5.5vw, calc((100vw - 1320px) / 2), env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, 5.5vw, calc((100vw - 1320px) / 2), env(safe-area-inset-right, 0px));
+  --cpl-measure: none;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --page: #0B1628; --page-end: #0E1D33; --surface: #12233D; --hero-end: #10284A;
+  --ink: #E3EAF4; --muted: #A9B7CA; --heading: #D5E3F7; --title: #E8F0FB;
+  --link: #8DBDF5; --accent: #8DBDF5; --gold: #F2B527;
+  --line: #2A3E5C; --line-strong: #4B6B95; --header-line: #22344F; --grp-bg: #162C4C; --b-sw-bg: #1D3A63;
+  --foot-bg: #06111F; --foot-fg: #C9D7EA; --shadow: rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--page); background-image: linear-gradient(180deg, var(--surface) 0, var(--page) 30rem, var(--page-end) 100%); font-family: var(--sans); font-size: clamp(.95rem, .92rem + .12vw, 1.02rem); line-height: 1.5; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; color: var(--heading); text-wrap: balance; }
+p { margin: 0; max-width: var(--cpl-measure, none); }
+a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
+:is(a, .word):is(:hover, :focus-visible) { text-decoration: underline; }
+:is(a, button, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.word { background: none; border: 0; padding: 0 2px; min-height: 25px; min-width: 25px; font: inherit; font-weight: 700; color: var(--link); text-underline-offset: 3px; cursor: pointer; }
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 60; background: var(--surface); color: var(--link); padding: 6px 10px; }
+.skip-link:focus { left: 16px; }
+.wrap { padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.ev-band { padding-block: 26px 24px; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, var(--surface) 0%, var(--page) 70%, var(--hero-end) 100%); }
+.ev-band h1 { color: var(--title); font-size: clamp(1.7rem, 1.25rem + 1.7vw, 2.6rem); line-height: 1.08; letter-spacing: -.02em; }
+.title-accent { width: 66px; height: 4px; margin: 14px 0 12px; background: var(--gold); }
+.ev-sub { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; }
+.ev-sub > p { font-size: 1.1rem; }
+.ev-acts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
+.ev-acts a { font-weight: 700; }
+#ev-body { padding-block: 28px 44px; }
+.foot { background: var(--foot-bg); color: var(--foot-fg); }
+.foot-in { padding-block: 22px 26px; font-size: .9rem; }
+/* In the Catalog's bar, which has its own Copy link and less room; on paper the page is whole again. */
+@media screen {
+  .in-frame :is(.cplh, .foot, .ev-acts > :not(#ev-print)) { display: none; }
+  .in-frame .ev-band { padding-block: 14px 12px; } .in-frame .ev-band h1 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); } .in-frame .title-accent { margin: 9px 0 7px; } .in-frame #ev-body { padding-block: 20px 88px; } /* the last lines clear the Ask Sierra button */
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* On screen the public band; on paper the light ground stays, and only what the reader needs is printed. */
+@media screen {
+  .ev-band.cpl-band { --title: var(--on-band); --gold: var(--band-gold); }
+  .ev-band.cpl-band .word { color: var(--on-band); }
+}
+@media print {
+  @page { size: letter; margin: .42in .5in; }
+  /* html first: the header's own rules come later in the page. */
+  html :is(.cplh-end, .ev-acts, .foot, .skip-link) { display: none; }
+  html .cplh { border: 0; } html .cplh-in { min-height: 0; padding: 0; } html .cplh-logo img { height: 28px; }
+  body { background: none; } .wrap { padding-left: 0; padding-right: 0; }
+  .ev-band { padding-block: 8px 4px; border: 0; background: none; } .ev-band h1 { font-size: 16pt; } .ev-sub > p { font-size: 10pt; }
+  .title-accent { margin: 5px 0; height: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #ev-body { padding-block: 4px 0; }
+}
+</style>
+<link rel="stylesheet" href="../../public_band.css">
+</head>
+<body>
+<a class="skip-link" href="#ev-body">Skip to the evidence</a>
+<!-- cpl-public-header:start (the Credential Catalog's header, copied here with the Catalog linked) -->
+<style>
+.cplh { position: relative; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--header-line); color: var(--ink); font-size: .95rem; line-height: 1.4; }
+.cplh-in { position: relative; min-height: 76px; padding-block: 10px; padding-left: var(--gutter-l); padding-right: var(--gutter-r); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px; }
+.cplh-logo { display: inline-flex; min-height: 25px; }
+.cplh-logo img { display: block; height: 54px; width: auto; max-width: 100%; }
+.cplh-logo .cplh-dark { display: none; }
+:root[data-theme="dark"] .cplh-logo .cplh-light { display: none; }
+:root[data-theme="dark"] .cplh-logo .cplh-dark { display: block; }
+.cplh-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+/* Links (Sam, 2026-10-26): one word opens the list, each link with a line in gray saying what it
+   is, "so new-to-CPL users will not be immediately lost in our acronyms". --muted on --surface:
+   5.75:1 light, 7.73:1 dark. */
+.cplh-links .word[aria-expanded="true"] { color: var(--heading); text-decoration: underline; text-decoration-thickness: 2px; }
+.cplh-panel { position: absolute; top: 100%; right: var(--gutter-r); width: min(38rem, calc(100% - var(--gutter-l) - var(--gutter-r))); margin-top: 1px; padding: 6px 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 30px var(--shadow); }
+.cplh-panel[hidden] { display: none; }
+.cplh-nav { margin: 0; padding: 0; list-style: none; }
+.cplh-nav li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2px 16px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); }
+.cplh-nav li:first-child { border-top: 0; }
+.cplh-nav a { display: inline-flex; align-items: center; min-height: 25px; color: var(--link); font-weight: 600; text-underline-offset: 3px; }
+.cplh-desc { color: var(--muted); font-size: .9rem; }
+.cplh-theme { display: flex; gap: .9rem; align-items: center; }
+.cplh-theme span { color: var(--muted); }
+.cplh-theme button { background: none; border: 0; padding: 0 2px; min-height: 25px; min-width: 25px; font: inherit; font-weight: 700; color: var(--link); text-decoration: none; text-underline-offset: 3px; cursor: pointer; }
+.cplh-theme button:is(:hover, :focus-visible) { text-decoration: underline; }
+.cplh-theme button[aria-pressed="true"] { color: var(--heading); text-decoration: underline; text-decoration-thickness: 2px; }
+@media (max-width: 560px) { .cplh-logo img { height: 40px; } .cplh-nav li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<header class="cplh" role="banner">
+  <div class="cplh-in">
+    <a class="cplh-logo" href="https://www.cccco.edu/about-us/chancellors-office/divisions/educational-services-and-support/credit-for-prior-learning/" target="_blank" rel="noopener">
+      <img class="cplh-light" src="../../../sierra/cpl-initiative-logo-navy.png" alt="California Community Colleges Credit for Prior Learning Initiative, at the Chancellor's Office" width="480" height="90">
+      <img class="cplh-dark" src="../../../sierra/cpl-initiative-logo.png" alt="California Community Colleges Credit for Prior Learning Initiative, at the Chancellor's Office" width="480" height="90">
+    </a>
+    <div class="cplh-end">
+      <nav class="cplh-links" aria-label="CPL pages">
+        <button type="button" class="word" data-cplh-links aria-expanded="false" aria-controls="cplh-panel">Links</button>
+        <div class="cplh-panel" id="cplh-panel" hidden>
+          <ul class="cplh-nav">
+            <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-initiative-overview/" target="_blank" rel="noopener" aria-describedby="cplh-d-about">The CPL Initiative</a><span class="cplh-desc" id="cplh-d-about">What the Chancellor&#x27;s Office CPL Initiative does, in one page</span></li>
+            <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/fact-sheet/" target="_blank" rel="noopener" aria-describedby="cplh-d-fact">CPL Fact Sheet</a><span class="cplh-desc" id="cplh-d-fact">Credit for prior learning (CPL) in California: goals, live progress and funding</span></li>
+            <li><a href="https://map.rccd.edu/" target="_blank" rel="noopener" aria-describedby="cplh-d-map">MAP</a><span class="cplh-desc" id="cplh-d-map">The Mapping Articulated Pathways (MAP) platform, where colleges record the credit they award</span></li>
+            <li><a href="https://map.rccd.edu/cpllandingpages/" target="_blank" rel="noopener" aria-describedby="cplh-d-college">Find your college</a><span class="cplh-desc" id="cplh-d-college">Your college's credit for prior learning page and the person to contact</span></li>
+            <li><a href="https://cpldashboardcccco.azurewebsites.net/insights/dashboard" target="_blank" rel="noopener" aria-describedby="cplh-d-dash">MAP dashboard</a><span class="cplh-desc" id="cplh-d-dash">Live statewide counts of students, units of credit and savings, by college</span></li>
+            <li><a href="https://creditforbeingyou.org/" target="_blank" rel="noopener" aria-describedby="cplh-d-cfby">Credit for Being You</a><span class="cplh-desc" id="cplh-d-cfby">The student portal: add what you have learned and request credit</span></li>
+                      <li><a href="../" aria-describedby="cplh-d-catalog">Credential Catalog</a><span class="cplh-desc" id="cplh-d-catalog">Credentials colleges award credit for, and how to adopt one in MAP</span></li>
+            <li><a href="../../" aria-describedby="cplh-d-lib">CPL Library</a><span class="cplh-desc" id="cplh-d-lib">Presentations, films and briefs from the CPL Initiative</span></li>
+</ul>
+        </div>
+      </nav>
+      <div class="cplh-theme" role="group" aria-label="Theme">
+        <span>Theme</span>
+        <button type="button" data-cplh-theme="light" aria-pressed="true">Light</button>
+        <button type="button" data-cplh-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var KEY = "cpl_theme", root = document.documentElement;
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  // Light unless the reader picks Dark here or in COBI; the device setting is never read.
+  function current() { return root.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
+  function paint() {
+    var t = current();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cplh-theme]"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-cplh-theme") === t));
+    });
+  }
+  root.setAttribute("data-theme", read() === "dark" ? "dark" : "light");
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-cplh-theme]") : null;
+    if (!b) return;
+    var t = b.getAttribute("data-cplh-theme") === "dark" ? "dark" : "light";
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem(KEY, t); } catch (err) { /* private window: the choice holds for this visit */ }
+    paint();
+  });
+  window.addEventListener("storage", function (e) { if (e && e.key === KEY) paint(); });
+  paint();
+
+  // Links: one word opens the list. Escape, a click outside it, or Tab past its last
+  // link shuts it; Escape hands focus back to the word.
+  var word = document.querySelector("[data-cplh-links]");
+  var panel = word && document.getElementById(word.getAttribute("aria-controls"));
+  var nav = word && word.closest ? word.closest("nav") : null;
+  if (!word || !panel || !nav) return;
+  function isOpen() { return word.getAttribute("aria-expanded") === "true"; }
+  function setOpen(on) { word.setAttribute("aria-expanded", String(on)); panel.hidden = !on; }
+  word.addEventListener("click", function () { setOpen(!isOpen()); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !isOpen()) return;
+    var inside = nav.contains(document.activeElement);
+    setOpen(false);
+    if (inside) word.focus();
+  });
+  document.addEventListener("click", function (e) { if (isOpen() && !nav.contains(e.target)) setOpen(false); });
+  nav.addEventListener("focusout", function (e) { if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) setOpen(false); });
+})();
+</script>
+<!-- cpl-public-header:end -->
+<main>
+  <section class="ev-band cpl-band cpl-band-words wrap" aria-labelledby="ev-title">
+    <h1 id="ev-title">Credit for a certification in a course</h1><div class="title-accent" aria-hidden="true"></div>
+    <div class="ev-sub"><p id="ev-where"></p>
+      <p class="ev-acts"><button type="button" class="word" id="ev-print">Print</button><span><button type="button" class="word" id="ev-copy">Copy link</button> <span id="ev-copied" role="status" aria-live="polite"></span></span><a id="ev-catalog" class="word" href="../">Credential Catalog</a></p></div>
+  </section>
+  <div id="ev-body" class="ev wrap" tabindex="-1"><p role="status">Reading the comparison…</p></div>
+</main>
+<footer class="foot"><div class="foot-in wrap"><p>Published by the California Community Colleges Chancellor's Office, Credit for Prior Learning Initiative.</p></div></footer>
+<script src="../exhibit_draft.js"></script>
+<script src="../evidence.js"></script>
+<script>window.CPL_EVIDENCE.start();</script>
+</body>
+</html>

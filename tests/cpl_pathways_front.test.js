@@ -238,19 +238,20 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   // ── (g) a reviewer's part ──
   p = await V.open();
-  check("⭐ (g) signed out: no record check on the front page, and none among the List's filters", !/Record checks|confirmed/i.test(txt(p.root.querySelector(".cplpf-front"))));
+  check("⭐ (g) signed out: no record check on the front page, and none among the List's filters", !/Catalog check|low confidence|confirmed/i.test(txt(p.root.querySelector(".cplpf-front"))));
   await p.press("Find pathways");
-  check("(g) the List has no Confirmed and no Fails a check", !/Confirmed \(|Fails a check/.test(txt(p.root.querySelector("#cplpwl-filters"))));
+  check("(g) a student's List has no Low confidence and no Fails a check, and nobody's has Confirmed", !/Confirmed|Low confidence|Fails a check/.test(txt(p.root.querySelector("#cplpwl-filters"))));
   p.w.close();
-  p = await V.open({ reviewer: true });
+  const lowOne = (l) => { l.low = [[2, 62, [0]]]; l.flags = ["Few of its courses match."]; return l; };
+  p = await V.open({ reviewer: true, list: lowOne });
   page = p.root.querySelector(".cplpf-front");
   const heads = [...page.querySelectorAll("h3")].map(txt);
-  check("⭐ (g) signed in: the record checks, last on the page", heads[heads.length - 1] === "Record checks, for signed-in reviewers" && txt(p.figure("records a person confirmed")) === String(V.ROWS.filter((r) => r[4]).length), heads);
-  p.figure("records a person confirmed").click(); await p.settle();
-  check("(g) the figure opens the records it counts", p.at() === "#cpl-pathways/programs/conf" && p.rows().length === 1, [p.at(), p.rows()]);
+  check("⭐ (g) signed in: the record checks, last on the page", heads[heads.length - 1] === "Catalog checks, for signed-in reviewers" && txt(p.figure("programs with low confidence")) === "1", heads);
+  p.figure("programs with low confidence").click(); await p.settle();
+  check("(g) the figure opens the programs it counts", p.at() === "#cpl-pathways/programs/low" && p.rows().join() === "Ironworker Safety", [p.at(), p.rows()]);
   await p.back();
   p.who.current = null; p.w.dispatchEvent(new p.w.CustomEvent("cpl-session-changed")); await p.settle();
-  check("⭐ (g) signing out takes them away", !/Record checks/.test(txt(p.root)));
+  check("⭐ (g) signing out takes them away", !/Catalog checks/.test(txt(p.root)));
   p.w.close();
 
   // ── (h) the stories ──

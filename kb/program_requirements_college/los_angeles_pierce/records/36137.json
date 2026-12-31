@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Basic oral and written communications.",
+    "Basic computer application skills, including beginning Excel, Word, and Outlook.",
+    "The fundamentals of computer systems.",
+    "Critical thinking and problem-solving skills.",
+    "Workplace skills to succeed in the business environment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -228,5 +234,64 @@
    "Printed certificate total is 22 units, which matches the sum of one course from each 'OR' group plus the single required courses."
   ]
  },
- "extracted_run": "39006383070"
+ "extracted_run": "39006383070",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=101",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "BUSINESS INFORMATION WORKER",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "36137",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.101 BUSINESS INFORMATION WORKER – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Basic oral and written communications.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Basic computer application skills, including beginning Excel, Word, and Outlook.",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "The fundamentals of computer systems.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Critical thinking and problem-solving skills.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Workplace skills to succeed in the business environment.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

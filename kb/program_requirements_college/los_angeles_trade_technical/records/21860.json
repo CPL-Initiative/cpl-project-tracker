@@ -111,7 +111,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the correct use of machine tools, such as lathes, milling machines, and machining centers, to produce machined products that meet precise specifications.",
+    "Demonstrate knowledge of the working properties of metals in the production of precision metal parts.",
+    "Program computer numerically controlled (CNC) machines to perform all of the necessary cuts to create a part."
+   ],
    "careers": []
   },
   "blocks": [
@@ -300,5 +304,53 @@
   },
   "staged_sha256": "e431099166df1401714f1b17038ea332b68cd758723f66d450a643c3a7d1adf4",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_trade_technical_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=83",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "printed_title": "MACHINE SHOP: CNC",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "21860",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_trade_technical.json",
+   "key": "p.83 MACHINE SHOP: CNC – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the correct use of machine tools, such as lathes, milling machines, and machining centers, to produce machined products that meet precise specifications.",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge of the working properties of metals in the production of precision metal parts.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Program computer numerically controlled (CNC) machines to perform all of the necessary cuts to create a part.",
+    "lines": [
+     8,
+     9
+    ]
+   }
+  ]
  }
 }

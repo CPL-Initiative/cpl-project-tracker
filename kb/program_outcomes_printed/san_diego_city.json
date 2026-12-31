@@ -1,0 +1,421 @@
+{
+ "_readme": "The learning outcomes San Diego City College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "San Diego City College",
+ "slug": "san_diego_city",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52639257898",
+  "52723917539"
+ ],
+ "places": "kb/program_outcomes_places/san_diego_city.json",
+ "counts": {
+  "programs": 15,
+  "with_outcomes": 15,
+  "with_control_number": 0,
+  "outcomes": 64
+ },
+ "programs": [
+  {
+   "key": "Cyber Defense and Analysis – Bachelor of Science Degree",
+   "title": "Cyber Defense and Analysis",
+   "award": "Bachelor of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15792",
+   "heading": "Learning Outcome(s): Students who complete the Cyber Defense and Analysis Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the Cyber Defense and Analysis Program will be able to:",
+    "Analyze a complex computing problem and to apply principles of computing and other relevant disciplines to identify solutions.",
+    "Design, implement, and evaluate a computing-based solution to meet a given set of computing requirements in the context of the program’s discipline.",
+    "Communicate effectively in a variety of professional contexts.",
+    "Recognize professional responsibilities and make informed judgments in computing practice, taking into account legal, ethical, diversity, equity, inclusion, and accessibility principles consistent with the mission of the institution.",
+    "Function effectively as a member or leader of a team engaged in activities appropriate to the program’s discipline.",
+    "Apply security principles and practices to maintain operations in the presence of risks and threats."
+   ],
+   "outcomes": [
+    "Analyze a complex computing problem and to apply principles of computing and other relevant disciplines to identify solutions.",
+    "Design, implement, and evaluate a computing-based solution to meet a given set of computing requirements in the context of the program’s discipline.",
+    "Communicate effectively in a variety of professional contexts.",
+    "Recognize professional responsibilities and make informed judgments in computing practice, taking into account legal, ethical, diversity, equity, inclusion, and accessibility principles consistent with the mission of the institution.",
+    "Function effectively as a member or leader of a team engaged in activities appropriate to the program’s discipline.",
+    "Apply security principles and practices to maintain operations in the presence of risks and threats."
+   ],
+   "named": [
+    "Cyber Defense and Analysis - Bachelor of Science Degree: City"
+   ],
+   "page_sha256": "695f9d23661a58f4db840fb887d400d382ca5138b4fb5782e33df82d7f82e2a4"
+  },
+  {
+   "key": "Licensed Vocational Nurse to Registered Nurse (Advanced Placement) – Associate of Science Degree",
+   "title": "Licensed Vocational Nurse to Registered Nurse (Advanced Placement)",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15814",
+   "heading": "Learning Outcome(s): Students who complete the Licensed Vocational Nurse to Registered Nurse (Advanced Placement) Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the Licensed Vocational Nurse to Registered Nurse (Advanced Placement) Program will be able to:",
+    "Apply concepts and skills to successfully pass the National Council Licensure Exam for Registered Nurses (NCLEX-RN).",
+    "Make clinical judgments and management decisions to ensure accurate and safe client care.",
+    "Practice within the ethical, legal, and regulatory frameworks of the professional nursing practice.",
+    "Use standards of nursing practice to perform and evaluate client care in entry-level practice.",
+    "Participate in life-long learning."
+   ],
+   "outcomes": [
+    "Apply concepts and skills to successfully pass the National Council Licensure Exam for Registered Nurses (NCLEX-RN).",
+    "Make clinical judgments and management decisions to ensure accurate and safe client care.",
+    "Practice within the ethical, legal, and regulatory frameworks of the professional nursing practice.",
+    "Use standards of nursing practice to perform and evaluate client care in entry-level practice.",
+    "Participate in life-long learning."
+   ],
+   "named": [
+    "Licensed Vocational Nurse to Registered Nurse (Advanced Placement) - Associate of Science Degree: City"
+   ],
+   "page_sha256": "f91342aab55f7c297c3dd4bed6bf451f935f5f35e9825f43e63c0e0ec5a0c963"
+  },
+  {
+   "key": "Registered Nurse: Generic – Associate of Science Degree",
+   "title": "Registered Nurse: Generic",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15613",
+   "heading": "Learning Outcome(s): Students who complete the Registered Nurse: Generic Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the Registered Nurse: Generic Program will be able to:",
+    "Apply nursing concepts and skills to successfully pass the NCLEX-RN.",
+    "Make clinical judgments and management decisions to ensure accurate and safe client care.",
+    "Practice within the ethical, legal and regulatory frameworks of professional nursing practice.",
+    "Use standards of nursing practice to perform and evaluate client care in entry level practice.",
+    "Participate in life-long learning."
+   ],
+   "outcomes": [
+    "Apply nursing concepts and skills to successfully pass the NCLEX-RN.",
+    "Make clinical judgments and management decisions to ensure accurate and safe client care.",
+    "Practice within the ethical, legal and regulatory frameworks of professional nursing practice.",
+    "Use standards of nursing practice to perform and evaluate client care in entry level practice.",
+    "Participate in life-long learning."
+   ],
+   "named": [
+    "Registered Nurse: Generic - Associate of Science Degree: City"
+   ],
+   "page_sha256": "08e6434ac77c77339cfb321c25902ecc7c5e338cff1b6643609f0163de59b726"
+  },
+  {
+   "key": "San Diego Gas and Electric Company Lineman Apprenticeship – Associate of Science Degree",
+   "title": "San Diego Gas and Electric Company Lineman Apprenticeship",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15725",
+   "heading": "Learning Outcome(s): Students who complete the San Diego Gas and Electric Company Lineman Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the San Diego Gas and Electric Company Lineman Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the SDGE Apprenticeship Standards.",
+    "Illustrate procedures utilized for SDGE trade and industry specific practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in",
+    "SDGE occupations.",
+    "Identify and utilize equipment and related components of SDGE professions to meet SDGE standards for measurement, calibration and SDGE practices at Journeyman levels.",
+    "Read, comprehend and apply SDGE instructions and design standards for SDGE construction or production outcomes as required by SDGE practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the SDGE Apprenticeship Standards.",
+    "Illustrate procedures utilized for SDGE trade and industry specific practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in SDGE occupations.",
+    "Identify and utilize equipment and related components of SDGE professions to meet SDGE standards for measurement, calibration and SDGE practices at Journeyman levels.",
+    "Read, comprehend and apply SDGE instructions and design standards for SDGE construction or production outcomes as required by SDGE practices and industry standards."
+   ],
+   "named": [
+    "San Diego Gas and Electric Company Lineman Apprenticeship - Associate of Science Degree: City"
+   ],
+   "page_sha256": "0884b42287ef9c64134ae7f15e7f5062d53dbf1f90ebe66019632666a1d133b7"
+  },
+  {
+   "key": "San Diego Gas and Electric Company Lineman Apprenticeship – Certificate of Achievement",
+   "title": "San Diego Gas and Electric Company Lineman Apprenticeship",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15726",
+   "heading": "Learning Outcome(s): Students who complete the San Diego Gas and Electric Company Lineman Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the San Diego Gas and Electric Company Lineman Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the SDGE Apprenticeship Standards.",
+    "Illustrate procedures utilized for SDGE trade and industry specific practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in SDGE occupations.",
+    "Identify and utilize equipment and related components of SDGE professions to meet SDGE standards for measurement, calibration and SDGE practices at Journeyman levels.",
+    "Read, comprehend and apply SDGE instructions and design standards for SDGE construction or production outcomes as required by SDGE practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the SDGE Apprenticeship Standards.",
+    "Illustrate procedures utilized for SDGE trade and industry specific practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in SDGE occupations.",
+    "Identify and utilize equipment and related components of SDGE professions to meet SDGE standards for measurement, calibration and SDGE practices at Journeyman levels.",
+    "Read, comprehend and apply SDGE instructions and design standards for SDGE construction or production outcomes as required by SDGE practices and industry standards."
+   ],
+   "named": [
+    "San Diego Gas and Electric Company Lineman Apprenticeship - Certificate of Achievement: City"
+   ],
+   "page_sha256": "31b5ec5269e8dccb19e720b62b1448af58dbfd6540ac7d0384e7fa151142de82"
+  },
+  {
+   "key": "San Diego Transit Electronic Technician Apprenticeship – Associate of Science Degree",
+   "title": "San Diego Transit Electronic Technician Apprenticeship",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15727",
+   "heading": "Learning Outcome(s): Students who complete the San Diego Transit Electronic Technician Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the San Diego Transit Electronic Technician Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for San Diego Bus Electronic Technicians practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in San Diego Transit work as an apprentice bus electronic technician.",
+    "Identify and utilize equipment and related components of bus electronic technicians to meet standards for measurement, calibration and bus electronic technician practices at",
+    "Journeyman levels.",
+    "Read, comprehend and apply Electronic Technician instructions and design standards for construction or production outcomes as required by San Diego Transit practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for San Diego Bus Electronic Technicians practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in San Diego Transit work as an apprentice bus electronic technician.",
+    "Identify and utilize equipment and related components of bus electronic technicians to meet standards for measurement, calibration and bus electronic technician practices at Journeyman levels.",
+    "Read, comprehend and apply Electronic Technician instructions and design standards for construction or production outcomes as required by San Diego Transit practices and industry standards."
+   ],
+   "named": [
+    "San Diego Transit Electronic Technician Apprenticeship - Associate of Science Degree: City"
+   ],
+   "page_sha256": "c074dec887ca8b4e2af85e37db3008da310877c69e3b9b9275b8160a61759202"
+  },
+  {
+   "key": "San Diego Transit Electronic Technician Apprenticeship – Certificate of Achievement",
+   "title": "San Diego Transit Electronic Technician Apprenticeship",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15728",
+   "heading": "Learning Outcome(s): Students who complete the San Diego Transit Electronic Technician Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the San Diego Transit Electronic Technician Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for San Diego Bus Electronic Technicians practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in San Diego Transit work as an apprentice bus electronic technician.",
+    "Identify and utilize equipment and related components of bus electronic technicians to meet standards for measurement, calibration and bus electronic technician practices at Journeyman levels.",
+    "Read, comprehend and apply Electronic Technician instructions and design standards for construction or production outcomes as required by San Diego Transit practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for San Diego Bus Electronic Technicians practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in San Diego Transit work as an apprentice bus electronic technician.",
+    "Identify and utilize equipment and related components of bus electronic technicians to meet standards for measurement, calibration and bus electronic technician practices at Journeyman levels.",
+    "Read, comprehend and apply Electronic Technician instructions and design standards for construction or production outcomes as required by San Diego Transit practices and industry standards."
+   ],
+   "named": [
+    "San Diego Transit Electronic Technician Apprenticeship - Certificate of Achievement: City"
+   ],
+   "page_sha256": "410efffdb6cc9565839c9fd544fef22d79ecc2869d9908422a44103f08e95de4"
+  },
+  {
+   "key": "San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship – Associate of Science Degree",
+   "title": "San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15729",
+   "heading": "Learning Outcome(s): Students who complete the San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for the trolly practices in used of tools techniques and hands-on skills and competencies for the Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley strands for measurement, calibration and trolley practices at the Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for the trolly practices in used of tools techniques and hands-on skills and competencies for the Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley strands for measurement, calibration and trolley practices at the Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "named": [
+    "San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship - Associate of Science Degree: City"
+   ],
+   "page_sha256": "cd443952bf1ad981bf47666e3da438bb7cbe3b76269d10b1437a38a237deeffe"
+  },
+  {
+   "key": "San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship – Certificate of Achievement",
+   "title": "San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15730",
+   "heading": "Learning Outcome(s): Students who complete the San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for the trolly practices in used of tools techniques and hands-on skills and competencies for the Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley strands for measurement, calibration and trolley practices at the Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for the trolly practices in used of tools techniques and hands-on skills and competencies for the Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley strands for measurement, calibration and trolley practices at the Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "named": [
+    "San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship - Certificate of Achievement: City"
+   ],
+   "page_sha256": "a4387f3075c0a2799b187ce006c612c1f3ba81e9162d869db16e7ff819764bd0"
+  },
+  {
+   "key": "San Diego Trolley Inc Revenue Maintainer Apprenticeship – Associate of Science Degree",
+   "title": "San Diego Trolley Inc Revenue Maintainer Apprenticeship",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15731",
+   "heading": "Learning Outcome(s): Students who complete the San Diego Trolley Inc Revenue Maintainer Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the San Diego Trolley Inc Revenue Maintainer Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for trolley practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley standards for measurement, calibration and trolley practices at Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for trolley practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley standards for measurement, calibration and trolley practices at Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "named": [
+    "San Diego Trolley Inc Revenue Maintainer Apprenticeship - Associate of Science Degree: City"
+   ],
+   "page_sha256": "a319f3c83da64e0d6e4d6d22c7b2f46535e73613241ff27bd4def35387cbe73e"
+  },
+  {
+   "key": "San Diego Trolley Inc Revenue Maintainer Apprenticeship – Certificate of Achievement",
+   "title": "San Diego Trolley Inc Revenue Maintainer Apprenticeship",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15732",
+   "heading": "Learning Outcome(s): Students who complete the San Diego Trolley Inc Revenue Maintainer Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the San Diego Trolley Inc Revenue Maintainer Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for trolley practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley standards for measurement, calibration and trolley practices at Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for trolley practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley standards for measurement, calibration and trolley practices at Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "named": [
+    "San Diego Trolley Inc Revenue Maintainer Apprenticeship - Certificate of Achievement: City"
+   ],
+   "page_sha256": "2aa7f2654c799e4a21514d37cec78eb2a75a4a94bced2a02261ea5059f7422a0"
+  },
+  {
+   "key": "San Diego Trolley Inc Wayside Lineman Apprenticeship – Associate of Science Degree",
+   "title": "San Diego Trolley Inc Wayside Lineman Apprenticeship",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15733",
+   "heading": "Learning Outcome(s): Students who complete the San Diego Trolley Inc Wayside Lineman Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the San Diego Trolley Inc Wayside Lineman Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for trolley practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley standards for measurement, calibration and trolley practices at Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for trolley practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley standards for measurement, calibration and trolley practices at Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "named": [
+    "San Diego Trolley Inc Wayside Lineman Apprenticeship - Associate of Science Degree: City"
+   ],
+   "page_sha256": "3a19eb7084b9bd0ca61281b5a8ca4199dc1618eaa8b5de3a9530c967ace3d271"
+  },
+  {
+   "key": "San Diego Trolley Inc Wayside Lineman Apprenticeship – Certificate of Achievement",
+   "title": "San Diego Trolley Inc Wayside Lineman Apprenticeship",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15734",
+   "heading": "Learning Outcome(s): Students who complete the San Diego Trolley Inc Wayside Lineman Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the San Diego Trolley Inc Wayside Lineman Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for trolley practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley standards for measurement, calibration and trolley practices at Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for trolley practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley standards for measurement, calibration and trolley practices at Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
+   "named": [
+    "San Diego Trolley Inc Wayside Lineman Apprenticeship - Certificate of Achievement: City"
+   ],
+   "page_sha256": "6229e3f3ec92469621d7d876fd7e2d502f3fddd9b968ce02b2298755d58a8f15"
+  },
+  {
+   "key": "Solar Turbines, Incorporated Apprenticeship – Associate of Science Degree",
+   "title": "Solar Turbines, Incorporated Apprenticeship",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15740",
+   "heading": "Learning Outcome(s): Students who complete the Solar Turbines, Incorporated Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the Solar Turbines, Incorporated Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for Solar Turbine industry specific practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in Solar Turbine.",
+    "Identify and utilize equipment and related components of the Solar Turbine profession to meet standards for measurement, calibration and Solar Turbine practices at Journeyman levels.",
+    "Read, comprehend and apply Solar Turbine instructions and design standards for construction or production outcomes as required by Solar Turbine practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for Solar Turbine industry specific practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in Solar Turbine.",
+    "Identify and utilize equipment and related components of the Solar Turbine profession to meet standards for measurement, calibration and Solar Turbine practices at Journeyman levels.",
+    "Read, comprehend and apply Solar Turbine instructions and design standards for construction or production outcomes as required by Solar Turbine practices and industry standards."
+   ],
+   "named": [
+    "Solar Turbines, Incorporated Apprenticeship - Associate of Science Degree: City"
+   ],
+   "page_sha256": "c42ef0368c2e0fb98e68b39c8b4ab14302cd0747c2d024b43f1e615d8abf6382"
+  },
+  {
+   "key": "Solar Turbines, Incorporated Apprenticeship – Certificate of Achievement",
+   "title": "Solar Turbines, Incorporated Apprenticeship",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15741",
+   "heading": "Learning Outcome(s): Students who complete the Solar Turbines, Incorporated Apprenticeship Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the Solar Turbines, Incorporated Apprenticeship Program will be able to:",
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for Solar Turbine industry specific practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in Solar Turbine.",
+    "Identify and utilize equipment and related components of the Solar Turbine profession to meet standards for measurement, calibration and Solar Turbine practices at Journeyman levels.",
+    "Read, comprehend and apply Solar Turbine instructions and design standards for construction or production outcomes as required by Solar Turbine practices and industry standards."
+   ],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for Solar Turbine industry specific practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in Solar Turbine.",
+    "Identify and utilize equipment and related components of the Solar Turbine profession to meet standards for measurement, calibration and Solar Turbine practices at Journeyman levels.",
+    "Read, comprehend and apply Solar Turbine instructions and design standards for construction or production outcomes as required by Solar Turbine practices and industry standards."
+   ],
+   "named": [
+    "Solar Turbines, Incorporated Apprenticeship - Certificate of Achievement: City"
+   ],
+   "page_sha256": "2f531e51d776368b93f3adb7caec808b53909779d4e56ae7cef54e2a2ec10ad9"
+  }
+ ]
+}

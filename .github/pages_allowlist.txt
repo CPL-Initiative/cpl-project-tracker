@@ -68,12 +68,14 @@ withhold kb/reference/apprenticeship_sprint_goals.json
 withhold kb/reference/outline_partial.json
 withhold kb/reference/elumen_renamed_course_pages.json
 withhold kb/reference/outline_reads_on_branches.json
+withhold kb/reference/certification_course_words.json
 withhold kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv
 withhold kb/reference/courses_rulings_2026-12-26_folds.csv
 withhold kb/reference/courses_rulings_2026-12-26_subjects.csv
 withhold kb/reference/courses_rulings_2026-12-27_cross_listed.csv
 withhold kb/reference/courses_rulings_2026-12-27_subjects.csv
 withhold kb/reference/courses_rulings_saved_live_2026-12-27.csv
+withhold kb/reference/disciplines_to_confirm_rulings_2026-12-29.csv
 withhold kb/reference/top500_union_567_known_2026-12-10.json
 withhold kb/reference/top500_union_567_full_2026-12-11.json
 withhold kb/reference/college_collection_paths.json
@@ -86,6 +88,7 @@ withhold kb/reference/deck_pathway_example.json
 withhold kb/reference/deck_targets.json
 withhold kb/reference/college_collection_paths
 withhold kb/program_outcomes_leads.json
+withhold kb/program_outcomes_places
 withhold kb/program_outcomes_printed
 withhold kb/program_requirements_handover
 withhold kb/reference/cor_source_found.json
@@ -165,6 +168,7 @@ withhold kb/receipts
 withhold kb/reports
 # The CareerOneStop registry (tracker-internal under its terms), the MOC crosswalk registry, workbooks.
 withhold kb/reference/*.xlsx
+withhold kb/reference/course_list_additions.csv
 withhold kb/reference/area_hunt_seeds.json
 withhold kb/reference/programs
 withhold kb/reference/item1_hunt_rows_2026-12-02.json
@@ -431,6 +435,7 @@ publish cpl_pathways_ccr_data.js
 publish cpl_pathways_certs.js
 publish cpl_pathways_college.js
 publish cpl_pathways_course.js
+publish cpl_pathways_credential.js
 publish cpl_pathways_data.js
 publish cpl_pathways_frame.js
 publish cpl_pathways_front.js
@@ -439,9 +444,11 @@ publish cpl_pathways_list.js
 publish cpl_pathways_membership_data.js
 publish cpl_pathways_roep_data.js
 publish cpl_pathways_say.js
+publish cpl_pathways_school.js
 publish cpl_pathways_schools.js
 publish cpl_pathways_search.js
 publish cpl_pathways_sent.js
+publish cpl_pathways_taught.js
 publish cpl_pathways_way.js
 publish cpl_session.js
 publish cpl_stories.js

@@ -31,6 +31,11 @@ const CASES = [
   ["my mission is to become a teacher", "", "mission", "teacher"],
   ["I took automotive in high school and want to go to Fresno City College", "Fresno City College", "automotive", ""],
   ["I have ASE A1 and plan to study at West Los Angeles College", "West Los Angeles College", "ase a1", ""],
+  // A follow-up (Sam's own, 2026-12-30): "also" and "stay" say nothing of the certificate or the program.
+  ["I also have firefighter 1A and want to stay at moreno valley", "Moreno Valley College", "firefighter 1a", ""],
+  ["I also have firefighter 1A", "", "firefighter 1a", ""],
+  ["I already have my EMT", "", "emt", ""],
+  ["I'm also a dental assistant and want to stay in Fresno", "Fresno City College", "dental assistant", ""],
   // No word such as want or going: "for" or "toward" a program says where they are headed (Sam's own question, 2026-12-29).
   ["can i get credit for my emt for a paramedic program at moreno valley?", "Moreno Valley College", "emt", "paramedic"],
   ["does my POST certificate count toward a fire degree at Chaffey", "Chaffey College", "post", "fire"],

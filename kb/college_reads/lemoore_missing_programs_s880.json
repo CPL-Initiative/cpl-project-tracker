@@ -1,0 +1,180 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Lemoore College's 7 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is an eLumen site with one list of its programs. This read prints the catalog's menu, that list with every address, its pages on certificates and on transfer degrees, and the pages nearest to these programs, as the catalog's own content call gives them. Two programs whose records hold no outcomes answer whether the catalog prints any. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Lemoore College",
+ "outside_hosts": {
+  "elumenapp.com": "Lemoore College's own 2026-2027 catalog (westhillslemoore.elumenapp.com), served by its catalog vendor's API (api-prod.elumenapp.com)"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/Welcome",
+   "why": "the catalog's opening page: its year, its menu, and any addendum",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+   "why": "the list of programs, every link",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/certificate-programs",
+   "why": "the page on certificate programs, noncredit ones among them",
+   "capture_view": true,
+   "links": "/program/|certificat|noncredit",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/associate-degrees-for-transfer",
+   "why": "the page on transfer degrees",
+   "capture_view": true,
+   "links": "/program/|degree",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,studio-arts-aat-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "why": "Studio Arts A.A.-T (33017)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,psychology-aat-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "why": "Psychology A.A.-T, the one degree in psychology the list names (15291)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,business-management-as-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "why": "Business Management A.S., whether its page prints the certificate too (20342)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,retail-business-management-coa-fall-2021?tenant=westhillslemoore.elumenapp.com",
+   "why": "Retail Business Management certificate, nearest to 20342; its record (20343) holds no outcomes",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,full-stack-web-development-coa-spring-2022?tenant=westhillslemoore.elumenapp.com",
+   "why": "Full-Stack Web Development certificate, nearest to Introduction to Programming (35663)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,back-end-web-development-lc-fall-2021?tenant=westhillslemoore.elumenapp.com",
+   "why": "Back-End Web Development, nearest to Introduction to Programming (35663)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,front-end-web-development-lc-fall-2021?tenant=westhillslemoore.elumenapp.com",
+   "why": "Front-End Web Development, nearest to Introduction to Programming (35663)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,lvn-to-adn-as-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "why": "LVN to ADN A.S. (17832), the page that names the nine courses of LVN to Nursing Program (40164)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,nursing-as-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "why": "Nursing A.S., the other page that names them (40164)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,30-unit-lvn-to-rn-coa-summer-2021?tenant=westhillslemoore.elumenapp.com",
+   "why": "30-Unit LVN to RN, the third page that names them (40164)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,agriculture-systems-fundamentals-coa-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "why": "Agriculture Systems Fundamentals, the page nearest to Agriculture Systems Basics (45614)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,mechanical-systems-1-coc-spring-2026?tenant=westhillslemoore.elumenapp.com",
+   "why": "Mechanical Systems 1, a sibling of Hydraulic and Pneumatic Systems Technician 1 (46271)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,maintenance-electrical-systems-technician-1-coc-spring-2026?tenant=westhillslemoore.elumenapp.com",
+   "why": "Maintenance Electrical Systems Technician 1, a sibling of 46271",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,process-control-systems-technician-level-1-coc-fall-2026?tenant=westhillslemoore.elumenapp.com",
+   "why": "Process Control Systems Technician Level 1, a sibling of 46271",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,mathematics-ast-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "why": "Mathematics A.S.-T (30832), whose record holds no outcomes",
+   "capture_view": true
+  }
+ ]
+}

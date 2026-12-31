@@ -1,0 +1,251 @@
+{
+ "college": "Los Angeles Valley College",
+ "control_number": "40989",
+ "shape": "certificate",
+ "title": "ESL Milestone - Pathway to Environmental Science",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=146",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 7,
+   "listed": 7,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "COUNSEL20",
+    "ESL4A",
+    "ESL4B",
+    "ESL6A",
+    "ESL6B"
+   ],
+   "flagged": [
+    "COUNSEL20",
+    "ESL4A",
+    "ESL4B",
+    "ESL6A",
+    "ESL6B"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    48.0,
+    48.0
+   ],
+   "stated": [
+    48.0,
+    48.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "ESL MILESTONE - PATHWAY TO ENVIRONMENTAL SCIENCE",
+   "measure": "units",
+   "total_units": {
+    "min": 48,
+    "max": 48
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "To prepare English Language learners (ELLs) for the academic rigor of degree-applicable coursework in Environmental Science.",
+    "To enable students to document their achievement in academic English reading, writing, listening and speaking skills at an advanced, post-secondary level.",
+    "To enable students to document their achievement of college-preparedness skills.",
+    "To demonstrate that students have successfully completed a significant achievement of a milestone along their pathway to a degree, certificate, or transfer."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "YEAR 1: COMPLETE THE FOLLOWING 6 REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "E.S.L. 004A",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "E.S.L. 004B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "E.S.L. 004C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 005A",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 005B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 005C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "YEAR 2: COMPLETE THE FOLLOWING 6 REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "COUNSEL 020",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "E.S.L. 006A",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "E.S.L. 006B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "E.S.L. 006C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 008",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENV SCI 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_21",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=146",
+  "retrieved": "2026-12-30 00:53-01:04 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement), and the section prints the state's own number, 40989; all 11 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-21-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52711273803, 52715673163, 52718546560, 52724827362, 52725793926",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "032da844c71b724bb774a2d7fb551471f1c20ce718752cad6119b2c656f555bf",
+  "parser_notes": [
+   "2 lists, 12 course rows, 4 outcomes, catalog PDF page 146"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
+}

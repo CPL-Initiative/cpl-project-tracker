@@ -121,7 +121,19 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate and confirm knowledge of current information to work in the field of emergency medicine as an EMT.",
+    "The students will be able to analyze fluid complex medical problems with patients and then apply appropriate patient care based on a standardized decision making process.",
+    "Perform the skills and tasks of patient care and demonstrate proficiency on the basic equipment that EMTs use in the field.",
+    "Demonstrate critical thinking techniques and how to apply them to sick and injured patients in the pre-hospital arena.",
+    "Demonstrate and incorporate professional values and standards for medical personnel that the industry requires in pre-hospital emergency medicine.",
+    "Implement and maintain professional appearance and conduct in all aspects of program activities.",
+    "Perform patient assessment and care utilizing a team approach.",
+    "Achieve the basic educational requirements for most paramedic programs in the state. Most paramedic programs will require at least 1 year work experience as an EMT on an ambulance as an application requirement for Paramedic school.",
+    "Students will work in field clinical settings alongside experienced medical professionals and will apply skills and knowledge learned in the program.",
+    "Students will complete and pass the State’s EMT Certification Written Exam to achieve EMT certification.",
+    "Students will utilize recently learned skills and knowledge and comprehend the need for EMTs to stay current on the most up to date emergency medical information and training."
+   ],
    "careers": [
     "physicians",
     "registered nurses",
@@ -174,5 +186,122 @@
    "Careers are taken from the description sentence naming professions (physicians, registered nurses, physician assistants, other allied health professions). Ambulance work and paramedic are mentioned only as a career step or a license, so they are not recorded as careers."
   ]
  },
- "extracted_run": "39047009824"
+ "extracted_run": "39047009824",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cosumnes_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=324",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Emergency Medical Technician",
+   "printed_award": "Certificate",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cosumnes_river.json",
+   "key": "p.324 Emergency Medical Technician – Certificate"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate and confirm knowledge of current information to work in the field of emergency medicine as an EMT.",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "The students will be able to analyze fluid complex medical problems with patients and then apply appropriate patient care based on a standardized decision making process.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Perform the skills and tasks of patient care and demonstrate proficiency on the basic equipment that EMTs use in the field.",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate critical thinking techniques and how to apply them to sick and injured patients in the pre-hospital arena.",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate and incorporate professional values and standards for medical personnel that the industry requires in pre-hospital emergency medicine.",
+    "lines": [
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Implement and maintain professional appearance and conduct in all aspects of program activities.",
+    "lines": [
+     16,
+     17
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Perform patient assessment and care utilizing a team approach.",
+    "lines": [
+     18
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Achieve the basic educational requirements for most paramedic programs in the state. Most paramedic programs will require at least 1 year work experience as an EMT on an ambulance as an application requirement for Paramedic school.",
+    "lines": [
+     19,
+     20,
+     21,
+     22
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Students will work in field clinical settings alongside experienced medical professionals and will apply skills and knowledge learned in the program.",
+    "lines": [
+     23,
+     24,
+     25
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Students will complete and pass the State’s EMT Certification Written Exam to achieve EMT certification.",
+    "lines": [
+     26,
+     27
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Students will utilize recently learned skills and knowledge and comprehend the need for EMTs to stay current on the most up to date emergency medical information and training.",
+    "lines": [
+     28,
+     29,
+     30
+    ]
+   }
+  ]
+ }
 }

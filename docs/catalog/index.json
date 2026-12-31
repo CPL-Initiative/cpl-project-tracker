@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 639,
+   "count": 641,
    "docs": [
     {
      "created": "2026-08-14",
@@ -428,7 +428,7 @@
      ],
      "title": "The side menu as a curator overlay over code defaults",
      "type": "adr",
-     "updated": "2026-08-14"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-07-24",
@@ -6841,7 +6841,7 @@
      ],
      "title": "Check the saved reads before calling a source blocked",
      "type": "methodology",
-     "updated": "2026-11-20"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-06-09",
@@ -8041,6 +8041,24 @@
      "title": "Methodology \u2014 Cosmetic relabel via a display-label map, not a stored-value rename",
      "type": "methodology",
      "updated": "2026-05-31"
+    },
+    {
+     "created": "2026-12-30",
+     "governs": [
+      "kb/_build_roep_display.py",
+      "kb/_course_list_additions.py"
+     ],
+     "path": "docs/kb-notes/methodology-count-what-a-change-takes-as-well-as-what-it-gives.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "verification",
+      "data",
+      "adoption"
+     ],
+     "title": "Methodology \u2014 count what a change takes as well as what it gives",
+     "type": "methodology",
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-07-10",
@@ -11439,6 +11457,27 @@
      "updated": ""
     },
     {
+     "created": "2026-12-30",
+     "governs": [
+      "kb/_program_records_read_again.py",
+      ".github/workflows/college-page-read.yml",
+      ".github/workflows/program-requirements-college.yml",
+      "kb/_build_roep_display.py"
+     ],
+     "path": "docs/kb-notes/playbook-put-right-a-record-read-from-the-wrong-page.md",
+     "status": "published",
+     "tags": [
+      "playbook",
+      "program-requirements",
+      "catalogs",
+      "collection",
+      "college-reads"
+     ],
+     "title": "Put right a record read from the wrong page",
+     "type": "playbook",
+     "updated": "2026-12-30"
+    },
+    {
      "created": "2026-06-15",
      "governs": [
       "kb/_rekey_kb_curation_supabase.py",
@@ -12380,7 +12419,7 @@
      ],
      "title": "The Catalog Commons List norms, what every common reference's List shares and what stays different",
      "type": "reference",
-     "updated": "2026-12-27"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-09-01",
@@ -17436,7 +17475,7 @@
   },
   {
    "blurb": "Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per \u00a711 roadmap lane under `reference/lanes/`. PULL \u2014 read the one lane you are working.",
-   "count": 86,
+   "count": 87,
    "docs": [
     {
      "created": "2026-08-28",
@@ -17463,7 +17502,7 @@
      ],
      "title": "Admin tab / the side menu as data \u2014 lane state",
      "type": null,
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-10-12",
@@ -17578,6 +17617,19 @@
      "title": "CPL clean-up worklist \u2014 lane state",
      "type": null,
      "updated": "2026-12-24"
+    },
+    {
+     "created": "2026-12-30",
+     "governs": [],
+     "path": "docs/reference/lanes/cpl-pathways.md",
+     "status": "internal",
+     "tags": [
+      "reference",
+      "roadmap-lane"
+     ],
+     "title": "CPL Pathways \u2014 lane state",
+     "type": null,
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-11-02",
@@ -17745,7 +17797,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-27"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-08-28",
@@ -17824,7 +17876,7 @@
      ],
      "title": "My College (college action page) / MAP-team queue \u2014 lane state",
      "type": null,
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-12-12",
@@ -17852,7 +17904,7 @@
      ],
      "title": "NC / Learning Partners \u2014 lane state",
      "type": null,
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-08-28",
@@ -17905,7 +17957,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-08-28",
@@ -17988,7 +18040,7 @@
      ],
      "title": "Sierra retrieval + corpus \u2014 lane state",
      "type": null,
-     "updated": "2026-12-10"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-10-08",
@@ -18048,7 +18100,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-28"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-08-28",
@@ -18241,7 +18293,7 @@
      ],
      "title": "Data dictionary: every Commons data dashboard dataset, its owner, procedure and planned improvement",
      "type": null,
-     "updated": "2026-12-21"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-11-04",
@@ -18257,7 +18309,7 @@
      ],
      "title": "Data sources: the register of datasets that could fill a Commons gap",
      "type": null,
-     "updated": "2026-12-28"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-08-30",
@@ -18507,7 +18559,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-10-04",
@@ -18683,8 +18735,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 830,
+   "count": 831,
    "docs": [
+    {
+     "created": "2026-12-30",
+     "governs": [],
+     "n": 882,
+     "path": "docs/session_882_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 882 handoff (from Sky 881)",
+     "type": null,
+     "updated": "2026-12-30"
+    },
     {
      "created": "2026-12-27",
      "governs": [],
@@ -31987,5 +32053,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1786
+ "total": 1790
 }

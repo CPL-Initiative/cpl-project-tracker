@@ -97,7 +97,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and respond critically to literary and expository texts.",
+    "Demonstrate knowledge of a variety of authors, literary genres, and literary devices."
+   ],
    "careers": []
   },
   "blocks": [
@@ -363,5 +366,42 @@
   "staged_sha256": "605149db36d1c85ac10caee447417186bb615f0b31ef4efe56150ef53cd1b4da",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
   "why_below_80": "units check is unequal"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_san_mateo_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/english-aa-t.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "English",
+   "printed_award": "Associate in Arts Degree for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_san_mateo.json",
+   "key": "English – Associate in Arts Degree for Transfer"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and respond critically to literary and expository texts.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge of a variety of authors, literary genres, and literary devices.",
+    "lines": [
+     4
+    ]
+   }
+  ]
  }
 }

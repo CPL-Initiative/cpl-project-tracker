@@ -4,89 +4,72 @@
  "shape": "certificate",
  "title": "Computer Programming",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/",
+ "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/computer-programing-certificate/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 12388,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 12388,
-    "output_tokens": 841,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 841,
-  "output_tokens_details": {
-   "thinking_tokens": 234
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.06637,
- "ms": 8245,
- "seconds": 8.6,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 2,
    "listed": 6,
-   "share": 0.0,
+   "share": 0.333,
    "missing": [
     "CIS111C",
     "CIS211C",
     "CIS226C",
-    "CIS234C",
-    "CIS247C",
-    "CIS275C"
+    "CIS247C"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 8,
+   "codes": [
+    "CIS190C",
+    "CIS256C",
+    "CIS274C",
+    "COUN139C",
+    "CSCI123C",
+    "CSCI133C",
+    "CSCI242C",
+    "CSCI252C"
+   ],
+   "flagged": [
+    "CIS190C",
+    "CIS256C",
+    "CIS274C",
+    "COUN139C",
+    "CSCI123C",
+    "CSCI133C",
+    "CSCI242C",
+    "CSCI252C"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    16.0,
+    16.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    16.0,
+    16.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 3,
+   "program": 4,
    "courses": 0,
-   "count": 3,
+   "count": 4,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
@@ -101,15 +84,15 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Computer Programming",
+   "section_heading": "Computer Programming Certificate",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 16,
+    "max": 16
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -127,45 +110,198 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
+    "Acquire the skills necessary for workforce preparation in the field of computer programming, including object-oriented programming principles, secure coding, and the software development life cycle (SDLC).",
     "Acquire problem analysis skills to design suitable solutions",
     "Code, debug, implement and maintain the computer programs",
     "Enhance his/her employment opportunity in the specific area of computer programming"
    ],
    "careers": []
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "Required core course",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "CSCI 242 C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select any two beginning programming courses",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "CSCI 123 C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 234 C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 275 C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select one advanced course",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "CSCI 133 C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 234 C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 275 C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select one or two electives for a total of (4 units)",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "CIS 190 C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 256 C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CSCI 252 C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 274 C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COUN 139 C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
     "code": "CIS 111 C",
-    "why": "certificate requirements not in the text; appears only in the course descriptions tab"
+    "why": "not printed on the certificate's page of 2026-27"
    },
    {
     "code": "CIS 211 C",
-    "why": "certificate requirements not in the text; appears only in the course descriptions tab"
+    "why": "not printed on the certificate's page of 2026-27"
    },
    {
     "code": "CIS 226 C",
-    "why": "certificate requirements not in the text; appears only in the course descriptions tab"
-   },
-   {
-    "code": "CIS 234 C",
-    "why": "certificate requirements not in the text; course description cut off"
+    "why": "not printed on the certificate's page of 2026-27"
    },
    {
     "code": "CIS 247 C",
-    "why": "not in the text"
-   },
-   {
-    "code": "CIS 275 C",
-    "why": "not in the text"
+    "why": "not printed on the certificate's page of 2026-27"
    }
   ],
   "notes": [
-   "The supplied text contains only the department's Courses tab (cut off mid-entry at CIS 234 C) and the Program Learning Outcomes tab; the Computer Programming Certificate of Achievement requirements section is absent, so no blocks or totals could be recorded. A reviewer should check the program's own page.",
-   "The outcomes recorded are the department-level 'Computer Programming' field-of-study outcomes, not award-specific outcomes; the page says award-specific PSLOs are on the specific degree or certificate page. Recorded on the assumption the certificate shares this field-of-study list.",
-   "No careers are named in the supplied text."
+   "The page's program code, 1C21106, ends in the state's control number.",
+   "CIS 234 C and CIS 275 C stand in both the beginning and the advanced list, as the page prints them.",
+   "The first outcome is the certificate's own page's. The other three are those the Computer Information Systems department's page prints for the 'Computer Programming field of study'.",
+   "The page names no career."
   ]
  },
- "extracted_run": "38748866826"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52844530196",
+ "hand_filed": {
+  "batch": "reread_20261230_no_course",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/computer-programing-certificate/",
+  "retrieved": "2026-12-30 13:28-13:31 PT",
+  "match_confidence": 98,
+  "match_why": "the page is headed with the state's title and award and carries its control number; it prints 2 of the 6 courses the state lists, and 8 others",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/no-course-records-s881",
+   "by": "S881, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S881, 2026-12-30"
+  },
+  "staged_sha256": "3f5bd40baa1f0f560340b21af8bfe287aab1998f07ee744d88bef4ee1f99053e",
+  "parser_notes": [
+   "the program's own page for the lists and one outcome, the department's page for three outcomes"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
+ }
 }

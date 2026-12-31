@@ -1,7 +1,7 @@
 ---
 title: "NC / Learning Partners — lane state"
 created: 2026-08-28
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -23,16 +23,29 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 
 ## Status
 
+- **The Adult Ed page follows MAP each night (S881, Dec 30, [#5888](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5888), [#5891](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5891)).** *Get credit at* and the exhibits to adopt had
+  been written once, in October. `kb/_build_adult_ed_could_adopt.py` now builds both beside *Could adopt*, from the same file as the
+  Exhibits tab and the Credential Catalog, with each credential's status and the noncredit totals. The first run is tonight's
+  (`cer-procedures.yml`, 07:47 UTC, Dec 31): 255 pairings of a credential with a college become 349, 162 exhibits to adopt become
+  189, and the credentials with no college go from 29 to 27, since OSHA 10 (City College of San Francisco, Copper Mountain,
+  Fullerton, Las Positas) and Community health worker (City College of San Francisco) are joined to MAP by name. A college MAP no
+  longer lists leaves, and the run prints it; a run that would take away more than one in ten writes nothing.
+- **Their credentials and classes are on CPL Pathways (S881, Dec 30).** *"both live"* (Sam, about 1:14 PM PT,
+  `r-adult-ed-credentials-and-request-evidence-live-sam-2026-12-30`). The Credentials list says *Also taught in* and filters by *Adult
+  ed*, *Noncredit* and *No credit yet* ([#5892](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5892), [#5898](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5898)); a credential's page lists its classes, the region's adult schools first
+  ([#5895](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5895)); and a school's name leads a route of its own, to print or send ([#5898](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5898)), which *Degree route* on this page's school and
+  program panels opens ([#5900](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5900)). The state of those pages: [`cpl-pathways`](cpl-pathways.md).
+- **The plan for this audience (Sam's question of Dec 30, `q-cpl-pathways-first-then-views-for-each-audience-sam-2026-12-30`; answered by
+  `r-one-pathway-five-views-sam-2026-12-30`):** one pathway holds everything, and the Adult Ed page becomes the adult ed view of it.
+  Students come to these programs from the pathway, and adult schools and noncredit programs each find their place on the route.
+- **What the list shows first:** medical assistant (CCMA) is taught toward in 121 adult ed and noncredit programs and home health and
+  home care aide in 72, and no college credits either certification.
 - ✅ **The register tab** (`kb/nc_learning_partners.json`, `nc_learning_partners.js`): six modes, twelve use cases, nine
   opportunities; the team adds insights in place (`nc_partner_notes`). Ten questions: six wait on input, four to verify.
 - ✅ **What learning partners teach is in the Commons:** all 5,332 CAEP records at `#commons/lists/offerings`
   (`kb/caep_offerings.json`), and since #5392 each of the 68 credentials they lead to lists its programs inside Credentials.
   1,746 programs match no credential yet. A new export: the vault's `build_offerings.py` and `build_descriptions.py`, then
   `kb/_build_caep_offerings.py`.
-- **Asked by Sam, 2026-12-28, about 12:36 PM PT** (`q-adult-ed-and-noncredit-on-the-pathways-credentials-table-sam-2026-12-28`):
-  *"are the adult ed and noncredit credentials also on the credentials table of the pathways?"* Only in part. CPL Pathways'
-  Credentials table holds 2,577 credentials (`library/adopt/adopt_data.json`, December 28). An ROP is the issuer of 17, an
-  adult school of none, and none is marked noncredit. They come in labeled: a session builds it now (*Next*).
 - ✅ **The Adult Ed page is built** (`library/adult-ed-cpl-starting-points/`): where an adult school or noncredit student can
   get credit now, and which college could adopt an exhibit. 1,733 adult school programs, 1,550 noncredit programs, 68
   credentials; its College noncredit block covers 2,807 programs at 106 colleges, rebuilt nightly in `cer-procedures.yml`.
@@ -61,7 +74,11 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 ## How it works
 
 - **A page edit goes into the vault first:** `CPLBrain/04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/page.html`,
-  then `scripts/library_page.py`; the noncredit block is `kb/_build_adult_ed_noncredit_exam.py`.
+  then `scripts/library_page.py`; the noncredit block is `kb/_build_adult_ed_noncredit_exam.py`. **The vault's copy is behind:** the
+  sentence in *Read the method* on nightly reads ([#5888](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5888)) and *Degree route* ([#5900](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5900)) are in the tracker's page
+  alone. Copy both into `page.html` before the next `library_page.py` run, or that run takes them away.
+- **The page's 68 credentials have names of their own.** CPL Pathways ties them to the Catalog's: 56 open one credential, 9 a list, and
+  3 name no certification (IT support, Welding, Food safety).
 - **The convention that lets a noncredit exhibit be counted:** its training agency names the noncredit program. When last
   measured (October), 67 of 2,446 titles named a high school, ROP or adult school, and none named a college noncredit program.
 
@@ -81,14 +98,12 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 
 ## Next
 
-- **Being built** (`claude/pathways-adult-ed-noncredit-s880`, not pushed; the certification chips it waited on are on
-  `main`, #5706, [`my-college-action-page`](my-college-action-page.md)): the pathways' Credentials table says what adult ed
-  and noncredit programs lead to, each labeled *Adult ed* or *Noncredit*
-  (`r-learning-partners-integrated-in-credentials-sam-2026-12-24`). The data is here: the 68 credentials of
-  `library/adult-ed-cpl-starting-points/caep_core.json`, 27 with CPL at a college. A label opens its programs on the same
-  page, and a credential no college credits yet reads *Request*, the chips' own word. Names join by the rule #5392 uses in
-  the Commons, since 6 of the 68 match word for word; the join prints its right and wrong counts. Sam sees pictures before
-  any pull request.
+- **A session, first:** the Adult Ed page after tonight's run (349 pairings, 189 exhibits, 27 with no college).
+- **A session:** *Closest credit* where no college credits a certification, then a page for each school on CPL Pathways, both designed in
+  [`cpl-pathways`](cpl-pathways.md), *Next*, 3 and 4. The Adult Ed page's school panel links there first; retiring the page is Sam's to
+  say.
+- **For the team to ask Modesto Junior College:** which certification do its exhibits for MDAST 322, 323, 325 and 326 accept? Their
+  titles say *Industry Certification* and name only the course.
 - **A session:** read the Adult Ed page back on the Public Library after #5395 merges.
 - **Sam:** the page's title, if *Adult Education and Noncredit CPL Starting Points* is still wanted; who enters exhibits in MAP for the three institutions (hunt row
   `hunt-nc-standalone-institutions-map-zero`, whose recheck date of 2026-12-19 has passed); the six questions in the tab.

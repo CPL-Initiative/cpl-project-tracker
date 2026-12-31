@@ -106,7 +106,12 @@
    },
    "open_elective_units": null,
    "ge_pattern": null,
-   "outcomes": []
+   "outcomes": [
+    "Utilize the scientific method to formulate hypotheses and analyze ecological data.",
+    "Examine the effects of human activities on ecological systems.",
+    "Discuss the interconnectedness of abiotic, biotic, and cultural factors and their impact on California's natural history.",
+    "Recognize and differentiate plant phyla, classes, orders, families, genera, and species using correct taxonomic terminology."
+   ]
   },
   "blocks": [
    {
@@ -187,5 +192,56 @@
   ]
  },
  "extracted_run": 44046021561,
- "read_run": 43609971090
+ "read_run": 43609971090,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_norco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/6346",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Biology Field Technician",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/norco.json",
+   "key": "Biology Field Technician – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Utilize the scientific method to formulate hypotheses and analyze ecological data.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Examine the effects of human activities on ecological systems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Discuss the interconnectedness of abiotic, biotic, and cultural factors and their impact on California's natural history.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Recognize and differentiate plant phyla, classes, orders, families, genera, and species using correct taxonomic terminology.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

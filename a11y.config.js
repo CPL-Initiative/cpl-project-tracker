@@ -294,8 +294,9 @@ async function closeGreeting(page) {
   });
 }
 /* COBI on its front (cobi_front.js): the theme, then the panel named, by the word that opens it (the words across the
-   header, or the bar at the foot of a phone). A page that opens on any other front stops the run. */
-async function seedFront(page, theme, panel) {
+   header, or the bar at the foot of a phone), or the controls by the range that are named. A page that opens on any other
+   front stops the run. */
+async function seedFront(page, theme, panel, look) {
   await closeGreeting(page);
   await page.waitForSelector("html.cfr-ready .cfr-range svg path", { state: "attached", timeout: 15000 }).catch(() => {});
   await page.evaluate(([th, k]) => {
@@ -305,9 +306,15 @@ async function seedFront(page, theme, panel) {
     if (k && !word) { const views = seen("all"); if (views) { views.click(); word = seen(k); } }   /* on a phone the site stands first under Views */
     if (word) word.click();
   }, [theme || "", panel || ""]);
+  for (const k of look || []) await frontLook(page, k);
   await page.waitForTimeout(400);
   const stands = await page.evaluate(() => ({ front: document.documentElement.classList.contains("cfr-ready"), open: Array.from(document.querySelectorAll(".cfr-panel:not([hidden])")).map((n) => n.id).join() }));
   if (!stands.front || (panel && stands.open !== "cfr-panel-" + (panel === "all" ? "views" : panel))) throw new Error("the front is not standing as this target means it to: " + JSON.stringify(stands));
+}
+/* One of the controls by the range, pressed unless it is already on, and the seven tenths of a second the range takes to turn. */
+async function frontLook(page, k) {
+  const turned = await page.evaluate((q) => { const b = document.querySelector(`[data-cfr-how="${q}"]`), on = b.getAttribute("aria-pressed") === "true"; if (!on) b.click(); return !on; }, k);
+  if (turned) await page.waitForTimeout(1000);
 }
 /* COBI on the front before it, at ?front=old. It goes when that front does. */
 async function seedOldFront(page) {
@@ -321,7 +328,7 @@ async function seedOldFront(page) {
    the foot of this file; the cobi-front targets measure what stands in their place. */
 const FRONT_HIDES = ["script", "style", ".cobi-orgswitch", ".cfr-panel .cfr-site", ".cfr-dock", ".cfr-menu", ".cfr-menu *", ".cfr-bar > .cfr-w", ".cfr-shelf", ".cfr-shelf *", ".cfr-lg", ".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"];
 /* What the front must do for a keyboard, then the first moments of a visit (tests/cobi_front_still.js), then the words over
-   its sky (tests/cobi_front_contrast.js), which is why this target takes longer than most: thirteen states, each opened and
+   its sky (tests/cobi_front_contrast.js), which is why this target takes longer than most: twenty-four states, each opened and
    measured from its own pixels. */
 async function cobiFrontChecks(page) {
   const out = [], say = (name, ok, detail) => out.push({ name, ok, detail: JSON.stringify(detail) });
@@ -353,6 +360,17 @@ async function cobiFrontChecks(page) {
   s = await page.evaluate(() => { const r = document.querySelector(".cfr-range"), t = document.querySelector(".cfr-tip"), b = t.getBoundingClientRect(); return { now: r.getAttribute("aria-valuenow"), says: r.getAttribute("aria-valuetext"), up: !t.hidden, fits: b.left >= 0 && b.right <= innerWidth && b.top >= 0 }; });
   say("the arrow keys walk the ridges, and the college's figures stand inside the window", s.now === "3" && s.up && s.fits && /Skyline of /.test(s.says), s);
 
+  await page.focus(".cfr-yr .cfr-w");
+  const walked = [];
+  for (const k of ["names", "mountains", "bars"]) { await page.keyboard.press("Tab"); s = await at(`[data-cfr-how="${k}"]`); walked.push(s.on && s.seen); }
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(1000);
+  await page.keyboard.press("Tab");
+  s = await at(".cfr-range");
+  await page.keyboard.press("Home");
+  s = Object.assign(s, { walked }, await page.evaluate(() => { const r = document.querySelector(".cfr-range"), b = document.querySelector(".cfr-tip").getBoundingClientRect(); return { is: r.getAttribute("aria-label"), says: r.getAttribute("aria-valuetext"), pressed: document.querySelector('[data-cfr-how="bars"]').getAttribute("aria-pressed"), fits: b.width > 0 && b.left >= 0 && b.right <= innerWidth && b.top >= 0 }; }));
+  say("Tab reaches College names, Mountains and Bars; Enter lays out the bars, and the arrow keys walk them by district", walked.every(Boolean) && s.on && s.pressed === "true" && s.is === "Colleges, by district" && s.fits && / District$/.test(s.says), s);
+
   await page.focus('.cfr-bar [data-cfr-open="me"]');
   await page.keyboard.press("Enter");
   await page.waitForTimeout(150);
@@ -368,7 +386,44 @@ async function cobiFrontChecks(page) {
   await page.keyboard.press("Escape");
   s = Object.assign(await at('.cfr-dock [data-cfr-open="all"]'), { fits: s.fits, sideways: s.sideways });
   say("on a phone the bar at the foot opens every view, and Escape comes back to it", s.on && s.fits && s.sideways <= 0, s);
-  return out.concat(await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
+  return out.concat(await cobiFrontNames(page), await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
+}
+/* Every college's name where it stands, on the mountains and under the bars: all of them there, ten pixels or a phone's
+   eleven, none on the rock, on its neighbor, on the words above or out of the band, and the page itself never wider than the
+   window. The bars stand on one line, inside the band and under those words. Then the plain mountains: no peak and no larger
+   name on the words above it. */
+async function cobiFrontNames(page) {
+  const out = [];
+  for (const [width, height] of [[1920, 1080], [1440, 900], [1280, 600], [1024, 800], [390, 844], [320, 700]]) for (const k of ["mountains", "bars"]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(200);
+    await frontLook(page, "names");
+    await frontLook(page, k);
+    const s = await page.evaluate(() => {
+      const range = document.querySelector(".cfr-range"), svg = range.querySelector("svg"), into = svg.getScreenCTM().inverse(), rock = [...range.querySelectorAll('.cfr-ridge>path[fill*="cfr-m"],.cfr-ridge>rect')], box = range.getBoundingClientRect();
+      const names = [...range.querySelectorAll(".cfr-name")].map((n) => ({ says: n.textContent, r: n.getBoundingClientRect() })).sort((a, b) => a.r.left - b.r.left), words = [...document.querySelectorAll(".cfr-fig,.cfr-per,.cfr-yr .cfr-w,.cfr-how .cfr-w")].map((n) => n.getBoundingClientRect());
+      const bars = document.documentElement.dataset.cfrLook.includes("bars") ? rock.map((n) => n.getBoundingClientRect()).filter((r) => r.height > 0) : [], whole = svg.getBoundingClientRect(), lowest = Math.max(...words.map((w) => w.bottom));
+      const meet = (a, b) => a.left < b.right - 0.1 && b.left < a.right - 0.1 && a.top < b.bottom && b.top < a.bottom, says = (f) => names.filter(f).map((n) => n.says).slice(0, 5);
+      const onRock = (r) => [r.top + 1, (r.top + r.bottom) / 2, r.bottom - 1].some((y) => [r.left + 1, (r.left + r.right) / 2, r.right - 1].some((x) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; const q = p.matrixTransform(into); return rock.some((f) => f.isPointInFill(q)); }));
+      return { names: new Set(names.map((n) => n.says)).size, letters: [...new Set([...range.querySelectorAll(".cfr-name")].map((n) => getComputedStyle(n).fontSize))].join(), bars: bars.length, feet: new Set(bars.map((r) => r.bottom.toFixed(1))).size, strays: bars.filter((r) => r.left < whole.left || r.right > whole.right || r.top < lowest || r.bottom > box.bottom).length, rock: says((n) => onRock(n.r)), neighbor: says((n, i) => i && meet(n.r, names[i - 1].r)), words: says((n) => words.some((w) => meet(n.r, w))), out: says((n) => n.r.top < box.top || n.r.bottom > box.bottom), sideways: document.documentElement.scrollWidth - innerWidth };
+    });
+    out.push({ name: `every college's name stands clear, on the ${k} at ${width} by ${height}`, ok: s.names === 115 && s.letters === (width > 900 ? "10px" : "11px") && (k === "bars" ? s.bars > 200 && s.feet === 1 : !s.bars) && !s.strays && !s.rock.length && !s.neighbor.length && !s.words.length && !s.out.length && s.sideways <= 0, detail: JSON.stringify(s) });
+  }
+  await frontLook(page, "mountains");
+  await page.evaluate(() => { const b = document.querySelector('[data-cfr-how="names"]'); if (b.getAttribute("aria-pressed") === "true") b.click(); });
+  await page.waitForTimeout(1000);
+  for (const [width, height] of [[1440, 900], [1280, 600], [390, 844], [320, 700]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(400);
+    const s = await page.evaluate(() => {
+      const g = document.createRange(), words = [...document.querySelectorAll(".cfr-to,.cfr-per,.cfr-yr .cfr-w,.cfr-how .cfr-w")].map((n) => { g.selectNodeContents(n); return { says: n.textContent.trim(), r: g.getBoundingClientRect() }; }), hit = [];
+      const things = [...document.querySelectorAll(".cfr-tag")].map((n) => [n.textContent, n.getBoundingClientRect()]).concat([...document.querySelectorAll('.cfr-ridge>path[fill*="cfr-m"]')].map((n) => { const b = n.getBoundingClientRect(), x = (b.left + b.right) / 2; return ["a peak", { left: x - 4, right: x + 4, top: b.top }]; }));
+      things.forEach(([says, b]) => words.forEach((w) => { if (b.left < w.r.right && b.right > w.r.left && b.top < w.r.bottom) hit.push(says + " on " + w.says); }));
+      return { names: document.querySelectorAll(".cfr-tag").length, averages: words.filter((w) => /per student$/.test(w.says) && w.r.width > 40).length, hit: hit.slice(0, 5) };
+    });
+    out.push({ name: `no mountain or its name stands on the words above it, at ${width} by ${height}, and both averages show`, ok: s.names > 0 && s.averages === 2 && !s.hit.length, detail: JSON.stringify(s) });
+  }
+  return out;
 }
 /* Opens a view of CPL Pathways by its address. The bare address is its front page (Sam, 2026-12-27); the whole state's List,
    where the College select stands, is cpl-pathways/programs. */
@@ -428,6 +483,27 @@ async function seedWay(page, theme, what) {
   await page.waitForTimeout(400);
 }
 
+/* The classes near a college that lead to a certification its pathway gives credit for (cpl_pathways_school.js), on the
+   pathway's Before college stop, from the site's own files. */
+const CPLPW_CLASSES = cplpwCollege("San Diego Miramar College", "record/05100/before/public");
+async function seedClasses(page, theme) {
+  await cplpwAt(page, CPLPW_CLASSES);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, "ul.cplpy-near li");
+  await closeGreeting(page);
+  await page.waitForTimeout(400);
+}
+
+/* The adult schools and noncredit programs, and one school's own page (cpl_pathways_school.js), from the site's own files. */
+const CPLPW_SCHOOLS = "cpl-pathways/schools", CPLPW_SCHOOL = CPLPW_SCHOOLS + "/Grossmont%20Adult%20School";
+async function seedSchool(page, theme, hash) {
+  await cplpwAt(page, hash);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, hash === CPLPW_SCHOOLS ? ".cplpsc-list li" : ".cplpsc .cplpcr-t");
+  await closeGreeting(page);
+  await page.waitForTimeout(400);
+}
+
 /* A course beside its program's page, Get credit below it, and the list to take along (cpl_pathways_course.js,
    cpl_pathways_list.js), each at its own address on the Cerritos record. The sweep reads no table, so the course's outcomes
    and the colleges on its shared ID are answered here, in the live reads' shape. ticked: the word that opens the part from
@@ -482,6 +558,53 @@ async function seedChips(page, theme, what) {
     await page.evaluate(() => document.querySelector("#cpl-pathways-root .cplpy-main > .cplpyq .cplpyq-chip.request").click());
     await cplpwDrawn(page, ".cplpyq-rows > li.at");
   }
+  await page.waitForTimeout(400);
+}
+
+/* What adult schools and noncredit programs teach toward, on a college's credentials (cpl_pathways_taught.js): the Adult
+   ed filter, and the programs of a certification no college gives credit for, beside the list. Both files are the site's. */
+const CPLPW_TAUGHT = cplpwCollege("Cerritos College", "credentials/adult-ed");
+async function seedTaught(page, theme) {
+  await cplpwAt(page, CPLPW_TAUGHT);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, "#cplpwc-host .cplpt-label:visible");
+  await closeGreeting(page);
+  // The label under the credential's name on a phone, the one in its column otherwise.
+  await page.evaluate(() => Array.from(document.querySelectorAll("#cplpwc-host .cplpt-label")).find((b) => /^Medical assistant/.test(b.dataset.of) && b.offsetParent).click());
+  await cplpwDrawn(page, "#cplpwc-panel table tbody tr");
+  await page.waitForTimeout(400);
+}
+
+/* One credential's page (cpl_pathways_credential.js), on the site's own files. The college's programs that list the
+   credit's courses stand in for the database: Moreno Valley's own 13 for the EMT certification, read 2026-12-30. */
+const CPLPW_CRED = "cpl-pathways/credential/Emergency%20Medical%20Technician", CPLPW_CRED_AT = cplpwCollege("Moreno Valley College", "credential/Emergency%20Medical%20Technician");
+const EMT_PROGRAMS = [["30144", "Early Childhood Education", "A.S. Degree", "KIN-30"], ["30145", "Early Childhood Education", "Certificate of Achievement", "KIN-30"], ["30158", "Fire Technology", "A.S. Degree", "EMS-50 EMS-51"],
+  ["30159", "Fire Technology", "Certificate of Achievement", "EMS-50 EMS-51"], ["30160", "Firefighter Academy", "A.S. Degree", "EMS-50 EMS-51"], ["30161", "Firefighter Academy", "Certificate of Achievement", "EMS-50 EMS-51"],
+  ["30164", "Kinesiology, Health and Wellness", "A.A. Degree", "KIN-30"], ["37440", "Kinesiology", "A.A- T Degree", "KIN-30"], ["40586", "Fitness Professionals", "Certificate of Achievement", "KIN-30"],
+  ["41544", "Emergency Management and Homeland Security - Emergency Medical Services", "A.S. Degree", "EMS-50 EMS-51"], ["41738", "Emergency Management and Homeland Security", "Certificate of Achievement", "EMS-50 EMS-51"],
+  ["41743", "Emergency Management and Homeland Security", "A.S. Degree", "EMS-50 EMS-51"], ["41752", "Emergency Management and Homeland Security - Emergency Medical Services", "Certificate of Achievement", "EMS-50 EMS-51"]];
+/* A certification no college gives credit for yet: the colleges that teach it, and credit in the same work. The class list
+   says which certifications those are (it is built again every night), so this opens one of them, phlebotomy while it is one. */
+const CPLPW_TEACH = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "library/adult-ed-cpl-starting-points/classes_by_credential.json"), "utf8")).teach || {};
+const CPLPW_NONE = CPLPW_TEACH["Phlebotomy technician (CPT1)"] ? "Phlebotomy technician (CPT1)" : Object.keys(CPLPW_TEACH)[0];
+const CPLPW_NONE_AT = "cpl-pathways/credential/" + encodeURIComponent(CPLPW_NONE);
+async function seedNoCredit(page, theme) {
+  await cplpwAt(page, CPLPW_NONE_AT);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, ".cplpcr-teach tbody tr");
+  await closeGreeting(page);
+  await page.waitForTimeout(400);
+}
+async function seedCredential(page, theme, at) {
+  await page.route(/program_requirement_records\?select=control_number,program_title,award,courses/, (r) => r.fulfill({ json: EMT_PROGRAMS.map((x) => ({ control_number: x[0], program_title: x[1], award: x[2],
+    courses: Object.fromEntries(x[3].split(" ").map((c) => [c, { here: { exhibits: [{ credential: "Emergency Medical Technician" }] } }])) })) }));
+  await cplpwAt(page, "cpl-pathways");   // the page may have asked before the stand-in stood: it asks again when opened again
+  await page.waitForTimeout(600);
+  await cplpwAt(page, at);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, ".cplpcr-skills li");
+  await cplpwDrawn(page, at === CPLPW_CRED ? ".cplpcr-t tbody tr" : ".cplpcr-route li:nth-child(5)");
+  await closeGreeting(page);
   await page.waitForTimeout(400);
 }
 
@@ -545,9 +668,10 @@ async function seedRoepCerts(page, theme) {
 
 // CPL Pathways' catalog records as the table serves them (Sheet 65 card 2, S367). The
 // sweep aborts the table reads, so the seed hands the tab the list it would have read
-// (the pilot's programs, an unchecked record with a long title, and one record no read
-// has fetched) through the tab's own landing path, then opens one of the two:
-//   "unchecked"  the record read from the table, marked Not yet confirmed;
+// (the pilot's programs, a record with a long title and a low confidence, and one record no
+// read has fetched) through the tab's own landing path, then opens one of the two:
+//   "low"        the record as a college sees it, with its catalog check: the measures, a
+//                difference of 60 courses in a fold, one of each other kind, and the notes;
 //   "failed"     a record whose read fails (the sweep aborts it), which says so.
 async function seedRoepTable(page, theme, which) {
   await cplpwAt(page, "cpl-pathways/programs");
@@ -562,16 +686,22 @@ async function seedRoepTable(page, theme, which) {
     const file = (window.CPL_PATHWAYS_ROEP || {}).programs || [];
     const base = file.find((p) => /Field Ironworkers/.test(p.title)) || file[0];
     const lbcc = { college: "Long Beach City College", control_number: "37305",
-      program_title: "Ironworking Technology: Reinforcing and Structural Field Practice", award: "Certificate of Achievement", checked: false };
-    const unread = { college: "Norco College", control_number: "90001", program_title: "A Record No Read Has Fetched", award: "A.S. Degree", checked: false };
+      program_title: "Ironworking Technology: Reinforcing and Structural Field Practice", award: "Certificate of Achievement", bar: 9, low: { bar: 9, says: ["The page prints none of the courses the state lists."] } };
+    const unread = { college: "Norco College", control_number: "90001", program_title: "A Record No Read Has Fetched", award: "A.S. Degree" };
     R.index = [lbcc, unread].concat(file.map((p) => ({ college: p.college, control_number: p.control_number,
-      program_title: p.title, award: p.award, checked: !!(p.display && p.display.checks && p.display.checks.checked) })));
+      program_title: p.title, award: p.award, bar: 88 })));
     const disp = JSON.parse(JSON.stringify(base.display));
-    disp.checks = Object.assign({}, disp.checks, { checked: false });
+    const said = (text, coci) => ({ kind: "Catalog and state file differ", text, coci });
+    disp.checks = Object.assign({}, disp.checks, { coverage: { placed: 0, listed: 60 }, arithmetic: "incomplete", flags: [{ code: "text_truncated", words: "The page's text ran past the reader's limit, so the end of the program's section may be missing from the record." }],
+      confidence_bar: { value: 9, factors: { source: 100, catalog_year: 100, heading_match: 20, unit_arithmetic: 20, course_list_match: 10 } } });
+    disp.gaps = Array.from({ length: 60 }, (_, i) => said("The state's Program Course File lists IRON " + (100 + i) + "; the reader found it not in the text."))
+      .concat(said("The catalog prints WELD 41 for this program, and the state's Program Course File carries it there: the program points at WELD 41 CCC000123456, Inactive in COCI.", [{ code: "WELD 41", status: "Inactive", program_ccn: "CCC000123456", current_ccn: "CCC000654321" }]),
+        said("The catalog prints WELD 51, WELD 52 for this program; the state's Program Course File does not list them."),
+        { kind: "Reader's note", text: "The supplied text is cut off partway through the second list." });
     R.records[lbcc.college + "|" + lbcc.control_number] = { key: lbcc.college + "|" + lbcc.control_number, table: true,
       college: lbcc.college, control_number: lbcc.control_number, title: lbcc.program_title, award: lbcc.award,
       catalog_year: base.catalog_year, source_url: base.source_url, platform: "custom_html", measure: base.measure,
-      record: base.record, display: disp, checked: false };
+      record: base.record, display: disp };
     R.error = null;
     T._roepIndexLanded();
   }, which);
@@ -648,7 +778,7 @@ async function seedPathways(page, theme, what, view) {
   await closeGreeting(page);
   await page.evaluate((rows) => {
     const T = window.CPL_PATHWAYS_TAB, R = T._roepTable;
-    R.index = rows.map((r) => ({ college: r[0], control_number: r[1], program_title: r[2], award: r[3], checked: false, counts: { here: r[4], adopt: r[5], consider: r[6], courses: r[7] } }));
+    R.index = rows.map((r) => ({ college: r[0], control_number: r[1], program_title: r[2], award: r[3], counts: { here: r[4], adopt: r[5], consider: r[6], courses: r[7] } }));
     R.error = null; R.reading = false; R.counted = true;
     T._roepIndexLanded();
   }, PATHWAYS_SEED);
@@ -876,7 +1006,7 @@ async function seedProgress(page, theme) {
         census_checked_at: "2026-10-04T15:38:14Z",
         procedure: i === 1 ? { v: 1 } : i === 2 ? { v: 4 } : null });
     }
-    /* The 2026-10-18 shape (S415): every record in the index, 32 a person confirmed, the
+    /* The 2026-10-18 shape (S415): every record in the index, 32 with a check on file, the
        rest passing or failing the machine checks, a few on programs COCI does not list as
        active; COCI's active programs by key; the display build read live. */
     const recs = [], keys = {};
@@ -1006,7 +1136,7 @@ async function seedRecords(page, theme) {
       record: { program: { measure: "units" }, blocks: [
         { name: "Choose 6 units", rule: "choose_units", minimum: 6, courses: [
           { code: "ARTH 4", units: 3, alternatives: [], catalog_addition: true },
-          { code: "ARTH 27", units: null, alternatives: [] }] }] },
+          { code: "ARTH 27", units: null, alternatives: [] }].concat(Array.from({ length: 16 }, (_, i) => ({ code: "ARTH " + (60 + i), units: 3, alternatives: [] }))) }] },   /* past 16, so a phone folds it */
       /* S360: the COCI status chip, COCI's units and a kept unit difference (Sam's rules 1-3) */
       display: { build: "2360b83e8100", built: "2026-10-06", checks: { coverage: { listed: 23, placed: 21 }, additions: 4, arithmetic: "unequal",
         units_differ: { blocks: [25.5, 25.5], printed: [26.5, 26.5] } },
@@ -1406,13 +1536,19 @@ async function seedCommonsOutcomes(page, theme, tab) {
   const plo = (n, title, said) => ({ college: "Example College", program_title: title, award: "A.S. Degree", control_number: n, plos: said, record: { program: { outcomes: said } } });
   const rows = { course_outcomes: [slo(1, "WELD 100", "Welding Fundamentals", ["Identify the parts of a welding circuit.", "Lay a flat bead to a stated standard."]), slo(2, "ENGL C1000", "Academic Reading and Writing", ["Support a claim with evidence from a text."])],
     program_requirement_records: [plo("00001", "Welding Technology", ["Read a shop drawing and build the part it shows.", "Work safely in a shop."]), Object.assign(plo("00002", "Automotive Technology", ["Find and repair a fault in a brake system."]), { plo_flag: "outcomes_set_by_the_department" })] };
-  await page.route(/supabase\.co\/rest\/v1\/(course_outcomes|program_requirement_records)/, (r) => { const L = rows[/v1\/(\w+)/.exec(r.request().url())[1]], from = Number(/offset=(\d+)/.exec(r.request().url())?.[1] || (/^(\d+)-/.exec(r.request().headers().range || "") || [])[1] || 0);
+  // The unique lists' table, a statement of many courses first: its count's names and "Show more" both draw. A read of one statement's ids answers with them.
+  const many = Array.from({ length: 130 }, (_, i) => slo(i + 1, "WELD " + (100 + i), "Welding Fundamentals", [])), first = (x) => (x.course_code ? [x.course_code, x.course_title, x.college] : [x.program_title, x.award, x.college]);
+  const once = (kind, key, statement, L) => ({ kind, statement_key: key, statement, used_in: L.length, colleges: 1, first_names: L.slice(0, 8).map(first), used_ids: L.map((x) => (x.id ? x.id : [x.college, x.control_number])) });
+  rows.outcome_statements = tab === "plos" ? [once("plo", "p1", "Work safely in a shop.", rows.program_requirement_records), once("plo", "p2", "Find and repair a fault in a brake system.", rows.program_requirement_records.slice(1))]
+    : [once("slo", "s1", "Identify the parts of a welding circuit.", many), once("slo", "s2", "Support a claim with evidence from a text, and answer the strongest reading of the other side.", rows.course_outcomes.slice(1))];
+  await page.route(/supabase\.co\/rest\/v1\/(course_outcomes|program_requirement_records|outcome_statements)/, (r) => { const named = /[?&]id=in\.\(([^)]*)/.exec(decodeURIComponent(r.request().url())), L = named ? many.filter((x) => named[1].split(",").includes(String(x.id))) : rows[/v1\/(\w+)/.exec(r.request().url())[1]], from = Number(/offset=(\d+)/.exec(r.request().url())?.[1] || (/^(\d+)-/.exec(r.request().headers().range || "") || [])[1] || 0);
     const out = from ? [] : L; return r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-expose-headers": "content-range", "content-range": (out.length ? "0-" + (out.length - 1) : "*") + "/" + L.length }, body: JSON.stringify(out) }); });
   await seedCommonsLists(page, theme);
   await page.evaluate((t) => { location.hash = "commons/lists/" + t; }, tab);
   await page.waitForFunction((t) => { const c = document.querySelector('#commons-root [data-part][aria-pressed="true"], #commons-root [data-part][aria-selected="true"], #commons-root [data-part].is-on'); return !!c && !!document.querySelector("#commons-root .ccol-table tbody tr td") && location.hash.indexOf(t) > 0; }, tab, { timeout: 60000 });
   await page.evaluate(() => { const r = document.querySelector("#commons-root .ccol-table tbody tr"); if (r) r.click(); });
   await page.waitForTimeout(900);
+  if (tab === "slos" || tab === "plos") await page.evaluate(() => { const b = document.querySelector("#commons-root [data-count]"); if (b) b.focus({ preventScroll: true }); });   // the names on focus
 }
 
 // The canonical lists' own tools (Sam, 2026-12-24): every list's key numbers open and one list hidden, then the AI Assist
@@ -2303,7 +2439,9 @@ async function seedFirstLight(page, theme, view) {
 
 // Admin as a reviewer sees it (S368 UI pass): the tab is gated, so the signed-out cobi sweep
 // measures the gate. The seed holds a reviewer session and stubs the two reads that need one,
-// cobi_rls_gates() and cobi_live_session. The gate fixture gives each table the tab's surface
+// cobi_rls_gates() and cobi_live_session, and the menu's own (cobi_nav, two views kept for people who
+// are signed in), which the Front page card opens on. That card has its other places open and one of
+// them added, so Save and every note paint. The gate fixture gives each table the tab's surface
 // file names one of the seven gate shapes in turn, so every badge paints. kb/dependency_map.json
 // is a local file and loads for real. `open` names the arrange row left open: "tab" for
 // rename and sites, "vis" for who sees it.
@@ -2334,23 +2472,26 @@ async function seedAdmin(page, theme, open) {
     ];
     const GATES = names.map((t, i) => Object.assign({ tbl: t, kind: "table", policy_count: 2 }, SHAPES[i % SHAPES.length]));
     const LIVE = [{ active: true, session_url: "https://example.org/live", expires_at: new Date(Date.now() + 3600e3).toISOString(), auto_announce: true }];
+    const MENU = ["commons", "memory"].map((key) => ({ kind: "tab", key, audience: "signed_in" }));
     const real = window.fetch;
     window.fetch = function (url) {
       const u = String(url);
-      const body = /\/rpc\/cobi_rls_gates/.test(u) ? GATES : /\/cobi_live_session\?/.test(u) ? LIVE : null;
+      const body = /\/rpc\/cobi_rls_gates/.test(u) ? GATES : /\/cobi_live_session\?/.test(u) ? LIVE : /\/cobi_nav\?/.test(u) ? MENU : null;
       if (body) return Promise.resolve(new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } }));
       return real.apply(this, arguments);
     };
+    window.CPL_NAV_OVERLAY.load();
     window.CPL_ADMIN_TAB._state.loadState = "idle";
     window.CPL_ADMIN_TAB.activate();
   });
   await page.waitForFunction(() => window.CPL_ADMIN_TAB._state.loadState === "ok"
-    && !!document.querySelector("#admin-root .adm-table"), null, { timeout: 20000 });
+    && !!document.querySelector("#admin-root .adm-table") && !!document.querySelector("#admin-root .adm-front ol"), null, { timeout: 20000 });
   await page.evaluate((open) => {
     const A = window.CPL_ADMIN_TAB, st = A._state;
     const first = A._navItems().filter((it) => !it.link)[0];
     if (first) st.editKey = open + ":" + first.tab;
     A.render(document.getElementById("admin-root"));
+    ["more", "show"].forEach((act) => document.querySelector('.adm-front [data-front="' + act + '"]').click());
   }, open);
   await page.waitForTimeout(400);
 }
@@ -3192,6 +3333,16 @@ module.exports = {
     seed: (page) => seedFront(page, "dark"),
     mayHideBelow: FRONT_HIDES,
   },
+  /* The range as bars by district, with every college's name under its bar. */
+  ...Object.fromEntries(["light", "dark"].map((th) => [`cobi-front-bars${th === "dark" ? "-dark" : ""}`, {
+    file: "index.html",
+    title: `COBI's front: the colleges as bars, with every name${th === "dark" ? ", dark" : ""}`,
+    routes: [{ hash: "", name: "bars" }],
+    widths: th === "dark" ? [390, 1440] : [320, 390, 768, 1024, 1440],
+    settle: 1200,
+    seed: (page) => seedFront(page, th, "", ["names", "bars"]),
+    mayHideBelow: FRONT_HIDES,
+  }])),
   /* The front before it, at ?front=old for one week after the switch (December 28, 2026). One target keeps its header, side
      menu and large cards measured until the pull request that retires them, which takes this target with it. */
   "cobi-old-front": {
@@ -3531,6 +3682,48 @@ module.exports = {
       await page.evaluate(() => { document.getElementById("kpi-harvested").click(); });
       await page.waitForSelector("#ad-tbl-body .req-w", { timeout: 20000 });
     },
+  },
+
+  /* ── A request's evidence (Sam, 2026-12-28) ── library/adopt/evidence/, the page a college opens from a request, and the
+     same page small in the Catalog's request form. Measured on the rated example, with every quote's shaded words and the
+     bars; on one CPL-AI has not compared; and on the form. */
+  "public-adopt-evidence": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "A request's evidence (public)",
+    seed: (page) => page.waitForSelector("#ev-rows-h", { timeout: 20000 }),
+  },
+  // a pair the model scored: a number on every row and no written reason beside it
+  "public-adopt-evidence-scored": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=ServSafe%20Food%20Protection%20Manager%20Certification&college=Riverside%20City%20College&course=CUL%2050",
+    title: "A request's evidence (public), scored by the model",
+    widths: [390, 1280],
+    seed: (page) => page.waitForSelector(".ev-meter", { timeout: 20000 }),
+  },
+  "public-adopt-evidence-dark": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "A request's evidence (public), dark",
+    widths: [390, 1280],
+    seed: async (page) => {
+      await page.waitForSelector("#ev-rows-h", { timeout: 20000 });
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+    },
+  },
+  "public-adopt-evidence-none": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=Certified%20Ethical%20Hacker%20(CEH)&issuer=EC-Council&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "A request's evidence (public), a certification CPL-AI has not compared",
+    widths: [390, 1280],
+    seed: (page) => page.waitForSelector(".ev-beside", { timeout: 20000 }),
+  },
+  "public-adopt-request": {
+    file: "library/adopt/index.html",
+    query: "?credential=CompTIA%20SecurityX&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "Credential Catalog (public), a request with what the college will see",
+    widths: [390, 1280],
+    seed: (page) => page.waitForSelector("#pn-see .ev-mini", { timeout: 20000 }),
   },
 
   /* ── The CPL opportunity visual (Ashley and Sam, 2026-10-20) ──
@@ -4500,6 +4693,22 @@ module.exports = {
     seed: (page) => seedCommonsOutcomes(page, "light", "slos"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  "commons-lists-unique-slos-dark": {
+    file: "index.html",
+    title: "College Collections: the SLO card, by statement, dark",
+    routes: [{ hash: "commons/lists/slos", name: "lists-unique-slos-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOutcomes(page, "dark", "slos"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-unique-plos": {
+    file: "index.html",
+    title: "College Collections: the PLO card, by statement",
+    routes: [{ hash: "commons/lists/plos", name: "lists-unique-plos" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOutcomes(page, "light", "plos"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "commons-lists-plos-dark": {
     file: "index.html",
     title: "College Collections: the PLO card, by program, dark",
@@ -5318,6 +5527,46 @@ module.exports = {
     seed: (page) => seedWay(page, "dark", "career"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  "cpl-pathways-schools": {
+    file: "index.html",
+    title: "CPL Pathways: the adult schools and noncredit programs",
+    routes: [{ hash: CPLPW_SCHOOLS, name: "schools" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedSchool(page, "light", CPLPW_SCHOOLS),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-school": {
+    file: "index.html",
+    title: "CPL Pathways: one school's classes and where they lead",
+    routes: [{ hash: CPLPW_SCHOOL, name: "school" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedSchool(page, "light", CPLPW_SCHOOL),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-school-dark": {
+    file: "index.html",
+    title: "CPL Pathways: one school's classes and where they lead, dark",
+    routes: [{ hash: CPLPW_SCHOOL, name: "school-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedSchool(page, "dark", CPLPW_SCHOOL),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-classes": {
+    file: "index.html",
+    title: "CPL Pathways: the classes near a college that lead to a certification",
+    routes: [{ hash: CPLPW_CLASSES, name: "way-classes" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedClasses(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-classes-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the classes near a college that lead to a certification, dark",
+    routes: [{ hash: CPLPW_CLASSES, name: "way-classes-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedClasses(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "cpl-pathways-program": {
     file: "index.html",
     title: "CPL Pathways: an ordinary program, a course open beside it",
@@ -5350,6 +5599,65 @@ module.exports = {
     widths: [390, 1440],
     seed: (page) => seedChips(page, "dark", "course"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *", ".cplpyq-chip.far"],
+  },
+  // A college's credentials that adult schools and noncredit programs teach toward, the programs beside them (2026-12-28).
+  "cpl-pathways-taught": {
+    file: "index.html",
+    title: "CPL Pathways: the credentials adult schools teach toward, one with its programs beside the list",
+    routes: [{ hash: CPLPW_TAUGHT, name: "taught" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedTaught(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-taught-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the credentials adult schools teach toward, one with its programs beside the list, dark",
+    routes: [{ hash: CPLPW_TAUGHT, name: "taught-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedTaught(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // One credential, every college's and one college's: the route, who gives credit, the classes, the skills (2026-12-30).
+  "cpl-pathways-credential": {
+    file: "index.html",
+    title: "CPL Pathways: the EMT certification at one college, its route and who gives credit",
+    routes: [{ hash: CPLPW_CRED_AT, name: "credential" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedCredential(page, "light", CPLPW_CRED_AT),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-credential-school-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the EMT certification from one adult school's class, dark",
+    routes: [{ hash: CPLPW_CRED_AT + "/class/Chino%20Valley%20Adult%20School", name: "credential-school-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCredential(page, "dark", CPLPW_CRED_AT + "/class/Chino%20Valley%20Adult%20School"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-credential-statewide-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the EMT certification at every college, dark",
+    routes: [{ hash: CPLPW_CRED, name: "credential-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCredential(page, "dark", CPLPW_CRED),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // A certification no college gives credit for yet: the colleges that teach it, each with its Request (2026-12-30).
+  "cpl-pathways-credential-no-credit": {
+    file: "index.html",
+    title: "CPL Pathways: a certification no college gives credit for, and the colleges that teach it",
+    routes: [{ hash: CPLPW_NONE_AT, name: "credential-no-credit" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedNoCredit(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-credential-no-credit-dark": {
+    file: "index.html",
+    title: "CPL Pathways: a certification no college gives credit for, dark",
+    routes: [{ hash: CPLPW_NONE_AT, name: "credential-no-credit-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedNoCredit(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   // A course beside its program's page, Get credit below it, and the list to take along (2026-12-27).
   "cpl-pathways-course": {
@@ -5484,10 +5792,10 @@ module.exports = {
   },
   "cpl-pathways-table": {
     file: "index.html",
-    title: "CPL Pathways: an unchecked record read from the table",
-    routes: [{ hash: cplpwCollege("Long Beach City College", "record/37305"), name: "table-unchecked" }],
+    title: "CPL Pathways: a record with low confidence, and its catalog check, as a college sees it",
+    routes: [{ hash: cplpwCollege("Long Beach City College", "record/37305"), name: "table-low" }],
     widths: [320, 390, 1440],
-    seed: (page) => seedRoepTable(page, "light", "unchecked"),
+    seed: (page) => seedRoepTable(page, "light", "low"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-table-dark": {

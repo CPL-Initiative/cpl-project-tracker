@@ -1,0 +1,194 @@
+{
+ "schema": "request-evidence-ratings/1",
+ "_about": "How much of what the course asks for the certification covers, 0 to 100, one score for each skill area, for a request a college reads (library/adopt/evidence/). A certification that goes deeper than the course covers it in full. COBI read the two quotes CPL-AI chose for each row and wrote the reason beside the score, and a row under 100 names what is left out; no person has checked them yet. scale is the three marks the page prints. asks is the course outcome or objective, in the college's own words, that asks for the row's skill where CPL-AI quoted another part of the outline. shade is the words the score compares, shaded where a quote holds them word for word.",
+ "scale": {
+  "0": "covers none of it",
+  "50": "covers half of what the course asks",
+  "100": "covers all of it"
+ },
+ "pairs": {
+  "comptia2_ccc000648528": {
+   "credential": "CompTIA SecurityX",
+   "college": "Allan Hancock College",
+   "course": "AJ 162",
+   "rated_on": "2026-12-28",
+   "rows": {
+    "Network reconnaissance": {
+     "score": 25,
+     "why": "Covers a little of it. Threat modeling studies the attacker; the tools and techniques of reconnaissance are not in its quote.",
+     "shade": [
+      "threat-modeling activities",
+      "network reconnaissance"
+     ]
+    },
+    "Risk management": {
+     "score": 90,
+     "why": "Covers risk management in full and goes deeper. Its quote does not name vulnerabilities.",
+     "asks": "AJ 162 SLO1 - Have basic understanding of threat and vulnerability management with 70% accuracy.",
+     "shade": [
+      "risk management",
+      "threat and vulnerability management",
+      "risk assessment and management"
+     ]
+    },
+    "Security architecture": {
+     "score": 100,
+     "why": "Covers it in full and goes deeper: the course asks for a basic understanding, and the certification designs and builds.",
+     "shade": [
+      "Architect, engineer, integrate, and implement secure solutions",
+      "security architectures"
+     ]
+    },
+    "Network security controls": {
+     "score": 60,
+     "why": "Covers the design of systems that hold up under attack. Encryption and strong passwords are not in its quote.",
+     "asks": "identify remote control insecurities and implement countermeasures such as using strong encryption for session traffic, and strong password for authentication.",
+     "shade": [
+      "design resilient systems",
+      "implement countermeasures",
+      "Defense in depth"
+     ]
+    },
+    "Operating system security": {
+     "score": 85,
+     "why": "Covers the security of computers and servers, and goes deeper. Its quote names no operating system.",
+     "asks": "identify the vulnerabilities of Microsoft Windows, Novel NetWare, and Unix operating systems.",
+     "shade": [
+      "security of endpoints and servers",
+      "operating systems",
+      "security features of Microsoft and Linux"
+     ]
+    },
+    "Cryptography": {
+     "score": 65,
+     "why": "Covers cryptography itself. The attacks on it, which the course asks for, are not in its quote.",
+     "asks": "identify various cryptography attacks and the tools used to conduct these attacks.",
+     "shade": [
+      "cryptographic technologies and techniques",
+      "cryptography attacks",
+      "cryptography"
+     ]
+    },
+    "Web application security": {
+     "score": 60,
+     "why": "Covers vulnerabilities and attacks in general. Web servers, and the tools for testing them, are not in its quote.",
+     "asks": "identify the tools used to attack Web servers.",
+     "shade": [
+      "vulnerabilities and attacks",
+      "attack Web servers",
+      "Web application vulnerability testing"
+     ]
+    },
+    "Security monitoring": {
+     "score": 90,
+     "why": "Covers the analysis in full and adds the response. Collecting the data with a Windows tool is not in its quote.",
+     "shade": [
+      "analyze data to enable monitoring",
+      "collect and analyze crucial network information"
+     ]
+    },
+    "Incident response": {
+     "score": 100,
+     "why": "Covers it in full and goes deeper: the course asks for a basic understanding, and the certification puts it to use.",
+     "shade": [
+      "incident response",
+      "Cyber incident response"
+     ]
+    },
+    "Computer forensics": {
+     "score": 85,
+     "why": "Covers the analysis of evidence. Collecting and preserving it, the rest of forensics, is not in its quote.",
+     "shade": [
+      "analyze data and artifacts",
+      "forensics"
+     ]
+    }
+   }
+  },
+  "comptia11_ccc000648528": {
+   "issuer_lists_other_areas": true,
+   "credential": "CompTIA PenTest+",
+   "college": "Allan Hancock College",
+   "course": "AJ 162",
+   "rated_on": "2026-12-28",
+   "rows": {
+    "Reconnaissance and vulnerability scanning": {
+     "score": 90,
+     "why": "Covers the scanning in full and goes deeper. Mapping the paths through a network is not in its quote.",
+     "asks": "AJ 162 SLO1 - Have basic understanding of threat and vulnerability management with 70% accuracy.",
+     "shade": [
+      "vulnerability scanning",
+      "vulnerability management",
+      "discover access paths through routers and firewalls"
+     ]
+    },
+    "Network attacks": {
+     "score": 90,
+     "why": "Covers attacks on a network in full and goes deeper: it performs them. Attacks on a single computer are not in its quote.",
+     "asks": "identify common techniques used by hackers to extract valid user accounts or poorly protected resource shares.",
+     "shade": [
+      "perform network attacks",
+      "extract valid user accounts or poorly protected resource shares",
+      "Network and Computer Attacks"
+     ]
+    },
+    "Wireless attacks": {
+     "score": 100,
+     "why": "Covers it in full and goes deeper: the course describes the attacks, and the certification performs them.",
+     "shade": [
+      "perform wireless attacks",
+      "wireless hacking"
+     ]
+    },
+    "Web application attacks": {
+     "score": 90,
+     "why": "Covers attacks on applications in full and goes deeper: it performs them. Its quote does not name Web servers.",
+     "asks": "identify the tools used to attack Web servers.",
+     "shade": [
+      "perform application-based attacks",
+      "attack Web servers",
+      "Web application vulnerability testing"
+     ]
+    },
+    "Security hardening and controls": {
+     "score": 60,
+     "why": "Covers finding the weakness and recommending the fix. Putting the fix in place is not in its quote.",
+     "shade": [
+      "recommend the appropriate remediation",
+      "implement countermeasures"
+     ]
+    },
+    "Penetration-testing reporting": {
+     "score": 0,
+     "why": "Covers none of it: the course’s quote compares two firewalls, and the certification’s is about written reports.",
+     "shade": [
+      "written reports",
+      "hardware firewall"
+     ]
+    },
+    "Scripting and programming": {
+     "score": 90,
+     "why": "Covers the basic concepts of scripting, and of software development. Its quote does not name shell scripts.",
+     "shade": [
+      "basic concepts of scripting",
+      "Shell Scripting"
+     ]
+    },
+    "Computer forensics": {
+     "score": 0,
+     "why": "CPL-AI found no line on it in the certification.",
+     "shade": [
+      "computer forensics"
+     ]
+    },
+    "Cyber incident response": {
+     "score": 0,
+     "why": "CPL-AI found no line on it in the certification.",
+     "shade": [
+      "Cyber incident response"
+     ]
+    }
+   }
+  }
+ }
+}

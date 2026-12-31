@@ -132,6 +132,14 @@ def merged_title(members, course_titles):
     return picked.title if picked else ""
 
 
+def two_official(members):
+    """The official numbers of a group that holds more than one, else []. A common course number and a C-ID are each a
+    course of their own, so no pass folds one into another: on 2026-06-12 a shared title folded ENGL C1000E into
+    ENGL C1000, and the course with embedded support had no card until 2026-12-30."""
+    ids = [m["id"] for m in members if m.get("k") in OFFICIAL]
+    return ids if len(ids) > 1 else []
+
+
 def band_of(course_id):
     m = BAND_RE.match(course_id or "")
     return m.group(1) if m else None
@@ -188,6 +196,9 @@ def main():
                 continue
             if any(m.get("x") for m in mem):
                 buckets[f"{lane}: contested member (stays human)"] += 1
+                continue
+            if two_official(mem):
+                buckets[f"{lane}: two official numbers share the title (stays human)"] += 1
                 continue
             bands = {b for m in mem if (b := band_of(m["id"]))}
             if len(bands) > 1:

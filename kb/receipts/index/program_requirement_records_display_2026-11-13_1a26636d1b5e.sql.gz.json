@@ -1,0 +1,13 @@
+{
+ "name": "program_requirement_records_display_2026-11-13_1a26636d1b5e.sql.gz",
+ "kind": "program_requirement_records_display",
+ "bucket": "cpl-receipts",
+ "object": "display/program_requirement_records_display_2026-11-13_1a26636d1b5e.sql.gz",
+ "build": "1a26636d1b5e",
+ "built": "2026-11-13",
+ "bytes": 22318592,
+ "sha256": "748babfa5d810523f09f0507c90773c1f7fd25fb1bed41e0ab1f274ebcccdcfc",
+ "rows": 20709,
+ "stored_at": "2026-12-30T22:06:40Z",
+ "run": "52849305753"
+}

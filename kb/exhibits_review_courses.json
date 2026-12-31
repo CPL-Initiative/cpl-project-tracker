@@ -1,7 +1,10 @@
 {
  "schema": 1,
- "colleges": [],
+ "colleges": [
+  "Las Positas College",
+  "Santa Ana College"
+ ],
  "courses": {
-
+  "teaches:Automotive Maintenance and Light Repair": {"0": [["NAUT INT", "", 0.0]]}
  }
 }

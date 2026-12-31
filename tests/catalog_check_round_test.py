@@ -278,13 +278,14 @@ def key(e):
     return e["slug"], str(e["cn"])
 
 
-# Two rows of this round that no newer round has read again (a round that read the catalogs, S880, stands over this one for
-# the programs it read): the first close match on a page another program holds, and the first program not listed.
+# Two rows of this round. No newer round has read the first one again (a round that read the catalogs, S880, stands over this
+# one for the programs it read): a close match on a page another program holds. The other is the first program not listed. Newer
+# rounds have read every one of those 29 again, so the census below takes this round's letters as filed (NIC).
 ROWS = [e for f in B.MISSING_RECORDS_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]]
 NEWER = {key(e) for f in B.CATALOG_READ_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]}
 STANDS = [e for e in built["programs"] if (e["slug"], e["cn"]) not in NEWER]
 HELD = next(e for e in STANDS if e["verdict"] == "CLOSE" and e["action"] == "listed_twice")
-GONE = next(e for e in STANDS if e["verdict"] == "NOT LISTED")
+GONE = next(e for e in built["programs"] if e["verdict"] == "NOT LISTED")
 base = B.assess(rec(HELD["cn"]), {"control_number": HELD["cn"]})
 close = B.assess(rec(HELD["cn"]), {"control_number": HELD["cn"]}, college=HELD["slug"])
 exact = B.assess(rec("05584"), {"control_number": "05584"}, college="san_joaquin_delta")
@@ -387,7 +388,7 @@ try:
         universe.append({"college": e["college"], "control_number": e["cn"], "title": e["our_title"]})
     for (slug, college), sources in folders.items():
         write(tmp, slug, college, sources)
-    r = G.census(universe, G.read_committed(tmp), None, {}, None, parked={})
+    r = G.census(universe, G.read_committed(tmp), None, {}, None, parked={}, not_in_catalog=NIC)
     gap = {g["control_number"]: g for g in r["programs"]}
     mem = {m["control_number"]: m for m in r["collected_with_gaps"]["members"]}
     gone = gap.get(GONE["cn"]) or {}
@@ -424,7 +425,9 @@ for words in ("missing_records_s880f_test.py", "missing_records_s880g_test.py", 
               "missing_records_s880i_test.py", "missing_records_s880j_test.py", "missing_records_s880k_test.py",
               "missing_records_s880l_test.py", "missing_records_s880m_test.py", "missing_records_s880q_test.py", "missing_records_s880p_test.py", "missing_records_s880r_test.py",
               "missing_records_s880s_test.py", "missing_records_s880t_test.py", "missing_records_s880u_test.py",
-              "missing_records_s880v_test.py"):
+              "missing_records_s880v_test.py",
+              "missing_records_s880w_test.py", "missing_records_s880x_test.py",
+              "program_records_no_course_test.py"):
     ran = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), words)])
     check(ran.returncode == 0, "tests/%s passes" % words)
 

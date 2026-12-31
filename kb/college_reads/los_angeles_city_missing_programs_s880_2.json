@@ -1,0 +1,29 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): the college's own page of catalogs, which its opening page links (live list 2026-12-30 03:32 UTC, read on December 30 (run 52748676871)), for a later edition of the 2026-2027 catalog than the one read (updated October 30, 2026), or an addendum to it. An addendum it links for this year is read; a page of a PDF that holds an address or a list of staff is left out. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles City College",
+ "questions": {
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  1,
+  500
+ ],
+ "pdf_page_cap": 500,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://www.lacc.edu/academic-resources/college-catalog",
+   "why": "the college's page of catalogs",
+   "links": "catalog|addend|errat|supplement",
+   "links_cap": 80,
+   "follow": "(?:addend|errat|supplement|revis).{0,80}20?26|20?26.{0,80}(?:addend|errat|supplement|revis)"
+  }
+ ]
+}

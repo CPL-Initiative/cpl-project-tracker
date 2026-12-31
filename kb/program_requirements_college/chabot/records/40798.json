@@ -1,0 +1,242 @@
+{
+ "college": "Chabot College",
+ "control_number": "40798",
+ "shape": "certificate",
+ "title": "Technical Theater",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6544",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 2,
+   "listed": 7,
+   "share": 0.286,
+   "missing": [
+    "ART2A",
+    "BUS43",
+    "MURT25",
+    "THTR23",
+    "WELD63"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 4,
+   "codes": [
+    "THTR10",
+    "THTR22",
+    "THTR48A",
+    "THTR48B"
+   ],
+   "flagged": [
+    "THTR10",
+    "THTR22",
+    "THTR48A",
+    "THTR48B"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    10.0,
+    15.0
+   ],
+   "stated": [
+    12.0,
+    12.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 10.0-15.0; the catalog states 12.0-12.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Technical Theater - Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 12,
+    "max": 12
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "apply for work on an entry level as a Stage Hand;",
+    "work in collaboration with designers and builders in preparing a set for performance;",
+    "execute the technical preparation of a theater for performance."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "THTR 10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THTR 48A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THTR 48B",
+      "units": 1,
+      "units_max": 6,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "List A: Choose 1",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "THTR 21",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THTR 22",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THTR 46",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "THTR 23",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ART 2A",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "MURT 25",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "WELD 63",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "BUS 43",
+    "why": "not printed in the program's entry"
+   }
+  ],
+  "notes": [
+   "The core states 9 units and holds two courses of 3 units and THTR 48B, which prints 1.0 to 6.0 units. Three units of it bring the core to its figure and the certificate to its total of 12.",
+   "A line under List A, marked beside THTR 21: 'Theater artists are typically independent contractors and will be helped by having an understanding of business and handling finances.'",
+   "The state's file has the award at 16 to under 30 units, and the entry prints 12. The entry prints the state's control number, 40798.",
+   "The entry names no career. Its description speaks of entry-level work in the profession."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_22",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6544",
+  "retrieved": "2026-12-30 12:20 to 12:28 UTC",
+  "match_confidence": 95,
+  "match_why": "the entry's heading is the state's title and award, and it prints the state's control number; 3 of the 11 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-22-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52748676871, 52751156582, 52752921092, 52753285041, 52754056426, 52754379047",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "e289720404f3235820e60f62a6a48120df0d5a66f3f1349467887da683168e02",
+  "parser_notes": [
+   "2 lists, 6 course rows, 3 outcomes, entry 6544"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
+}

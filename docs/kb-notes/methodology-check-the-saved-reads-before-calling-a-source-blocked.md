@@ -1,7 +1,7 @@
 ---
 title: Check the saved reads before calling a source blocked
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-30
 tags: [methodology, collection, college-reads, commons, course-outlines]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -10,6 +10,7 @@ related:
   - "[[docs/commons_lessons]]"
   - "[[docs/kb-notes/methodology-a-lapsed-name-is-not-a-refusal]]"
   - "[[docs/kb-notes/playbook-runner-as-external-api-proxy]]"
+  - "[[docs/kb-notes/playbook-put-right-a-record-read-from-the-wrong-page]]"
 artifacts:
   - docs/reference/blocked_sources.md
   - kb/hand_filed_catalogs/
@@ -37,6 +38,9 @@ a runner under its own name and saves what it read. So the evidence that a sourc
 
 A session's fetch failing is a reason to look at those, never a finding by itself.
 
+**A *closed* verdict quotes the refusal and its date.** A note that says a catalog is closed, with no answer from the reader
+beside it, says only that nobody asked. Ask once, slowly, from the reader's runner, and write down what came back.
+
 ## How we got here
 
 The plain session of 2026-11-20 first advised Sam to hold the bot-checked catalog sites, on a test made from its own
@@ -46,6 +50,12 @@ challenge, and since #3536 it stops at a challenge rather than routing around on
 hour. The same day, the registry proved stale in the other direction: 3 of the 69 colleges it lists as out of reach
 already had outcomes on file by another route (Coastline, Golden West, Orange Coast). Record:
 `docs/commons_lessons.md`, *The plain session of 2026-11-20*.
+
+**Again on 2026-12-30, inside our own files.** Two rounds of program records (`reread_20261229_empty_1`,
+`reread_20261230_wrong_page_2`) had filed 19 programs as closed to the reader, and no page had been asked for. Asked that day, 11 had
+an answer. The colleges' current catalogs print 5 of them (two at Citrus, two at Fullerton, one at Cypress) and no longer print the
+other 6 (two at Cypress, four at North Orange Continuing Education). The remaining 8 stay closed, each with the reader's answer or a
+standing rule beside it: Clovis, Southwestern, Monterey Peninsula and Santa Monica.
 
 ## When this applies (and when it doesn't)
 

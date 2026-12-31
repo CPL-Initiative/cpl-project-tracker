@@ -488,5 +488,10 @@ check("course_added" in [f["code"] for f in r12[B.FLAGS]] and r12[B.BAR]["factor
 check(collected(census_of({"A1": "sitemap_page"}, {"A1": f12})).get("A1", {}).get("bar") == 80,
       "the census collects it")
 
+# ── S880: a state list older than the catalog. Its verdicts, its guards and its bars have a test of their own. ──
+import subprocess  # noqa: E402
+older = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "program_renumbered_courses_test.py")])
+check(older.returncode == 0, "tests/program_renumbered_courses_test.py passes")
+
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)

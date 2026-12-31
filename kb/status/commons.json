@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-30T12:54:43Z",
+ "written_at": "2026-12-31T01:59:33Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 16124,
+     "n": 16153,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2952,
+     "n": 2967,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1206,
+     "n": 1162,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 16124,
-    "failing": 2952,
-    "unread": 1206,
-    "records": 20691,
+    "complete": 16153,
+    "failing": 2967,
+    "unread": 1162,
+    "records": 20735,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -101,6 +101,14 @@
     "procedure-settled"
    ],
    "issues": [
+    {
+     "n": 1,
+     "words": "titles held for a person",
+     "owner": "a curator (the classifier is unsure 1)",
+     "carry": "unsure",
+     "open": "#commons/lists/exhibits/titles",
+     "error": null
+    },
     {
      "n": 22,
      "words": "credentials with no Common SUBJ (24 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
@@ -144,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-30T07:32:21Z",
+    "at": "2026-12-30T15:39:08Z",
     "every_hours": 24
    },
    "facts": {
@@ -160,7 +168,7 @@
     "confirmed": 2841,
     "records": 3615,
     "records_stamped": 2813,
-    "saved_at": "2026-12-24T15:11:47Z",
+    "saved_at": "2026-12-30T15:39:08Z",
     "fold_at": "2026-12-30T07:32:21Z",
     "map_titles": 5918,
     "unclassified": 4,
@@ -737,7 +745,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-30T06:17:09Z",
+    "at": "2026-12-30T15:14:05Z",
     "every_hours": null
    },
    "facts": {
@@ -1140,6 +1148,14 @@
     "key": "unsure",
     "items": [
      {
+      "ref": "exhibit",
+      "title": "Common Exhibit Reference",
+      "n": 1,
+      "words": "titles held for a person",
+      "owner": "a curator (the classifier is unsure 1)",
+      "open": "#commons/lists/exhibits/titles"
+     },
+     {
       "ref": "course",
       "title": "Common Course Reference",
       "n": 5,
@@ -1213,7 +1229,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2952,
+    "n": 2967,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1221,7 +1237,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1206,
+    "n": 1162,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -1249,9 +1265,9 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2952,
+    "n": 2967,
     "was": 2640,
-    "since": "2026-12-23",
+    "since": "2026-12-24",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1262,7 +1278,7 @@
     "kind": "not_shrinking",
     "n": 22,
     "was": 19,
-    "since": "2026-12-23",
+    "since": "2026-12-24",
     "words": "credentials with no Common SUBJ (24 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#commons/lists/exhibits/job/nosubj",
@@ -1274,7 +1290,7 @@
     "kind": "not_shrinking",
     "n": 537,
     "was": 537,
-    "since": "2026-12-23",
+    "since": "2026-12-24",
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
@@ -1299,24 +1315,24 @@
     },
     {
      "name": "brand-family",
-     "placed": 322,
+     "placed": 323,
      "untouched": 315,
      "kept": 0,
      "renamed": 2,
      "moved": 0,
      "by_procedure": 5,
-     "left": 0,
+     "left": 1,
      "looked": 2
     },
     {
      "name": "course-identity",
-     "placed": 209,
+     "placed": 211,
      "untouched": 175,
      "kept": 1,
      "renamed": 32,
      "moved": 0,
      "by_procedure": 0,
-     "left": 1,
+     "left": 3,
      "looked": 33
     },
     {
@@ -1376,13 +1392,13 @@
     }
    ],
    "total": {
-    "placed": 1867,
+    "placed": 1870,
     "untouched": 1626,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 106,
+    "left": 109,
     "looked": 111
    }
   },

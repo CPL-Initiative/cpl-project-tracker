@@ -1,0 +1,194 @@
+{
+ "college": "Citrus College",
+ "reread_run": "52875483851",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52838713431",
+ "at": "2026-12-31T01:04:05Z",
+ "posted": 2,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 2,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "11244",
+  "45031"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 2,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Citrus College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52838713431;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     }
+    ],
+    "listed": 9,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "incomplete",
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 100,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Describe and explain the fundamentals of street maintenance.",
+      "Describe and explain the ability to read and interpret plans.",
+      "Properly demonstrate a clear understanding of inspection records, duties, and job diary techniques.",
+      "Demonstrate a clear understanding of codes and ordinances.",
+      "Explain how to effectively use resources to administer infrastructure maintenance.",
+      "Demonstrate knowledge of equipment and techniques used for street maintenance.",
+      "Explain preventative methods and materials, emphasizing the importance of the need for longevity, in street construction and maintenance."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Courses",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://catalog.citruscollege.edu/disciplines/public-works/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39726639865,
+   "program_title": "Public Works Administration",
+   "control_number": "11244"
+  },
+  {
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     },
+     {
+      "code": "text_truncated",
+      "words": "The page's text ran past the reader's limit, so the end of the program's section may be missing from the record."
+     }
+    ],
+    "listed": 235,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "incomplete",
+    "confidence_bar": {
+     "value": 9,
+     "factors": {
+      "source": 100,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {
+      "text_truncated": 0.9
+     }
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "General Education Requirements: Option I",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://catalog.citruscollege.edu/programs-study/graduation-requirements-associate-degree/general-education-requirements-option-i/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39726639865,
+   "program_title": "Cal-GETC",
+   "control_number": "45031"
+  }
+ ],
+ "live_read": {
+  "at": "2026-12-31T01:10Z (5:10 PM PT, December 30)",
+  "display_run": 52875746675,
+  "display": "written 2 of 2 planned, errors 0",
+  "45031": "Cal-GETC: 237 courses on the page, 35 to 44 units, confidence 80, from its own catalog page",
+  "11244": "Public Works Administration: 6 courses, 18 units, 9 outcomes, confidence 85, from its own catalog page",
+  "by": "S881"
+ }
+}

@@ -670,6 +670,11 @@ jobs:
       - name: Statewide totals of College Collections against Postgres (counts only, service role alone)
         if: matrix.shard == 1
         run: python3 tests/collection_totals_sql_proof.py
+      # Each outcome statement once, counted by the courses or programs that use it: the wording rule read from the file, the
+      # refresh writes only what changed, an empty source changes nothing, and visitors read and never write (S881).
+      - name: Unique outcome statements against Postgres (folded once, only changes written, read-only to visitors)
+        if: matrix.shard == 1
+        run: python3 tests/outcome_statements_sql_proof.py
       # The S693 answer-as-filed write (a guarded UPDATE of 11 rows a person entered): it answers only the rows it
       # names, only while each still stands as it was read, the receipt's result holds what each replaced, and the
       # rollback puts it back.
@@ -993,6 +998,11 @@ jobs:
       - name: Jev AGRI families sitting (residual identities only, uncalibrated, suggests)
         if: matrix.shard == 4
         run: python3 tests/jev_agri_families_test.py
+      # Jev's scores for a credit request's evidence: on the row the page draws, never over a hand-written
+      # pair, never asked about a row the certification lacks, and never past the $3.50 stop.
+      - name: Request evidence scores (the right row, the hand's pairs, the stop)
+        if: matrix.shard == 1
+        run: python3 tests/request_evidence_scores_test.py
       # The second reader (S421, Sam's Sheet 97 ruling: Build with Grok): failing
       # records only, from the page the first reading came from, the provider sent
       # to the function, the one fingerprint for the comparison, nothing written.
@@ -2456,6 +2466,16 @@ jobs:
       - name: Exhibits proposal, the title in use
         if: matrix.shard == 6
         run: python3 tests/title_in_use_test.py
+      # The course list is read in one place: MAP's export as it stands, then the courses programs name and the export
+      # lacks (docs/plans/missing_courses_plan.md, S880). It refuses a bad line and names each reader still on the
+      # spreadsheet alone.
+      - name: Course list, one reader, and the courses added to it
+        if: matrix.shard == 6
+        run: |
+          source scripts/test_group.sh
+          python3 tests/course_list_test.py
+          python3 tests/course_list_additions_test.py
+          test_group_end
       # Another look (Sam, 2026-10-31): each rule's proposal on a fixture, what a person kept never comes
       # back, a held title is left to Review, an exam's or an industry credential's name is never read
       # as a course number.

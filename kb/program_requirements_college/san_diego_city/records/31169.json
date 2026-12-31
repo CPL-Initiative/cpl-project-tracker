@@ -113,7 +113,13 @@
    },
    "open_elective_units": null,
    "ge_pattern": null,
-   "outcomes": [],
+   "outcomes": [
+    "Apply nursing concepts and skills to successfully pass the NCLEX-RN.",
+    "Make clinical judgments and management decisions to ensure accurate and safe client care.",
+    "Practice within the ethical, legal and regulatory frameworks of professional nursing practice.",
+    "Use standards of nursing practice to perform and evaluate client care in entry level practice.",
+    "Participate in life-long learning."
+   ],
    "careers": [
     "entry-level Registered Nurses (RN)"
    ]
@@ -322,5 +328,63 @@
    "Catalog text appears cut off at the end ('It is strongly recommended that all of the general education requirements be complete')."
   ]
  },
- "extracted_run": "38347787891"
+ "extracted_run": "38347787891",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_san_diego_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15613",
+   "heading": "Learning Outcome(s): Students who complete the Registered Nurse: Generic Program will be able to:",
+   "printed_title": "Registered Nurse: Generic",
+   "printed_award": "Associate of Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/san_diego_city.json",
+   "key": "Registered Nurse: Generic – Associate of Science Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply nursing concepts and skills to successfully pass the NCLEX-RN.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Make clinical judgments and management decisions to ensure accurate and safe client care.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Practice within the ethical, legal and regulatory frameworks of professional nursing practice.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use standards of nursing practice to perform and evaluate client care in entry level practice.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Participate in life-long learning.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

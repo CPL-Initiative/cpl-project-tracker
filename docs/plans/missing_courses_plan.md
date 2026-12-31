@@ -88,4 +88,20 @@ A course that stands alone is a course at one college, as our other one-college 
 2. May the 62 titles the seeding rule leaves out join the list without a card, so their programs' pages can name them?
 3. ENGL C1000E stands on no card at several colleges. Is that the rule that keeps support courses apart, or a gap?
 
+## The second pull request, as built (December 30, 2026)
+
+`kb/_course_list_additions.py` makes the file from the state's own files, and `--check` fails when the two differ. It holds 507 courses:
+
+| Kind | Courses | Confidence |
+|---|---|---|
+| A common course number | 312 | 95 |
+| The same code without its decimal point (DANC 140.1, now DANC 1401) | 28 | 95 |
+| The same title and number under a new subject (CD 108, now CDEV 108) | 129 | 90 |
+| The same title under a new number, in the same subject or in a subject the college changed elsewhere too (CIS 15, now ITIS 80) | 38 | 85 |
+
+- **A later code stands beside its course.** The new column `beside` names the course it continues, and the morning build puts it wherever that course stands, so it follows a Move or a re-mint. A person's own Move of the later code wins. The plan counted 223; the reading by hand took out what a title alone had joined.
+- **Left for the third pull request, each with its reason** (`--report` prints them): 19 on the title alone under another subject and number (Taft's nursing *Pharmacology* beside its dental one), 4 apprenticeship courses beside courses taught to everyone (Sam, December 16: *"really specific to the college and trade"*), 71 titles the seeding rule leaves off the cards, 1 title that stands on more than one card.
+- **COBIx's 18 of the 223.** Nine have a line: Allan Hancock CCNC 7103, College of the Canyons NCCUL 001, Fresno City CDEV 12 and CONS 130, Reedley FAME 30, San Bernardino Valley ANTH 108 and SOCI 141, Santa Rosa CS 77.01, Ventura ARTH V02F. Nine wait: six by the seeding rule (Cuesta NRAD 201C, 202C and 203C, Sacramento City CVT 112, San Bernardino Valley CDEV 215, Santa Rosa DA 66.2L), two on the title alone (Sacramento City OEHS 110, Santiago Canyon AIN 043), one on several cards (San Bernardino Valley SOCI 141H).
+- **The answers to the three questions** (COBIx on #5856): the file and its one reader; the 62 titles may join with no card; ENGL C1000E was a gap, closed by #5863.
+
 The scripts and rows behind every figure: `docs/session_881_files/missing_courses_*` on the branch `claude/s881-notes`.

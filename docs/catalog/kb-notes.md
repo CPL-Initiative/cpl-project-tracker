@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-639 document(s).
+641 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Reference-data home — committed JSON by default, Supabase only for live curation](../kb-notes/adr-reference-data-committed-json-vs-supabase.md) | adr | published | 2026-06-18 | 2026-06-18 |
 | [Supersede, don't mutate, at the synthetic identity layer](../kb-notes/adr-supersede-dont-mutate-synthetic-layer.md) | adr | published | 2026-05-27 | 2026-05-27 |
 | [Surface, don't edit, a read-only system of record](../kb-notes/adr-surface-dont-edit-readonly-system-of-record.md) | adr | published | 2026-06-30 | 2026-06-30 |
-| [The side menu as a curator overlay over code defaults](../kb-notes/adr-the-side-menu-as-an-overlay-over-code-defaults.md) | adr | published | 2026-08-14 | 2026-08-14 |
+| [The side menu as a curator overlay over code defaults](../kb-notes/adr-the-side-menu-as-an-overlay-over-code-defaults.md) | adr | published | 2026-08-14 | 2026-12-30 |
 | [Unified memory table — one cross-repo store for facts, pitfalls, opportunities, wishlist, and timeline events](../kb-notes/adr-unified-memory-table.md) | adr | published | 2026-07-24 | 2026-07-24 |
 | [The CPL merge lens — the student-repeat test (anchored to Title 5 §55050's "similar" standard)](../kb-notes/glossary-cpl-merge-lens-student-repeat-test.md) | glossary | published | 2026-07-13 | 2026-07-13 |
 | [\"Not signed in\" and \"only these people\" cannot both hold](../kb-notes/methodology-not-signed-in-and-only-these-people-cannot-both-hold.md) | methodology | published | 2026-09-08 | 2026-09-08 |
@@ -367,7 +367,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [CER ⇄ CCR crossover — course-identity integrations for exhibit-title curation](../kb-notes/cer-ccr-crossover-integrations.md) | methodology | published | 2026-07-07 |  |
 | [Change the input, not the consumers — derive the old field at the single seam](../kb-notes/methodology-invert-an-input-derive-at-the-single-seam.md) | methodology | published | 2026-07-27 |  |
 | [Check a page inside every frame that embeds it](../kb-notes/methodology-check-a-page-inside-every-frame-that-embeds-it.md) | methodology | published | 2026-10-09 | 2026-10-09 |
-| [Check the saved reads before calling a source blocked](../kb-notes/methodology-check-the-saved-reads-before-calling-a-source-blocked.md) | methodology | published | 2026-11-20 | 2026-11-20 |
+| [Check the saved reads before calling a source blocked](../kb-notes/methodology-check-the-saved-reads-before-calling-a-source-blocked.md) | methodology | published | 2026-11-20 | 2026-12-30 |
 | [Coarse TOP-division discipline fallback — make the orphan tail visible without faking precision](../kb-notes/methodology-coarse-top-division-discipline-fallback.md) | methodology | published | 2026-06-09 | 2026-06-09 |
 | [College-homonym subject codes — detect, scope, retract](../kb-notes/methodology-college-homonym-subject-codes.md) | methodology | published | 2026-06-11 | 2026-12-19 |
 | [Confirmed merges via a decision row — never infer, never block the clean set](../kb-notes/methodology-confirmed-merge-via-decision-row.md) | methodology | published | 2026-07-08 |  |
@@ -428,6 +428,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Methodology — build a packaging dry-run: title-primary carve-outs, safe-default under-claim, review-bucket when no authoritative flag](../kb-notes/methodology-packaging-dryrun-classification.md) | methodology | published | 2026-07-15 | 2026-07-15 |
 | [Methodology — Commit the test harness; don't let verification evaporate](../kb-notes/methodology-commit-the-test-harness.md) | methodology | published | 2026-06-04 | 2026-06-04 |
 | [Methodology — Cosmetic relabel via a display-label map, not a stored-value rename](../kb-notes/methodology-display-label-map-vs-data-rename.md) | methodology | published | 2026-05-31 | 2026-05-31 |
+| [Methodology — count what a change takes as well as what it gives](../kb-notes/methodology-count-what-a-change-takes-as-well-as-what-it-gives.md) | methodology | published | 2026-12-30 | 2026-12-30 |
 | [Methodology — derive pathway check-offs from live articulation data, never bake them](../kb-notes/methodology-live-derived-pathway-checkoffs.md) | methodology | published | 2026-07-10 | 2026-07-10 |
 | [Methodology — Derive whitelists from rendered DOM, not hardcoded lists](../kb-notes/methodology-derive-from-dom.md) | methodology | published | 2026-05-27 | 2026-05-27 |
 | [Methodology — elicit curation doctrine with small, grounded, curated scenario batches (not the firehose)](../kb-notes/methodology-curated-scenario-batches-doctrine-elicitation.md) | methodology | published | 2026-07-14 | 2026-07-14 |
@@ -598,6 +599,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Playbook — where a college's local subject title comes from](../kb-notes/playbook-local-subject-title-sources.md) | playbook | internal | 2026-11-22 | 2026-11-27 |
 | [Playbook: gated bulk auto-curation (dry-run → md5-pinned server-side apply)](../kb-notes/playbook-gated-bulk-autocuration.md) | playbook | published | 2026-06-12 |  |
 | [Playbook: unattended news aggregation into a live dashboard tab](../kb-notes/playbook-cpl-news-aggregation.md) | playbook | published | 2026-06-21 |  |
+| [Put right a record read from the wrong page](../kb-notes/playbook-put-right-a-record-read-from-the-wrong-page.md) | playbook | published | 2026-12-30 | 2026-12-30 |
 | [Re-keying a shared DB from a committed re-mint alias map](../kb-notes/playbook-rekey-shared-db-from-alias-map.md) | playbook | published | 2026-06-15 | 2026-06-15 |
 | [Resume a long multi-agent workflow across task death, model swaps, and spend caps](../kb-notes/playbook-resume-long-workflow-across-failures.md) | playbook | published | 2026-07-12 |  |
 | [Resuming a frozen session — check main before rebuilding its in-flight work](../kb-notes/playbook-resume-frozen-session-check-main-first.md) | playbook | published | 2026-06-02 | 2026-06-02 |
@@ -642,7 +644,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Statewide Collaborative (CCC) credit recommendations are not housed at one college](../kb-notes/reference-statewide-credit-recommendations.md) | reference | published | 2026-06-25 | 2026-06-25 |
 | [The articulated-and-waiting backlog is almost entirely basic military service credit](../kb-notes/reference-the-waiting-credit-backlog-is-basic-military-service.md) | reference | published | 2026-08-11 | 2026-08-11 |
 | [The authoritative statewide MAP exhibit is the raw row with Collaborative Type == "CCC](../kb-notes/reference-authoritative-statewide-exhibit-signal.md) | reference | published | 2026-06-28 | 2026-12-27 |
-| [The Catalog Commons List norms, what every common reference's List shares and what stays different](../kb-notes/reference-catalog-commons-list-norms.md) | reference | published | 2026-11-01 | 2026-12-27 |
+| [The Catalog Commons List norms, what every common reference's List shares and what stays different](../kb-notes/reference-catalog-commons-list-norms.md) | reference | published | 2026-11-01 | 2026-12-30 |
 | [The CCCCO house voice — how our outward writing should read](../kb-notes/reference-cccco-house-voice.md) | reference | internal | 2026-09-01 | 2026-10-26 |
 | [The CCCCO style guide and brand basics — the usage, names and colors our writing follows](../kb-notes/reference-cccco-style-guide.md) | reference | internal | 2026-09-30 | 2026-09-30 |
 | [The CPL guiding question, and why sufficiency is not equivalence](../kb-notes/reference-the-cpl-guiding-question.md) | reference | published | 2026-09-05 | 2026-09-05 |

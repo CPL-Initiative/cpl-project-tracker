@@ -1,0 +1,545 @@
+{
+ "session": "S880",
+ "college": "Copper Mountain College",
+ "table": "public.program_requirement_records",
+ "status": "applied",
+ "round": 6,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_6.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql",
+ "batch": "plo_copper_mountain_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_copper_mountain_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/copper_mountain.json"
+ ],
+ "counts": {
+  "records": 51,
+  "programs_filled": 3,
+  "outcomes_added": 12,
+  "by_rule": {
+   "own_page_set_of_the_program": {
+    "programs": 3,
+    "outcomes": 12,
+    "flag": "outcomes_shared_by_the_programs_options",
+    "confidence": 75,
+    "rule": "the record's own catalog page prints one set for a program, and the record is one of the program's options"
+   }
+  },
+  "kept_as_they_are": 46,
+  "left_with_none": 2,
+  "left_with_none_by_reason": {
+   "the only list its catalog page prints is another program's (the Adult High School Diploma, 43192)": 1,
+   "the only list the catalog prints for History is another program's (the transfer degree, 44066)": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "14710",
+   "title": "General Business",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "14711",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "14715",
+   "title": "Computer Information Systems",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "14716",
+   "title": "Computer Programming",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "14719",
+   "title": "Automotive Technology",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "14737",
+   "title": "Vocational Nursing",
+   "award": "A.S. Degree",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16657",
+   "title": "Registered Nursing",
+   "award": "A.S. Degree",
+   "holds": 9,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18518",
+   "title": "Liberal Arts: Arts and Humanities",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19796",
+   "title": "Computer Information Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "20093",
+   "title": "Computer Programming",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "20094",
+   "title": "Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24229",
+   "title": "GED Certificate of Completion",
+   "award": null,
+   "holds": 0,
+   "why": "the only list its catalog page prints is another program's (the Adult High School Diploma, 43192)"
+  },
+  {
+   "control_number": "30387",
+   "title": "Qualified Early Childhood Educator: Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30827",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31670",
+   "title": "Culinary Arts",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32285",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32579",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32617",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33381",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33793",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33932",
+   "title": "Automotive Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35004",
+   "title": "Transmission Service, Repair, and Overhaul",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35005",
+   "title": "Alternative Fuel Vehicles",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35006",
+   "title": "Steering and Suspension Service",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35007",
+   "title": "Engine Performance and Driveability",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35055",
+   "title": "Heating and Air Conditioning Service and Repair",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36526",
+   "title": "Computer Network Supervisor",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36808",
+   "title": "Desert Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38512",
+   "title": "Computer-Aided Design and Drafting",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41085",
+   "title": "Hospitality Management",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41580",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42113",
+   "title": "Chemistry",
+   "award": "A.S. T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42177",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42178",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42932",
+   "title": "Wildland Fire Technology (Noncredit)",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42946",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43132",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43192",
+   "title": "Adult High School Diploma",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43282",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43302",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43422",
+   "title": "Residential Construction and Maintenance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43428",
+   "title": "Wildland Fire Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43430",
+   "title": "Residential Construction and Maintenance (Noncredit)",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43854",
+   "title": "History",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "the only list the catalog prints for History is another program's (the transfer degree, 44066)"
+  },
+  {
+   "control_number": "44066",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44517",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45594",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A.A- T Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46529",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "14751",
+   "title": "Fire Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set above the program's two awards, the degree and the certificate; this is the degree",
+   "printed": "p.99 FIRE TECHNOLOGY – Associate in Science",
+   "address": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=99",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of the Fire Technology Program, the student will identify minimum qualifications and entry-level skills for fire fighter hiring. The student will be able to describe the following elements: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and fire fighter probationary process. Students will identify fire service history, culture and diversity. (ILOs: Personal Development)",
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Upon completion of the Fire Technology Program, the student will demonstrate the ability to analyze, appraise and evaluate fire and emergency incidents and identify components of emergency management and fire fighter safety including: Size-up, report on conditions, Incident Command System; RECEO; 10 Standard Firefighting Orders; 18 Situations that Shout “Watch Out”; and common factors associated with injuries and line of duty deaths. (ILOs: Communication, Critical Thinking, and Personal Development)",
+     "lines": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Upon completion of the Fire Technology Program, the student will be able to identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety. (ILOs: Information Competency)",
+     "lines": [
+      12,
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Upon completion of the Fire Technology Program the student will be able to analyze the causes of fire, determine extinguishing agents and methods, differentiate the stages of the fire and fire development, and compare methods of heat transfer. (ILOs: Critical Thinking)",
+     "lines": [
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Upon completion of the Fire Technology Program, the student will be able to calculate flow requirements for fire apparatus, diagram a pump and plumbing schematic for fire apparatus, and apply mathematic formulae to hydraulics problems. (ILOs: Critical Thinking)",
+     "lines": [
+      19,
+      20,
+      21
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Upon completion of the Fire Technology Program, the student will identify and describe the apparatus used in the fire service, and the equipment and maintenance of fire apparatus and equipment. (ILOs: Personal Development)",
+     "lines": [
+      22,
+      23
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Upon completion of the fire technology program, the student will identify and describe common types of building construction and conditions associated with structural collapse and firefighter safety. (ILOs: Critical Thinking)",
+     "lines": [
+      24,
+      25
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Upon completion of the Fire Technology Program the student will differentiate between fire detection and fire suppression systems. Student will design and diagram a wet and dry fire protection system, and identify alarm system components and their operations. (ILOs: Critical Thinking)",
+     "lines": [
+      26,
+      27,
+      28
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18519",
+   "title": "Liberal Arts Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the A.A. degree in Liberal Arts, above its areas of emphasis, and this is one of them",
+   "printed": "p.109 LIBERAL ARTS: Social & Behavioral Sciences – Associate in Arts",
+   "address": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=109",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a familiarity with and an understanding of the principles, theories, and paradigms of thought related to multiple areas of study including Math, Sciences, Arts, Humanities, Social and Behavioral Sciences through appropriate competency with vocabulary, methods of investigation, critical analysis, and decision making. (ILOs: Communication, Critical Thinking, Ethics and Personal Development)",
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Utilize effective skills and techniques to gather, process, and express diverse types of content and meaning for varied purposes to diverse audiences. (ILOs: Communication and Information Competency)",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18520",
+   "title": "Liberal Arts: Mathematics & Science",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the A.A. degree in Liberal Arts, above its areas of emphasis, and this is one of them",
+   "printed": "p.109 LIBERAL ARTS: Mathematics & Science – Associate in Arts",
+   "address": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=109",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a familiarity with and an understanding of the principles, theories, and paradigms of thought related to multiple areas of study including Math, Sciences, Arts, Humanities, Social and Behavioral Sciences through appropriate competency with vocabulary, methods of investigation, critical analysis, and decision making. (ILOs: Communication, Critical Thinking, Ethics and Personal Development)",
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Utilize effective skills and techniques to gather, process, and express diverse types of content and meaning for varied purposes to diverse audiences. (ILOs: Communication and Information Competency)",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Copper Mountain College statement empties the 3 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_copper_mountain_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-30T11:02Z",
+  "rows_with_no_outcome": 5,
+  "same_records_as_committed": true
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_copper_mountain_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 3,
+  "with_outcomes": 3,
+  "outcomes": 12
+ },
+ "live_select_result": {
+  "rows": 3,
+  "with_outcomes": 3,
+  "outcomes": 12,
+  "read_at": "2026-12-30T17:03Z",
+  "apply_run": 52797462754
+ }
+}

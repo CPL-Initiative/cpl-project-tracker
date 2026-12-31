@@ -76,6 +76,7 @@
     IN + " .cplpyq-rows .go { font-weight:700; }",
     /* A certification in the panel beside the page: one that stands for several names each. */
     IN + " .cplpyq-one + .cplpyq-one { margin-top:18px; padding-top:14px; border-top:1px solid var(--border); }",
+    IN + " .cplpyq-door { margin:16px 0 0; } " + IN + " .cplpyq-both { display:flex; flex-wrap:wrap; gap:0 18px; align-items:baseline; }",
     "@container cplpf (max-width:560px) { " + [
       IN + " .cplpyq .far { display:none; }",
       CARD + " .cplpyq { grid-column:1 / -1; }",
@@ -202,8 +203,9 @@
       if (!rating && !certified(t, { name: name })) return;
       var shown = comma(t.bare(name)), k = low(shown).join(""), it = by[k];
       if (had[k]) return;
-      if (!it) out.push(it = by[k] = { kind: "adopt", name: shown, issuer: heldBy([name]) || (rating || {}).issuer || "", codes: [], colleges: [], rated: {}, n: out.length, fit: title ? fits(own(name), title)[1] : 0 });
+      if (!it) out.push(it = by[k] = { kind: "adopt", name: shown, issuer: heldBy([name]) || (rating || {}).issuer || "", names: [], codes: [], colleges: [], rated: {}, n: out.length, fit: title ? fits(own(name), title)[1] : 0 });
       if (it.codes.indexOf(c) < 0) it.codes.push(c);
+      it.names.push(name, (rating || {}).card || name);
       if (rating) it.rated[c] = rating;
       colleges.forEach(function (x) { if (it.colleges.indexOf(x) < 0) it.colleges.push(x); });
     }
@@ -275,7 +277,7 @@
     var m = /^(.+?)\s*\(([A-Z]{3,6})\)\s*(.*)$/.exec(n), w = m ? m[1].split(/\s+/) : [], i = w.length, k = m ? m[2].length : 0;
     if (!m) return "";
     for (; i > 0 && k > 0; i--) if (!LITTLE.test(w[i - 1])) { if (w[i - 1].charAt(0).toUpperCase() !== m[2].charAt(k - 1)) return ""; k--; }
-    return k ? "" : w.slice(0, i).concat(m[2], m[3] || []).join(" ").replace(/\s+(certification|certificate|credential|license)$/i, "");
+    return k ? "" : w.slice(0, i).concat(m[2], m[3] || []).join(" ").replace(/\s+,/g, ",").replace(/\s+(certification|certificate|credential|license)$/i, "");
   }
   function label(it) {
     var n = comma(it.name).replace(CODES, ""), o = /\bOSHA\s*-?(10|30)\b/i.exec(n), s = it.twin ? "" : it.short || lettered(n), first = (it.by || "").toLowerCase().split(/\s/)[0];
@@ -313,7 +315,10 @@
   // credited course 40 times in 100 and faculty interpretation 15. So the first is a chip on a card, and the second waits
   // in the course's details.
   function strong(it) { return it.kind === "request" && it.tier === 1; }
-  function evidence(it) { return TIER[it.tier] + ": " + it.hit + " of its " + several(it.areas, "skill area") + " matched"; }
+  // CPL-AI drew the skill areas from the course's outline and looked for each in the certification: the count is the course's.
+  function evidence(it) {
+    return TIER[it.tier] + ": " + (it.hit === it.areas && it.areas > 1 ? "all " + it.areas + " of the course’s skill areas" : it.hit + " of the course’s " + several(it.areas, "skill area")) + " matched";
+  }
   // How many of each kind n chips hold: every kind there is has one while there is room, and the first kinds take what is left.
   function deal(sizes, n) {
     var on = sizes.filter(Boolean).length, one = on ? Math.max(1, Math.floor(n / on)) : 0, left = n;
@@ -407,9 +412,11 @@
   }
 
   /* ── Its place ── */
-  // The Credential Catalog's own request, in the bar below the page. A card already being reviewed takes none, so it opens.
+  // The Credential Catalog's own request, in the bar below the page, for the course where a course asks: its form shows the
+  // college that course's evidence. A card already being reviewed takes none, so it opens.
+  function query(pairs) { return pairs.filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&"); }
   function ask(t, it, opener) {
-    var q = [["credential", it.card], ["issuer", it.issuer], ["college", t.rec.college]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
+    var q = query([["credential", it.card], ["issuer", it.issuer], ["college", t.rec.college], ["course", it.course]]);
     t.P.bar({ college: t.rec.college, what: it.name, exhibits: [], opener: opener, url: CATALOG + "?" + q, heading: it.see ? "In the Credential Catalog" : it.kind === "adopt" ? "Request Adopt" : "Request",
       via: it.see ? "Under review." : "Faculty decide.", frameTitle: "The Credential Catalog on " + it.name });
   }
@@ -417,6 +424,28 @@
   function asks(t, it) {
     var says = it.see ? "See its review" : it.kind === "adopt" ? "Request Adopt" : "Request", go = t.opens(t.F.word(says, function () { ask(t, it, go); }), true);
     return t.named(go, says + ": " + it.name + (it.kind === "adopt" ? " for " + it.course : "") + ", in the bar below");
+  }
+  function both(t, a, b) { return b ? t.el("div", "cplpyq-both", [a, b]) : a; }
+  // What stands behind the rating, for the college alone: each skill beside the course outcome that asks for it.
+  function proof(t, it) {
+    if (t.k.student) return null;
+    var college = t.rec.college, go = t.opens(t.F.word("Evidence", function () {
+      t.P.bar({ college: college, what: it.name, exhibits: [], opener: go, heading: "Evidence", via: it.course + " at " + college, frameTitle: "Evidence for " + it.name,
+        url: CATALOG + "evidence/?" + query([["credential", it.card], ["issuer", it.issuer], ["college", college], ["course", it.course]]) });
+    }), true);
+    return t.named(go, "Evidence: " + it.name + " for " + it.course + ", in the bar below");
+  }
+  // The certification's own page (cpl_pathways_credential.js): every college that gives credit for it, the classes that lead
+  // to it and the programs it counts in. The Catalog's file says whether it has one, so the word comes when that lands.
+  function door(t, it) {
+    var at = t.el("p", "cplpyq-door"), names = each(it).reduce(function (all, x) { return all.concat((x.of || []).map(function (c) { return c.name; }), x.names || []); }, []);
+    at.hidden = true;
+    if (t.k.toCredential) t.k.toCredential(names).then(function (go) {
+      if (!go) return;
+      at.appendChild(t.named(t.F.word("Colleges and classes", go), "Colleges and classes for " + it.name));
+      at.hidden = false;
+    });
+    return at;
   }
   function place(t, it, opener) {
     var body = t.el("div", "cplpw-cside-body cplpw-rhere"), at = t.rec.college, all = each(it);
@@ -430,11 +459,12 @@
         if (ai.length) one.appendChild(t.quiet("CPL-AI rated it by the skill areas it shares with " + (ai.length < x.codes.length ? t.plain.said(ai) : ai.length > 1 ? "these courses" : "this course") + ". Faculty decide."));
         one.appendChild(t.el("ul", null, x.codes.map(function (code) {
           var r = (x.rated || {})[code], go = r ? asks(t, r) : t.opens(t.F.word("Request Adopt", function () { t.k.openPart({ course: code, adopt: true, card: true }, go); }));
-          return t.el("li", null, [t.el("span", "t", [code, t.title(code)].filter(Boolean).join(", ")), r ? t.el("span", "k", evidence(r)) : null, r ? go : t.named(go, "Request Adopt: " + x.name + " for " + code)]);
+          return t.el("li", null, [t.el("span", "t", [code, t.title(code)].filter(Boolean).join(", ")), r ? t.el("span", "k", evidence(r)) : null, r ? both(t, go, proof(t, r)) : t.named(go, "Request Adopt: " + x.name + " for " + code)]);
         })));
       }
       body.appendChild(one);
     });
+    body.appendChild(door(t, it));
     t.P.side(t.rec, all.length > 1 ? label(it) : it.name, "Resize the certification", body, opener, { sub: it.issuer || "" });
   }
 
@@ -490,7 +520,7 @@
       var says = t.quiet("Rated by CPL-AI. Faculty decide.");
       says.title = "CPL-AI compares the certification’s skill areas with this course’s outline.";
       var sec = t.el("section", kind, [t.h3(head), says]), ul = t.el("ul", "cplpyc-rows", some.map(function (it) {
-        return t.el("li", null, [t.el("b", null, t.F.slashed(comma(it.name))), t.el("span", null, (it.colleges.length ? "Credited at " + several(it.colleges.length, "college") + ". " : "") + evidence(it)), asks(t, it)]);
+        return t.el("li", null, [t.el("b", null, t.F.slashed(comma(it.name))), t.el("span", null, (it.colleges.length ? "Credited at " + several(it.colleges.length, "college") + ". " : "") + evidence(it)), both(t, asks(t, it), proof(t, it))]);
       })), word = t.some(ul, FEW, "See all " + some.length + " certifications", "Show the first " + FEW);
       sec.appendChild(ul);
       if (word) sec.appendChild(t.words([word]));

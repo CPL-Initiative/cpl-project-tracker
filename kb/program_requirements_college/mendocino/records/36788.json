@@ -4,44 +4,9 @@
  "shape": "certificate",
  "title": "CSU GE Breadth",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=78",
+ "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=150",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 12371,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 12371,
-    "output_tokens": 1594,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1594,
-  "output_tokens_details": {
-   "thinking_tokens": 474
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.08136,
- "ms": 14185,
- "seconds": 14.5,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -62,7 +27,19 @@
     "POLSC1000",
     "SOC200"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "ANT201",
+    "ART209",
+    "BIO202",
+    "CHM200",
+    "COMMC1000",
+    "ENGLC1001",
+    "HST208",
+    "MTH121",
+    "MUS207",
+    "POLSC1000",
+    "SOC200"
+   ],
    "none_placed": true,
    "pass": false
   },
@@ -111,7 +88,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Mendocino College General Education 2026-2027",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
@@ -137,58 +114,32 @@
   },
   "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "ANT 201",
-    "why": "Appears only in the Mendocino College local GE pattern lists (Area 4 and Studies in Culture), not in a CSU GE Breadth certificate section; the text has no section for this award."
-   },
-   {
-    "code": "ART 209",
-    "why": "Not in the text as printed; the local GE list prints ARTH 209 Art Appreciation, and the text has no CSU GE Breadth certificate section."
-   },
-   {
-    "code": "BIO 202",
-    "why": "Appears only in the local GE pattern's natural science lists; the text has no CSU GE Breadth certificate section."
-   },
-   {
-    "code": "CHM 200",
-    "why": "Appears only in the local GE pattern's natural science lists; the text has no CSU GE Breadth certificate section."
-   },
-   {
-    "code": "COMM C1000",
-    "why": "Appears only in the local GE pattern's Area 1B list; the text has no CSU GE Breadth certificate section."
-   },
-   {
-    "code": "ENGL C1001",
-    "why": "Appears only in the local GE pattern's Area 1B list; the text has no CSU GE Breadth certificate section."
-   },
-   {
-    "code": "HST 208",
-    "why": "Not in the text as printed; the local GE lists print HIST 208 Women in American History, and the text has no CSU GE Breadth certificate section."
-   },
-   {
-    "code": "MTH 121",
-    "why": "Appears only in the local GE pattern's Area 2 list; the text has no CSU GE Breadth certificate section."
-   },
-   {
-    "code": "MUS 207",
-    "why": "Appears only in the local GE pattern's Area 3 list; the text has no CSU GE Breadth certificate section."
-   },
-   {
-    "code": "POLS C1000",
-    "why": "Appears only in the local GE pattern's Area 4 and 4A lists; the text has no CSU GE Breadth certificate section."
-   },
-   {
-    "code": "SOC 200",
-    "why": "Appears only in the local GE pattern's Area 4 list; the text has no CSU GE Breadth certificate section."
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The supplied text (catalog pages 76-77) is the Mendocino College local General Education pattern for associate degrees. It is not the section for the CSU GE Breadth Certificate of Achievement. No requirements, total units, outcomes or careers for that certificate are printed here, so no blocks are recorded. The certificate's own catalog page should be checked.",
-   "The PDF extraction scrambles the multi-column layout. The course lists run under the wrong area headings: Area 2 and Area 3 headings are followed by science courses, and some lines are fragments such as 'Contemporary (3 units)', 'Resuscitation (3 units)' and 'Majors (5 units)'. Even if this local GE pattern were the intended source, area membership could not be read reliably.",
-   "The closed list uses codes ART 209 and HST 208, while the catalog prints ARTH 209 and HIST 208. Possible code changes should be verified.",
-   "The text has typographic splits such as 'IT A 200', 'ST AT C1000' and 'CHM250' as printed."
+   "The 2026-27 catalog does not print this program, so the record holds no course.",
+   "The catalog names no CSU GE Breadth certificate on any page. It prints 'CERTIFICATE OF ACHIEVEMENT' for 'California General Education Transfer Curriculum (Cal-GETC)' (PDF p.150), which is 36789 and has its own record here, and says: 'Please visit your counselor for a current list of Cal-GETC requirements.' The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "39006339282"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52672750487",
+ "hand_filed": {
+  "batch": "reread_20261230_no_course",
+  "confidence": 0,
+  "public": false,
+  "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=150",
+  "retrieved": "2026-12-29 19:39-19:45 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/no-course-records-s881",
+   "by": "S881, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S881, 2026-12-30"
+  },
+  "staged_sha256": "95da8ae0a209a9ba69cd911899c751a3404f20154c39048f48666c964df52aee",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (12 listed)"
+ }
 }

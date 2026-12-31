@@ -1,11 +1,11 @@
 ---
 title: "CPL Pathways, live: the seven views after the front page"
 created: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [plan, cpl-pathways]
 kb-status: internal
 related:
-  - "[[my-college-action-page]]"
+  - "[[docs/reference/lanes/cpl-pathways]]"
   - "[[cpl_pathways_lessons]]"
 ---
 
@@ -37,7 +37,7 @@ The rule goes in `kb/_build_program_ladders.py`: `pathways` in each college's fi
 
 ## Public and signed-in
 
-Public: all seven views, for students and colleges, with Get credit, the list and Request Adopt. Signed in (`roepSession()`), below the public part: record checks, gaps, the collection status line, *Confirmed*, *Fails a check*, the bachelor's *curate* side, the build footnote.
+Public: all seven views, for students and colleges, with Get credit, the list and Request Adopt. Signed in (`roepSession()`), below the public part: record checks, gaps, the collection status line, *Low confidence*, *Fails a check*, the bachelor's *curate* side, the build footnote.
 
 ## Pull request 1: pathway, and any other program
 
@@ -72,7 +72,7 @@ A stop without a source is absent for a student; the College view may name the o
 - Jobs that usually need a bachelor's, registered nursing among them, are absent.
 - The mock omits reinforcing ironworkers, $27 to $30. The stop reads **$27 to $48 an hour**, and so does Sierra's line.
 
-**Left out by the mock.** In sight: catalog year and link, *Checked record* or confidence, "or" alternatives, *confirm your plan with a counselor*. Folded: program outcomes, industry certifications, equivalent and differing units. *By term*: only the 4 programs with a map read; the stored note on the rest never prints. Gone as repeats: the up-to meter, the along-the-map figure. Hand-built pages: Cerritos's fold in; Foothill's and the 45 bachelor's cards open from the bachelor's stop. Gone: their status selector, which relabels one browser, and PDF, now *Print or save*.
+**Left out by the mock.** In sight: catalog year and link, the record's confidence, "or" alternatives, *confirm your plan with a counselor*. Folded: program outcomes, industry certifications, equivalent and differing units. *By term*: only the 4 programs with a map read; the stored note on the rest never prints. Gone as repeats: the up-to meter, the along-the-map figure. Hand-built pages: Cerritos's fold in; Foothill's and the 45 bachelor's cards open from the bachelor's stop. Gone: their status selector, which relabels one browser, and PDF, now *Print or save*.
 
 **Files.** New `cpl_pathways_way.js`; `kb/_build_program_ladders.py` and its rebuilt folder (CI fails on a stale file); `cpl_pathways.js`, `a11y.config.js`.
 

@@ -43,13 +43,13 @@
 
   /* ── The figures ── */
   function figures(rows) {
-    var seen = {}, f = { all: rows.length, here: 0, adopt: 0, uncounted: 0, colleges: 0, checked: 0 };
+    var seen = {}, f = { all: rows.length, here: 0, adopt: 0, uncounted: 0, colleges: 0, low: 0 };
     rows.forEach(function (r) {
       seen[r.college] = true;
       if (r.here == null) f.uncounted++;
       if (r.here > 0) f.here++;
       if (r.adopt > 0) f.adopt++;
-      if (r.checked) f.checked++;
+      if (r.low) f.low++;
     });
     f.colleges = Object.keys(seen).length;
     return f;
@@ -233,7 +233,8 @@
     V.sierra = F.el("form", null, [h2,
       F.el("div", "cplpf-say", [F.el("label", null, [V.sayText = document.createTextNode(""), V.say]), V.sayGo]), V.sayNote,
       F.el("p", "cplpf-quiet", ["Leave out personal details. ",
-        F.word("Guided choices", function () { now.go({ view: "guide" }); })])]);
+        F.word("Guided choices", function () { now.go({ view: "guide" }); }), " \u00a0 ",
+        F.word("Adult schools", function () { now.go({ college: "", site: "*" }); })])]);
     V.sierra.setAttribute("aria-labelledby", "cplpf-guided");
     V.sierra.addEventListener("submit", function (e) { e.preventDefault(); askHer(); });
     V.searches = F.el("p", "cplpf-try", ["Popular searches"].concat(SEARCHES.map(function (w) {
@@ -345,19 +346,19 @@
     V.note.textContent = ctx.note || "";
     V.note.hidden = !ctx.note;
   }
-  // A signed-in reviewer's own part, under the public page: the records a person has confirmed, and the records' checks.
+  // A signed-in reviewer's own part, under the public page: the programs with low confidence, and the records' checks.
   function paintChecks(ctx, f) {
-    var F = window.CPL_PATHWAYS_FRAME, key = ctx.reviewer && !ctx.reading && !ctx.failed ? String(f.checked) : "";
+    var F = window.CPL_PATHWAYS_FRAME, key = ctx.reviewer && !ctx.reading && !ctx.failed ? String(f.low) : "";
     if (V.checksKey === key) return;
     V.checksKey = key;
     F.clear(V.checks);
     V.checks.hidden = !key;
     if (!key) return;
-    V.checks.appendChild(F.el("h3", "cplpf-h3", "Record checks, for signed-in reviewers"));
-    var n = F.word(num(f.checked), function () { now.go({ f: "conf" }); });
+    V.checks.appendChild(F.el("h3", "cplpf-h3", "Catalog checks, for signed-in reviewers"));
+    var n = F.word(num(f.low), function () { now.go({ f: "low" }); });
     n.className += " cplpf-fig";
     V.checks.appendChild(F.el("ul", "cplpf-three", [
-      F.card([n, F.el("p", null, "records a person confirmed")]),
+      F.card([n, F.el("p", null, "programs with low confidence")]),
       F.card([F.word("Records that fail a check", function () { now.checks(); }), F.el("p", null, "Every college, in Program Requirements")])]));
   }
   function draw(ctx) {

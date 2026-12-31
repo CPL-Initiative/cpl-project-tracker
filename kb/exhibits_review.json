@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-30T07:40:46Z",
+ "written_at": "2026-12-30T15:39:13Z",
  "sources": {
-  "procedures_run": "2026-12-29T16:01:46Z",
+  "procedures_run": "2026-12-30T15:39:07Z",
   "suggestions": "2026-12-30T07:40:38Z",
   "statewide": "2026-12-30T07:17:35",
   "audit": "2026-12-30T07:40:16+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-30T07:40:43Z",
+   "at": "2026-12-30T15:39:09Z",
    "decided": []
   }
  },
@@ -21,7 +21,7 @@
   },
   "aligned": {
    "n": 0,
-   "of": 0
+   "of": 1
   },
   "saved_not_folded": 0,
   "settled_since_run": 0,
@@ -177,12 +177,15 @@
   }
  ],
  "steps": {
-  "Proposed": 0,
+  "Proposed": 1,
   "Wording check": 0,
   "Two issuers": 0,
   "Conflict with the reference": 0
  },
- "colleges": [],
+ "colleges": [
+  "Las Positas College",
+  "Santa Ana College"
+ ],
  "issuers": [
   "A.B. Miller High School",
   "Adobe",
@@ -1002,6 +1005,6 @@
   ]
  },
  "held": [
-
+  {"raw": "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Valley HS", "step": "Proposed", "why": "the classifier is unsure (0.80)", "colleges": [1], "title": "Automotive Maintenance and Light Repair", "issuer": "Valley High School", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPCXH-IAMI1-1-001"], "art": [1], "could": [0], "basis": "", "same": false, "courses_key": "teaches:Automotive Maintenance and Light Repair", "credit_recs": [], "confidence": 0.8, "under": ["Auto LMR I & II (UC) -Rancho Alamitos High School", "Automotive Maintenance Light Repair I & II - Los Amigos High School", "Automotive Maintenance Light Repair I & II-Santiago High School", "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School", "SUMMIT HIGH SCHOOL- Automotive Maintenance Light Repair 3"], "under_count": 5, "exists": true, "trainers": ["Santiago High School"]}
  ]
 }

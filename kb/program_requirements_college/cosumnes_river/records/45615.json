@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understand, identify, and recognize the elements of music (e.g., melody, rhythm, harmony, and form).",
+    "Situate musical elements of a particular piece or genre within a broader social, cultural, and historical context.",
+    "Compare and contrast musical styles and traditions historically and globally, using culturally-relevant vocabulary.",
+    "Express their knowledge, observations, and opinions on music using specialized vocabulary."
+   ],
    "careers": []
   },
   "blocks": [
@@ -172,5 +177,60 @@
    "The text prints no program learning outcomes and no careers for this certificate; the excerpt may have ended before an outcomes section on a later page."
   ]
  },
- "extracted_run": "39047009824"
+ "extracted_run": "39047009824",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cosumnes_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=504",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Music Theory",
+   "printed_award": "Certificate",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cosumnes_river.json",
+   "key": "p.504 Music Theory – Certificate"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understand, identify, and recognize the elements of music (e.g., melody, rhythm, harmony, and form).",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Situate musical elements of a particular piece or genre within a broader social, cultural, and historical context.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Compare and contrast musical styles and traditions historically and globally, using culturally-relevant vocabulary.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Express their knowledge, observations, and opinions on music using specialized vocabulary.",
+    "lines": [
+     9,
+     10
+    ]
+   }
+  ]
+ }
 }

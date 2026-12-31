@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop a static website containing images, text, tables, forms and other related web page elements where all linked pages have a common design and appearance.",
+    "Create and manipulate web-optimized digital images and interactive/animated content for inclusion in web environments.",
+    "Use a variety of web development tools to create dynamic, data-driven, interactive web pages that include server-side and client-side behaviors.",
+    "Integrate web and database systems to accept, store, analyze, and retrieve data to populate dynamic web content."
+   ],
    "careers": []
   },
   "blocks": [
@@ -238,5 +243,62 @@
    "CIS 127 and CIS 149 are marked with * for prerequisites and/or corequisites."
   ]
  },
- "extracted_run": "39006383070"
+ "extracted_run": "39006383070",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=115",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "WEB DEVELOPMENT, PROGRAMMING AND SCRIPTING",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "15085",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.115 WEB DEVELOPMENT, PROGRAMMING AND SCRIPTING – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop a static website containing images, text, tables, forms and other related web page elements where all linked pages have a common design and appearance.",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create and manipulate web-optimized digital images and interactive/animated content for inclusion in web environments.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Use a variety of web development tools to create dynamic, data-driven, interactive web pages that include server-side and client-side behaviors.",
+    "lines": [
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Integrate web and database systems to accept, store, analyze, and retrieve data to populate dynamic web content.",
+    "lines": [
+     11,
+     12
+    ]
+   }
+  ]
+ }
 }

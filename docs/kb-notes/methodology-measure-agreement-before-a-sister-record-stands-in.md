@@ -8,7 +8,7 @@ obsidian-folder: cpl-project-tracker/kb-notes
 related:
   - "[[CLAUDE]]"
   - "[[program_requirements_harvest_lessons]]"
-  - "[[my-college-action-page]]"
+  - "[[docs/reference/lanes/cpl-pathways]]"
 artifacts:
   - kb/_sister_outcomes.py
   - kb/sister_outcomes.json

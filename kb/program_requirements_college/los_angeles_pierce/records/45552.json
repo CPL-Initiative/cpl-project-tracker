@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply cGMP, safety, and ethical practices to carry out biomanufacturing operations with accurate documentation and regulatory compliance.",
+    "Perform upstream and downstream bioprocess operations (cell culture, bioreactors, purification, and QC assays) using industry-standard instrumentation and techniques.",
+    "Collaborate effectively in a regulated work environment, demonstrating professionalism, problem-solving, and awareness of industry expectations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -196,5 +200,55 @@
    "Printed certificate total of 23 units matches the sum of the listed courses (5+3+4+2+4+5)."
   ]
  },
- "extracted_run": "39006383070"
+ "extracted_run": "39006383070",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=127",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "BIOMANUFACTURING TECHNICIAN",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "45552",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.127 BIOMANUFACTURING TECHNICIAN – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply cGMP, safety, and ethical practices to carry out biomanufacturing operations with accurate documentation and regulatory compliance.",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Perform upstream and downstream bioprocess operations (cell culture, bioreactors, purification, and QC assays) using industry-standard instrumentation and techniques.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Collaborate effectively in a regulated work environment, demonstrating professionalism, problem-solving, and awareness of industry expectations.",
+    "lines": [
+     9,
+     10,
+     11
+    ]
+   }
+  ]
+ }
 }

@@ -1,0 +1,66 @@
+{
+ "_readme": "S881, 2026-12-30, program records that hold no course (Sam opened one on CPL Pathways that day): an earlier round wrote this catalog down as closed without asking it. One page first, the list of degrees and certificates; if it opens, the departments of 30290 Digital Cinema Arts and Industry, 42390 Automotive Collision I-CAR Gold, 21106 and 03768 Computer Programming, and 35421 UAV/UAS Drone Photography and Video. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Cypress College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program, and at what address.",
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the page prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/",
+   "why": "the list of degrees and certificates, every link",
+   "capture_view": true,
+   "links": "/degrees-certificates/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/media-arts-design/",
+   "why": "30290",
+   "capture_view": true,
+   "links": "/degrees-certificates/media-arts-design/",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/automotive-collision-repair/",
+   "why": "42390",
+   "capture_view": true,
+   "links": "/degrees-certificates/automotive-collision-repair/",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/",
+   "why": "21106, 03768",
+   "capture_view": true,
+   "links": "/degrees-certificates/computer-information-systems/",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/photography/",
+   "why": "35421",
+   "capture_view": true,
+   "links": "/degrees-certificates/photography/",
+   "links_cap": 60
+  }
+ ]
+}

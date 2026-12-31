@@ -88,6 +88,25 @@ def differs(filed, page, reader):
     return out + ["the career %r stands on no line" % c for c in filed["record"]["program"]["careers"] if c not in text]
 
 
+def seen_by_rounds(entry, ours, batch):
+    """The records of a later read that a round of outcomes counted, {(slug, control number): True where the round came after the read}, and the
+    ones the round does not see as it found them. A round before the read looked at the page and the outcomes of the record the read took the
+    place of, and held none where it added them itself. A round after it (_program_outcomes_add.SEEN) looked at the record on file, less what
+    the round added. entry is {control number: (slug, college, the manifest's row)}, ours the files by control number."""
+    import _program_outcomes_add as O
+    recs = {slug: O.records(slug) for slug in {slug for slug, _, _ in entry.values()} if slug in O.COLLEGES}
+    counted, wrong = {}, []
+    for cn, (slug, _, r) in entry.items():
+        rec = recs.get(slug, {}).get(cn)
+        if not rec:
+            continue
+        after = counted[slug, cn] = batch in O.SEEN.get(slug, ())
+        was = O.before_round(slug, ours[cn]) if after else r["before"]
+        outcomes = O.held(was) if after else [] if "plo_handover" in ours[cn] or "plo_handover" in was else was["outcomes"]
+        wrong += [] if (rec["source_url"], O.held(rec)) == (was["source_url"], outcomes) else [(slug, cn)]
+    return counted, wrong
+
+
 SPOILS = {   # what a copy loses or gains
     "another course code": lambda r: r["blocks"][0]["courses"][0].update(code="ZZZ 999"),
     "a course left out": lambda r: r["blocks"][-1]["courses"].pop(),

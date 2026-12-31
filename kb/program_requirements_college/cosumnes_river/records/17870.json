@@ -150,7 +150,12 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply accurately the basic vocabulary and concepts of at least one social or behavioral science discipline verbally and in writing.",
+    "Examine the possible causes and suggest solutions to introductory problems of a conceptual nature using the methods of at least one social or behavioral scientific discipline.",
+    "Recognize the use and misuse of social and behavioral science concepts in society including politics and the media.",
+    "Describe both verbally and in writing the role of diverse ethnic, religious and social groups in American political, economic and social development."
+   ],
    "careers": []
   },
   "blocks": [
@@ -655,5 +660,63 @@
    "No program outcomes or careers appear in the extracted text."
   ]
  },
- "extracted_run": "39047009824"
+ "extracted_run": "39047009824",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cosumnes_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=433",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Liberal Arts - Social and Behavioral Sciences",
+   "printed_award": "A.A.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cosumnes_river.json",
+   "key": "p.433 Liberal Arts - Social and Behavioral Sciences – A.A."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply accurately the basic vocabulary and concepts of at least one social or behavioral science discipline verbally and in writing.",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Examine the possible causes and suggest solutions to introductory problems of a conceptual nature using the methods of at least one social or behavioral scientific discipline.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize the use and misuse of social and behavioral science concepts in society including politics and the media.",
+    "lines": [
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Describe both verbally and in writing the role of diverse ethnic, religious and social groups in American political, economic and social development.",
+    "lines": [
+     12,
+     13,
+     14
+    ]
+   }
+  ]
+ }
 }

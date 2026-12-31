@@ -27562,6 +27562,27 @@
    "hints": "7ddbd3856a",
    "asked": "2026-12-04"
   },
+  "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Valley HS": {
+   "raw_title": "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Valley HS",
+   "unified_title": "Automotive Maintenance and Light Repair",
+   "issuing_agency": "Valley High School",
+   "training_agency": "Valley High School",
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.88,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "local-trainer-is-agency",
+    "Rule 5f",
+    "high-school-rop",
+    "brand-family",
+    "join-when-likely-one",
+    "Rule 5c"
+   ],
+   "_notes": "Set the cx hint aside because it kept the school name and the CCC issuer. Valley HS is a named school, so Rule 5f makes it both issuer and trainer. The exhibit bundles two courses, Auto MLR I and II (Maintenance and Light Repair). It joins the existing house family 'Automotive Maintenance and Light Repair', which Santiago and Summit HS already issue under, as its program-area umbrella. A person should confirm the two-course bundle grouping.",
+   "rules": "9e81e13014ba",
+   "hints": "0a609f1db3",
+   "asked": "2026-12-30"
+  },
   "Intermediate Automotive Collision Repair I - Credit by Exam (ACRP 4C )": {
    "raw_title": "Intermediate Automotive Collision Repair I - Credit by Exam (ACRP 4C )",
    "unified_title": "Automotive Collision Repair 1 Intermediate",

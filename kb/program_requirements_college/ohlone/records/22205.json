@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to communicate effectively in ASL with multiculturally diverse members of the Deaf Community in all types of settings.",
+    "Apply knowledge and skills in ASL and Deaf culture to demonstrate critical thinking through understanding, advocacy, and advancement of issues that impact the lives of Deaf children and adults.",
+    "Utilize knowledge from Deaf Studies and the ability to communicate in ASL with multiculturally diverse members of the Deaf community at the level that will support employment in various professional and paraprofessional occupations in which ASL and knowledge in Deaf Studies is essential."
+   ],
    "careers": []
   },
   "blocks": [
@@ -231,5 +235,57 @@
   ]
  },
  "extracted_run": "39061732843",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ohlone_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=7",
+   "heading": "STUDENT LEARNING OUTCOMES",
+   "printed_title": "AMERICAN SIGN LANGUAGE AND DEAF STUDIES",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ohlone.json",
+   "key": "p.7 AMERICAN SIGN LANGUAGE AND DEAF STUDIES – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to communicate effectively in ASL with multiculturally diverse members of the Deaf Community in all types of settings.",
+    "lines": [
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply knowledge and skills in ASL and Deaf culture to demonstrate critical thinking through understanding, advocacy, and advancement of issues that impact the lives of Deaf children and adults.",
+    "lines": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize knowledge from Deaf Studies and the ability to communicate in ASL with multiculturally diverse members of the Deaf community at the level that will support employment in various professional and paraprofessional occupations in which ASL and knowledge in Deaf Studies is essential.",
+    "lines": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ]
+ }
 }

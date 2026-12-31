@@ -1,20 +1,20 @@
 // Program records' card, carried into the Program Requirements List's side panel before that view retires (S574; the
 // List norms, "A reference's original views retire once its List does everything they do, one PR each"). Guards:
-//   (1) a read record's panel carries the card's checks in full (Courses, Off the state list, Units, Person's reading)
-//       and its CPL line, under Its checks;
+//   (1) a read record's panel carries the card's checks in full (Confidence, Courses, Off the state list, Units), the
+//       record's confidence first and no word of who read it (Sam, 2026-12-30), and its CPL line, under Its checks;
 //   (2) the flags for the reading procedure, each saying where it sits, and each course row's flag mark;
 //   (3) each course's C-ID, CCN or M-ID chip, and its CPL here number as the word that opens its exhibits;
 //   (4) Side by side opens the record beside its catalog page; a light record carries no Side by side word;
 //   (5) a signed-in reviewer gets Your reading's Confirm and Needs a fix: Confirm posts the one write, the state line
-//       says so, and the Confirmed by a person count moves without a new build;
+//       says so, and the reviewer's filter count moves without a new build;
 //   (6) a visitor gets the reviewers' sign-in, and a sign-in whose read failed says Confirm is left out;
-//   (7) Machine checks only (the waiting filter) is offered to a reviewer only, and #program-requirements/list/waiting and /checked open
-//       those filters;
+//   (7) No reviewer's reading (the waiting filter) is offered to a reviewer only: a visitor's #program-requirements/list/waiting
+//       opens the List on All, and so does /checked, the retired filter of the records a person confirmed, for everyone;
 //   (8) the careers, the source line and the notes for the reading procedure fold below;
 //   (9) no raw hex and no glyph in the panel's code;
 //  (10) a record on a program COCI does not list as active is a row under its own filter only, never under All or Pass
 //       (PR 2 of 3: every way in opens the List);
-//  (11) a reviewer on Waiting gets Read the first waiting record side by side, and the next record follows the List's order;
+//  (11) a reviewer on No reviewer's reading gets Start reading, and the next record follows the List's order;
 //  (12) the dropdowns over the List (District, College, SWP Region, CIP Sector, Sam 2026-10-14) narrow the rows and the
 //       filter counts, and Clear the filters lifts them;
 //  (13) a call's Open it in the List searches the record and opens its panel; a count clears the scope it did not set;
@@ -115,8 +115,7 @@ function words(d, re) { return Array.from(d.querySelectorAll("button")).find((b)
 
 
 const COMMONS_DOC = { schema: 1, rows: [{ key: "requirements", title: "Common Programs",
-  pair: [{ n: 13553, of: 20282, words: "complete at 114 colleges", open: "#program-requirements/list" },
-    { n: 32, of: 20282, words: "confirmed by a person, 28 of them complete", open: "#program-requirements/list", error: null }],
+  pair: [{ n: 13553, of: 20282, words: "complete at 114 colleges", open: "#program-requirements/list" }],
   issues: [{ n: 3380, words: "programs active in COCI whose record fails a check", open: "#program-requirements/list/fail" },
     { n: 3349, words: "programs active in COCI with no record yet", open: "#program-requirements/list/unread" }] }] };
 function full(r) {
@@ -142,6 +141,7 @@ function rich(R) {
   R[0].record.blocks[0].stated = { min: 8, max: 8 };
   R[0].display.courses["WELD 101"].ids = [{ kind: "C-ID", id: "WELD 110", title: "Introduction to Welding" }];
   R[0].display.counts = { here: 2, courses: 4 };
+  R[0].display.checks = { confidence_bar: { value: 88 } };
   R[0].display.gaps = [{ kind: "Alternative not on the state list", owner: "procedure", text: "WELD 102 has an alternative the state file lacks." },
     { kind: "Reader's note", text: "Read from the 2026 addendum." }];
   R[0].display.build = "roep-7";
@@ -156,7 +156,8 @@ const btn = (root, re) => Array.from(root.querySelectorAll("button")).find((b) =
   titleBtn(t.d, "Welding Technology").click(); await settle();
   let p = pnl(t.d);
   const dts = Array.from(p.querySelectorAll("dl.prh-checks dt")).map(txt);
-  check("(1) ⭐ the card's checks in full", ["Courses", "Off the state list", "Units", "Person's reading", "Flags"].every((x) => dts.indexOf(x) >= 0)
+  check("(1) ⭐ the card's checks in full, its confidence first and no person's reading", ["Courses", "Off the state list", "Units", "Flags"].every((x) => dts.indexOf(x) >= 0)
+    && dts[0] === "Confidence" && txt(p.querySelector("dl.prh-checks dd")) === "88 of 100" && dts.indexOf("Person's reading") < 0
     && /4 of 4 placed/.test(txt(p.querySelector("dl.prh-checks"))) && /Equal, 18 units/.test(txt(p.querySelector("dl.prh-checks"))), dts.join("|"));
   check("(1) the CPL line, under Its checks", /2 courses of 4 carry CPL at this college/.test(txt(p.querySelector(".prh-cpl")))
     && Array.from(p.querySelectorAll("h3")).map(txt).indexOf("Its checks") >= 0);
@@ -184,8 +185,7 @@ const btn = (root, re) => Array.from(root.querySelectorAll("button")).find((b) =
   check("(8) the notes for the reading procedure fold, one each", /Notes for the reading procedure \(1\)/.test(txt(p.querySelector("details.prl-pn-notes")))
     && /Read from the 2026 addendum/.test(txt(p.querySelector("details.prl-pn-notes"))));
   const fl = Array.from(t.d.querySelectorAll(".prl-filters button, .prl-filters span")).map(txt);
-  check("(7) a visitor sees Confirmed by a person, not Machine checks only", fl.some((x) => /^Confirmed by a person \(0\)$/.test(x))
-    && !fl.some((x) => /^Machine checks only|^Waiting/.test(x)), fl.join("|"));
+  check("(7) ⭐ a visitor is offered no filter by who read a record", fl.length === 8 && fl[0] === "All (5)" && !fl.some((x) => /person|reviewer|confirm|checked|^Machine checks only|^Waiting/i.test(x)), fl.join("|"));
 
   // ── a light record ──
   const tl = tab({ commons: COMMONS_DOC });
@@ -204,11 +204,11 @@ const btn = (root, re) => Array.from(root.querySelectorAll("button")).find((b) =
   } });
   await settle();
   const flr = Array.from(tr.d.querySelectorAll(".prl-filters button, .prl-filters span")).map(txt);
-  check("(7) ⭐ a reviewer is offered Machine checks only, with its count (S758)", flr[1] === "Machine checks only (3)", flr.join("|"));
+  check("(7) ⭐ a reviewer is offered No reviewer's reading, with its count", flr[1] === "No reviewer's reading (3)", flr.join("|"));
   titleBtn(tr.d, "Welding Technology").click(); await settle();
   p = pnl(tr.d);
   check("(5) ⭐ a reviewer gets Your reading's Confirm and Needs a fix, and the state line", !!btn(p, /^Confirm$/) && !!btn(p, /^Needs a fix$/)
-    && /Machine checks only/.test(txt(p.querySelector(".prl-acts .prh-state"))));
+    && txt(p.querySelector(".prl-acts .prh-state")) === "No reviewer's reading", txt(p.querySelector(".prl-acts .prh-state")));
   // (16) Check alignment beside Confirm and Needs a fix (Sam, 2026-11-04: "We could use that feature on all our commons list views").
   const al = btn(p, /^Check alignment$/), alHint = () => txt(p.querySelector(".prh-verdict .prh-align"));
   check("(16) Your reading offers Check alignment, named for the program", !!al && al.getAttribute("aria-label") === "Check the alignment of Welding Technology");
@@ -232,8 +232,9 @@ const btn = (root, re) => Array.from(root.querySelectorAll("button")).find((b) =
   p = pnl(tr.d);
   check("(5) ⭐ Confirm posts the one write for this record and its fingerprint", posts.length === 1 && posts[0].p_college === "Los Angeles Valley College"
     && posts[0].p_control_number === "10001" && posts[0].p_verdict === "confirm" && posts[0].p_requirements_fp === "fp1", JSON.stringify(posts));
-  check("(5) the state line says who confirmed it", /Confirmed by you/.test(txt(p.querySelector(".prl-acts .prh-state"))), txt(p.querySelector(".prl-acts .prh-state")));
-  check("(5) the save leaves the panel open and says so", /Confirmed\. The record is checked/.test(txt(p.querySelector(".prh-said"))), txt(p.querySelector(".prh-verdict")));
+  check("(5) the state line says who read it", txt(p.querySelector(".prl-acts .prh-state")) === "Read by you, Nov 4", txt(p.querySelector(".prl-acts .prh-state")));
+  check("(5) ⭐ the save leaves the panel open and says the reading counts in the confidence, from the next build",
+    txt(p.querySelector(".prh-said")) === "Saved your reading. The next display build counts it in the record's confidence.", txt(p.querySelector(".prh-said")));
   // (15) Needs a fix, in place (Program records' (12), SkyLoquat 2026-11-04): the note opens, an empty one is not sent, a written one
   // posts and says where it went.
   const fixB = btn(p, /^Needs a fix$/);
@@ -251,7 +252,7 @@ const btn = (root, re) => Array.from(root.querySelectorAll("button")).find((b) =
     txt(p.querySelector(".prh-verdict")));
   btn(p, /^Close$/).click(); await settle();
   const flr2 = Array.from(tr.d.querySelectorAll(".prl-filters button, .prl-filters span")).map(txt);
-  check("(5) the Confirmed and Waiting counts move without a new build", flr2.indexOf("Confirmed by a person (1)") >= 0 && flr2[1] === "Machine checks only (2)", flr2.join("|"));
+  check("(5) the reviewer's filter count moves without a new build", flr2[1] === "No reviewer's reading (2)" && flr2.length === 9, flr2.join("|"));
 
   const te = tab({ commons: COMMONS_DOC, records: rich(JSON.parse(JSON.stringify(RECORDS))), reviewError: true });
   await settle();
@@ -261,12 +262,14 @@ const btn = (root, re) => Array.from(root.querySelectorAll("button")).find((b) =
   // ── the addresses ──
   const tw = tab({ commons: COMMONS_DOC, records: rich(JSON.parse(JSON.stringify(RECORDS))), hash: "#program-requirements/list/waiting" });
   await settle();
-  check("(7) #program-requirements/list/waiting opens that filter", listOf(tw) === "waiting"
-    && rows(tw.d).map((r) => txt(cell(tw.d, r, "Program"))).sort().join("|") === "Accounting|Nursing|Welding Technology", rows(tw.d).map((r) => txt(r)).join("|"));
+  const everyOne = "Accounting|Art History|English as a Second Language|Nursing|Welding Technology";
+  const shown = (t2) => rows(t2.d).map((r) => txt(cell(t2.d, r, "Program"))).sort().join("|");
+  check("(7) ⭐ a visitor's #program-requirements/list/waiting opens the List on All, never on a filter with no word", listOf(tw) === "" && shown(tw) === everyOne, listOf(tw) + " " + shown(tw));
   const tc = tab({ commons: COMMONS_DOC, records: withFull(), hash: "#program-requirements/list/checked" });
   await settle();
-  check("(7) #program-requirements/list/checked opens Confirmed by a person", listOf(tc) === "checked"
-    && rows(tc.d).map((r) => txt(cell(tc.d, r, "Program"))).join("|") === "Welding Technology");
+  check("(7) ⭐ an old #program-requirements/list/checked opens the List on All", !listOf(tc) && shown(tc) === everyOne, listOf(tc) + " " + shown(tc));
+  tc.M.goTo({ view: "records", rshow: "checked" }); await settle();
+  check("(7) and so does an older link's word for it", !listOf(tc) && shown(tc) === everyOne, listOf(tc) + " " + shown(tc));
 
   // ── (10) the off-list records ──
   const to = tab({ commons: COMMONS_DOC });
@@ -364,8 +367,10 @@ const btn = (root, re) => Array.from(root.querySelectorAll("button")).find((b) =
     full(R[1]); Object.assign(R[1], { checked: false, requirements_fp: "fp2", source_url: "https://example.edu/acct" }); return R; })(),
     hash: "#program-requirements/list/waiting" });
   await settle();
-  const first = btn(tn.d, /^Read the first waiting record side by side$/);
-  check("(11) ⭐ a reviewer on Waiting gets Read the first waiting record side by side", !!first);
+  check("(7) ⭐ a reviewer's #program-requirements/list/waiting opens that filter", listOf(tn) === "waiting" && shown(tn) === "Accounting|Nursing|Welding Technology", listOf(tn) + " " + shown(tn));
+  const first = btn(tn.d, /^Start reading$/);
+  check("(11) ⭐ a reviewer on it gets Start reading, and a screen reader hears which record", !!first && first.getAttribute("aria-label") === "Start reading: the first record, beside its catalog page",
+    first && first.getAttribute("aria-label"));
   tn.w.open = function () { return null; };
   first.click(); await settle();
   const split = tn.d.querySelector(".prh-split");

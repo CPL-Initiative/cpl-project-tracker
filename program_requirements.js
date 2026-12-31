@@ -55,7 +55,10 @@
  * rpc/program_record_verdict_add (chatbox/supabase_program_record_verdicts.sql), gated to
  * an allowed reviewer on the server, holding the fingerprint of the requirements the page
  * showed. Since Sam's Open Asks Sheet 67 (2026-10-12, "Every record, from the table") the public
- * reads every record too, and a record no person has checked says Not yet confirmed.
+ * reads every record too. Every record shows its confidence, 0 to 100, and none reads as confirmed
+ * or checked by a person (Sam, 2026-12-30: "we moved away from defining confirmed programs as human
+ * curated and somehow confirmed. Now we are using a confidence score and multiple measures"). A
+ * reviewer's reading is one of the measures behind that score.
  *
  * Records by college (Sam, 2026-10-13: "we don't have to load all the colleges and programs at
  * once if we add a multi-select college/district drop down filter", then: "Provided the links
@@ -90,7 +93,7 @@
     "measure,total_min,total_max,record,checks,checked,checked_at,display";
   /* ── the light index (2026-10-13) ──
      Every record, with only what the views that span colleges count: its name for the search,
-     its state for the waiting and checked signals, and the paths of its checks that recordChecks()
+     its state for a reviewer's waiting signal, and the paths of its checks that recordChecks()
      and machineFails() read (the Records view's glance and its Show filter). Sized on the live
      table's 2,840 records (row_to_json, 2026-10-13): 0.57 MB, 0.72 MB signed in with each
      record's requirements_fp, against 34 MB for every full row; one college's full rows run
@@ -105,12 +108,10 @@
     "dar:idx_display_arithmetic,drv:idx_display_reviewer,here:idx_display_here";
   /* The fingerprint the verdicts compare, stored as a column (idx_fp, program_record_fp(record)). */
   var FP_SELECT = "requirements_fp:idx_fp";
-  /* What only a checked record shows, read for the checked records alone (31 rows, 10 KB): when it
-     was checked, its display build, its program map, and whether its catalog prints outcomes (the
-     first one, or null). The Progress view's parts and headline count these. */
-  var CHECKED_SELECT = "college,control_number,checked_at,build:display->>build,built:display->>built," +
-    "map:display->map->>status,out1:record->program->outcomes->0";
-  /* Who checked it, for the lines a reviewer reads: asked for on their own sign-in (checkerSelect). */
+  /* The day and the name behind a reviewer's "Read by" line: a second read of the read records alone, on a
+     reviewer's own sign-in (checkerSelect). The page's key never makes it, since no view marks or counts a
+     record by who read it (Sam, 2026-12-30). */
+  var CHECKED_SELECT = "college,control_number,checked_at";
   var CHECKER_SELECT = "checked_by";
   /* The gaps behind Drafts for the college, read for every record only when the Catalogs view's
      drafts are asked for (about 5.6 MB); a college whose records are open counts its own. */
@@ -538,7 +539,7 @@
     });
   }
   /* ── the index, and full rows on demand (2026-10-13) ──
-     One read of every record's light row (INDEX_SELECT, CHECKED_SELECT) feeds every view that
+     One read of every record's light row (INDEX_SELECT) feeds every view that
      spans colleges: the Progress view's counts and headline, the Records view's glance and its
      picker, Sam's to-dos and the waiting signals. A record's full row (RECORD_SELECT) is read for
      the colleges the reader picks (college=in.(...)), or by key where a link, a call or the next
@@ -580,16 +581,13 @@
     return Promise.all([
       getAllRows(base + INDEX_SELECT + (withFp ? "," + FP_SELECT : "") + "&order=college,control_number", hdrs,
         INDEX_PAGE, INDEX_PARALLEL),
-      getAllRows(base + CHECKED_SELECT + checkerSelect(hdrs) + "&checked=is.true&order=college,control_number", hdrs)
+      withFp ? getAllRows(base + CHECKED_SELECT + checkerSelect(hdrs) + "&checked=is.true&order=college,control_number", hdrs) : []
     ]).then(function (got) {
       var at = {};
       var out = (got[0] || []).map(function (r) { var p = fromIndex(r); at[keyOf(p)] = p; return p; });
       (got[1] || []).forEach(function (c) {
         var p = at[keyOf(c)];
-        if (!p) return;
-        p.checked_by = c.checked_by; p.checked_at = c.checked_at;
-        p.display.build = c.build; p.display.built = c.built; p.display.map = { status: c.map };
-        p.record = { program: { outcomes: c.out1 == null ? [] : [c.out1] } };
+        if (p) { p.checked_by = c.checked_by; p.checked_at = c.checked_at; }
       });
       return out;
     });
@@ -1152,9 +1150,8 @@
     slot.appendChild(el("p", {}, [collegeCount(here) + " for " + shortCollege(c) + " to correct. ", go, " ", said]));
     return slot;
   }
-  /* A record passes when all four checks hold: every course the state file lists is placed
-     (or its absence explained), nothing the catalog does not print is added, the units add
-     up to the printed total (or the catalog prints none), and a person read it. */
+  /* What a record's checks say: the courses the state file lists that the catalog places, the courses
+     printed beyond that file, whether the units add up to the printed total, and the reading's verdict. */
   function recordChecks(rec) {
     var d = (rec.display && rec.display.checks) || {};
     var c = rec.checks || {};
@@ -1167,10 +1164,30 @@
       placed: cov.placed != null ? cov.placed : c.placed, listed: cov.listed != null ? cov.listed : c.listed,
       additions: d.additions || 0,
       arithmetic: arith,
-      reviewer: reviewer,
-      passes: c.coverage === true && c.invented === true &&
-        (arith === "equal" || arith === "unstated") && (reviewer === "ok" || reviewer === "fix")
+      reviewer: reviewer
     };
+  }
+  /* A record's confidence, 0 to 100, as the display build writes it (checks.confidence_bar), or null. It stands where
+     this page once said who had confirmed a record (Sam, 2026-12-30: "we moved away from defining confirmed programs as
+     human curated and somehow confirmed. Now we are using a confidence score and multiple measures"). A light index row
+     does not hold it: a path into display on every row outruns the public read's limit (S405), so the List's rows draw
+     nothing in its place, and the open record draws the score. */
+  function confidenceOf(p) {
+    var c = p && p.display && p.display.checks && p.display.checks.confidence_bar;
+    return c && typeof c.value === "number" ? c.value : null;
+  }
+  /* The one bar every Commons view draws (commons.js), as CPL Pathways draws it; its number in words until that file lands. */
+  function confidenceNode(n) {
+    var box = el("span", { cls: "prh-conf", text: n + " of 100" }), T = window.CPL_TABS;
+    function paint() {
+      var C = window.CPL_COMMONS;
+      if (!C || typeof C.confBar !== "function") return;
+      box.textContent = "";
+      box.appendChild(C.confBar(n / 100));
+    }
+    if (window.CPL_COMMONS) paint();
+    else if (T && typeof T.loadScript === "function") T.loadScript("commons.js", "CPL_COMMONS", paint);
+    return box;
   }
   function ruleText(b, measure, groups) {
     var unit = measure === "hours" ? "hours" : "units";
@@ -1267,10 +1284,15 @@
       ".prh-rtitle strong { color:var(--text-strong); }",
       ".prh-toggle { font:inherit; font-size:.875rem; font-weight:600; color:var(--cobalt); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; margin-top:4px; }",
       ".prh-toggle:hover { text-decoration-thickness:2px; }",
-      ".prh-checks { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px 12px; min-width:0; margin:0; }",
+      /* Four columns at most, fewer where one would be narrower than its longest label, CONFIDENCE: side by side's
+         record pane is under 200px wide on a 1024px screen. */
+      ".prh-checks { display:grid; grid-template-columns:repeat(auto-fit, minmax(max(87px, calc((100% - 36px) / 4)), 1fr)); gap:6px 12px; min-width:0; margin:0; }",
       ".prh-check { min-width:0; font-size:.875rem; }",
       ".prh-check dt { font-size:.75rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--text-muted); }",
       ".prh-check dd { margin:0; }",
+      ".prh-conf .cmn-cbar { display:inline-flex; align-items:center; gap:6px; max-width:100%; vertical-align:middle; font-variant-numeric:tabular-nums; color:var(--text-body); }",
+      ".prh-conf .cmn-cbar-track { display:inline-block; flex:0 1 64px; width:64px; min-width:24px; height:6px; border-radius:3px; background:var(--surface-subtle); border:1px solid var(--border-strong); overflow:hidden; }",
+      ".prh-conf .cmn-cbar-fill { display:block; height:100%; background:var(--cobalt); }",
       ".prh-cpl { font-size:.875rem; min-width:0; }",
       ".prh-cpl b { color:var(--text-strong); font-variant-numeric:tabular-nums; }",
       ".prh-body { padding:14px; display:grid; gap:16px; }",
@@ -2001,22 +2023,21 @@
     }
     return verdictAt.map[p.college + "|" + p.control_number] || null;
   }
+  /* What a signed-in reviewer reads about a record's reading: who read it and the day, or that no reviewer has. It
+     names a reading and never a status, since a person confirms or checks no record here: its confidence speaks for it
+     (Sam, 2026-12-30: "we moved away from defining confirmed programs as human curated and somehow confirmed. Now we are
+     using a confidence score and multiple measures"). Those words are newer than his November 30 call (11:59 AM PT,
+     call 3; S758), which allowed Confirmed by, Checked by and Machine checks only here, and they win. */
   function stateLine(p) {
     var me = state.review && state.review.email;
     var v = latestVerdict(p);
     if (v && (!p.requirements_fp || v.requirements_fp === p.requirements_fp)) {
       var who = String(v.by_email || "").toLowerCase() === me ? "you" : v.by_email;
       if (v.verdict === "needs_fix") return { text: "Needs a fix, noted by " + who + ", " + monthDay(v.at), waiting: false };
-      return { text: "Confirmed by " + who + ", " + monthDay(v.at) + (v.checked_after ? "" : "; stays unchecked until its checks pass"), waiting: false };
+      return { text: "Read by " + who + ", " + monthDay(v.at) + (v.checked_after ? "" : "; counts once its checks pass"), waiting: false };
     }
-    if (p.checked) return { text: "Checked" + (p.checked_by ? " by " + p.checked_by : "") + (p.checked_at ? ", " + monthDay(p.checked_at) : ""), waiting: false };
-    /* No person has saved a reading: the record shows its machine state, never a not-yet line (Sam, 2026-11-30,
-       11:59 AM PT, call 3; S758). */
-    return { text: v ? "Machine checks only; the requirements changed after the last reading" : "Machine checks only", waiting: true };
-  }
-  /* The source line's words on a checked record; a reviewer's own sign-in also names who read it. */
-  function readAgainst(p) {
-    return p.checked ? "; read against the catalog" + (p.checked_by ? " by " + p.checked_by : "") : "";
+    if (p.checked) return { text: "Read" + (p.checked_by ? " by " + p.checked_by : "") + (p.checked_at ? ", " + monthDay(p.checked_at) : ""), waiting: false };
+    return { text: v ? "No reviewer's reading since the requirements changed" : "No reviewer's reading", waiting: true };
   }
   function verdictError(e) {
     var code = e && e.code, st = e && e.status;
@@ -2096,10 +2117,11 @@
     var forCollege = ((F && F.college) || []).length;
     var lede = "Confirm says the record reads the catalog as printed. " + (fails.length
       ? "The " + fails.join(" and ") + (fails.length === 1 ? " check is" : " checks are") +
-        " not met, so the record stays unchecked after you confirm, until its reading procedure takes the fix and a rerun passes. Needs a fix sends your note to that procedure instead."
-      : "The record passes the three machine checks, so Sierra quotes it already; confirming records that you read it and marks it checked." +
-        (forCollege ? " The " + (forCollege === 1 ? "item" : forCollege + " items") + " for the college stay open with " +
-          shortCollege(p.college) + "; they concern the catalog itself and do not hold the record back." : ""));
+        " not met, so your reading counts once " + (fails.length === 1 ? "it passes" : "they pass") +
+        ". Needs a fix sends your note to the college's reading procedure."
+      : "Your reading counts in the record's confidence." +
+        (forCollege ? " The " + (forCollege === 1 ? "item" : forCollege + " items") + " for the college stay" + (forCollege === 1 ? "s" : "") + " open with " +
+          shortCollege(p.college) + ", since " + (forCollege === 1 ? "it concerns" : "they concern") + " the catalog itself." : ""));
     var said = el("p", { cls: "prh-said", "aria-live": "polite" });
     var confirm = el("button", { cls: "prh-btn", type: "button", text: "Confirm" });
     var fixBtn = el("button", { cls: "prh-btn", type: "button", "aria-expanded": "false", "aria-controls": id + "-fix", text: "Needs a fix" });
@@ -2136,9 +2158,9 @@
       busy(true); said.textContent = "Saving your reading…";
       postVerdict(p, "confirm", null).then(function (res) {
         done(res, "confirm", null);
-        if (onSaved) { onSaved("Confirmed " + p.program_title + (res.checked ? "; it is checked." : "; it stays unchecked until its checks pass.")); return; }
-        said.textContent = res.checked ? "Confirmed. The record is checked; Sierra quotes it."
-          : "Confirmed and logged. The record stays unchecked until its checks pass.";
+        if (onSaved) { onSaved("Saved your reading of " + p.program_title + "." + (res.checked ? "" : " It counts once the record's checks pass.")); return; }
+        said.textContent = "Saved your reading. " + (res.checked ? "The next display build counts it in the record's confidence."
+          : "It counts once the record's checks pass.");
       }, function (e) { said.textContent = verdictError(e); }).then(function () { busy(false); });
     });
     fixBtn.addEventListener("click", function () {
@@ -2154,8 +2176,8 @@
         done(res, "needs_fix", text);
         if (onSaved) { onSaved("Saved your note on " + p.program_title + "."); return; }
         fix.hidden = true; fixBtn.setAttribute("aria-expanded", "false"); note.value = "";
-        said.textContent = res.filed === false ? "Saved your note in the verdict log. The record stays unchecked."
-          : "Saved your note. It joins " + shortCollege(p.college) + "'s open questions on its reading procedure, and the record stays unchecked.";
+        said.textContent = res.filed === false ? "Saved your note in the verdict log."
+          : "Saved your note. It joins " + shortCollege(p.college) + "'s open questions on its reading procedure.";
       }, function (e) { said.textContent = verdictError(e); }).then(function () { busy(false); });
     });
     return el("div", { cls: "prh-verdict", "aria-label": "Your reading of " + p.program_title }, [
@@ -2165,13 +2187,13 @@
   function signInBox() {
     var mount = el("div", { cls: "prh-signin-mount" });
     var d = el("details", { cls: "prh-notes prh-signin" }, [
-      el("summary", { text: "Reviewers: sign in to confirm a record or note a fix" }), mount]);
+      el("summary", { text: "Reviewer sign-in" }), mount]);
     d.addEventListener("toggle", function () {
       if (!d.open || mount.childNodes.length) return;
       var SI = window.CPL_REVIEWER_SIGNIN;
       if (SI && typeof SI.mountInto === "function") {
         SI.mountInto(mount, { title: "Sign in to read records",
-          blurb: "Adds Confirm and Needs a fix to each record. Reviewers only.",
+          blurb: "Adds Your reading to each record. Reviewers only.",
           returnTab: "program-requirements" });
       } else {
         mount.appendChild(el("p", { cls: "prh-small", text: "The sign-in box did not load here; sign in from the Admin tab, then come back." }));
@@ -2326,15 +2348,15 @@
       : ck.arithmetic === "unequal" ? mismatch("Units differ from the printed total")
       : ck.arithmetic === "incomplete" ? mismatch("Units cannot be added up: the record lacks a figure")
       : ck.arithmetic === "unstated" ? "Catalog prints no total" : (ck.arithmetic || "Not measured");
-    var reader = ck.reviewer === "ok" ? "Matches the catalog" : ck.reviewer === "fix" ? "Fixed after review" : "Not read";
+    var conf = confidenceOf(p);
     var cpl = counts.here
       ? el("div", { cls: "prh-cpl" }, [el("b", { text: counts.here + (counts.here === 1 ? " course" : " courses") }),
           " of " + (counts.courses || "?") + " carry CPL at this college" +
           (figure.up_to != null ? "; up to " + fmt(figure.up_to) + " of " + span(p.total_min, p.total_max) + " " + unit + " through CPL" : "")])
       : el("div", { cls: "prh-cpl prh-quiet", text: "No course here carries CPL at this college yet" });
-    return { checks: el("dl", { cls: "prh-checks" }, [dd("Courses", placed),
+    return { checks: el("dl", { cls: "prh-checks" }, [conf == null ? null : dd("Confidence", confidenceNode(conf)), dd("Courses", placed),
         dd("Off the state list", ck.additions ? ck.additions + ", printed in the catalog" : "None"),
-        dd("Units", arith), equivRow(p, disp), dd("Person's reading", reader),
+        dd("Units", arith), equivRow(p, disp),
         F.flags.length ? wide(dd("Flags", flagSummary(F.flags))) : null,
         F.college.length ? wide(dd("For the college", collegeLine(p, F.college))) : null]), cpl: cpl };
   }
@@ -2348,11 +2370,10 @@
     var F = flagsFor(p), facts = recordFacts(p, F);
     var reviewing = !!(state.review && state.review.records && p.requirements_fp);
     var sl = reviewing ? stateLine(p) : null;
-    /* The public reads every record (Sam, Open Asks Sheet 67). Provenance shows only when a person has confirmed the
-       record; an unchecked one carries no not-yet line, and its machine checks speak for it (Sam, 2026-11-30, 11:59 AM
-       PT, call 3, which replaces Sheet 65 for the public card; S758). */
-    var line = sl ? el("span", { cls: "prh-state" + (sl.waiting ? " prh-state-waiting" : ""), text: sl.text })
-      : p.checked ? el("span", { cls: "prh-state", text: "Confirmed by a person" }) : null;
+    /* Every reader has the record's confidence, first among its checks. Who read it, and when, shows to a signed-in
+       reviewer alone (Sam, 2026-12-30, which is newer than his November 30 call 3, S758, and wins over it: that call let
+       the public card say a person had confirmed the record). */
+    var line = sl ? el("span", { cls: "prh-state" + (sl.waiting ? " prh-state-waiting" : ""), text: sl.text }) : null;
     var bodyId = "prh-body-" + String(key).replace(/[^A-Za-z0-9]+/g, "-");
     var isOpen = !!opts.split || !!state.open[key];
     var btn = el("button", { cls: "prh-toggle", type: "button", "aria-expanded": isOpen ? "true" : "false",
@@ -2424,7 +2445,7 @@
       el("b", { text: "Careers the catalog names: " }), careers.join("; ") + "."]));
     body.appendChild(el("p", { cls: "prh-small prh-quiet", style: "margin:0" }, [
       "Read from ", p.source_url ? link(p.source_url, "the catalog page") : "the catalog",
-      " (" + yr(p.catalog_year) + ")" + readAgainst(p) + ".",
+      " (" + yr(p.catalog_year) + ").",
       disp.build ? " Display build " + disp.build + (disp.built ? ", " + disp.built : "") + "." : ""]));
     fillOutcomeLinks(body, p, courses);
     var gaps = F.notes;
@@ -2565,8 +2586,8 @@
    * docs/reference/lanes/commons.md, names what it draws for every common reference).
    * Every function reads the context x that progressContext() builds from the live reads
    * and the status file:
-   *   x.R  the registry, every college       x.P  the records anon may read (checked only)
-   *   x.A  the addenda                       x.active  COCI's active programs
+   *   x.R  the registry, every college       x.active  COCI's active programs
+   *   x.A  the addenda
    *   x.Q  kb/status/program-requirements.json, the last checkpoint's word
    * x.A, x.active and x.Q are null when their read failed; a definition that needs one
    * names it in `needs`, and the view then says the read failed instead of drawing a zero.
@@ -2589,7 +2610,6 @@
     /* Program records' counts open the List (S574): the List's rows are COCI's active programs, so Complete (active and
        passing) is its Pass the machine checks. */
     records: { view: "list", lf: "read" },
-    checked: { view: "list", lf: "checked" },
     fail: { view: "list", lf: "fail" },
     conflict: { view: "list", lf: "conflict" },
     complete: { view: "list", lf: "pass" },
@@ -2644,9 +2664,9 @@
       open: function (x) { return x.read ? ["Open the " + fmt(x.read) + " records", TO.records] : null; } },
     /* The machine checks (S415), as the server reads them (program_record_machine_pass): every
        course the state's file lists is placed, nothing the catalog does not print is added, and
-       the units add up to the printed total (or the catalog prints none). A person's confirm
-       became optional with Sam's 2026-10-17 ruling ("I am trusting your procedures"); the 32 a
-       person confirmed are the pilot's, so this card no longer waits on anyone. */
+       the units add up to the printed total (or the catalog prints none). This card waits on no
+       person (Sam, 2026-10-17: "I am trusting your procedures"; 2026-12-30: a confidence score and
+       multiple measures, never a person's confirm). */
     { id: "checks", title: "The machine checks",
       status: function (x) { return !x.read ? "not" : x.failing ? "going" : "done"; },
       what: function (x) { return fmt(x.passing) + " of " + fmt(x.read) + " records pass: every listed course placed, none added, the units add up."; },
@@ -2688,9 +2708,8 @@
         return x.addendaColleges ? ["Open the " + x.addendaColleges + (x.addendaColleges === 1 ? " college" : " colleges") + " listing one", TO.addenda] : null;
       } },
     /* The display build (kb/_build_roep_display.py) writes each record's CPL figures. Read live:
-       how many records have none yet (S415; it counted the checked records only, so 15,914 records
-       sat outside the card). The card names no build: a record keeps the one that last changed
-       it (S880), so the table holds many. */
+       how many records have none yet (S415). The card names no build: a record keeps the one that
+       last changed it (S880), so the table holds many. */
     { id: "figures", title: "CPL figures", needs: ["B"],
       status: function (x) { return !x.build ? "not" : x.unbuilt ? "going" : "done"; },
       what: function (x) { return fmt(x.build ? x.read - x.unbuilt : 0) + " of " + fmt(x.read) + " records have them."; },
@@ -2701,7 +2720,7 @@
        reads the checks column). A person's confirm no longer gates her. */
     { id: "sierra", title: "Sierra and CPL Pathways", needs: ["active"],
       status: function () { return "live"; },
-      what: function (x) { return "Sierra quotes the " + fmt(x.complete) + " complete records (a program active in COCI whose record passes the machine checks); CPL Pathways draws every record, each marked."; },
+      what: function (x) { return "Sierra quotes the " + fmt(x.complete) + " complete records (a program active in COCI whose record passes the machine checks); CPL Pathways draws every record with its confidence."; },
       foot: function () { return ""; },
       open: function () { return ["Open CPL Pathways", TO.pathways]; } }
   ];
@@ -2731,7 +2750,6 @@
   function progressContext(now) {
     var R = state.registry || [], P = rows(), G = state.progress || { errors: {} };
     var Q = G.queue || null, A = G.addenda || null, K = G.activeKeys || null, B = G.build || null;
-    var P1 = P.filter(function (p) { return p.checked; });
     var published = R.filter(hasMap);
     var mapsRead = published.filter(function (r) { return r.sequence_access === "open"; });
     var mapsSettled = published.filter(function (r) {
@@ -2744,7 +2762,7 @@
     var liveA = A ? A.filter(function (a) { return LIVE_ADDENDA.indexOf(a.status) >= 0; }) : null;
     /* Every record in the index, counted once: read, passing or failing (and on which check),
        and, where COCI's active list was read, complete (a program active in COCI, passing). */
-    var colleges = {}, doneCols = {}, n = { pass: 0, fail: 0, units: 0, courses: 0, added: 0, onActive: 0, complete: 0, activeFail: 0, checkedComplete: 0 };
+    var colleges = {}, doneCols = {}, n = { pass: 0, fail: 0, units: 0, courses: 0, added: 0, onActive: 0, complete: 0, activeFail: 0 };
     P.forEach(function (p) {
       colleges[p.college] = 1;
       var f = machineFails(p), act = !!(K && K[keyOf(p)]);
@@ -2754,18 +2772,16 @@
         if (f.indexOf("courses") >= 0) n.courses++;
         if (f.indexOf("off-list") >= 0) n.added++;
       } else n.pass++;
-      if (act) { n.onActive++; if (!f.length) { n.complete++; doneCols[p.college] = 1; if (p.checked) n.checkedComplete++; } else n.activeFail++; }
+      if (act) { n.onActive++; if (!f.length) { n.complete++; doneCols[p.college] = 1; } else n.activeFail++; }
     });
     var procList = procs.map(function (r) { return short(r.college) + (r.procedure.v != null ? " v" + r.procedure.v : ""); });
     var x = {
-      R: R, P: P1, A: A, B: B, Q: Q, active: G.active == null ? null : G.active, errors: G.errors || {}, now: now,
+      R: R, A: A, B: B, Q: Q, active: G.active == null ? null : G.active, errors: G.errors || {}, now: now,
       decider: "a ruling",   /* never a person's name, the same words for every viewer */
       withUrl: R.filter(function (r) { return r.catalog_url; }).length,
       currentYear: R.filter(function (r) { return r.catalog_year === CURRENT_YEAR; }).length,
       censusDay: dayOf(latest(R.map(function (r) { return r.census_checked_at; }))),
       nextCensus: ptDay(nextWeekly(now, 0, 10, 29)),
-      checked: P1.length, checkedComplete: K ? n.checkedComplete : null,
-      checkedDay: dayOf(latest(P1.map(function (p) { return p.checked_at; }))),
       read: P.length, readColleges: Object.keys(colleges).length,
       passing: n.pass, failing: n.fail, failingActive: K ? n.activeFail : null, failUnits: n.units, failCourses: n.courses, failAdded: n.added,
       complete: K ? n.complete : null, completeColleges: K ? Object.keys(doneCols).length : null,
@@ -2845,11 +2861,11 @@
    * ROEP data (or gaps), all COCI/program discrepancies, all SLOs and PLOs, all available
    * career data per program." (cpl_memory sam-whole-harvest-measure-and-optional-college-
    * confirm-2026-10-13.)
-   * WHOLE is a definition, as PARTS is: the five parts count equally, a part with halves
-   * averages them, and the confirm step (the four checks' human read) is left out. The counts
-   * come from the status file's harvest block, which each checkpoint stamps with one query
-   * (scripts/queue_status.py --harvest; the SQL is in .claude/commands/checkpoint.md step 12),
-   * because anon reads checked records only. Programs and courses are COCI's active ones. */
+   * WHOLE is a definition, as PARTS is: the five parts count equally and a part with halves
+   * averages them. No part counts a person's confirm: a record carries its confidence instead
+   * (Sam, 2026-12-30). The counts come from the status file's harvest block, which each checkpoint
+   * stamps with one query (scripts/queue_status.py --harvest; the SQL is in
+   * .claude/commands/checkpoint.md step 12). Programs and courses are COCI's active ones. */
   var WHOLE = [
     { id: "links", title: "Links", note: "Each college's catalog, course outline system and program map, found or settled",
       halves: [["catalog", "catalogs"], ["cms", "outline systems"], ["ppm", "program maps"]], open: ["Open the colleges", TO.colleges] },
@@ -2870,7 +2886,7 @@
     milestones: MILESTONES, parts: PARTS, partsTitle: "Parts of the harvest", headline: HEADLINE, sources: SOURCE,
     whole: { parts: WHOLE, key: "harvest", label: "The whole harvest", of: "of the whole harvest", partsLabel: "The five parts",
       notCounted: "The whole harvest: not counted yet; the next checkpoint stamps the counts.",
-      foot: "The five parts count equally. The confirm step is left out: it becomes an optional college confirm once the reading procedures prove stable." }
+      foot: "The five parts count equally." }
   };
   var HOST = { section: section, goControl: goControl, callAnswered: callAnswered, callRecords: callRecords, callLinks: callLinks, callDone: callDone, goToCall: goToCall };
   /* ── the opened page (S558): the CPL Commons mock's shape, drawn by commons_page.js ──
@@ -2959,7 +2975,7 @@
           { label: "Complete: passes all three checks, so Sierra quotes it", n: x.complete, go: go(TO.complete) }] }
       ],
       of: a ? x.active : null, ofWords: "programs active in COCI",
-      foot: "The records are staging: read by machine, checked by the reading procedures. This page reads the harvest live; the CPL Commons card counts the records committed at the last checkpoint, so between checkpoints this page runs ahead of it."
+      foot: "The records are staging: read by machine, each with its confidence. This page reads the harvest live; the CPL Commons card counts the records committed at the last checkpoint, so between checkpoints this page runs ahead of it."
     };
   }
   /* commons_page.js loads the first time Progress opens; until it arrives (or should it fail) the dash draws alone. */
@@ -3051,8 +3067,9 @@
   }
   /* What a count totals (TO above): the view, with only the target's filters set, so the list
      shows exactly what the card counted; its list's section opened; the panel brought up. */
-  /* Program records' Show words, as the List's filters: an older address (CPL Pathways' college line) still opens. */
-  var RSHOW_LF = { all: "", waiting: "waiting", fail: "fail", conflict: "conflict", pass: "pass", complete: "pass", checked: "checked" };
+  /* Program records' Show words, as the List's filters: an older address (CPL Pathways' college line) still opens. A word
+     with no filter now, checked among them (Sam, 2026-12-30: "seems like we don't need this view"), opens the List on All. */
+  var RSHOW_LF = { all: "", waiting: "waiting", fail: "fail", conflict: "conflict", pass: "pass", complete: "pass" };
   function goTo(to) {
     if (!to || !to.view) return;
     if (to.view === "records") to = { view: "list", lf: RSHOW_LF[to.rshow || "all"] || "", lq: to.rq || "", rcollege: to.rcollege, panel: to.panel };
@@ -3211,7 +3228,7 @@
      screens close, the catalog's window too, and the tab says so. */
   function advanceFrom(p, saved) {
     goNext(p, saved, function () {
-      state.notice = saved + " Nothing else waits on your reading.";
+      state.notice = saved + " No more records to read.";
       closeCatalogWindow();
       if (RECORD_KEY) {
         try {
@@ -3291,9 +3308,9 @@
     own.addEventListener("click", function () { openCatalogWindow(p.source_url); });
     var next = null;
     if (state.review && state.review.records) {
-      next = el("button", { cls: "prh-word", type: "button", text: "Next waiting record" });
+      next = el("button", { cls: "prh-word", type: "button", text: "Next record" });
       next.addEventListener("click", function () {
-        goNext(p, null, function () { said.textContent = "Nothing else waits on your reading."; });
+        goNext(p, null, function () { said.textContent = "No more records to read."; });
       });
     }
     var close = el("button", { cls: "prh-word", type: "button", text: "Close", "aria-label": "Close side by side" });
@@ -3377,20 +3394,20 @@
   var LIST = { engine: null, loading: false, failed: null, memo: null, cols: null };
   var LIST_FILTERS = [["", "All"], ["unread", "Not read yet"], ["read", "Read"], ["pass", "Pass the machine checks"],
     ["fail", "Fail a machine check"], ["conflict", "Disagree with the state's course list"], ["units", "Units do not add up"],
-    ["checked", "Confirmed by a person"], ["off", "On a program COCI does not list as active"]];
-  /* Program records' waiting filter, named Machine checks only since S758 (S574): offered to a signed-in reviewer, as that view offered it, and kept
-     while an address set it. A record waits until a person confirms it or notes a fix (stateLine). */
-  var LIST_WAITING = ["waiting", "Machine checks only"];   // the state line's words (S758, call 3)
+    ["off", "On a program COCI does not list as active"]];
+  /* The records no reviewer has read (S574), for a signed-in reviewer alone: it finds the next one to read. No record
+     waits on it to count, and no filter here sorts records by who read them (Sam, 2026-12-30). */
+  var LIST_WAITING = ["waiting", "No reviewer's reading"];   // the state line's words (stateLine)
   function listFilters() {
     var L = listState();
     var m = listBuild(), F = LIST_FILTERS;
     // The off-list records' filter shows only when there are some (or an address set it).
     if (!(m && m.counts.off) && L.f !== "off") F = F.filter(function (f) { return f[0] !== "off"; });
-    return reviewing() || L.f === "waiting" ? [F[0], LIST_WAITING].concat(F.slice(1)) : F;
+    return reviewing() ? [F[0], LIST_WAITING].concat(F.slice(1)) : F;
   }
   function listLive(rs) {
-    var n = { checked: 0, waiting: 0 };
-    (rs || []).forEach(function (r) { if (!r.p || r.off) return; if (r.p.checked) n.checked++; if (isWaiting(r.p)) n.waiting++; });
+    var n = { waiting: 0 };
+    (rs || []).forEach(function (r) { if (r.p && !r.off && isWaiting(r.p)) n.waiting++; });
     return n;
   }
   /* The scope the List's dropdowns set (Program records' District, College, SWP Region and CIP Sector, Sam 2026-10-14),
@@ -3532,7 +3549,6 @@
     if (f === "fail") return r.fails.length > 0;
     if (f === "conflict") return r.fails.indexOf("courses") >= 0 || r.fails.indexOf("off-list") >= 0;
     if (f === "units") return r.fails.indexOf("units") >= 0;
-    if (f === "checked") return !!r.p.checked;
     if (f === "waiting") return isWaiting(r.p);
     return true;
   }
@@ -3546,7 +3562,7 @@
     var asOf = (/(\d{4}-\d\d-\d\d)\)?\s*$/.exec(String(D._source || "")) || [])[1] || D._built_at || "";
     wrap.appendChild(el("p", { cls: "prh-lede", text: "Every program active in COCI, one row each: " + fmt(c[""]) + " at " + m.colleges +
       " colleges. The harvest holds a record of " + fmt(c.read) + ", read from the college's catalog, and " + fmt(c.pass) +
-      " of those pass the machine checks: every listed course placed, none added, the units add up. A program's title opens its panel: the record, its courses block by block, and Confirm and Needs a fix for a signed-in reviewer." }));
+      " of those pass the machine checks: every listed course placed, none added, the units add up. A program's title opens its panel: the record, its confidence and its courses block by block." }));
     var notes = ["Each program's title, award, CIP and TOP codes and units are COCI's" + (asOf ? ", from its " + asOf + " export" : "") + "; the records are read live."];
     if (m.off) notes.push(fmt(m.off) + (m.off === 1 ? " record is on a program" : " records are on programs") + " COCI does not list as active; the filter On a program COCI does not list as active shows them.");
     if (!m.live) notes.push("The live read of the programs active in COCI did not arrive" + (G.errors && G.errors.active ? " (" + G.errors.active + ")" : "") + ", so each college shows COCI's short name.");
@@ -3558,9 +3574,9 @@
     wrap.appendChild(listScopeBar(m));
     var L = listState();
     if (L.panelRef) { var k = listKeyFor(L.panelRef); L.panelRef = null; if (k) L.panel = k; }
-    /* Program records' first waiting record, side by side, in the List's own order (S574). */
+    /* The first record no reviewer has read, side by side, in the List's own order (S574). */
     if (reviewing() && L.f === "waiting") {
-      var first = el("button", { cls: "prh-word", type: "button", text: "Read the first waiting record side by side" });
+      var first = el("button", { cls: "prh-word", type: "button", text: "Start reading", "aria-label": "Start reading: the first record, beside its catalog page" });
       first.addEventListener("click", function () {
         var q = (LIST.engine ? LIST.engine.rows() : []).map(function (r) { return r.p; }).filter(readable)[0];
         if (q) openRecord(q, first);
@@ -3639,7 +3655,7 @@
   /* Each drawer answers its column by name. */
   function listDrawer(r, name, h) {
     var p = r.p;
-    var openWord = function () { return h.el("p", { cls: "prh-small prh-quiet", text: "Its title opens its panel: the record's checks, its courses and Your reading." }); };
+    var openWord = function () { return h.el("p", { cls: "prh-small prh-quiet", text: "Its title opens its panel: the record's confidence, its checks and its courses." }); };
     var notRead = "The harvest holds no record of this program yet.";
     if (name === "Program") {
       h.line(r.title + (r.award ? ", " + r.award : "") + ", control number " + r.ctl + ".");
@@ -3662,7 +3678,6 @@
       h.list(["Courses: " + (p.checks && p.checks.coverage === true ? "every listed course placed" : "a listed course is not placed"),
         "Added courses: " + (p.checks && p.checks.invented === true ? "none" : "a course the state's list lacks"),
         "Units: " + unitsWords(p)]);
-      if (p.checked) h.line("A person confirmed it.");
       h.box.appendChild(openWord());
     } else {
       var col = listCols()[h.colIndex(name)], v = col ? col.v(r) : "";
@@ -3684,7 +3699,7 @@
       panel: { label: function (r) { return "Program: " + r.title; }, body: listPanelBody },
       trail: { home: [["CPL Commons", "#commons"]], name: "Program Requirements" },
       /* Each filter word carries its count, read from the same build as the rows; the engine writes them. */
-      // Confirmed and Waiting count live: a verdict saved in the panel changes them without a new build.
+      // The reviewer's filter counts live: a verdict saved in the panel changes it without a new build.
       counts: function () {
         var m = listBuild();
         if (!m) return {};
@@ -3699,7 +3714,7 @@
      Subjects first): one line of the requirements row in kb/status/commons.json, each count opening the List's own
      filter where it has one, and the Progress view's opened page folded behind one word for the visit. The engine
      draws the line and reads the Commons file once a visit. */
-  var LINE_FILTERS = { unread: 1, read: 1, pass: 1, fail: 1, conflict: 1, units: 1, checked: 1, waiting: 1 };
+  var LINE_FILTERS = { unread: 1, read: 1, pass: 1, fail: 1, conflict: 1, units: 1, waiting: 1 };
   function listLine(wrap, api) {
     var L = listState(), CLM = window.CPL_COMMONS_LIST;
     // Read once, success or failure, or a failed read would repaint and read again forever (the CR line's lesson).
@@ -3752,13 +3767,13 @@
       out.push(h.el("p", { cls: "prh-meta", text: "The harvest holds no record of this program yet, so its courses are not listed here. COCI's words and codes are folded below." }));
     } else {
       var key = keyOf(p), light = p._light && !p._gone;
-      /* The card's parts (S574, before Program records retires): the reader's state line, Side by side, the checks in
-         full, the flags, each course's codes, flag marks, outcomes and its CPL dialog, and Your reading's two words. */
+      /* The card's parts (S574, before Program records retires): a reviewer's state line, Side by side, the checks in
+         full with the record's confidence first, the flags, each course's codes, flag marks, outcomes and its CPL
+         dialog, and Your reading's two words. */
       var reviewing = !light && !!(state.review && state.review.records && p.requirements_fp);
       var sl = reviewing ? stateLine(p) : null;
       var line = h.el("span", { cls: "prh-state" + (sl && sl.waiting ? " prh-state-waiting" : ""), text: sl ? sl.text : "" });
-      out.push(h.el("p", { cls: "prl-pn-dec", text: (p.checked ? "A person confirmed it" + (p.checked_by ? ", " + p.checked_by : "") + (p.checked_at ? " " + h.stamp(p.checked_at) : "") + ". "
-        : "") + "Courses: " + (p.checks && p.checks.coverage === true ? "every listed course placed" : "a listed course is not placed")
+      out.push(h.el("p", { cls: "prl-pn-dec", text: "Courses: " + (p.checks && p.checks.coverage === true ? "every listed course placed" : "a listed course is not placed")
         + "; added courses: " + (p.checks && p.checks.invented === true ? "none" : "a course the state's list lacks") + "; units: " + unitsWords(p) + "." }));
       var acts = [sl ? line : null, !light && p.source_url ? splitButton(p) : null];
       if (acts.some(Boolean)) out.push(h.el("div", { cls: "prl-acts" }, acts));
@@ -3831,7 +3846,7 @@
         var careers = (p.record && p.record.program && p.record.program.careers) || [];
         if (careers.length) more.push(h.el("p", null, ["Careers the catalog names: " + careers.join("; ") + "."]));
         more.push(h.el("p", null, ["Read from ", p.source_url ? link(p.source_url, "the catalog page") : "the catalog",
-          (p.catalog_year ? " (" + yr(p.catalog_year) + ")" : "") + readAgainst(p) + "." +
+          (p.catalog_year ? " (" + yr(p.catalog_year) + ")" : "") + "." +
           (disp.build ? " Display build " + disp.build + (disp.built ? ", " + disp.built : "") + "." : "")]));
         if (F.college.length) more.push(collegeDraftsSlot(p.college, F.college));
         if (F.notes.length) out.push(h.fold("notes", "Notes for the reading procedure (" + F.notes.length + ")",
@@ -3855,6 +3870,8 @@
   function mountList() {
     var node = document.getElementById("prh-list-mount");
     if (!node) return;
+    /* An address can name the reviewer's filter; with no reviewer signed in, the List opens on All. */
+    if (!state.loading && !reviewing() && listState().f === LIST_WAITING[0]) listState().f = "";
     if (listApi()) { LIST.engine.render(node); return; }
     var T = window.CPL_TABS;
     if (LIST.failed || !T || typeof T.loadScript !== "function") {
@@ -4010,7 +4027,7 @@
     activate: activate, pageSpec: pageSpec, activeCounts: activeCounts,
     _state: state, _load: load, _render: render, _idle: idle, _ensureRows: ensureRows,
     INDEX_SELECT: INDEX_SELECT, CHECKED_SELECT: CHECKED_SELECT, DRAFT_SELECT: DRAFT_SELECT, PICK_KEY: PICK_KEY, FILTERS_KEY: FILTERS_KEY, CIP_FAMS: CIP_FAMS,
-    catalogStatus: catalogStatus, catalogAccess: catalogAccess, filterProcedures: filterProcedures, filterRegistry: filterRegistry, recordChecks: recordChecks,
+    catalogStatus: catalogStatus, catalogAccess: catalogAccess, filterProcedures: filterProcedures, filterRegistry: filterRegistry, recordChecks: recordChecks, confidenceOf: confidenceOf,
     ruleText: ruleText, procedureCounts: procedureCounts, award: award, span: span,
     collegeDrafts: collegeDrafts, draftText: draftText, flagsFor: flagsFor, flagSummary: flagSummary, collegeLine: collegeLine, collegeCount: collegeCount,
     machineFails: machineFails, verdictError: verdictError, VERDICT_RPC: VERDICT_RPC,

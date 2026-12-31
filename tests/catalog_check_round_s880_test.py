@@ -39,12 +39,18 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       Miramar (9 each); the words of its records: tests/missing_records_s880u_test.py
   kb/reference/programs/catalog_check_round_s880v_2026-12-30.json   Chaffey (10), Lake Tahoe and Lassen (8 each),
       Coastline, Bakersfield and Berkeley City (7 each); the words of its records: tests/missing_records_s880v_test.py
+  kb/reference/programs/catalog_check_round_s880w_2026-12-30.json   Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced
+      and Porterville (7 each); the words of its records: tests/missing_records_s880w_test.py
+  kb/reference/programs/catalog_check_round_s880x_2026-12-30.json   Los Angeles City, San Diego Mesa and West Valley (6 each), Chabot,
+      Moorpark, Ventura, the Siskiyous and Taft (5 each); the words of its records: tests/missing_records_s880x_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
   0. a round's file on disk that no pin here names, or one the one list leaves out; a program in two rounds
   1. a verdict that loses its evidence, date, reader, catalog year, page or run, or takes a letter its answer does not
-     carry; a program named twice; a count that is not its rows' (problems(), which is also run on spoiled copies)
+     carry; a program named twice; a count that is not its rows' (problems(), which is also run on spoiled copies).
+     A program a part of the catalog leaves open keeps letter C, and one that could not be read says why: each names the tracked row
+     that waits on it, and neither is set aside
   2. a letter or verdict the bar does not read, or an earlier round's that outlives this read
   3. a program the census counts twice or not at all, a printed one it sets aside, an empty page it counts as collected
   4. a program whose own page is pinned, at any college, that a round sets aside: how three printed San Francisco
@@ -165,6 +171,20 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "lassen": re.compile(r"PDF pp?\.\d"),
     "bakersfield": re.compile(r"menu's .+ Pathway lists '|menu lists its programs by pathway"),
     "berkeley_city": re.compile(r"list of \d+ programs"),
+    "las_positas": re.compile(r"chart of degrees and certificates"),
+    "lemoore": re.compile(r"list of its \d+ programs"),
+    "los_angeles_valley": re.compile(r"list of programs names '[^']+' \(PDF p\.\d"),
+    "los_medanos": re.compile(r"table of degrees, certificates and programs"),
+    "merced": re.compile(r"two lists, its \d+ programs and its \d+ degrees and certificates"),
+    "porterville": re.compile(r"list of programs names '[^']+' \(PDF p\.\d+\), and so do the lists of its two addenda"),
+    "los_angeles_city": re.compile(r"PDF pp?\.\d"),
+    "san_diego_mesa": re.compile(r"list of \d+ programs"),
+    "west_valley": re.compile(r"\d+ program pages of the college's 2026-2027 online catalog"),
+    "chabot": re.compile(r"list of \d+ degrees and certificates"),
+    "moorpark": re.compile(r"list of \d+ programs"),
+    "ventura": re.compile(r"list of \d+ names, programs and departments together"),
+    "college_of_the_siskiyous": re.compile(r"list of \d+ degrees and certificates"),
+    "taft": re.compile(r"list of \d+ degrees and certificates"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -249,7 +269,8 @@ def problems(d):
             want = ("R", B.CLOSE_MATCH, r.get("bar") if (r.get("bar") or 99) <= 40 else 40)
         elif verdict == "NOT LISTED" and not own:
             kept = letter == "R" and (r["slug"], r["cn"]) in RENAMES and RULED in ev   # and its evidence names the ruling
-            want = (letter if letter in B.SET_ASIDE_LETTERS or kept else "D",) + B.NOT_IN_CATALOG.get(letter, (None, None))
+            unread = letter == "C" and r.get("unread") in HUNTS    # a part of the catalog was not read, and a tracked row waits on it
+            want = (letter if letter in B.SET_ASIDE_LETTERS or kept or unread else "D",) + B.NOT_IN_CATALOG.get(letter, (None, None))
         if (letter, r.get("flag"), r.get("bar")) != want:
             say("%s: %s carries letter, flag and bar %r" % (who, verdict, (letter, r.get("flag"), r.get("bar"))))
         # what each answer has to name
@@ -272,8 +293,8 @@ def problems(d):
             say("%s: only a (b) names printed_under" % who)
         if answer == "c" and verdict == "NOT LISTED" and "'%s'" % " ".join(r["title"].split()) not in ev:
             say("%s: its evidence does not name the title it looked for" % who)
-        if answer == "d" and not r.get("why"):
-            say("%s: it does not say why the catalog could not be read" % who)
+        if answer == "d" and not (r.get("why") and r.get("unread") in HUNTS):
+            say("%s: it does not say why the catalog could not be read, and which tracked row waits on it" % who)
         for x in r.get("pages") or []:
             if isinstance(x, dict) and not (x.get("url") and x.get("status")):
                 say("%s: a page with no address or status" % who)
@@ -294,6 +315,7 @@ def problems(d):
 # since, where a round has one: a program whose earlier read the round kept, because it held something, and which a later
 # batch gave a record with its courses; its tracked row, and the outcomes and careers that earlier read held.
 # filed_before, where a round has one: a printed program whose record another batch had filed when the round was read, and that batch.
+# unread, where a round has one: a program a part of the catalog leaves open (letter C), or one that could not be read (answer d).
 # placed, where a round has one: a program the loader's own rule left out when the round read it. Its record was filed by the batch HELD_3, once the
 # rule told a program's own section or tab from another's.
 PINS = {
@@ -387,6 +409,16 @@ PINS = {
                      "Bakersfield College": 7, "Berkeley City College": 7},
         "answers": {"a": 16, "b": 2, "c": 29}, "freed": ["09247"], "own_gap": [("berkeley_city", "19976")],
         "retired_c": ["40529", "40530", "40531"], "renames": [], "batch": HF.MISSING_20, "records": 16, "public": 10, "replaced": []},
+    "catalog_check_round_s880w_2026-12-30.json": {
+        "colleges": {"Las Positas College": 7, "Lemoore College": 7, "Los Angeles Valley College": 7, "Los Medanos College": 7,
+                     "Merced College": 7, "Porterville College": 7},
+        "answers": {"a": 21, "b": 4, "c": 17}, "freed": [], "own_gap": [("merced", "40858")], "renames": [], "batch": HF.MISSING_21,
+        "records": 21, "public": 20, "replaced": []},
+    "catalog_check_round_s880x_2026-12-30.json": {
+        "colleges": {"Los Angeles City College": 6, "San Diego Mesa College": 6, "West Valley College": 6, "Chabot College": 5,
+                     "Moorpark College": 5, "Ventura College": 5, "College of the Siskiyous": 5, "Taft College": 5},
+        "answers": {"a": 23, "c": 19, "d": 1}, "freed": ["37831", "41927", "41990", "45741"], "own_gap": [("taft", "38661")],
+        "unread": ["45363", "46197", "46319"], "renames": [], "batch": HF.MISSING_22, "records": 23, "public": 20, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -463,6 +495,12 @@ def one_round(name, pin):
         if D["totals"].get(counted):
             spoiled("a printed program that loses its %s" % field, "a record on file or a ruling",
                     lambda rows, f=field: pick(rows, **{f: True}).pop(f))
+    if pin.get("unread"):
+        spoiled("a program marked C with no tracked row that waits on the unread part", "NOT LISTED carries letter",
+                lambda rows: pick(rows, answer="c", recommendation="C").pop("unread"))
+        for field in ("why", "unread"):
+            spoiled("a program that could not be read and loses its %s" % field, "does not say why the catalog could not be read",
+                    lambda rows, f=field: pick(rows, answer="d").pop(f))
     if D["totals"].get("earlier_read_kept"):
         for what, change in (("no outcomes", {"outcomes": 0}), ("a course list", {"course_lists": 1})):
             spoiled("a kept earlier read said to hold %s" % what, "not on file as the row says",
@@ -512,7 +550,7 @@ def one_round(name, pin):
     freed = [k[1] for k in printed if (older.get(k) or {}).get("recommendation") in B.SET_ASIDE_LETTERS]
     check(all((nic.get(k) or {}).get("recommendation") not in B.SET_ASIDE_LETTERS for k in printed) and freed == pin["freed"],
           "no printed program is set aside, and %d of the %d were until this read" % (len(freed), len(printed)))
-    check(all((checks_.get(k) or {}).get("verdict") == (r["verdict"] if r["verdict"] != "NOT LISTED" else None)
+    check(all((checks_.get(k) or {}).get("verdict") == (r["verdict"] if r["verdict"] not in ("NOT LISTED", "NOT READ") else None)
               and (checks_.get(k) or {}).get("round") != "item1" for k, r in P.items()),
           "an earlier candidate page gives way to this read, and leaves with a program the catalog does not list")
     check(all(bool((nic.get(k) or {}).get("found_page_empty")) == bool(r.get("found_page_empty"))
@@ -551,6 +589,9 @@ def one_round(name, pin):
     check([k[1] for k, r in P.items() if r["verdict"] == "NOT LISTED" and r["recommendation"] == "R"] == pin["renames"]
           and all(place[k] == "gap" for k in P if k[1] in pin["renames"]),
           "a probable rename Sam's ruling keeps stays in the count: %r" % pin["renames"])
+    unread = [k for k, r in P.items() if r["recommendation"] == "C" or r["answer"] == "d"]
+    check([k[1] for k in unread] == pin.get("unread", []) and not [k for k in unread if place[k] == "set aside"],
+          "a program a part of the catalog leaves open, or one that could not be read, is not set aside: %r" % [k[1] for k in unread])
     # a record that places none of the courses the state lists says so in a flag, and the census names the gap by that
     apart = {k for k in printed if P[k].get("record") and "places_none_of_list" in record_on_file(*k)["hand_filed"]["flags"]}
     # A program its college's own gap file names is counted there, printed or not, and no longer as one to load. MiraCosta's Child Development Teacher

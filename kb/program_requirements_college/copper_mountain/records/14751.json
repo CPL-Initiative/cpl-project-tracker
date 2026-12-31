@@ -162,7 +162,16 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Upon completion of the Fire Technology Program, the student will identify minimum qualifications and entry-level skills for fire fighter hiring. The student will be able to describe the following elements: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and fire fighter probationary process. Students will identify fire service history, culture and diversity. (ILOs: Personal Development)",
+    "Upon completion of the Fire Technology Program, the student will demonstrate the ability to analyze, appraise and evaluate fire and emergency incidents and identify components of emergency management and fire fighter safety including: Size-up, report on conditions, Incident Command System; RECEO; 10 Standard Firefighting Orders; 18 Situations that Shout “Watch Out”; and common factors associated with injuries and line of duty deaths. (ILOs: Communication, Critical Thinking, and Personal Development)",
+    "Upon completion of the Fire Technology Program, the student will be able to identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety. (ILOs: Information Competency)",
+    "Upon completion of the Fire Technology Program the student will be able to analyze the causes of fire, determine extinguishing agents and methods, differentiate the stages of the fire and fire development, and compare methods of heat transfer. (ILOs: Critical Thinking)",
+    "Upon completion of the Fire Technology Program, the student will be able to calculate flow requirements for fire apparatus, diagram a pump and plumbing schematic for fire apparatus, and apply mathematic formulae to hydraulics problems. (ILOs: Critical Thinking)",
+    "Upon completion of the Fire Technology Program, the student will identify and describe the apparatus used in the fire service, and the equipment and maintenance of fire apparatus and equipment. (ILOs: Personal Development)",
+    "Upon completion of the fire technology program, the student will identify and describe common types of building construction and conditions associated with structural collapse and firefighter safety. (ILOs: Critical Thinking)",
+    "Upon completion of the Fire Technology Program the student will differentiate between fire detection and fire suppression systems. Student will design and diagram a wet and dry fire protection system, and identify alarm system components and their operations. (ILOs: Critical Thinking)"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -423,5 +432,103 @@
    "words": "MINIMUM DEGREE UNITS"
   }
  ],
- "read_run": "45855512160"
+ "read_run": "45855512160",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_copper_mountain_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the catalog prints one set above the program's two awards, the degree and the certificate; this is the degree",
+  "source": {
+   "address": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=99",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "FIRE TECHNOLOGY",
+   "printed_award": "Associate in Science",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/copper_mountain.json",
+   "key": "p.99 FIRE TECHNOLOGY – Associate in Science"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Upon completion of the Fire Technology Program, the student will identify minimum qualifications and entry-level skills for fire fighter hiring. The student will be able to describe the following elements: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and fire fighter probationary process. Students will identify fire service history, culture and diversity. (ILOs: Personal Development)",
+    "lines": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Upon completion of the Fire Technology Program, the student will demonstrate the ability to analyze, appraise and evaluate fire and emergency incidents and identify components of emergency management and fire fighter safety including: Size-up, report on conditions, Incident Command System; RECEO; 10 Standard Firefighting Orders; 18 Situations that Shout “Watch Out”; and common factors associated with injuries and line of duty deaths. (ILOs: Communication, Critical Thinking, and Personal Development)",
+    "lines": [
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Upon completion of the Fire Technology Program, the student will be able to identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety. (ILOs: Information Competency)",
+    "lines": [
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Upon completion of the Fire Technology Program the student will be able to analyze the causes of fire, determine extinguishing agents and methods, differentiate the stages of the fire and fire development, and compare methods of heat transfer. (ILOs: Critical Thinking)",
+    "lines": [
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Upon completion of the Fire Technology Program, the student will be able to calculate flow requirements for fire apparatus, diagram a pump and plumbing schematic for fire apparatus, and apply mathematic formulae to hydraulics problems. (ILOs: Critical Thinking)",
+    "lines": [
+     19,
+     20,
+     21
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Upon completion of the Fire Technology Program, the student will identify and describe the apparatus used in the fire service, and the equipment and maintenance of fire apparatus and equipment. (ILOs: Personal Development)",
+    "lines": [
+     22,
+     23
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Upon completion of the fire technology program, the student will identify and describe common types of building construction and conditions associated with structural collapse and firefighter safety. (ILOs: Critical Thinking)",
+    "lines": [
+     24,
+     25
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Upon completion of the Fire Technology Program the student will differentiate between fire detection and fire suppression systems. Student will design and diagram a wet and dry fire protection system, and identify alarm system components and their operations. (ILOs: Critical Thinking)",
+    "lines": [
+     26,
+     27,
+     28
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Show a basic knowledge of intelligent lighting fixtures and their addressing and operation features as well as the ability to program them using intelligent lighting consoles.",
+    "Demonstrate the ability to program lighting control consoles to create dynamic and subtle lighting environments using color, texture, form, and movement.",
+    "Show the practical ability to hang, cable, circuit, and focus conventional lighting fixtures.",
+    "Design a lighting plot with a cue system that shows an understanding of how light is used to help create a narrative to tell the story of a theatrical work or event."
+   ],
    "careers": []
   },
   "blocks": [
@@ -204,5 +209,63 @@
   ]
  },
  "extracted_run": "39061732843",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ohlone_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=33",
+   "heading": "STUDENT LEARNING OUTCOMES",
+   "printed_title": "ENTERTAINMENT DESIGN AND TECHNOLOGY: LIGHTING DESIGN",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ohlone.json",
+   "key": "p.33 ENTERTAINMENT DESIGN AND TECHNOLOGY: LIGHTING DESIGN – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Show a basic knowledge of intelligent lighting fixtures and their addressing and operation features as well as the ability to program them using intelligent lighting consoles.",
+    "lines": [
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to program lighting control consoles to create dynamic and subtle lighting environments using color, texture, form, and movement.",
+    "lines": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Show the practical ability to hang, cable, circuit, and focus conventional lighting fixtures.",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Design a lighting plot with a cue system that shows an understanding of how light is used to help create a narrative to tell the story of a theatrical work or event.",
+    "lines": [
+     10,
+     11,
+     12
+    ]
+   }
+  ]
+ }
 }

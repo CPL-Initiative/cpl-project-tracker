@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design and relate messages clearly for effective and appropriate oral communication.",
+    "Apply effective listening skills to comprehend spoken messages, analyze information critically and consider multiple perspectives.",
+    "Compose ideas clearly in effective, appropriate and well-organized written messages.",
+    "Assess individual responsibility within one's ability to influence ethical, effective and appropriate communication among diverse settings and people.",
+    "Define and identify various theoretical perspectives across the discipline of communication studies."
+   ],
    "careers": []
   },
   "blocks": [
@@ -334,5 +340,70 @@
    "No GE pattern or degree total (60 units) is printed in this section; total_units 18 is the major total."
   ]
  },
- "extracted_run": "39047009824"
+ "extracted_run": "39047009824",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cosumnes_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=238",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Communication Studies 2.0",
+   "printed_award": "A.A.-T.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cosumnes_river.json",
+   "key": "p.238 Communication Studies 2.0 – A.A.-T."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and relate messages clearly for effective and appropriate oral communication.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply effective listening skills to comprehend spoken messages, analyze information critically and consider multiple perspectives.",
+    "lines": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Compose ideas clearly in effective, appropriate and well-organized written messages.",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assess individual responsibility within one's ability to influence ethical, effective and appropriate communication among diverse settings and people.",
+    "lines": [
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Define and identify various theoretical perspectives across the discipline of communication studies.",
+    "lines": [
+     13,
+     14
+    ]
+   }
+  ]
+ }
 }

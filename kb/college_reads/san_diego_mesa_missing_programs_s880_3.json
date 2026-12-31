@@ -1,0 +1,51 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): San Diego Mesa College's 6 active programs with no catalog record (live list 2026-12-30 03:32 UTC), the third read of its 2026-2027 curriQunet catalog (catalog 70). The second read (run 52751156582) printed the six entries. The Cal-GETC certificate (44739) names the pattern in the college catalog, and the transfer guide keeps its parts one level down, under 18613. This read asks for those parts, for the parts of the academic requirements (18537), and for the parts of the entry of Elementary Teacher Education: Integrated Programs (45826), which printed a summary and no course list. The next plan opens the pattern. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego Mesa College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "San Diego Mesa College (sdccd.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=18613",
+   "why": "the six parts of the transfer guide, by name and number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=18537",
+   "why": "the eleven parts of the academic requirements, by name and number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=17787",
+   "why": "45826 Elementary Teacher Education: Integrated Programs A.A.-T: the parts of its entry, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=70&id=17595",
+   "why": "45826: the entry's own page, whether it holds more than its summary",
+   "capture_view": true
+  }
+ ]
+}

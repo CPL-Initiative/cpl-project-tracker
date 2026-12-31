@@ -130,7 +130,12 @@
     "max": 25
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply the basic principles and theories of communication.",
+    "Explain human development theories and approaches.",
+    "Recognize biological processes and concepts.",
+    "Describe the important events and their impacts in the early history of the United States."
+   ],
    "careers": [
     "Instructional Aide"
    ]
@@ -315,5 +320,57 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "39006339282"
+ "extracted_run": "39006339282",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mendocino_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Liberal Arts and Sciences with an Emphasis in Education",
+  "source": {
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=177",
+   "heading": "Program Level Student Learning Outcomes:",
+   "printed_title": "LIBERAL ARTS AND SCIENCES WITH AN EMPHASIS IN EDUCATION",
+   "printed_award": "ASSOCIATE OF ARTS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mendocino.json",
+   "key": "p.177 LIBERAL ARTS AND SCIENCES WITH AN EMPHASIS IN EDUCATION – ASSOCIATE OF ARTS"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply the basic principles and theories of communication.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain human development theories and approaches.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize biological processes and concepts.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Describe the important events and their impacts in the early history of the United States.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

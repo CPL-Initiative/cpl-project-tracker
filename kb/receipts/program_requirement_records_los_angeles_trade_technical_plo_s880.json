@@ -1,0 +1,1997 @@
+{
+ "session": "S880",
+ "college": "Los Angeles Trade Technical College",
+ "table": "public.program_requirement_records",
+ "status": "applied",
+ "round": 6,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_6.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql",
+ "batch": "plo_los_angeles_trade_technical_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_los_angeles_trade_technical_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/los_angeles_trade_technical.json"
+ ],
+ "counts": {
+  "records": 199,
+  "programs_filled": 18,
+  "outcomes_added": 53,
+  "by_rule": {
+   "own_page_own_number": {
+    "programs": 18,
+    "outcomes": 53,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 95,
+    "rule": "the record's own catalog page prints the set, with the record's control number"
+   }
+  },
+  "kept_as_they_are": 175,
+  "left_with_none": 6,
+  "left_with_none_by_reason": {
+   "its catalog page prints no outcomes": 4,
+   "the only list the catalog prints under this title is another program's (a second certificate of the same name, 31059)": 1,
+   "the catalog does not print this program": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "02891",
+   "title": "Accounting",
+   "award": "A.A. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02892",
+   "title": "Management/Supervision",
+   "award": "A.A. Degree",
+   "holds": 9,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02894",
+   "title": "Marketing and Public Relations",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02895",
+   "title": "Retail Management",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02896",
+   "title": "Real Estate",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02897",
+   "title": "Computer App & Office Tech: Administrative Asst",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02898",
+   "title": "Labor Studies",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02900",
+   "title": "Computer Information Systems",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02904",
+   "title": "Heating, Ventilating, Air Conditioning (HVAC) & Refrigeration",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02905",
+   "title": "Heavy Truck, Transit, and Equipment Technology",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02906",
+   "title": "Automotive and Related Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02907",
+   "title": "Automotive Collision Repair",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02908",
+   "title": "Motorcycle Repair Mechanics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02909",
+   "title": "Carpentry",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02910",
+   "title": "Electrical Construction and Maintenance:  Electrician",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02911",
+   "title": "Plumbing",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02913",
+   "title": "Chemical Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02914",
+   "title": "Machine Shop: CNC",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02916",
+   "title": "Welding, Gas and Electric",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02917",
+   "title": "Water Systems Technology: Supply Water Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02921",
+   "title": "Sign Graphics",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02922",
+   "title": "Nursing, Registered",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02927",
+   "title": "English",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02938",
+   "title": "Culinary Arts",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02939",
+   "title": "Restaurant Management",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02940",
+   "title": "Cosmetology",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08467",
+   "title": "Architectural Technology and Environmental Design",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08470",
+   "title": "Comp App & Office Tech: Information Processing Specialist",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08471",
+   "title": "Comp App & Office Tech: Office Assistant-Clerical",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08473",
+   "title": "Information Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08474",
+   "title": "Operation & Maintenance Engineering: Steam Plant",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08476",
+   "title": "Truck and Transit Preventive Maintenance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08478",
+   "title": "Hybrid & Electric Vehicle Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08479",
+   "title": "Carpentry - Construction Technologies",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08482",
+   "title": "Electrical Lineman Apprenticeship",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08484",
+   "title": "Plumbing: Construction Technician",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08488",
+   "title": "Street Maintenance Technology",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08489",
+   "title": "Solid Waste Management Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08493",
+   "title": "Visual Communications",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08498",
+   "title": "Nursing Science LVN-RN",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08501",
+   "title": "Fashion Technology",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08503",
+   "title": "Baking Professional",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08653",
+   "title": "Fashion Merchandising",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09266",
+   "title": "Community Planning & Economic Development",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10403",
+   "title": "Child Development",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10404",
+   "title": "Specializing in Preschool Teaching",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10405",
+   "title": "Specializing in Children with Special Needs",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "the only list the catalog prints under this title is another program's (a second certificate of the same name, 31059)"
+  },
+  {
+   "control_number": "10750",
+   "title": "Medical Administrative Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10751",
+   "title": "Auto & Related Technology: Transmission Repair",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10752",
+   "title": "Auto & Related Technology: Tune-Up",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10754",
+   "title": "Supply Water Systems Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10755",
+   "title": "Water Systems Technology--Wastewater Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18857",
+   "title": "Liberal Arts & Sciences:  Emphasis in Mathematics, Physical and Natural Sciences",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19108",
+   "title": "Process Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19109",
+   "title": "Process Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21825",
+   "title": "Architectural Technology and Environmental Design",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21826",
+   "title": "Accounting Clerk",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21833",
+   "title": "Comp App & Office Tech: Information Processing Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21834",
+   "title": "Comp App & Office Tech: Office Assistant-Clerical",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21835",
+   "title": "Computer App & Office Tech: Administrative Asst",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21836",
+   "title": "Labor Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21839",
+   "title": "Computer Information Systems",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21840",
+   "title": "Information Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21842",
+   "title": "Heating, Ventilating, Air Conditioning (HVAC) & Refrigeration",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21844",
+   "title": "Heavy Truck, Transit, and Equipment Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21845",
+   "title": "Automotive and Related Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21846",
+   "title": "Automotive Collision Repair",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21848",
+   "title": "Carpentry",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21849",
+   "title": "Carpentry - Construction Technologies",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21853",
+   "title": "Electrical Construction and Maintenance:  Electrician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21855",
+   "title": "Plumbing",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21856",
+   "title": "Plumbing: Construction Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21859",
+   "title": "Chemical Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21861",
+   "title": "Welding, Gas and Electric",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21862",
+   "title": "Sign Graphics",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21863",
+   "title": "Visual Communications",
+   "award": "Certificate of Achievement",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21865",
+   "title": "Fashion Design",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21866",
+   "title": "Fashion Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21870",
+   "title": "Street Maintenance Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21871",
+   "title": "Community Planning & Economic Development",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21873",
+   "title": "Cosmetology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24048",
+   "title": "Recreation and Community Services Assistant",
+   "award": null,
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "24132",
+   "title": "Utilities and Construction Preparation",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "24169",
+   "title": "Workplace Readiness Certificate of Completion",
+   "award": "",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24459",
+   "title": "English as a Second Language (ESL): Beginning",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30210",
+   "title": "Weatherization and Energy Auditor",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30904",
+   "title": "Utility Industry Fundamentals",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30905",
+   "title": "Powerline Worker: Pole Climbing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30906",
+   "title": "Energy Systems Technology Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30963",
+   "title": "Powerline Mechanic",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31018",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31059",
+   "title": "Specializing in Children with Special Needs",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31060",
+   "title": "Specializing in Associate Preschool Teaching",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31061",
+   "title": "Specializing in Infant and Toddler Teaching",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31081",
+   "title": "Solar PV Installation and Maintenance Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31082",
+   "title": "Solar Thermal Installation and Maintenance",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31089",
+   "title": "Solar Thermal Installation & Maintenance",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31090",
+   "title": "Energy Efficiency Technician",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31182",
+   "title": "Paralegal Studies",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31207",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31262",
+   "title": "Paralegal Studies",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31280",
+   "title": "Photo Voltaic (PV) Solar Installation & Maintenance",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31396",
+   "title": "Skin Therapy",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32703",
+   "title": "Barbering",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32905",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32910",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32948",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33225",
+   "title": "Biotechnology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33682",
+   "title": "Biotechnology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33802",
+   "title": "Personal Care Aide",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33813",
+   "title": "Small Business Entrepreneurship",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33815",
+   "title": "Liberal Arts: Behavioral and Social Sciences",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35202",
+   "title": "Digital Media",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35215",
+   "title": "Digital Media",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35275",
+   "title": "Digital Media Mobile Application and Web Design",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35278",
+   "title": "Digital Media Mobile Application and Web Design",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35286",
+   "title": "Retail Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35292",
+   "title": "Digital Media: Digital Video and Audio",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35296",
+   "title": "Digital Media: Digital Video and Audio",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35618",
+   "title": "Rail Vehicle Maintenance",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35649",
+   "title": "Rail Vehicle Maintenance",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36231",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "the catalog does not print this program"
+  },
+  {
+   "control_number": "36614",
+   "title": "Entry Level Laborer for the Energy & Construction Sectors",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36615",
+   "title": "Sewing Operator",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36617",
+   "title": "Lifeguard Training",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36686",
+   "title": "Water Safety Instructor",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36814",
+   "title": "Lube Technician",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37088",
+   "title": "Sustainable Small Business Development",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37706",
+   "title": "Pre-Health Professions II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38452",
+   "title": "Pre-Health Professions I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38461",
+   "title": "Child and Adolescent Development",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38533",
+   "title": "Senior Exercise Leader, Land & Aquatics Programming",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38588",
+   "title": "Engineering - Electrical Track",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38589",
+   "title": "Engineering - Mechanical, Aerospace, Manufacturing Track",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38590",
+   "title": "Engineering - Civil Engineering Track",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38703",
+   "title": "Industrial Applied Science - Core Competencies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38737",
+   "title": "Industrial Safety, Regulatory and Biomanufacturing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38883",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38910",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38947",
+   "title": "Operating Engineer",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "38966",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39133",
+   "title": "Costume Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39216",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39228",
+   "title": "Operating Engineer",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "39531",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39546",
+   "title": "Social Justice Studies - Gender Studies",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40026",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40283",
+   "title": "Amazon Web Services",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40323",
+   "title": "Wholesale Merchandising",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40330",
+   "title": "Retail Merchandising",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40965",
+   "title": "Drive Train Technician (ASE A2 & A3 Test Prep)",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40966",
+   "title": "AC Technician (ASE A6 & A7 Test Prep)",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40967",
+   "title": "Basic Automotive Chassis Tech",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41010",
+   "title": "Advanced Engine Performance (ASE A6, A8 & L1 Test Prep)",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41011",
+   "title": "Advanced Master Auto Technician (ASE A1-8 & L1 Test Prep)",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41012",
+   "title": "Auto Technician (ASE A1 & A8 Test Prep)",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41013",
+   "title": "Chassis Technician (ASE A4 & A5 Test Prep)",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41150",
+   "title": "Fashion Media",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41754",
+   "title": "Gas Tungsten Arc Welding (GTAW) Ferrous and Non-Ferrous Metals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41759",
+   "title": "Shielded Metal Arc Welding (SMAW) Structural Steel",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42144",
+   "title": "Residential/Commercial Framing Helper",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42296",
+   "title": "Health Foundation Career Program",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42785",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44055",
+   "title": "English as a Second Language (ESL): Intermediate",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44170",
+   "title": "Fashion Retail First Time Manager",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44291",
+   "title": "English as a Second Language (ESL): Advanced Grammar and Composition",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44344",
+   "title": "Game Art & Design Foundation",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44345",
+   "title": "Game Art & Design Foundation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45321",
+   "title": "Screen Printing Fundamentals",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45377",
+   "title": "Plant-Based Culinary & Nutrition",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45629",
+   "title": "Advanced Graphic Design",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45630",
+   "title": "Advanced Graphic Design",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45640",
+   "title": "Advanced Fashion Design",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45670",
+   "title": "Mobile Food Truck Operations",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45674",
+   "title": "Fundamentals of Fashion Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45676",
+   "title": "EV Charging Station Installation, Maintenance, and Repair",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45680",
+   "title": "Advanced Fashion Design",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46397",
+   "title": "Career Foundations for English Language Learners I",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46398",
+   "title": "High School Equivalency Bilingual Preparation I",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46399",
+   "title": "High School Equivalency Bilingual Preparation II",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46498",
+   "title": "Graphic Design Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "02902",
+   "title": "Electronics Communications",
+   "award": "A.S. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.78 ELECTRONICS COMMUNICATIONS – Associate in Science Degree",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=78",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Read electronic symbols and schematic diagrams.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform mathematical calculations and measurements related to electronics circuit analysis.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Troubleshoot and construct electronics communication devices, such as semiconductors devices and digital circuits, utilizing electronics communications, microcomputer, and/or cabling theory.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02925",
+   "title": "Fashion Design",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.179 FASHION DESIGN – Associate in Arts Degree",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=179",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and construct apparel, from conception to finished garment, using industry standard tools.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop industry recognized documents and technical specifications for production and product development of apparel.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02926",
+   "title": "Tailoring",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.188 TAILORING – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=188",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to draft and construct tailored men’s style clothing using custom and industry techniques.",
+     "lines": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08469",
+   "title": "Small Business Entrepreneurship",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.127 SMALL BUSINESS ENTREPRENEURSHIP – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=127",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Understand the fundamentals of management, marketing, finance, and organizational skills required to operate a small business.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify accounting and other finance concepts that will enable the student to interpret financial data and use it to make informed decisions about the operating performance and financial position of a company.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply leadership and workplace relationship skills that will enable them to deal with customer, employee, and supplies needs, while understanding the legal issues of operating a business.",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08481",
+   "title": "Electrical Construction & Maintenance: Construction Technician",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "why": "the live row is an earlier read of the program with no outcomes; the committed record holds these already",
+   "record_file": null,
+   "printed": "p.135 ELECTRICAL CONSTRUCTION & MAINTENANCE: CONSTRUCTION TECHNICIAN – Associate in Arts Degree",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=135",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Use electrical trade hand and power tools in accordance with industry and safety standards.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze and solve mathematical problems related to the electrical trade.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Locate and interpret technical information from the National Electrical Code.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18856",
+   "title": "Interdisciplinary Studies: Arts and Sciences",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.208 INTERDISCIPLINARY STUDIES: ARTS AND SCIENCES – Associate in Arts Degree",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate real-world issues by integrating perspectives and evidence from multiple disciplines across the arts and sciences.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine diverse human cultures, societies, and creative expressions by applying concepts from the humanities and social sciences.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply scientific and quantitative reasoning methods to analyze problems related to the physical and natural world.",
+     "lines": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21829",
+   "title": "Management/Supervision",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.120 MANAGEMENT/SUPERVISION – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=120",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply project management skills through the use of appropriate technology to implement, track and manage data reporting.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Implement organizational policies and procedures for recruiting, interviewing, orienting, training and assessing performance.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply leadership theories and skills to create a supportive and ethical work environment.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Facilitate the management of change, conflict, and diversity in an organization.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate effective facilitation skills to systematically solve problems while building a team environment.",
+     "lines": [
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Ensure compliance with federal, state and local laws that pertain to businesses and organizations.",
+     "lines": [
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Apply continuous improvement strategies to processes and systems to maximize productivity and quality.",
+     "lines": [
+      14,
+      15
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Employ effective speaking, listening coaching, assertiveness, and time and stress management skills.",
+     "lines": [
+      16,
+      17
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Utilize critical thinking to bridge conceptual ideas into practice.",
+     "lines": [
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21831",
+   "title": "Marketing and Public Relations",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.122 MARKETING AND PUBLIC RELATIONS – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=122",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Understand and communicate the stakeholder point of view in order to develop long range company strategies.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyse consumer trends and development tactical marketing solutions.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21832",
+   "title": "Real Estate",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.125 REAL ESTATE – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=125",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of real estate principles and practices in fulfillment of Department of Real Estate Licensure requirements.",
+     "lines": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21841",
+   "title": "Electronics Communications",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.78 ELECTRONICS COMMUNICATIONS – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=78",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Read electronic symbols and schematic diagrams.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform mathematical calculations and measurements related to electronics circuit analysis.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Troubleshoot and construct electronics communication devices, such as semiconductors devices and digital circuits, utilizing electronics communications, microcomputer, and/or cabling theory.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21852",
+   "title": "Electrical Construction & Maintenance: Construction Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "why": "the live row is an earlier read of the program with no outcomes; the committed record holds these already",
+   "record_file": null,
+   "printed": "p.135 ELECTRICAL CONSTRUCTION & MAINTENANCE: CONSTRUCTION TECHNICIAN – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=135",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Use electrical trade hand and power tools in accordance with industry and safety standards.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze and solve mathematical problems related to the electrical trade.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Locate and interpret technical information from the National Electrical Code.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21860",
+   "title": "Machine Shop: CNC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.83 MACHINE SHOP: CNC – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=83",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the correct use of machine tools, such as lathes, milling machines, and machining centers, to produce machined products that meet precise specifications.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge of the working properties of metals in the production of precision metal parts.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Program computer numerically controlled (CNC) machines to perform all of the necessary cuts to create a part.",
+     "lines": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21867",
+   "title": "Fashion Merchandising",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.182 FASHION MERCHANDISING – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=182",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will develop operational and promotional activities necessary to launch and sell brands / private labels for a retail or wholesale business.",
+     "lines": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21868",
+   "title": "Baking Professional",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.167 BAKING PROFESSIONAL – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=167",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize industry standards for entry, supervisory, and management level employment.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate professional baking techniques according to industry standards and competencies.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate proper practices in various industry segments.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21869",
+   "title": "Culinary Arts",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.168 CULINARY ARTS – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=168",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize industry standards for entry, supervisory, and management level employment.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate professional culinary techniques according to industry standards.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate proper practices in various industry segments.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31062",
+   "title": "Specializing in School Age Programs",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.108 SPECIALIZING IN SCHOOL AGE PROGRAMS – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=108",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to employ appropriate responsive care techniques when providing care for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 22 Regulations for licensed childhood programs.",
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to administrer appropriate supervision practices for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 5 and Title 22 Regulations for licensed childhood programs.",
+     "lines": [
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to demonstrate the use of systematic child assessment strategies to plan learning activities and guide decisions about curriculum and teaching strategies.",
+     "lines": [
+      11,
+      12,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31063",
+   "title": "Specializing in Program Administration",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.108 SPECIALIZING IN PROGRAM ADMINISTRATION – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=108",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to employ appropriate responsive care techniques when providing care for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 22 Regulations for licensed childhood programs.",
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to administrer appropriate supervision practices for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 5 and Title 22 Regulations for licensed childhood programs.",
+     "lines": [
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to demonstrate the use of systematic child assessment strategies to plan learning activities and guide decisions about curriculum and teaching strategies.",
+     "lines": [
+      11,
+      12,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45285",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.205 CAL-GETC – Certificate of Achievement",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=205",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Select, evaluate, and use information to solve problems, investigate a point of view, support a conclusion, or engage in creative expression.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use language to effectively convey an idea or set of facts, including the ability to use source material and evidence according to institutional and discipline standards.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand and interpret various points of view that emerge from a diverse world of peoples and/or cultures.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Represent complex data in various mathematical forms (e.g., equations, graphs, diagrams, tables, and words) and analyze these data to make judgments and draw appropriate conclusions.",
+     "lines": [
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Los Angeles Trade Technical College statement empties the 18 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_los_angeles_trade_technical_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-30T11:02Z",
+  "rows_with_no_outcome": 24,
+  "same_records_as_committed": false,
+  "live_rows_older_than_the_committed_record": [
+   "08481",
+   "21852"
+  ]
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_los_angeles_trade_technical_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 18,
+  "with_outcomes": 18,
+  "outcomes": 53
+ },
+ "live_select_result": {
+  "rows": 18,
+  "with_outcomes": 18,
+  "outcomes": 53,
+  "read_at": "2026-12-30T17:03Z",
+  "apply_run": 52797462754
+ }
+}

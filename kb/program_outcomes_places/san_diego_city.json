@@ -1,0 +1,257 @@
+{
+ "_readme": "Where San Diego City College prints the learning outcomes of its programs, read line by line on 2026-12-30 (S880, round 6 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/san_diego_city.json from it and says how the places are written. without: the records that take nothing, each with its reason.",
+ "college": "San Diego City College",
+ "slug": "san_diego_city",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52639257898",
+  "52723917539"
+ ],
+ "lead_in_ends": "Program will be able to: ",
+ "lists": [
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15725",
+   "heading": "32",
+   "outcomes": "32; 33-34; 35; 36",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "09457",
+     "title": "San Diego Gas and Electric Company Lineman Apprenticeship",
+     "award": "Associate of Science Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15733",
+   "heading": "50",
+   "outcomes": "50; 51; 52; 53",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "09461",
+     "title": "San Diego Trolley Inc Wayside Lineman Apprenticeship",
+     "award": "Associate of Science Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15728",
+   "heading": "47",
+   "outcomes": "47; 48; 49; 50",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "19254",
+     "title": "San Diego Transit Electronic Technician Apprenticeship",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15727",
+   "heading": "50",
+   "outcomes": "50; 51; 52-53; 54",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "19255",
+     "title": "San Diego Transit Electronic Technician Apprenticeship",
+     "award": "Associate of Science Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15726",
+   "heading": "29",
+   "outcomes": "29; 30; 31; 32",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "22334",
+     "title": "San Diego Gas and Electric Company Lineman Apprenticeship",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15734",
+   "heading": "47",
+   "outcomes": "47; 48; 49; 50",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "22337",
+     "title": "San Diego Trolley Inc Wayside Lineman Apprenticeship",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15741",
+   "heading": "43",
+   "outcomes": "43; 44; 45; 46",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "22358",
+     "title": "Solar Turbines, Incorporated Apprenticeship",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15814",
+   "heading": "69",
+   "outcomes": "69; 70; 71; 72; 73",
+   "then": "Accreditation",
+   "programs": [
+    {
+     "record": "31168",
+     "title": "Licensed Vocational Nurse to Registered Nurse (Advanced Placement)",
+     "award": "Associate of Science Degree",
+     "control_number": null,
+     "named": "1",
+     "rule": "own_page_title_spelled",
+     "why": "the page says Licensed Vocational Nurse to Registered Nurse (Advanced Placement)"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15613",
+   "heading": "81",
+   "outcomes": "81; 82; 83; 84; 85",
+   "then": "Accreditation",
+   "programs": [
+    {
+     "record": "31169",
+     "title": "Registered Nurse: Generic",
+     "award": "Associate of Science Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15730",
+   "heading": "53",
+   "outcomes": "53; 54; 55; 56",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "38311",
+     "title": "San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15729",
+   "heading": "56",
+   "outcomes": "56; 57; 58; 59",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "38313",
+     "title": "San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship",
+     "award": "Associate of Science Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15732",
+   "heading": "47",
+   "outcomes": "47; 48; 49; 50",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "38367",
+     "title": "San Diego Trolley Inc Revenue Maintainer Apprenticeship",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15731",
+   "heading": "50",
+   "outcomes": "50; 51; 52; 53",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "38369",
+     "title": "San Diego Trolley Inc Revenue Maintainer Apprenticeship",
+     "award": "Associate of Science Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15740",
+   "heading": "46",
+   "outcomes": "46; 47; 48; 49",
+   "then": "Admission Criteria",
+   "programs": [
+    {
+     "record": "09469",
+     "title": "Solar Turbines, Incorporated Apprenticeship",
+     "award": "Associate of Science Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15792",
+   "heading": "118",
+   "outcomes": "118; 119; 120; 121; 122; 123",
+   "then": "Program Goals",
+   "programs": [
+    {
+     "record": "43523",
+     "title": "Cyber Defense and Analysis",
+     "award": "Bachelor of Science Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "05224": "the catalog does not print this program",
+  "09462": "the catalog does not print this program; its record was read from the page of Operating and Maintenance Engineers, which prints no outcomes",
+  "18099": "its catalog page prints no outcomes",
+  "18100": "its catalog page prints no outcomes",
+  "18101": "its catalog page prints no outcomes",
+  "18102": "its catalog page has the outcomes heading and no outcome under it",
+  "18103": "its catalog page prints no outcomes",
+  "18107": "its catalog page prints no outcomes",
+  "22333": "the catalog does not print this program",
+  "22352": "the catalog does not print this program; its record names the page of Manufacturing Fundamentals",
+  "32691": "the catalog does not print this program",
+  "37621": "the catalog does not print this program; its record was read from the page of Operating and Maintenance Engineers, which prints no outcomes",
+  "37623": "the catalog does not print this program; its record was read from the page of Operating and Maintenance Engineers, which prints no outcomes",
+  "38732": "the only list the catalog prints under this title is another program's (the Certificate of Performance, which the state does not list)"
+ }
+}

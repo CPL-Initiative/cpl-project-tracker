@@ -127,7 +127,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Work effectively with common materials, equipment, and techniques when constructing theatrical costumes and accessories;",
+    "Apply fundamental techniques of wardrobe management when participating in the backstage functions of a performance;",
+    "Demonstrate basic skills in one or more of the following areas of specialization: wardrobe maintenance, safe application and use of shop equipment and tools, fabric composition and modification, draping, flat pattern drafting and manipulation, costume construction and dressmaker details, fittings and alterations, millinery techniques, understructures, tailoring techniques, footwear, masks, armor, jewelry, makeup and hair design;",
+    "Work collaboratively with other theater professionals and contribute basic artistic knowledge of Costume and Makeup Design;",
+    "Integrate knowledge of theatre history and literature when constructing theatrical elements; and",
+    "Perform for the stage at a beginning level using fundamental techniques of voice, movement, and the actor's craft."
+   ],
    "careers": []
   },
   "blocks": [
@@ -344,5 +351,81 @@
    "Column header reads 'Hours/Units' but this is a credit certificate; recorded as units."
   ]
  },
- "extracted_run": "39006464249"
+ "extracted_run": "39006464249",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_rosa_junior_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=371",
+   "heading": "Program Student Learning Outcomes",
+   "printed_title": "Theatre Arts: Costuming",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/santa_rosa_junior.json",
+   "key": "p.371 Theatre Arts: Costuming – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Work effectively with common materials, equipment, and techniques when constructing theatrical costumes and accessories;",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply fundamental techniques of wardrobe management when participating in the backstage functions of a performance;",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate basic skills in one or more of the following areas of specialization: wardrobe maintenance, safe application and use of shop equipment and tools, fabric composition and modification, draping, flat pattern drafting and manipulation, costume construction and dressmaker details, fittings and alterations, millinery techniques, understructures, tailoring techniques, footwear, masks, armor, jewelry, makeup and hair design;",
+    "lines": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Work collaboratively with other theater professionals and contribute basic artistic knowledge of Costume and Makeup Design;",
+    "lines": [
+     13,
+     14
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Integrate knowledge of theatre history and literature when constructing theatrical elements; and",
+    "lines": [
+     15,
+     16
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Perform for the stage at a beginning level using fundamental techniques of voice, movement, and the actor's craft.",
+    "lines": [
+     17,
+     18
+    ]
+   }
+  ]
+ }
 }

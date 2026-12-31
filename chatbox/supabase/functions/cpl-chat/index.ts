@@ -283,8 +283,11 @@ const SILENT_AFTER = 4, READS_BUDGET_MS = 25000;
 function databaseSilent(t: any): boolean {
   return !!t && !t.heard && t.unheard > 0;
 }
+// The daily count is an RPC that writes: it counts the question before its answer is paid for (see takeDailyQuota). It is always sent,
+// however long the reads took and whatever they got back, and it keeps its own time limit.
+const DAILY_COUNT_CALL = /\/rpc\/chat_quota_take(?:[?#]|$)/;
 function readRefused(t: any, url: string, method: string, nowMs: number): string {
-  if (!t || !routeLimitApplies(url, method)) return "";
+  if (!t || !routeLimitApplies(url, method) || DAILY_COUNT_CALL.test(String(url || ""))) return "";
   if (databaseSilent(t) && t.unheard >= SILENT_AFTER) return `${t.unheard} reads got no answer and none got one`;
   if (!Object.prototype.hasOwnProperty.call(t.marks || {}, "model_sent") && nowMs - t.start > READS_BUDGET_MS) return `the reads passed ${READS_BUDGET_MS} ms`;
   return "";
@@ -1389,13 +1392,16 @@ async function searchCollegeOfferings(query: string, sb: any, anchor: any | null
 // chatbox/supabase_search_college_programs.sql is applied. That is deliberate:
 // an unmigrated database costs Sierra this one section and nothing else.
 async function searchCollegePrograms(query: string, sb: any, anchor: any | null = null): Promise<any[] | null> {
-  const rawKeywords = extractTopicKeywords(query);
-  if (rawKeywords.length === 0) return null;
-  const keywords = expandWithSynonyms(rawKeywords);
+  const asked = extractTopicKeywords(query);
+  if (asked.length === 0) return null;
+  // Every college here is in California, so the word names no program, and it filled 61 of an LVN question's 150 rows with
+  // "California …" titles (S880, 2026-12-30). Alone it stays, or the search would have nothing to look for.
+  const named = asked.filter((w) => w !== "california");
+  const keywords = expandWithSynonyms(named.length ? named : asked);
   const { data, error } = await sb.rpc("search_college_programs", {
     search_terms: keywords,
     college_filter: null,
-    result_limit: 150,
+    result_limit: PROGRAM_ROW_LIMIT,   // set beside countPrograms, which reads a full page as one that may be cut
     // A PLACE named in the question orders the rows nearest it INSIDE the RPC
     // (2026-09-18), so the limit above cannot cut the local colleges out.
     anchor_county: anchor?.county ?? null,
@@ -3321,7 +3327,9 @@ function buildOfferingsContext(
 // a row: bridges for people who hold the license, programs approved and not yet running, rows that matched another word of
 // the question. A rule in words did not hold her number, so it is worked out here, from the rows, and closes the block. A
 // program counts when its own title carries every word asked, never by a synonym the search added.
-const PROGRAM_ROW_LIMIT = 150;   // searchCollegePrograms' result_limit: a full page may be a cut one
+// The rows searchCollegePrograms asks for, and the most the API returns. At 150 a wide subject showed part of the state: 14 of the 52
+// colleges with an electrical program, 29 of the 33 with a paramedic one. A full page still counts as a cut one.
+const PROGRAM_ROW_LIMIT = 1000;
 const PROGRAM_STATUS: Record<string, string> = { "Approved": "approved, not yet active", "Active - Teachout Only": "being taught out" };
 // Words of a question that name no program, beyond REFINE_NOISE, PROGRAM_ASK_WORDS and CREDENTIAL_NOISE.
 const PROGRAM_FILL_WORDS = new Set([
@@ -3376,6 +3384,15 @@ function titleTest(words: string[]): any {
   };
 }
 
+// The asked words that name a county or region of these colleges. A place is no part of a program's name, and a title can carry one:
+// "welding in Los Angeles" came to one college, by its "Los Angeles City Structural Welding License" (S880, 2026-12-30).
+function placeWords(programs: any[], asked: string[]): string[] {
+  return [...new Set(programs.flatMap((r: any) => [r.county, r.region]))].flatMap((name: any) => {
+    const parts = String(name || "").toLowerCase().match(/[a-z]{3,}/g) || [];
+    return parts.every((w: any) => asked.includes(w)) ? parts : [];
+  });
+}
+
 // The words the count goes by; none when the titles here cannot settle which program is asked for.
 function countedWords(programs: any[], asked: string[]): string[] {
   if (!asked.length || asked.length > 12) return [];
@@ -3392,18 +3409,23 @@ function countedWords(programs: any[], asked: string[]): string[] {
 }
 
 // Each college once, at the best it holds: 0 the program asked for, active · 1 only a bridge (asked for the bridge: only the
-// program without one) · 2 only a program approved · 3 only one being taught out · 4 the same field by code alone · 5 none.
+// program without one) · 2 only a program approved · 3 only one being taught out · 4 the same field by code alone · 5 none, a title
+// with a word of the question that the count leaves out ("LVN or phlebotomy") · 6 none. When the words settle no program there is no
+// count, and the group is the number of asked words that the title lacks.
 function countPrograms(programs: any[], ask: any | null, placed: boolean): any {
-  const words = countedWords(programs, ask ? ask.words : []), says = titleTest(words), best = new Map<string, number>();
+  const asked = ask ? ask.words : [], places = placeWords(programs, asked);
+  const words = countedWords(programs, asked.filter((w: any) => !places.includes(w))), says = titleTest(words), best = new Map<string, number>();
+  const left = asked.filter((w: any) => !words.includes(w)), also = left.filter((w: any) => !places.includes(w)).map((w: any) => titleTest([w]));
   const rows = programs.map((r: any) => {
     const live = !r.status || r.status === "Active";
-    const k = says(r.program_title) ? (live ? (isBridge(r.program_title) === ask.bridge ? 0 : 1) : r.status === "Approved" ? 2 : 3)
-      : live && r.program_title && (says(r.top_title) || says(r.cip_title)) ? 4 : 5;
-    best.set(r.college, Math.min(k, best.get(r.college) ?? 5));
+    const lacks = also.filter((test: any) => !test(r.program_title)).length;
+    const k = !words.length ? lacks : says(r.program_title) ? (live ? (isBridge(r.program_title) === ask.bridge ? 0 : 1) : r.status === "Approved" ? 2 : 3)
+      : live && r.program_title && (says(r.top_title) || says(r.cip_title)) ? 4 : lacks < also.length ? 5 : 6;
+    best.set(r.college, Math.min(k, best.get(r.college) ?? k));
     return [r.college, r.program_title, k];
   });
   const own = (colleges: any[]) => colleges.filter((c: any) => best.get(c) === 0).length;
-  const all = [...best.keys()], total = own(all), least = (known: any) => (known ? "" : "at least ");
+  const all = [...best.keys()], total = words.length ? own(all) : 0, least = (known: any) => (known ? "" : "at least ");
   // Every match is here unless the limit cut the rows, or a title the search did not bring says the ask another way: a compound
   // in two words, a bridge by the credential it leads to ("Nursing VN to RN").
   const cut = programs.length >= PROGRAM_ROW_LIMIT, unseen = !!(ask && ask.bridge) || words.some((w: any) => /.(?:body|care|security)$/.test(w));
@@ -3422,17 +3444,18 @@ function countPrograms(programs: any[], ask: any | null, placed: boolean): any {
     };
     return { own: part(0), rest: [1, 2, 3, 4].map(part).filter(Boolean).join("; ") };
   };
-  // Cut rows say little of the state when a place's rows came first, or when few of their colleges have the program: "nursing"
-  // brings 12 of its 87. The search orders by rank, then by college, and a title with two words of the ask, or a credential's
+  // Cut rows say little of the state when a place's rows came first, or when few of their colleges have the program: "pharmacy
+  // technology" brings 10 of its 16. The search orders by rank, then by college, and a title with two words of the ask, or a credential's
   // name, ranks above the rest: such a few are all here unless the last run of colleges, the one the limit cut, holds one more.
   let run = rows.length - 1;
   while (run > 0 && rows[run - 1][0] <= rows[run][0]) run--;
   const few = total * 3 < all.length && ((words.length < 2 && !CREDENTIAL_SHORT[words[0]]) || rows.slice(run).some((r: any) => r[2] < 4));
   const statewide = total > 0 && !(cut && (placed || few)), t = statewide ? tell(all, sure) : null;
-  const left = ask ? ask.words.filter((w: any) => !words.includes(w)) : [], name = words.map((w: any) => (CREDENTIAL_SHORT[w] ? w.toUpperCase() : w)).join(" ");
+  const name = words.map((w: any) => (CREDENTIAL_SHORT[w] ? w.toUpperCase() : w)).join(" ");
   return {
-    says,
-    holds: (college: any) => !total || (best.get(college) ?? 5) < 5,
+    known: words.length > 0,
+    kinds: rows.map((r: any) => r[2]),   // each program's own group, in the order they came
+    best: (college: any) => best.get(college),
     inPlace: (colleges: any[], cutThere: any) => {
       if (!total) return "";
       const p = tell(colleges, !unseen && !(cut && cutThere));
@@ -3456,6 +3479,8 @@ function countPrograms(programs: any[], ask: any | null, placed: boolean): any {
 // a code-matched row can be a BRIDGE FOR PEOPLE WHO ALREADY HOLD the credential
 // the asker wants to earn. Collapsing the two would have Sierra answer an
 // aspiring LVN with a program that requires an LVN license to enter.
+// The title can say LVN too: two of the ten colleges printed as awarding an LVN program had only a bridge (S880, 2026-12-30). So a
+// bridge stands under its own line, and a college with a program of its own comes before one without.
 function buildProgramsContext(
   programs: any[],
   askedCollege: string | null,
@@ -3467,24 +3492,37 @@ function buildProgramsContext(
 
   const placed = !!(askedGeo && askedGeo.label && !askedCollege), count = countPrograms(programs, ask, placed);
 
-  const byCollege = new Map<string, { named: any[]; field: any[]; region: string | null; county: string | null }>();
-  for (const r of programs) {
-    const fb = geoMap?.get(r.college) || null;
+  // The line a program is printed under. AWARDS THIS never holds a bridge, unless the question asks for the bridge itself.
+  const bridge = !!(ask && ask.bridge);
+  const LINES = [
+    "AWARDS THIS (the program name says so)",
+    bridge ? "THE PROGRAM WITHOUT A BRIDGE" : "A BRIDGE, for people who already hold the license",
+    "A PROGRAM APPROVED, NOT YET ACTIVE",
+    "A PROGRAM BEING TAUGHT OUT",
+    "SAME FIELD BY CODE ONLY — verify this is the right program before offering it",
+    "OTHER TITLES — read each one before calling it the program asked for",
+  ];
+  const byCollege = new Map<string, { lines: any; region: string | null; county: string | null }>();
+  [...programs.keys()].sort((a: any, b: any) => count.kinds[a] - count.kinds[b]).forEach((i: any) => {
+    const r = programs[i], k = count.kinds[i], bridged = isBridge(r.program_title), fb = geoMap?.get(r.college) || null;
     const g = byCollege.get(r.college) || {
-      named: [], field: [],
+      lines: [[], [], [], [], [], [], []],   // the last one is not printed
       region: r.region || fb?.region || null,
       county: r.county || fb?.county || null,
     };
-    // 'title' and 'title+code' mean the program's own name carries the ask. The search knows "Nursing: Vocational" by its code only.
-    if (r.matched_via === "code" && !count.says(r.program_title)) g.field.push(r);
-    else g.named.push(r);
+    // Where the titles settle which program is asked for, the count's groups decide. Elsewhere 'title' and 'title+code' mean the
+    // program's own name carries the ask.
+    let line = r.college === askedCollege ? Math.min(k, 5) : k;
+    if (!count.known) line = r.matched_via === "code" ? 4 : bridged && !bridge ? 1 : 0;
+    else if (k > 0 && k < 4 && bridged !== bridge) line = 1;
+    g.lines[line].push(r);
     byCollege.set(r.college, g);
-  }
+  });
 
-  // Named-program match first, then the proximity band, then (v70) the distance
-  // from the anchor, then how many programs match — the offerings builder's keys.
-  const rank = (g: any) => (g.named.length > 0 ? 1000 : 0) + proximityBand(g, askedGeo) * 100;
-  const volume = (g: any) => Math.min(g.named.length + g.field.length, 39);
+  // The place first, then the college's group: its own program, only a bridge, only one approved, and so on. Then (v70) the distance
+  // from the anchor, then how many programs match. With no program settled, how many match says nothing, and the search's order stays.
+  const rank = (college: any, g: any) => proximityBand(g, askedGeo) * 100 - count.best(college);
+  const volume = (g: any) => count.known ? g.lines.slice(0, 6).flat().length : 0;
 
   const fmtProgram = (r: any) => {
     let s = `  - ${r.program_title}`;
@@ -3497,38 +3535,39 @@ function buildProgramsContext(
     return s + `\n`;
   };
 
-  const fmtCollege = (college: string, g: any) => {
+  // The college asked about shows each kind it has. Another one shows its own programs, or, with none, what it has instead.
+  const fmtCollege = (college: string, g: any, asked: boolean) => {
+    const held = g.lines.map((rows: any) => rows.length > 0), only = held.slice(0, 4).filter(Boolean).length === 1;
     let s = `\n## ${college}${geoLabel(g, distanceText(college, askedGeo))}\n`;
-    if (g.named.length) {
-      s += `  AWARDS THIS (the program name says so):\n`;
-      for (const r of g.named.slice(0, 6)) s += fmtProgram(r);
-      if (g.named.length > 6) s += `  ... and ${g.named.length - 6} more.\n`;
-    }
-    if (g.field.length) {
-      s += `  SAME FIELD BY CODE ONLY — verify this is the right program before offering it:\n`;
-      for (const r of g.field.slice(0, 3)) s += fmtProgram(r);
-      if (g.field.length > 3) s += `  ... and ${g.field.length - 3} more.\n`;
-    }
+    LINES.forEach((head: any, i: any) => {
+      const rows = g.lines[i], better = i > 0 && i < 5 && held.slice(0, i < 4 ? 1 : 4).includes(true);
+      const most = asked ? (i ? 3 : 6) : better ? 0 : i || askedCollege ? 2 : 4;
+      if (!rows.length || !most) return;
+      s += `  ${only && i > 0 && i < 4 ? "ONLY " : ""}${head}:\n`;
+      for (const r of rows.slice(0, most)) s += fmtProgram(r);
+      if (rows.length > most) s += `  ... and ${rows.length - most} more.\n`;
+    });
     return s;
   };
 
   const askedRaw = askedCollege ? byCollege.get(askedCollege) : null;
+  // A college with no such title is no match, in the asked place or out of it.
   const others = [...byCollege.entries()]
-    .filter(([c]) => c !== askedCollege)
-    .sort((a, b) => (rank(b[1]) - rank(a[1]))
+    .filter(([c]) => c !== askedCollege && (!count.known || count.best(c) < 6))
+    .sort((a, b) => (rank(b[0], b[1]) - rank(a[0], a[1]))
       || cmpKm(proximityKm(a[0], askedGeo), proximityKm(b[0], askedGeo))
       || (volume(b[1]) - volume(a[1])));
 
   let ctx = "\n\n--- Program Catalog: WHICH COLLEGES AWARD THIS (program catalog data — the degrees and certificates a college confers, NOT a CPL articulation) ---\n";
 
   if (askedCollege) {
-    if (askedRaw) ctx += `\n### ${askedCollege} — what it awards in this area:` + fmtCollege(askedCollege, askedRaw);
+    if (askedRaw) ctx += `\n### ${askedCollege} — what it awards in this area:` + fmtCollege(askedCollege, askedRaw, true);
     else ctx += `\n### ${askedCollege} has no matching program in the current program catalog data — say you are not certain from the data at hand rather than that it has none.\n`;
   }
   // Same fact, same reason as the offerings builder: a county with no matching
   // program is an ANSWER, and the model must not soften it into "not certain".
   if (askedGeo && askedGeo.label && !askedCollege) {
-    const here = others.filter(([c, g]) => inAskedPlace(c, proximityBand(g, askedGeo), askedGeo) && count.holds(c)).map(([c]) => c);
+    const here = others.filter(([c, g]) => inAskedPlace(c, proximityBand(g, askedGeo), askedGeo)).map(([c]) => c);
     // The search puts the place's rows first, so its limit cut them only when the last row is still one of them.
     const last = proximityBand(byCollege.get(programs[programs.length - 1].college), askedGeo);
     ctx += here.length
@@ -3537,7 +3576,7 @@ function buildProgramsContext(
   }
   if (others.length) {
     ctx += `\n### ${askedCollege ? "Other colleges" : "Colleges"} with a matching program (nearest first when a home college is known):\n`;
-    for (const [college, g] of others.slice(0, 10)) ctx += fmtCollege(college, g);
+    for (const [college, g] of others.slice(0, 10)) ctx += fmtCollege(college, g, false);
     if (others.length > 10) ctx += `\n  ... and ${count.more(others.slice(10).map(([c]) => c))}.\n`;
   }
   return ctx + count.verdict;
@@ -4151,6 +4190,110 @@ function buildCredentialCheck(check: any, shown: any[], recs?: Map<string, any> 
   return ctx;
 }
 
+// ── No one college is asked: where approved credit already names the credential (S880) ─────────────────
+// "I have a CNA certificate, which courses near me could I ask credit for?" is a prospective question, and what a college has
+// already approved is its precedent. The exhibits' titles are read across the state, and the nearest colleges' credit the way
+// one college's is.
+
+// A further credential's exhibit: the asked one's words with a word of CREDENTIAL_OTHER ("Acute Care Nursing Assistant" for a
+// CNA). It is not the visitor's own credit. It shows what a college has approved one step on.
+function namesFurther(title: any, credential: string): boolean {
+  const asked = credentialNames(credentialWords(credential)), words = credentialWords(title), row = credentialNames(words);
+  for (const k of Object.keys(CREDENTIAL_OTHER)) {
+    if (k === "post") continue;   // "post production" is another thing, not a step past the peace officers' certificate
+    if (!asked.all.has(k) || !row.all.has(k)) continue;
+    if (CREDENTIAL_OTHER[k].some((w: any) => row.all.has(w) && !asked.all.has(w))) return true;
+  }
+  return false;
+}
+
+// A few titles carry the name of the teacher who signed the exam. The course and the kind of credit say enough there.
+function plainTitle(title: any): string {
+  return /\b(faculty|instructor|teacher|mr|ms|mrs|dr|prof)\b/i.test(String(title || "")) ? "" : String(title || "").trim();
+}
+
+// The exhibits that name each credential anywhere in the state. Null when the read fails: no result is no answer.
+async function fetchCredentialStatewide(credentials: string[], askedGeo: any, geoMap: any, sb: any): Promise<any> {
+  if (!credentials || credentials.length === 0) return null;
+  // One read for each credential: a broad short name ("rn" stands in 808 titles) never crowds out another credential's rows.
+  const reads = await Promise.all(credentials.slice(0, 3).map((c: any) => {
+    const like = new Set(), words = credentialWords(c);
+    like.add(words.join("%"));
+    for (const k of credentialNames(words).all) {
+      if (!CREDENTIAL_SHORT[k]) continue;
+      like.add(k);
+      for (const long of CREDENTIAL_SHORT[k]) like.add(credentialWords(long).join("%"));
+    }
+    return sb.from("chatbox_exhibits").select("college,exhibit_title,cpl_type,courses").or([...like].map((p: any) => `exhibit_title.ilike."%${p}%"`).join(",")).limit(1000);
+  }));
+  const lost = reads.find((r: any) => r.error || !r.data);
+  if (lost) { console.error("credential statewide, exhibits unavailable:", lost.error && lost.error.message); return null; }
+  const rows = reads.flatMap((r: any) => r.data);
+  const near = (c: any) => proximityBand((geoMap && geoMap.get(c)) || null, askedGeo), km = (c: any) => { const d = proximityKm(c, askedGeo); return d === null ? 1e6 : d; };
+  const gather = (test: any) => {
+    const by = new Map();
+    for (const r of rows) {
+      const name = credentials.find((c: any) => test(r.exhibit_title, c));
+      if (!name) continue;
+      const at = by.get(r.college) || { college: r.college, credential: name, courses: new Map(), areas: new Set(), titles: new Set(), types: new Set() };
+      for (const code of r.courses || []) {
+        if (CREDIT_AREA.test(String(code))) at.areas.add(String(code).trim());
+        else if (creditKey(code)) at.courses.set(creditKey(code), String(code).trim());
+      }
+      if (plainTitle(r.exhibit_title)) at.titles.add(plainTitle(r.exhibit_title));
+      if (r.cpl_type) at.types.add(r.cpl_type);
+      by.set(r.college, at);
+    }
+    return [...by.values()].sort((a: any, b: any) => near(b.college) - near(a.college) || km(a.college) - km(b.college) || String(a.college).localeCompare(String(b.college)));
+  };
+  return { credentials, own: gather(namesCredential), further: gather(namesFurther), whole: reads.every((r: any) => r.data.length < 1000) };
+}
+
+// The credit to name, settled here: the nearest college first, then the visitor's own credential before a further one, then
+// general education credit. The model left it out twice while it was one line of a list (S880).
+function settledPrecedent(found: any, askedGeo: any, geoMap: any): any {
+  if (!found) return null;
+  const own = found.own.filter((r: any) => r.courses.size > 0), areas = found.own.filter((r: any) => r.courses.size === 0 && r.areas.size > 0);
+  const further = own.length < 3 ? found.further.filter((r: any) => r.courses.size > 0) : [];
+  const all = own.concat(further, areas);
+  if (all.length === 0) return null;
+  const names = found.credentials.map((c: any) => (CREDENTIAL_SHORT[c] ? c.toUpperCase() : c)).join(" and ");
+  const band = (r: any) => proximityBand((geoMap && geoMap.get(r.college)) || null, askedGeo);
+  const best = all.reduce((x: any, y: any) => (band(y) > band(x) ? y : x), all[0]);
+  const place = `${best.college}${geoLabel((geoMap && geoMap.get(best.college)) || null, distanceText(best.college, askedGeo))}`;
+  const holder = further.includes(best) ? `people who hold the further credential ${[...best.titles][0] || "a level above"}, a step past ${names}` : `people who hold ${names}`;
+  const sentence = best.courses.size
+    ? `${place} has already approved ${[...best.courses.values()].slice(0, 3).join(", ")} for ${holder}`
+    : `${place} has already approved general education credit (${[...best.areas].slice(0, 2).join(", ")}), and no course, for ${holder}`;
+  return { best, own, further, areas, names, sentence };
+}
+
+// The credit on record as one block. Where the prospective block stands, this takes the place of its own precedent lines
+// (buildPrecedentLines); elsewhere it is the last thing the model reads before it writes.
+function buildCredentialStatewide(found: any, askedGeo: any, geoMap: any): string {
+  const settled = settledPrecedent(found, askedGeo, geoMap);
+  if (!settled) return "";
+  const { own, further, areas, names } = settled, place = (askedGeo && askedGeo.label) || "";
+  const line = (r: any) => {
+    const codes = [...r.courses.values()], titles = [...r.titles];
+    const what = codes.length ? `${codes.slice(0, 6).join(", ")}${codes.length > 6 ? ` and ${codes.length - 6} more` : ""}` : [...r.areas].slice(0, 4).join(", ");
+    return `  - ${r.college}${geoLabel((geoMap && geoMap.get(r.college)) || null, distanceText(r.college, askedGeo))}: ${what} (${[titles.slice(0, 2).join("; "), [...r.types].join(", ")].filter(Boolean).join("; ")})\n`;
+  };
+  let ctx = `\nPRECEDENT ON RECORD for ${names} (worked out from every college's own exhibits${place ? `, nearest ${place} first` : ""}):\n`;
+  ctx += `NAME THIS ONE, in one sentence after the courses: ${settled.sentence}.\n`;
+  if (own.length) ctx += `${found.whole ? own.length : `At least ${own.length}`} ${own.length === 1 ? "college gives" : "colleges give"} a course for it:\n${own.slice(0, 6).map(line).join("")}`;
+  if (further.length) ctx += `For people who hold a FURTHER credential in the same line, not for ${names} alone:\n${further.slice(0, 3).map(line).join("")}`;
+  if (areas.length) ctx += `General education or elective credit only, no course:\n${areas.slice(0, 4).map(line).join("")}`;
+  ctx += `Never say that no college has done it, and never call the request a first. At a college not named here nothing is on record yet, which is not a refusal: its CPL office can review a request.\n`;
+  return ctx;
+}
+
+// The same sentence beside the question. Said only among the instructions, it was passed over in two answers of two (S880).
+function precedentNote(found: any, askedGeo: any, geoMap: any): string {
+  const settled = settledPrecedent(found, askedGeo, geoMap);
+  return settled ? `\n\n(COBI's records, to include in one sentence after the courses to ask about: ${settled.sentence}.)` : "";
+}
+
 // ── Prospective credit: the courses a held credential could count toward ──────
 // (2026-09-18, S274.) Sam, on v67's answer to his Orange County question — "I
 // have a cna cert and I want to go to a college in orange county. What CNA
@@ -4630,7 +4773,7 @@ function buildPrecedentLines(heldTitles: Array<string>, recs: Map<string, any> |
   courseInfo: Map<string, any> | null = null, targets: Array<any> | null = null): string {
   if (!recs || !heldTitles || heldTitles.length === 0) return "";
   const lines: Array<string> = [];
-  let inTarget = false;
+  const marked: Array<string> = [];   // the precedent for this request: it stood last of four when two answers left it out (S880)
   for (const t of heldTitles) {
     const rec = recs.get(t);
     if (!rec || !Array.isArray(rec.recs) || rec.recs.length === 0) continue;
@@ -4641,7 +4784,7 @@ function buildPrecedentLines(heldTitles: Array<string>, recs: Map<string, any> |
       const course = line.example_course ? ` (${line.example_course})` : "";
       const n = Number(line.colleges) || Number(rec.n_adopter_colleges) || 0;
       if (n === 1 && names.length === 1) {
-        let s = `  - ${names[0]} articulated ${t} against ${credit}${course}`;
+        let s = `  - ${names[0]} articulated ${t} against ${credit}${course}`, list = lines;
         const info = line.example_course && courseInfo ? courseInfo.get(precedentCourseKey(names[0], line.example_course)) : null;
         if (info && info.top_title) {
           const units = Number(info.units) > 0 ? ` (${Number(info.units)} units)` : "";
@@ -4650,20 +4793,20 @@ function buildPrecedentLines(heldTitles: Array<string>, recs: Map<string, any> |
             && titleWordsShared(info.course_title || "", x.title || info.top_title));
           if (target) {
             s += `, the program the visitor wants to enter: this is the precedent for this request`;
-            inTarget = true;
+            list = marked;
           }
         }
-        lines.push(s);
+        list.push(s);
       } else lines.push(`  - ${n || "some"} college(s) articulated ${t} as ${credit}${course}${names.length ? ` — adopters on record: ${names.slice(0, 5).join(", ")}` : ""}`);
     }
   }
-  if (lines.length === 0) {
+  if (marked.length + lines.length === 0) {
     return `\nPRECEDENT ON RECORD for the credential held: none — the credential record holds no college that has articulated it against a named course yet. Say so in words and say the request would be a first; never invent one.\n`;
   }
-  const cite = inTarget
+  const cite = marked.length > 0
     ? ` A line that names the program the visitor wants to enter is the precedent for this request: cite its college, course and units after the courses, and never say the request would be a first.`
     : ``;
-  return `\nPRECEDENT ON RECORD for the credential held (from the credential record — cite the college, the course and the units as the evidence that the match has been made before; a general-education award is a precedent for credit, not for a program course):${cite}\n${lines.join("\n")}\n`;
+  return `\nPRECEDENT ON RECORD for the credential held (from the credential record — cite the college, the course and the units as the evidence that the match has been made before; a general-education award is a precedent for credit, not for a program course):${cite}\n${[...marked, ...lines].join("\n")}\n`;
 }
 
 // The catalog line of each course a precedent pairs with its single adopter, so
@@ -4893,7 +5036,9 @@ function buildProspectiveContext(
   // matched title and an LVN award would read as the CNA holder's precedent).
   const typical: Map<string, any> = extras && extras.typical instanceof Map ? extras.typical : new Map<string, any>();
   out += buildQuickList(typical, ordered.map((x) => ({ top_code: x.top, background: marked ? x.background : null })));
-  if (extras && extras.recs && (heldPhrases || []).length > 0) {
+  if (extras && extras.settled) {
+    out += extras.settled;
+  } else if (extras && extras.recs && (heldPhrases || []).length > 0) {
     out += buildPrecedentLines(credentials, extras.recs, extras.adopters || null, extras.precedentCourses || null,
       marked ? targets.map((x) => ({ top: x.top, title: x.title })) : null);
   }
@@ -6760,14 +6905,24 @@ function cplAiEntry(doc: any, title: string | null): Array<any> {
 // first is not always the one asked about: for "Which Sacramento City College courses could
 // faculty review for credit for CompTIA Security+?" the first was LA City Certified Welder
 // (the preview A/B, 2026-11-07), on the word "city". So the section scores each matched title
-// CPL-AI rated by the share of its words the question uses (a "+" ignored, words that name
-// no credential left out) and takes the best, at half its words or more; a tie keeps the
-// routes' order. "CompTIA Network+" then wins a Network+ question over Security+.
+// CPL-AI rated by the share of its words the question uses (words that name no credential left
+// out) and takes the best, at half its words or more. "CompTIA Network+" then wins a Network+
+// question over Security+. On an equal share, the title with more of its words in the question
+// wins, then the one with more words that the question writes with their plus sign: "I have
+// CompTIA A+. Could it count toward a network security course?" is about A+. Only titles equal
+// in all three keep the routes' order (S880, 2026-12-30: "CompTIA A+" kept one word, "comptia",
+// which every CompTIA question holds, so a Security+ question got A+'s ratings).
 const CPL_AI_WEAK_WORDS = new Set(["certified", "certificate", "certification", "college", "city", "the", "and", "for", "with", "professional", "user"]);
 
+// A "+" makes a short word a word of its own ("A+", "C++"). On a longer one it is ignored, since people write "Security" too.
+// "CompTIA A plus" and "CompTIA A +" are written for "CompTIA A+".
+function cplAiTokens(s: any): Array<string> {
+  return cplAiNorm(s).replace(/\b(comptia [a-z]+) (plus\b|\+)/g, "$1+").split(" ");
+}
+
 function cplAiWords(s: any): Array<string> {
-  return cplAiNorm(s).replace(/\+/g, "").split(" ")
-    .filter((w) => (w.length >= 3 || /\d/.test(w)) && !CPL_AI_WEAK_WORDS.has(w));
+  return cplAiTokens(s).map((w) => (/^[a-z]{1,2}\++$/.test(w) ? w : w.replace(/\+/g, "")))
+    .filter((w) => (w.length >= 3 || /[\d+]/.test(w)) && !CPL_AI_WEAK_WORDS.has(w));
 }
 
 function cplAiPick(doc: any, titles: Array<any>, question: string): string | null {
@@ -6779,15 +6934,18 @@ function cplAiPick(doc: any, titles: Array<any>, question: string): string | nul
 // question the first match was LA City Certified Welder, so ALIGN built the welding worklist.
 // Null when no title reaches half its words; the caller then keeps the routes' first match.
 function askedTitlePick(titles: Array<any>, question: string): string | null {
-  const asked = new Set(cplAiWords(question));
+  const asked = new Set(cplAiWords(question)), written = new Set(cplAiTokens(question));
   let best: string | null = null;
-  let bestScore = 0;
+  let top = [0, 0, 0];
   for (const t of titles || []) {
     if (!t) continue;
-    const words = cplAiWords(t);
+    const words = [...new Set(cplAiWords(t))];   // "… Support Technician (CCST) IT Support" names four words, not five
     if (words.length === 0) continue;
-    const score = words.filter((w) => asked.has(w)).length / words.length;
-    if (score >= 0.5 && score > bestScore) { best = String(t); bestScore = score; }
+    const named = words.filter((w) => asked.has(w)).length;
+    const plus = [...new Set(cplAiTokens(t))].filter((w) => /.\+$/.test(w) && written.has(w)).length;
+    const score = [named / words.length, named, plus];
+    const at = score.findIndex((n, i) => n !== top[i]);   // the first of the three that differs decides
+    if (score[0] >= 0.5 && at >= 0 && score[at] > top[at]) { best = String(t); top = score; }
   }
   return best;
 }
@@ -8035,7 +8193,7 @@ Deno.serve(async (req: Request) => {
     // askedGeo anchor, so the two catalog sections agree about what "nearest"
     // means. Empty until the search_college_programs migration is applied.
     let programsContext = "";
-    let credentialCheck = "";
+    let credentialCheck = "", statewideCredit: any = null;
     if (programsResults && programsResults.length > 0) {
       const home = singleProfile?.college || null;
       programsContext = buildProgramsContext(programsResults, home, askedGeo, geoMap, askedProgram(routeText, home));
@@ -8062,6 +8220,9 @@ Deno.serve(async (req: Request) => {
           singleProfile.college, listRows, expandWithSynonyms(asked), plain as any, named);
         if (check) credentialCheck = buildCredentialCheck(check, programsShown(listRows, expandWithSynonyms(asked), named).shown, reqs);
       }
+    } else if (!singleProfile?.college) {
+      const credentials = creditCredentials(routeText);
+      if (credentials.length) statewideCredit = await fetchCredentialStatewide(credentials, askedGeo, geoMap, sb);
     }
 
     // Credit disposition — shaped once detection has resolved, so "at MY college"
@@ -8248,7 +8409,8 @@ Deno.serve(async (req: Request) => {
             heldPhrases.length > 0 ? fetchPrecedentCourses(heldTitles, recs, adopters, sb).catch(() => null) : Promise.resolve(null),
           ]);
           prospectiveContext = buildProspectiveContext(pairs, courseRows, heldTitles, college, askedGeo, heldPhrases, heldTerms,
-            { typical: foldTypicalRows(typicalRows), teachers: teacherRows, recs, adopters, geoMap, precedentCourses });
+            { typical: foldTypicalRows(typicalRows), teachers: teacherRows, recs, adopters, geoMap, precedentCourses,
+              settled: buildCredentialStatewide(statewideCredit, askedGeo, geoMap) });
         }
       }
     } catch (e) {
@@ -8330,6 +8492,9 @@ Deno.serve(async (req: Request) => {
     const rulesOverlay = await fetchSierraRules(sb);
     const ruleReport = { fired: [] as string[], overridden: [] as string[] };
 
+    // One place for the precedent: inside the prospective block where that stands, and last of all where it does not.
+    if (statewideCredit && !prospectiveContext) credentialCheck = buildCredentialStatewide(statewideCredit, askedGeo, geoMap);
+
     const systemPrompt = buildSystemPrompt(
       promptSections, liveMetrics, collegeContext, topicContext, searchMode,
       multiTurn, offeringsContext, programsContext, audienceKey ? AUDIENCE_RULES[audienceKey] : "",
@@ -8390,7 +8555,7 @@ Deno.serve(async (req: Request) => {
           },
           { type: "text", text: systemPrompt.volatile },
         ],
-        messages: [...convo, { role: "user", content: trimmedQuery }],
+        messages: [...convo, { role: "user", content: trimmedQuery + precedentNote(statewideCredit, askedGeo, geoMap) }],
       }),
     });
 

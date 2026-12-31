@@ -1,0 +1,132 @@
+{
+ "what": "A new catalog read in place of two Citrus College records that cited another page and held no course",
+ "batch": "reread_20261230_citrus",
+ "handoff": {
+  "branch": "claude/citrus-cal-getc-page-s881",
+  "by": "S881, the page reader's runs of 2026-12-30",
+  "filed_by": "S881, 2026-12-30"
+ },
+ "public_at": 80,
+ "programs": 2,
+ "filed": 2,
+ "by_verdict": {
+  "filed": 2
+ },
+ "verdicts": {
+  "filed": "the current catalog prints the program, and the new record stands in the old one's place"
+ },
+ "was": {
+  "another_page": "the record cites a page that is not the program's own, and holds no course"
+ },
+ "under_80": 0,
+ "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before is null or names another file; the rows: the rollback in each receipt, kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json for a re-read and kb/receipts/program_requirement_records_college_<slug>_<run>.json for a load",
+ "colleges": {
+  "citrus": {
+   "college": "Citrus College",
+   "extracted_run": "52838713431",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Citrus College\" -f force=52838713431",
+   "records": [
+    {
+     "control_number": "45031",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_page",
+     "verdict": "filed",
+     "why": "It held no course: its read had opened 'General Education Requirements: Option I', the associate degree's own pattern. The certificate's page names Option II, whose lists hold 233 of the 235 courses the state lists.",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://catalog.citruscollege.edu/disciplines/multidisciplinary/calgetc-certificate-achievement/",
+     "pages": [
+      {
+       "url": "https://catalog.citruscollege.edu/disciplines/multidisciplinary/calgetc-certificate-achievement/",
+       "sha256": "29210beb99b2e64f",
+       "run": "52837609159"
+      },
+      {
+       "url": "https://catalog.citruscollege.edu/programs-study/graduation-requirements-associate-degree/general-education-requirements-transfer-calgetc-option-ii/",
+       "sha256": "75ac623a73a023c6",
+       "run": "52837869586"
+      }
+     ],
+     "courses": 291,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/citrus/records/45031.json",
+     "sha256": "7c48cfaba3f44dc4ecc1bcde32bd060ca08691d952e28508a41693a97ac43354",
+     "before": {
+      "path": "kb/program_requirements_college/citrus/records/45031.json",
+      "blob": "2cdf6f56481097d235395e5fc9ff846221f8aaf4",
+      "sha256": "11263d49687ee197a971637884a1bed6c47186e8b79b171758182c8dcecbbe09",
+      "filed_sha256": "1ebcb4c38b841df8fba99571238616dc8c293c5b288aae01001dd6b97869c08f",
+      "extracted_run": "39726639865",
+      "source_url": "https://catalog.citruscollege.edu/programs-study/graduation-requirements-associate-degree/general-education-requirements-option-i/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "11244",
+     "title": "Public Works Administration",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "another_page",
+     "verdict": "filed",
+     "why": "It held no course: its read had opened the page of the Public Works discipline, and held the outcomes that page prints for the whole discipline. The certificate has a page of its own, with six courses, 18 units and its own outcomes.",
+     "another_programs": [
+      "Describe and explain the fundamentals of street maintenance.",
+      "Describe and explain the ability to read and interpret plans.",
+      "Properly demonstrate a clear understanding of inspection records, duties, and job diary techniques.",
+      "Demonstrate a clear understanding of codes and ordinances.",
+      "Explain how to effectively use resources to administer infrastructure maintenance.",
+      "Demonstrate knowledge of equipment and techniques used for street maintenance.",
+      "Explain preventative methods and materials, emphasizing the importance of the need for longevity, in street construction and maintenance."
+     ],
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "match_confidence": 98,
+     "source_url": "https://catalog.citruscollege.edu/disciplines/public-works/public-works-administration-certificate-achievement/",
+     "pages": [
+      {
+       "url": "https://catalog.citruscollege.edu/disciplines/public-works/public-works-administration-certificate-achievement/",
+       "sha256": "07017672fcbfa3b3",
+       "run": "52838713431"
+      }
+     ],
+     "courses": 6,
+     "outcomes": 9,
+     "careers": 0,
+     "path": "kb/program_requirements_college/citrus/records/11244.json",
+     "sha256": "e84f7229e82cb0e60afcb5762f776e2a6ba1066629837bbb10b17d751fe721a5",
+     "before": {
+      "path": "kb/program_requirements_college/citrus/records/11244.json",
+      "blob": "4c7203022f469259ec8b5d24329dd6774d3f3181",
+      "sha256": "50515d5d4d9023f5cd472c6bab0cd14e9204df00f8f038b39fc447fb7353c3c5",
+      "filed_sha256": "b18e31b185c14e6bb42d12cfbe642de4815bb6c5ba38ae8969f407d83a532fab",
+      "extracted_run": "39726639865",
+      "source_url": "https://catalog.citruscollege.edu/disciplines/public-works/",
+      "courses": 0,
+      "outcomes": [
+       "Describe and explain the fundamentals of street maintenance.",
+       "Describe and explain the ability to read and interpret plans.",
+       "Properly demonstrate a clear understanding of inspection records, duties, and job diary techniques.",
+       "Demonstrate a clear understanding of codes and ordinances.",
+       "Explain how to effectively use resources to administer infrastructure maintenance.",
+       "Demonstrate knowledge of equipment and techniques used for street maintenance.",
+       "Explain preventative methods and materials, emphasizing the importance of the need for longevity, in street construction and maintenance."
+      ],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  }
+ }
+}

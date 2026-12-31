@@ -141,6 +141,17 @@ The third is MiraCosta's certificate of that title (22006). An earlier read file
 of such a file, so it stays as it was filed and loads on a line of its own. The verdicts stand in the two rounds' files, and each round's
 own test reads its record again, word for word.
 
+THE BATCH MISSING_21 (S880, the same ask at six more colleges, seven programs each). It holds the programs of Las Positas, Lemoore,
+Los Angeles Valley, Los Medanos, Merced and Porterville that had no record and that their 2026-27 catalogs print. All 42 carry their
+verdict in kb/reference/programs/catalog_check_round_s880w_2026-12-30.json, and tests/missing_records_s880w_test.py reads the
+records again, word for word.
+
+THE BATCH MISSING_22 (S880, the same ask at eight more colleges). It holds the programs of Los Angeles City and San Diego Mesa (6 each)
+and of Chabot, Moorpark, Ventura and Taft (5 each) that had no record and that their 2026-27 catalogs print. College of the Siskiyous
+prints none of its 5, and West Valley's 6 were answered from what was on file, because its robots.txt disallows the reader. All 43
+carry their verdict in kb/reference/programs/catalog_check_round_s880x_2026-12-30.json, and tests/missing_records_s880x_test.py reads
+the records again, word for word.
+
 THE LIST OF BATCHES IS THE MANIFESTS (COBIx, #5700). BATCHES is read from hand_filed_*.json beside the college folders:
 a batch's own manifest says its hand run and its handoff, and this file repeats neither. A new batch has no manifest
 yet, so its staged folder says both, in DIR/batch.json: {"extracted_run": "20261229", "handoff": {...}}. Where that
@@ -245,6 +256,12 @@ MISSING_20 = "hand_filed_20261230_missing_20"
 # Hartnell's 31590 and MiraCosta's 15183: printed and read by two of these rounds, and left out by the loader's rules until those told a
 # program's own section or tab from another's (S880).
 HELD_3 = "hand_filed_20261230_held_3"
+# The ones of Las Positas's, Lemoore's, Los Angeles Valley's, Los Medanos's, Merced's and Porterville's 7 missing programs each whose
+# current catalog prints them (S880).
+MISSING_21 = "hand_filed_20261230_missing_21"
+# The ones of Los Angeles City's and San Diego Mesa's 6 missing programs each, and Chabot's, Moorpark's, Ventura's and Taft's 5 each, whose
+# current catalog prints them; the Siskiyous prints none of its 5, and West Valley's pages were not read (S880).
+MISSING_22 = "hand_filed_20261230_missing_22"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.
 SUMMARIES = {MATCHES: "staged_matches_20261215.csv"}
 # A manifest of the same shape that another script files and checks (kb/_program_requirements_staged_rounds.py).
@@ -393,7 +410,8 @@ def replaced(slug: str, rec: dict) -> dict | None:
     with open(manifest_path(hand["batch"]), encoding="utf-8") as fh:
         kept = {(e["slug"], e["control_number"]): e.get("before") for e in json.load(fh).get("replaced") or []}
     was = kept.get((slug, str(rec.get("control_number"))))
-    return was and {"source_url": was["source_url"], "outcomes": list(was["record"]["program"].get("outcomes") or [])}
+    program = ((was or {}).get("record") or {}).get("program") or {}      # a file the reader left empty has no record (Pierce 45035)
+    return was and {"source_url": was["source_url"], "outcomes": list(program.get("outcomes") or [])}
 
 
 def summary_rows(src_dir: str, batch: str) -> list[dict] | None:

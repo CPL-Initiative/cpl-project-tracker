@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "what": "Each program ever listed in the gap census's collected_with_gaps: the UTC day of the first census that listed it, and 1 when that listing named a gap (checks.gaps), 0 when it carried only flags and a bar.",
- "census_day": "2026-12-30",
+ "census_day": "2026-12-31",
  "first": {
   "Allan Hancock College|05844": [
    "2026-12-15",
@@ -1409,6 +1409,10 @@
   ],
   "Chabot College|38918": [
    "2026-11-29",
+   0
+  ],
+  "Chabot College|40798": [
+   "2026-12-30",
    0
   ],
   "Chabot College|42129": [
@@ -6279,6 +6283,10 @@
    "2026-11-29",
    0
   ],
+  "Los Angeles City College|45008": [
+   "2026-12-30",
+   0
+  ],
   "Los Angeles City College|46381": [
    "2026-11-29",
    0
@@ -6749,6 +6757,10 @@
   ],
   "Los Angeles Trade Technical College|45680": [
    "2026-12-16",
+   0
+  ],
+  "Los Angeles Valley College|02969": [
+   "2026-12-30",
    0
   ],
   "Los Angeles Valley College|17627": [
@@ -8999,6 +9011,18 @@
    "2026-11-29",
    0
   ],
+  "Porterville College|36021": [
+   "2026-12-30",
+   0
+  ],
+  "Porterville College|36022": [
+   "2026-12-30",
+   0
+  ],
+  "Porterville College|36023": [
+   "2026-12-30",
+   0
+  ],
   "Porterville College|36704": [
    "2026-11-24",
    1
@@ -9815,6 +9839,18 @@
    "2026-12-12",
    0
   ],
+  "San Diego Mesa College|18281": [
+   "2026-12-30",
+   0
+  ],
+  "San Diego Mesa College|18283": [
+   "2026-12-30",
+   0
+  ],
+  "San Diego Mesa College|18285": [
+   "2026-12-30",
+   0
+  ],
   "San Diego Mesa College|22295": [
    "2026-12-12",
    0
@@ -9833,6 +9869,10 @@
   ],
   "San Diego Mesa College|44739": [
    "2026-11-29",
+   0
+  ],
+  "San Diego Mesa College|45826": [
+   "2026-12-30",
    0
   ],
   "San Diego Miramar College|05078": [
@@ -11999,8 +12039,16 @@
    "2026-12-29",
    0
   ],
+  "Taft College|30011": [
+   "2026-12-30",
+   0
+  ],
   "Taft College|30012": [
    "2026-12-29",
+   0
+  ],
+  "Taft College|30013": [
+   "2026-12-30",
    0
   ],
   "Taft College|30014": [

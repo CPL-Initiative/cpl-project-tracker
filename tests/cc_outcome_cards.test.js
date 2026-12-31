@@ -7,6 +7,8 @@
      (N) a card's number is the daily live count, and a count the file does not carry is never a zero;
      (S) a layout somebody saved while the unique lists were cards still opens;
      (B) a list the college sets for a department says so beside the outcomes, in both PLO tabs, and no other program's does.
+   The database here has no outcome_statements table, so the unique lists print one row for each course or program, as they do until the
+   table is there. tests/cc_outcome_statements.test.js holds them once it is.
    Run: node tests/cc_outcome_cards.test.js (NODE_PATH at a jsdom install). */
 "use strict";
 const fs = require("fs"), path = require("path"), { JSDOM } = require("jsdom");
@@ -27,6 +29,7 @@ function mount(saved, onFile, counted) {   /* counted: the database says how man
     const p = String(url).replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0];
     const live = /course_outcomes/.test(url) ? COURSES : /program_requirement_records/.test(url) ? (counted ? PROGRAMS.slice(0, 1) : PROGRAMS) : /supabase/.test(url) ? [] : null;
     const t = live ? JSON.stringify(live) : p === "kb/status/priority_items.json" ? JSON.stringify(Object.assign({}, PRIO, { on_file: onFile })) : fs.existsSync(path.join(ROOT, p)) ? read(p) : null;
+    if (/outcome_statements/.test(url)) return Promise.resolve({ ok: false, status: 404, headers: { get: () => null }, text: () => Promise.resolve(JSON.stringify({ code: "PGRST205", message: "Could not find the table 'public.outcome_statements' in the schema cache" })) });
     return Promise.resolve({ ok: t != null, status: t == null ? 404 : 200, headers: { get: (h) => (counted && live && live.length && /content-range/i.test(h) ? "0-" + (live.length - 1) + "/" + live.length : null) }, text: () => Promise.resolve(t || ""),
       json: () => (t == null ? Promise.reject(new Error("404")) : Promise.resolve().then(() => JSON.parse(t))) });
   };
@@ -95,8 +98,8 @@ const txt = (n) => ((n || {}).textContent || "").replace(/\s+/g, " ").trim();
   check("(D) ⭐ no tab prints what does not belong to it: another kind of outcome, skills, a proposed title or a missing description",
     tabs.every((t) => !/Proposed title|No synthesized description|No skill statements|No program learning outcomes|No student learning outcomes/.test(seen[t].details)), tabs.map((t) => seen[t].details));
 
-  check("(D) ⭐ no list repeats itself in a Proposed title column, and a statement says where it is used once",
-    tabs.every((t) => !seen[t].cols.some((c) => /Proposed/.test(c)) && seen[t].cols.some((c) => /Status/.test(c)))
+  check("(D) ⭐ no list has a Proposed title or a Status, and a statement says where it is used once",
+    tabs.every((t) => !seen[t].cols.some((c) => /Proposed|Status/.test(c)) && !/Status|Not curated/.test(seen[t].details))
     && ["slos", "plos"].every((t) => !/Course code|Course title|Control number/.test(seen[t].details)) && /Course code/.test(seen.course_slos.details), tabs.map((t) => [seen[t].cols, seen[t].details.slice(-200)]));
   check("(T) the Find box keeps SLOs and PLOs in capitals",
     tabs.map((t) => seen[t].hint).join() === "Find in local course SLOs,Find in unique SLOs,Find in local program PLOs,Find in unique PLOs", tabs.map((t) => seen[t].hint));
@@ -111,8 +114,8 @@ const txt = (n) => ((n || {}).textContent || "").replace(/\s+/g, " ").trim();
     await c.go(tab);
     got[tab] = [txt(c.$('[data-part="' + tab + '"]')), txt(c.$$(".ccol-word").find((b) => /^All/.test(txt(b)))), (/Showing [^.]*[.]/.exec(txt(c.$("#commons-root"))) || [])[0]];
   }
-  check("(N) ⭐ a unique list prints the count of courses or programs only beside the word for it", got.slos.join("|") === "Unique SLOs|All|Showing 3 of 3 loaded, read from 2 courses." && got.plos.join("|") === "Unique PLOs|All|Showing 2 of 2 loaded, read from 1 program."
-    && got.course_slos[0] === "Local course SLOs (2)" && got.course_slos[1] === "All (2)", got);
+  check("(N) ⭐ a unique list prints the count of courses or programs only beside the word for it", got.slos.join("|") === "Unique SLOs||Showing 3 of 3 loaded, read from 2 courses." && got.plos.join("|") === "Unique PLOs||Showing 2 of 2 loaded, read from 1 program."
+    && got.course_slos[0] === "Local course SLOs (2)" && got.course_slos[1] === "", got);
   const B = require("../scripts/build_priority_items.js"), D = (o, r) => ({ live: { statewide: { outcomes: o, records: r } } });
   const EMPTY = '{"course_slos":null,"program_plos":null}';
   check("(N) ⭐ the builder adds the three kinds of program, and leaves a missing count empty",

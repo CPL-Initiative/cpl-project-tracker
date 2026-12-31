@@ -31,6 +31,13 @@
  * A carried list goes stale silently, and on this tab a stale list would be a
  * false claim about safety.
  *
+ * THE FRONT PAGE
+ * --------------
+ * One card chooses what COBI's front hangs under On view, and in what order (Sam,
+ * 2026-12-30: "give me a way to adjust what I want to highlight on the view …
+ * maybe on the Admin tab"). It is kept with the menu's arrangement, so the same
+ * people may save it. cobi_front.js draws it.
+ *
  * GATING: reviewer magic-link only. A phrase holder able to re-scope what other
  * phrase holders see is the unresolved site-phrase superset problem one level
  * up, and worse. Deliberately NOT merged with Team Phrases, which stays its own
@@ -68,6 +75,10 @@
     saveMsg: null,
     editKey: null,       // "tab:<id>" | "group:<id>" open for rename / sites
     dragKey: null,
+    // ── Front page ──
+    // `list` is the choice as edited, null while it is as saved. `read` is the
+    // menu's own read, which carries it: "" until it answers, then "ok" or "failed".
+    front: { read: "", list: null, more: false, saving: false, msg: "", why: "", said: "" },
   };
 
   // ── Auth ──
@@ -726,7 +737,8 @@
       + "Every rename, every move, every heading you made and every site setting goes, for everyone. "
       + "The record of what was changed is kept.")) return Promise.resolve();
     state.saving = true; state.saveMsg = null; render(root);
-    return fetch(REST + "/cobi_nav?kind=in.(tab,group)", { method: "DELETE", headers: authHeaders() })
+    // The front page's choice lives in the same table and is not part of the menu.
+    return fetch(REST + "/cobi_nav?kind=in.(tab,group)&key=neq." + window.CPL_NAV_OVERLAY.FRONT_KEY, { method: "DELETE", headers: authHeaders() })
       .then(function (r) {
         if (!r.ok) return httpFail(r, "reset");
         window.CPL_NAV_OVERLAY._set([]);
@@ -739,6 +751,182 @@
         state.saveMsg = { ok: false, text: "Could not reset — " + ((e && e.message) || "unknown error") + "." };
         render(root);
       });
+  }
+
+  // ── The front page: what On view hangs, and in what order ──
+  /* cobi_front.js draws it and holds the list it starts from. The choice is one
+   * row in the menu's own table (nav_overlay.js, front), so the people who arrange
+   * the menu are the people who can save it, and cobi_nav_log keeps who changed it.
+   * The card edits a copy, and Save sends the list the card shows. */
+  var FRONT_NOTES = { signed_in: "Team", magic_link: "Team", nobody: "Off the menu" };
+  function frontHost() {
+    var F = window.COBI_FRONT, ov = window.CPL_NAV_OVERLAY;
+    return F && F.on && F.wall && ov && ov.whenRead ? { wall: F.wall, ov: ov } : null;
+  }
+  /* Each place the front can hang, in the menu's order: every view but the two the
+   * menu never takes away, the front itself and this tab. Who sees a view is its own
+   * Seen by, read from the plan the menu itself draws. A view that not everyone sees
+   * has a note, and the front skips it for a reader who may not open it. */
+  function frontPlaces(host) {
+    var items = navItems(), seen = {}, out = {};
+    var all = host.ov.plan((window.CPL_NAV_GROUPS && window.CPL_NAV_GROUPS.GROUPS) || [],
+      items.map(function (it) { return it.tab; })).all;
+    all.groups.concat({ tabs: all.top }).forEach(function (g) {
+      g.tabs.forEach(function (t) { seen[t.tab] = rungOf(t).id; });
+    });
+    items.forEach(function (it) {
+      if (host.ov.PROTECTED[it.tab]) return;
+      out[it.tab] = { key: it.tab, name: it.label, seen: seen[it.tab], note: FRONT_NOTES[seen[it.tab]] || "" };
+    });
+    return out;
+  }
+  function frontList(host, places, saved) {
+    return ((!saved && state.front.list) || host.ov.front() || host.wall.views).filter(function (k, i, all) {
+      return places[k] && all.indexOf(k) === i;
+    }).slice(0, host.wall.most);
+  }
+  function frontDirty(host, places) {
+    return state.front.read === "ok" && frontList(host, places).join() !== frontList(host, places, true).join();
+  }
+
+  function frontBtn(act, word, p, off) {
+    return '<button type="button" data-front="' + act + '" data-key="' + esc(p.key) + '" aria-label="'
+      + word + " " + esc(p.name) + '"' + (off ? " disabled" : "") + ">" + word + "</button>";
+  }
+  function frontRow(p, notes, acts) {
+    return '<li><span class="nm">' + esc(p.name) + "</span>" + notes.filter(Boolean).map(function (t) {
+      return '<span class="note">' + t + "</span>";
+    }).join("") + '<span class="acts">' + acts.join("") + "</span></li>";
+  }
+  function frontLists(host) {
+    var f = state.front, places = frontPlaces(host), list = frontList(host, places), most = host.wall.most;
+    if (!f.read) return "<p>Loading…</p>";
+    if (f.read === "failed") return '<p>Not loaded <button type="button" data-front="read">Try again</button></p>';
+    var h = '<ol role="list">' + list.map(function (k, i) {
+      var p = places[k];
+      return frontRow(p, [i ? "" : "Large window", p.note, host.wall.pictures[k] ? "" : "No picture"], [
+        frontBtn("hide", "Hide", p, list.length === 1),
+        frontBtn("up", "Move up", p, !i),
+        frontBtn("down", "Move down", p, i === list.length - 1),
+      ]);
+    }).join("") + '</ol><button type="button" data-front="more" aria-expanded="' + f.more + '">More places</button>';
+    if (!f.more) return h;
+    /* What everyone sees comes first, then what a person sees once signed in, so a view
+     * for the team that was hidden can come back. A view that needs a sign-in link, or
+     * is off the menu, is not offered; one already saved keeps its line above. */
+    var rest = Object.keys(places).map(function (k) { return places[k]; }).filter(function (p) {
+      return (p.seen === "everyone" || p.seen === "signed_in") && list.indexOf(p.key) === -1;
+    }).sort(function (a, b) { return a.note.localeCompare(b.note) || a.name.localeCompare(b.name); });
+    return h + (list.length < most ? "" : '<p class="note">' + most + " places at most</p>") + '<ul role="list">'
+      + rest.map(function (p) {
+        return frontRow(p, [p.note], [frontBtn("show", "Show", p, list.length >= most)]);
+      }).join("") + "</ul>";
+  }
+  function frontHtml() {
+    var host = frontHost();
+    return host ? '<section class="adm-front" aria-labelledby="adm-front-h"><h3 id="adm-front-h">Front page</h3>'
+      + '<p class="note">On view, seen by everyone</p><div data-front-lists>' + frontLists(host) + "</div>"
+      + '<div class="save"><button type="button" class="go" data-front="save">Save</button>'
+      + '<button type="button" data-front="undo">Undo changes</button><p role="status"></p></div></section>' : "";
+  }
+  /* The buttons and the line beside them stay in the page and only change their
+   * state, so the line is read aloud when its words change. The lists are drawn
+   * again when `focus` is given: the controls to hold the keyboard, best first. */
+  function paintFront(root, focus) {
+    var host = frontHost(), box = root.querySelector(".adm-front"), f = state.front;
+    if (!host || !box) return;
+    var dirty = frontDirty(host, frontPlaces(host)), line = box.querySelector("[role=status]");
+    if (focus) box.querySelector("[data-front-lists]").innerHTML = frontLists(host);
+    box.classList.toggle("more", f.more);
+    ["save", "undo"].forEach(function (act) {
+      box.querySelector('[data-front="' + act + '"]').disabled = !dirty || f.saving;
+    });
+    line.innerHTML = (f.said ? '<span class="said">' + esc(f.said) + ". </span>" : "")
+      + esc(f.msg || (dirty ? "Not saved" : ""));
+    line.title = f.why;
+    f.said = "";
+    (focus || []).some(function (sel) {
+      var b = box.querySelector("[data-front-lists] " + sel + ":not([disabled])");
+      if (b) b.focus();
+      return !!b;
+    });
+  }
+  function frontAct(root, act, key) {
+    var host = frontHost(), f = state.front, places = frontPlaces(host), list = frontList(host, places);
+    var i = list.indexOf(key), focus = [];
+    function at(what, k) { return '[data-front="' + what + '"]' + (k === undefined ? "" : '[data-key="' + k + '"]'); }
+    if (act === "save") return saveFront(root);
+    if (act === "read") return readFront(root, true);
+    f.msg = f.why = "";
+    if (act === "undo") {
+      f.list = null;
+    } else if (act === "more") {
+      f.more = !f.more;
+      focus = [at("more")];
+    } else {
+      if (act === "show") {
+        // The keyboard goes to the next place in the list, so several can be shown in a row.
+        var rest = Array.prototype.map.call(root.querySelectorAll('.adm-front [data-front="show"]'),
+          function (b) { return b.getAttribute("data-key"); });
+        focus = [at("show", rest[rest.indexOf(key) + 1] || rest[rest.indexOf(key) - 1] || ""), at("more")];
+        list.push(key);
+      } else {
+        list.splice(i, 1);
+        if (act !== "hide") list.splice(act === "up" ? i - 1 : i + 1, 0, key);
+        focus = act === "hide" ? [at("hide", list[i] || list[i - 1]), at("up"), at("more")]
+          : [at(act, key), at(act === "up" ? "down" : "up", key)];
+      }
+      f.said = places[key].name + (act === "hide" ? " hidden" : ", " + (list.indexOf(key) + 1) + " of " + list.length);
+      f.list = list;
+    }
+    paintFront(root, focus);
+  }
+  function wireFront(root) {
+    var box = root.querySelector(".adm-front");
+    if (!box) return;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-front]");
+      if (b && !b.disabled && !state.front.saving) frontAct(root, b.getAttribute("data-front"), b.getAttribute("data-key"));
+    });
+    paintFront(root);
+  }
+  /* The card opens on what the database holds, never on this browser's own copy,
+   * because a save sends the whole list. */
+  function readFront(root, again) {
+    var host = frontHost(), f = state.front;
+    if (!host) return Promise.resolve();
+    if (again) { f.read = ""; paintFront(root, []); }
+    return (again ? host.ov.load() : host.ov.whenRead()).then(function (rows) {
+      f.read = rows ? "ok" : "failed";
+      paintFront(root, again ? ["button:first-child", "button"] : []);
+    });
+  }
+  function saveFront(root) {
+    var host = frontHost(), f = state.front, places = host && frontPlaces(host), h = authHeaders();
+    if (!host || f.saving || !frontDirty(host, places)) return Promise.resolve();
+    var row = navRow({ kind: "tab", key: host.ov.FRONT_KEY, sort_order: null, orgs: frontList(host, places),
+      updated_by: (getSession() && getSession().email) || "(reviewer)", updated_at: new Date().toISOString() });
+    h["Content-Type"] = "application/json";
+    h["Prefer"] = "resolution=merge-duplicates,return=representation";
+    f.saving = true; f.msg = "Saving"; f.why = "";
+    paintFront(root);
+    return fetch(REST + "/cobi_nav", { method: "POST", headers: h, body: JSON.stringify([row]) })
+      .then(function (r) { return r.ok ? r.json() : httpFail(r, "save"); })
+      .then(function (saved) {
+        // As with the menu, a write the policy filtered out answers 200 with no row.
+        if (!Array.isArray(saved) || !saved.length) {
+          var e = new Error("no row came back");
+          e.status = 403;
+          throw e;
+        }
+        host.ov._setFront(saved[0]);   // the front draws it at once
+        f.list = null; f.msg = "Saved";
+      })
+      .catch(function (e) {
+        f.why = (e && e.message) || "";
+        f.msg = "Not saved. " + (e && (e.status === 401 || e.status === 403) ? "Sign in again" : "Try again");
+      })
+      .then(function () { f.saving = false; paintFront(root); });
   }
 
   // ── CSS (var(--token) only) ──
@@ -774,6 +962,28 @@
       ".adm-chip { display:inline-block; margin-left:8px; background: var(--surface-muted); color: var(--text-muted); font-size:.62rem; font-weight:700; letter-spacing:.08em; padding:2px 8px; border-radius:10px; text-transform:uppercase; vertical-align:middle; }",
       ".adm-warn { font-size:.85rem; color: var(--text-strong); background: var(--surface-subtle); border-left:3px solid var(--mustard-fill); border-radius:0 8px 8px 0; padding:10px 13px; max-width:var(--cpl-measure,none); margin:0 0 14px; }",
       ".adm-empty { border:1px dashed var(--border-strong); border-radius:8px; background: var(--surface-subtle); color: var(--text-muted); padding:26px; text-align:center; }",
+      // ── Front page ──
+      ".adm-front { max-width:720px; margin:0 0 22px; padding:14px 16px 2px; border:1px solid var(--border); border-radius:10px; background: var(--surface-subtle); font-size:.9rem; }",
+      ".adm-front h3, .adm-front p { margin:0; }",
+      ".adm-front p button { margin-left:10px; font-weight:600; }",
+      ".adm-front .note { color: var(--text-muted); font-size:.82rem; }",
+      ".adm-front ol, .adm-front ul { list-style:none; margin:8px 0; padding:0; border-top:1px solid var(--border); }",
+      ".adm-front ul { columns:2; column-gap:32px; }",
+      ".adm-front li { display:flex; flex-wrap:wrap; align-items:center; gap:2px 14px; padding:5px 0; border-bottom:1px solid var(--border); break-inside:avoid; }",
+      ".adm-front .nm { color: var(--text-strong); font-weight:600; }",
+      ".adm-front ul .nm { font-weight:400; }",
+      ".adm-front .acts { display:flex; gap:18px; margin-left:auto; }",
+      ".adm-front button { min-height:24px; padding:2px 0; border:0; background:none; color: var(--cobalt); font:inherit; font-size:.85rem; cursor:pointer; }",
+      ".adm-front button:hover, .adm-front button:focus-visible { text-decoration:underline; }",
+      ".adm-front button:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; }",
+      ".adm-front button[disabled] { color: var(--text-muted); text-decoration:none; cursor:default; }",
+      ".adm-front .save { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; padding:12px 0 14px; }",
+      // Save stays in sight beside a long list. A narrow window has the front's own bar at its foot.
+      "@media (min-width: 901px) { .adm-front.more .save { position:sticky; bottom:0; background: var(--surface-subtle); } .adm-front li button { scroll-margin-bottom:64px; } }",
+      ".adm-front .go { padding:5px 16px; border-radius:6px; background: var(--cobalt); color: var(--on-accent); font-weight:600; }",
+      ".adm-front .go[disabled] { background: var(--surface-muted); }",
+      ".adm-front .said { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",
+      "@media (max-width: 560px) { .adm-front ul { columns:1; } .adm-front ol .acts { flex-basis:100%; } }",
       // The shared reviewer sign-in mounts here. Left-aligned and narrowed so
       // the form reads as a form inside the centred explanatory block.
       ".adm-signin { max-width:340px; margin:14px auto 0; text-align:left; }",
@@ -1737,6 +1947,8 @@
     // drag and drop" — correctly, because it was two screens down. The tab's
     // PRIMARY action belongs above its reference material; the inventory is what
     // you consult, this is what you came to do.
+    // Only the front page's card stands above it, and it is short.
+    h += frontHtml();
     h += renderArrange();
 
     // ── Section 2: the menu inventory ──
@@ -1901,6 +2113,7 @@
     if (all) all.addEventListener("change", function () { state.showAll = all.checked; render(root); });
 
     wireArrange(root);
+    wireFront(root);
   }
 
   function wireArrange(root) {
@@ -2096,7 +2309,8 @@
     if (!ov || typeof ov.onChange !== "function") return;
     _wiredOverlay = true;
     ov.onChange(function () {
-      if (state.dirty) return;
+      // Saving the front page changes nothing in the menu, and its card draws itself.
+      if (state.dirty || state.front.saving) return;
       state.draft = null;
       var root = document.getElementById("admin-root");
       if (root && root.querySelector(".adm")) render(root);
@@ -2108,6 +2322,7 @@
     var root = document.getElementById("admin-root");
     if (!root) return;
     arrive();
+    readFront(root);
     if (state.loadState === "ok") { render(root); loadBlast().then(renderBlast); return; }
     render(root);
     loadGates().then(function () { render(root); });
@@ -2156,6 +2371,7 @@
     _removedGroupKeys: removedGroupKeys,
     _newGroupKey: newGroupKey,
     _codeGroupIds: codeGroupIds,
+    _saveFront: saveFront,
     _saveDraft: saveDraft,
     _resetAll: resetAll,
   };

@@ -47,8 +47,8 @@ let asked = null;
   T._renderRoepProgram(root, rec);
   delete w.CPL_SESSION;
   asked = root.querySelector("a.cplpw-rask");
-  const row = [...root.querySelectorAll(".cplpw-rchecks > div")].find((x) => x.querySelector("dt").textContent === "Read by"), line = row ? row.querySelector("dd").textContent : "";
-  check("(a) the custom_html provenance is one plain phrase", line === "Catalog pages reading procedure", line);
+  const foot = root.querySelector(".cplpw-rfoot"), line = foot ? foot.textContent : "";
+  check("(a) the custom_html provenance is one plain phrase", /^Read by the Catalog pages procedure\./.test(line), line);
   check("(a) and nothing on the page reads \"college's college's\"", !/college['’]s college['’]s/i.test(root.textContent) && root.textContent.includes("Long Beach City College"));
 }
 

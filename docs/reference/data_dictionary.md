@@ -1,7 +1,7 @@
 ---
 title: "Data dictionary: every Commons data dashboard dataset, its owner, procedure and planned improvement"
 created: 2026-11-13
-updated: 2026-12-21
+updated: 2026-12-30
 tags: [reference, commons, data-sources, data-dictionary, procedures, cobix]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -84,7 +84,7 @@ connected). Stages are the register's: Found, Assessed, Asked, Connected, Schedu
 | `record` | jsonb | {program, blocks} as filed: courses, choices, unit rules |  |
 | `checks` | jsonb | {coverage, invented, arithmetic, reviewer}; passing = coverage true, invented true, arithmetic equal or unstated |  |
 | `total_min`, `total_max`, `measure` | numeric, text | Unit or hour totals |  |
-| `checked`, `checked_by`, `checked_at` | bool, text, timestamptz | A person's confirmation (`checked_by` names the person; the live export counts `checked` and never reads the name) |  |
+| `checked`, `checked_by`, `checked_at` | bool, text, timestamptz | A reviewer's reading, one of the measures in the record's confidence (`display.checks.confidence_bar.value`, 0 to 100); no page says a person confirmed or checked a record (Sam, 2026-12-30). `checked_by` names the reviewer; the live export counts `checked` and never reads the name |  |
 | `source_url`, `extracted_run`, `loaded_at` | text, bigint, timestamptz | Provenance: page read, Actions run, load time |  |
 
 ### Course SLOs

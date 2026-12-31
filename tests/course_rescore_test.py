@@ -176,7 +176,9 @@ check("⭐ an all cards answer filed by a named batch counts; any other batch ac
       sorted(AC.fold_bulk_confirms(batch_rows)) == ["ZOOL M1%d" % n for n in range(len(AC.RULED_BATCHES))], batch_rows)
 filed = {who: sum(1 for line in open(os.path.join(ROOT, path), encoding="utf-8")
                   if "'%s'" % AC.BULK_CONFIRM_FIELD in line and "'%s'" % who in line) for who, path in AC.RULED_BATCHES.items()}
-check("each named batch's file holds its all cards answers under that account", all(n >= 100 for n in filed.values()), filed)
+# A committed batch file is final, so its count is exact: a new batch adds its own line here.
+FILED = {"cc-subjects-s879@bot": 2335, "cc-subjects-s880@bot": 445, "cc-subjects-s880c@bot": 35}
+check("each named batch's file holds its all cards answers under that account", filed == FILED, filed)
 check("a named batch is no person: its rows never verify a card", not any(AC.is_person(who) for who in AC.RULED_BATCHES))
 # A batch filed later: every all cards row a committed migration inserts sits under an account the fold counts. The two December
 # batches sat uncounted until #5646, and nothing said so.

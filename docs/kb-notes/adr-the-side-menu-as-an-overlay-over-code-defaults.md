@@ -1,7 +1,7 @@
 ---
 title: The side menu as a curator overlay over code defaults
 created: 2026-08-14
-updated: 2026-08-14
+updated: 2026-12-30
 tags: [adr, admin, cobi, navigation, fail-safe, architecture]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -87,7 +87,8 @@ not "is this tab important".**
   an empty table is exactly what "how it ships" means, and it is what a curator
   reaches for after a bad drag. There, the record of what was tried is worth more
   than a clean slate; here the **code is** the record, and `cobi_nav_log` keeps
-  the history.
+  the history. One row stays (2026-12-30): key `front-page`, what the front page
+  shows, which is no part of the menu.
 - **Rebuild MOVES the buttons.** `tabs.js` derives `VALID_TABS` from those
   elements and other modules hold bound listeners, so recreating them breaks
   navigation on click only — invisible until someone clicks.

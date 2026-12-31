@@ -92,7 +92,7 @@ import os
 import re
 import subprocess
 import sys
-from collections import OrderedDict, defaultdict
+from collections import Counter, OrderedDict, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -214,15 +214,44 @@ class Identity:
                 if m.get("cn"):
                     self.by_control[str(m["cn"])].add(mid)
                 self.by_code[(norm_college(cols[m["c"]]), ck(m["n"]))].add(mid)
+        self.common = self._common_numbers()
+
+    def _common_numbers(self) -> dict[str, list[str]]:
+        """A common course number's key to its ids: the number itself, then the C-ID that at least two of its own
+        members hold and more than half of those that hold any. A member with no C-ID says nothing either way: a
+        college that takes up the common number often leaves the C-ID blank. The number names one course at every
+        college, so a catalog that prints it needs no row in the course list: San Diego Mesa's 'STAT C1000' reached
+        no card while 109 colleges' did (S880)."""
+        held: dict[str, Counter] = defaultdict(Counter)
+        size: Counter = Counter()                      # the members that hold a C-ID
+        for ids in list(self.by_control.values()):
+            cids = [j for j in ids if (self.live.get(j) or {}).get("kind") == "C-ID"]
+            for i in ids:
+                size[i] += bool(cids)
+                held[i].update(cids)
+        out = {}
+        for i, live in self.live.items():
+            if live.get("kind") == "CCN-ID":
+                out[ck(i)] = [i] + [j for j, n in held[i].most_common(1) if n > 1 and 2 * n > size[i]]
+        return out
 
     def _order(self, ids) -> list[str]:
         return sorted(ids, key=lambda i: (self.KIND_ORDER.get((self.live.get(i) or {}).get("kind"), 9), i))
 
     def ids(self, college: str, code: str, control: str | None = None) -> list[str]:
-        """Every id the course holds, strongest first."""
+        """Every id the course holds, strongest first: by its control number, by the college's own code, and a
+        common course number by itself (_common_numbers)."""
         if control and control in self.by_control:
-            return self._order(self.by_control[control])
-        return self._order(self.by_code.get((norm_college(college), ck(code))) or ())
+            return self._order(self._with_cid(self.by_control[control]))
+        own = self.by_code.get((norm_college(college), ck(code)))
+        return self._order(self._with_cid(own)) if own else list(self.common.get(ck(code)) or ())
+
+    def _with_cid(self, ids) -> set:
+        """A common course number brings its C-ID along whichever way its card was found, since a college that takes up
+        the number often leaves the C-ID blank. A course that claims a C-ID of its own keeps that one alone."""
+        if any((self.live.get(i) or {}).get("kind") == "C-ID" for i in ids):
+            return set(ids)
+        return set(ids).union(*((self.common.get(ck(i)) or [i])[1:] for i in ids))
 
     def mid(self, college: str, code: str, control: str | None = None) -> str | None:
         ids = self.ids(college, code, control)
@@ -1200,6 +1229,23 @@ def map_status(college: str, reg: dict) -> dict:
                      % (college, reg.get("census_run_id")))
 
 
+def state_blocks(blocks, closed_list) -> list:
+    """The state's own course list for a program whose record holds no course, as one block for display only (Sam,
+    2026-12-30, on Citrus College's Cal-GETC, where the reader opened the wrong catalog page and placed none of 235
+    courses: "shouldn't we list the course cards from coci but note that they aren't matched with the catalog yet?").
+    The filed record never takes it, and no figure is worked out from it: the state's file gives a program's courses,
+    never which of them are required or how many to choose. [] where the record holds a course, or the state lists none."""
+    if any(courses_of(b) for b in blocks or []):
+        return []
+    codes = OrderedDict()
+    for c in closed_list or []:
+        if c.get("code"):
+            codes.setdefault(ck(c["code"]), c["code"])
+    natural = lambda code: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", code.upper())]
+    return [OrderedDict([("name", "Courses on the state's list"), ("kind", "state_list"), ("rule", None),
+                         ("courses", [{"code": c, "units": None} for c in sorted(codes.values(), key=natural)])])] if codes else []
+
+
 def no_state_list(score) -> bool:
     """A record filed for a program the state lists no courses for. Two marks say so: its score's coverage basis is
     "no_state_list" (S668's #3414, behind NCL_EXTRACT), or its coverage carries no_list (S750: the scorer's mark on a
@@ -1321,9 +1367,10 @@ def build() -> dict:
         crs = {ck(k): v for k, v in crs.items()}
         program, blocks = filed["record"]["program"], filed["record"]["blocks"]
         measure = program.get("measure") or "units"
+        drawn = state_blocks(blocks, src.get("closed_list"))
 
         courses = OrderedDict()
-        for b in blocks:
+        for b in blocks + drawn:
             for c in courses_of(b):
                 for x in [c] + list(c.get("alternatives") or []):
                     k = ck(x["code"])
@@ -1507,6 +1554,8 @@ def build() -> dict:
                              "adopt": sum(1 for e in courses.values() if e.get("adopt")),
                              "consider": sum(1 for e in courses.values() if e.get("consider"))}
         display["courses"] = courses
+        if drawn:
+            display["state_blocks"] = drawn
         seconds = [s for code in courses for s in second.get((norm_college(college), ck(code)), [])]
         display["gaps"] = gaps_for(college, reg.get("catalog_platform") or src.get("platform"), row.get("award") or "",
                                    measure, filed, verdict, total, seconds,

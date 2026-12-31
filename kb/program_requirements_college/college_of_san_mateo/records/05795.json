@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and classify the various components and goals of the Criminal Justice System, and explain how the components function as a team.",
+    "Recognize and discuss the development and practical application of law in society.",
+    "Explain and demonstrate the importance of developing interpersonal and written communication skills necessary to function within the Criminal Justice System and society at large.",
+    "Describe and demonstrate the value and necessity of ethics, integrity, and professionalism in law enforcement careers."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -239,5 +244,57 @@
   "staged_sha256": "4846df901959f1318c877f78f1e30822acb1ad6dc18682be7db847a1a389e9d2",
   "closed_list": "none: the state Program Course File lists no course for this program",
   "why_below_80": "units check is unequal; catalog match confidence 70 (one title contains the other (Administration of Justice: 1 General vs Administration of Justice))"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_san_mateo_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Administration of Justice",
+  "source": {
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/administration-of-justice-as.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Administration of Justice",
+   "printed_award": "Associate in Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_san_mateo.json",
+   "key": "Administration of Justice – Associate in Science Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and classify the various components and goals of the Criminal Justice System, and explain how the components function as a team.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize and discuss the development and practical application of law in society.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Explain and demonstrate the importance of developing interpersonal and written communication skills necessary to function within the Criminal Justice System and society at large.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Describe and demonstrate the value and necessity of ethics, integrity, and professionalism in law enforcement careers.",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

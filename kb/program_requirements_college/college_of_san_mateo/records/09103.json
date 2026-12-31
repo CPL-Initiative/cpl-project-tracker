@@ -132,7 +132,12 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Compose, produce, record and mix original electronic music pieces using various electronic music technologies and techniques.",
+    "Design original sounds using analog synthesis, digital synthesis and sampling.",
+    "Create and synchronize original sound effects, Foley, music and dialogue to visuals.",
+    "Analyze the compositional elements, production qualities and musical aesthetics of their own works and the works of other electronic musicians, producers and composers."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -368,5 +373,56 @@
   ],
   "found_in_catalog_after_all": true,
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_san_mateo_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Electronic Music",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_san_mateo.json",
+   "key": "Electronic Music – Associate in Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Compose, produce, record and mix original electronic music pieces using various electronic music technologies and techniques.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design original sounds using analog synthesis, digital synthesis and sampling.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Create and synchronize original sound effects, Foley, music and dialogue to visuals.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze the compositional elements, production qualities and musical aesthetics of their own works and the works of other electronic musicians, producers and composers.",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

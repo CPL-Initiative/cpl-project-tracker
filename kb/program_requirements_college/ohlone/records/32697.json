@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Comprehend and integrate the language of written, aural, and conceptual music.",
+    "Demonstrate proficiency at an increasing level of mastery of his/her primary instrument.",
+    "Analyze and categorize extant musical compositions and, in turn, employ appropriate stylistic and historical criteria to synthesize successful original music.",
+    "Adapt to and coordinate with other musicians in ensemble situations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -247,5 +252,60 @@
   ]
  },
  "extracted_run": "39061732843",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ohlone_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=54",
+   "heading": "STUDENT LEARNING OUTCOMES",
+   "printed_title": "MUSIC FOR TRANSFER",
+   "printed_award": "Associate in Arts",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ohlone.json",
+   "key": "p.54 MUSIC FOR TRANSFER – Associate in Arts"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Comprehend and integrate the language of written, aural, and conceptual music.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency at an increasing level of mastery of his/her primary instrument.",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze and categorize extant musical compositions and, in turn, employ appropriate stylistic and historical criteria to synthesize successful original music.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Adapt to and coordinate with other musicians in ensemble situations.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

@@ -1,0 +1,39 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), records that place none of the courses the state lists: Business and Data Analytics (40875), User Experience and Interaction Design (42654) and Motion Graphic Design (44384), whose courses the state's file names by a cut department name with no number. The read prints each course's code, title and units, so the codes can be matched with the state's by title. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Jose City College",
+ "questions": {
+  "own_page": "The program's heading, its award, and each course of its requirement list with its code, title and units or hours, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-applications/business-data-analytics-certificate-achievement-level-1/",
+   "why": "40875",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/user-experience-interaction-design-certificate-achievement/",
+   "why": "42654",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/motion-graphic-design-certificate-ofachievement-level-2/",
+   "why": "44384",
+   "capture_view": true
+  }
+ ]
+}

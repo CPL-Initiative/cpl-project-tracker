@@ -240,7 +240,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop an appreciation of the beauty and values that have shaped and enriched our culture.",
+    "Understand the ways in which people through the ages in different cultures have responded to themselves and the world around them in artistic and cultural creation.",
+    "Develop an appreciation for the importance of art in society, and to recognize the ways art can affect and/or reflect cultural, political and humanistic issues.",
+    "Understand the interrelationship between the creative arts, the humanities and the self.",
+    "Develop an ability to identify artwork from various periods and styles."
+   ],
    "careers": []
   },
   "blocks": [
@@ -711,5 +717,63 @@
   ]
  },
  "extracted_run": "48968299341",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_allan_hancock_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30994",
+   "heading": "The graduate of the Associate in Arts in Liberal Arts: Arts and Humanities will:",
+   "printed_title": "Liberal Arts: Arts and Humanities",
+   "printed_award": "Associate in Arts",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/allan_hancock.json",
+   "key": "Liberal Arts: Arts and Humanities – Associate in Arts"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop an appreciation of the beauty and values that have shaped and enriched our culture.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Understand the ways in which people through the ages in different cultures have responded to themselves and the world around them in artistic and cultural creation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop an appreciation for the importance of art in society, and to recognize the ways art can affect and/or reflect cultural, political and humanistic issues.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Understand the interrelationship between the creative arts, the humanities and the self.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop an ability to identify artwork from various periods and styles.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

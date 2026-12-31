@@ -124,7 +124,16 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Use the principles of pharmacology to assist the veterinarian in a clinical setting.",
+    "Provide veterinary nursing care and surgical assistance in a clinical setting.",
+    "Use the principles of radiology to assist the veterinarian in a clinical setting.",
+    "Perform clinical laboratory duties within a veterinary hospital.",
+    "Use the principles of veterinary dentistry to assist the veterinarian in a clinical setting.",
+    "Perform clerical duties within a veterinary hospital.",
+    "Provide safe, humane, and effective care for common laboratory animals used in animal research.",
+    "Provide safe, humane, and effective care for birds, reptiles, amphibians, rabbits, and guinea pigs."
+   ],
    "careers": [
     "Registered Veterinary Technician (RVT)",
     "private veterinary practices",
@@ -302,5 +311,91 @@
    "Prerequisites for enrollment (BIOL 400, CHEM 400 or CHEM 305, BIOL 440) are eligibility requirements, not degree courses; not recorded in blocks."
   ]
  },
- "extracted_run": "39047009824"
+ "extracted_run": "39047009824",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cosumnes_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=625",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Veterinary Technology",
+   "printed_award": "A.S.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cosumnes_river.json",
+   "key": "p.625 Veterinary Technology – A.S."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use the principles of pharmacology to assist the veterinarian in a clinical setting.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Provide veterinary nursing care and surgical assistance in a clinical setting.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Use the principles of radiology to assist the veterinarian in a clinical setting.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Perform clinical laboratory duties within a veterinary hospital.",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Use the principles of veterinary dentistry to assist the veterinarian in a clinical setting.",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Perform clerical duties within a veterinary hospital.",
+    "lines": [
+     13
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Provide safe, humane, and effective care for common laboratory animals used in animal research.",
+    "lines": [
+     14,
+     15
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Provide safe, humane, and effective care for birds, reptiles, amphibians, rabbits, and guinea pigs.",
+    "lines": [
+     16,
+     17
+    ]
+   }
+  ]
+ }
 }

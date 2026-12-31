@@ -1,0 +1,72 @@
+{
+ "_readme": "The learning outcomes Norco College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Norco College",
+ "slug": "norco",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52696876345"
+ ],
+ "places": "kb/program_outcomes_places/norco.json",
+ "counts": {
+  "programs": 2,
+  "with_outcomes": 2,
+  "with_control_number": 0,
+  "outcomes": 7
+ },
+ "programs": [
+  {
+   "key": "Biology Field Technician – Certificate of Achievement",
+   "title": "Biology Field Technician",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/6346",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon successful completion of this program, students should be able to:",
+    "Utilize the scientific method to formulate hypotheses and analyze ecological data.",
+    "Examine the effects of human activities on ecological systems.",
+    "Discuss the interconnectedness of abiotic, biotic, and cultural factors and their impact on California's natural history.",
+    "Recognize and differentiate plant phyla, classes, orders, families, genera, and species using correct taxonomic terminology."
+   ],
+   "outcomes": [
+    "Utilize the scientific method to formulate hypotheses and analyze ecological data.",
+    "Examine the effects of human activities on ecological systems.",
+    "Discuss the interconnectedness of abiotic, biotic, and cultural factors and their impact on California's natural history.",
+    "Recognize and differentiate plant phyla, classes, orders, families, genera, and species using correct taxonomic terminology."
+   ],
+   "named": [
+    "Biology Field Technician - Certificate of Achievement - NCE2007"
+   ],
+   "page_sha256": "4f6f4877b85f132ee541bf6e004f61fca171e03dedde220f381c4cd7f6b0098f"
+  },
+  {
+   "key": "Geography – Associate in Arts for Transfer",
+   "title": "Geography",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5580",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon successful completion of this program, students should be able to:",
+    "Identify and understand critical environmental, cultural, and social challenges of the past, present and future, at a variety of scales and use that knowledge to navigate life and career.",
+    "Utilize resources, field equipment, spatial technology, and map data to research and identify various ways of understanding geographic patterns, challenges, problems and solutions.",
+    "Analyze culture, society and the natural environment from a geographic perspective, with emphasis placed on regional patterns and the geographic theme of location."
+   ],
+   "outcomes": [
+    "Identify and understand critical environmental, cultural, and social challenges of the past, present and future, at a variety of scales and use that knowledge to navigate life and career.",
+    "Utilize resources, field equipment, spatial technology, and map data to research and identify various ways of understanding geographic patterns, challenges, problems and solutions.",
+    "Analyze culture, society and the natural environment from a geographic perspective, with emphasis placed on regional patterns and the geographic theme of location."
+   ],
+   "named": [
+    "Geography - Associate in Arts for Transfer (ADT) - NAA759 (Cal-GETC)"
+   ],
+   "page_sha256": "cfb634cf4df4f9aa52daa9a5b7c059b41065d99dac528b6ded2ff5a866f9f91d"
+  }
+ ]
+}

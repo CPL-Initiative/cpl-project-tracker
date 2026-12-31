@@ -31,6 +31,16 @@ General Studies: Science (06103) held its six area lists, 130 courses, as requir
 one category and for so many units from each of the four areas of the other, which is the 39.5 units it prints as its total.
 The new record says so list by list. Its guard is tests/missing_records_s880t_test.py.
 
+THE OWN ENTRY BATCH, reread_20261230_own_entry (apply DIR --batch reread_20261230_own_entry). Two records at Las Positas,
+Occupational Safety (39074) and AAG Automotive Technician (45735), cited the catalog entry of a program with nearly the same
+title, which asks for the same courses and units, and held that program's outcomes. No rule named them, since each placed
+every course the state lists. Each now holds its own entry. Its guard is tests/missing_records_s880w_test.py.
+
+THE CITRUS BATCH, reread_20261230_citrus (apply DIR --batch reread_20261230_citrus). Two records at Citrus held no course.
+Cal-GETC (45031) had been read from the associate degree's own pattern, Option I, and its note named the right page, Option
+II. Public Works Administration (11244) had been read from its discipline's page. The first batch had left both as closed to
+the reader, which the college's catalog is not. Each now holds its own page. Its guard is tests/citrus_records_s881_test.py.
+
 THE SECOND BATCH, reread_20261229_wrong_page_1 (apply DIR --batch reread_20261229_wrong_page_1). 59 records at 30 colleges
 looked wrong on the live pages the same day: another program's page or courses, or letters a PDF's font had broken. Each has one
 verdict in its manifest:
@@ -54,6 +64,15 @@ college's own list prints only the newer one, the older program is not in the cu
 its first note says so in one sentence, "The 2026-27 catalog prints Mathematics 2.0 in its place."
 (kb/reference/programs/wrong_page_round_s880b_2026-12-30.json).
 
+THE FOURTH BATCH, reread_20261230_no_course (apply DIR --batch reread_20261230_no_course). On December 30, 2026 a program with
+no courses was opened on CPL Pathways. 63 more live records at 31 colleges held none and had no answer from any round, and the
+rounds before had left 17 programs as closed (Citrus's two aside). Each of the 80 has one verdict in its manifest: filed,
+no_list_printed, not_in_catalog and closed, as above. Most of those not in the catalog carry the state's own mark for teach-out
+only, and the read behind each had opened the nearest page. Their records are emptied by the round
+kb/reference/programs/wrong_page_round_s881_2026-12-30.json. Closed is said only of a college whose catalog was asked for that
+day and refused, or that a standing rule keeps the reader away from: Cypress, Fullerton and North Orange, closed in the first
+batch, opened for every page.
+
 THE LIVE ROWS. This script reads and writes files only: no network, no database. Each college's row in the manifest has
 the one line that puts its records in place, for the session that holds the go:
     gh workflow run program-requirements-college.yml -f step=reread -f college="<college>" -f force=<run>
@@ -71,8 +90,8 @@ receipt of the re-read or the load.
 
     python3 kb/_program_records_read_again.py apply DIR [--batch BATCH]   # file the staged records, write the manifest
     python3 kb/_program_records_read_again.py --check     # each record on file is the one its batch's manifest names
-Guards: tests/program_records_read_again_test.py, tests/program_records_wrong_page_test.py for the second batch, and
-tests/program_records_wrong_page_2_test.py for the third.
+Guards: tests/program_records_read_again_test.py, tests/program_records_wrong_page_test.py for the second batch,
+tests/program_records_wrong_page_2_test.py for the third, and tests/program_records_no_course_test.py for the fourth.
 """
 from __future__ import annotations
 
@@ -105,9 +124,12 @@ VERDICTS = {
 WAS = {"no_course": "the live record holds no course", "another_program": "the live record holds another program's courses",
        "no_live_record": "the program has no live record, and the read on file for it holds no course"}
 WHAT = "New catalog reads in place of program records that held no course, or another program's courses"
+NO_COURSE = "reread_20261230_no_course"
 AREA_CHOICE = "reread_20261230_area_choice"
+OWN_ENTRY = "reread_20261230_own_entry"
 WRONG_PAGE = "reread_20261229_wrong_page_1"
 WRONG_PAGE_2 = "reread_20261230_wrong_page_2"
+CITRUS = "reread_20261230_citrus"
 # Each batch's own words. The first keeps its names, which its test and the scripts that read its manifest use.
 BATCHES = {
     BATCH: {"what": WHAT, "handoff": HANDOFF, "verdicts": VERDICTS, "was": WAS},
@@ -116,6 +138,18 @@ BATCHES = {
         "handoff": {"branch": "claude/missing-records-18-s880", "by": "S880, the page reader's run of 2026-12-29", "filed_by": "S880, 2026-12-30"},
         "verdicts": {"filed": "the current catalog prints the program, and the new record stands in the old one's place"},
         "was": {"choices_as_required": "the record holds each area's list as required in full, where the page asks for units from it"},
+    },
+    OWN_ENTRY: {
+        "what": "A new catalog read in place of two program records that held the entry of a program with nearly the same title",
+        "handoff": {"branch": "claude/missing-records-21-s880", "by": "S880, the page reader's runs of 2026-12-30", "filed_by": "S880, 2026-12-30"},
+        "verdicts": {"filed": "the current catalog prints the program, and the new record stands in the old one's place"},
+        "was": {"another_page": "the record cites another program's entry, with the same courses, and holds that program's outcomes"},
+    },
+    CITRUS: {
+        "what": "A new catalog read in place of two Citrus College records that cited another page and held no course",
+        "handoff": {"branch": "claude/citrus-cal-getc-page-s881", "by": "S881, the page reader's runs of 2026-12-30", "filed_by": "S881, 2026-12-30"},
+        "verdicts": {"filed": "the current catalog prints the program, and the new record stands in the old one's place"},
+        "was": {"another_page": "the record cites a page that is not the program's own, and holds no course"},
     },
     WRONG_PAGE: {
         "what": "One verdict for each of 59 program records that looked wrong, and a new record where one was",
@@ -147,6 +181,21 @@ BATCHES = {
                 "another_page": "the record names another program's page and holds no course",
                 "no_live_record": "the program has no live record, and the read on file for it is of another program's page",
                 "own_page": "the record holds its own page"},
+    },
+    NO_COURSE: {
+        "what": "One verdict for each of 80 programs whose catalog record held no course or was left as closed, and a new record where the catalog gives one",
+        "handoff": {"branch": "claude/no-course-records-s881", "by": "S881, the page reader's runs of 2026-12-28 to 2026-12-30",
+                    "filed_by": "S881, 2026-12-30"},
+        "verdicts": {
+            "filed": "the current catalog prints the program and its courses, and the new record stands in the old one's place",
+            "no_list_printed": "the current catalog prints the program and names no course for it, or asks for courses by a rule",
+            "not_in_catalog": "the current catalog prints no such program: the new record holds no course, and its round says why",
+            "closed": "the catalog is closed to the page reader, so the record stays as it is until a person looks",
+        },
+        "was": {"no_course": "the live record holds no course",
+                "another_program": "the record holds another program's courses",
+                "another_page": "the record names another program's page and holds no course",
+                "no_live_record": "the program has no live record, and the read on file for it is of another program's page"},
     },
 }
 NEW_RECORD = ("filed", "letters_mended", "not_in_catalog")     # the verdicts that write a record

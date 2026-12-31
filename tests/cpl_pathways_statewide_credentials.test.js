@@ -64,8 +64,8 @@ function load(opts) {
 
 (async function () {
   // The counts come in a second read bounded by the list's keys, never on the list's OFFSET pages (#3461 page finding 5).
-  check("the index read asks for each program's counts", /var ROEP_INDEX_SELECT = "college,control_number,program_title,award,checked";/.test(SRC)
-    && /var ROEP_COUNTS_SELECT = "college,control_number,counts:display->counts";/.test(SRC) && /roepTable\.counting = readRoepCounts\(index\)/.test(SRC));
+  check("the index read asks for each program's counts", /var ROEP_INDEX_SELECT = "college,control_number,program_title,award";/.test(SRC)
+    && /var ROEP_COUNTS_SELECT = "college,control_number,counts:display->counts,bar:display->checks->confidence_bar->value";/.test(SRC) && /roepTable\.counting = readRoepCounts\(index\)/.test(SRC));
   check("the tab runs full width", /"\.cplpw \{ color: var\(--text-body\); max-width: none; margin: 0; \}"/.test(SRC));
   check("the word is CPL here, never carry, in what the tab shows", !/["'][^"']*\b[Cc]arr(y|ies) CPL\b/.test(SRC) && /"CPL here"/.test(SRC));
 
@@ -102,7 +102,7 @@ function load(opts) {
   await settle();
   check("a college's head names it", txt(root.querySelector(".cplpw-h")) === MT);
   const c2 = [...root.querySelectorAll(".cplpw-card")];
-  check("its Credentials card: awarded here, and how many it could add", txt(c2[1].querySelector(".cplpw-card-n")) === "1" && /7 more could be added/.test(txt(c2[1])), txt(c2[1]));
+  check("its Credentials card: awarded here, and how many it could add", txt(c2[1].querySelector(".cplpw-card-n")) === "1" && /7 more to adopt/.test(txt(c2[1])), txt(c2[1]));
   const box = root.querySelector(".cplpw-recs");
   check("the recommended box counts all six", box && /could adopt \(6\)/.test(txt(box.querySelector("h3"))), box && txt(box.querySelector("h3")));
   let names = [...root.querySelectorAll(".cplpw-rec h4")].map(txt);

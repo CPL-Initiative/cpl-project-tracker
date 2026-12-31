@@ -4,44 +4,9 @@
  "shape": "degree",
  "title": "CIS: Server Administrator",
  "award": "A.S. Degree",
- "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=248",
+ "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=105",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9196,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9196,
-    "output_tokens": 1285,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1285,
-  "output_tokens_details": {
-   "thinking_tokens": 403
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.06248,
- "ms": 10751,
- "seconds": 11.1,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -71,7 +36,28 @@
     "MATH400",
     "STATC1000E"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "CISC310",
+    "CISC360",
+    "CISN300",
+    "CISN301",
+    "CISN303",
+    "CISN304",
+    "CISN341",
+    "CISP370",
+    "CISS310",
+    "CISS315",
+    "CISS316",
+    "CISS321",
+    "CISS327",
+    "CISS350",
+    "CISS353",
+    "CISS360",
+    "MATH341",
+    "MATH343",
+    "MATH400",
+    "STATC1000E"
+   ],
    "none_placed": true,
    "pass": false
   },
@@ -104,8 +90,8 @@
    "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_printed": false,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
@@ -123,7 +109,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
@@ -149,89 +135,32 @@
   },
   "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "CISC 310",
-    "why": "no Server Administrator section in text; named only in the A.S. in Information Technology Associate section"
-   },
-   {
-    "code": "CISC 360",
-    "why": "no Server Administrator section in text; named only in the A.S. in Information Technology Associate section"
-   },
-   {
-    "code": "CISN 300",
-    "why": "no Server Administrator section in text; named only in the A.S. in Information Technology Associate section"
-   },
-   {
-    "code": "CISN 301",
-    "why": "no Server Administrator section in text; named only in the A.S. in Information Technology Associate section"
-   },
-   {
-    "code": "CISN 303",
-    "why": "no Server Administrator section in text; named only in the A.S. in Information Technology Associate section"
-   },
-   {
-    "code": "CISN 304",
-    "why": "no Server Administrator section in text; named only in the A.S. in Information Technology Associate section"
-   },
-   {
-    "code": "CISN 341",
-    "why": "not in the text"
-   },
-   {
-    "code": "CISP 370",
-    "why": "no Server Administrator section in text; named only in the A.S. in Management Information Systems section"
-   },
-   {
-    "code": "CISS 310",
-    "why": "no Server Administrator section in text; named only in the A.S. in Information Technology Associate section"
-   },
-   {
-    "code": "CISS 315",
-    "why": "no Server Administrator section in text; named only in the A.S. in Information Technology Associate section"
-   },
-   {
-    "code": "CISS 316",
-    "why": "not in the text"
-   },
-   {
-    "code": "CISS 321",
-    "why": "no Server Administrator section in text; named only in the A.S. in Information Technology Associate section"
-   },
-   {
-    "code": "CISS 327",
-    "why": "not in the text"
-   },
-   {
-    "code": "CISS 350",
-    "why": "not in the text"
-   },
-   {
-    "code": "CISS 353",
-    "why": "not in the text"
-   },
-   {
-    "code": "CISS 360",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 341",
-    "why": "no Server Administrator section in text; named only in the A.S. in Management Information Systems section"
-   },
-   {
-    "code": "MATH 343",
-    "why": "no Server Administrator section in text; named only in the A.S. in Management Information Systems section"
-   },
-   {
-    "code": "MATH 400",
-    "why": "no Server Administrator section in text; named only in the A.S. in Management Information Systems section"
-   },
-   {
-    "code": "STAT C1000E",
-    "why": "no Server Administrator section in text; named only in the A.S. in Management Information Systems section"
-   }
-  ],
-  "notes": []
+  "missing_explained": [],
+  "notes": [
+   "The 2026-27 catalog does not print this program, so the record holds no course.",
+   "The catalog's list of 217 degrees and certificates prints five degrees in computer information science and none in server administration (PDF p.105). The nearest, 'AS in Cybersecurity and Information Assurance', is 39585, holds its own record and prints 10 of the 22 courses the state lists for this one. The state's file marks this one for teach-out only."
+  ]
  },
- "extracted_run": "39047009824"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52696876345",
+ "hand_filed": {
+  "batch": "reread_20261230_no_course",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=105",
+  "retrieved": "2026-12-29 22:42-22:55 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/no-course-records-s881",
+   "by": "S881, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S881, 2026-12-30"
+  },
+  "staged_sha256": "ae751af20f84b670fa215ebe4241a71b3efbaa8b1d8afa3a0166cd3817a47aaa",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (22 listed)"
+ }
 }

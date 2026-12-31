@@ -14,6 +14,8 @@
 //                    `way`), or null; k.at, a stop that has no record of its own; k.facts(control), what the lists say of
 //                    a program of the college, null where they hold no record of it; k.field(control), the page that
 //                    follows the credit into a bachelor's degree, or null; k.trained, the training committees;
+//                    k.classes(credential), the classes of the college's region that lead to a credential
+//                    (cpl_pathways_school.js, near), and k.toClass(credential, school), its page and the route from there;
 //                    k.student; k.reviewer; k.open(to), another stop; k.said(), what a student has changed; k.P, the
 //                    tab's own course parts (PARTS in cpl_pathways.js).
 //   show(k, opener)  the part of the page that is open besides, k.part: a course beside it or Get credit below it
@@ -193,6 +195,24 @@
     });
     return out.sort(function (a, b) { return b.codes.length - a.codes.length || a.name.localeCompare(b.name); });
   }
+  /* The certifications this program gives credit for that a class of the college's own region leads to (cpl_pathways_school.js),
+     so a pathway sends its students to an adult school (Sam, 2026-12-30, on One pathway, five views). */
+  // Certifications the same classes lead to (the ten ASE tests of one automotive class) stand together, as one entry.
+  function classCredit(k) {
+    var by = {}, same = {}, out = [];
+    if (k.rec && k.classes) eachHere(k.rec, function (code, name) {
+      var c = by[name] || (by[name] = { name: name, id: key(bareCred(name)), codes: [], near: k.classes(name) });
+      if (c.codes.indexOf(code) < 0) c.codes.push(code);
+    });
+    function most(a, b) { return b.codes.length - a.codes.length || a.name.localeCompare(b.name); }
+    Object.keys(by).map(function (n) { return by[n]; }).filter(function (c) { return c.near && c.near.here.length; }).sort(most).forEach(function (c) {
+      var who = JSON.stringify(c.near.here.map(function (x) { return [x.school, x.names]; })), g = same[who];
+      if (!g) out.push(g = same[who] = { name: c.name, near: c.near, certs: [], codes: [] });
+      g.certs.push(c);
+      c.codes.forEach(function (x) { if (g.codes.indexOf(x) < 0) g.codes.push(x); });
+    });
+    return out.sort(most);
+  }
   function eachHere(rec, fn) {
     var courses = (rec && rec.display && rec.display.courses) || {};
     listed(rec).forEach(function (code) {
@@ -244,10 +264,11 @@
     LEVELS.forEach(function (l) {
       var ps = by[l], p = ps.length ? pick(ps) : null, h = written(l, p), o = h || {};
       if (l === "before") {
-        var school = h ? [] : schoolCredit(rec);
-        if (!h && !ps.length && !school.length) return;
+        var school = h ? [] : schoolCredit(rec), certs = h || ps.length ? [] : classCredit(k);
+        if (!h && !ps.length && !school.length && !certs.length) return;
         if (!h && ps.length) o = { strong: ps.length > 1 ? ps.length + " noncredit programs" : amount(p.min, p.max, p.unit) || "Noncredit program", text: ps.length > 1 ? "" : p.title, credit: ps.length > 1 ? "" : creditWords(p) };
-        else if (!h) o = { strong: "High school and adult school", text: "", credit: "Credit for " + many(count(school), "course"), school: school };
+        else if (!h) o = { strong: school.length ? "High school and adult school" : "Adult school and noncredit", text: school.length || !certs.length ? "" : firstOf(certs.reduce(function (all, g) { return all.concat(g.certs); }, [])),
+          credit: "Credit for " + many(count(school.concat(certs)), "course"), school: school };
         o.to = !h && ps.length ? p.to : { stop: "before" };
         return put(l, o);
       }
@@ -539,9 +560,11 @@
     IN + " .cplpy-schools h4 { margin:0; font-size:1.15rem; color:var(--text-strong); }",
     IN + " .cplpy-schools .sum { margin:2px 0 6px; color:var(--text-muted); }",
     IN + " .cplpy-schools .cplpy-ticks { margin:0; }",
-    IN + " .cplpy-schools .cplpy-ticks small { display:block; }",
+    IN + " .cplpy-schools .cplpy-ticks small, " + IN + " ul.cplpy-near small { display:block; color:var(--text-muted); }",
+    IN + " p.cplpy-near { margin:10px 0 0; font-weight:600; color:var(--text-strong); } " + IN + " ul.cplpy-near { list-style:none; margin:0; padding:0; } " + IN + " ul.cplpy-near li { padding:8px 0; border-bottom:1px solid var(--border); } " + IN + " .cplpy-all { margin:8px 0 4px; }",
     IN + " .cplpw-rtile { position:relative; box-sizing:border-box; min-width:0; height:auto; display:grid; grid-template-columns:minmax(0, 1fr); gap:2px; align-content:start; padding:10px 14px 12px; background:var(--surface-opaque); border:1px solid var(--border); border-radius:12px; }",
     IN + " .cplpw-rtile[hidden] { display:none; }",
+    IN + " .cplpy-every { display:none; }",
     IN + " .cplpw-rtile.open { border-color:var(--seal-blue-text); box-shadow:0 0 0 1px var(--seal-blue-text); }",
     IN + " .cplpw-rtile.yours { background:color-mix(in srgb, var(--cobalt-on-dark) 18%, var(--surface-opaque)); border-color:var(--cobalt); }",
     IN + " .cplpw-rtop { display:flex; gap:10px; align-items:baseline; min-width:0; }",
@@ -618,7 +641,9 @@
       IN + " .cplpw-rtile { grid-template-columns:minmax(0, 1fr) auto; column-gap:10px; }",
       IN + " .cplpw-rtop { grid-column:1 / -1; }",
       IN + " .cplpw-rtile .ttl, " + IN + " .cplpw-rtile.chips .ttl { grid-column:1; min-height:0; margin:0; }",
-      IN + " .cplpw-rchips { grid-column:2; justify-content:flex-end; }"
+      IN + " .cplpw-rchips { grid-column:2; justify-content:flex-end; }",
+      IN + " .cplpy-cards.long > .cplpw-rtile:nth-child(n+9):not(.here):not(.yours) { display:none; }",
+      IN + " .cplpy-every { display:block; }"
     ].join(" ") + " }",
     "@media (max-width:899px) { " + [
       IN + " .cplpy-stop.open { flex-direction:column; align-items:stretch; }",
@@ -628,7 +653,7 @@
       IN + ".adding .cplpy-adds .cplpw-cside-head { position:sticky; top:var(--cplpy-top, 92px); z-index:2; background:var(--surface-opaque); padding:6px 0 10px; }",
       IN + ".adding .cplpy-adds .cplpw-cside-body { overflow:visible; padding:14px 0 18px; font-size:1rem; }"
     ].join(" ") + " }",
-    "@media print { " + IN + " .cplpy-side, " + IN + " .cplpy-have .cplpf-word, " + IN + " .cplpy-fold, " + IN + " .cplpy-review, " + IN + " .cplpw-rcadopt { display:none !important; } " + IN + " .cplpw-rtile { break-inside:avoid; } }"
+    "@media print { " + IN + " .cplpy-cards.long > .cplpw-rtile { display:grid !important; } " + IN + " .cplpy-every, " + IN + " .cplpy-side, " + IN + " .cplpy-have .cplpf-word, " + IN + " .cplpy-fold, " + IN + " .cplpy-review, " + IN + " .cplpw-rcadopt { display:none !important; } " + IN + " .cplpw-rtile { break-inside:avoid; } }"
   ].join("\n");
   function ensureCss() {
     if (document.getElementById("cplpy-css")) return;
@@ -669,7 +694,7 @@
     now.sheet = el("div", "cplpy-sheet", [now.have, now.path, now.split]);
     box.appendChild(now.sheet);
     paintMain(); paintSide(); paintHave();
-    var checks = k.rec && k.reviewer ? review(k) : null;
+    var checks = k.rec && !k.student ? review(k) : null;
     if (checks) box.appendChild(checks);
     var bar = el("div", "cplpw-gbar-host");
     box.appendChild(bar);
@@ -792,15 +817,15 @@
   }
 
   /* The stops. */
-  function path(list) {
+  function path(list, name) {
     var ol = el("ol", "cplpy-path" + (list.length < 2 ? " one" : ""));
-    ol.setAttribute("aria-label", "The pathway"); ol.hidden = !list.length;
+    ol.setAttribute("aria-label", name || "The pathway"); ol.hidden = !list.length;
     list.forEach(function (s) {
       var kids = [el("i"), el("b", null, s.name), el("strong", null, s.strong), s.text ? el("span", null, s.text) : null, s.credit ? el("em", null, s.credit) : null];
       var at = el(list.length > 1 && s.to ? "button" : "div", "cplpy-at", kids);
       if (at.tagName === "BUTTON") {
         at.type = "button";
-        at.addEventListener("click", function () { if (at.getAttribute("aria-current") !== "step") press(s); });
+        at.addEventListener("click", function () { if (s.press) s.press(); else if (at.getAttribute("aria-current") !== "step") press(s); });
       }
       if (s.at) at.setAttribute("aria-current", "step");
       ol.appendChild(el("li", null, [at]));
@@ -852,27 +877,58 @@
       var sum = s.codes.reduce(function (n, c) { return n + courseLine(k.rec, c).units; }, 0);
       return el("li", null, [el("h4", null, s.name), el("p", "sum", "Earns " + (sum ? (s.classes.length > 1 ? "up to " : "") + amount(sum, null, "units") : many(s.codes.length, "course"))),
         el("ul", "cplpy-ticks", s.classes.map(function (c) {
-          var says = el("span", null, [el("b", null, c.name)].concat(c.codes.map(function (x) { return el("small", null, courseLine(k.rec, x).line); }))), box, li, next, go;
+          var says = el("span", null, [el("b", null, c.name)].concat(c.codes.map(function (x) { return el("small", null, courseLine(k.rec, x).line); })));
           if (!k.student) return el("li", null, [says]);
-          box = el("input"); box.type = "checkbox"; box.checked = !!m.creds[c.id] && (!m.from[c.id] || m.from[c.id].school === s.name);
-          go = opens(F.word("Get this credit", function () { k.openPart({ credit: true }, go); }), true);
-          next = el("p", "cplpy-door", ["On your list. ", go]);
-          next.hidden = !box.checked;
-          box.addEventListener("change", function () {
-            if (box.checked) { m.creds[c.id] = true; m.from[c.id] = { school: s.name, name: c.name }; } else { delete m.creds[c.id]; delete m.from[c.id]; }
-            next.hidden = !box.checked;
-            paintHave(true);
-          });
-          li = el("li", null, [el("label", null, [box, says]), next]);
-          return li;
+          return tickOf(k, m, c, says, s.name);
         }))]);
     }));
   }
+  // A tick for what a student has; the way to its credit stands under it from then on. school: where they took the class.
+  function tickOf(k, m, c, says, school) {
+    var box = el("input"), go = opens(F.word("Get this credit", function () { k.openPart({ credit: true }, go); }), true), next = el("p", "cplpy-door", ["On your list. ", go]);
+    box.type = "checkbox"; box.checked = !!m.creds[c.id] && (!school || !m.from[c.id] || m.from[c.id].school === school);
+    next.hidden = !box.checked;
+    box.addEventListener("change", function () {
+      if (box.checked) { m.creds[c.id] = true; if (school) m.from[c.id] = { school: school, name: c.name }; } else { delete m.creds[c.id]; delete m.from[c.id]; }
+      next.hidden = !box.checked;
+      paintHave(true);
+    });
+    return el("li", null, [el("label", null, [box, says]), next]);
+  }
+  var FEW_SCHOOLS = 3;
+  /* The certifications a class near the college leads to: what each earns here, then who teaches it, adult schools first.
+     A school's name opens the route from its class; the last word opens every class in the state. */
+  function classCards(k, list) {
+    var m = mineAt(k.rec.college);
+    return el("ul", "cplpy-schools", list.map(function (g) {
+      var one = g.certs.length === 1 ? g.certs[0] : null, here = g.near.here, all = g.near.all;
+      function earned(c) {
+        var sum = c.codes.reduce(function (n, x) { return n + courseLine(k.rec, x).units; }, 0);
+        return "Earns " + (sum ? (c.codes.length > 1 ? "up to " : "") + amount(sum, null, "units") : many(c.codes.length, "course")) + ": " + said(fewCodes(c.codes)) + ".";
+      }
+      function cert(c) {
+        var says = one ? el("span", null, "I have it") : el("span", null, [el("b", null, c.name), el("small", null, earned(c))]);
+        return k.student ? tickOf(k, m, c, says) : el("li", null, [says]);
+      }
+      function school(x) {
+        var who = (x.own ? "Noncredit at " : "") + x.school, b = named(F.word(x.own ? "Noncredit at " + short(x.school) : who, function () { k.toClass(g.name, x.school); }), who + ": the route to " + g.name);
+        return el("li", null, [b, el("small", null, x.names.length > 1 ? x.names[0] + " and " + many(x.names.length - 1, "more class", "more classes") : x.names[0])]);
+      }
+      return el("li", null, [el("h4", null, one ? g.name : num(g.certs.length) + " certifications"), one ? el("p", "sum", earned(one)) : null,
+        one && !k.student ? null : el("ul", "cplpy-ticks", g.certs.map(cert)),
+        el("p", "cplpy-near", "Classes nearby"), el("ul", "cplpy-near", here.slice(0, FEW_SCHOOLS).map(school)),
+        el("p", "cplpy-all", [named(F.word(all > Math.min(here.length, FEW_SCHOOLS) ? "All " + num(all) + " classes" : "Colleges and classes", function () { k.toClass(g.name, ""); }), "All classes and colleges for " + g.name)])]);
+    }));
+  }
+  function firstOf(list) { return list.length > 2 ? list[0].name + " and " + num(list.length - 1) + " more" : said(list.map(function (c) { return c.name; })); }
+  function fewCodes(list) { return list.length > 4 ? list.slice(0, 3).concat(num(list.length - 3) + " more") : list; }
   function before(add, k, h, s) {
-    var cards = h ? ways(h.ways) : schoolCards(k, s.school || schoolCredit(k.rec));
-    add(h2("Before college"), big(h ? h.lead : k.student ? "Tick the class you took. It can earn credit at " + k.rec.college + "."
+    var school = h ? [] : s.school || schoolCredit(k.rec), certs = classCredit(k), cards = h ? ways(h.ways) : school.length ? schoolCards(k, school) : null;
+    add(h2("Before college"), big(h ? h.lead : !school.length ? "A certification from these classes earns credit at " + k.rec.college + "." : k.student ? "Tick the class you took. It can earn credit at " + k.rec.college + "."
       : "High school and adult school classes that earn credit here."));
-    add(cards, opening(k, h && h.opening));
+    if (cards) add(cards);
+    add(opening(k, h && h.opening));
+    if (certs.length) add(cards ? h3("Classes that lead to a certification") : null, classCards(k, certs));
   }
   function apprenticeship(add, k, h) {
     // A person's own cards already say it. Elsewhere the committee's courses are named while they are few: the word
@@ -926,6 +982,7 @@
     now.certs.hidden = now.certList.hidden = true;
     add(h2(stopTitle(p, head0(k))), now.beside, big(bigWords(rec, hand)), k.P.equivalent(rec), now.certs);
     blocks.forEach(function (x) {
+      if (x.block && x.block.kind === "state_list") { add(h3(blockWords(x.block, unit)), quiet("Not matched with the catalog yet."), cards(k, x.block)); return; }
       if (x.block) { if ((x.block.courses || []).length || blocks.length < 2) add(h3(blockWords(x.block, unit)), cards(k, x.block)); else add(h3(blockWords(x.block, unit))); return; }
       var names = laneWords(x.lanes), row = el("div", "cplpy-pick", [h3(groupWords(x.group, x.lanes.length))]), box = el("div"), id = rec.college + "|" + rec.control_number + "|" + x.group;
       row.setAttribute("role", "group"); row.setAttribute("aria-label", tidy(x.group));
@@ -966,9 +1023,33 @@
     return b.rule === "choose_units" && b.minimum > 0 ? "Choose " + atLeast(b.minimum, st, unit) + "." : b.rule === "choose_courses" ? "Choose " + many(b.minimum || 1, "course") + (units ? ", " + units : "") + "."
       : b.rule === "recommended" ? "Recommended, not required." : units ? upper(units) + "." : "";
   }
+  // A state list can run to hundreds (Citrus's Cal-GETC, 235): its first 24 show, and one press shows the rest.
+  var STATE_FIRST = 24, LONG = 16;
   function cards(k, b) {
-    var C = window.CPL_PATHWAYS_CERTS, t = C && kit();
-    return el("ul", "cplpy-cards", (b.courses || []).map(function (c) { var li = k.P.tile(k.rec, c, b); li._row = c; if (C) C.card(t, li, c.code); return li; }));
+    var C = window.CPL_PATHWAYS_CERTS, t = C && kit(), all = b.courses || [], rest = b.kind === "state_list" ? all.slice(STATE_FIRST) : [];
+    function card(c) { var li = k.P.tile(k.rec, c, b); li._row = c; if (C) C.card(t, li, c.code); return li; }
+    var ul = el("ul", "cplpy-cards", all.slice(0, all.length - rest.length).map(card));
+    if (!rest.length) return all.length > LONG && /^choose_/.test(b.rule || "") ? onPhone(ul, all.length, b.name) : ul;
+    var more = F.word("All " + all.length + " courses", function () {
+      rest.forEach(function (c) { ul.appendChild(card(c)); });
+      var next = ul.children[STATE_FIRST].querySelector("button, a");
+      more.parentNode.removeChild(more);
+      if (next) next.focus({ preventScroll: true });
+    });
+    return el("div", null, [ul, more]);
+  }
+  // On a phone a long list to choose from shows its first 8 courses, with each one that earns credit or is ticked, and one
+  // press shows the rest (Citrus's Cal-GETC ran 28 screens). A wider page and a printed one show it whole, and so does a
+  // list whose courses are all required. The catalog's order never changes.
+  function onPhone(ul, n, name) {
+    var word = F.word("All " + n + " courses", function () {
+      var next = Array.prototype.filter.call(ul.children, function (li) { return !li.getClientRects().length; })[0];
+      ul.classList.remove("long"); ul.removeChild(last);
+      next = next && next.querySelector("button, a");
+      if (next) next.focus({ preventScroll: true });
+    }), last = el("li", "cplpy-every", [name ? named(word, "All " + n + " courses, " + tidy(name)) : word]);
+    ul.classList.add("long"); ul.appendChild(last);
+    return ul;
   }
   // The other programs at this stop, as words; the one on screen is marked.
   function siblings(k, s) {
@@ -1001,16 +1082,16 @@
     var x = spare(k), h = k.hand.stops.associate || {}, on = blocksOf(k.rec).filter(function (b) { return b.group; })[0];
     now.geNote.textContent = (h.ge || "") + (x ? " The " + (on ? laneWords(on.lanes)[laneOf(k.rec, on.group, on.lanes)] + " option" : "degree") + " also takes " + amount(x, null, "elective units") + " to reach " + k.hand.total + "." : "");
   }
-  /* A record the list marks low says so here too, its bar and what its checks found, as its row in a search does (Sam,
-     2026-11-28 and 2026-12-28). */
+  /* A record the list marks low says so here too (Sam, 2026-11-28 and 2026-12-28): its bar, and what its checks found is
+     the college's to read, never the student's (Sam, 2026-12-30). */
   function lowLine(k) {
-    var low = k.rec.low, says = low ? low.says.join(" ") : "";
-    return low ? el("p", "cplpf-quiet cplpy-low", [k.P.confidence(low.bar), says ? ". " + says : "."]) : null;
+    return k.rec.low ? el("p", "cplpf-quiet cplpy-low", [k.P.confidence(k.rec.low.bar), ". "].concat(k.student ? "Still being matched with the catalog." : [checkWord(), "."])) : null;
   }
+  function checkWord() { return F.word("Catalog check", function () { var h = now.box.querySelector(".cplpy-review h3"); if (h) { h.focus(); if (h.scrollIntoView) h.scrollIntoView({ block: "start" }); } }); }
   function source(k) {
     var rec = k.rec, c = (rec.display && rec.display.checks) || {}, bar = c.confidence_bar && typeof c.confidence_bar.value === "number" ? c.confidence_bar.value : null, year = (rec.catalog_year ? rec.catalog_year.replace("-", "–") + " " : "") + "catalog";
     return el("p", "cplpf-quiet cplpy-source", ["From the ", /^https:\/\//.test(rec.source_url || "") ? out(rec.source_url, year) : year, ", control number " + rec.control_number + ". ",
-      el("span", "cplpw-rstatus", c.checked ? "Checked record" : bar != null && !rec.low ? "Confidence " + bar + " of 100" : ""), c.checked || bar != null && !rec.low ? ". " : "", "Confirm your plan with a counselor."]);
+      el("span", "cplpw-rstatus", bar != null && !rec.low ? "Confidence " + bar + " of 100" : ""), bar != null && !rec.low ? ". " : "", "Confirm your plan with a counselor."]);
   }
   function fold(words, body, open, toggled) {
     var d = el("details", "cplpy-fold", [el("summary", null, words), body]);
@@ -1077,8 +1158,7 @@
     who = opens(F.word("CPL coordinator", function () { contact(k, who, "coordinator"); }));
     add(h3("The record"), quiet(!p.counted ? "Credit not counted yet." : (p.here >= p.courses ? (p.courses === 1 ? "The one course" : "All " + p.courses + (p.level === "associate" ? " major" : "") + " courses") : p.here ? p.here + " of " + p.courses + " courses" : "None of the " + p.courses + " courses")
       + (p.here === 1 || p.courses === 1 ? " has" : " have") + " credit in MAP."),
-      words([k.reviewer ? F.word("Record checks", function () { var h = now.box.querySelector(".cplpy-review h3"); if (h) { h.focus(); if (h.scrollIntoView) h.scrollIntoView({ block: "start" }); } }) : null,
-        mapWord(rec), who, k.ask ? k.ask() : null, printWord()]));
+      words([checkWord(), mapWord(rec), who, k.ask ? k.ask() : null, printWord()]));
   }
   function mapWord(rec) {
     var m = rec.display.map || {};
@@ -1218,11 +1298,12 @@
     paintHave();
   }
 
-  /* ── The record checks, for a signed-in reviewer, below the public part ── */
+  /* ── The catalog check, for the college, below the page's own part (Sam, 2026-12-30). Our own list of what a college
+     has still to confirm shows to a signed-in reviewer alone. ── */
   function review(k) {
-    var h = el("h3", "cplpf-h2", "Record checks, for signed-in reviewers"), sec = el("section", "cplpf-box cplpy-review", [h, k.P.checks(k.rec)]);
+    var h = el("h3", "cplpf-h2", "Catalog check"), sec = el("section", "cplpf-box cplpy-review", [h, k.P.checks(k.rec, k.reviewer)]);
     h.tabIndex = -1;
-    if (k.entry && k.hand) {
+    if (k.reviewer && k.entry && k.hand) {
       var to = facts2(k.entry, "confirm");
       if (to.firstChild) { sec.appendChild(el("h4", "cplpf-h3", "To confirm with the college")); sec.appendChild(to); }
     }
@@ -1235,6 +1316,8 @@
   }
 
   var W = { words: { amount: amount, block: blockWords, lanes: laneWords, group: groupWords, level: levelOf, award: awardShort, big: bigWords, stop: stopTitle, short: short, of: of, many: many, spell: spell, said: said, upper: upper, lower: lower, tidy: tidy, key: key },
+    // The same line of stops for a credential's page (cpl_pathways_credential.js): each stop brings what its press does.
+    route: function (list, name) { F = window.CPL_PATHWAYS_FRAME; ensureCss(); return path(list, name); },
     draw: draw, refresh: refresh, show: show, stops: stops, head: head, line: line, listed: listed, toAdopt: toAdopt, eachHere: eachHere, facts: facts, credentials: credentials, at: function () { return now ? now.at : ""; }, left: function () { return left(now.k); } };
   window.CPL_PATHWAYS_WAY = W;
 })();

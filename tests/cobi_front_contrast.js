@@ -3,16 +3,18 @@
 // The menu, the three figures, the college names and the logo stand on a painted sky with light in it, so no pair of
 // colors can say whether they read. This hides the letters, keeps the soft glow behind them, takes a picture and measures
 // what is behind each one: the lowest twentieth of its box must clear 4.5, or 3 for letters of 24 pixels and up and for
-// the logo. Thirteen states: wide, tablet and phone, light and dark, 2030, one ridge alone, and views that are open.
+// the logo. The bars are measured the same way: each of their three colors must clear 3 on the lightest sky anywhere a bar
+// can stand. Twenty-four states: wide, tablet and phone, light and dark, 2030, one ridge alone, every college's name, the
+// bars, and views that are open.
 //
 // It needs a browser, so `npm test` does not run it (tests/run.js runs *.test.js). `npm run a11y -- cobi-front` does, and
 // so does this, from the root of the repository:
 //   node tests/cobi_front_contrast.js            PLAYWRIGHT_CHROMIUM names the browser where it is not the default one
-const WORDS = ".cfr-bar .cfr-w,.cfr-menu .cfr-w,.cfr-shelf .cfr-w,.cfr-big .cfr-w,.cfr-say span,.cfr-to,.cfr-yr .cfr-w,.cfr-tag";
-const HIDE = ".cfr-bar .cfr-w,.cfr-menu *,.cfr-shelf *,.cfr-lead *,.cfr-tag{color:transparent!important}.cfr-say svg,.cfr-way{visibility:hidden}.cfr-mark img{opacity:0!important}.cfr-menu .cfr-w{border-color:transparent!important}";
+const WORDS = ".cfr-bar .cfr-w,.cfr-menu .cfr-w,.cfr-shelf .cfr-w,.cfr-big .cfr-w,.cfr-say span,.cfr-to,.cfr-per,.cfr-yr .cfr-w,.cfr-how .cfr-w,.cfr-tag,.cfr-name";
+const HIDE = ".cfr-bar .cfr-w,.cfr-menu *,.cfr-shelf *,.cfr-lead *,.cfr-how *,.cfr-tag,.cfr-name{color:transparent!important}.cfr-say svg,.cfr-way{visibility:hidden}.cfr-mark img{opacity:0!important}.cfr-menu .cfr-w{border-color:transparent!important}";
 // The logo's letters are white, and its dot is the gold of the drawing (cobi_front/cobi_logo_on_blue.svg).
 const DOT = { x: 0.9, y: 0.11, w: 0.06, h: 0.16, color: "rgb(249,198,74)" };
-const press = (s) => (page) => page.evaluate((q) => document.querySelector(q).click(), s);
+const press = (...s) => (page) => page.evaluate((all) => all.forEach((q) => document.querySelector(q).click()), s), NAMES = "[data-cfr-how=names]", BARS = "[data-cfr-how=bars]";
 const STATES = [
   { name: "home", at: [1440, 900], least: 30 },
   { name: "home, dark", at: [1440, 900], dark: true, least: 30 },
@@ -23,6 +25,17 @@ const STATES = [
   { name: "2030", at: [1440, 900], then: press("[data-cfr-ahead]"), least: 22 },
   { name: "students alone", at: [1440, 900], then: press(".cfr-say[data-cfr-ridge=s]"), least: 22 },
   { name: "transcribed alone", at: [1440, 900], then: press(".cfr-say[data-cfr-ridge=t]"), least: 22 },
+  { name: "every name", at: [1440, 900], then: press(NAMES), least: 135 },
+  { name: "every name, dark", at: [1440, 900], dark: true, then: press(NAMES), least: 135 },
+  { name: "every name, 1920 wide", at: [1920, 1080], then: press(NAMES), least: 135 },
+  { name: "every name, phone", at: [390, 844], then: press(NAMES), least: 40 },
+  { name: "bars", at: [1440, 900], then: press(BARS), bars: true, least: 25 },
+  { name: "bars, dark", at: [1440, 900], dark: true, then: press(BARS), bars: true, least: 25 },
+  { name: "bars, 2560 wide", at: [2560, 1300], then: press(BARS), bars: true, least: 25 },
+  { name: "bars, 2560 wide, dark", at: [2560, 1300], dark: true, then: press(BARS), bars: true, least: 25 },
+  { name: "bars and names", at: [1440, 900], then: press(BARS, NAMES), bars: true, least: 135 },
+  { name: "bars and names, dark", at: [1440, 900], dark: true, then: press(BARS, NAMES), bars: true, least: 135 },
+  { name: "bars and names, phone", at: [390, 844], then: press(BARS, NAMES), bars: true, least: 40 },
   { name: "a view", at: [1440, 900], hash: "#implementation-funding", least: 14 },
   { name: "a view, dark", at: [1440, 900], hash: "#implementation-funding", dark: true, least: 14 },
   { name: "a view in the longest group", at: [1440, 900], hash: "#our-process", least: 24 },
@@ -63,6 +76,27 @@ async function behind(page, list) {
     });
   }, [shot, list]);
 }
+/* the three colors of the bars, each on the lightest pixel of the sky from the first column to the last and from the top of
+   the tallest bar to the foot, with the range itself left out of the picture */
+async function bars(page) {
+  const area = await page.evaluate(() => {
+    const all = Array.from(document.querySelectorAll('.cfr-ridge>path[fill*="cfr-m"]'), (n) => n.getBoundingClientRect()).filter((r) => r.height > 0), ink = document.createElement("canvas").getContext("2d");
+    const x = Math.max(0, Math.min(...all.map((r) => r.left))), y = Math.min(...all.map((r) => r.top));
+    return { clip: { x, y, width: Math.min(innerWidth, Math.max(...all.map((r) => r.right))) - x, height: Math.min(innerHeight, Math.max(...all.map((r) => r.bottom))) - y },
+      colors: [["students", 1], ["units applied", 2], ["units transcribed", 3]].map(([says, n]) => { ink.fillStyle = getComputedStyle(document.querySelector("#cfr-m" + n + " stop")).stopColor; ink.fillRect(0, 0, 1, 1); return { says: "the bars for " + says, rgb: [...ink.getImageData(0, 0, 1, 1).data].slice(0, 3) }; }) };
+  });
+  const style = await page.addStyleTag({ content: ".cfr-range *{visibility:hidden!important}" }), shot = (await page.screenshot({ clip: area.clip })).toString("base64");
+  await style.evaluate((n) => n.remove());
+  return page.evaluate(async ([src, colors]) => {
+    const im = new Image(); im.src = "data:image/png;base64," + src; await im.decode();
+    const c = document.createElement("canvas"); c.width = im.width; c.height = im.height;
+    const g = c.getContext("2d"); g.drawImage(im, 0, 0);
+    const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }, lum = (r, q, b) => 0.2126 * lin(r) + 0.7152 * lin(q) + 0.0722 * lin(b), d = g.getImageData(0, 0, im.width, im.height).data;
+    let sky = 0;
+    for (let i = 0; i < d.length; i += 4) sky = Math.max(sky, lum(d[i], d[i + 1], d[i + 2]));
+    return colors.map((o) => ({ says: o.says, need: 3, got: (lum(...o.rgb) + 0.05) / (sky + 0.05) }));
+  }, [shot, area.colors]);
+}
 
 /* page: a Playwright page already at the front (index.html). It is left at the last state. */
 async function measure(page, only) {
@@ -80,10 +114,10 @@ async function measure(page, only) {
     await page.waitForTimeout(700);
     const list = await boxes(page), style = await page.addStyleTag({ content: HIDE });
     await page.waitForTimeout(150);
-    const res = await behind(page, list), low = res.filter((r) => !(r.got >= r.need)), least = res.reduce((a, b) => (b.got < a.got ? b : a));
+    const res = (await behind(page, list)).concat(s.bars ? await bars(page) : []), low = res.filter((r) => !(r.got >= r.need)), least = res.reduce((a, b) => (b.got / b.need < a.got / a.need ? b : a));
     await style.evaluate((n) => n.remove());
     out.push({ name: "words over the sky, " + s.name, ok: !low.length && res.length >= s.least,
-      all: res, detail: res.length + " measured" + (res.length < s.least ? ", " + s.least + " expected" : "") + ", lowest " + least.got.toFixed(2) + " (" + least.says + ")" + (low.length ? "; under: " + low.map((r) => r.says + " " + r.got.toFixed(2) + " of " + r.need).join(", ") : "") });
+      all: res, detail: res.length + " measured" + (res.length < s.least ? ", " + s.least + " expected" : "") + ", closest " + least.got.toFixed(2) + " of " + least.need + " (" + least.says + ")" + (low.length ? "; under: " + low.map((r) => r.says + " " + r.got.toFixed(2) + " of " + r.need).join(", ") : "") });
   }
   return out;
 }
