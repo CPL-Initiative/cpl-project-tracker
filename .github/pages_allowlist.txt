@@ -618,6 +618,7 @@ publish kb/reference/cor_source_rulings.json
 publish kb/reference/cpl_pathways_candidate_sources.json
 publish kb/reference/cpl_pathways_candidates.json
 publish kb/reference/cpl_pathways_candidates.md
+publish kb/reference/cpl_pathways_families.json
 publish kb/reference/cre_weights.json
 publish kb/reference/credential_engine_top50.json
 publish kb/reference/credential_engine_top50_ctids.json

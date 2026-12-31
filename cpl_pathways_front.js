@@ -7,9 +7,7 @@
 // and the page takes them where it stands, so typed words, the keyboard's place and the photos stay.
 //
 // ctx: rows [{ college, control, title, award, group, here, adopt, checked }], one a program, a count null until it is
-// known; maps, the hand-built pathways (cpl_pathways_data.js); bachelors, the state's list of bachelor's degrees
-// (cpl_baccalaureates_data.js), null until it lands; ladder(college), a promise of that college's programs and pathways;
-// colleges, the College select's names; listed(name), a name as that list spells it; reading, counting, failed, note,
+// known; colleges, the College select's names; listed(name), a name as that list spells it; reading, counting, failed, note,
 // the read's state; reviewer, a signed-in reviewer; go(to), every way off this page; ask(sentence, from), the page a sentence to Sierra opens; checks(), the reviewers' list.
 //
 // Every figure is counted from ctx.rows. A figure says Reading only while its read is in flight, and TBA when it failed.
@@ -53,6 +51,10 @@
     IN + " .cplpf-figs { list-style:none; display:flex; flex-wrap:wrap; gap:14px 56px; margin:6px 0 0; padding:0; } " + IN + " .cplpf-figs p { margin:2px 0 0; }",
     IN + " .cplpf-figs .cplpf-fig, " + IN + " .cplpf-figs .cplpf-word.cplpf-fig { font:700 2rem/1.15 \"Playfair Display\", Georgia, serif; color:var(--seal-blue-text); }",
     IN + " .cplpf-three + .cplpf-quiet { margin-top:14px; }",
+    // The families' cards share a row while each keeps 280px, and their stages line up at the foot of it.
+    IN + " .cplpf-ways { grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }",
+    IN + " .cplpf-ways > .cplpf-card { display:flex; flex-direction:column; align-items:flex-start; }",
+    IN + " .cplpf-stages { list-style:none; display:grid; gap:2px; margin:auto 0 0; padding:8px 0 0; } " + IN + " .cplpf-stages .cplpf-word { font-weight:600; font-size:1rem; }",
     IN + " .cplpf-kinds[hidden] { display:none; }",   // a grid shows through the hidden attribute otherwise
     IN + " .cplpf-kinds { list-style:none; margin:0 0 26px; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:12px; }",
     IN + " .cplpf-kinds h3 { margin:0 0 6px; } " + IN + " .cplpf-kinds .cplpf-word { display:block; font-weight:600; }",
@@ -75,72 +77,21 @@
   }
 
   /* ── From high school to a career ──
-     THE RULE: pathways that reach a bachelor's degree, the most credit first, one for each college, three in all. No
-     title and no college is typed here. A pathway is
-       1. the college's own, from its file (kb/status/program_ladders/, pathways: the stops of each, by the rule in
-          kb/_build_program_ladders.py), where the associate degree's page, which the card opens, shows the bachelor's
-          too (leads_to in the same file), so what the card says is there to read; or
-       2. one a person drew whole (cpl_pathways_data.js, kind "ladder", with a bachelor step).
-     The titles only choose which few files to read: an associate degree and a bachelor's degree at one college where the
-     first word of one title that names a field is in the other's (Technology, Technician and Management name none).
-     Credit is the most courses that already earn it at either of the two, then the most that could. */
-  var NO_FIELD = /^(advanced|administration|and|applied|apprenticeship|arts|assistant|associate|bachelors?|basic|certificate|degree|for|from|general|introduction|management|of|professional|programs?|science|services?|specialist|studies|systems?|technical|technicians?|technolog(y|ies|ists?)|the|to|transfer|with)$/;
-  function fieldOf(title) {
-    var w = window.CPL_PATHWAYS_FRAME.wordsOf(title).filter(function (x) { return x.length > 2 && !NO_FIELD.test(x); });
-    return w[0] || "";
-  }
-  function sharesField(a, b) {
+     One card for each family of complete pathways (Sam, 2026-12-31: "Featured programs showing all stages, from high school
+     to Bachelor's and Career"), each stage a way to its page. kb/_build_cpl_pathways_candidates.py holds the rule for a
+     stage and writes the file: the families with every stage on file, the most courses with CPL first, and the page that
+     shows each stage. No title and no college is typed here. The row is hidden when the file does not load. */
+  var FAMILIES = "kb/reference/cpl_pathways_families.json";
+  var STAGES = [["high_school", "High school"], ["adult_school", "Adult school"], ["certificate", "Certificate"], ["associate", "Associate degree"], ["bachelor", "Bachelor\u2019s degree"], ["career", "Career"]];
+  function familyCard(f) {
     var F = window.CPL_PATHWAYS_FRAME;
-    function has(field, title) { return !!field && F.wordsOf(title).some(function (w) { return F.sameWork(field, w) || field.slice(0, 5) === w.slice(0, 5); }); }
-    return has(fieldOf(a), b) || has(fieldOf(b), a);
-  }
-  // Every pathway the titles allow, most credit first; its college's file decides, below.
-  function waysUp(ctx) {
-    var tops = {}, listed = {}, rowOf = {}, out = [];
-    ctx.rows.forEach(function (r) {
-      rowOf[r.college + "|" + r.control] = r;
-      if (r.group === "bachelor") { listed[r.control] = true; (tops[r.college] = tops[r.college] || []).push(r); }
-    });
-    (ctx.bachelors || []).forEach(function (b) {
-      var c = ctx.listed(b.college) || b.college;
-      if (b.status === "Active" && b.control && !listed[b.control]) (tops[c] = tops[c] || []).push({ control: String(b.control), title: b.program });
-    });
-    function credit(a, b, k) { return Math.max(a && a[k] || 0, b && b[k] || 0); }
-    ctx.rows.forEach(function (r) {
-      if (r.group === "degree") (tops[r.college] || []).forEach(function (b) {
-        if (sharesField(r.title, b.title)) out.push({ title: r.title, college: r.college, here: credit(r, b, "here"), adopt: credit(r, b, "adopt"), from: r.control, to: b.control, open: { college: r.college, control: r.control } });
-      });
-    });
-    (ctx.maps || []).forEach(function (m) {
-      if (m.kind !== "ladder" || !(m.steps || []).some(function (s) { return s.id === "bachelor"; })) return;
-      var r = rowOf[m.college + "|" + String(m.roep_key || "").replace(/^.*_/, "")];
-      out.push({ title: String(m.program || m.title || "").replace(/,\s*high school to career\s*$/i, ""), college: m.college, here: credit(r, null, "here"), adopt: credit(r, null, "adopt"), byHand: true, open: { college: m.college, id: m.id } });
-    });
-    return out.sort(function (x, y) {
-      return y.here - x.here || y.adopt - x.adopt || (y.byHand ? 1 : 0) - (x.byHand ? 1 : 0) || x.college.localeCompare(y.college) || x.title.localeCompare(y.title);
-    });
-  }
-  // The first three that hold, one a college: each round reads the files of as many colleges as are still wanted.
-  function firstThree(ways, ladder) {
-    var files = {};
-    function holds(w) {
-      if (w.byHand) return true;
-      var f = files[w.college] || {}, p = (f.programs || {})[w.from] || {};
-      function names(list, n) { return (list || []).some(function (x) { return String(x.control_number) === n; }); }
-      return (f.pathways || []).some(function (x) { return names(x.stops, w.from) && names(x.stops, w.to); }) && names(p.leads_to, w.to);
-    }
-    function round() {
-      var got = [], used = {}, ask = [];
-      ways.some(function (w) {
-        if (used[w.college]) return false;
-        if (!w.byHand && files[w.college] === undefined) { if (ask.indexOf(w.college) < 0) ask.push(w.college); } else if (!holds(w)) return false;
-        else if (!ask.length) { got.push(w); used[w.college] = true; }
-        return got.length + ask.length >= 3;
-      });
-      if (!ask.length) return Promise.resolve(got);
-      return Promise.all(ask.map(ladder)).then(function (f) { ask.forEach(function (c, i) { files[c] = f[i] || null; }); return round(); });
-    }
-    return round();
+    function to(words, page) { return F.word(words, function () { now.go(Object.assign({ college: f.college }, page)); }); }
+    return [to(f.title, f.open), F.el("p", null, f.college + ", to a bachelor\u2019s degree" + (f.transfer ? " by transfer" : "")),
+      F.el("ol", "cplpf-stages", STAGES.map(function (s) {
+        var words = f.transfer && s[0] === "bachelor" ? "Bachelor\u2019s by transfer" : s[1], b = to(words, f.stages[s[0]]);
+        b.setAttribute("aria-label", words + ", " + f.title + " at " + f.college);
+        return F.el("li", null, b);
+      }))];
   }
 
   /* ── The story in the header (library/story_hero.js, the header every public view with a hero shares) ──
@@ -252,7 +203,7 @@
     V.college.addEventListener("change", function () { said(""); });
     V.links = F.el("p", "cplpf-doorlinks");
     V.door = F.el("div", "cplpf-door", [V.pick, V.asks = F.el("div", null, [V.form, V.askSay, V.links])]);
-    V.waysList = F.el("ul", "cplpf-three");
+    V.waysList = F.el("ul", "cplpf-three cplpf-ways");
     V.figList = F.el("ul", "cplpf-figs");
     V.note = F.el("p", "cplpf-quiet");
     V.note.setAttribute("role", "status");
@@ -323,20 +274,18 @@
     });
     V.college.value = was ? ctx.listed(was) : "";
   }
-  function paintWays(ctx, f) {
-    var F = window.CPL_PATHWAYS_FRAME, waiting = ctx.reading || !ctx.bachelors;
-    var key = waiting ? "Reading" : [f.all, f.here, f.adopt, f.uncounted, ctx.bachelors.length].join();
-    if (V.waysKey === key) return;
-    V.waysKey = key;
+  function paintWays() {
+    var F = window.CPL_PATHWAYS_FRAME;
+    if (V.waysRead) return;
+    V.waysRead = true;
     function show(cards) {
       F.clear(V.waysList);
       cards.forEach(function (c) { V.waysList.appendChild(F.card(c)); });
       V.waysList.hidden = V.waysHead.hidden = !cards.length;
     }
-    if (!V.waysList.firstChild) show([0, 1, 2].map(function () { return [F.el("span", "cplpf-wait", "Reading")]; }));
-    if (!waiting) firstThree(waysUp(ctx), ctx.ladder).then(function (ways) {
-      if (V.waysKey === key) show(ways.map(function (w) { return [F.word(w.title, function () { now.go(w.open); }), F.el("p", null, w.college + ", to a bachelor\u2019s degree")]; }));
-    });
+    show([0, 1, 2].map(function () { return [F.el("span", "cplpf-wait", "Reading")]; }));
+    Promise.resolve().then(function () { return window.fetch(FAMILIES, { cache: "no-cache" }); }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      .then(function (d) { show(((d && d.families) || []).map(familyCard)); });
   }
   // A figure is the word that opens what it counts; while it is read, and when the read failed, it is a plain word.
   function paintFigure(i, value, label, open) {
@@ -391,7 +340,7 @@
     paintAsk(F.say.partner ? "partner" : view);
     V.page.hidden = !F.say.chosen;   // the page follows the choice
     V.kinds.hidden = !F.say.partner;
-    paintWays(ctx, f);
+    paintWays();
     paintFigures(ctx, f, view);
     paintChecks(ctx, f);
     function header() { F.set({ shape: "tall", trail: [[TITLE]], title: TITLE, lead: LEAD, views: true, ask: false, hero: hero, door: V.door }); }
@@ -405,6 +354,6 @@
   function fresh() { if (V) { V.college.value = ""; V.words.value = ""; said(""); } }
   window.CPL_PATHWAYS_FRONT = {
     draw: draw, fresh: fresh, college: function () { return V ? V.college.value : ""; }, page: function () { return V && V.page; },
-    figures: figures, waysUp: waysUp, firstThree: firstThree, LEAD: LEAD, PARTNERS: PARTNERS
+    figures: figures, LEAD: LEAD, PARTNERS: PARTNERS
   };
 })();

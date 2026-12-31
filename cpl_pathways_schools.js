@@ -21,6 +21,9 @@
   // A place that teaches before college. "HS 081" is a health science course, never a high school.
   var PLACE = /high school|\bH\.?S\.?(?![\w-]| ?\d)|\bHigh$|\bCCHS\b|adult (school|education)|\bROPS?\b|\bNOCROP\b|regional occupational|unified|joint union|school district|\bJ?UHSD\b|\bHJUHSD\b|learn 4 life|education center|fire station|career advantage/i;
   var DISTRICT = /unified|joint union|school district|UHSD\b/i;
+  // The mark Moreno Valley and Norco put after a class: "(HS: RCOE)", "- HS CE(MVUSD)", "HS/CE", "HS-CNUSD". It gives the
+  // district or the ROP by its letters and names no school, so the answer is High school with the letters as printed.
+  var MARK = /^(.+?)[\s(-]+HS(\s*\/?\s*CE)?(?:\s*[:(-]\s*([A-Z]{1,4}(?:USD|SUD|UD|ROP|COE)))?\)?$/;
   var SPELLED = { "nocrop": "North Orange County ROP", "hjuhsd": "Hanford Joint Union High School District", "birmingham cchs": "Birmingham Community Charter High School",
     "champs high school": "CHAMPS High School", "rancho cucumonga high school": "Rancho Cucamonga High School", "ab miller high school": "A. B. Miller High School" };
   function tidy(s) { return String(s || "").replace(/[\u2010-\u2015]/g, "-").replace(/\s+/g, " ").trim(); }
@@ -51,9 +54,10 @@
   }
   function answer(where, name) { return where.length ? { schools: where, name: named(name) } : null; }
   function of(e) {
-    var t = tidy(e && (e.title || e.credential)), high = /^MAPCXH/.test(String((e && e.exhibit) || "")), m;
+    var t = tidy(e && (e.title || e.credential)), high = /^MAPCXH/i.test(String((e && e.exhibit) || "")), m;
     if (!t || /faculty\s*:/i.test(t)) return null;
     t = t.replace(/\s*\((Mr|Ms|Mrs|Dr)\b[^)]*\)/gi, "");
+    if ((m = MARK.exec(t)) && (m[2] || m[3])) return answer(["High school" + (m[3] ? " (" + m[3] + ")" : "")], m[1]);
     if ((m = /^high school articulation\s*\(\s*([^)]+?)\s*\)\s*-?\s*(.*)$/i.exec(t))) return answer(PLACE.test(m[1]) ? schools(m[1]) : [school(m[1]) + " High School"], m[2]);
     if ((m = /^high school articulation\s*-\s*([^:]+?)\s*:\s*(.+)$/i.exec(t)) && PLACE.test(m[1])) return answer(schools(m[1]), m[2]);
     if ((m = /^high school articulation\s*-\s*(.+)$/i.exec(t))) return answer(["High school"], m[1].replace(new RegExp("^" + CODE + "\\s*-\\s*"), ""));
@@ -68,7 +72,7 @@
     if (parts.length > 1 && PLACE.test(parts[parts.length - 1])) return answer(schools(parts.pop()), parts.join(" - "));
     if ((m = new RegExp("^" + CODE + "\\s+(.+(?:high school|\\bHS))$", "i").exec(t))) return answer(schools(m[1]), "");
     if ((m = /^(.*(?:\)|I{1,3}))\s*-?\s*([A-Z][^()]*(?:high school|\bH\.?S\.?\b).*)$/.exec(t)) || (m = /^(.*\S)-([^-]*high school[^-]*)$/i.exec(t))) return answer(schools(m[2]), m[1]);
-    return high ? answer(["High school"], t) : null;
+    return high ? answer(["High school"], t.replace(/\s+HS$/, "")) : null;
   }
   // "Emergency Medical Responder (EMR)" and "Emergency Medical Responder" are one credential.
   function key(n) { return String(n || "").replace(/\s*\([A-Z]{2,6}\)/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }

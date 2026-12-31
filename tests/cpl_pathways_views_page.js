@@ -61,6 +61,15 @@ const SEARCH = { colleges: COLLEGES, levels: ["noncredit", "certificate", "assoc
   [4, "34001", "Dental Hygiene", [[2, "34001", "Dental Hygiene"], [3, "34003", "Dental Hygiene"]]]
 ] };
 LADDERS["search.json"] = SEARCH;
+// The complete families the front page features, as kb/_build_cpl_pathways_candidates.py files them: one a person drew whole,
+// one of the college's own, one by transfer. Each stage names its page: a program of ROWS, a stop of its pathway, or a credential.
+const family = (college, title, n, own, certificate, top, career, transfer) => ({ college, title, transfer: !!transfer, cpl_courses: n, open: { control: own },
+  stages: { high_school: { control: own, at: "before" }, adult_school: { control: own, at: "before" }, certificate: { control: certificate }, associate: { control: own }, bachelor: top, career } });
+const FAMILIES = { families: [
+  family("Cerritos College", "Field Ironworkers", 24, "42158", "41001", { control: "42158", at: "bachelor" }, { control: "42158", at: "career" }),
+  family("Santa Ana College", "Automotive Technology", 11, "04207", "04208", { control: "04209" }, { cred: "OSHA 30" }),
+  family("Norco College", "Construction Technology", 3, "50002", "50003", { control: "50002" }, { control: "50003", at: "career" }, true)
+] };
 const CREDENTIALS = {
   colleges: [["Cerritos College", "Cerritos"], ["Norco College", "Norco"], ["Santa Ana College", "Santa Ana"], ["El Camino College", "El Camino"]],
   sectors: { "46": "Construction Trades", "43": "Protective Services" },
@@ -88,7 +97,8 @@ const STORIES = read("library/my-cpl-story/index.html");
 const tick = (ms) => new Promise((r) => setTimeout(r, ms || 0));
 const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
 
-/* opts: hash; hold, the list of programs waits for land(); down, no read of it comes (with hold, not until land()); table, no published list, so the
+/* opts: families, the complete families in place of those above, or "down", and slowFamilies, they wait for landFamilies();
+   hash; hold, the list of programs waits for land(); down, no read of it comes (with hold, not until land()); table, no published list, so the
    table is read and its counts wait for land() ("uncounted": they never come); stories false, the story file does not
    come; rows, more programs for the list; list, what the published list holds, as a change to the one above; still, a reader who asks for less motion;
    reviewer, a signed-in one, and checks, each college's record checks for one; loader, the files the dashboard loads arrive
@@ -123,6 +133,7 @@ async function open(opts) {
   let landWays; const ways = opts.slow ? new Promise((r) => { landWays = r; }) : Promise.resolve();
   let landFields; const toAsk = opts.slowFields ? new Promise((r) => { landFields = r; }) : Promise.resolve();
   const answer = { outcomes: opts.outcomes || [], elsewhere: opts.elsewhere || {}, official: opts.official || {} }, chips = [];
+  let landFamilies; const featured = opts.slowFamilies ? new Promise((r) => { landFamilies = r; }) : Promise.resolve();
   let landTaught; const teaches = opts.slowTaught ? new Promise((r) => { landTaught = r; }) : Promise.resolve();
   let landCredentials; const paid = opts.slowCredentials ? new Promise((r) => { landCredentials = r; }) : Promise.resolve();
   const files = Object.assign({}, LADDERS, opts.ladders || {}), more = opts.rows ? Object.assign({}, LIST, { n: ROWS.length + opts.rows.length, rows: ROWS.concat(opts.rows) }) : LIST;
@@ -142,6 +153,7 @@ async function open(opts) {
     if (opts.slowRecord && new RegExp("control_number=eq\\." + opts.slowRecord + "\\b").test(url)) return late.then(() => say(recordsAt(url)));
     if (/program_requirement_records\?select=control_number,checks/.test(url)) return opts.checks === "down" ? say(null, false) : say((opts.checks || {})[(/[&?]college=eq\.([^&]+)/.exec(decodeURIComponent(url)) || [])[1]] || []);
     if (/program_requirement_records\?/.test(url)) return opts.down ? say(null, false) : say(recordsAt(url));
+    if (/cpl_pathways_families\.json/.test(url)) return featured.then(() => (opts.families === "down" ? say(null, false) : say(opts.families || FAMILIES)));
     if (/program_ladders\//.test(url)) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return ways.then(() => (files[f] ? say(files[f]) : say(null, false))); }
     if (/program_certs\//.test(url) && opts.certs) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return opts.certs[f] ? say(opts.certs[f]) : say(null, false); }
     if (/library\/adopt\/fields\//.test(url)) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return toAsk.then(() => ((opts.fields || {})[f] ? say(opts.fields[f]) : say(null, false))); }
@@ -197,6 +209,7 @@ async function open(opts) {
     land: async () => { land(); await settle(); },
     landWays: async () => { landWays(); await settle(); },
     landFields: async () => { landFields(); await settle(); },
+    landFamilies: async () => { landFamilies(); await settle(); },
     landRecord: async () => { landRecord(); await settle(); },
     landCredentials: async () => { landCredentials(); await settle(); },
     landTaught: async () => { landTaught(); await settle(); },
@@ -227,4 +240,4 @@ async function open(opts) {
   if (!opts.unasked && [...root.querySelectorAll(".cplpf-side")].some(shown)) await p.side("Student");
   return p;
 }
-module.exports = { open, course, all, earns, record, ROWS, COLLEGES, LIST, BACHELORS, CREDENTIALS, LADDERS, SEARCH, STORIES, txt, tick };
+module.exports = { open, course, all, earns, record, ROWS, COLLEGES, LIST, BACHELORS, FAMILIES, CREDENTIALS, LADDERS, SEARCH, STORIES, txt, tick };

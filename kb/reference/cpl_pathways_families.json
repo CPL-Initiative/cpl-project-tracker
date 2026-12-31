@@ -1,0 +1,134 @@
+{
+  "_about": "The complete families of kb/reference/cpl_pathways_candidates.json, which the front page of CPL Pathways features, most courses with CPL first. open is the page the card opens; stages names the page that shows each stage: control, a program; at, the stop of its pathway; cred, a credential's page. transfer: the bachelor's degree is a university's. Built by kb/_build_cpl_pathways_candidates.py.",
+  "_as_of": "2026-12-31",
+  "families": [
+    {
+      "college": "Moreno Valley College",
+      "title": "Emergency Management",
+      "transfer": false,
+      "cpl_courses": 43,
+      "open": {
+        "control": "41544"
+      },
+      "stages": {
+        "high_school": {
+          "control": "41544",
+          "at": "before"
+        },
+        "adult_school": {
+          "control": "41544",
+          "at": "before"
+        },
+        "certificate": {
+          "control": "41752"
+        },
+        "associate": {
+          "control": "41544"
+        },
+        "bachelor": {
+          "control": "46215"
+        },
+        "career": {
+          "cred": "Emergency Medical Technician"
+        }
+      }
+    },
+    {
+      "college": "Cerritos College",
+      "title": "Field Ironworkers",
+      "transfer": false,
+      "cpl_courses": 24,
+      "open": {
+        "control": "42158"
+      },
+      "stages": {
+        "high_school": {
+          "control": "42158",
+          "at": "before"
+        },
+        "adult_school": {
+          "control": "42158",
+          "at": "before"
+        },
+        "certificate": {
+          "control": "36002"
+        },
+        "associate": {
+          "control": "42158"
+        },
+        "bachelor": {
+          "control": "42158",
+          "at": "bachelor"
+        },
+        "career": {
+          "control": "42158",
+          "at": "career"
+        }
+      }
+    },
+    {
+      "college": "Santa Ana College",
+      "title": "Automotive Technology",
+      "transfer": false,
+      "cpl_courses": 11,
+      "open": {
+        "control": "04209"
+      },
+      "stages": {
+        "high_school": {
+          "control": "04209",
+          "at": "before"
+        },
+        "adult_school": {
+          "control": "04209",
+          "at": "before"
+        },
+        "certificate": {
+          "control": "17343"
+        },
+        "associate": {
+          "control": "04209"
+        },
+        "bachelor": {
+          "control": "46284"
+        },
+        "career": {
+          "control": "04209",
+          "at": "career"
+        }
+      }
+    },
+    {
+      "college": "Santa Ana College",
+      "title": "Hospitality Management",
+      "transfer": true,
+      "cpl_courses": 2,
+      "open": {
+        "control": "40653"
+      },
+      "stages": {
+        "high_school": {
+          "control": "40653",
+          "at": "before"
+        },
+        "adult_school": {
+          "control": "40653",
+          "at": "before"
+        },
+        "certificate": {
+          "control": "10668"
+        },
+        "associate": {
+          "control": "40653"
+        },
+        "bachelor": {
+          "control": "40653"
+        },
+        "career": {
+          "control": "10668",
+          "at": "career"
+        }
+      }
+    }
+  ]
+}
