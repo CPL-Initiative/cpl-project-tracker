@@ -6,6 +6,7 @@
 //       and where words cross the light on the band's floor, the shade over it follows the light's own shape;
 //   (4) each public page on the standard links the file and puts cpl-band on its header.
 //   (5) SkyView's header has one look by night and by day, and its controls are words: no border, fill or underline at rest, a gold line under what is on.
+//   (6) the blue masthead with no logo (Sam, 2026-12-31): one ground with the band under it, the name and the controls in white words, one source for every page.
 const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, ".."), read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 let n = 0, bad = 0; const check = (name, ok, why) => { n++; if (!ok) bad++; console.log((ok ? "PASS " : "FAIL ") + name + (ok ? "" : "  -> " + JSON.stringify(why))); };
 const B = require("../scripts/build_public_band.js"), css = read("library/public_band.css");
@@ -113,7 +114,7 @@ const weight = (sel) => {
   }
   return sum + take(/::[\w-]+/g) + 1e6 * take(/#[\w-]+/g) + 1e3 * take(/\[[^\]]*\]|:[\w-]+(\([^)]*\))?|\.[\w-]+/g) + take(/[a-z][\w-]*/gi);
 };
-const fits = (media, px) => media.every((m) => m.split(",").some((one) => !/print|prefers/.test(one) &&
+const fits = (media, px) => media.every((m) => m.split(",").some((one) => !/print|prefers|forced/.test(one) &&
   [...one.matchAll(/\((min|max)-width:\s*(\d+)px\)/g)].every(([, end, at]) => end === "min" ? px >= +at : px <= +at)));
 // Every rule that reaches a part of the page as it stands now, with the widths it asks for.
 const reach = (d) => {
@@ -188,5 +189,63 @@ const unlike = (night, day) => [...new Set([...night.keys(), ...day.keys()])].fi
   // The shade over the band's light lies on the header without closing it off. Closed off, the header would open its menus under the map that follows it.
   const wide = given(DAY, 1440), lid = [part(wide, top).isolation, part(wide, top, "::before")["z-index"], part(wide, top)["z-index"]].map((x) => x ? x.v : "unset");
   check("(5) the shade over the light leaves the header open, so its menus drop over the map", top.classList.contains("cpl-band-words") && lid.join() === "auto,auto,unset", lid);
+  // (6) The blue masthead. Sam, 2026-12-31, on a picture of the Credential Catalog: "mock looks good, but I prefer the blue masthead background we are using for
+  // cobi front page rather than the white masthead with the CPL Initiative logo...just looks simpler and less distracting". A page takes it with two classes,
+  // cpl-band-mast on its header and cpl-band-below on the band under it, and this reads every page that has either. A line at the join and a word's contrast
+  // need a painted page: `npm run a11y public-adopt public-library public-adopt-evidence` measures those.
+  const RULED = ["library/index.html", "library/adopt/index.html", "library/adopt/evidence/index.html"], CO = "https://www.cccco.edu/about-us/chancellors-office/divisions/educational-services-and-support/credit-for-prior-learning/";
+  const htmls = [...new Set(RULED.concat(PAGES.map((p) => p.page).filter((f) => /\.html$/.test(f)), pieces.map((x) => "library/" + x + "/index.html")))];
+  const classed = (f) => /class="[^"]*\bcpl-band-(?:mast|below)\b/.test(read(f)), masted = htmls.filter(classed);
+  check("(6) the Library's front page, the Catalog and its evidence page have the blue masthead", RULED.every((f) => masted.includes(f)), RULED.filter((f) => !masted.includes(f)));
+  const LINKED = /<link rel="stylesheet" href="[^"]*public_band\.css">/, sheet = (text) => () => "<style>" + text + "</style>";
+  // library/piece_header.js adds two things to a page once it has loaded: cpl-band on a piece's own band, and for the team Back to Team Library, first at the right.
+  const PIECE = read("library/piece_header.js"), [HEADS, ADDS, BACK_IS] = [/PIECE_HEAD = '([^']+)'/, /head\.classList\.add\(([^)]*)\)/, /a\.className = '([\w-]+)'/].map((re) => (re.exec(PIECE) || [])[1]);
+  check("(6) piece_header.js still says where a piece's band is, what it adds there and how it names the team's link", !!HEADS && /'cpl-band'/.test(ADDS) && BACK_IS === "cplh-back" && /end\.insertBefore\(a, end\.firstChild\)/.test(PIECE), [HEADS, ADDS, BACK_IS]);
+  masted.forEach((f) => {
+    const page = read(f), at = new JSDOM(page.replace(LINKED, sheet(css))).window.document, own = !at.querySelector(".cpl-band") && /sierra\/sidebar\.js/.test(page) && at.querySelector(HEADS); if (own) own.classList.add(...ADDS.match(/[\w-]+/g));
+    const head = at.querySelector("header.cplh.cpl-band-mast"), band = at.querySelector(".cpl-band.cpl-band-below");
+    check("⭐ (6) " + f + " has both, once each", !!head && !!band && at.querySelectorAll(".cpl-band-mast,.cpl-band-below").length === 2, [!!head, !!band]);
+    const linked = LINKED.test(page.slice(0, page.indexOf("</head>"))); check("(6) " + f + " links the shared file in its head, so the masthead is blue from the first moment", linked, "no <link> to public_band.css there"); if (!head || !band || !linked) return;
+    // The band is drawn over whatever stands before it, so nothing but the boxes it stands in may come between the two.
+    const after = [...at.querySelectorAll("body *")].filter((el) => head.compareDocumentPosition(el) & 4 && !head.contains(el) && !el.closest("script,style,template,[hidden]")), between = after.slice(0, after.indexOf(band)).filter((el) => !el.contains(band));
+    check("⭐ (6) " + f + ": the band is the first thing after the masthead", after.includes(band) && between.length === 0, between.slice(0, 3).map((el) => el.outerHTML.slice(0, 80)));
+    const list = head.querySelector(".cplh-panel"), name = head.querySelector("a.cplh-name"), mine = [...head.querySelectorAll("a,button,span,p,img,svg,picture")].filter((el) => !list.contains(el));
+    check("⭐ (6) " + f + ": no logo, and the name in words opens the page the logo opened", !mine.some((el) => /^(img|svg|picture)$/i.test(el.tagName)) && mine[0] === name && name.textContent.trim() === "Credit for Prior Learning Initiative" && name.href === CO && name.target === "_blank" && name.rel === "noopener", mine.slice(0, 2).map((el) => el.outerHTML.slice(0, 120)));
+    if (RULED.includes(f)) check("(6) " + f + ": then Resource Links, Theme, Light and Dark", mine.slice(1).map((el) => el.textContent.trim()).join(", ") === "Resource Links, Theme, Light, Dark", mine.map((el) => el.textContent.trim()));
+    check("⭐ (6) " + f + " draws none of it itself: the look is the shared file's", ![...page.matchAll(/<style[^>]*>([^]*?)<\/style>/g)].some((m) => /cpl-band-(?:mast|below)/.test(m[1])), "a rule in the page names cpl-band-mast or cpl-band-below");
+    const words = mine.filter((el) => /^(A|BUTTON)$/.test(el.tagName)); words.forEach((el) => el.hasAttribute("aria-pressed") && el.setAttribute("aria-pressed", el.dataset.cplhTheme === "light"));
+    const all = reach(at);
+    [1440, 1000, 390].forEach((px) => {
+      const got = given(all, px), top = part(got, head), low = part(got, band), row = part(got, head.querySelector(".cplh-in")), v = (p, k) => p[k] ? said(got, p === low ? band : head, p[k].v).replace(/\s+/g, "") : "unset", tall = v(top, "--band-mast");
+      check("⭐ (6) " + f + " at " + px + "px: the band reaches up by the masthead's own height and draws the one ground behind both", /^calc\(clamp\(/.test(tall) && v(low, "--band-mast") === tall && v(low, "margin-top") === "calc(-1*" + tall + ")" && v(low, "border-top") === tall + "solidtransparent" &&
+        v(low, "background-origin") === "border-box" && v(row, "min-height") === tall && v(top, "position") === "static" && /^0(px)?$/.test(v(top, "border")) && v(top, "background") === inherited(got, band, "--band").replace(/\s+/g, ""), [tall, v(low, "--band-mast"), v(low, "margin-top"), v(low, "border-top"), v(low, "background-origin"), v(row, "min-height"), v(top, "position"), v(top, "border"), v(top, "background")]);
+      const off = words.flatMap((el) => { const on = el.getAttribute("aria-pressed") === "true", p = part(got, el), line = last(p, ["text-decoration", "text-decoration-line"]), says = line ? said(got, el, line.v) : ""; return [
+        inherited(got, el, "color") !== WHITE && "is not white", parseFloat((p["min-height"] || {}).v) < 25 && "is under 25px", !(parseFloat((p["min-height"] || {}).v) > 0) && "has no floor", on ? says !== "underline 2px " + GOLD && "has no gold line" : !/^none/.test(says) && "has a line at rest",
+        ...drawn(got, el).filter((x) => !/underline/.test(x)).map((x) => x.replace(/^.* has /, "has ")) ].filter(Boolean).map((x) => el.textContent.trim() + " " + x); });
+      check("⭐ (6) " + f + " at " + px + "px: every word is white, 25px or taller, with no border or fill, and only the chosen theme has a line", words.length === 4 && off.length === 0, off);
+    });
+    // The team's link makes the row longer, so both boxes take two lines sooner, and three on a phone, where that link has a line of its own.
+    const steps = () => { const got = given(reach(at), 1440); return [head, band].map((el) => ["--band-wide", "--band-slim"].map((k) => said(got, el, (part(got, el)[k] || { v: "unset" }).v)).join(" ")); }, alone = steps();
+    const back = at.createElement("a"); back.className = BACK_IS; back.textContent = "Back to Team Library"; head.querySelector(".cplh-end").prepend(back); const team = steps(), white = inherited(given(reach(at), 1440), back, "color"); back.remove();
+    check("⭐ (6) " + f + ": with the team's link in it, the words take two lines sooner and three on a phone", alone.every((x) => x === "43.75rem 0rem") && team.every((x) => x === "56.25rem 35rem") && white === WHITE, [alone, team, white]);
+    // The masthead has no fill of its own over the band, so a skip link under its words would show through them.
+    const level = (el) => +((part(given(all, 1440), el)["z-index"] || {}).v || 0), skip = at.querySelector('body a[href^="#"]');
+    check("⭐ (6) " + f + ": the skip link stands over the masthead's words", !!skip && level(skip) > level(head.querySelector(".cplh-in")), skip && [level(skip), level(head.querySelector(".cplh-in"))]);
+    // Beside Ask Sierra's bar the page is narrower than its window, so the lines follow the page.
+    const width = (px) => { const got = given(reach(at), px); return [head, band].map((el) => said(got, el, part(got, el)["--band-page"].v)); }, shut = width(1280); at.documentElement.classList.add("sbar-open"); const open = width(1280), over = width(1100);
+    check("(6) " + f + ": the lines follow the page's width, less Ask Sierra's bar where it stands beside", [shut, over].every((w) => w.every((x) => x === "100vw")) && open.every((x) => x === "calc(100vw - 420px)"), [shut, open, over]);
+    // The list stands on the page's own ground: read with the shared file alone, and its hover and focus rules as if they were on.
+    const plain = new JSDOM(page.replace(/<style[^>]*>[^]*?<\/style>/g, "").replace(LINKED, sheet(css.replace(/:is\(:hover,:focus-visible\)|:focus-visible/g, "")))).window.document; plain.querySelectorAll(".cplh button").forEach((el) => el.setAttribute("aria-expanded", "true"));
+    const into = reach(plain).filter((r) => r.el.closest(".cplh")), hit = into.filter((r) => r.el.closest(".cplh-panel"));
+    check("⭐ (6) " + f + ": no rule of the masthead reaches into the list that Resource Links opens", into.length > 20 && hit.length === 0, [into.length, hit.slice(0, 3).map((r) => r.el.outerHTML.slice(0, 80))]);
+  });
+  const acts = css.split("\n").filter((l) => l.startsWith(":root .cpl-band-mast.cpl-band-mast .cplh-in :is(a,button):not(.cplh-panel *)"));
+  check("(6) the line comes back under the pointer and at keyboard focus, and the keyboard's ring is white and drawn whole", acts.some((l) => l.endsWith(":is(:hover,:focus-visible){text-decoration:underline}")) && acts.some((l) => l.endsWith(":focus-visible{outline:2px solid var(--on-band);outline-offset:2px}")), acts);
+  // Read from the file's own text: jsdom drops a min-width that holds a clamp().
+  check("(6) in two lines the words at the right reach from edge to edge, and in three the team's link has a line of its own", css.includes(" .cplh-end{min-width:clamp(0px,var(--band-two),100%);justify-content:space-between;") && css.includes(" .cplh-back{min-width:clamp(0px,var(--band-three),100%)}"));
+  check("(6) Light and Dark are as wide as their words on every page, so the second line fits a window 320px wide", css.includes(" .cplh-theme button{min-width:26px}"));
+  check("(6) in a contrast theme, which paints a clear border, the band stays under the masthead", /@media screen and \(forced-colors:active\)\{\.cpl-band-below\{--band-mast:0px\}\}\s*$/.test(css));
+  check("(6) and the evidence page in the Catalog's frame, which hides its masthead, takes no room for it", /\.in-frame \.ev-band \{[^}]*--band-mast: 0px;/.test(read("library/adopt/evidence/index.html")));
+
   console.log(n - bad + "/" + n + " checks passed"); process.exit(bad ? 1 : 0);
 })().catch((e) => { console.log("FAIL (5) SkyView's header could not be read  -> " + (e && e.stack || e)); process.exit(1); });

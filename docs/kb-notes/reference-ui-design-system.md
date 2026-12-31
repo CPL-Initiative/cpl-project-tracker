@@ -138,6 +138,19 @@ seal"* (`r-funding-page-takes-the-blue-header-sam-2026-12-27`, #5595).
 - **A header whose words cross the light takes `cpl-band-words` too,** which adds
   that shade behind them. A Library piece gets both from `library/piece_header.js`,
   so a new piece carries the header without a line of its own.
+- **The masthead above it is the same blue, with no logo (Sam, 2026-12-31).** On a
+  picture of the Credential Catalog: *"I prefer the blue masthead background we are
+  using for cobi front page rather than the white masthead with the CPL Initiative
+  logo...just looks simpler and less distracting."* The Catalog, its evidence page and
+  the Library have it. A page takes it in four lines: the link to `public_band.css` in
+  its head, `cpl-band-mast` beside `cplh` on the header, `<a class="cplh-name">` with
+  *Credit for Prior Learning Initiative* where the logo link stood, and `cpl-band-below`
+  on the band. A piece whose band gets `cpl-band` from `library/piece_header.js` puts
+  only `cpl-band-below` there. The band must be the first thing after the header, since
+  it draws the ground behind both. The words take one line, and two where the page is
+  under 700px wide; with the team's *Back to Team Library* they take two under 900px and
+  three under 560px. A page's skip link needs a `z-index` over 50, or the masthead's
+  words show through it. On paper the page's own header rules hold.
 - **On paper the header keeps its light ground,** where white words would vanish.
 - **Live since December 27** on the funding page (#5595), 25 more public pages
   (#5609), Sierra's page while she arrives (#5623) and CPL Pathways' new front page
