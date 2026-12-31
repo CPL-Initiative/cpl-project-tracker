@@ -4976,7 +4976,7 @@
       },
       adopt: function (c, by) { requestAdopt(pickedCollege, (credSet(pickedCollege).could || []).filter(function (x) { return x.t === c.t; })[0] || { t: c.t }, by); },
       request: function (c, by, at) { taught().request(c, { college: at || pickedCollege, bar: openGetCreditBar }, by); },
-      teaches: function (t) { return askClasses().then(function () { var S = window.CPL_PATHWAYS_SCHOOL; return S ? S.teaches(t, pickedCollege || school) : []; }); },
+      teaches: function (t) { return askClasses().then(function () { var S = window.CPL_PATHWAYS_SCHOOL; return S ? S.teaches(t, pickedCollege || school) : null; }); },
       evidence: function (c, course, by) {
         bar({ what: c.t, opener: by, heading: "Evidence", via: course + " at " + pickedCollege, frameTitle: "Evidence for " + c.t,
           url: "library/adopt/evidence/?" + [["credential", c.t], ["issuer", c.i], ["college", pickedCollege], ["course", course]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&") });
