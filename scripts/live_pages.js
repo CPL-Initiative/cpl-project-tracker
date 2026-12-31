@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Live places: opens each address on a list as a visitor and files what it showed (Sam, 2026-12-27: "making sure all the
+// Live pages: opens each page on a list as a visitor and says what it showed (Sam, 2026-12-27: "making sure all the
 // different working parts are working on the CPL pathways because that's the working end of all the college collections").
-// It runs on GitHub's runner (live-places.yml), where the live database answers; a session's own workspace cannot reach it.
+// It runs on GitHub's runner (live-pages.yml), where the live database answers; a session's own workspace cannot reach it.
 //
-//   node scripts/live_places.js OUT_DIR LIST.json [BASE_URL]
-// A row: { name, at, must: [patterns], never?: [patterns], press?: [button words], width?, root?, quiet? }. A quiet row files
-// its verdict alone, with no words and no picture: the page shows a person's name.
+//   node scripts/live_pages.js OUT_DIR LIST.json [BASE_URL]
+// A row: { name, at, must: [patterns], never?: [patterns], press?: [button words], width?, root? }. A page that fails is
+// opened a second time, and the second answer stands. The command fails when a page still does.
 // It reads only. A request that is not a GET is stopped and listed, so nothing is written, sent or paid for, and an email
 // address is masked before the words are read or the picture is taken.
 const fs = require("fs"), path = require("path");
@@ -26,6 +26,14 @@ function judge(row, words) {
   const has = (p) => new RegExp(p, "i").test(words);
   return { missing: (row.must || []).filter((p) => !has(p)), found: (row.never || []).filter(has) };
 }
+// Four pages at a time, in the list's order; one that fails is opened once more.
+async function openAll(rows, open, said = () => {}) {
+  const got = []; let next = 0;
+  await Promise.all([0, 1, 2, 3].map(async () => {
+    while (next < rows.length) { const i = next++; got[i] = Object.assign(await open(rows[i], i), { tries: 1 }); if (!got[i].ok) got[i] = Object.assign(await open(rows[i], i), { tries: 2 }); said(got[i]); }
+  }));
+  return got;
+}
 
 async function visit(browser, row, base, out, i) {
   const t0 = Date.now(), errors = [], stopped = [], ctx = await browser.newContext({ viewport: { width: row.width || 1440, height: 900 } }), page = await ctx.newPage();
@@ -40,24 +48,24 @@ async function visit(browser, row, base, out, i) {
     const first = page.getByText("Begin the day"); await page.waitForTimeout(1500); if (await first.count()) await first.first().click();
     got.settled = await settle();
     for (const words of row.press || []) { await page.getByRole("button", { name: words }).filter({ visible: true }).first().click({ timeout: 8000 }); got.settled = await settle(); }
-    const seen = await read(), v = judge(row, clean(seen.words));
-    Object.assign(got, v, { sideways: seen.sideways, ok: !v.missing.length && !v.found.length && seen.sideways <= 1 && !errors.length });
-    if (!row.quiet) { got.words = clean(seen.words).slice(0, 700); got.picture = String(i + 1).padStart(2, "0") + ".jpg"; await page.screenshot({ path: path.join(out, got.picture), type: "jpeg", quality: 60, fullPage: true }); }
-  } catch (e) { got.note = clean(e.message).slice(0, 240); }
+    const seen = await read(), words = clean(seen.words), v = judge(row, words);
+    Object.assign(got, v, { sideways: seen.sideways, ok: !v.missing.length && !v.found.length && seen.sideways <= 1 && !errors.length, words: words.slice(0, 700), picture: String(i + 1).padStart(2, "0") + ".jpg" });
+    await page.screenshot({ path: path.join(out, got.picture), type: "jpeg", quality: 60, fullPage: true });
+  } catch (e) { got.ok = false; got.note = clean(e.message).slice(0, 240); }
   await ctx.close();
   return Object.assign(got, { ms: Date.now() - t0, errors, stopped: [...new Set(stopped)] });
 }
 
 async function main([out, list, base = BASE]) {
-  const rows = JSON.parse(fs.readFileSync(list, "utf8")).places, got = [];
+  const rows = JSON.parse(fs.readFileSync(list, "utf8")).pages;
   fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
   const browser = await require("playwright").chromium.launch();
-  let next = 0;
-  await Promise.all([0, 1, 2, 3].map(async () => { while (next < rows.length) { const i = next++; got[i] = await visit(browser, rows[i], base, out, i); console.log((got[i].ok ? "ok    " : "FAILS ") + JSON.stringify(Object.assign({}, got[i], { words: undefined })).slice(0, 460)); } }));
+  const got = await openAll(rows, (row, i) => visit(browser, row, base, out, i), (g) => console.log((g.ok ? "ok    " : "FAILS ") + JSON.stringify(Object.assign({}, g, { words: g.ok ? undefined : g.words })).slice(0, 1200)));
   await browser.close();
-  const o = { read_at: new Date().toISOString().slice(0, 16) + "Z", page: base, places: got.length, failing: got.filter((g) => !g.ok).length, rows: got };
-  fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(o, null, 1) + "\n");
-  console.log(o.places + " places, " + o.failing + " failing");
+  const failing = got.filter((g) => !g.ok);
+  fs.writeFileSync(path.join(out, "report.json"), JSON.stringify({ read_at: new Date().toISOString().slice(0, 16) + "Z", site: base, pages: got.length, failing: failing.length, rows: got }, null, 1) + "\n");
+  console.log(got.length + " pages, " + failing.length + " failing" + (failing.length ? ": " + failing.map((g) => g.name).join("; ") : ""));
+  if (failing.length) process.exitCode = 1;
 }
-module.exports = { judge, look, reads, clean, EMAIL };
+module.exports = { judge, look, reads, openAll, clean, EMAIL };
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error(e); process.exit(1); });

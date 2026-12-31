@@ -1,6 +1,6 @@
 {
- "about": "Pages scripts/live_places.js opens on the published site. must and never are patterns, read without regard to case; quiet files the verdict alone.",
- "places": [
+ "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
+ "pages": [
   {
    "name": "The front page",
    "at": "#cpl-pathways",
