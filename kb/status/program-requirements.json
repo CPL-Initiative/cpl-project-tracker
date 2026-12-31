@@ -2147,6 +2147,16 @@
       "set_aside": 941,
       "duplicate_in_coci": 26,
       "tail": 134
+    },
+    {
+      "day": "2026-12-31",
+      "active": 20282,
+      "complete": 16158,
+      "colleges": 118,
+      "gaps_noted": 3049,
+      "set_aside": 941,
+      "duplicate_in_coci": 26,
+      "tail": 134
     }
   ],
   "next_run": {
