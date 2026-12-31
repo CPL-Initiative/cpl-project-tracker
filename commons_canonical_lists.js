@@ -2803,6 +2803,9 @@
       ".ccol:not(:has(.ccol-head)){padding-top:16px;}",
       ".ccol-head{margin:0 -32px;padding:28px 32px 92px;background:var(--seal-blue);color:var(--on-seal-blue);border-radius:12px 12px 0 0;}",
       ".ccol .ccol-head h2{font-size:38px;line-height:1.1;color:var(--on-seal-blue);}",
+      /* COBI's one row stands over this band (cobi_front.js, BARE). The band slides up under it, to the window's edges, so the two are one blue
+         block and the light and the seal start in the window's own corner, behind the row's words. --cfr-row is how high the row stands. */
+      "html.cfr-on[data-cfr-bare=row] #tab-commons .main-container:has(.ccol-head){margin-top:calc(-1*var(--cfr-row,0px));padding:0 0 2rem;}html.cfr-on[data-cfr-bare=row] :is(.ccol,.ccol-head){border-radius:0;}html.cfr-on[data-cfr-bare=row] .ccol-head{padding-top:calc(var(--cfr-row,0px) + 10px);}",
       ".ccol-stamp{margin:4px 0 0;font-size:13px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));outline:none;}",
       ".ccol-main{position:relative;}.ccol-why{position:absolute;z-index:30;box-sizing:border-box;padding:12px 16px 14px;border-radius:8px;background-color:var(--cmn-card-sun);color:var(--cmn-ink);font-size:14px;line-height:21px;box-shadow:0 14px 28px color-mix(in srgb,var(--seal-blue) 22%,transparent);}.ccol-why[hidden],.ccol-for{display:none;}@media (hover:none){.ccol-for:not(:empty){display:block;}}",
       "#ccol-vision-open{text-decoration:underline;text-underline-offset:3px;font-size:inherit;}.ccol-vision{box-sizing:border-box;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:hidden;margin:auto;padding:0;border:0;border-radius:12px;background-color:var(--cmn-surface);color:var(--cmn-ink);box-shadow:0 24px 64px color-mix(in srgb,var(--seal-blue) 40%,transparent);}.ccol-vision::backdrop{background:color-mix(in srgb,var(--seal-blue) 45%,transparent);}",
@@ -2836,18 +2839,21 @@
       ".ccol-phase-base{stroke:var(--cmn-line);stroke-width:1;}.ccol-phase-need{stroke:var(--cmn-ink-2);stroke-width:1.5;stroke-dasharray:6 4;}.ccol-phase-hair{stroke:var(--cmn-ink-2);stroke-width:1;}",
       ".ccol-phase-fold{margin-top:6px;}.ccol-phase-fold summary{cursor:pointer;color:var(--seal-blue-text);min-height:24px;}.ccol-phase-daily{max-width:560px;min-width:0;}",
       "@media (max-width:560px){.ccol-phase-row{gap:2px 12px;}.ccol-phase-long{display:none;}.ccol-phase-short{display:inline;min-width:16.5em;}}",
-      /* Each list is an open figure, as on COBI's own page (December 31, 2026): its count large in the display serif, its name under it, then how
-         far along it is, with no sheet, hairline or shadow. The count keeps the regular weight of December 24's "no bold on numbers"; Playfair is
-         loaded from 600 up, so it draws as COBI's figures do. The list in use keeps its light and a bar under its name. */
+      /* Each list is an open figure, as on COBI's own page (December 31, 2026): its count and its title in one row of the display serif, 247
+         Subjects, then how far along it is, with no sheet, hairline or shadow. Both keep the regular weight of December 24's "no bold on numbers";
+         Playfair is loaded from 600 up, so they draw as COBI's figures do. The list in use keeps its light and a bar under the pair.
+         Every card has one width, so a size taken from the card (cqi) is one size for them all. The longest pair, 75 Training Agencies, is 9.3
+         letters wide and a third digit makes it 9.9, so a card holds each pair in one row; under 21px, on a phone, a title goes beneath its
+         figure instead, and 8.1 keeps the longest title whole. */
       ".ccol-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 12px;align-items:stretch;list-style:none;margin:2px -12px 28px;padding:0;}",
       "@container (max-width:1000px){.ccol-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}",
       "@container (max-width:560px){.ccol-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}}",
-      ".ccol-lc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 28px;align-content:start;box-sizing:border-box;min-width:0;margin:0;padding:12px 12px 14px;border-radius:8px;cursor:pointer;}.ccol-lc:focus{outline:none;}",
+      ".ccol-lc{position:relative;container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr) 28px;align-content:start;box-sizing:border-box;min-width:0;margin:0;padding:12px 12px 14px;border-radius:8px;cursor:pointer;}.ccol-lc:focus{outline:none;}",
       ".ccol-lc>.ccol-tab{grid-column:1/-1;grid-row:1;}.ccol-lc>.ccol-prog{grid-column:1/-1;grid-row:2;}.ccol-lc>.ccol-open{grid-column:2;grid-row:2;}.ccol-lc>.ccol-keys{grid-column:1/-1;grid-row:3;}",
-      ".ccol-tab{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:5px;width:fit-content;max-width:100%;min-height:24px;min-width:0;padding:0 0 5px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;font:inherit;font-size:16px;font-weight:600;line-height:1.3;color:var(--cmn-heading);text-align:left;cursor:pointer;}",
+      ".ccol-tab{display:block;width:fit-content;max-width:100%;min-height:24px;min-width:0;padding:0 0 5px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;font-family:'Playfair Display',Georgia,serif;font-size:min(2.6rem,max(100cqi/9.9,min(100cqi/8.1,21px)));font-weight:400;line-height:1.15;letter-spacing:-.012em;font-variant-numeric:lining-nums;color:var(--cmn-heading);text-align:left;cursor:pointer;}",
       ".ccol-tab[aria-current=true]{border-bottom-color:var(--cmn-link);}",
-      ".ccol-lc:hover>.ccol-tab>span:first-child,.ccol-tab:focus-visible>span:first-child{text-decoration:underline;text-underline-offset:3px;}",
-      ".ccol-pill{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.9rem,2.6vw,2.6rem);font-weight:400;line-height:1;letter-spacing:-.012em;font-variant-numeric:lining-nums;color:var(--cmn-link);}",
+      ".ccol-lc:hover>.ccol-tab,.ccol-tab:focus-visible{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;}",
+      ".ccol-tab>span{white-space:nowrap;}.ccol-pill{color:var(--cmn-link);}",
       ".ccol-prog{min-height:28px;margin:0;padding:3px 28px 0 0;font-size:13px;line-height:18px;color:var(--cmn-ink-2);}",
       ".ccol-prog i{display:block;height:3px;margin:9px -28px 0 0;border-radius:2px;background:color-mix(in srgb,var(--seal-blue-text) 16%,transparent);}",
       ".ccol-prog b{display:block;height:3px;border-radius:2px;background:var(--seal-blue-text);}",
@@ -3503,8 +3509,8 @@
     shownLists().forEach(function (key) {
       var on = key === cardOf(tab);
       var b = el("button", { type: "button", class: "ccol-tab", id: "ccol-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccol-panel", "aria-describedby": META[key].mission ? "ccol-for-" + key : null });
-      b.appendChild(el("span", { text: META[key].label }));
-      if (session()) b.appendChild(el("span", { class: "ccol-pill", text: tabCount(key) }));   /* the count is of the list a sign-in opens */
+      if (session()) { b.appendChild(el("span", { class: "ccol-pill", text: tabCount(key) })); b.appendChild(document.createTextNode(" ")); }   /* the count is of the list a sign-in opens */
+      b.appendChild(el("span", { class: "ccol-name", text: META[key].label }));
       b.addEventListener("click", function () { openList(key); });
       var li = el("li", { class: "ccol-lc", "data-list": key, tabindex: "-1" }, [b, progressLine(key), openBtn(key), META[key].mission ? el("span", { id: "ccol-for-" + key, hidden: "", text: META[key].mission }) : null].filter(Boolean));
       /* The whole card selects its list; its title, arrow and numbers keep their own press. tabindex -1 lets a mouse press
