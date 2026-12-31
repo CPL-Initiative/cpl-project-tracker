@@ -1154,6 +1154,16 @@ def _():
     assert rec["held_back"] == 2 and rec["held_back_never_posted"] == 0 and never == [], (rec, never)
 
 
+def _never_of(tmp, kind):
+    """held_back_never_posted(kind) over that folder's receipts and reads."""
+    saved = (load.OUT_DIR, load.RECEIPTS, load.RECORDS)
+    load.OUT_DIR, load.RECEIPTS, load.RECORDS = (os.path.join(tmp, x) for x in ("course_outcomes", "receipts", "program_requirements_college"))
+    try:
+        return load.held_back_never_posted(kind)
+    finally:
+        load.OUT_DIR, load.RECEIPTS, load.RECORDS = saved
+
+
 def _stand_in(code, at="2026-12-31T12:00:00+00:00", flags=("statewide_template",)):
     """A live objective row that is not the college's own: the statewide outline's text for a common course."""
     return {"id": 900, "college": "Hx College", "course_code": code, "kind": "objective", "read_run": 20261231, "loaded_at": at,
@@ -1192,6 +1202,30 @@ def _():
     assert never == [], "the rows a kind=missing load leaves are on file already; the queue offers no load of them"
     code, rec, _, _ = _held_load(tmp, "13", table, "--kind", "missing")
     assert code == 0 and rec["posted"] == 0 and rec["inserted"] == 0, "the same load again adds nothing"
+
+
+@check("GUARD: kind=missing_slo posts the SLOs the college lacks and no objective: each objective it holds back is counted, "
+       "and named where the college has none on file (S881; Diablo Valley's INTD 050NC prints a form note in that place)")
+def _():
+    tmp, table = _held_case(), []
+    first = os.path.join(tmp, "course_outcomes", "hx", "read_2_p1of1.json")
+    os.rename(first, first + ".later")            # load 11 ran before read 2 was filed: ART 1's SLOs alone
+    code, _, _, _ = _held_load(tmp, "11", table)
+    os.rename(first + ".later", first)
+    assert code == 0 and [(r["course_code"], r["kind"]) for r in table] == [("ART 1", "slo")], table
+    code, rec, text, never = _held_load(tmp, "12", table, "--kind", "missing_slo")
+    assert code == 0 and [(k["course_code"], k["kind"]) for k in rec["inserted_keys"]] == [("ART 2", "slo")], rec["inserted_keys"]
+    assert rec["kind"] == "missing_slo" and rec["held_back"] == 3, "two objective rows and ART 1's SLOs on file: %s" % rec["held_back"]
+    assert [(r["course_code"], r["kind"]) for r in rec["held_back_never_posted_rows"]] == [
+        ("ART 1", "objective"), ("ART 2", "objective")], rec["held_back_never_posted_rows"]
+    assert [(x["kind"], x["courses"]) for x in rec["left_rows"]] == [("slo", ["ART 1"])], rec["left_rows"]
+    assert "to post, 1 slo, 0 objective row(s); skipped, 1 slo, 0 objective row(s)" in text, text
+    assert "never posted (the table holds no such row for the course): 2 objective row(s)" in text, text
+    assert never == [], "its SLOs are posted; the queue offers no load of them"
+    assert ("ART 2", "hx") in {(r["course_code"], r["host"]) for r in _never_of(tmp, "objective")}, "the receipt forgets the held objectives"
+    code, rec, _, _ = _held_load(tmp, "13", table, "--kind", "missing_slo")
+    assert code == 0 and rec["posted"] == 0, "the same load again adds nothing"
+    assert "objective" not in rec["rollback_by_key_if_error"] if rec.get("rollback_by_key_if_error") else True
 
 
 @check("GUARD: a statewide substitute holds no older read's objectives back, and a misfiled row is not the college's own (S881)")

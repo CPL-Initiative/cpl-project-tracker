@@ -28,6 +28,9 @@ load would put a second SLO block over each one the college already holds. This 
 the rest: the log and the receipt name every course it skips, by kind, with the reason (left_rows), and the queue never
 offers them again.
 
+--kind missing_slo is the same load for SLOs alone, for a college whose outlines print SLOs and no list of objectives
+(Diablo Valley). What one prints in that place, a form note, is held back and named on the receipt.
+
 A statewide substitute (STAND_IN_FLAGS, kb/loaded_outranks_notes.py) is the Chancellor's Office's own text for a common
 course, filed where a college had none. It is never the college's row: it holds no load back, and the college's own
 block, a row of its own with its own source, is the newer one, so every page and count shows it from then on. The log
@@ -52,6 +55,7 @@ Usage (runner): python3 kb/_course_outcomes_load.py --host rccd
                 python3 kb/_course_outcomes_load.py --host rccd --dry   (counts, no post)
                 python3 kb/_course_outcomes_load.py --host rccd --kind objective   (the objectives reread)
                 python3 kb/_course_outcomes_load.py --host elumen_cabrillo --kind missing   (what the college lacks)
+                python3 kb/_course_outcomes_load.py --host elumen_dvc --kind missing_slo   (the SLOs it lacks, alone)
 """
 from __future__ import annotations
 
@@ -296,14 +300,16 @@ def shared_folder_problem(host: str, slugs: list[str]) -> str | None:
             sorted(",".join(sorted(s)) for s in sets))))
     return None
 ONE_KIND = ("slo", "objective")     # a load of one kind: a later load can post the rows it holds back
-KINDS = ("all",) + ONE_KIND + ("missing",)
+MISSING = ("missing", "missing_slo")  # a load of only what the college lacks: both kinds, or its SLOs alone
+KINDS = ("all",) + ONE_KIND + MISSING
+KEEPS = {**{k: k for k in ONE_KIND}, "missing_slo": "slo"}   # a load that posts one kind -> that kind
 
 
 def only_kind(rows: list[dict], kind: str) -> tuple[list[dict], int]:
-    """The rows of one kind ("all" and "missing" keep every row), and how many were held back."""
-    if kind not in ONE_KIND:
+    """The rows of the kind a load keeps ("all" and "missing" keep every row), and how many were held back."""
+    if kind not in KEEPS:
         return rows, 0
-    kept = [r for r in rows if r["kind"] == kind]
+    kept = [r for r in rows if r["kind"] == KEEPS[kind]]
     return kept, len(rows) - len(kept)
 
 
@@ -422,7 +428,7 @@ def held_back_never_posted(kind: str = "slo") -> list[dict]:
     posted, receipts = posted_on_receipts()
     out, seen = [], set()
     for d in receipts:
-        if d.get("kind") not in ONE_KIND or d["kind"] == kind or not d.get("held_back"):
+        if KEEPS.get(d.get("kind")) in (None, kind) or not d.get("held_back"):
             continue
         host = d.get("host") or ""
         paths = [os.path.join(OUT_DIR, host, os.path.basename(str(p))) for p in d.get("reads") or []]
@@ -1566,7 +1572,8 @@ def main(argv=None) -> int:
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--kind", default="all", choices=KINDS,
                     help="objective: post the objective rows only (the objectives reread); missing: post, of both "
-                         "kinds, only the rows of a course the table holds none of that kind for; default every row")
+                         "kinds, only the rows of a course the table holds none of that kind for; missing_slo: the "
+                         "same, SLO rows only; default every row")
     ap.add_argument("--slugs", default="", help="only the reads whose slugs name one of these (comma list)")
     a = ap.parse_args(argv)
     slugs = [x.strip() for x in a.slugs.split(",") if x.strip()]
@@ -1596,8 +1603,10 @@ def main(argv=None) -> int:
     if a.kind != "all" and not rows:
         # A kind= line left in .load must never turn a later ordinary load into a silent no-op.
         print("kind=%s found no %s rows in the reads of %s: nothing to load. A stale kind= line in "
-              "kb/course_outcomes/.load? Remove it for an ordinary load." % (a.kind, a.kind, a.host))
+              "kb/course_outcomes/.load? Remove it for an ordinary load." % (a.kind, KEEPS.get(a.kind, a.kind), a.host))
         return 1
+    if a.kind in MISSING:   # "missing" keeps every row; "missing_slo" holds the objective rows back
+        held_rows = [r for r in every if r["kind"] != KEEPS.get(a.kind, r["kind"])]
     colleges: dict[str, int] = {}
     for r in rows:
         colleges[r["college"]] = colleges.get(r["college"], 0) + 1
@@ -1630,10 +1639,10 @@ def main(argv=None) -> int:
     if a.dry and not key:
         print("re-parsed blocks: not checked (no SUPABASE_SERVICE_KEY, so the table was not read)")
         by = "by the load receipts; the table was not read"
-        if a.kind in ONE_KIND:
-            for line in never_posted_lines(never_posted(held_rows, a.host, posted_on_receipts()[0]), a.kind, by):
+        if a.kind in KEEPS:
+            for line in never_posted_lines(never_posted(held_rows, a.host, posted_on_receipts()[0]), KEEPS[a.kind], by):
                 print(line)
-        elif a.kind == "missing":
+        if a.kind in MISSING:
             for line in missing_lines(*missing_only(rows, a.host, posted_on_receipts()[0]), by):
                 print(line)
         return 0
@@ -1655,9 +1664,9 @@ def main(argv=None) -> int:
             print("  family outline held, the course has an outline of its own: %s %s (%s)"
                   % (r["college"], r["course_code"], r["kind"]))
         left = []
-        if a.kind == "missing":
+        if a.kind in MISSING:
             rows, left = missing_only(rows, a.host, own_keys(live))
-            held_back = len(left)
+            held_back += len(left)
             for line in missing_lines(rows, left, "the table was read"):
                 print(line)
         rows, older_held, beside = other_read_split(rows, live, read_ranks(_heads(a.host)))
@@ -1671,8 +1680,8 @@ def main(argv=None) -> int:
     for line in other_read_lines(older_held, beside):
         print(line)
     unposted = never_posted(held_rows, a.host, own_keys(live))
-    if a.kind in ONE_KIND:
-        for line in never_posted_lines(unposted, a.kind, "the table holds no such row for the course"):
+    if a.kind in KEEPS:
+        for line in never_posted_lines(unposted, KEEPS[a.kind], "the table holds no such row for the course"):
             print(line)
     if a.dry:
         return 0
