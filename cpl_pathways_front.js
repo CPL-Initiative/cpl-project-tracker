@@ -233,7 +233,8 @@
     V.sierra = F.el("form", null, [h2,
       F.el("div", "cplpf-say", [F.el("label", null, [V.sayText = document.createTextNode(""), V.say]), V.sayGo]), V.sayNote,
       F.el("p", "cplpf-quiet", ["Leave out personal details. ",
-        F.word("Guided choices", function () { now.go({ view: "guide" }); })])]);
+        F.word("Guided choices", function () { now.go({ view: "guide" }); }), " \u00a0 ",
+        F.word("Adult schools", function () { now.go({ college: "", site: "*" }); })])]);
     V.sierra.setAttribute("aria-labelledby", "cplpf-guided");
     V.sierra.addEventListener("submit", function (e) { e.preventDefault(); askHer(); });
     V.searches = F.el("p", "cplpf-try", ["Popular searches"].concat(SEARCHES.map(function (w) {

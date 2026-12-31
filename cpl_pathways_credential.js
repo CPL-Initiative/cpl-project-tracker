@@ -110,17 +110,17 @@
   function paintRoute(m, ctx, to) {
     var had = V.route.contains(document.activeElement), i = had ? [].indexOf.call(V.route.querySelectorAll("button"), document.activeElement) : -1, b;
     if (!V.share) V.share = share();
-    R().fill(V.route, [window.CPL_PATHWAYS_WAY.route(stops(m, ctx, to), "The route"), V.share]);
+    R().fill(V.route, [window.CPL_PATHWAYS_WAY.route(stops(m, ctx, to), "The route"), m.school ? el("p", "cplpcr-share", [F().word("All classes at " + m.school.school, function () { ctx.go({ college: "", site: m.school.school }); })]) : null, V.share]);
     if (had && (b = V.route.querySelectorAll("button")[i])) b.focus({ preventScroll: true });
   }
   /* The page to hand on: its address copied, or the page on paper (what stays off it: ensureCss). The browser may refuse
      the clipboard, so the address then stands there to select. */
-  function share() {
+  function share(line) {
     var said = el("span", "cplpcr-said"), copy = F().word("Copy link", function () {
       var at = window.location.href;
       function shown(t) { said.textContent = t; }
       try { navigator.clipboard.writeText(at).then(function () { shown("Copied"); }, function () { shown(at); }); } catch (e) { shown(at); }
-    }), print = F().word("Print", function () { V.at.textContent = window.location.href; if (typeof window.print === "function") window.print(); });
+    }), print = F().word("Print", function () { (line || V.at).textContent = window.location.href; if (typeof window.print === "function") window.print(); });
     copy.setAttribute("aria-label", "Copy link to this page"); print.setAttribute("aria-label", "Print this page"); said.setAttribute("role", "status");
     return el("p", "cplpcr-share", [copy, print, said]);
   }
@@ -260,5 +260,5 @@
     ].join("\n");
     document.head.appendChild(s);
   }
-  window.CPL_PATHWAYS_CREDENTIAL = { draw: draw, page: function () { return V && V.page; }, model: model, codes: codes, reach: reach };
+  window.CPL_PATHWAYS_CREDENTIAL = { draw: draw, page: function () { return V && V.page; }, model: model, codes: codes, reach: reach, table: table, td: td, th: th, share: share, css: ensureCss };
 })();

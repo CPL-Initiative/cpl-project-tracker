@@ -66,7 +66,7 @@ const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "coci-lookup
   });
   // (E) CPL Pathways (Sam, 2026-12-27): the bare address is its front page, #cpl-pathways/guide is Sierra's guide, and each
   // list of the whole state has its own. A search is /search/<words> and a college's page /college/<name>, each with its
-  // List at /programs. A credential's page is at /credential/<title>, with its college before it. A program's page is at its control number, and each stop of its pathway without a record of its own
+  // List at /programs. A credential's page is at /credential/<title>, with its college before it. The schools are at /schools, and one school's classes at /schools/<School>. A program's page is at its control number, and each stop of its pathway without a record of its own
   // adds its word (/before, /apprenticeship, /bachelor, /career). A course of it is /course/<code>, Get credit /credit after
   // either, the list to take along /list, and, after a course, Request Adopt /adopt and what follows it /sent. The round
   // trips are in tests/cpl_pathways_address.test.js, _front, _guide, _search, _college, _way and _sent; the views write no

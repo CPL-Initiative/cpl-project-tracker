@@ -278,8 +278,8 @@
   function make() {
     var F = kit();
     ensureCss();
-    V = { box: F.el("section", "cplpf-box"), foot: F.el("p", "cplpf-quiet cplps-foot"), work: F.el("section", "cplpf-box"), creds: F.el("section", "cplpf-box"), gone: F.el("div") };
-    V.page = F.el("div", "cplpf cplps", [V.box, V.foot, V.work, V.creds, V.gone]);
+    V = { box: F.el("section", "cplpf-box"), foot: F.el("p", "cplpf-quiet cplps-foot"), work: F.el("section", "cplpf-box"), creds: F.el("section", "cplpf-box"), schools: F.el("section", "cplpf-box"), gone: F.el("div") };
+    V.page = F.el("div", "cplpf cplps", [V.box, V.foot, V.work, V.creds, V.schools, V.gone]);
   }
   function fill(host, kids) {
     kit().clear(host);
@@ -365,6 +365,18 @@
     var as = F.word("See all credentials", function () { ctx.go({ college: ctx.college, words: ctx.words, lens: "creds" }); });
     l.more.appendChild(as);
     fill(V.creds, [heading(ctx.college && !creds.some(here) ? "Credentials" : "Credentials that earn credit"), l.ul, l.more]);
+  }
+  // The adult schools and noncredit programs the words name, each opening its own page (cpl_pathways_school.js).
+  function paintSchools(ctx) {
+    var S = window.CPL_PATHWAYS_SCHOOL, F = kit(), found = S && S.named && !ctx.college && ctx.words ? S.named(ctx.words) : [];
+    if (!found) S.load().then(function (ok) { if (ok && now === ctx) paintSchools(ctx); });
+    if (!found || !found.length) { fill(V.schools, []); return; }
+    var l = listed(found, FEW_CREDENTIALS, function (s) {
+      var b = F.word(s.school, function () { ctx.go({ college: "", site: s.school }); });
+      b.classList.add("cplps-t");
+      return F.el("li", null, [F.el("div", null, [b]), F.el("p", null, s.adult ? "Adult school" : "Noncredit program"), F.el("p", null, s.region)]);
+    });
+    fill(V.schools, [heading("Adult schools and noncredit programs"), l.ul, l.more]);
   }
   // The colleges that award credit for a credential, opened in its own row.
   function grantors(c, ctx) {
@@ -455,6 +467,7 @@
     }
     key = JSON.stringify([ctx.words, ctx.college, !!creds]);
     if (V.credKey !== key) { V.credKey = key; paintCredentials(ctx, creds); }
+    paintSchools(ctx);
     if (!ctx.credentials(ctx.college)) ctx.loadCredentials().then(function () { if (F.onScreen(V.page) && now.credentials(now.college)) now.again(); });
     F.set({ shape: "small", trail: ctx.trail, title: ctx.titled(ctx.words), lead: lead(ctx, got, creds), views: true, ask: true, tools: ctx.tools });
     return V.page;

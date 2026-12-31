@@ -562,8 +562,9 @@ function settle(){if(ANCH&&ANCH.el.isConnected){var d=ANCH.el.getBoundingClientR
 // the credential's own page on CPL Pathways, from this school: the class, the credit and the degree on one route, to print or
 // send. A group that names no one certification has none (cpl_pathways_taught.js, page).
 function routeBlock(f,school){
- if(/\b(?:not named|no single)\b/i.test(f.name)) return '';
- return sec('Degree route','<p class="note"><a href="../../index.html#cpl-pathways/credential/'+encodeURIComponent(f.name)+'/class/'+encodeURIComponent(school)+'">CPL Pathways<span class="sr">: '+esc(f.name)+' from '+esc(school)+'</span></a></p>');
+ var all='<p class="note"><a href="../../index.html#cpl-pathways/schools/'+encodeURIComponent(school)+'">All classes at '+esc(school)+'</a></p>';
+ if(/\b(?:not named|no single)\b/i.test(f.name)) return sec('CPL Pathways',all);
+ return sec('Degree route',all+'<p class="note"><a href="../../index.html#cpl-pathways/credential/'+encodeURIComponent(f.name)+'/class/'+encodeURIComponent(school)+'">CPL Pathways<span class="sr">: '+esc(f.name)+' from '+esc(school)+'</span></a></p>');
 }
 // who gives credit for this credential and who could adopt it, the program's or school's region first
 function nearestBi(f,reg,t){var bi=-1;f.builders.forEach(function(b,i){if(bi<0&&b[1]===reg)bi=i});if(bi<0&&t){f.builders.forEach(function(b,i){if(bi<0&&b[3]===t)bi=i})}return bi<0?0:bi}
