@@ -176,6 +176,21 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   p = await open(q(twin[0].t, "An Issuer Neither Names", ""));
   check("⭐ D and with neither's issuer it guesses at none", !p.m && /does not hold the certification or the college this link names/.test(txt(p.body)), txt(p.body).slice(0, 120));
 
+  /* The Catalog keeps a college's first courses and ends "; and 3 more": said once here (it read "and and 3 more"). And a certification
+     whose skills stand under another issuer's name alone shows them, as its page on CPL Pathways does: the NREMT's for EMT. */
+  const cut = DATA.credentials.find((c) => (c.a || []).some((a) => /\d: [^]*; and \d+ more$/.test(a[2] || "")));
+  if (cut) {
+    p = await open(q(cut.t, cut.i, "", DATA.colleges[cut.a[0][0]][0]));
+    const row = cut.a.find((a) => /\d: [^]*; and \d+ more$/.test(a[2])), n = /; and (\d+) more$/.exec(row[2])[1], li = [...p.d.querySelectorAll(".ev-who li")].map(txt);
+    check("⭐ D a college's shortened list ends in how many more, once", li.some((t) => t.startsWith(DATA.colleges[row[0]][0] + ", ") && t.includes(" and " + n + " more, ")) && !/and and/.test(txt(p.body)), li.slice(0, 3));
+  }
+  const SK = json("library/adopt/credential_skills.json").skills, flat = (x) => String(x || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9+#]+/g, " ").trim(), under = (c) => Object.keys(SK).filter((k) => k.split("|")[1] === flat(c.t));
+  const lent = DATA.credentials.filter((c) => under(c).length === 1 && !SK[flat(c.i) + "|" + flat(c.t)]);
+  for (const c of lent.slice(0, 2)) {
+    p = await open(q(c.t, c.i, ""));
+    check("⭐ D skills filed under another issuer's name alone are shown: " + c.t, SK[under(c)[0]].s.every((x) => txt(p.body).includes(txt({ textContent: x[0] }))) && !/No skills from the issuer/.test(txt(p.body)), txt(p.body).slice(0, 300));
+  }
+
   /* E. What cannot be read */
   for (const [name, no] of [["the Catalog's join", /adopt_ai/], ["the Catalog's cards", /adopt_data/], ["the rest of the Catalog's cards", /adopt_more/], ["the comparison's own file", /shards/]]) {
     p = await open(q("CompTIA SecurityX", "CompTIA"), { no });

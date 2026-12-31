@@ -282,7 +282,8 @@
         c = got[0];
         return c && { exhibits: (c.m || []).map(function (e) { return { id: e[0], college: e[1] >= 0 ? d.colleges[e[1]][0] : e[2] || "" }; }), types: (c.y || []).map(function (i) { return d.types[i]; }), sector: (d.sectors || {})[c.s] || "", kind: c.k || "",
           title: c.t, issuer: c.i || "", url: c.u && c.lk !== "broken" ? c.u : "", at: at, college: d.colleges[at][0], status: got[1], statewide: c.sw || [], awards: (c.a || []).map(function (a) {
-          var codes = String(a[2] || "").split(";").map(function (s) { return s.split(":")[0].replace(/[\s.]+$/, "").trim(); }).filter(function (s, i, all) { return s && all.indexOf(s) === i; });
+          // The Catalog names a college's first courses and ends "; and 3 more", which list() joins with its own "and".
+          var codes = String(a[2] || "").replace(/; and (\d+ more)$/, "; $1").split(";").map(function (s) { return s.split(":")[0].replace(/[\s.]+$/, "").trim(); }).filter(function (s, i, all) { return s && all.indexOf(s) === i; });
           return { college: d.colleges[a[0]][0], course: list(codes), units: a[1] };
         }).sort(function (x, y) { return x.college.localeCompare(y.college); }) };
       });
@@ -317,7 +318,10 @@
         var sh = two[0], jev = two[1], pair = best ? sh.pairs.filter(function (p) { return p.id === best.id; })[0] : null;
         if (best && !pair) throw new Error("the comparison is not in its file");
         var course = pair ? sh.courses[pair.course] : { code: codeLike(q.course || "") };
-        var key = Object.keys(sk || {}).filter(function (k) { return same(k.split("|")[1], c.title) && same(k.split("|")[0], c.issuer); })[0], pub = (sk && sk[key]) || {};
+        // Its issuer's own, else the one list under its name: the NREMT's skills for EMT are filed under an adult school's course, and
+        // CPL Pathways reads them the same way (issuerSkills in cpl_pathways.js).
+        var named = Object.keys(sk || {}).filter(function (k) { return same(k.split("|")[1], c.title); });
+        var key = named.filter(function (k) { return same(k.split("|")[0], c.issuer); })[0] || (named.length === 1 ? named[0] : ""), pub = (sk && sk[key]) || {};
         return (course.code ? outline(c.college, course.code) : Promise.resolve({})).catch(none).then(function (o) {
           return build({ cert: { title: c.title, issuer: c.issuer, url: c.url || pub.u || "", description: sh ? sh.credential.description : "",
               areas: sk ? (pub.s || []).map(function (s) { return [s[0], s[2]]; }) : null,

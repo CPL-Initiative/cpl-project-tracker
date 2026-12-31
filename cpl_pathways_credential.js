@@ -37,7 +37,8 @@
   function R() { return window.CPL_PATHWAYS_SEARCH.rows; }
   function el(t, c, k) { return F().el(t, c, k); }
 
-  // "EMS 50: 3 hours in ...; EMS 51: ...; and 2 more" and "EMS 20, EMS 151": the codes alone.
+  // "EMS 50: 3 hours in ...; EMS 51: ...; and 2 more" and "EMS 20, EMS 151": the codes alone, and how many the Catalog left out.
+  function rest(list) { return Number((/; and (\d+) more$/.exec(String(list || "")) || [])[1]) || 0; }
   function codes(list) {
     return String(list || "").split(/\s*[;,]\s*/).map(function (x) { return x.split(":")[0].replace(/[\s\u00a0]+/g, " ").trim(); }).filter(function (x, i, all) { return x && !/^and \d+ more$/.test(x) && /\d/.test(x) && all.indexOf(x) === i; }).sort(function (a, b) { return a.localeCompare(b, "en", { numeric: true }); });
   }
@@ -59,7 +60,7 @@
   function model(ctx, c) {
     var t = ctx.classes(c.t), all = (t && t.programs) || [], own = ctx.school ? all.filter(function (p) { return p.school === ctx.school || ctx.same(p.school, ctx.school); }) : [], rows;
     var region = ctx.college ? ctx.region(ctx.college) : own.length ? own[0].region : "";
-    rows = (c.a || []).map(function (a) { var n = ctx.collegeName(a[0]); return { college: n, units: Number(a[1]) || 0, codes: codes(a[2]), near: !!region && ctx.region(n) === region, here: !!ctx.college && ctx.same(n, ctx.college) }; });
+    rows = (c.a || []).map(function (a) { var n = ctx.collegeName(a[0]); return { college: n, units: Number(a[1]) || 0, codes: codes(a[2]), more: rest(a[2]), near: !!region && ctx.region(n) === region, here: !!ctx.college && ctx.same(n, ctx.college) }; });
     rows.sort(function (x, y) { return y.here - x.here || y.near - x.near || y.units - x.units || x.college.localeCompare(y.college); });
     var programs = all.map(function (p) { return { own: own.indexOf(p) >= 0, adult: p.adult, school: p.school, name: p.name, region: p.region, course: p.course || "", near: !!region && p.region === region }; });
     programs.sort(function (x, y) { return y.own - x.own || y.near - x.near || y.adult - x.adult || x.school.localeCompare(y.school) || x.name.localeCompare(y.name); });
@@ -106,7 +107,7 @@
     function open(control, at) { return function () { ctx.go({ college: ctx.college, control: control, at: at || "" }); }; }
     if (c) stop("Class", c.school, m.school || m.classes.length < 2 ? c.name : some(m.classes, "program"), function () { reveal(V.classes); });
     out.push({ name: "Certification", strong: m.title, text: m.issuer, at: true });
-    if (m.here) stop("Credit", m.here.units ? "Up to " + w.amount(m.here.units, null, "units") : "Credit", (m.here.codes.length ? w.said(few(m.here.codes)) + " at " : "At ") + w.short(ctx.college), function () { reveal(V.credit); });
+    if (m.here) stop("Credit", m.here.units ? "Up to " + w.amount(m.here.units, null, "units") : "Credit", (m.here.codes.length ? w.said(few(m.here.codes, m.here.more)) + " at " : "At ") + w.short(ctx.college), function () { reveal(V.credit); });
     else if (ctx.college) stop("Credit", "No credit yet", m.could.length ? w.said(few(m.could)) + (m.could.length === 1 ? " fits it" : " fit it") : "", function () { reveal(V.credit); });
     else stop("Credit", n ? w.many(n, "college") : "No college yet", n ? w.short(m.credit[0].college) + (n > 1 ? " " + some(m.credit, "college") : "") : "", n ? function () { reveal(V.credit); } : null);
     if (!ctx.college) { if (n || m.fits.length) stop("Program", "Pick a college", "", ctx.pick); return out; }
@@ -117,7 +118,9 @@
     if (to.work) stop("Work", w.upper(to.work.careers[0]), some(to.work.careers, "career"), open(to.work.control, "career"));
     return out;
   }
-  function few(list) { return list.length > 4 ? list.slice(0, 3).concat(R().num(list.length - 3) + " more") : list; }
+  // The first three of more than four. more: the ones the Catalog's own list left out.
+  function few(list, more) { return list.length + (more || 0) > 4 ? named(list.slice(0, 3), list.length - Math.min(3, list.length) + (more || 0)) : named(list, more); }
+  function named(list, more) { return more && list.length ? list.concat(R().num(more) + " more") : list; }
   // A stop that names a part of this page brings it into sight, with its heading in the keyboard's hands.
   function reveal(part) { var h = part.querySelector("h3"); if (!h) return; h.tabIndex = -1; if (part.scrollIntoView) part.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
   function paintRoute(m, ctx, to) {
@@ -178,7 +181,7 @@
     if (m.here) {
       b = F().next("Get credit", function () { ctx.credit(c, b); });
       b.setAttribute("aria-label", "Get credit: " + m.title + " at " + ctx.college);
-      kids.push(el("p", "cplpf-big", [el("b", null, (m.here.units ? "Up to " + w.amount(m.here.units, null, "units") : "Credit") + " at " + ctx.college), m.here.codes.length ? ": " + w.said(m.here.codes) + "." : "."]), el("p", "cplps-acts", [b]));
+      kids.push(el("p", "cplpf-big", [el("b", null, (m.here.units ? "Up to " + w.amount(m.here.units, null, "units") : "Credit") + " at " + ctx.college), m.here.codes.length ? ": " + w.said(named(m.here.codes, m.here.more)) + "." : "."]), el("p", "cplps-acts", [b]));
     } else if (m.ask) {
       b = F().next(m.ask.review ? "See its review" : "Request", function () { ctx.request(c, b); });
       b.setAttribute("aria-label", b.textContent + ": " + m.title);
@@ -191,7 +194,7 @@
     } else if (ctx.college) kids.push(el("p", "cplpf-big", ctx.college + " gives no credit for it yet."));
     function rows(cap, list, units) {
       return table(cap, ["College", "Courses"].concat(units ? ["Units"] : []), list, FEW, function (r) {
-        return [th([F().word(r.college, function () { ctx.go({ college: r.college, cred: m.title }); })]), td(r.codes.length ? w.said(r.codes) : "", "Courses")].concat(units ? [td(r.units ? w.amount(r.units, null, "units") : "TBA", "Units")] : []);
+        return [th([F().word(r.college, function () { ctx.go({ college: r.college, cred: m.title }); })]), td(r.codes.length ? w.said(named(r.codes, r.more)) : "", "Courses")].concat(units ? [td(r.units ? w.amount(r.units, null, "units") : "TBA", "Units")] : []);
       });
     }
     if (!m.credit.length && ctx.teaches) kids.push(paintTeaches(m, ctx, c));
