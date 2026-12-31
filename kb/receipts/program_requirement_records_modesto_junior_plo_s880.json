@@ -27,7 +27,7 @@
   "kept_as_they_are": 191,
   "left_with_none": 1,
   "left_with_none_by_reason": {
-   "its catalog page was not read": 1
+   "outside the round: filed by hand on the round's own day (round 24 of the missing records), from a catalog that prints no outcomes for it": 1
   }
  },
  "skipped": [
@@ -1240,7 +1240,7 @@
    "title": "Cal-GETC",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "holds": 0,
-   "why": "its catalog page was not read"
+   "why": "outside the round: filed by hand on the round's own day (round 24 of the missing records), from a catalog that prints no outcomes for it"
   },
   {
    "control_number": "44892",
