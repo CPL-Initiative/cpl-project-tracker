@@ -8,7 +8,8 @@ Each one says that its courses are not matched with the college's catalog yet (S
 
 It writes kb/status/state_list_programs/index.json (every such program, in one small row) and one file per college, which
 cpl_pathways.js reads when a program is opened. A program leaves both once its catalog record is filed. It reads committed
-files alone, and writes no table.
+files alone, and writes no table. The nightly build (scripts/daily_build.sh) rebuilds the files, and the page skips a program
+whose record was filed since, so a pull request that files records does not rebuild them.
 
     python3 kb/_build_state_list_programs.py          write the files
     python3 kb/_build_state_list_programs.py --check  exit 1 when they are out of date
