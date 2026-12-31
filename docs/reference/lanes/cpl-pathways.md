@@ -48,7 +48,7 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
 - **Sierra's panel shows the words a reader typed, alone** (#5988). The page that is open goes to her apart, as the page's own note, and one
   line under the bubble names it: *From the open page: the classes of Murrieta ...* (#5995; both looked at live).
   `r-sierra-shows-only-the-typed-words-sam-2026-12-31`
-- **Going back to the general view is a fresh start** ([#5994](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5994)): by any road, no college, school,
+- **Going back to the general view is a fresh start** (#5994): by any road, no college, school,
   program, word or filter stays; *View as* does, and a link still opens its own page (`tests/cpl_pathways_fresh_start.test.js`).
   `r-cpl-pathways-fresh-start-and-page-note-sam-2026-12-31`
 - **A license said by name opens its own page** (#5998, looked at live): *i have a dental assisting license* opens *Dental assistant (RDA)*, where only a

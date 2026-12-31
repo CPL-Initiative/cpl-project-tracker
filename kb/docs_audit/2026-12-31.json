@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1816,
-    "bytes": 22453731,
+    "bytes": 22453644,
     "over_budget": 9,
     "handoff_max": 882,
     "always_loaded_files": 1,
@@ -46,24 +46,23 @@
       },
       "roadmap_lane": {
         "files": 46,
-        "bytes": 554881,
+        "bytes": 554814,
         "over": 2
       },
       "handoff": {
         "files": 831,
-        "bytes": 7220413,
+        "bytes": 7220393,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 9,
       "citation_drift": 1,
-      "vault_heavy_path": 126,
-      "checkpoint_overdue": 1
+      "vault_heavy_path": 126
     },
     "vault": {
       "files": 38559,
-      "bytes": 1912235728,
+      "bytes": 1912235641,
       "heavy_bytes": 1253362756,
       "heavy_share": 0.655,
       "ignore_filters": [
@@ -1584,17 +1583,6 @@
         "kind": "file"
       },
       "message": "2,014,160 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_882_handoff.md",
-      "detail": {
-        "commits_since": 23,
-        "budget": 6,
-        "handoff": "session_882_handoff.md"
-      },
-      "message": "23 commit(s) have landed since `docs/session_882_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }
