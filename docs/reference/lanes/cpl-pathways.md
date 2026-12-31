@@ -62,7 +62,7 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
 - **The exhibit a request leads to** ([#5902](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5902), merged 3:13 PM PT): the
   evidence page lists MAP's exhibits to adopt, the college's own first, or answers MAP's own form where MAP holds none, field by field,
   with *Copy*. It writes nothing in MAP.
-- **Colleges that teach it, where no college gives credit** (#PRNUM#): 26 of the 29 certifications on *No credit yet* are already taught
+- **Colleges that teach it, where no college gives credit** ([#5915](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5915)): 26 of the 29 certifications on *No credit yet* are already taught
   for credit, at 112 colleges. A credential's page lists those colleges with their courses and a *Request* to each, then *Related
   credit*, the Catalog's own credentials in the same work. A school's *No credit yet* names the closest college that teaches it.
 
@@ -134,7 +134,7 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
    $1.13 in all, one file for each certification in `library/adopt/evidence/ratings/`; `evidence.js` reads them, and the hand-written scores
    in `ratings.json` win. **They were checked against 205 rows marked without seeing them:** 180 stand within 25 points (88%), and each
    pair's average does on 60 of 60. Low scores run 11 to 15 points under the marks and high ones 9 over.
-3. ***Colleges that teach it* and *Related credit*: built** (#PRNUM#).
+3. ***Colleges that teach it* and *Related credit*: built** ([#5915](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5915)).
    - **The colleges come from course titles,** by the rules in `kb/reference/certification_course_words.json`: every title each rule finds
      was read. `node scripts/build_pathways_classes.js --titles "Phlebotomy"` prints what a rule finds; the nightly run builds the list again.
    - **No rule yet:** notary public (taught at West Los Angeles, CAOT 023A to C, and East Los Angeles, LAW 002, by its outcomes and not its
