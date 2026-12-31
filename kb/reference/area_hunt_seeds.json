@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 233,
+  "rows": 235,
   "by_area": {
-   "exhibits": 28,
+   "exhibits": 29,
    "subjects": 3,
    "common_crs": 2,
    "courses": 73,
-   "programs": 107,
+   "programs": 108,
    "skyview": 4,
    "library": 4,
    "credentials": 11,
@@ -7334,6 +7334,50 @@
    },
    "actions": [
     "Look the two course numbers up in the Los Angeles district's public outline library and load each outline found; where none is published, file the course as having no public outline."
+   ]
+  },
+  {
+   "key": "hunt-programs-glendale-two-read-from-another-section-s881",
+   "college": "Glendale College",
+   "pillar": "Collect",
+   "found_on": "2026-12-31",
+   "recheck_note": null,
+   "area": "programs",
+   "id": "hunt-programs-glendale-two-read-from-another-section-s881",
+   "kind": "record_needs_reread",
+   "source": "#6054, Seen and left alone",
+   "reason": "Two of Glendale's program records, control numbers 11161 and 02598, were read from another program's section of the catalog, so their course lists belong to that program. The partial learning outcomes of #6054 left both alone.",
+   "recheck_on": "2027-01-07",
+   "owner": "Sky (Programs)",
+   "leaves_when": "Both records are read again from their own catalog sections and loaded by control number, or the catalog is found to print neither program.",
+   "frees": {
+    "n": 2,
+    "what": "programs whose record holds another program's page"
+   },
+   "actions": [
+    "Read both programs' own catalog sections again and load the two records by control number"
+   ]
+  },
+  {
+   "key": "hunt-exhibits-aag-old-title-s881",
+   "college": "Las Positas College",
+   "pillar": "Collect",
+   "found_on": "2026-12-31",
+   "recheck_note": null,
+   "area": "exhibits",
+   "id": "hunt-exhibits-aag-old-title-s881",
+   "kind": "old_title_left_map",
+   "source": "kb/migrations/2026-12-31_s881_aag_issuer_receipt.json, left_alone",
+   "reason": "The old title AAG Industry Recognized Training names no exhibit in MAP today, and its saved decision reads keep. COBIx relayed on December 31, 2026 (#3358, comment 8265282373) that it is to be retired. Sam's yes in session that day covers the issuer of the eight exhibits and does not name this title.",
+   "recheck_on": "2027-01-07",
+   "owner": "Sam",
+   "leaves_when": "Sam says to retire the title or to keep it, and its saved decision reads that way.",
+   "frees": {
+    "n": 1,
+    "what": "credentials"
+   },
+   "actions": [
+    "Ask Sam: retire the old title or keep it"
    ]
   }
  ],
