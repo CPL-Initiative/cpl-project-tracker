@@ -1,0 +1,26 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: West Los Angeles College. Two active programs hold a catalog record with a course list and no outcomes. The first of the bachelor's outcomes is read (run 52501160566); the rest stand on the next page. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "West Los Angeles College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|\\bPh\\. ?D|Emerit))"
+ ],
+ "stop_on_refusal": true,
+ "pdf_unfolded": true,
+ "pdf_span": [
+  48,
+  50
+ ],
+ "pdf_page_cap": 4,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf",
+   "why": "44669 Aviation Maintenance Technology - Avionics: its outcomes begin at the foot of page 48"
+  }
+ ]
+}

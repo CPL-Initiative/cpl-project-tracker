@@ -1,0 +1,25 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Gavilan College. Five active programs hold a catalog record with a course list and no outcomes. Their own catalog pages print none (run 52886227726), so this plan looks once at the college's page on outcomes. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Gavilan College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.gavilan.edu/staff/info/syllabus-slos-assessment.php",
+   "why": "the college's page on outcomes and their assessment: whether it links a list of program outcomes",
+   "links": "outcome|PLO|SLO|assess",
+   "links_cap": 60
+  }
+ ]
+}

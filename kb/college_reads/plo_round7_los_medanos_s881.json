@@ -1,0 +1,27 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Los Medanos College. One active program holds a catalog record with a course list and no outcomes. An eLumen catalog's page shows its outcomes only after a call to the catalog's own content address, so the plan opens that address. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Los Medanos College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "elumenapp.com": "Los Medanos College's own 2026-2027 catalog (lmc.elumenapp.com), served on its catalog vendor's domain, with the vendor's API its pages call (api-prod.elumenapp.com)"
+ },
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,photography-certificate-of-achievement-summer-2023?tenant=lmc.elumenapp.com",
+   "why": "43225 Photography",
+   "capture_view": true
+  }
+ ]
+}

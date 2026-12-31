@@ -1,0 +1,27 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Long Beach City College. Two active programs hold a catalog record with a course list and no outcomes. Both of their own pages are read (run 52886227726). Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Long Beach City College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/academic-requirements/general-education-transfer-degree-certificate-requirements/",
+   "why": "44848 Cal-GETC, whose own page says that its outcomes are the college's institutional outcomes, printed in the catalog's Academic Requirements: the section's page, and from it the page of those outcomes",
+   "links": "Institutional|Outcomes|general-education",
+   "links_cap": 60,
+   "follow": "Institutional Student Learning|institutional-student-learning|/islo",
+   "capture_view": true
+  }
+ ]
+}
