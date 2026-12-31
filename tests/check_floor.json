@@ -525,6 +525,7 @@
     "noncredit_cip_categories.test.js": 32,
     "our_process.test.js": 23,
     "outcome_read_order.test.js": 26,
+    "outcome_source_words.test.js": 22,
     "pages_allowlist.test.js": 33,
     "pages_size_guard.test.js": 15,
     "phantom_token_repair.test.js": 6,

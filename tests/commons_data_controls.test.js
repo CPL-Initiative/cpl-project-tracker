@@ -39,7 +39,7 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
 const SESSION = fs.readFileSync("cpl_session.js", "utf8");
 const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");
-const SRC = fs.readFileSync("commons_data.js", "utf8");
+const SRC = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("commons_data.js", "utf8");
 const DATA = JSON.parse(fs.readFileSync("kb/status/commons_data.json", "utf8"));
 const STATUS = fs.existsSync("kb/status/commons.json") ? JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")) : {};
 
@@ -539,7 +539,7 @@ function audit(x, where, bad, seen) {
         cb.getAttribute("aria-expanded") === "true" && /Prepare financial statements\./.test(txt(tx)) && !/Old wording/.test(txt(tx))
         && JSON.stringify(blocks) === JSON.stringify(["slo", "objective"]) && /Explain the accounting cycle/.test(txt(tx)), [blocks, txt(tx).slice(0, 160)]);
       check("drill 3b ⭐: a list from the statewide outline names it, never the college's page nor the loader's own code (S881)",
-        /As printed in the statewide course outline, read /.test(txt(tx)) && /\(courseleaf\)/.test(txt(tx)) && !/ccn_template|the college's page/.test(txt(tx)), txt(tx).slice(-260));
+        /As printed in the statewide course outline, read /.test(txt(tx)) && /\(CourseLeaf\)/.test(txt(tx)) && !/ccn_template|the college's page/.test(txt(tx)), txt(tx).slice(-260));
       const eb = more.querySelector('button[data-course="ACCT A200"]');
       eb.click(); await settle();
       const et = z.d.getElementById(eb.getAttribute("aria-controls"));

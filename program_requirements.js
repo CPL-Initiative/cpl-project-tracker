@@ -1870,6 +1870,8 @@
   /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
      (outline_links.js). A page that has not read that list links no report. */
   function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
+  /* The system an outcome was read from, in parentheses, or "" where it has no name to print (outcome_source_words.js). */
+  function sourceName(o) { var N = window.CPL_OUTCOME_SOURCE, name = N ? N.word(o.source_system) : ""; return name ? " (" + name + ")" : ""; }
   function codeKey(code) { return String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   var outcomeIndex = {};
   function outcomeCodes(college) {
@@ -1971,7 +1973,7 @@
       list,
       el("p", { cls: "prh-small prh-quiet" }, ["As printed in ",
         page ? link(page, from) : from,
-        (o.source_system ? " (" + o.source_system + ")" : "") + ", read " + day(o.loaded_at) + "."])];
+        sourceName(o) + ", read " + day(o.loaded_at) + "."])];
   }
   function readOutcomes(college, codes) {
     return getJson(REST + "/course_outcomes?select=" + OUTCOME_SELECT + "&kind=eq.slo&college=eq." + encodeURIComponent(college) +

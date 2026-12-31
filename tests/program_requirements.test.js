@@ -31,7 +31,7 @@ function block(label, fn) {
   } catch (e) { check(label + " — driver threw: " + (e && e.message), false); }
 }
 
-const SRC = fs.readFileSync("program_requirements.js", "utf8");
+const SRC = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("program_requirements.js", "utf8");
 // The Commons' shared Progress module (S419): the tab's boot block loads it first, so the harness does too.
 const COMMONS = fs.readFileSync("commons_progress.js", "utf8");
 const DASH = fs.readFileSync("CPL_Dashboard.html", "utf8");
@@ -2422,7 +2422,7 @@ block("(25)", function () {
         d.querySelectorAll("ol.prh-outlist li").length === 2 && /Maps to: Critical Thinking/.test(txt), txt.slice(0, 300));
       check("(25) only the newest read shows", !/older read/.test(txt));
       const a = d.querySelector('a[href="https://example.org/outline/hed100"]');
-      check("(25) it names and links where it was read", !!a && a.textContent === "the course outline of record" && /\(curriqunet\), read 2026-10-13/.test(txt));
+      check("(25) it names and links where it was read", !!a && a.textContent === "the course outline of record" && /\(CurriQunet\), read 2026-10-13/.test(txt));
       check("(25) the click asks for that course by its own spelling", /course_code=in\.\(%22HED-100%22\)/.test(asked[1] || ""), asked[1]);
       d.parentNode.dispatchEvent(new m.w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       check("(25) Escape closes it and returns to the link", !m.w.document.querySelector(".prh-exdialog") && m.w.document.activeElement === hed);
@@ -2432,7 +2432,7 @@ block("(25)", function () {
         check("(25) a paragraph prints as one paragraph, and a catalog source says so",
           !!d2 && !d2.querySelector("ol") && /Write an argument\./.test(d2.textContent) && /the catalog's course page/.test(d2.textContent));
         check("(25) the catalog's page is linked, and a report no list marks public is named without a link (outline_links.js, S881)",
-          !!d2.querySelector('a[href="https://example.org/catalog/englc1000"]') && !d2.querySelector('a[href*="reportId="]') && /As printed in the course outline of record \(curriqunet\)/.test(d2.textContent), d2.textContent);
+          !!d2.querySelector('a[href="https://example.org/catalog/englc1000"]') && !d2.querySelector('a[href*="reportId="]') && /As printed in the course outline of record \(CurriQunet\)/.test(d2.textContent), d2.textContent);
         m.M.closeExhibits();
       });
     });

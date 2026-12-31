@@ -2794,6 +2794,8 @@
   /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
      (outline_links.js). A page that has not read that list links no report. */
   function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
+  /* The system an outcome was read from, in parentheses, or "" where it has no name to print (outcome_source_words.js). */
+  function sourceName(o) { var N = window.CPL_OUTCOME_SOURCE, name = N ? N.word(o.source_system) : ""; return name ? " (" + name + ")" : ""; }
   function outcomeSource(url, words) {
     url = sourcePage(url);
     if (!url) return words;
@@ -2810,7 +2812,7 @@
     if (o.lead) box.appendChild(el("p", null, o.lead));
     box.appendChild(outcomeList(items, o.shape === "paragraph"));
     box.appendChild(el("p", "cplpw-outsrc", ["As printed in ", outcomeSource(o.source_url, outcomeFrom(o)),
-      (o.source_system && !statewideRow(o) ? " (" + o.source_system + ")" : "") + (o.loaded_at ? ", read " + outcomeDay(o.loaded_at) : "") + "."]));
+      sourceName(o) + (o.loaded_at ? ", read " + outcomeDay(o.loaded_at) : "") + "."]));
     return box;
   }
 
