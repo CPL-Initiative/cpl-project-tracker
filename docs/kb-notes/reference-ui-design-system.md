@@ -153,6 +153,10 @@ seal"* (`r-funding-page-takes-the-blue-header-sam-2026-12-27`, #5595).
   under 700px wide; with the team's *Back to Team Library* they take two under 900px and
   three under 560px. A page's skip link needs a `z-index` over 50, or the masthead's
   words show through it. On paper the page's own header rules hold.
+- **Its list is *Resource Links* on every page, with *What is CPL?* first (Sam,
+  2026-12-31).** `resource_links.js` keeps the one list and opens the window. A Library
+  piece takes the name and the list from `library/piece_header.js`; another page says
+  *Resource Links* in its header and loads the file with one script line.
 - **On paper the header keeps its light ground,** where white words would vanish.
 - **Live since December 27** on the funding page (#5595), 25 more public pages
   (#5609), Sierra's page while she arrives (#5623) and CPL Pathways' new front page

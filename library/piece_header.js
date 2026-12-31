@@ -10,7 +10,11 @@
  *     logo...just looks simpler and less distracting"; the look is public_band.css, cpl-band-mast). The logo's own link
  *     keeps its address and takes the words. Where the piece's own header is the next thing on the page, edge to edge,
  *     it runs up under the masthead as one blue; a page that leaves room there, or has no header of its own, keeps that
- *     room under a plain blue masthead. Paper shows the words dark on white.
+ *     room under a plain blue masthead. Paper shows the words in the page's own ink.
+ *   - Its list is every public page's: the word reads Resource Links, and resource_links.js fills it, What is CPL? and
+ *     Common terms first (Sam, 2026-12-31: "maybe the best place for it would be under 'Resource Links' like we have on
+ *     the public funding page. ... don't you think we should include that on all cobi headers?"). A page whose markup
+ *     loads that file itself is left as it is.
  *   - Its words sit on the page's own left edge: where the page sets its content gutter (--gutter-l and --gutter-r, as
  *     the public Library's pieces do), the header row drops its centered 1080px column and takes that gutter.
  *   - For the team, the header row leads with Back to Team Library, a blue word that opens the Library tab
@@ -121,6 +125,16 @@
     var a = header.getBoundingClientRect(), b = head.getBoundingClientRect();
     return Math.abs(b.top - a.bottom) < 1 && b.left < a.left + 1 && b.right > a.right - 1;
   }
+  // Resource Links, and the list that file keeps for every page. Until it is in, or where it cannot load, the page's own copy of the links stands.
+  function links(header) {
+    var word = header.querySelector('[data-cplh-links]'), more;
+    if (!word || window.CPL_LINKS || document.querySelector('script[src$="resource_links.js"]')) return;
+    word.textContent = 'Resource Links';
+    word.setAttribute('data-cplh-links', 'all');
+    more = document.createElement('script');
+    more.src = new URL('../resource_links.js', HERE).href;
+    document.head.appendChild(more);
+  }
   function dress(header, head) {
     var logo = header.querySelector('.cplh-logo');
     if (head) {
@@ -129,6 +143,7 @@
       if (meets(header, head)) head.classList.add('cpl-band-below');
     }
     if (logo) { logo.className = 'cplh-name'; logo.textContent = NAME; }
+    links(header);
     header.classList.add('cpl-band-mast');
   }
 
