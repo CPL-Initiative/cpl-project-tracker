@@ -5295,12 +5295,13 @@
       var r = readSaid(text), college = r.college || pickedCollege, words = r.have || r.want;
       saidLast = { said: r.said, college: college, have: r.have, want: r.want };
       if (F) F.say.guided = true;
-      if (words || college) goTo({ college: college, words: words });
+      var card = cardFor(r.said, r.have, college);
+      if (card) goTo({ college: college, cred: card }); else if (words || college) goTo({ college: college, words: words });
       saidLast.key = hereKey();
       sierraBeside();
       if (askBeside() || !words && !college) askSierra(r.said, from);
     }
-    loadAdopt().then(run, run);
+    (SAYS_CARD.test(text) ? Promise.all([loadAdopt(), loadTaught()]) : loadAdopt()).then(run, run);
   }
   // What the words name on this site: programs and credentials, at the college named or in the whole state.
   function readSaid(text) {
@@ -5392,7 +5393,10 @@
      page, and the search where the words name no one credential. The browser's Back returns to the page it was said on, and
      a reader who has moved on by the time the lists are read stays put. */
   function follow(a) {
-    var college = a.college, words = a.have || a.want, key = a.key, c = a.have ? credAt(college, a.have) : null, own = c ? { college: college, cred: c.t } : { college: college, words: words };
+    if (a.have && SAYS_CARD.test(a.said) && !taughtState.read) { loadTaught().then(function () { follow(a); }, function () { taughtState.read = true; follow(a); }); return; }
+    var college = a.college, words = a.have || a.want, key = a.key, c = a.have ? credAt(college, a.have) : null, card = cardFor(a.said, a.have, college);
+    if (card) c = null;
+    var own = card ? { college: college, cred: card } : c ? { college: college, cred: c.t } : { college: college, words: words };
     function land(to) {
       if (saidLast !== a || hereKey() !== key) return;
       goTo(to);
@@ -5430,6 +5434,16 @@
       return fits.sort(function (x, y) { return (y.t.toLowerCase() === own) - (x.t.toLowerCase() === own) || y.n - x.n || x.t.length - y.t.length; })[0];
     }
     return C ? best(C.here) || best(C.could.filter(function (c) { return c.course; })) : null;
+  }
+  /* A license or certification said by name opens its own page, one adult schools and colleges teach toward, where all that
+     carries the words is a college's or high school's course (Sam, 2026-12-31: "i have a dental assisting license" opened the
+     course Dental Assisting Orientation, not Dental assistant (RDA)). Two that fit alike name none. */
+  var SAYS_CARD = /\b(?:licen[sc]ed?|licen[sc]es|certifications?|certified|certs?|cards?|registered)\b/i;
+  function cardFor(said, have, college) {
+    var T = have && SAYS_CARD.test(said) ? taught() : null, c = T && credAt(college, have), long = function (r) { return frame().wordsOf(r.t).length; };
+    if (!T || c && !/^(California Community Colleges|Local High School)$/.test(c.i)) return "";
+    var fits = T.asks.filter(carries(have, true)).sort(function (x, y) { return long(x) - long(y); });
+    return fits.length && !(fits[1] && long(fits[1]) === long(fits[0])) ? fits[0].t : "";
   }
   function courseCodes(c) {
     return String(c.course || "").split(/\s*[,;]\s*/).map(function (x) { return x.split(":")[0].trim(); }).filter(function (x) { return x && !/^and \d+ more$/.test(x); });
