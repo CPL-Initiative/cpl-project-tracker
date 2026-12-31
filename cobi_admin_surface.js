@@ -214,6 +214,7 @@ window.COBI_ADMIN_SURFACE = {
         "commons_list.js",
         "cpl_baccalaureates_data.js",
         "cpl_funding.js",
+        "cpl_letter.js",
         "cpl_pathways.js",
         "cpl_pathways_ccr_data.js",
         "cpl_pathways_certs.js",
@@ -226,6 +227,7 @@ window.COBI_ADMIN_SURFACE = {
         "cpl_pathways_guide.js",
         "cpl_pathways_list.js",
         "cpl_pathways_membership_data.js",
+        "cpl_pathways_requests.js",
         "cpl_pathways_say.js",
         "cpl_pathways_school.js",
         "cpl_pathways_schools.js",
@@ -279,7 +281,8 @@ window.COBI_ADMIN_SURFACE = {
         "cpl_funding_sender_titles",
         "is_allowed_reviewer",
         "is_funding_reviewer",
-        "map_coordinator_summary"
+        "map_coordinator_summary",
+        "team_pass_ok"
       ],
       "measured": true
     },

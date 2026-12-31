@@ -1,3 +1,4 @@
-catalog=college_of_the_siskiyous
+catalog=foothill
 parts=1
-run=2026-12-29T15:14Z S880 College of the Siskiyous full reread after the reader's fix (#5759), 315 courses
+new_only=1
+run=2026-12-31T07:22Z S882n Foothill College new-only reread, 126 courses

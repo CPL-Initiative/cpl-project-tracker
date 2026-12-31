@@ -6,7 +6,7 @@
   "the outcomes comparison saw every member the reads now give text (per M-ID), and no strong or partial split waits on an answer"
  ],
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-30 07:33",
+  "members": "unified_courses_members.js generated 2026-12-31 07:33",
   "courses": "kb/status/subject_courses/<slug>.json",
   "decisions": "kb/status/subject_decisions.json",
   "subject_map": "kb/reference/subject_discipline_map.json",
@@ -15,9 +15,9 @@
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-30.json.gz",
   "outcomes_compare_rows": 165556,
-  "outcomes_reads_rows": 166061,
-  "outcomes_current": true,
-  "outcomes_stale_mids": 0
+  "outcomes_reads_rows": 166069,
+  "outcomes_current": false,
+  "outcomes_stale_mids": 3
  },
  "folds_not_applied": {
   "n": 0,
@@ -31,10 +31,11 @@
    "mids": 129,
    "ready": 78,
    "held": 51,
-   "members": 3074,
+   "members": 3084,
    "member_status": {
     "settled": 2802,
-    "college not read": 35,
+    "college not read": 37,
+    "course not found": 8,
     "call below Confident": 15,
     "category has no common code": 24,
     "no noncredit category": 198
@@ -178,6 +179,14 @@
      "members": 3
     },
     {
+     "college": "El Camino College",
+     "code": "NESL",
+     "band": "credit",
+     "status": "course not found",
+     "subject_map_draft": null,
+     "members": 3
+    },
+    {
      "college": "Mendocino College",
      "code": "ESL",
      "band": "(no category in the export)",
@@ -200,6 +209,22 @@
      "status": "no noncredit category",
      "subject_map_draft": "ESOL",
      "members": 3
+    },
+    {
+     "college": "Cerritos College",
+     "code": "AED",
+     "band": "credit",
+     "status": "course not found",
+     "subject_map_draft": null,
+     "members": 2
+    },
+    {
+     "college": "Cerritos College",
+     "code": "EMLS",
+     "band": "credit",
+     "status": "course not found",
+     "subject_map_draft": null,
+     "members": 2
     },
     {
      "college": "Cerritos College",
@@ -462,6 +487,14 @@
      "code": "READING",
      "band": "credit",
      "status": "call below Confident",
+     "subject_map_draft": null,
+     "members": 1
+    },
+    {
+     "college": "Los Angeles Trade Technical College",
+     "code": "ESL",
+     "band": "credit",
+     "status": "course not found",
      "subject_map_draft": null,
      "members": 1
     },
@@ -1529,15 +1562,17 @@
     },
     "ELEC M90BK": {
      "ready": false,
-     "members": 1,
+     "members": 2,
      "settled": 0,
      "held_members": {
+      "course not found": 1,
       "category has no common code": 1
      },
      "codes": {},
      "shape": null,
      "outcomes": null,
      "reasons": [
+      "1 course not found",
       "1 category has no common code"
      ],
      "held": [
@@ -1545,6 +1580,11 @@
        "Cerritos College",
        "AED 36.03",
        "category has no common code"
+      ],
+      [
+       "Cerritos College",
+       "AED 3603",
+       "course not found"
       ]
      ]
     },
@@ -2421,10 +2461,11 @@
     },
     "ESOL M9168": {
      "ready": false,
-     "members": 1780,
+     "members": 1787,
      "settled": 1638,
      "held_members": {
-      "college not read": 19,
+      "college not read": 21,
+      "course not found": 5,
       "call below Confident": 11,
       "category has no common code": 2,
       "no noncredit category": 110
@@ -2444,15 +2485,14 @@
       "PHOT": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
-      "19 college not read",
+      "21 college not read",
+      "5 course not found",
       "11 call below Confident",
       "2 category has no common code",
-      "110 no noncredit category"
+      "110 no noncredit category",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
@@ -2464,6 +2504,11 @@
        "Ventura College",
        "ESL N120A",
        "no noncredit category"
+      ],
+      [
+       "Los Angeles Trade Technical College",
+       "ESL 001CE",
+       "course not found"
       ],
       [
        "Evergreen Valley College",
@@ -2616,6 +2661,11 @@
        "college not read"
       ],
       [
+       "Cerritos College",
+       "EMLS 14",
+       "course not found"
+      ],
+      [
        "Moreno Valley College",
        "ESL 846",
        "no noncredit category"
@@ -2644,25 +2694,16 @@
        "Moorpark College",
        "LS M02",
        "call below Confident"
-      ],
-      [
-       "De Anza College",
-       "ESL 400",
-       "no noncredit category"
-      ],
-      [
-       "Reedley College",
-       "ESL 311",
-       "no noncredit category"
       ]
      ]
     },
     "ESOL M9256": {
      "ready": false,
-     "members": 964,
+     "members": 965,
      "settled": 896,
      "held_members": {
       "college not read": 14,
+      "course not found": 1,
       "no noncredit category": 54
      },
      "codes": {
@@ -2673,13 +2714,12 @@
       "BSKL": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
       "14 college not read",
-      "54 no noncredit category"
+      "1 course not found",
+      "54 no noncredit category",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
@@ -2761,6 +2801,11 @@
        "Cypress College",
        "ESL 056 C",
        "college not read"
+      ],
+      [
+       "Cerritos College",
+       "EMLS 104",
+       "course not found"
       ],
       [
        "Fullerton College",
@@ -2875,11 +2920,6 @@
       [
        "Glendale Community College",
        "ESL 50",
-       "no noncredit category"
-      ],
-      [
-       "Mt. San Antonio College",
-       "ESL LVL5",
        "no noncredit category"
       ]
      ]
@@ -3109,9 +3149,10 @@
     },
     "MBSK M9061": {
      "ready": false,
-     "members": 2,
+     "members": 3,
      "settled": 1,
      "held_members": {
+      "course not found": 1,
       "no noncredit category": 1
      },
      "codes": {
@@ -3120,13 +3161,20 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 course not found",
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
        "Cerritos College",
        "AED 42.23",
        "no noncredit category"
+      ],
+      [
+       "Cerritos College",
+       "AED 4223",
+       "course not found"
       ]
      ]
     },

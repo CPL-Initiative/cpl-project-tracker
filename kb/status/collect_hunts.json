@@ -1177,7 +1177,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-28",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -1198,7 +1198,7 @@
           "source": "COR collection wave 1 (#4223; read 20261205122401); College page read 47799098250 (kb/college_reads/msjc_outline_templates.json); live read 2026-12-07, 2:38 AM PT",
           "reason": "Mt. San Jacinto has 292 Active-program courses without SLOs (live, 2026-12-07, 2:38 AM PT; 317 before #4290). Against wave 1's read file: 201 have an outline on file that prints no SLOs (168 are the older 'ACTIVE - <year>' files and 29 newer files, objectives only; 4 print neither), and 91 are not in the read. Page read 47799098250 opened two of the objectives-only files (GEOG 101, MUS 103): each prints Learning Objectives and no outcomes heading; a third (ART 100) timed out. The college's index names some of the 91 under a new code: ETHS-104 '(formerly ANTH-105)', ARTH-C1100 and ARTH-C1200 for ART 101 and ART 102, ECON-C2002 and ECON-C2001 for ECON 201 and ECON 202. The 25 cross-listed courses left with #4290. It leaves when the 91 are each matched to an index line or given a recorded reason, and the 201 are counted as outlines that print no SLOs (hunt-courses-gap-counts-outlines-printing-no-slos).",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-28"
+          "recheck_on": "2027-01-07"
         }
       ]
     },
@@ -1593,9 +1593,9 @@
     {
       "kind": "outline_read_fault",
       "college": "Foothill College",
-      "source": "Course outlines, read run 49742113829",
-      "reason": "a new-only reread asks for 126 courses (the records name 1328 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1202); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
-      "found_on": "2026-12-16",
+      "source": "Course outlines, read run 52922608470",
+      "reason": "a new-only reread asks for 122 courses (the records name 1328 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1206); its newest read (run 52922608470) shows a read fault, 28 pages not HTTP 200: look at the read; it is not ranked lower",
+      "found_on": "2026-12-31",
       "frees": {
         "n": 167,
         "what": "courses"
@@ -1603,10 +1603,10 @@
       "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
       "examples": [
         "APPT 190 (HTTP 404)",
-        "APSM 132 (HTTP 404)",
-        "APSM 154C (HTTP 404)"
+        "APSM 130 (HTTP 404)",
+        "APSM 131 (HTTP 404)"
       ],
-      "recheck_on": "2026-12-17",
+      "recheck_on": "2027-01-01",
       "owner": "COBI (reader fix)",
       "pillar": "Build",
       "actions": [
@@ -1623,6 +1623,13 @@
           "reason": "Wave 1 of the COR collection (2026-12-05) still finds 20 of its 31 Foothill remainder outlines answering 404; the first reread (47078468453, 2026-12-03) found 20 of 1,253. Several are DANC or APSM courses, which may be retired. Each becomes an outline_reread row when its page is found.",
           "owner": "The CPL queue (nightly)",
           "recheck_on": "2027-01-03"
+        },
+        {
+          "key": "hunt-courses-foothill-122-pages-no-slo-or-no-page-s882n",
+          "source": "New-only reread 52922608470 (kb/course_outcomes/foothill/read_52922608470_p1of1.json, 2026-12-31) and its load 52924940816 (kb/receipts/course_outcomes_foothill_52924940816.json)",
+          "reason": "The reread asked 126 Foothill course outline pages at catalog.foothill.edu/course-outlines/. 4 print student learning outcomes and are live (CNSL 3, CNSL 3H, ETHN 7, ETHN 8). 94 answer HTTP 200 and print course objectives and no outcome list: in the reads of December 4 the same pages gave the course description under the outcomes heading, which the load's rule for a page's own words already keeps out. 28 answer HTTP 404: eight apprenticeship courses (APPT 190, APSM 130, 131, 132, 154C, 155B, 159B, 179A), six dental hygiene (DH 350A, 350B, 350C, 352, 354, 356), eleven the records spell with a zero-padded number (ART 004J, DANC 002A to 004B, DANC 013A and 013B), and CHLD 91, DANC 14, KINS 82, KINS 84 and PHOT 71. Whether a zero-padded code has a page under the plain number (DANC 2A) was not asked: outcome not recorded. The live count before the load read SLOs on 913 of 1,080 Active-program courses.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2027-01-07"
         }
       ]
     },
@@ -1841,7 +1848,7 @@
         "City College of San Francisco read 48058005429: 1,422 pages for 2 new courses"
       ],
       "found_on": "2026-12-09",
-      "recheck_on": "2026-12-30",
+      "recheck_on": "2027-01-07",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 151,
@@ -1855,7 +1862,7 @@
       ],
       "pillar": "Collect",
       "from": "S785n night run, the 06:12Z firing of 2026-12-09",
-      "recheck_note": "S866n, 2026-12-23 (the 07:12Z firing): looked at, not built. What keeps the row open is unchanged: the wanted list leaves out the state's Active-program courses no program record names. Last night's Orange Coast reread asked 90 courses from the records' list (#5333)."
+      "recheck_note": "S866n, 2026-12-23 (the 07:12Z firing): looked at, not built. What keeps the row open is unchanged: the wanted list leaves out the state's Active-program courses no program record names. Last night's Orange Coast reread asked 90 courses from the records' list (#5333). S882n, 2026-12-31 (the 07:12Z firing): outline queue of 07:15Z, live count 2026-12-31T06:36Z: looked at, not built. The queue's first offer tonight was San Diego City College, a new-only reread of 293 courses on index 38350560193. Read 43566273142 opened 282 of them and none prints an outcome for City (hunt-courses-san-diego-city-outlines-print-no-slo-s880), so about 11 outlines are new and 282 would be opened again. The firing skipped it (--skip san_diego_city) and read Foothill. The same shape stands at Orange Coast (codes that answered 404), Los Medanos (42 empty pages) and Long Beach City (404 pages). The build this row asks for now has a second half: a new-only reread leaves out a course whose newest complete read opened its page and found no outcome or no page, unless the reader's fingerprint changed since."
     },
     {
       "area": "courses",
@@ -2016,7 +2023,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-28",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -2037,7 +2044,7 @@
           "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
           "reason": "172 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-28"
+          "recheck_on": "2027-01-07"
         }
       ]
     },
@@ -2335,7 +2342,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-28",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -2356,7 +2363,7 @@
           "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
           "reason": "Cerro Coso has 89 Active-program courses without SLOs (live, 2026-12-07, 2:18 AM PT, counted on the code with spaces and hyphens removed; the queue's own count is 88), and none of them is in wave 1's read of the college's outline viewer (277 courses). 48 sit in five subjects the viewer's list does not carry at all: BSOT 18, FRCC 10, FFT 9, SORL 6, HMSV 5. By title, 4 are in the read under a common course number: ENGL C102 and C102H as ENGL C1003 and C1003H, HIST C132H as HIST C1002H, HIST C131H as HIST C1001. The viewer was not opened this firing (the sandbox cannot reach it; a runner read is the next step). It leaves when each course is found in the viewer under another code, gets an outline by another route, or gets a recorded reason.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-28"
+          "recheck_on": "2027-01-07"
         }
       ]
     },
@@ -3130,7 +3137,7 @@
         "LOGIS 012N (https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,course,logis012n?tenant=lmc.elumenapp.com; 200, 0 characters)"
       ],
       "found_on": "2026-12-28",
-      "recheck_on": "2026-12-29",
+      "recheck_on": "2027-01-07",
       "owner": "The CPL queue (nightly)",
       "frees": {
         "n": 42,
@@ -3144,7 +3151,8 @@
       ],
       "pillar": "Collect",
       "from": "S880n night run, 2026-12-28 (the 06:12Z firing; docs/session_881_handoff.md, the night section)",
-      "leaves_when": "kb/_elumen_renamed_course_pages.py is run for Los Medanos and each of the 42 codes is paired with its new code, or carries a recorded reason (no longer in the catalog)"
+      "leaves_when": "kb/_elumen_renamed_course_pages.py is run for Los Medanos and each of the 42 codes is paired with its new code, or carries a recorded reason (no longer in the catalog)",
+      "recheck_note": "S882n, 2026-12-31 (the 07:12Z firing): outline queue of 07:15Z, live count 2026-12-31T06:36Z: Los Medanos holds SLOs on 471 of 491 Active-program courses, 20 left. The queue offers a new-only reread of 55 courses, which would ask again for the 42 codes the 2026-2027 catalog serves an empty page for. kb/_elumen_renamed_course_pages.py was not run for Los Medanos at this firing: outcome not recorded."
     },
     {
       "area": "programs",
@@ -3248,7 +3256,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-28",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -3269,7 +3277,7 @@
           "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
           "reason": "Lassen has 41 Active-program courses without SLOs (live, 2026-12-07, 2:18 AM PT), and none is in wave 1's read of the college's outline page (312 courses). 28 sit in three subjects: HUS 12 (the read holds 3 other HUS courses), DA 11 and CS 5 (the read holds no DA or CS course). By title, 4 are in the read under a common course number: ECON 10 and ECON 11 as ECON C2002 and ECON C2001, HIST 16 and HIST 17 as HIST C1001 and HIST C1002. The outline page was not opened this firing. It leaves when each course is found on the page under another code, gets an outline by another route, or gets a recorded reason.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-28"
+          "recheck_on": "2027-01-07"
         }
       ]
     },
@@ -3664,7 +3672,7 @@
           "source": "Course outcomes read 47279910629 (lbcc-public.courseleaf.com/courses/, four slices), loaded by run 47296008734",
           "reason": "25 of 1,381 course pages answer 404; 1,356 answer 200. The load (2,588 rows) skipped 34 pages with no outcomes to file: these 25 and 9 pages that print none. 8 of the 25 are HSET courses and 7 carry a common course number (ANTHC 1001, BIOLC 1001, SOCIC 1000 and their H and L forms), which the public site may print at another address. Each becomes an outline reread when its page is found.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-30"
+          "recheck_on": "2027-01-07"
         },
         {
           "key": "hunt-courses-lbcc-cor-w1-empty-pages",
@@ -4673,7 +4681,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-28",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -4694,7 +4702,7 @@
           "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
           "reason": "14 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-28"
+          "recheck_on": "2027-01-07"
         }
       ]
     },

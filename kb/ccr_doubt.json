@@ -14,7 +14,7 @@
     ],
     [
      "Kinesiology",
-     0.2348
+     0.235
     ]
    ],
    "desc_kind": "desc_differs_thin",
@@ -33,6 +33,7 @@
    ]
   },
   {
+   "carried": true,
    "colleges": 2,
    "desc": [
     [
@@ -60,6 +61,7 @@
    ]
   },
   {
+   "carried": true,
    "colleges": 1,
    "desc": [
     [
@@ -87,6 +89,7 @@
    ]
   },
   {
+   "carried": true,
    "colleges": 1,
    "desc": [
     [
@@ -118,15 +121,15 @@
    "desc": [
     [
      "Recreation Administration",
-     0.2184
+     0.2159
     ],
     [
      "Kinesiology",
-     0.1484
+     0.1476
     ],
     [
-     "Health Information Technology",
-     0.1097
+     "Sociology",
+     0.1389
     ]
    ],
    "desc_kind": "desc_differs_clear",
@@ -142,13 +145,13 @@
   }
  ],
  "counts": {
-  "carried": 0,
+  "carried": 3,
   "description": 5,
   "settled": 27,
   "top_only": 0
  },
  "discipline": "Kinesiology",
- "generated_at": "2026-12-30T07:43:08Z",
+ "generated_at": "2026-12-31T07:42:42Z",
  "schema": 1,
  "settled": [
   {

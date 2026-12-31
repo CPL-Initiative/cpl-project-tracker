@@ -4,12 +4,12 @@
 // pull. Aggregate, small-cell-suppressed counts ONLY (see
 // docs/kb-notes/adr-funding-priority-metrics-privacy.md). Do not hand-edit.
 window.CPL_FUNDING_PERF = {
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 58320,
-  "pa": 52751,
+  "pe": 58334,
+  "pa": 52765,
   "ppa": 129,
   "p2": 6895,
   "p3": 23695,
@@ -17,8 +17,8 @@ window.CPL_FUNDING_PERF = {
   "ppe": 140,
   "pac": 11118,
   "ptc": 10373,
-  "pe_u": 1801133.2,
-  "pa_u": 316328.4,
+  "pe_u": 1802025.2,
+  "pa_u": 316431.4,
   "ppa_u": 830.0,
   "ppe_u": 7654.0,
   "pac_u": 94725.2,
@@ -28,7 +28,7 @@ window.CPL_FUNDING_PERF = {
   "nc_exh": 546,
   "nc_course": 0,
   "nc_cdcp": 7134,
-  "nc_transition": 41,
+  "nc_transition": 42,
   "nc_transition_coci": 0
  },
  "colleges": {
@@ -481,7 +481,7 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 90,
-   "nc_transition": 0,
+   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "Columbia": {
@@ -713,10 +713,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Desert": {
-   "pe": 482,
-   "pe_u": 19169.5,
-   "pa": 482,
-   "pa_u": 2846.5,
+   "pe": 483,
+   "pe_u": 19222.5,
+   "pa": 483,
+   "pa_u": 2850.5,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 4.0,
@@ -1194,10 +1194,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "LA Swest": {
-   "pe": 60,
-   "pe_u": 2620.0,
-   "pa": 60,
-   "pa_u": 540.0,
+   "pe": 70,
+   "pe_u": 3227.0,
+   "pa": 70,
+   "pa_u": 630.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -1945,10 +1945,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Redwoods": {
-   "pe": 89,
-   "pe_u": 3267.0,
-   "pa": 89,
-   "pa_u": 267.0,
+   "pe": 92,
+   "pe_u": 3499.0,
+   "pa": 92,
+   "pa_u": 276.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -3344,8 +3344,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 429,
-    "pa": 429,
+    "pe": 430,
+    "pa": 430,
     "p3": 0
    },
    "Portfolio Review": {
@@ -3546,8 +3546,8 @@ window.CPL_FUNDING_PERF = {
   },
   "LA Swest": {
    "Military": {
-    "pe": 60,
-    "pa": 60,
+    "pe": 70,
+    "pa": 70,
     "p3": 0
    }
   },
@@ -4156,8 +4156,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Redwoods": {
    "Military": {
-    "pe": 89,
-    "pa": 89,
+    "pe": 92,
+    "pa": 92,
     "p3": 0
    }
   },
@@ -4946,8 +4946,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 34704,
-   "pa": 30717,
+   "pe": 34718,
+   "pa": 30731,
    "p3": 3129
   },
   "Military | Other": {
@@ -5003,13 +5003,13 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1801133.2,
-   "pa_u": 316328.4,
+   "pe_u": 1802025.2,
+   "pa_u": 316431.4,
    "p3_u": 154177.15
   },
   "map": {
-   "pe_u": 1808787.2,
-   "pa_u": 317158.4,
+   "pe_u": 1809679.2,
+   "pa_u": 317261.4,
    "p3_u": 154259.65
   },
   "ratio": {
@@ -5083,11 +5083,11 @@ window.CPL_FUNDING_PERF = {
   "Oxnard": true,
   "Merritt": true,
   "Cerritos": true,
+  "LA Swest": true,
   "LA Harbor": true,
   "Allan Hancock": false,
   "Diablo Valley": true,
   "San Mateo": true,
-  "LA Swest": true,
   "Reedley College": true,
   "West Valley": true,
   "Porterville": true,
@@ -5127,15 +5127,15 @@ window.CPL_FUNDING_PERF = {
   "Siskiyous": false,
   "Lake Tahoe": false,
   "Orange Coast": false,
-  "Taft": false,
   "Feather River": true,
+  "Taft": false,
   "Imperial": false,
   "Marin": false,
-  "Palomar": false,
   "Folsom Lake": false,
-  "Cosumnes River": false
+  "Cosumnes River": false,
+  "Palomar": false
  },
- "vet_star_as_of": "2026-12-30",
+ "vet_star_as_of": "2026-12-31",
  "vet_star_threshold": 0.75,
  "vet_star_n": 93,
  "vet_jst": {
@@ -5261,8 +5261,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Desert": {
    "vets": 264,
-   "jst": 437,
-   "pct": 1.6553
+   "jst": 438,
+   "pct": 1.6591
   },
   "Santa Ana": {
    "vets": 392,
@@ -5459,6 +5459,11 @@ window.CPL_FUNDING_PERF = {
    "jst": 176,
    "pct": 0.8627
   },
+  "LA Swest": {
+   "vets": 67,
+   "jst": 70,
+   "pct": 1.0448
+  },
   "LA Harbor": {
    "vets": 114,
    "jst": 206,
@@ -5478,11 +5483,6 @@ window.CPL_FUNDING_PERF = {
    "vets": 181,
    "jst": 182,
    "pct": 1.0055
-  },
-  "LA Swest": {
-   "vets": 67,
-   "jst": 70,
-   "pct": 1.0448
   },
   "Reedley College": {
    "vets": 100,
@@ -5551,8 +5551,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Redwoods": {
    "vets": 108,
-   "jst": 90,
-   "pct": 0.8333
+   "jst": 93,
+   "pct": 0.8611
   },
   "Madera": {
    "vets": 59,
@@ -5678,15 +5678,15 @@ window.CPL_FUNDING_PERF = {
    "jst": 14,
    "pct": 0.0347
   },
-  "Taft": {
-   "vets": 29,
-   "jst": 12,
-   "pct": 0.4138
-  },
   "Feather River": {
    "vets": 12,
    "jst": 12,
    "pct": 1.0
+  },
+  "Taft": {
+   "vets": 29,
+   "jst": 12,
+   "pct": 0.4138
   },
   "Imperial": {
    "vets": 561,
@@ -5698,11 +5698,6 @@ window.CPL_FUNDING_PERF = {
    "jst": null,
    "jst_suppressed": true
   },
-  "Palomar": {
-   "vets": 1091,
-   "jst": 0,
-   "pct": 0.0
-  },
   "Folsom Lake": {
    "vets": 80,
    "jst": 0,
@@ -5710,6 +5705,11 @@ window.CPL_FUNDING_PERF = {
   },
   "Cosumnes River": {
    "vets": 138,
+   "jst": 0,
+   "pct": 0.0
+  },
+  "Palomar": {
+   "vets": 1091,
    "jst": 0,
    "pct": 0.0
   }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-25T06:29:53Z",
+ "generated_at": "2026-12-31T07:40:37Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -54,88 +54,34 @@
  ],
  "counts": {
   "ase": 0,
-  "numerals": 0,
+  "numerals": 2,
   "language": 0,
-  "course-code": 37,
+  "course-code": 31,
   "level": 0,
   "fold": 1
  },
- "local_titles": 38,
+ "local_titles": 34,
  "cards": [
   {
-   "current": "Fire Science Career Development Promotions (Industry Certification)",
-   "proposed": "Fire Science Career Development Promotions",
+   "current": "Business Law I",
+   "proposed": "Business Law 1",
    "rules": [
-    "course-code"
+    "numerals"
    ],
    "why": [
-    "drops a method word"
+    "Roman numerals become Arabic"
    ],
    "locals": [
     {
-     "raw": "FTECH 308\tFire Service Career Development/Promotions - Industry Certification",
+     "raw": "BUS 005-Business Law I - Credit by Exam",
      "colleges": [
-      "Modesto Junior College"
+      "Los Angeles Southwest College"
      ],
-     "course": "FTECH 308",
-     "credit": "3 hours in Fire Science Career Devopment Promotions"
+     "course": "BUS 005",
+     "credit": "3 hours in Business Law I"
     }
    ],
-   "id": "b8f322552fff",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 2,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Floral Design Advanced (Industry Certification)",
-   "proposed": "Floral Design Advanced",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "EHS 281\tAdvanced Floral Design - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "EHS 281",
-     "credit": "3 hours in Advanced Floral Design"
-    }
-   ],
-   "id": "7d5f4cb1d743",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 2,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)",
-   "proposed": "Garde Manger: Intermediate Professional Culinary Cookery",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School",
-     "colleges": [
-      "Napa Valley College"
-     ],
-     "course": "HCTM 112",
-     "credit": "3 hours in Garde Manger"
-    }
-   ],
-   "id": "179f42abf3d4",
+   "id": "b33786363d30",
    "issuer": "California Community Colleges",
    "proposed_exists": false,
    "proposed_locals": 0,
@@ -144,83 +90,29 @@
    "moves_all": true
   },
   {
-   "current": "Hydraulics and Pneumatics (Industry Certification)",
-   "proposed": "Hydraulics and Pneumatics",
+   "current": "Introductory Accounting I",
+   "proposed": "Introductory Accounting 1",
    "rules": [
-    "course-code"
+    "numerals"
    ],
    "why": [
-    "drops a method word"
+    "Roman numerals become Arabic"
    ],
    "locals": [
     {
-     "raw": "AGM 262\tHydraulics/Pneumatics - Industry Certification",
+     "raw": "ACCTG 001-Introductory Accounting I - Credit By Exam",
      "colleges": [
-      "Modesto Junior College"
+      "Los Angeles Southwest College"
      ],
-     "course": "AGM 262",
-     "credit": "3 hours in Hydraulics/Pneumatics"
+     "course": "ACCTG 001",
+     "credit": "5 hours in Introductory Accounting I"
     }
    ],
-   "id": "957f6e933ea1",
+   "id": "a26282caf283",
    "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 1,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Instrumentation Devices and Systems (Industry Certification)",
-   "proposed": "Instrumentation Devices and Systems",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "ELTEC 221\tInstrumentation Devices and Systems - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "ELTEC 221",
-     "credit": "3 hours in Instrumentation Devices and Systems"
-    }
-   ],
-   "id": "39fe3ccb7a10",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 2,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Introduction to Agriculture Education (Industry Certification)",
-   "proposed": "Introduction to Agriculture Education",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "AG 120\tIntroduction to Agriculture Education - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "AG 120",
-     "credit": "2 hours in Introduction to Agriculture Education"
-    }
-   ],
-   "id": "9beddd14243a",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 1,
-   "proposed_issuer": "California Community Colleges",
+   "proposed_exists": false,
+   "proposed_locals": 0,
+   "proposed_issuer": "",
    "current_locals": 1,
    "moves_all": true
   },
