@@ -8,6 +8,7 @@ its flags; a code join that reads the wrong confidence; two versions of one cour
 but the two public APIs; and a read the load cannot take. Every record here is made up. No network. Pure-stdlib
 python.
 """
+import glob
 import importlib.util
 import json
 import os
@@ -669,7 +670,7 @@ def _():
                                      skipped={}), 1),
                                (dict(signed_in=True, stopped=None, listed=3, read=0, unread=0,
                                      skipped={R.SKIP_HELD: 2}), 0)):
-                R.guest_tenant_courses = lambda rd, t, limit=None, skip=None, m=meta: ([], dict(m, tenant=t))
+                R.guest_tenant_courses = lambda rd, t, limit=None, skip=None, per_department=None, m=meta: ([], dict(m, tenant=t))
                 assert R.guest_main(A(), "1") == want, (meta, want)
     finally:
         (R.guest_colleges, R.active_courses, R.coci_reference, R.GuestReader, R.guest_tenant_courses,
@@ -733,6 +734,19 @@ def _():
         assert os.path.isdir(os.path.join(ROOT, "kb", "program_requirements_college", slug, "records")), (t, slug)
     src = open(os.path.join(ROOT, "kb", "_laccd_elumen_read.py")).read()
     assert not re.search(r"open\([^)]*token|print\([^)]*_token", src), "the token reaches a file or a log"
+
+
+@check("a guest tenant whose catalog pages are filed is the college those pages belong to (S881, the seven)")
+def _():
+    seen = {}
+    for t, slug in R.GUEST_TENANTS.items():
+        for path in glob.glob(os.path.join(ROOT, "kb", "course_outcomes", t, "read_*_p*of*.json")):
+            doc = json.load(open(path))
+            assert slug in str(doc["slugs"]).split(","), "%s names %s, and %s holds %s" % (t, slug, path, doc["slugs"])
+            asked = {m.group(1) for r in doc["rows"] for m in [re.search(r"[?&]tenant=([^&]+)", r.get("report") or "")] if m}
+            assert asked <= {t + ".elumenapp.com"}, (path, asked)
+            seen[t] = slug
+    assert {"cabrillo", "dvc", "mjc", "mission", "lmc", "ltcc", "gocolumbia"} <= set(seen), sorted(seen)
 
 
 def _two_colleges():
@@ -888,6 +902,57 @@ def _():
         assert r["outcomes"] == [] and r["shape"] == "none" and r["fingerprint"] is None and r["heading"] is None, r
         assert r["objectives"] == ["Recognize shapes."] and "missing_slos" in r["flags"] and not r["why_none"], r
         assert r["page_words"] == {"slo": {"empty": ["To be determined"]}} and "missing_objectives" not in r["flags"], r
+
+
+@check("GUARD: a trial says which fields the records fill and where an objectives heading stands, and quotes no other text (S881)")
+def _():
+    record = {"uuid": "u1", "code": "ART 003", "csloList": [{"name": "Draw a hand."}], "courseObjectiveList": [], "equipment": "",
+              "authorList": [{"firstName": "Pat", "lastName": "Objective-Example", "email": "pat.example@college.edu"}],
+              "additionalParts": [{"title": "Course Objectives", "content": "<ol><li>Mix a gray.</li></ol>", "id": 4}],
+              "courseOutline": "<b>Course Objectives by Pat Example</b><p>Objectives:</p>1. Paint a sky. Objective tests, 555-555-5555.",
+              "genEdStatusMap": {"Pat Example": "Area C objective"}}
+    seen = R.fields_seen([(record, "https://x.example.edu/u1"), (dict(record, additionalParts=[]), "https://x.example.edu/u2")])
+    assert seen["filled"]["additionalParts"] == 1 and seen["filled"]["csloList"] == 2, seen["filled"]
+    assert "courseObjectiveList" not in seen["filled"] and "equipment" not in seen["filled"], seen["filled"]
+    said = {(x["at"], x["heading"]): x for x in seen["objective_lines"]}
+    assert said[("additionalParts[].title", "Course Objectives")]["records"] == 1, said
+    assert said[("additionalParts[].title", "Course Objectives")]["beside"] == ["content", "id", "title"], said
+    assert said[("courseOutline", "Objectives:")]["records"] == 2 and said[("courseOutline", None)]["records"] == 2, said
+    assert ("genEdStatusMap.*", None) in said and ("authorList[].lastName", None) in said, said
+    text = json.dumps(seen)
+    for word in ("Pat", "Example", "example", "college.edu", "Mix", "gray", "Paint", "555", "tests", "Area"):
+        assert word not in text, "the trial's report quotes %s: %s" % (word, text)
+
+
+@check("a trial opens one course a department, so it samples the college; a full read opens every course (S881)")
+def _():
+    listed = {11: ["a", "b", "c"], 12: ["d", "e"], 13: ["f"], 14: ["g"]}
+
+    class Two:
+        def __init__(self):
+            self.opened = []
+
+        def sign_in(self, host):
+            return True
+
+        def forget(self):
+            pass
+
+        def get_json(self, path):
+            if path.endswith("/departments"):
+                return 200, [{"orgEntityId": k} for k in listed]
+            if "department=" in path:
+                return 200, [{"uuid": u, "deactivated": u == "a"} for u in listed[int(re.search(r"department=(\d+)", path).group(1))]]
+            self.opened.append(path.rsplit("/", 1)[1])
+            return 200, {"uuid": self.opened[-1], "code": "X " + self.opened[-1]}
+    rd = Two()
+    _, meta = R.guest_tenant_courses(rd, "t", limit=3, log=lambda *a, **k: None, per_department=1)
+    assert rd.opened == ["b", "d", "f"] and meta["read"] == 3 and meta["deactivated"] == 1, (rd.opened, meta)
+    rd = Two()
+    R.guest_tenant_courses(rd, "t", log=lambda *a, **k: None)
+    assert rd.opened == ["b", "c", "d", "e", "f", "g"], rd.opened
+    src = open(os.path.join(ROOT, "kb", "_laccd_elumen_read.py"), encoding="utf-8").read()
+    assert "per_department=1 if a.trial else None" in src and '"fields_seen": fields_seen(courses)' in src
 
 
 def main():
