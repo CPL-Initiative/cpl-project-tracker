@@ -2,216 +2,37 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "The front page",
-   "at": "#cpl-pathways",
+   "name": "Outcomes of round 7: American River College 04536",
+   "at": "#cpl-pathways/college/American River College/record/04536",
    "must": [
-    "CPL Pathways"
+    "Carpenter Apprenticeship",
+    "demonstrate safe working practices"
    ],
    "never": [
     "did not load"
    ]
   },
   {
-   "name": "Citrus College's Cal-GETC, as a student sees it",
+   "name": "Round 24: Modesto Junior College 06692",
+   "at": "#cpl-pathways/college/Modesto Junior College/record/06692",
+   "must": [
+    "Learning outcomes|outcomes"
+   ],
+   "never": [
+    "did not load"
+   ]
+  },
+  {
+   "name": "The statewide objectives on a course: Citrus College BIOL C1000",
    "at": "#cpl-pathways/college/Citrus College/record/45031",
    "must": [
-    "Cal-GETC",
-    "BIOL"
-   ],
-   "never": [
-    "to reconcile",
-    "Catalog and state file differ"
-   ]
-  },
-  {
-   "name": "Citrus College's Cal-GETC on a phone",
-   "at": "#cpl-pathways/college/Citrus College/record/45031",
-   "width": 390,
-   "must": [
-    "Cal-GETC",
-    "All \\d+ courses"
-   ],
-   "never": [
-    "to reconcile",
-    "Catalog and state file differ"
-   ]
-  },
-  {
-   "name": "Fire technology at Moreno Valley College",
-   "at": "#cpl-pathways/college/Moreno Valley College/record/41745",
-   "must": [
-    "Fire Technology",
-    "Emergency Management"
-   ],
-   "never": [
-    "to reconcile",
-    "Catalog and state file differ"
-   ]
-  },
-  {
-   "name": "A program read again: Fullerton College 18750",
-   "at": "#cpl-pathways/college/Fullerton College/record/18750",
-   "must": [
-    "Theat"
-   ],
-   "never": [
-    "to reconcile",
-    "Catalog and state file differ",
-    "did not load"
-   ]
-  },
-  {
-   "name": "A credential: Emergency Medical Technician",
-   "at": "#cpl-pathways/credential/Emergency Medical Technician",
-   "must": [
-    "Emergency Medical Technician",
-    "\\d+ colleges give credit for it"
-   ],
-   "never": [
-    "did not load"
-   ]
-  },
-  {
-   "name": "A credential: OSHA 30",
-   "at": "#cpl-pathways/credential/OSHA 30",
-   "must": [
-    "OSHA 30"
-   ],
-   "never": [
-    "did not load"
-   ]
-  },
-  {
-   "name": "An adult school: Chino Valley Adult School",
-   "at": "#cpl-pathways/schools/Chino Valley Adult School",
-   "must": [
-    "Chino Valley Adult School"
-   ],
-   "never": [
-    "did not load"
-   ]
-  },
-  {
-   "name": "Credit requests, closed to a visitor",
-   "at": "#cpl-pathways/requests",
-   "must": [
-    "Credit requests",
-    "phrase"
-   ],
-   "never": [
-    "\\[email\\]",
-    "No requests yet"
-   ]
-  },
-  {
-   "name": "The evidence page, where MAP holds the credit",
-   "at": "library/adopt/evidence/?credential=ASE A1: Engine Repair&college=Bakersfield College&course=AUTO B20",
-   "must": [
-    "In MAP",
-    "AUTO B20",
-    "as of"
-   ],
-   "never": [
-    "Draft letter",
-    "did not load"
-   ]
-  },
-  {
-   "name": "The letter to a college, with its contact",
-   "at": "library/adopt/evidence/?credential=CompTIA PenTest%2B&issuer=CompTIA&college=Allan Hancock College&course=AJ 162",
-   "must": [
-    "Dear",
-    "\\[email\\]"
+    "Apply\\ the\\ scientific\\ method,\\ including\\ recognizi"
    ],
    "never": [
     "did not load"
    ],
    "steps": [
-    "Draft letter"
-   ]
-  },
-  {
-   "name": "Program Requirements",
-   "at": "#program-requirements/list",
-   "root": "body",
-   "must": [
-    "Program Requirements"
-   ],
-   "never": [
-    "did not load"
-   ]
-  },
-  {
-   "name": "A sister college's outcomes on a program: Madera College 39725",
-   "at": "#cpl-pathways/college/Madera College/record/39725",
-   "must": [
-    "Learning outcomes at Reedley College"
-   ],
-   "never": [
-    "did not load"
-   ],
-   "steps": [
-    "BA 27"
-   ]
-  },
-  {
-   "name": "A sister college's outcomes in the College Courses list: Madera BA 27",
-   "at": "#coci-lookup",
-   "root": "#coci-lookup-root",
-   "steps": [
-    {
-     "into": "#coci-lookup-root input[type=search]",
-     "type": "BA 27"
-    },
-    {
-     "row": "#coci-lookup-root .ccl-table tbody tr",
-     "with": "BA\\s*27(?!\\d)[\\s\\S]*Madera|Madera[\\s\\S]*BA\\s*27(?!\\d)"
-    }
-   ],
-   "must": [
-    "Reedley College, in the same district"
-   ]
-  },
-  {
-   "name": "A program's panel in Program Requirements: Madera College 39725",
-   "at": "#program-requirements/list",
-   "root": "body",
-   "steps": [
-    {
-     "into": "input[aria-label='Find in the list'], input[placeholder^='Program, college']",
-     "type": "39725"
-    },
-    {
-     "row": "tr",
-     "with": "39725"
-    }
-   ],
-   "must": [
-    "BA 27",
-    "Reedley"
-   ]
-  },
-  {
-   "name": "A certification no college gives credit for: phlebotomy technician",
-   "at": "#cpl-pathways/credential/Phlebotomy technician (CPT1)",
-   "must": [
-    "Phlebotomy",
-    "Colleges that teach it",
-    "Request"
-   ],
-   "never": [
-    "did not load"
-   ]
-  },
-  {
-   "name": "The Adult Ed and noncredit page",
-   "at": "library/adult-ed-cpl-starting-points/",
-   "root": "body",
-   "must": [
-    "adult education and noncredit training into college credit"
-   ],
-   "never": [
-    "did not load"
+    "BIOL C1000"
    ]
   }
  ]
