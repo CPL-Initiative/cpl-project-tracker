@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-31T19:19:58Z",
+ "written_at": "2026-12-31T20:32:06Z",
  "rows": [
   {
    "key": "requirements",
@@ -325,29 +325,20 @@
      "merged": 350
     },
     "to_confirm": {
-     "cards": 8,
+     "cards": 1,
      "ruled_elsewhere": 50,
-     "disciplines": 7,
+     "ruled_here": 7,
+     "disciplines": 1,
      "batch1": 0,
      "batch1_ids": [],
      "batch1_of": 639,
      "batch1_below_ready": 63,
      "batch_source": "kb/status/remint_evidence.json",
      "lift": 0.21,
-     "lifts_to_ready": 8,
+     "lifts_to_ready": 1,
      "pending": 0,
      "open": "#coci-lookup/list/seedless",
      "by_discipline": [
-      {
-       "discipline": "Chemistry",
-       "code": "CHEM",
-       "cards": 2,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 2,
-       "first": "CHEM M1093",
-       "courses": "CHEM M1093:70;CHEM M1089:72"
-      },
       {
        "discipline": "Auto Body Technology",
        "code": "AUTB",
@@ -357,56 +348,6 @@
        "lifts_to_ready": 1,
        "first": "AUTB M1041",
        "courses": "AUTB M1041:71"
-      },
-      {
-       "discipline": "Health Information Technology",
-       "code": "HEIT",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "HEIT M1053",
-       "courses": "HEIT M1053:66"
-      },
-      {
-       "discipline": "Interior Design",
-       "code": "INTD",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "INTD M1034",
-       "courses": "INTD M1034:80"
-      },
-      {
-       "discipline": "Journalism",
-       "code": "JOUR",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "JOUR M1095",
-       "courses": "JOUR M1095:72"
-      },
-      {
-       "discipline": "Psychology",
-       "code": "PSYC",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "PSYC M1119",
-       "courses": "PSYC M1119:68"
-      },
-      {
-       "discipline": "Respiratory Technologies",
-       "code": "RSPT",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "RSPT M1064",
-       "courses": "RSPT M1064:72"
       }
      ],
      "filings_owed": [
@@ -423,7 +364,7 @@
         "at": "2026-12-18"
        },
        "cards": 698,
-       "to_confirm": 1,
+       "to_confirm": 0,
        "remint_held": 58
       },
       {
@@ -555,7 +496,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-31T12:56:06Z",
+    "at": "2026-12-31T13:29:36Z",
     "every_hours": null
    },
    "facts": {

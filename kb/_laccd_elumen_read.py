@@ -14,8 +14,8 @@ fullCourseInfo, so paging the list reads every outline (the conductor's live rea
 at 25, 395 pages). This road needs no sign-in and sends no token (JsonReader._guard holds it to the district's
 public host).
 
-Road 2 (--road guest, below): the eLumen public view of eighteen other colleges, through its guest sign-in, which
-Sam authorized as his delegate on 2026-11-29 (r-elumen-guest-access-as-delegate-sam-2026-11-29).
+Road 2 (--road guest, below): the eLumen public view of the other colleges in GUEST_TENANTS, through its guest sign-in,
+which Sam authorized as his delegate on 2026-11-29 (r-elumen-guest-access-as-delegate-sam-2026-11-29).
 
 Outline records name curriculum staff (authors[], facultyLoad and others). The reader keeps a whitelist (KEPT):
 the course identity (college, subject, number, title, units, id, control number, status, approval date), the
@@ -195,16 +195,32 @@ def tenant_of(item: dict) -> str | None:
 def join_key(code: str | None) -> str | None:
     """Subject letters with no spaces, then the number without leading zeros: "PLNT SC 710", "A S L001" and "ASL 1"
     read PLNTSC|710, ASL|1, ASL|1. norm_code keeps one word of a subject ("SC 710"), so two subjects can share it;
-    this key is tried first, norm_code after it."""
-    up = (code or "").upper().strip()
+    this key is tried first, norm_code after it. A hyphen between two digits stands inside the number: the outline's and
+    the state list's KIN 386-1 is the program file's KIN3861, and both read KIN|3861 (S881: KIN 386-1 had read KIN|1, so
+    358 of the LACCD read's 453 outlines with such a number were filed under another course). Up to four letters after the
+    digits are in the number, and a space before them is not: MATH 300PLUS reads MATH|300PLUS, and ANT 001 L is the state
+    list's ANT 001L, never ANT 001."""
+    up = re.sub(r"(?<=\d)-(?=\d)", "", (code or "").upper().strip())
     # The number starts at its first digit, so a letter before it joins the subject on both sides ("A S L001" and
     # "A S L 001" read ASL|1; RCCD's "KIN-A11" reads KINA|11).
-    m = re.match(r"^(.*?)[ \-]*(\d{1,4}(?:[A-Z]{1,3}\d{0,2})?)$", up)
+    m = re.match(r"^(.*?)[ \-]*(\d{1,5}(?: ?[A-Z]{1,4}\d{0,2})?)$", up)
     if not m or not m.group(1):
         return None
     subj = re.sub(r"[^A-Z]", "", m.group(1))
-    num = re.sub(r"^0+(?=\d)", "", m.group(2))
+    num = re.sub(r"^0+(?=\d)", "", m.group(2).replace(" ", ""))
     return "%s|%s" % (subj, num) if subj else None
+
+
+def hyphen_part(code: str | None) -> str | None:
+    """What a hyphenated course number holds after its hyphen: "3" of JOURNAL 219-3, None of JOURNAL 219. norm_code drops
+    it, so a join on norm_code asks that it agree (S881: JOURNAL 219-3 had joined JOURNAL 219-1)."""
+    m = re.search(r"\d-(\d+[A-Z]*)\s*$", (code or "").upper())
+    return m.group(1) if m else None
+
+
+def sibling_part(a: str | None, b: str | None) -> bool:
+    """Two codes that each print a part after the hyphen, and not the same one: JOURNAL 218-3 and JOURNAL 218-1."""
+    return bool(hyphen_part(a) and hyphen_part(b) and hyphen_part(a) != hyphen_part(b))
 
 
 # A college whose eLumen tenant prints a campus letter before a zero-padded number, and a period where the number has
@@ -285,7 +301,8 @@ class CollegeCourses(dict):
                 at = {name: i for i, name in enumerate(doc["columns"])}
                 for rows in doc["codes"].values():
                     for r in rows:
-                        if r[at["listed"]] == "COCI" and r[at["control"]] and r[at["title"]]:
+                        # "Both" is on the state's list and in the catalog (S881: read as neither, such a course scored 30).
+                        if r[at["listed"]] in ("COCI", "Both") and r[at["control"]] and r[at["title"]]:
                             out[r[at["control"]].strip().upper()] = r[at["title"]]
             self[slug] = out
         return self[slug]
@@ -405,7 +422,8 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
     c_mis, s_mis = (ref.get("ctrl_college") or {}).get(ctrl), (ref.get("mis_of_slug") or {}).get(slug)
     other = bool(c_mis and s_mis and c_mis != s_mis)
     ck = None if other else sref["controls"].get(ctrl)
-    if ck and ck in act["by_key"]:
+    # The state files one number under 218-1 and 218-3 at Los Angeles Harbor College: the part the outline prints decides.
+    if ck and ck in act["by_key"] and not sibling_part(code, act["by_key"][ck]):
         return {"match": "control_number", "confidence": CONF_CONTROL, "flags": [], "record_code": act["by_key"][ck],
                 "coci_title": sref["titles"].get(ck)}
     flags = ["control_other_college"] if other else []
@@ -424,7 +442,7 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
     elif ck2 and ck2 in act["by_key"]:
         matched, how = act["by_key"][ck2], "code"
         flags.append("campus_prefix_dropped")
-    elif n and n in act["by_norm"]:
+    elif n and n in act["by_norm"] and hyphen_part(code) == hyphen_part(act["by_norm"][n]):
         matched, how = act["by_norm"][n], "norm_code"
         flags.append("code_norm_only")
     else:
@@ -835,7 +853,12 @@ GUEST_TENANTS = {"bakersfield": "bakersfield", "westvalley": "west_valley", "dea
                  # Palo Verde (S880, 2026-12-27): Sam found its public page, pvc.elumenapp.com/public/?orgEntityId=13, on
                  # 2026-12-08; its accreditation page lists outcomes under older codes only.
                  "pvc": "palo_verde",
-                 "yc": "yuba", "canyons": "college_of_the_canyons"}
+                 "yc": "yuba", "canyons": "college_of_the_canyons",
+                 # The seven whose catalogs print SLOs and no objectives (S881, 2026-12-31, the objectives and SLOs push,
+                 # r-objectives-and-slos-next-collect-push-sam-2026-12-31): their loaded SLOs came from the catalog pages of
+                 # the same tenants (kb/course_outcomes/<tenant>). The outline in the public view holds both lists.
+                 "cabrillo": "cabrillo", "dvc": "diablo_valley", "mjc": "modesto_junior", "mission": "mission",
+                 "lmc": "los_medanos", "ltcc": "lake_tahoe_community", "gocolumbia": "columbia"}
 GUEST_KEPT = ("course_id", "control_number", "tenant", "code_printed", "title", "units", "units_max",
               "credit_status", "start_term", "end_term", "description")
 
@@ -1001,6 +1024,52 @@ def guest_row_of(course: dict, tenant: str, college: dict, active: dict, coci: d
     return row
 
 
+# What a trial says of the fields the reader does not keep (S881). The first outlines of Diablo Valley and Los Medanos
+# filled no courseObjectiveList, and that alone does not say whether the college prints its objectives in another field.
+# A record names staff (authorList, stepTemplateList), so a trial files field names and counts: which fields hold
+# something, in how many records, and where a line of one is an objectives heading. A heading is a line made only of
+# HEADING_WORDS, "objective" among them; any other line that says "objective" is counted by its field and never quoted.
+HEADING_WORDS = frozenset(("a able and at be behavioral by class completion content course end following for general in "
+                           "instructional lab laboratory learning lecture list major measurable objective objectives of on "
+                           "or outcome outcomes performance program specific statement statements student students successful "
+                           "successfully the this to topics topical unit upon will with").split())
+FIELD_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,39}$")
+LINE_END = re.compile(r"<[^>]*>|[\r\n]+")
+
+
+def objective_lines(value, at: str = "", beside=()):
+    """(field path, heading or None, the names beside it) for each line of a record's field that says "objective"."""
+    if isinstance(value, dict):
+        names = tuple(sorted(k for k in value if FIELD_NAME.match(str(k))))
+        for k, v in value.items():
+            name = k if FIELD_NAME.match(str(k)) else "*"
+            yield from objective_lines(v, "%s.%s" % (at, name) if at else name, names)
+    elif isinstance(value, list):
+        for v in value:
+            yield from objective_lines(v, at + "[]", beside)
+    elif isinstance(value, str) and "objective" in value.lower():
+        for line in LINE_END.split(html.unescape(value)):
+            words = re.findall(r"[a-z']+", line.lower())
+            if any(w.startswith("objective") for w in words):
+                heading = len(words) <= 12 and set(words) <= HEADING_WORDS and not re.search(r"\d", line)
+                yield at, " ".join(line.split()) if heading else None, beside
+
+
+def fields_seen(courses: list) -> dict:
+    """What a trial's records hold, by field name (see HEADING_WORDS): "filled", each field that holds something and in
+    how many records; "objective_lines", where a line says "objective", with the heading when it is one."""
+    filled, lines = {}, {}
+    for course, _ in courses:
+        for k, v in course.items():
+            if FIELD_NAME.match(str(k)) and v not in (None, "", [], {}, False):
+                filled[k] = filled.get(k, 0) + 1
+        for at, heading, beside in set(objective_lines(course)):
+            lines.setdefault((at, heading or "", beside), []).append(1)
+    return {"filled": dict(sorted(filled.items())),
+            "objective_lines": [{"at": at, "heading": heading or None, "beside": list(beside), "records": len(n)}
+                                for (at, heading, beside), n in sorted(lines.items())]}
+
+
 def guest_colleges(tenants, crosswalk_path: str | None = None) -> dict[str, dict]:
     path = crosswalk_path or os.path.join(identity.DIR, identity.latest_crosswalk_date(), "crosswalk.json")
     by_name = {c["college_name"]: c for c in json.load(open(path))["colleges"]}
@@ -1013,10 +1082,12 @@ def guest_colleges(tenants, crosswalk_path: str | None = None) -> dict[str, dict
 
 
 def guest_tenant_courses(reader: GuestReader, tenant: str, limit: int | None = None, log=print,
-                         skip=None) -> tuple[list, dict]:
+                         skip=None, per_department: int | None = None) -> tuple[list, dict]:
     """Each live course of one tenant, read whole: (course, url) pairs, and what the walk met. skip, when given, is a
     function of a listed course that names why it is not read whole (None: read it); each skip is counted by its
-    reason in meta["skipped"], so a new-only read prints what it left (guest_new_only_skip)."""
+    reason in meta["skipped"], so a new-only read prints what it left (guest_new_only_skip). per_department: the most
+    courses a trial opens in one department, so it samples the college and not its first subject (S881: Diablo Valley's
+    first three courses were three noncredit courses of one subject)."""
     host = tenant + ".elumenapp.com"
     meta = {"tenant": tenant, "signed_in": False, "departments": 0, "listed": 0, "deactivated": 0, "read": 0,
             "unread": 0, "stopped": None}
@@ -1041,7 +1112,10 @@ def guest_tenant_courses(reader: GuestReader, tenant: str, limit: int | None = N
             continue
         st, listed = reader.get_json("/curriculum/api/courses/v2?department=%s&latest=true"
                                      % urllib.parse.quote(str(oid), safe=""))
+        opened = 0
         for c in listed if isinstance(listed, list) else []:
+            if per_department and opened >= per_department:
+                break
             if not isinstance(c, dict) or not c.get("uuid") or c["uuid"] in seen:
                 continue
             seen.add(c["uuid"])
@@ -1056,6 +1130,7 @@ def guest_tenant_courses(reader: GuestReader, tenant: str, limit: int | None = N
                 meta["skipped"][why] = meta["skipped"].get(why, 0) + 1
                 continue
             path = "/curriculum/api/courses/v2/%s" % urllib.parse.quote(str(c["uuid"]), safe="")
+            opened += 1
             st2, course = reader.get_json(path)
             url = GUEST_API + path + "?tenant=" + host
             if st2 == 200 and isinstance(course, dict):
@@ -1258,7 +1333,7 @@ def guest_main(a, run: str) -> int:
             new_only = {"held_keys": len(held), "wanted_keys": len(wanted),
                         "why": "a new-only read asks only for the courses the loaded program records name that no "
                                "complete filed guest read holds SLOs for"}
-        courses, meta = guest_tenant_courses(reader, t, limit=a.trial or None, skip=skip)
+        courses, meta = guest_tenant_courses(reader, t, limit=a.trial or None, skip=skip, per_department=1 if a.trial else None)
         if new_only:
             new_only.update(listed=meta["listed"], asked=meta["read"] + meta["unread"], skipped=meta.get("skipped"))
             print("%s new-only: %s" % (t, json.dumps(new_only)), flush=True)
@@ -1271,7 +1346,7 @@ def guest_main(a, run: str) -> int:
             out_dir = os.path.join(OUT_DIR, "elumen_trial_%s_%s" % (t, run))
             write(os.path.join(out_dir, "read.json"),
                   {**guest_head(run, t, colleges[t]["slug"], meta), "at": now(),
-                   "course_keys": sorted({k for c, _ in courses for k in c}), "rows": rows})
+                   "course_keys": sorted({k for c, _ in courses for k in c}), "fields_seen": fields_seen(courses), "rows": rows})
             print("trial filed %d under %s" % (len(rows), os.path.relpath(out_dir, os.path.dirname(HERE))))
         else:
             head = guest_head(run, t, colleges[t]["slug"], meta)

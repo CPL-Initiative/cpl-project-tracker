@@ -20,7 +20,7 @@ their base stays the courses on programs active in COCI. tests/count_labels.test
 THE FOUR FIELDS, per college (needed / collected):
   programs     Offered programs / programs complete, or collected with a gap noted. Complete and gap noted come from
                the live gap census (kb/status/harvest_gap_census.json): a program in the census's gap is not
-               collected, a discontinued program is neither, and every other Active program is collected; the gap
+               collected, a discontinued program is set aside (below), and every other Active program is collected; the gap
                noted count is the census's collected_with_gaps members at the college. Statewide this equals the
                Programs card's figure (kb/status/program-requirements.json's complete plus gaps_noted). A program
                set aside (below) is neither needed nor collected.
@@ -35,7 +35,9 @@ r-not-in-catalog-abc-sam-2026-11-28; #4478). The surest COCI-only programs, the 
 outcomes needed counts at their own college. The gap census lists them (its set_aside block); a census written
 before that block reads them from its gap with the rounds' letters (aside_keys). Each college carries its own, so the
 college rows sum to the headline with no statewide-only line. This replaces the typed COCI_ONLY = 713 estimate.
-Letters B and C stay needed until the title-suffix fix re-runs.
+Letters B and C stay needed until the title-suffix fix re-runs. A program flagged discontinued (the census's discontinued
+block, kb/status/program_discontinued.json: the college's newest catalog no longer prints it) is set aside the same way: it is
+out of the queue (the ruling of 2026-11-17 on #3480), so nothing is left to collect for it (S881).
 """
 import json
 import os
@@ -109,11 +111,11 @@ def rows_from(colleges: list, live: dict, census: dict | None, resolve, aside_ke
 
 def college(r: dict) -> dict:
     """One college's four fields and its pooled share; the programs field is null when the census is not read."""
-    prog, aside = None, min(r.get("set_aside") or 0, r["active"])
+    prog, aside = None, min((r.get("set_aside") or 0) + (r.get("discontinued") or 0), r["active"])
     need = r["active"] - aside
     dup = min(r.get("duplicates") or 0, aside)
     if r.get("gap") is not None:
-        collected = max(0, need - r["gap"] - (r.get("discontinued") or 0))
+        collected = max(0, need - r["gap"])
         noted = min(r.get("gaps_noted") or 0, collected)
         # Sam, 2026-12-13 (TAIL_RULING): the programs target is what is collected, complete or with a gap noted; the
         # tail (the census's gap: no course list in the state's file, no page found) is set aside from the target and

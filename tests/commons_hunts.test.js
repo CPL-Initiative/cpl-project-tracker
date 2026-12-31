@@ -122,7 +122,7 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
   const data = fs.readFileSync("commons_data.js", "utf8"), front = fs.readFileSync("commons_front.js", "utf8");
   check("(3) commons_data.js loads commons_hunts.js", data.includes('["commons_hunts.js", "CPL_COLLECT_HUNTS"]'));
   check("(3) the front page reads the hunt file and names the job",
-    front.includes('hunts: "kb/status/collect_hunts.json"') && front.includes('"#collect/hunts": "Sources COBI cannot read"') && /key: "hunts", pillar: "Collect"/.test(front));
+    front.includes('hunts: "kb/status/collect_hunts.json"') && front.includes('"#collect/hunts": "Sources COBI cannot read yet"') && /key: "hunts", pillar: "Collect"/.test(front));
 
   let built = "";
   try { built = execFileSync("python3", ["kb/_collect_hunts.py", "--check"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }

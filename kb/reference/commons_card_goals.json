@@ -23,7 +23,7 @@
       "gate": {"metric": "catalogs_collected", "measure": "share", "direction": "at_least", "threshold": 1, "counts_manual_grabs": true, "words": "Every college's catalog collected. An item a curator grabs by hand counts as collected.", "jobs": ["catalogs"]},
       "hopper": false,
       "hopper_items": [
-        {"job": "hunts", "name": "Sources COBI cannot read", "why": "Long-term: each source is read when its recheck comes up, and it never holds a stage."},
+        {"job": "hunts", "name": "Sources COBI cannot read yet", "why": "Long-term: each source is read when its recheck comes up, and it never holds a stage."},
         {"job": null, "name": "Per-college data playbooks", "why": "Long-term: no stage waits on a playbook."}
       ],
       "lines": [

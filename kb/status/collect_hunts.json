@@ -2,16 +2,16 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 336,
-    "frees": 21621,
+    "rows": 338,
+    "frees": 21404,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 21621,
-      "credentials": 847,
+      "courses": 21404,
+      "credentials": 848,
       "other": 5044,
-      "programs": 2368
+      "programs": 2781
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -50,13 +50,17 @@
         "rows": 9,
         "frees": 1347
       },
+      "complete_pathways": {
+        "rows": 1,
+        "frees": 413
+      },
       "programs_source_address_moved": {
         "rows": 1,
         "frees": 351
       },
       "outline_reread": {
         "rows": 68,
-        "frees": 4986
+        "frees": 4769
       },
       "programs_lookup_held": {
         "rows": 1,
@@ -379,6 +383,10 @@
         "frees": 1
       },
       "run_left_no_record": {
+        "rows": 1,
+        "frees": 1
+      },
+      "statewide_recommendation_missing": {
         "rows": 1,
         "frees": 1
       },
@@ -964,6 +972,37 @@
     },
     {
       "area": "programs",
+      "id": "hunt-programs-complete-pathways-s881",
+      "kind": "complete_pathways",
+      "job": "pathways",
+      "title": "Pathways still to complete, high school to career",
+      "college": "Statewide",
+      "pillar": "Connect",
+      "source": "kb/reference/cpl_pathways_candidates.json, built by kb/_build_cpl_pathways_candidates.py from the program, credential, adult education and transfer files",
+      "reason": "CPL Pathways features programs whose whole path is on file: high school, adult school, certificate, associate degree, bachelor's degree and career. As of December 31, 2026, 11 of 424 candidate pathways hold all six stages, and all 11 are one family, Moreno Valley College's Emergency Management. Another 58 are one stage short. Next in line are Santa Ana College's Automotive Technology, Cerritos College's Field Ironworker Supervisor and De Anza College's Automotive Technology Management, each one stage short, and West Los Angeles College's Aviation Maintenance Technology, two stages short.",
+      "examples": [
+        "Santa Ana College, Automotive Technology: the adult school stage is empty, and the file names the college's adult education page to read.",
+        "De Anza College, Automotive Technology Management: the high school stage is empty, and the file names the college's dual enrollment page to read.",
+        "West Los Angeles College, Aviation Maintenance Technology: the high school and adult school stages are empty."
+      ],
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-05",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 413,
+        "what": "programs to make complete pathways: the 424 candidates less the 11 that hold all six stages"
+      },
+      "note": "The unit is programs. The Priority List counts them as the courses of those programs and of the programs that feed them, on programs active in COCI, as it counts every job held in programs (scripts/priority_job_sizes.js). It reads both counts from the candidates file on every build, so the figures here are the day's own.",
+      "leaves_when": "In kb/reference/cpl_pathways_candidates.json, every candidate pathway holds all six stages, or each stage it lacks reads none found after a search of public sources.",
+      "actions": [
+        "Name a pathway to feature",
+        "Paste a source for a stage"
+      ],
+      "from": "S881, 2026-12-31 (ruling, on CPL Pathways' featured programs: \"I'd like you to add to our priorities list the development of more of these complete lifecycle pathways to feature\")",
+      "key": "hunt-programs-complete-pathways-s881"
+    },
+    {
+      "area": "programs",
       "id": "hunt-programs-desert-catalog-pdf-moved-s880",
       "kind": "programs_source_address_moved",
       "college": "College of the Desert",
@@ -1349,33 +1388,6 @@
       "from": "S778 (conductor's call on #4313), for Sam's item 4 ruling filed in kb/reference/rulings_waiting.json",
       "leaves_when": "the reader splits shared pages and every Active page_claimed program either has a record or stays page_claimed with a recorded reason, and the unresolved pages have gone to Sam as one pin batch",
       "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing): the census of 08:26Z (kb/status/harvest_gap_census.json, basis live) counts 206 page_claimed programs, down from 261 on Dec 13. The heading split stays unlanded on claude/s803n-sibling-page-split at 3d3f9d85; the shared-list record was not sized tonight."
-    },
-    {
-      "kind": "outline_reread",
-      "college": "Fresno City College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census's fresno.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-27",
-      "frees": {
-        "n": 237,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCTG 19",
-        "ACCTG 4A",
-        "ACCTG 4B"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Fresno City College"
     },
     {
       "area": "courses",
@@ -4342,6 +4354,33 @@
         "No source"
       ],
       "key": "outline_reread|Barstow Community College"
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Fresno City College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census's fresno.curriqunet.com outline printed no SLO heading",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 20,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCTG 19",
+        "ACCTG 4A",
+        "ACCTG 4B"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Fresno City College"
     },
     {
       "area": "exhibits",
@@ -9595,6 +9634,34 @@
       ],
       "pillar": "Collect",
       "from": "S794n night run, the 09:12Z firing of 2026-12-11"
+    },
+    {
+      "area": "exhibits",
+      "id": "hunt-exhibits-caljac-firefighter-journeyperson-statewide-rec-s881",
+      "kind": "statewide_recommendation_missing",
+      "college": "Statewide",
+      "pillar": "Curate",
+      "source": "library/adopt/adopt_data.json (December 31, 2026); Cal-JAC Rules and Regulations, October 2023, page 10: https://caljac.org/wp-content/uploads/2025/11/rules-and-regulations.pdf#page=10",
+      "reason": "The Firefighter Journeyperson Certificate from the California Joint Apprenticeship Committee (Cal-JAC) has no statewide credit recommendation on file. Its four sister certificates each have one: Firefighter EMT, Paramedic Journeyperson, Fire Officer Journeyperson and Fire Fighter Paramedic Journeyperson. Seven colleges already give CPL for it: Bakersfield, Cabrillo, City College of San Francisco, College of the Sequoias, Glendale, Lake Tahoe and San Diego Miramar. Its training outline is public (page 10 of the rules): at least 412.5 academy hours, 6,000 hours at work and 36 months. Next step: discipline faculty review the outline, and the MAP team builds the statewide recommendation. No bot works on it before that.",
+      "examples": [
+        "Firefighter Journeyperson Certificate: 7 colleges give CPL, no statewide recommendation",
+        "Firefighter EMT Certificate: statewide recommendation MAPICA-CFEC-1-001",
+        "Fire Officer Journeyperson Certificate: statewide recommendation MAPICA-CJFO-1-001"
+      ],
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-26",
+      "owner": "The MAP team and discipline faculty",
+      "frees": {
+        "n": 1,
+        "what": "credential with no statewide credit recommendation"
+      },
+      "leaves_when": "library/adopt/adopt_data.json shows a statewide recommendation on the certificate (its sw list is filled), or the MAP team records that faculty decided against one.",
+      "actions": [
+        "Faculty review of the training outline",
+        "Statewide recommendation built by the MAP team"
+      ],
+      "from": "S881, 2026-12-31 (The ruling: \"which makes its missing statewide recommendation a ready candidate for MAP\")",
+      "key": "hunt-exhibits-caljac-firefighter-journeyperson-statewide-rec-s881"
     },
     {
       "area": "programs",
