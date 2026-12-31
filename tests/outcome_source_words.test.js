@@ -57,7 +57,8 @@ check("B the scan reads the four pages, and would name a script that prints it",
   && prints('x = o.source_system ? " (" + o.source_system + ")" : "";').length === 1 && prints("var { source_system } = o;").length === 1);
 
 /* E. The lines. As filed: Cabrillo ACCT 6 (run 53005499503), Los Medanos ART 003 (53032948107), Palo Verde (52113989532), Santa
-   Barbara (48525689418), Marin (46312672023), the Desert (20261205122401) and San Jose City REST 123 (48526216401). */
+   Barbara (48525689418), Marin (46312672023), the Desert (20261205122401), San Jose City REST 123 (48526216401), and with
+   letters Merced BIOL-06 and AGEH 4 (50444419293). */
 const nb = (s) => s.replace(/ /g, "\u00a0"), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const VALUE = "Explain the concept of highest and best use and evaluate its role in determining property value.", STEPS = "Describe and apply the steps in the appraisal process";
 const cut = [
@@ -71,9 +72,11 @@ const cut = [
   [["(1) Sign a greeting.", "(2) Sign a farewell."], ["Sign a greeting.", "Sign a farewell."]],
   [["1 - Recognize shapes.", "2 - Name colors."], ["Recognize shapes.", "Name colors."]],
   [["1. Outcomes assessment is explained.", "2. Objective tests are written."], ["Outcomes assessment is explained.", "Objective tests are written."]],
+  [["A. Analyze Environmental Science terms.", "B. Describe Environmental Science concepts."], ["Analyze Environmental Science terms.", "Describe Environmental Science concepts."]],
+  [["a) read a plan", "b) draw a plan"], ["read a plan", "draw a plan"]],
   [["1.\u00a0" + nb(VALUE)], [VALUE]]
 ].filter(([filed, shown]) => !same(lines(filed), shown));
-check("⭐ E a printed number the page gives again leaves it, with its label", !cut.length, cut.map(([filed]) => filed[0] + " gives " + lines(filed)[0]).join("; "));
+check("⭐ E a printed number or letter the page numbers again leaves it, with its label", !cut.length, cut.map(([filed]) => filed[0] + " gives " + lines(filed)[0]).join("; "));
 const kept = [
   ["Assess the effect of business decisions.", "Apply accounting principles."],
   ["3-D design principles are applied to a model.", "2-D design principles are applied to a poster."],
@@ -82,6 +85,9 @@ const kept = [
   ["1. Apply audio aesthetics.", "Apply basic recording techniques."],
   ["Lecture:", "1. Compare and contrast industry standards.", "2. Examine certifications."],
   ["1.", "1 . Develop fundamental skills.", "2 . Accumulate knowledge."],
+  ["A. Applies to all SLOs.", "A1. Design and build a retail display for plants."],
+  ["A. fumigatus is told from A. niger."],
+  ["A. Read a plan.", "C. Draw a plan."],
   []
 ].filter((filed) => !same(lines(filed), filed));
 check("⭐ E every other list stands as filed, a number that is part of the statement too", !kept.length, kept.map((filed) => filed[0] + " gives " + lines(filed)[0]).join("; "));
