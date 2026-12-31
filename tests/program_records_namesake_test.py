@@ -31,7 +31,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from missing_records_common import FAILS, LIVE, N, R, ROOT, S, SPOILS, a_list, check, differs, ends, read, seen_by_rounds, NO_DEGREE  # noqa: E402
+from missing_records_common import COUNT, FAILS, LIVE, N, NO_DEGREE, R, ROOT, S, SPOILS, a_list, check, differs, ends, read, seen_by_rounds  # noqa: E402
+import missing_records_s880q_test as ROUND_Q  # noqa: E402
 import program_records_no_course_test as THIRD  # noqa: E402
 import program_records_wrong_page_2_test as SECOND  # noqa: E402
 import _blocked_hosts as B_LOCKED  # noqa: E402
@@ -44,7 +45,7 @@ import _program_requirements_college as C  # noqa: E402
 BATCH = RA.NAMESAKE
 MANIFEST = os.path.join(RA.COLLEGE_DIR, "%s.json" % BATCH)
 FIXTURE = os.path.join("tests", "fixtures", "program_records_namesake_pages.json")
-words, as_printed, QUOTE = SECOND.words, SECOND.as_printed, SECOND.QUOTE
+as_printed, QUOTE = SECOND.as_printed, SECOND.QUOTE
 # What the check named, by college: the program, and the one whose page it was read from.
 OLDER = {
     "allan_hancock": "31828:41542", "american_river": "35620:46503", "antelope_valley": "33010:46295 43964:45736", "bakersfield": "33173:45618",
@@ -75,30 +76,52 @@ OTHERS = {
 
 SETTLED = {("college_of_the_desert", "39401"), ("college_of_the_desert", "40197"), ("skyline", "32964")}      # answered by an earlier round, which stands
 BESIDE = {("skyline", "39394"): "44453"}                     # the older of Skyline's two degrees in communication studies: 44453 is on the list and is right
-VERDICTS = {"right": 0, "filed": 0, "not_in_catalog": 0, "closed": 0}
-PRINTED = {"courses": 0, "outcomes": 0, "careers": 0}
+VERDICTS = {"right": 3, "filed": 27, "not_in_catalog": 90, "closed": 3}
+PRINTED = {"courses": 276, "outcomes": 88, "careers": 32}
 # What stands on a page under the program's own words and is not its entry: the name of a department over its programs, or in a list of
-# departments; the same degree, for which the state has two numbers; a name that no page of requirements follows; and three short forms.
+# departments; the same degree, for which the state has two numbers; two names that no page of requirements follows; and three short forms.
 HEADINGS = {"30546": "Communication Studies", "30676": "Communication Studies", "30642": "Communication Studies", "31838": "Physics", "31886": "Communication Studies",
-            "32458": "Physics", "30976": "COMMUNICATION STUDIES", "39394": "COMMUNICATION STUDIES"}
-SHORT_FORM = {"35620": "AS-T in Biology", "42458": "Elementary Teacher Education, Associate in Arts for Transfer"}
+            "32458": "Physics", "30976": "COMMUNICATION STUDIES", "39394": "COMMUNICATION STUDIES", "33014": "Communication Studies", "30720": "Communication Studies",
+            "31002": "Communication Studies", "30582": "Communication Studies", "31436": "Business Administration", "33205": "Physics", "31426": "Business Administration"}
+SHORT_FORM = {"35620": "AS-T in Biology", "42458": "Elementary Teacher Education, Associate in Arts for Transfer", "31995": "AA-T in Elementary Teacher Education for Transfer"}
 TWO_NUMBERS = {"42492": "Physical Therapist Assistant\t\tAS"}
-NAMED_ONLY = {"43139": "Modern Police Science (AS)"}
-FLAGS = {"44055": (98, [])}
-SHORT, ARITHMETIC, TITLED, NO_OUTCOMES = {}, {}, {}, set()
-SAID = {"42492": "The 2026-27 catalog prints Physical Therapist Assistant under another control number.",
+NAMED_ONLY = {"43139": "Modern Police Science (AS)", "11347": "AA in Interdisciplinary Studies, Ethnic Studies"}
+FLAGS = {cn: (bar, list(flags)) for (bar, *flags), row in {
+    (98,): "44055", (95,): "09258 40359 12142 46457 21014 37308 37346 37497 37767 37770 42022 22360 05338 45697", (90, "course_added"): "09907 11315 03476 19499 12098 12104",
+    (85, "course_added", "list_incomplete"): "33173 08422 21273 30577", (80, "course_added", "list_incomplete", "units_dont_add_up"): "46292",
+    (75, "close_match_verify", "course_added", "no_state_course_list"): "21961"}.items() for cn in row.split()}
+SHORT = {"33173": (18, 25), "08422": (14, 15), "21273": (7, 16), "30577": (7, 11), "46292": (5, 10)}      # how many of the courses the state lists each prints
+ARITHMETIC, TITLED = {"46292": "unequal"}, {"21961": "Early Childhood Education Teacher Permit Pathway"}      # a total its courses do not reach; a title with three more words
+HOURS, NO_OUTCOMES = {"40359"}, {"46457", "42022"}           # figures that are hours; two pages read for their courses, whose outcomes were not read
+SAID = {"33014": "The 2026-27 catalog prints Communication Studies 2.0 in its place.",      # the state's title of the newer one has a slip
+        "22724": "The 2026-27 catalog prints ECE Practitioner under another control number.",
+        "42492": "The 2026-27 catalog prints Physical Therapist Assistant under another control number.",
         "08075": "The 2026-27 catalog prints Electronics Technology as two certificates, Level 1 and Level 2.",
         "36312": "The 2026-27 catalog prints Digital Art and Graphic Design as two degrees, one for each."}
-APART = {"41335", "39841", "43139"}                          # three whose words the other record prints in another form today, or not at all
-PLANS, OLD_CLOSED, UNDONE = 28, 29, ("44055", "31828")
+APART = {"41335", "39841", "43139", "22724", "22731", "12142", "31974", "12104", "44902", "33010"}      # the other record has a few of these words in another form today,
+                                                             # and Antelope Valley's Physics 2.0 (46295) holds one of the five outcomes its page prints
+NOT_A_NAME = {"Communication Studies Transfer Program", "Science in Mathematics 2.0 for Transfer degree."}      # a line of Cypress's page, which links one degree for
+                                                             # transfer, and the end of a sentence of Solano's
+PLANS, OLD_CLOSED, UNDONE = 34, 29, ("44055", "31828")
 RIGHT, CLOSED = {"39209", "18615", "44453"}, {"31449": "santa_monica", "08156": "southwestern", "20622": "southwestern"}
 NONE = "The 2026-27 catalog does not print this program, so the record holds no course."
 TEACH_OUT = "The state's file marks this one for teach-out only."
 READ_AT = "2026-12-31T05:00"                                 # the receipts filed before this batch
 
 
+def letters(text):
+    """Solano's PDF prints the letters t and i as one sign, with a space after it."""
+    return re.sub("\u019f ?", "ti", text)
+
+
+def words(text):
+    """The words of a line."""
+    return SECOND.words(letters(text))
+
+
 def is_the_one(name, title, award):
-    """Whether a printed name is the program: its words and its award, and the mark of a newer version only where the title has it."""
+    """Whether a printed name is the program: its words and its award, which may stand in the next column, and the mark of a newer version only where the title has it."""
+    name = re.sub(r"[ \t]{2,}(\S+)$", r" (\1)", name)
     return SECOND.is_named(name.replace("\t", " "), title, award) and ("2.0" in name) == ("2.0" in title)
 
 
@@ -134,7 +157,167 @@ def trade_technical(lines):
     return out
 
 
-READERS = {"los_angeles_trade_technical": trade_technical}
+def elumen(lines):
+    """Bakersfield, Diablo Valley and Marin print one form. A name that ends in its total heads a list or other lists, and the first is the program's own. A
+    course's units stand on its line or on the next. A list whose courses add up to its total takes them all, and one of two courses may stand for the other."""
+    told, asked = lines.index("Program Learning Outcomes"), lines.index("Program Requirements")
+    out = dict(NO_DEGREE, heading=lines[0], lists=[], outcomes=[re.sub(r"^\d\.? ", "", x) for x in lines[told + 1:asked if told < asked else None]])
+    heads, either = [], []
+    for x, below in zip(lines[asked + 1:], lines[asked + 2:] + [""]):
+        head, row = re.fullmatch(r"(?:\d\. )?(.+?):? ?\(Total ([\d.]+)(?: - ([\d.]+))?(?: Units)?\)", x), re.fullmatch(r"([A-Z]+C?\d+[A-Z]*) - .+?(?: ([\d.]+))?", x)
+        if head:
+            heads.append((head.group(1), ends(*head.groups()[1:]), []))
+        elif row:
+            this = (row.group(1), float(below if re.fullmatch(r"[\d.]+", below) else row.group(2)), None)
+            if row.group(1) in either[1:]:
+                heads[-1][2][-1].append(this)
+            else:
+                heads[-1][2].append([this])
+        elif x.startswith("Choose One from "):
+            either = [c.replace(" ", "") for c in re.findall(r"[A-Z]+ \d+", x)]
+    out["total"], over = heads[0][1], ""
+    for name, figure, rows in heads[1:] or [("Complete all of the following",) + heads[0][1:]]:
+        if rows:
+            one, full = name.startswith("Select one"), sum(r[0][1] for r in rows) == figure[0] == figure[1]
+            out["lists"].append(dict(a_list(name if over in ("", name) else "%s: %s" % (over, name), "choose_courses" if one else "all" if full else "choose_units", 1 if one else None if full else figure[0], figure), courses=rows))
+        else:
+            over = name
+    return out
+
+
+def table(lines):
+    """Cerritos and Long Beach City print one form, a table: a code, a title and units, with tabs between them. 'or' puts a course in the place of the one above it,
+    and two numbers in one row are two courses of one choice. A course to pick has its title, with its units in brackets, on the next line."""
+    told, top = lines.index("Program Student Learning Outcomes"), lines.index("Course List") + 2
+    out = dict(NO_DEGREE, heading=lines[0], total=None, lists=[], outcomes=lines[told + 1:next(i for i in range(told, top) if lines[i] in ("Program Requirements", "[Tab: Program Requirements]"))])
+    for x, below in zip(lines[top:], lines[top + 1:] + [""]):
+        row = re.fullmatch(r"(or )?([A-Z]+ )(C?\d+[A-Z]*)(?:/(C?\d+[A-Z]*))?\t[^\t]+(?:\t([\d.-]+))?", x)
+        ask = re.fullmatch(r"((?:Select|IN ADDITION, complete \w+) \(?(\d+)\)? units from the following):(?:\t.+)?", x)
+        if row:
+            these = [course(row.group(2) + n, row.group(5)) for n in row.groups()[2:4] if n]
+            if row.group(1):
+                out["lists"][-1]["courses"][-1] += these
+            else:
+                out["lists"][-1]["courses"].append(these)
+        elif re.fullmatch(r"[A-Z]+ \d+[A-Z]*", x):
+            out["lists"][-1]["courses"].append([course(x, re.search(r"\(([\d.]+)\)$", below).group(1))])
+        elif ask:
+            out["lists"].append(a_list(ask.group(1), "choose_units", float(ask.group(2)), ends(ask.group(2))))
+        elif x.startswith("Subtotal Units\t"):
+            out["lists"][-1]["figure"] = ends(x.split("\t")[1])
+        elif x.startswith("Total Units\t"):
+            out["total"] = ends(x.split("\t")[1])
+        elif not re.fullmatch(r".+ \([\d.]+\)", x):         # not a title of a course to pick
+            out["lists"].append(a_list(x))
+    return out
+
+
+def evergreen_valley(lines):
+    """One core with two options, each a list, then a list to pick a course from, whose courses print no units."""
+    out, core = dict(NO_DEGREE, heading=lines[0], total=None, outcomes=[], lists=[]), None
+    for x in lines[1:]:
+        option, pick, row = re.fullmatch(r"(Option \d):", x), re.fullmatch(r"(List A): \w+ one course from the following:\t(.+)", x), re.fullmatch(r"([A-Z]+ \d+[A-Z]?)(?:\t.+\t(\d))?", x)
+        if ": Select Option 1 or Option 2" in x:
+            core = x.split(":")[0]
+        elif option:
+            out["lists"].append(a_list(option.group(1), group=core))
+        elif pick:
+            out["lists"].append(a_list(pick.group(1), "choose_courses", 1, ends(pick.group(2))))
+        elif row:
+            out["lists"][-1]["courses"].append([course(*row.groups())])
+        elif x.startswith("Total Units\t"):
+            out["degree"] = ends(x.split("\t")[1])
+    return out
+
+
+def gavilan(lines):
+    """An entry of the catalog: a list is a name with its units under it, and a course a code, a title and its units, a line each. 'or' stands between the two
+    courses of a choice."""
+    told, asked, major = (next(i for i, x in enumerate(lines) if re.search(words, x)) for words in (r"^Learning Outcome\(s\):$", r"PROGRAM REQUIREMENTS$", r"^Units Required for the Major: "))
+    general = next(i for i, x in enumerate(lines) if x.startswith("General Education Requirements: "))
+    out = {"heading": lines[0], "total": ends(lines[major].split(": ")[1]), "outcomes": lines[told + 1:asked], "lists": [], "electives": None,
+           "general education": ends(lines[general + 1][7:].replace(" ", "")), "degree": ends(re.search(r"Total Units for the Degree: (\d+) Units", " ".join(lines)).group(1))}
+    for i, x in enumerate(lines[asked + 1:major], asked + 1):
+        n = re.search(r"Choose (one|two)\b", x)
+        if lines[i + 1].startswith("Units: "):
+            out["lists"].append(a_list(x.rstrip(": "), "choose_courses" if n else "all", COUNT[n.group(1)] if n else None, ends(lines[i + 1][7:])))
+        elif re.fullmatch(r"[A-Z]{3,4} \d+[A-Z]?", x):
+            this = course(x, lines[i + 2])
+            if lines[i - 1] == "or":
+                out["lists"][-1]["courses"][-1].append(this)
+            else:
+                out["lists"][-1]["courses"].append([this])
+    return out
+
+
+def merced(lines):
+    """A name prints its credits twice, the least and the most, and so does a course. A list with more courses than its credits is one to choose from.
+    The page prints no outcome: the ones the record keeps come after it, from the college's own curriculum record."""
+    named = [m.groups() for m in (re.fullmatch(r"(.+) \(Total Credits ([\d.]+) - ([\d.]+)\)", x) for x in lines) if m]
+    code = re.compile(r"([A-Z]+-?\d+[A-Z]?) .+")
+    heads, rows = [x for x in named if not code.fullmatch(x[0])], [[course(code.fullmatch(x[0]).group(1), x[1])] for x in named if code.fullmatch(x[0])]
+    figure = ends(*heads[-1][1:])
+    part = sum(r[0][1] for r in rows) != figure[0]
+    this = a_list(heads[1][0] if heads[1:] else "The following number of Credits", "choose_units" if part else "all", figure[0] if part else None, figure)
+    return dict(NO_DEGREE, heading=heads[0][0], total=ends(*heads[0][1:]), outcomes=lines[lines.index("Learning Outcomes") + 1:], lists=[dict(this, courses=rows)])
+
+
+def mt_san_antonio(lines):
+    """One table. A line that asks for one course opens a choice, whose courses print no units; the rows after it, with units, are the table's again."""
+    out = dict(NO_DEGREE, heading=lines[0], total=None, outcomes=[], lists=[a_list("Course List")])
+    for x in lines[lines.index("Course List") + 2:]:
+        row, pick, ask = re.fullmatch(r"([A-Z]+ \d+[A-Z]?)\t[^\t]+\t(\d)", x), re.fullmatch(r"(?:or )?([A-Z]+ \d+)", x), re.fullmatch(r"(Choose one of the following):\t(.+)", x)
+        if row:
+            out["lists"][0]["courses"].append([course(*row.groups())])
+        elif pick:
+            out["lists"][1]["courses"].append([course(pick.group(1))])
+        elif ask:
+            out["lists"].append(a_list(ask.group(1), "choose_courses", 1, ends(ask.group(2))))
+        elif x.startswith("Total Units\t"):
+            out["total"] = ends(x.split("\t")[1])
+    return out
+
+
+def san_diego(lines):
+    """City, Mesa and Miramar print one form: a list is a name with its units under it, and a course a code, a title and its units. OR puts a course in the place
+    of the one above it. Among options each course stands alone, and AND makes two courses one option, which a record holds beside the option after it."""
+    told = next(i for i, x in enumerate(lines) if x.startswith("Learning Outcome(s): "))
+    out = dict(NO_DEGREE, heading=lines[0], total=None, lists=[], outcomes=[lines[told].split(" will be able to: ")[1]] + lines[told + 1:])
+    for i, x in enumerate(lines[:told]):
+        if lines[i + 1].startswith("Semester Units: "):
+            figure, n = ends(lines[i + 1][16:].replace(" ", "")), re.search(r"Select (one|two)\b", x)
+            part = figure[0] != figure[1]
+            out["lists"].append(a_list(x.rstrip(":"), "choose_courses" if n else "choose_units" if part else "all", COUNT[n.group(1)] if n else figure[0] if part else None, figure))
+        elif re.fullmatch(r"[A-Z]{4} \d{3}[A-Z]?", x):
+            rows, this = out["lists"][-1]["courses"], course(x, lines[i + 2])
+            if lines[i - 1] == "AND" or lines[i - 1] == "OR" and "options" not in out["lists"][-1]["name"]:
+                rows[-1].append(this)
+            else:
+                rows.append([this])
+        elif x.startswith("Total Units: "):
+            out["total"] = ends(x[13:])
+    for b in out["lists"]:
+        if "options" in b["name"]:
+            both = [r for r in b["courses"] if len(r) == 2]
+            b["courses"] = [r for r in b["courses"] if len(r) == 1]
+            b["courses"][0] += [c + (" + ".join(e[0] for e in r), None) for r in both for c in r]
+    return out
+
+
+def course(code, units=None):
+    low, high = ends(units) if units else (None, None)
+    return code, low, high if high != low else None
+
+
+def again(reader, change):
+    """An earlier round's reader, over lines that print one thing in another way."""
+    return lambda lines: reader([change(i, x) for i, x in enumerate(lines)])
+
+
+READERS = {
+    "los_angeles_trade_technical": trade_technical, "bakersfield": elumen, "diablo_valley": elumen, "college_of_marin": elumen, "evergreen_valley": evergreen_valley, "merced": merced, "mt_san_antonio": mt_san_antonio,
+    "san_diego_city": san_diego, "san_diego_mesa": san_diego, "san_diego_miramar": san_diego, "cerritos": table, "long_beach_city": table, "irvine_valley": ROUND_Q.irvine_valley, "gavilan": gavilan,
+    "fullerton": again(THIRD.nocccd, lambda i, x: x if i else "h1: " + x), "skyline": again(THIRD.skyline, lambda i, x: x.replace(" Units):", " units):"))}
 
 
 def main():
@@ -171,6 +354,13 @@ def main():
     check(set(printed) == set(mended) and all(p["slug"] == entry[cn][0] and p["pages"][0]["url"] == ours[cn]["source_url"] == entry[cn][2]["source_url"]
                                               and {key(x) for x in p["pages"]} <= {key(x) for x in entry[cn][2]["pages"]} for cn, p in printed.items()),
           "each of the %d has its printed lines on file, from the pages its verdict names, and its link is the first of them" % len(mended))
+    for cn, p in printed.items():                            # the outcomes Merced's records keep print in the college's curriculum record, not on the page
+        if p.get("kept"):
+            with open(p["kept"]["file"], encoding="utf-8") as fh:
+                source = fh.read()
+            check(entry[cn][2]["kept"]["file"] == p["kept"]["file"] and all(json.dumps(x, ensure_ascii=False)[1:-1] in source for x in p["kept"]["lines"][1:]) and "plo_handover" in ours[cn],
+                  "%s: the outcomes it keeps stand in %s" % (cn, p["kept"]["file"]))
+            p["lines"] = p["lines"] + p["kept"]["lines"]
     wrong = {cn: differs(ours[cn], p, READERS[p["slug"]])[:3] for cn, p in printed.items()}
     held = collections.Counter()
     for cn in mended:
@@ -197,10 +387,13 @@ def main():
         again += [] if json.loads(json.dumps(got)) == f["score"] and got["arithmetic"]["status"] == ARITHMETIC.get(cn, "equal") and not got["coverage"]["unexplained"] else [cn]
         if got["coverage"]["placed"] != got["coverage"]["listed"]:
             short[cn] = (got["coverage"]["placed"], got["coverage"]["listed"])
-        heading += [] if is_the_one(rec["program"]["section_heading"], TITLED.get(cn, f["title"]), f["award"]) else [cn]
+        named = re.sub(r" \((?:CERT|CN)\)$", " (Certificate)", rec["program"]["section_heading"])      # the marks of Cerritos and Merced
+        heading += [] if is_the_one(named, TITLED.get(cn, f["title"]), f["award"]) else [cn]
         lost = [q for x in rec["notes"] for q in QUOTE.findall(x) if words(q) not in words(" ".join(lines).replace("\t", " "))]
         if lost:
             unsaid[cn] = lost
+    hours = {cn for cn in mended if ours[cn]["record"]["program"]["measure"] == "hours"}
+    check(hours == HOURS == {cn for cn, p in printed.items() if any(x.startswith("Credits listed are in hours") for x in p["lines"])}, "the figures of %r are hours, as its page says, and no other's are" % sorted(hours))
     check(not again, "the scorer, run again on the printed lines and the state's list, gives each record the score it was filed with, its units adding up: %r" % again)
     check(short == SHORT, "the others print every course the state lists; these do not: %r" % short)
     check(not heading, "each one's heading is the program's own title and award: %r" % heading)
@@ -210,8 +403,12 @@ def main():
           "each has the confidence and the flags its page earns: %r" % {k: v for k, v in flags.items() if v != FLAGS.get(k)})
     leads = {(r["college"], r["control_number"]): r for r in read(O.LEADS)["rechecks"]}
     bare_ones = {cn for cn in mended if not ours[cn]["record"]["program"]["outcomes"]}
-    check(bare_ones == NO_OUTCOMES and all(leads[ours[cn]["college"], cn]["reason"] == "catalog_prints_none" for cn in bare_ones),
-          "the ones whose catalog prints no outcomes for them are on the list of records to look at again, with that reason: %r" % sorted(bare_ones))
+    check(bare_ones == NO_OUTCOMES and all((leads[ours[cn]["college"], cn]["reason"], leads[ours[cn]["college"], cn]["why"]) == O.READ_IN_PART for cn in bare_ones),
+          "the two that hold no outcome say that theirs were not read, and are on the list of records to look at again with that reason: %r" % sorted(bare_ones))
+    says = {cn: re.findall(r"(?:all|(\d+) of the) (\d+) courses the state lists|(both) courses the state lists|(state lists for the college)", entry[cn][2]["why"]) for cn in mended}
+    counted = {cn: (ours[cn]["score"]["coverage"]["placed"], ours[cn]["score"]["coverage"]["listed"]) for cn in mended}
+    amiss = {cn: (x, counted[cn]) for cn, x in says.items() if len(x) != 1 or ((2, 2) if x[0][2] else (0, 0) if x[0][3] else (int(x[0][0] or x[0][1]), int(x[0][1]))) != counted[cn]}
+    check(not amiss, "each reason says how many of the state's courses the page prints, and the scorer counts the same: %r" % amiss)
 
     # 3. the emptied records
     rows, absent = {r["cn"]: r for r in rnd["programs"]}, by["not_in_catalog"]
@@ -241,7 +438,7 @@ def main():
     check(all(os.path.exists(os.path.join(ROOT, p)) for r in rnd["reads"] for p in r["plan"]) and all(r["plan"] or "pull request #" in r["how"] for r in rnd["reads"])
           and {(r["college"], r["run"]) for r in rnd["reads"]} == {(r["college"], run) for r in rows.values() for run in re.findall(r"\d+", r["run"])},
           "every run a row rests on has its read plan, or the pull request that holds it")
-    names = {cn: pages["absent"][cn]["names"] for cn in rows}
+    names = {cn: [letters(x) for x in pages["absent"][cn]["names"]] for cn in rows}
     known = {**HEADINGS, **SHORT_FORM, **TWO_NUMBERS, **NAMED_ONLY}
     found = {cn: [x for x in names[cn] if is_the_one(x, r["title"], r["award"])] for cn, r in rows.items()}
     check(all(names.values()) and {cn: x for cn, x in found.items() if x} == {cn: [x] for cn, x in known.items() if cn in rows},
@@ -260,7 +457,7 @@ def main():
         if lost or len(r["evidence"]) < 60:
             unsaid[cn] = lost
     check(not unsaid, "every phrase the evidence quotes prints on the pages it names: %r" % unsaid)
-    transfer = {cn: {SECOND.core(x) for x in names[cn] if SECOND.kind(x) == "transfer"} for cn, r in rows.items() if re.search(r"\bone degree for transfer\b", r["evidence"])}
+    transfer = {cn: {SECOND.core(x.replace("Program Tile\t", "")) for x in names[cn] if SECOND.kind(x) == "transfer" and x not in NOT_A_NAME} for cn, r in rows.items() if re.search(r"\bone degree for transfer\b", r["evidence"])}
     amiss = {cn: sorted(x) for cn, x in transfer.items() if len(x) != 1 + (cn in SHORT_FORM)}
     check(len(transfer) > 40 and not amiss, "where the evidence says one degree for transfer, %d times, one stands among the names: %r" % (len(transfer), amiss))
     state, status = THIRD.state_file(set(rows))
@@ -299,7 +496,7 @@ def main():
                       "20622": ("2026-12-25", "51738160116", "robots.txt answered a challenge")}, "a closed one quotes what the catalog answered, on what day and to which run: %r" % answers)
     listed = B_LOCKED.blocked_entry("https://catalog.swccd.edu/")
     rule = [e for e in B_LOCKED._entries() if e["college"] == "Santa Monica College" and "no automated reads of Santa Monica" in e["unblock_when"]]
-    plans = [p for p in os.listdir(os.path.join("kb", "college_reads")) if p.endswith("_namesake_s881.json")]
+    plans = [p for p in os.listdir(os.path.join("kb", "college_reads")) if re.search(r"_namesake(?:_2)?_s881\.json$", p)]
     check(listed and listed["reason"] == "challenge" and rule and len(plans) == PLANS and not any(x in json.dumps(read(os.path.join("kb", "college_reads", p))) for p in plans for x in ("smc.edu", "swccd.edu")),
           "one host is on the list of those that answered with a bot check, the other has a standing rule, and no plan of this batch asks for a page of either")
     # the refusal
@@ -353,7 +550,7 @@ def main():
         git = lambda *a, **k: subprocess.run(["git", "-C", tmp, "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], capture_output=True, check=True, **k).stdout
         src, dest = os.path.join(tmp, "staged"), os.path.join(tmp, "kb", "program_requirements_college")
         before, verdicts = {}, []
-        for cn in UNDONE:                                    # one filed, one emptied that held another program's outcomes, one emptied that held no course
+        for cn in UNDONE:                                    # one filed, and one emptied that held another program's outcomes
             slug, _, r = entry[cn]
             f, hf = ours[cn], ours[cn]["hand_filed"]
             staged = {k: copy.deepcopy(v) for k, v in f.items() if k not in ("hand_filed", "extracted_run")}
@@ -383,7 +580,8 @@ def main():
                     back[r["control_number"]] = fh.read()
         check("git cat-file blob <before.blob> > <path>" in man["undo"] and set(after) == set(before) and all(after[cn] != before[cn] for cn in before) and back == before, "the undo puts each earlier file back, byte for byte")
     whole = json.dumps([pages, rnd, man, list(ours.values())], ensure_ascii=False)
-    check(not re.search(r"[\w.+-]+@[\w-]+\.\w+|\(\d{3}\) ?\d{3}-\d{4}", whole), "no file of the batch holds an email address or a phone number")
+    found = re.findall(r"[\w.+-]+@[\w-]+\.\w+|\(?\b\d{3}\)?[-./ ]\s?\d{3}[-. ]\d{4}\b", whole)
+    check(not found, "no file of the batch holds an email address or a phone number: %d" % len(found))
     print("\n%d checks, %d failed" % (N[0], len(FAILS)))
     return 1 if FAILS else 0
 

@@ -424,7 +424,7 @@ def pdf_section_lines(pages: list[str], sec: dict) -> list[str]:
 # pages; "break" starts a line at each match, for a vendor's JSON, which is one line; "width" cuts each line.
 PART_LINES = 120
 CONTACT_LINE = re.compile(STAFF_LINE.pattern + r"|\b(?:coordinator|director|professor|counselor|contact|faculty|phone|tel)s?\s*:|"
-                          r"\(?\b\d{3}\)?[-. ]\s?\d{3}[-. ]\d{4}\b", re.I)
+                          r"\(?\b\d{3}\)?[-./ ]\s?\d{3}[-. ]\d{4}\b", re.I)
 
 
 def part_lines(pages: list[str], part: dict, numbered: bool = False) -> list[str]:

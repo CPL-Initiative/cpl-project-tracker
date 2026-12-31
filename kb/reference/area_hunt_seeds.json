@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 228,
+  "rows": 229,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
    "courses": 69,
-   "programs": 104,
+   "programs": 105,
    "skyview": 4,
    "library": 4,
    "credentials": 10,
@@ -6930,6 +6930,35 @@
     "No source"
    ],
    "from": "S881, 2026-12-30 (the round of 80 records that held no course; COBIx's review of the pull request)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-neighbor-page-closed-catalogs-s881",
+   "key": "hunt-programs-neighbor-page-closed-catalogs-s881",
+   "kind": "programs_record_from_another_page",
+   "college": null,
+   "pillar": "Build",
+   "source": "kb/program_requirements_college/reread_20261231_namesake.json, the three records its verdict calls closed",
+   "reason": "Three program records at two colleges hold the courses of the program beside them in the catalog, and each college's catalog is closed to our page reader. Southwestern's site answers our reader with a bot check, and a standing rule of December 8, 2026 keeps every automated read off Santa Monica's. No read could say whether the college still prints the program, so each record stays as it is.",
+   "examples": [
+    "Santa Monica 31449 Business Administration, A.S.-T holds the courses of Business Administration 2.0 (41376).",
+    "Southwestern 08156 Accounting, A.A. holds the courses of Business Administration (08159). Southwestern 20622 OIS: Office Information Systems Professional-Advanced holds the courses of its bilingual certificate (20623)."
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-07",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 3,
+    "what": "programs whose record holds another program's page"
+   },
+   "leaves_when": "Each of the three has a record read from its own page, or a person at the college says that the current catalog does not print the program.",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S881, 2026-12-31 (the round of 125 records read from a neighbor's page)"
   },
   {
    "area": "programs",

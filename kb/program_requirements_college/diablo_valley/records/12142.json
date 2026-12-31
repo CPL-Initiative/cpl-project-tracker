@@ -4,44 +4,9 @@
  "shape": "certificate",
  "title": "Web Design",
  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
- "source_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-interaction-design-for-web-and-mobile-platforms-fall-2026",
+ "source_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-web-design-fall-2023",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6845,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6845,
-    "output_tokens": 1938,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1938,
-  "output_tokens_details": {
-   "thinking_tokens": 491
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.06614,
- "ms": 15718,
- "seconds": 15.9,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -55,51 +20,21 @@
    "pass": true
   },
   "invented": {
-   "count": 14,
-   "codes": [
-    "ARTDM105",
-    "ARTDM117",
-    "ARTDM136",
-    "ARTDM140",
-    "ARTDM174",
-    "ARTDM180",
-    "ARTDM190",
-    "ARTDM224",
-    "ARTDM295",
-    "BUSMK259",
-    "BUSMK260",
-    "BUSMK261",
-    "BUSMK262",
-    "IDSGN120"
-   ],
-   "flagged": [
-    "ARTDM105",
-    "ARTDM117",
-    "ARTDM136",
-    "ARTDM140",
-    "ARTDM174",
-    "ARTDM180",
-    "ARTDM190",
-    "ARTDM224",
-    "ARTDM295",
-    "BUSMK259",
-    "BUSMK260",
-    "BUSMK261",
-    "BUSMK262",
-    "IDSGN120"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": true,
    "status": "equal",
    "computed": [
-    21.0,
-    21.0
+    12.0,
+    12.0
    ],
    "stated": [
-    21.0,
-    21.0
+    12.0,
+    12.0
    ],
    "against": "program",
    "why": []
@@ -109,9 +44,9 @@
    "pass": true
   },
   "outcomes": {
-   "program": 8,
+   "program": 6,
    "courses": 0,
-   "count": 8,
+   "count": 6,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
@@ -119,7 +54,7 @@
    "pass": true
   },
   "careers": {
-   "count": 6,
+   "count": 3,
    "not_verbatim": [],
    "pass": true
   },
@@ -130,11 +65,11 @@
  },
  "record": {
   "program": {
-   "section_heading": "Certificate of Achievement in Interaction Design for Web and Mobile Platforms",
+   "section_heading": "Certificate of Achievement in Web Design",
    "measure": "units",
    "total_units": {
-    "min": 21,
-    "max": 21
+    "min": 12,
+    "max": 12
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -152,22 +87,17 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "design, develop and publish responsive websites using industry best practices.",
-    "create research and planning an deliverables for interactive media.",
+    "design, develop, and publish responsive website designs using industry best practices.",
+    "create research and planning deliverables for web and mobile projects.",
     "implement visual design, user-centered design, and interaction design concepts.",
-    "apply foundation knowledge in rich-media production.",
-    "qualify for entry-level employment in the interactive design field.",
-    "demonstrate skills in a range of professional interactive media design tools.",
-    "prepare a web portfolio for applying to entry-level interaction design positions.",
-    "discuss business applications for interactive media."
+    "incorporate rich-media into website productions.",
+    "prepare a web portfolio for applying to entry-level jobs in the digital media field.",
+    "gain skills in a range of creative media tools. demonstrate proficiency in a range of professional web design tools."
    ],
    "careers": [
-    "interaction design field",
-    "web design and development",
+    "web design",
     "user experience design (UX)",
-    "user interface design (UI)",
-    "digital product design",
-    "mobile design and development"
+    "user interface design (UI)"
    ]
   },
   "blocks": [
@@ -177,17 +107,10 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 18,
-     "max": 18
+     "min": 12,
+     "max": 12
     },
     "courses": [
-     {
-      "code": "ARTDM105",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
      {
       "code": "ARTDM115",
       "units": 3,
@@ -215,121 +138,34 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "ARTDM174",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "plus at least 3 units from:",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "ARTDM117",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ARTDM136",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ARTDM140",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ARTDM180",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ARTDM190",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ARTDM224",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ARTDM295",
-      "units": 1,
-      "units_max": 4,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BUSMK259",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BUSMK260",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BUSMK261",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BUSMK262",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "IDSGN120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      }
     ]
    }
   ],
   "course_outcomes": [],
   "missing_explained": [],
-  "notes": [
-   "The program record names 'Web Design', a Certificate of Achievement of 8 to fewer than 16 units, but the catalog page is the 'Certificate of Achievement in Interaction Design for Web and Mobile Platforms' at 21 units. The page may be a renamed or expanded successor; a reviewer should confirm it is the right match.",
-   "The catalog prints course codes without a space (e.g. ARTDM115); they are recorded as printed and matched to the closed list (ARTDM 115 etc.).",
-   "The program learning outcomes are copied as printed, including the apparent typo 'planning an deliverables'.",
-   "'interaction design field' is taken from the description ('entry-level employment in the interaction design field') as a career field."
-  ]
+  "notes": []
  },
- "extracted_run": "43353452924"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52914381649",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-web-design-fall-2023",
+  "retrieved": "2026-12-30 22:15-22:17 PT",
+  "match_confidence": 95,
+  "match_why": "the page's heading is the program's title and award, and it prints all 4 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "eaf915a0555cb236489c0b82c84d7fcd0adc00b23d185b5fd27cf7a89081fa2a",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (4 listed)"
+ }
 }

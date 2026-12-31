@@ -4,116 +4,81 @@
  "shape": "adt",
  "title": "Communication Studies",
  "award": "A.A- T Degree",
- "source_url": "https://www.westvalley.edu/catalog/programs/communication-studies-2-0-associate-in-arts-degree-for-transfer.html",
+ "source_url": "https://www.westvalley.edu/catalog/programs/index.html",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7683,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7683,
-    "output_tokens": 2425,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2425,
-  "output_tokens_details": {
-   "thinking_tokens": 816
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.07923,
- "ms": 19851,
- "seconds": 20.4,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 13,
+   "placed": 0,
    "listed": 14,
-   "share": 0.929,
+   "share": 0.0,
    "missing": [
-    "ENGLC1002"
+    "ANTH3",
+    "COMM10",
+    "COMM10H",
+    "COMM12",
+    "COMM20",
+    "COMM4",
+    "COMM7",
+    "COMM8",
+    "COMMC1000",
+    "ENGLC1001",
+    "ENGLC1001H",
+    "ENGLC1002",
+    "PSYCC1000",
+    "SOCI1"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "ANTH3",
+    "COMM10",
+    "COMM10H",
+    "COMM12",
+    "COMM20",
+    "COMM4",
+    "COMM7",
+    "COMM8",
+    "COMMC1000",
+    "ENGLC1001",
+    "ENGLC1001H",
+    "ENGLC1002",
+    "PSYCC1000",
+    "SOCI1"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "COMMC1000H"
-   ],
-   "flagged": [
-    "COMMC1000H"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    18.0,
-    18.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    18.0,
-    18.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     52.0,
-     52.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "minimum": true,
-    "fill": [
-     8.0,
-     8.0
-    ]
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 8,
+   "program": 0,
    "courses": 0,
-   "count": 8,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -123,217 +88,67 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Communication Studies 2.0 Associate in Arts Degree for Transfer",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 18,
-    "max": 18
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
-   },
-   "ge_units": {
-    "min": 34,
-    "max": 34
-   },
-   "electives_fill_degree": true,
-   "outcomes": [
-    "Identify and explain concepts, perspectives, methodologies, and theories of human communication.",
-    "Demonstrate a theoretical and practical understanding of ethical and effective verbal and nonverbal communication.",
-    "Increase communication competency in both personal and professional contexts.",
-    "Analyze and explain how communication effects and creates cultural, gender, ethnic, and racial identities in self and others, specifically, within social, personal, professional, and cultural realities.",
-    "Research, construct, interpret, and implement messages across multiple channels to inform, persuade, negotiate, and engage a diverse audience.",
-    "Demonstrate the ability to understand and apply the various theoretical and pragmatic skills necessary to navigate social interactions within interpersonal, small group, public, intercultural, workplace, and debate contexts.",
-    "Identify and analyze how social and cultural norms and values influence the human communicative process.",
-    "Demonstrate effective communication and presentation skills in a variety of personal and professional settings."
-   ],
-   "careers": [],
-   "degree_total_minimum": true
-  },
-  "blocks": [
-   {
-    "name": "Major Core Requirements",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 6,
-     "max": 6
-    },
-    "courses": [
-     {
-      "code": "COMMC1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "COMMC1000H",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM008",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Major Electives List A",
-    "rule": "choose_courses",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": 9,
-     "max": 9
-    },
-    "courses": [
-     {
-      "code": "COMM004",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM012",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM020",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM010",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "COMM010H",
-        "units": 3,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Major Electives List B (or any course from List A not already used)",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "ANTH003",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM007",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGLC1001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ENGLC1001H",
-        "units": 3,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYCC1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOCI001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
-  "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "ENGL C1002",
-    "why": "not in the text"
-   }
-  ],
-  "notes": [
-   "Codes are written as the catalog prints them without spaces (e.g. COMMC1000 = closed-list COMM C1000, COMM008 = COMM 8, ANTH003 = ANTH 3, SOCI001 = SOCI 1).",
-   "COMMC1000H (Introduction to Public Speaking - Honors) is not in the closed list; marked as a catalog addition.",
-   "The 'Select one' choice between COMMC1000 and COMMC1000H inside the core is recorded as an alternative on one entry.",
-   "ENGLC1001H is printed as a separate row in List B; recorded as the honors alternative of ENGLC1001.",
-   "List B also allows any List A course not already used; those courses are not repeated in the List B block.",
-   "degree_total 60 is taken from the description stating the AA-T 'is a 60-unit program'; reviewer may check whether this should count as the award's printed total.",
-   "Electives fill the degree: 'CSU transferable elective courses are required when the major units plus transfer GE units total is less than 60.' No Cal-GETC unit figure is printed.",
-   "The program learning outcomes come from the page's outcomes tab; 'effects' in the fourth outcome is copied as printed."
-  ]
- },
- "extracted_run": 43142245126,
- "reconciled": [
-  {
-   "field": "ge_units",
-   "was": {
     "min": null,
     "max": null
    },
-   "now": {
-    "min": 34,
-    "max": 34
+   "ge_units": {
+    "min": null,
+    "max": null
    },
-   "words": "California General Education Transfer Curriculum (https://www.westvalley.edu/catalog/general-education/cal-getc.html: SUMMED FROM THE AREAS, no total is printed: West Valley AA-T and AS-T pages print '2. the California General Education Transfer Curriculum pattern (Cal-GETC).' (Sociology AA-T 30972; college page read 43138048261); the Cal-GETC page prints Area 1 '9 semester/12 quarter units', Area 2 '3 semester', Area 3 '6 semester', Area 4 '6 semester', Area 5 '7 semester' and Area 6 '3 semester'; 9 + 3 + 6 + 6 + 7 + 3 = 34 (the same read; Sam's count, Open Asks Sheet 180 card 4, extended in S639))"
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
   },
-  {
-   "field": "degree_total_minimum",
-   "was": null,
-   "now": true,
-   "words": "CSU transferable elective courses are required when the major units plus transfer GE units total is less than 60"
-  }
- ],
- "read_run": "39035604333"
+  "blocks": [],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The 2026-27 catalog prints Communication Studies 2.0 in its place.",
+   "The catalog's list of programs prints two degrees in communication studies, 'Communication Studies 2.0', an 'Associate in Arts Degree for Transfer', and 'Communication Studies', an 'Associate in Arts Degree' of the college's own. That is 43024, which holds its own record and prints 13 of the 14 courses the state lists for this one. The state's file marks this one for teach-out only."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "52886227726",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://www.westvalley.edu/catalog/programs/index.html",
+  "retrieved": "2026-12-30 18:26-18:38 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "9ec0a8425980feef57ba8644ea2b44e5f7d628a4440f5035d87e86f1de5096ad",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (14 listed)"
+ }
 }

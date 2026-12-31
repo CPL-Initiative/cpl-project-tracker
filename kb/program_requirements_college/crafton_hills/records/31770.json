@@ -4,94 +4,62 @@
  "shape": "adt",
  "title": "PHYSICS",
  "award": "A.S. T Degree",
- "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/physics-physic/physics-associate-in-science-for-transfer-degree-as-t",
+ "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7099,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7099,
-    "output_tokens": 1257,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1257,
-  "output_tokens_details": {
-   "thinking_tokens": 263
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.05354,
- "ms": 10561,
- "seconds": 11.1,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 6,
+   "placed": 0,
    "listed": 6,
-   "share": 1.0,
-   "missing": [],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "share": 0.0,
+   "missing": [
+    "MATH252",
+    "MATHC2210",
+    "MATHC2220",
+    "PHYSIC250",
+    "PHYSIC251",
+    "PHYSIC252"
+   ],
+   "unexplained": [
+    "MATH252",
+    "MATHC2210",
+    "MATHC2220",
+    "PHYSIC250",
+    "PHYSIC251",
+    "PHYSIC252"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 4,
-   "codes": [
-    "CSCI110",
-    "CSCI112",
-    "MATH265",
-    "MATH266"
-   ],
-   "flagged": [
-    "CSCI110",
-    "CSCI112",
-    "MATH265",
-    "MATH266"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    36.0,
-    37.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    36.0,
-    37.0
-   ],
-   "against": "program",
-   "why": []
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 4,
+   "program": 0,
    "courses": 0,
-   "count": 4,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
    "heading_printed": false,
@@ -109,22 +77,22 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Associate in Science in Physics 2.0 for Transfer (AS-T) Degree",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 36,
-    "max": 37
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
     "min": null,
     "max": null
@@ -134,105 +102,37 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Communicate concepts and results through well-organized lab reports.",
-    "Apply critical thinking skills and physical methods in solving problems appropriate for lower division physics courses.",
-    "Demonstrate general knowledge of physical concepts and principles appropriate for lower division courses in physics.",
-    "Demonstrate standard laboratory skills and techniques appropriate for lower division courses in physics."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Core Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "PHYSIC 250",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYSIC 251",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYSIC 252",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH C2210",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH C2220",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 252",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 265",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MATH 266",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CSCI 110",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "CSCI 112",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The catalog labels the total 'TOTAL CREDIT HOURS: 36.00-37.00'; this is a credit program, so it is recorded as units (36-37). The range reflects the CSCI 110 (4) or CSCI 112 (3) choice.",
-   "Cal-GETC is named as the required GE pattern, but no GE unit figure and no degree total are printed.",
-   "The page names related fields for a bachelor's degree (Engineering, Astronomy, Astro-Physics, Computer Science, Mathematics) and 'continued study in mathematics and STEM fields'. These are study fields, not careers, so careers is left empty.",
-   "MATH 265, MATH 266, CSCI 110 and CSCI 112 are not in the closed list and are marked as catalog additions."
+   "The 2026-27 catalog prints Physics 2.0 in its place.",
+   "The catalog's list of programs prints one degree for transfer in physics, 'Associate in Science in Physics 2.0 for Transfer (AS-T) Degree'. That is 46553, which holds its own record and prints all 6 courses the state lists for this one."
   ]
  },
- "extracted_run": "39093935031"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52688041637",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+  "retrieved": "2026-12-29 21:36-21:40 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "964d423b6465b047aa7f8b163651d3ada75505a12ce09ec39b45b8df91130c6d",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
+ }
 }

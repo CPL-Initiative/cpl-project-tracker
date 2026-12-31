@@ -4,43 +4,9 @@
  "shape": "certificate",
  "title": "Child Development Teacher",
  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
- "source_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20081",
- "record_shape": 4,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 10749,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 10749,
-    "output_tokens": 2803,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2803,
-  "output_tokens_details": {
-   "thinking_tokens": 1092
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.09906,
- "ms": 23407,
- "seconds": 23.7,
- "parts": null,
+ "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20010",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -54,22 +20,12 @@
    "pass": true
   },
   "invented": {
-   "count": 6,
+   "count": 1,
    "codes": [
-    "CHIL101",
-    "CHIL162",
-    "CHIL166",
-    "CHIL176",
-    "CHIL188",
-    "CHIL215"
+    "CHIL101"
    ],
    "flagged": [
-    "CHIL101",
-    "CHIL162",
-    "CHIL166",
-    "CHIL176",
-    "CHIL188",
-    "CHIL215"
+    "CHIL101"
    ],
    "pass": true
   },
@@ -77,13 +33,14 @@
    "pass": true,
    "status": "equal",
    "computed": [
-    31.0,
-    35.0
+    26.0,
+    29.0
    ],
    "stated": [
-    31.0,
-    35.0
+    26.0,
+    29.0
    ],
+   "against": "program",
    "why": []
   },
   "repeated": {
@@ -101,30 +58,44 @@
    "pass": true
   },
   "careers": {
-   "count": 1,
+   "count": 0,
    "not_verbatim": [],
    "pass": true
+  },
+  "degree": {
+   "status": "n/a"
   },
   "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Child Development Master Teacher - Certificate of Achievement: Miramar",
+   "section_heading": "Child Development Teacher - Certificate of Achievement: Miramar",
    "measure": "units",
    "total_units": {
-    "min": 31,
-    "max": 35
+    "min": 26,
+    "max": 29
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
    "outcomes": [
     "Communicate effectively with children, families, staff, and the community.",
     "Plan and implement developmentally appropriate curriculum for children.",
     "Apply human development growth theories and principles to early childhood settings."
    ],
-   "careers": [
-    "Master Teacher"
-   ]
+   "careers": []
   },
   "blocks": [
    {
@@ -133,8 +104,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 25,
-     "max": 28
+     "min": 21,
+     "max": 21
     },
     "courses": [
      {
@@ -173,13 +144,6 @@
       "catalog_addition": false
      },
      {
-      "code": "CHIL 151",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "CHIL 180",
       "units": 3,
       "units_max": null,
@@ -187,12 +151,24 @@
       "catalog_addition": false
      },
      {
-      "code": "CHIL 215",
+      "code": "CHIL 151",
       "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
-     },
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Concurrent enrollment in (2-4 units total)",
+    "rule": "choose_units",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 4
+    },
+    "courses": [
      {
       "code": "CHIL 270",
       "units": 1,
@@ -201,6 +177,7 @@
        {
         "code": "CHIL 275",
         "units": 1,
+        "units_max": 3,
         "catalog_addition": false
        }
       ],
@@ -209,136 +186,75 @@
     ]
    },
    {
-    "name": "Guiding Young Children",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "specialization",
+    "name": "Select one of the following three options",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CHIL 160",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHIL 161",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHIL 162",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Special Needs",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "specialization",
-    "stated": {
-     "min": null,
-     "max": null
+     "min": 3,
+     "max": 4
     },
     "courses": [
      {
       "code": "CHIL 165",
       "units": 3,
       "units_max": null,
-      "alternatives": [],
+      "alternatives": [
+       {
+        "code": "CHIL 160",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false,
+        "together": "CHIL 160 + CHIL 161",
+        "together_units": null
+       },
+       {
+        "code": "CHIL 161",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false,
+        "together": "CHIL 160 + CHIL 161",
+        "together_units": null
+       }
+      ],
       "catalog_addition": false
      },
-     {
-      "code": "CHIL 166",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Infant/Toddler",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "specialization",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
      {
       "code": "CHIL 175",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "CHIL 176",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Family Life",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "specialization",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CHIL 160",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHIL 161",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHIL 188",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      }
     ]
    }
   ],
   "course_outcomes": [],
   "missing_explained": [],
-  "notes": [
-   "Program title given is 'Child Development Teacher' but the catalog page section is 'Child Development Master Teacher - Certificate of Achievement: Miramar'; reviewer should confirm this page matches the intended award.",
-   "Specializations heading reads 'Select one of the following specializations for a total of 6-7 units: Semester Units: 6.0- 7.0'; each specialization block prints 'Semester Units: 0.0', which appears to be a placeholder, so per-block stated left null.",
-   "Specialization blocks recorded as 'all' because their course units (6 or 7) match the stated 6-7 unit total.",
-   "CHIL 270 (1-4 units) OR CHIL 275 (1-3 units) recorded as one entry; CHIL 275's printed range is 1.0-3.0 but alternatives hold only a single units value (1).",
-   "A '1.0-4.0' line printed before CHIL 270 appears to be the unit total for the CHIL 270/275 choice.",
-   "CHIL 161 is marked '(Historical)' in the catalog.",
-   "Catalog text is cut off mid-course description (CHIL 162); requirements section appears complete.",
-   "Careers entry 'Master Teacher' taken from the summary ('prepares the Master Teacher to coordinate curriculum and staff development')."
-  ]
+  "notes": []
  },
- "extracted_run": "38275241459"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52912168106",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20010",
+  "retrieved": "2026-12-30 21:57-22:06 PT",
+  "match_confidence": 95,
+  "match_why": "the page's heading is the program's title and award, and it prints all 12 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "b621e3ecd2ac0b177df5657501cdeee9133f5f00e0192a7a0e0df35746431330",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (14 listed)"
+ }
 }

@@ -4,106 +4,99 @@
  "shape": "adt",
  "title": "Elementary Teacher Education",
  "award": "A.A- T Degree",
- "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=52",
+ "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=36",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 10613,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 10613,
-    "output_tokens": 3397,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 3397,
-  "output_tokens_details": {
-   "thinking_tokens": 1376
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.11039,
- "ms": 27385,
- "seconds": 27.5,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 18,
+   "placed": 0,
    "listed": 23,
-   "share": 0.783,
+   "share": 0.0,
    "missing": [
     "ART101",
     "ART102",
+    "ART103",
+    "ART105",
+    "ART109",
+    "BIOLOGY3",
+    "CHDEV1",
+    "COMMC1000",
+    "EARTH3",
+    "EDUC1",
+    "EDUC203",
+    "ENGLC1000",
     "ENGLC1001",
+    "ENGLISH102",
+    "GEOG7",
+    "HISTORY11",
+    "HISTORY86",
+    "MATH215",
+    "MUSIC111",
     "PHILOS5",
-    "PHYSSC4"
+    "PHYSSC4",
+    "POLSC1000",
+    "THEATER100"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "course_id": [
-    {
-     "printed": "HISTC1001",
-     "listed": "HISTORY11",
-     "matched_by": "course_id"
-    }
+   "unexplained": [
+    "ART101",
+    "ART102",
+    "ART103",
+    "ART105",
+    "ART109",
+    "BIOLOGY3",
+    "CHDEV1",
+    "COMMC1000",
+    "EARTH3",
+    "EDUC1",
+    "EDUC203",
+    "ENGLC1000",
+    "ENGLC1001",
+    "ENGLISH102",
+    "GEOG7",
+    "HISTORY11",
+    "HISTORY86",
+    "MATH215",
+    "MUSIC111",
+    "PHILOS5",
+    "PHYSSC4",
+    "POLSC1000",
+    "THEATER100"
    ],
-   "pass": true
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "ARTHC1100",
-    "ARTHC1200"
-   ],
-   "flagged": [
-    "ARTHC1100",
-    "ARTHC1200"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    41.0,
-    41.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    41.0,
-    41.0
-   ],
-   "against": "program",
-   "why": []
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 4,
+   "program": 0,
    "courses": 0,
-   "count": 4,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -113,290 +106,67 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Elementary Teacher Education: Integrated Programs",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 41,
-    "max": 41
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
     "min": null,
     "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Demonstrate a familiarity of the legal guidelines and professional ethics for both teachers and students;",
-    "Create age-appropriate lesson plans that conform to the State Academic Content Standards for California Public Schools that are related to the National Standards, as they begin to work toward creating effective environments that support students in learning;",
-    "Compare and contrast teaching styles and teaching philosophies through classroom observations, in an effort to identify and develop their own philosophy and potential style of teaching in a multicultural and diverse educational environment; and",
-    "Transfer to CSU campuses that offer Bachelor’s Degrees in Liberal Studies."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "MAJOR - REQUIRED COURSES",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "BIOLOGY 003",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CH DEV 001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "EDUC 001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGLISH 102",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "HISTORY 086",
-        "units": 3,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST C1001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "POLS C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "List A: Select one course from the following:",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 4,
-     "max": 4
-    },
-    "courses": [
-     {
-      "code": "EARTH 003",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "List B: Select one course from the following:",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "ARTH C1100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ARTH C1200",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ART 103",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART 105",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART 109",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MUSIC 111",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEATER 100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "List C: Select 9 units from the following:",
-    "rule": "choose_units",
-    "minimum": 9,
-    "option_group": null,
-    "stated": {
-     "min": 9,
-     "max": 9
-    },
-    "courses": [
-     {
-      "code": "EDUC 203",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOG 007",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 215",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "ART 101",
-    "why": "not in the text; List B prints ARTH C1100 instead"
-   },
-   {
-    "code": "ART 102",
-    "why": "not in the text; List B prints ARTH C1200 instead"
-   },
-   {
-    "code": "ENGL C1001",
-    "why": "named only in the English AA-T section"
-   },
-   {
-    "code": "HISTORY 11",
-    "why": "not in the text; section prints HIST C1001 instead"
-   },
-   {
-    "code": "PHILOS 5",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHYS SC 4",
-    "why": "not in the text; List A prints only EARTH 003"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The text starts mid-section on page 52; the program heading is not in the excerpt, so section_heading uses the award table name 'Elementary Teacher Education: Integrated Programs' (AA-T, P046335G).",
-   "The 'OR' is printed between ENGLISH 102 and HISTORY 086; recorded as ENGLISH 102 or HISTORY 086. Summing required courses this way (25) plus Lists A-C (16) gives the printed 41 total, but a reviewer should confirm, since PHILOS 5 (closed list) may have been the intended alternative to ENGLISH 102.",
-   "ENGLISH 102 is printed with title 'Academic Writing and Literature', which differs from the closed list title.",
-   "List A prints only one course (EARTH 003); PHYS SC 4 from the closed list may have been dropped from the catalog.",
-   "List C 'Select 9 units' lists exactly 9 units of courses, so effectively all are required.",
-   "The 60-unit ADT statement is generic text for all ADTs and was not recorded as degree_total; ge_units 34 is from the award table 'Cal-GETC (34 units)'.",
-   "The excerpt also contains the English AA-T and Environmental Science AS-T sections, which were not read."
+   "The 2026-27 catalog prints Elementary Teacher Education: Integrated Programs in its place.",
+   "The catalog's list of programs prints one degree for transfer in elementary teacher education, 'Elementary Teacher Education: Integrated Programs AA-T' (PDF p.36). That is 46335, which holds its own record and prints 18 of the 23 courses the state lists for this one."
   ]
  },
- "extracted_run": "44475498778",
  "catalog_year": "2026-2027",
- "source_sha": "9d5fa7c72c6ec961",
- "source_codes": [
-  "ART103",
-  "ART105",
-  "ART109",
-  "BIOLOGY3",
-  "CHDEV1",
-  "COMMC1000",
-  "EARTH3",
-  "EDUC1",
-  "EDUC203",
-  "ENGLC1000",
-  "ENGLC1001",
-  "ENGLISH102",
-  "GEOG7",
-  "HISTORY11",
-  "HISTORY86",
-  "MATH215",
-  "MUSIC111",
-  "POLSC1000",
-  "THEATER100"
- ],
- "source_coverage": 0.826
+ "extracted_run": "52608072813",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=36",
+  "retrieved": "2026-12-29 12:33-12:38 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "eb2eda3fcf496020c39f6ee38f71aedc03a657dc37299ef7672e6d0f18828334",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (23 listed)"
+ }
 }

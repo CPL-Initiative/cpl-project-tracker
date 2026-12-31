@@ -4,55 +4,44 @@
  "shape": "adt",
  "title": "Communication Studies",
  "award": "A.A- T Degree",
- "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=85",
+ "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 8189,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 8189,
-    "output_tokens": 1382,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1382,
-  "output_tokens_details": {
-   "thinking_tokens": 279
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.0604,
- "ms": 11790,
- "seconds": 12.3,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 11,
+   "placed": 0,
    "listed": 11,
-   "share": 1.0,
-   "missing": [],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "share": 0.0,
+   "missing": [
+    "ANTHP102",
+    "COMMC1000",
+    "COMMC1004",
+    "COMMP103",
+    "COMMP105",
+    "COMMP106",
+    "COMMP111",
+    "COMMP140",
+    "COMMP170",
+    "PSYCC1000",
+    "SOCIC1000"
+   ],
+   "unexplained": [
+    "ANTHP102",
+    "COMMC1000",
+    "COMMC1004",
+    "COMMP103",
+    "COMMP105",
+    "COMMP106",
+    "COMMP111",
+    "COMMP140",
+    "COMMP170",
+    "PSYCC1000",
+    "SOCIC1000"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
    "count": 0,
@@ -61,37 +50,17 @@
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    18.0,
-    18.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    18.0,
-    18.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     69.0,
-     69.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "overlap": true
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
@@ -103,8 +72,8 @@
    "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_printed": false,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
@@ -113,159 +82,67 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Communication Studies 2.0 AA-T degree",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 18,
-    "max": 18
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
-    "min": 17,
-    "max": 17
+    "min": null,
+    "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
    "electives_fill_degree": false,
    "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Core Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 6,
-     "max": 6
-    },
-    "courses": [
-     {
-      "code": "COMM C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM C1004",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "List A: Select Three Courses",
-    "rule": "choose_courses",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": 9,
-     "max": 9
-    },
-    "courses": [
-     {
-      "code": "COMM P103",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM P105",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM P106",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM P111",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM P140",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM P170",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "List B: Select One",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "ANTH P102",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOCI C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The excerpt begins mid-section ('order to earn the Communication Studies 2.0 AA-T degree:'); the section's printed heading, description, any program learning outcomes and careers likely fall on the preceding page (page 84) and are not in the text. Section heading was taken from that sentence; outcomes and careers left empty because none appear in the provided text.",
-   "List B also allows 'Any List A course not already used' in addition to ANTH P102, PSYC C1000 and SOCI C1000; List A courses are not repeated in the List B block.",
-   "Page prints 'Total units that may be double counted ....9 units' (with Cal-GETC) and 'Elective (CSU transferable) units 17 units'; the 17 elective units are recorded as degree_elective_units since they sit outside the 18-unit major.",
-   "Section is marked 'Effective Summer 2025' in a 2026-2027 catalog."
+   "The 2026-27 catalog prints Communication Studies 2.0 in its place.",
+   "The catalog's list of programs prints one degree for transfer in communication studies, 'Communication Studies 2.0 (AA-T)' (PDF p.75). That is 43487, which holds its own record and prints all 11 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "39046786897"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52711273803",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+  "retrieved": "2026-12-30 00:23-00:40 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "e8d4be78970d850ff3ac29739d37c0afbd39c1b778a06560e862f07c4f2c08ab",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
 }

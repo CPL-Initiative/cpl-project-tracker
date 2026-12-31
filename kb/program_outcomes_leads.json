@@ -1171,11 +1171,11 @@
   }
  ],
  "rechecks_by_reason": {
-  "college_prints_none": 360,
+  "college_prints_none": 358,
   "catalog_prints_none": 92,
   "program_not_in_the_catalog": 25,
   "only_another_programs_set_is_printed": 18,
-  "outcomes_page_not_read": 15,
+  "outcomes_page_not_read": 17,
   "department_not_known": 4,
   "only_an_assessment_plan_prints_them": 1
  },
@@ -2572,17 +2572,6 @@
    "control_number": "46291",
    "title": "Biotechnology Biomanufacturing Technician",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "reason": "college_prints_none",
-   "why": "its catalog page has the outcomes heading and no outcome under it",
-   "looked": "2026-12-27",
-   "look_again": "2027-28"
-  },
-  {
-   "college": "Irvine Valley College",
-   "slug": "irvine_valley",
-   "control_number": "46292",
-   "title": "Biotechnology Technician",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "reason": "college_prints_none",
    "why": "its catalog page has the outcomes heading and no outcome under it",
    "looked": "2026-12-27",
@@ -4431,17 +4420,6 @@
    "control_number": "42021",
    "title": "American Language Communication for English Language Learners",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "reason": "college_prints_none",
-   "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses",
-   "looked": "2026-12-31",
-   "look_again": "2027-28"
-  },
-  {
-   "college": "Mt. San Antonio College",
-   "slug": "mt_san_antonio",
-   "control_number": "42022",
-   "title": "Surveying Technology",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "reason": "college_prints_none",
    "why": "its catalog page has the outcomes heading and, under it, only a link to the outcomes of the program's courses",
    "looked": "2026-12-31",
@@ -6844,6 +6822,28 @@
    "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
    "looked": "2026-12-30",
    "look_again": "2027-28"
+  },
+  {
+   "college": "Evergreen Valley College",
+   "slug": "evergreen_valley",
+   "control_number": "46457",
+   "title": "Mathematics 2.0",
+   "award": "A.S. T Degree",
+   "reason": "outcomes_page_not_read",
+   "why": "its page was read for its courses, and the outcomes it may print were not read",
+   "looked": "2026-12-31",
+   "look_again": "2026-27"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "control_number": "42022",
+   "title": "Surveying Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "outcomes_page_not_read",
+   "why": "its page was read for its courses, and the outcomes it may print were not read",
+   "looked": "2026-12-31",
+   "look_again": "2026-27"
   }
  ]
 }

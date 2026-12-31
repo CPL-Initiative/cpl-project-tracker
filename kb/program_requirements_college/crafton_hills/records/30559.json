@@ -4,95 +4,70 @@
  "shape": "adt",
  "title": "Mathematics",
  "award": "A.S. T Degree",
- "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/mathematics-math/mathematics-associate-in-science-for-transfer-degree-as-t",
+ "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7406,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7406,
-    "output_tokens": 1439,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1439,
-  "output_tokens_details": {
-   "thinking_tokens": 335
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.0584,
- "ms": 11393,
- "seconds": 11.9,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 8,
+   "placed": 0,
    "listed": 10,
-   "share": 0.8,
+   "share": 0.0,
    "missing": [
+    "CSCI110",
+    "CSCI120",
+    "MATH252",
+    "MATH265",
+    "MATH266",
+    "MATHC2210",
+    "MATHC2220",
+    "PHYSIC250",
     "STATC1000",
     "STATC1000H"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "CSCI110",
+    "CSCI120",
+    "MATH252",
+    "MATH265",
+    "MATH266",
+    "MATHC2210",
+    "MATHC2220",
+    "PHYSIC250",
+    "STATC1000",
+    "STATC1000H"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 3,
-   "codes": [
-    "CIS113",
-    "CSCI112",
-    "CSCI240"
-   ],
-   "flagged": [
-    "CIS113",
-    "CSCI112",
-    "CSCI240"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    24.0,
-    25.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    24.0,
-    25.0
-   ],
-   "against": "program",
-   "why": []
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 3,
+   "program": 0,
    "courses": 0,
-   "count": 3,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
    "heading_printed": false,
@@ -110,22 +85,22 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Associate in Science in Mathematics 2.0 for Transfer (AS-T) Degree",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 24,
-    "max": 25
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
     "min": null,
     "max": null
@@ -135,134 +110,37 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Recognize, define, and apply formal mathematical notation to explain mathematical ideas.",
-    "Successfully perform multivariate calculations, such as differentiation and integration, in both theoretical and applied settings.",
-    "Apply critical thinking skills to analyze, interpret, and solve a variety of mathematical problems."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Core Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "MATH C2210",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH C2220",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 252",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 265",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 266",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "List A Courses",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 4
-    },
-    "courses": [
-     {
-      "code": "CIS 113",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CSCI 110",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CSCI 112",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CSCI 120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CSCI 240",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PHYSIC 250",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "STAT C1000",
-    "why": "not in the text"
-   },
-   {
-    "code": "STAT C1000H",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "Catalog prints 'TOTAL CREDIT HOURS: 24.00-25.00'; these are credit units, recorded as total_units 24-25.",
-   "Closed list codes CSCI110 and CSCI120 matched to catalog's 'CSCI 110' and 'CSCI 120' (spacing difference only).",
-   "List A rule: 'Students must complete 3-4 units from the following courses in List A'; recorded as choose_units minimum 3 with stated 3-4.",
-   "Cal-GETC named as GE pattern; no GE units or whole-degree total printed.",
-   "Fields named in the description (engineering, physics, computer science, statistics) are fields of bachelor's study, not careers, so careers left empty."
+   "The 2026-27 catalog prints Mathematics 2.0 in its place.",
+   "The catalog's list of programs prints one degree for transfer in mathematics, 'Associate in Science in Mathematics 2.0 for Transfer (AS-T) Degree'. That is 46391, which holds its own record and prints 8 of the 11 courses the state lists for this one."
   ]
  },
- "extracted_run": "39093935031"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52688041637",
+ "hand_filed": {
+  "batch": "reread_20261231_namesake",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+  "retrieved": "2026-12-29 21:36-21:40 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/namesake-pages-s881",
+   "by": "S881, the page reader's runs of 2026-12-24 to 2026-12-31",
+   "filed_by": "S881, 2026-12-31"
+  },
+  "staged_sha256": "2c9d0ef0d805a598380a61bd7c45c445a305c32bee380e81cc60a9b1d3e3db13",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
 }

@@ -405,19 +405,20 @@ Print Options
 WELD 1 Safety 3
 Program Coordinator: Pat Doe
 Pat Doe, (555) 555-0123
+Pat Doe, 555/555-0123
 Dean: Sam Roe
 Total Units 3
 Contact Us
 Pat Doe"""
 _part = {"from": "^Welding Certificate\\nPrint", "to": "^Contact"}
 _left = "(a line left out: it may name staff)"
-_want = "\n".join(["Welding Certificate", "Print Options", "WELD 1 Safety 3", _left, _left, _left, "Total Units 3"])
+_want = "\n".join(["Welding Certificate", "Print Options", "WELD 1 Safety 3", _left, _left, _left, _left, "Total Units 3"])
 check("Physics" in _printed({"kind": "html", "text": _page}) and "Pat Doe" in _printed({"kind": "html", "text": _page}),
       "a short page with no part prints whole, which is why a page that names staff takes one")
 for _kind in ({"kind": "html", "text": _page}, {"kind": "html", "text": _page, "capture_view": True},
               {"kind": "html", "text": _page, "cq_view": {"entry": {"id": 7, "text": "Welding Certificate"}, "codes": ["WELD 1"]}}):
     _out = _printed({**_kind, "part": _part})
-    check("--- the lines the plan names (7 of 11) ---\n%s\n" % _want in _out and "Pat" not in _out and "Physics" not in _out and "Contact" not in _out,
+    check("--- the lines the plan names (8 of 12) ---\n%s\n" % _want in _out and "Pat" not in _out and "Physics" not in _out and "Contact" not in _out,
           "a page's part prints that part alone, with no contact line: %s" % sorted(set(_kind) - {"kind", "text"}))
 _out = _printed({"kind": "html", "text": "x", "part": {"only": "welding"}, "cq_view": {
     "entry": {"id": 7, "text": "Welding Certificate"}, "rows": ["block 0 depth 1 row WELD 1"], "more_programs": [{"id": 8, "text": "Welding A.S."}, {"id": 9, "text": "Art"}]}})
@@ -442,7 +443,7 @@ check("the lines" not in _printed({"kind": "html", "access": "refused", "text": 
 _sets = [line for line in open(cpr.__file__, encoding="utf-8").read().split("\n") if re.search(r'\["answers"\], .*= ', line)]
 check(len(_sets) == 3 and all('["part"]' in line.split(" = ")[0] and '"part"' in line.split(" = ")[1] for line in _sets),
       "the plan's part goes with each page the reader prints: a page it asks for or follows, a form's answer, and the pages after it: %r" % _sets)
-check(_printed({"kind": "html", "text": _page, "part": [{"only": "^WELD 1"}, {"only": "^Total"}]}).count("--- the lines the plan names (1 of 11) ---") == 2,
+check(_printed({"kind": "html", "text": _page, "part": [{"only": "^WELD 1"}, {"only": "^Total"}]}).count("--- the lines the plan names (1 of 12) ---") == 2,
       "a page may name several parts")
 
 # "markup" (S880): what a click would open, read from the page's own markup (Cerritos's CSLO Statements page).
