@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-27_s880_plo_round_7.sql",
+ "name": "s880_plo_round_7",
+ "version": "20261231061136",
+ "sha256": "950e04cee8882adcf3cdf6c0b2ff59504c2199e2b459970390b07f607f8b0be8",
+ "run": "52913641405",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.program_requirement_records": 128
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.program_requirement_records": "public.program_requirement_records_backup_m20261231061136"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"returned\":{\"Los Angeles City College\":2,\"Cerritos College\":1,\"Mt. San Antonio College\":3,\"Skyline College\":10,\"Compton College\":12,\"West Los Angeles College\":1,\"Los Angeles Southwest College\":1,\"Porterville College\":8,\"Long Beach City College\":1,\"Taft College\":3,\"College of the Canyons\":4,\"Chaffey College\":2,\"American River College\":9,\"Palomar College\":1,\"Pasadena City College\":5,\"Chabot College\":5,\"Modesto Junior College\":1,\"Lemoore College\":3,\"West Valley College\":1,\"Yuba College\":2,\"Folsom Lake College\":5,\"San Diego Mesa College\":7,\"Barstow Community College\":1,\"Orange Coast College\":3,\"College of the Siskiyous\":2,\"Lassen College\":5,\"College of the Desert\":10,\"Berkeley City College\":20}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
