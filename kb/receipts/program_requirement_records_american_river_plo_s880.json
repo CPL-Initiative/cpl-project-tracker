@@ -12,7 +12,7 @@
   "kb/program_outcomes_printed/american_river.json"
  ],
  "counts": {
-  "records": 364,
+  "records": 367,
   "programs_filled": 9,
   "outcomes_added": 70,
   "by_rule": {
@@ -24,7 +24,7 @@
     "rule": "the record's own catalog page prints the set; the page prints no control number"
    }
   },
-  "kept_as_they_are": 355,
+  "kept_as_they_are": 358,
   "left_with_none": 0,
   "left_with_none_by_reason": {}
  },
@@ -146,6 +146,13 @@
    "title": "Art",
    "award": "A.A. Degree",
    "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04543",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "holds": 5,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
@@ -727,6 +734,13 @@
    "title": "Firefighter Recruit Academy",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "holds": 16,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16714",
+   "title": "Social Sciences",
+   "award": "A.A. Degree",
+   "holds": 6,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
@@ -2342,6 +2356,13 @@
   {
    "control_number": "44531",
    "title": "Mental Behavioral Health",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44845",
+   "title": "Cal-GETC",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "holds": 5,
    "why": "the record already holds outcomes; it keeps them and takes nothing"

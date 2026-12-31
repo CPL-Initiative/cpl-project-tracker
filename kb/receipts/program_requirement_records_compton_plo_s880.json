@@ -12,7 +12,7 @@
   "kb/program_outcomes_printed/compton.json"
  ],
  "counts": {
-  "records": 83,
+  "records": 86,
   "programs_filled": 12,
   "outcomes_added": 83,
   "by_rule": {
@@ -31,7 +31,7 @@
     "rule": "the record's own catalog page prints one set for a program, and the record is one of the program's options"
    }
   },
-  "kept_as_they_are": 61,
+  "kept_as_they_are": 64,
   "left_with_none": 10,
   "left_with_none_by_reason": {
    "its entry in the catalog prints no outcomes": 9,
@@ -222,6 +222,13 @@
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
+   "control_number": "37970",
+   "title": "Automotive Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
    "control_number": "38037",
    "title": "Air Conditioning and Refrigeration",
    "award": "A.S. Degree",
@@ -257,6 +264,13 @@
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
+   "control_number": "38172",
+   "title": "Cosmetology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
    "control_number": "38173",
    "title": "General Science",
    "award": "A.S. Degree",
@@ -268,6 +282,13 @@
    "title": "Machine Tool Technology: Numerical Control Programmer option",
    "award": "A.S. Degree",
    "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38175",
+   "title": "Physical Science",
+   "award": "A.S. Degree",
+   "holds": 3,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
