@@ -1695,6 +1695,14 @@
     return loadLandingPages().then(function () { return landingPages.mail ? landingPages.mail[normCollege(college)] || {} : null; });
   }
 
+  /* The letter that goes with a request (cpl_letter.js), read when it is asked for; null where it did not load. */
+  function loadLetter() {
+    return new Promise(function (ok) {
+      function got() { ok(window.CPL_LETTER || null); }
+      if (window.CPL_LETTER || !(window.CPL_TABS || {}).loadScript) got(); else window.CPL_TABS.loadScript("cpl_letter.js", "CPL_LETTER", got);
+    });
+  }
+
   /* An exhibit in words: its credential (or title), then its CPL type in sentence case. */
   function exhibitName(e) { return String((e && (e.credential || e.title || e.exhibit)) || "An exhibit"); }
   function exhibitType(e) {
@@ -3752,7 +3760,7 @@
   var wayFigures = {};
   var PARTS = {
     tile: roepTile, equivalent: roepUnitNotes, outcomes: roepOutcomes, termMap: roepReadMap, stack: roepStack, certs: roepCerts,
-    checks: roepChecks, side: openSideBody, bar: openGetCreditBar, contacts: collegeContacts, online: cvcLookup,
+    checks: roepChecks, side: openSideBody, bar: openGetCreditBar, contacts: collegeContacts, letter: loadLetter, online: cvcLookup,
     asks: roepAsk, name: roepTitle, learn: courseOutcomes, official: officialText, coci: fillCourseDesc, elsewhere: elsewhere,
     shared: sharedIds, transfers: transfersTo, source: outcomeSource, day: outcomeDay, sourceOf: OUT_SOURCE,
     exhibit: { name: exhibitName, type: exhibitType, groups: creditGroups, of: creditSays, through: creditVersionOf, says: creditVersionWords, opens: function (e) { return EXHIBIT_CODE.test(String((e && e.exhibit) || "").trim()); }, most: EXHIBIT_MAX },

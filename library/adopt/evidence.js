@@ -341,6 +341,29 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { note.textContent = "Link copied"; }, no); else no();
   }
 
+  /* The letter that hands this page to the college (cpl_letter.js): a person copies it or opens it in their own email.
+     The CPL coordinator's address comes from the college contacts, read the first time the letter opens. */
+  function coordinator(college) {
+    return json(REST + "/map_college_contacts_pub?select=college,cpl_coordinator_email", { headers: { apikey: ANON, Authorization: "Bearer " + ANON } }).then(function (rows) {
+      var hit = rows.filter(function (r) { return same(r.college, college); })[0], mail = String((hit && hit.cpl_coordinator_email) || "").trim();
+      return { email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? mail : "" };
+    }, function () { return null; });
+  }
+  function letter(m, url, go, room) {
+    if (!go || !room || !window.CPL_LETTER) return;
+    go.hidden = false;
+    go.onclick = function () {
+      room.hidden = !room.hidden; go.setAttribute("aria-expanded", String(!room.hidden));
+      if (room.hidden || room.querySelector("textarea")) return;
+      room.innerHTML = '<p role="status">Reading the contacts…</p>';
+      coordinator(m.college).then(function (contact) {
+        room.innerHTML = "";
+        room.appendChild(window.CPL_LETTER.node({ college: m.college, code: m.code, title: m.title, credentials: [{ name: m.cert, at: m.awards.map(function (a) { return a.college; }) }],
+          evidence: { url: new URL(url, location.href).href, compared: m.compared && m.total > 0, confidence: m.overall, draft: !!(window.CPL_EXHIBIT_DRAFT && m.card) } }, contact));
+      });
+    };
+  }
+
   /* A long quote folds at five lines, four on a phone; its word opens the rest. A quote that fits never shows the word. */
   function fold(root) {
     Array.prototype.forEach.call(root.querySelectorAll(".ev-tbl .ev-q"), function (q) {
@@ -372,6 +395,7 @@
       var it = address({ credential: m.cert, issuer: m.issuer, college: m.college, course: m.code });
       $("ev-copy").onclick = function () { copy(it, $("ev-copied")); };
       $("ev-catalog").href = it.replace("/evidence/?", "/?");
+      letter(m, it, $("ev-letter"), $("ev-letter-box"));
       $("ev-body").innerHTML = page(m);
       if (window.CPL_EXHIBIT_DRAFT && m.card) window.CPL_EXHIBIT_DRAFT.wire($("ev-body"), window.CPL_EXHIBIT_DRAFT.draft(m));
       fold($("ev-body"));
