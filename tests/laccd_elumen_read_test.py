@@ -314,6 +314,99 @@ RECALL_FLOOR_ALL = 0.91
 RECALL_FLOOR_EACH = 0.89
 
 
+@check("a hyphen between two digits stands inside the number: KIN 386-1 is the program file's KIN3861, never KIN 1 (S881)")
+def _():
+    for a, b in (("KIN 386-1", "KIN3861"), ("CINEMA 009-2", "CINEMA0092"), ("JOURNAL 219-3", "JOURNAL2193")):
+        assert R.join_key(a) == R.join_key(b), (a, b, R.join_key(a), R.join_key(b))
+    assert len({R.join_key(c) for c in ("KIN 386-1", "KIN 392-1", "KIN 301-1", "KIN 386-2", "KIN 1")}) == 5
+    assert (R.join_key("KIN-A11"), R.join_key("PLNT SC 710"), R.join_key("A S L001")) == ("KINA|11", "PLNTSC|710", "ASL|1")
+    assert (R.hyphen_part("JOURNAL 219-3"), R.hyphen_part("JOURNAL 219"), R.hyphen_part("KIN-A11")) == ("3", None, None)
+    act = {"here": {"by_key": {R.join_key("JOURNAL 219-1"): "JOURNAL 219-1"}, "by_norm": {"JOURNAL 219": "JOURNAL 219-1"}}}
+    ref = {"slugs": {"here": {"titles": {}, "controls": {"CCC000000001": R.join_key("JOURNAL 219-1")}}},
+           "ctrl_college": {"CCC000000001": "111"}, "mis_of_slug": {"here": "111"}}
+    for control in (None, "CCC000000001"):   # norm_code drops the part, and a number may name a sibling part
+        m = R.confidence_of("JOURNAL 219-3", "Techniques For Staff Editors III", control, "here", act, ref)
+        assert m["record_code"] is None and "no_code_match" in m["flags"], (control, m)
+    assert R.confidence_of("JOURNAL 219-1", "Techniques", "CCC000000001", "here", act, ref)["confidence"] == 95
+
+
+@check("the letters after a number are part of it, four of them or a space before them: ANT 001 L is the lab, never ANT 001 (S881)")
+def _():
+    assert R.join_key("ANT 001 L") == R.join_key("ANT 001L") == "ANT|1L" and R.join_key("ANT 001") == "ANT|1"
+    assert R.join_key("MATH 300PLUS") == R.join_key("MATH300PLUS") == "MATH|300PLUS"
+    assert R.join_key("PLNT SC 710") == "PLNTSC|710" and R.join_key("ESL PRON") is None
+    act = {"here": {"by_key": {R.join_key(c): c for c in ("ANT 001", "ANT 001L")}, "by_norm": {"ANT 001": "ANT 001"}}}
+    ref = {"slugs": {"here": {"titles": {}, "controls": {}}}, "ctrl_college": {}, "mis_of_slug": {"here": "111"}}
+    m = R.confidence_of("ANT 001 L", "Biological Anthropology Laboratory", None, "here", act, ref)
+    assert m["record_code"] == "ANT 001L" and "code_norm_only" not in m["flags"], m
+
+
+@check("self-recall: each outline of the filed LACCD read with a hyphenated number is filed under the code it prints; by code AND "
+       "title the state's list names one course for at least 430 of the 453, and two for none (S881)")
+def _():
+    import collections
+    import glob
+    ref, act = R.coci_reference(xlsx=None), R.active_courses()
+    state = collections.defaultdict(list)   # (slug, key) -> the titles of the active courses the state lists there
+    for slug in R.TENANTS.values():
+        doc = json.load(open(os.path.join(ROOT, "kb", "status", "subject_courses", slug + ".json"), encoding="utf-8"))
+        at = {c: i for i, c in enumerate(doc["columns"])}
+        for subject, rows in doc["codes"].items():
+            for r in rows:
+                if r[at["control"]]:
+                    state[(slug, R.join_key("%s %s" % (subject, r[at["number"]])))].append(r[at["title"]])
+    n, away = collections.Counter(), []
+    for path in sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "laccd", "read_*.json"))):
+        for row in json.load(open(path, encoding="utf-8"))["rows"]:
+            if not re.search(r"\d-\d", row["code_printed"] or ""):
+                continue
+            home = ref["info"][R.TENANTS[row["tenant"]]]
+            col, m, _flags = R.scored(row["code_printed"], row["title"], row["control_number"], home, act, ref)
+            if R.join_key(m["record_code"] or row["code_printed"]) != R.join_key(row["code_printed"]):
+                away.append((col["slug"], row["code_printed"], m["record_code"]))
+            both = [t for t in state[(col["slug"], R.join_key(row["code_printed"]))] if R.titles_agree(row["title"], t)]
+            n["own" if len(both) == 1 else "two" if both else "not by both"] += 1
+    # Southwest's KIN 217-1, Self Defense Skills I, prints the number of its KIN 217, Self-Defense Skills: the same course.
+    assert away == [("los_angeles_southwest", "KIN 217-1", "KIN 217")], away
+    assert sum(n.values()) == 453 and n["own"] >= 430 and n["two"] == 0, dict(n)
+
+
+@check("a course in the catalog and on the state's list both is one of the college's own, as one on the list alone is (S881)")
+def _():
+    doc = json.load(open(os.path.join(ROOT, "kb", "status", "subject_courses", "los_angeles_city.json"), encoding="utf-8"))
+    at = {c: i for i, c in enumerate(doc["columns"])}
+    listed = {r[at["control"]].strip().upper(): r[at["listed"]] for rows in doc["codes"].values() for r in rows
+              if r[at["control"]] and r[at["title"]] and r[at["listed"]] in ("COCI", "Both")}
+    assert "Both" in listed.values() and set(R.CollegeCourses().get("los_angeles_city")) == set(listed)
+
+
+@check("the move of 2026-12-31: 678 rows of the filed read go to the code their outline prints, each to a course and kind of its own, "
+       "in one UPDATE, and the undo is the same list backward (S881)")
+def _():
+    import glob
+    base = os.path.join(ROOT, "kb", "migrations", "2026-12-31_s881_hyphen_numbers")
+    rec = json.load(open(base + "_receipt.json", encoding="utf-8"))
+    there, undo = (open(base + end, encoding="utf-8").read() for end in (".sql", "_rollback.sql"))
+    printed = {}
+    for path in glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "laccd", "read_46277024152_p*of9.json")):
+        for r in json.load(open(path, encoding="utf-8"))["rows"]:
+            for kind, fp in (("slo", r["fingerprint"]), ("objective", r["objectives_fingerprint"])):
+                printed.setdefault((r["college"], r["code"], kind, fp, r["title"]), set()).add(r["code_printed"])
+
+    def marks(code, confidence, flags):
+        return "'%s', %d, %s" % (code, confidence, "array[%s]::text[]" % ",".join("'%s'" % f for f in flags) if flags else "'{}'::text[]")
+    homes = set()
+    for i, kind, md5, college, title, code, conf, flags, new, new_conf, new_flags in rec["moved"]:
+        before, after = marks(code, conf, flags), marks(new, new_conf, new_flags)
+        assert "(%d, '%s', '%s', %s, %s)" % (i, md5, college, before, after) in there, (i, code, new)
+        assert "(%d, '%s', '%s', %s, %s)" % (i, md5, college, after, before) in undo, (i, code, new)
+        assert R.join_key(new) in {R.join_key(c) for c in printed[(college, code, kind, md5, title)]}, (i, title, code, new)
+        homes.add((college, R.join_key(new), kind))
+    assert len(rec["moved"]) == len(homes) == 678, (len(rec["moved"]), len(homes))
+    for text in (there, undo):
+        assert text.count("update public.course_outcomes") == 1 and "one update from one list" in text.lower(), text[:900]
+
+
 @check("self-recall: COCI's LACCD rows reach 95 at their own college at the floor, and never pass 30 at City")
 def _():
     import csv

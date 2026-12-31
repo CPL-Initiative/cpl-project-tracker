@@ -195,16 +195,32 @@ def tenant_of(item: dict) -> str | None:
 def join_key(code: str | None) -> str | None:
     """Subject letters with no spaces, then the number without leading zeros: "PLNT SC 710", "A S L001" and "ASL 1"
     read PLNTSC|710, ASL|1, ASL|1. norm_code keeps one word of a subject ("SC 710"), so two subjects can share it;
-    this key is tried first, norm_code after it."""
-    up = (code or "").upper().strip()
+    this key is tried first, norm_code after it. A hyphen between two digits stands inside the number: the outline's and
+    the state list's KIN 386-1 is the program file's KIN3861, and both read KIN|3861 (S881: KIN 386-1 had read KIN|1, so
+    358 of the LACCD read's 453 outlines with such a number were filed under another course). Up to four letters after the
+    digits are in the number, and a space before them is not: MATH 300PLUS reads MATH|300PLUS, and ANT 001 L is the state
+    list's ANT 001L, never ANT 001."""
+    up = re.sub(r"(?<=\d)-(?=\d)", "", (code or "").upper().strip())
     # The number starts at its first digit, so a letter before it joins the subject on both sides ("A S L001" and
     # "A S L 001" read ASL|1; RCCD's "KIN-A11" reads KINA|11).
-    m = re.match(r"^(.*?)[ \-]*(\d{1,4}(?:[A-Z]{1,3}\d{0,2})?)$", up)
+    m = re.match(r"^(.*?)[ \-]*(\d{1,5}(?: ?[A-Z]{1,4}\d{0,2})?)$", up)
     if not m or not m.group(1):
         return None
     subj = re.sub(r"[^A-Z]", "", m.group(1))
-    num = re.sub(r"^0+(?=\d)", "", m.group(2))
+    num = re.sub(r"^0+(?=\d)", "", m.group(2).replace(" ", ""))
     return "%s|%s" % (subj, num) if subj else None
+
+
+def hyphen_part(code: str | None) -> str | None:
+    """What a hyphenated course number holds after its hyphen: "3" of JOURNAL 219-3, None of JOURNAL 219. norm_code drops
+    it, so a join on norm_code asks that it agree (S881: JOURNAL 219-3 had joined JOURNAL 219-1)."""
+    m = re.search(r"\d-(\d+[A-Z]*)\s*$", (code or "").upper())
+    return m.group(1) if m else None
+
+
+def sibling_part(a: str | None, b: str | None) -> bool:
+    """Two codes that each print a part after the hyphen, and not the same one: JOURNAL 218-3 and JOURNAL 218-1."""
+    return bool(hyphen_part(a) and hyphen_part(b) and hyphen_part(a) != hyphen_part(b))
 
 
 # A college whose eLumen tenant prints a campus letter before a zero-padded number, and a period where the number has
@@ -285,7 +301,8 @@ class CollegeCourses(dict):
                 at = {name: i for i, name in enumerate(doc["columns"])}
                 for rows in doc["codes"].values():
                     for r in rows:
-                        if r[at["listed"]] == "COCI" and r[at["control"]] and r[at["title"]]:
+                        # "Both" is on the state's list and in the catalog (S881: read as neither, such a course scored 30).
+                        if r[at["listed"]] in ("COCI", "Both") and r[at["control"]] and r[at["title"]]:
                             out[r[at["control"]].strip().upper()] = r[at["title"]]
             self[slug] = out
         return self[slug]
@@ -405,7 +422,8 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
     c_mis, s_mis = (ref.get("ctrl_college") or {}).get(ctrl), (ref.get("mis_of_slug") or {}).get(slug)
     other = bool(c_mis and s_mis and c_mis != s_mis)
     ck = None if other else sref["controls"].get(ctrl)
-    if ck and ck in act["by_key"]:
+    # The state files one number under 218-1 and 218-3 at Los Angeles Harbor College: the part the outline prints decides.
+    if ck and ck in act["by_key"] and not sibling_part(code, act["by_key"][ck]):
         return {"match": "control_number", "confidence": CONF_CONTROL, "flags": [], "record_code": act["by_key"][ck],
                 "coci_title": sref["titles"].get(ck)}
     flags = ["control_other_college"] if other else []
@@ -424,7 +442,7 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
     elif ck2 and ck2 in act["by_key"]:
         matched, how = act["by_key"][ck2], "code"
         flags.append("campus_prefix_dropped")
-    elif n and n in act["by_norm"]:
+    elif n and n in act["by_norm"] and hyphen_part(code) == hyphen_part(act["by_norm"][n]):
         matched, how = act["by_norm"][n], "norm_code"
         flags.append("code_norm_only")
     else:
