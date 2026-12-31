@@ -1,0 +1,16 @@
+{
+ "run": "53055748224",
+ "at": "2026-12-31T23:34:33Z",
+ "tenants": [
+  {
+   "tenant": "ccc",
+   "signed_in": true,
+   "departments": 71,
+   "listed": 25,
+   "deactivated": 0,
+   "read": 25,
+   "unread": 0,
+   "stopped": null
+  }
+ ]
+}
