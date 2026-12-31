@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-30T07:18:51.085296+00:00",
+  "scraped_at": "2026-12-31T07:18:04.842062+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 35657,
+    "jst": 35661,
     "star_colleges": 93
   },
   "computed_star_colleges": 94,
@@ -132,7 +132,7 @@
     },
     "College of the Desert": {
       "vets": 264,
-      "jst": 437,
+      "jst": 438,
       "star": true
     },
     "Santa Ana College": {
@@ -330,6 +330,11 @@
       "jst": 176,
       "star": true
     },
+    "Los Angeles Southwest College": {
+      "vets": 67,
+      "jst": 70,
+      "star": true
+    },
     "Los Angeles Harbor College": {
       "vets": 114,
       "jst": 206,
@@ -348,11 +353,6 @@
     "College of San Mateo": {
       "vets": 181,
       "jst": 182,
-      "star": true
-    },
-    "Los Angeles Southwest College": {
-      "vets": 67,
-      "jst": 70,
       "star": true
     },
     "Reedley College": {
@@ -422,7 +422,7 @@
     },
     "College of the Redwoods": {
       "vets": 108,
-      "jst": 90,
+      "jst": 93,
       "star": true
     },
     "Madera College": {
@@ -555,15 +555,15 @@
       "jst": 14,
       "star": false
     },
-    "Taft College": {
-      "vets": 29,
-      "jst": 12,
-      "star": false
-    },
     "Feather River College": {
       "vets": 12,
       "jst": 12,
       "star": true
+    },
+    "Taft College": {
+      "vets": 29,
+      "jst": 12,
+      "star": false
     },
     "Imperial Valley College": {
       "vets": 561,
@@ -575,11 +575,6 @@
       "jst": 1,
       "star": false
     },
-    "Palomar College": {
-      "vets": 1091,
-      "jst": 0,
-      "star": false
-    },
     "Folsom Lake College": {
       "vets": 80,
       "jst": 0,
@@ -587,6 +582,11 @@
     },
     "Cosumnes River College": {
       "vets": 138,
+      "jst": 0,
+      "star": false
+    },
+    "Palomar College": {
+      "vets": 1091,
       "jst": 0,
       "star": false
     }

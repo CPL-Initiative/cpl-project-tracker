@@ -80,7 +80,7 @@
       "title": "Web Programming: JavaScript",
       "id_system": "M-ID",
       "recorded_discipline": "Graphic Arts",
-      "members": 6,
+      "members": 7,
       "subject_codes": [
         "CIS",
         "CS"
@@ -558,7 +558,7 @@
       "title": "Programmable Logic Controllers",
       "id_system": "M-ID",
       "recorded_discipline": "Industrial Maintenance",
-      "members": 20,
+      "members": 21,
       "subject_codes": [
         "ELECT",
         "ETEC"
@@ -1479,6 +1479,28 @@
       "members_say": null
     },
     {
+      "id": "THES M1015",
+      "title": "Advanced Principles of Stage and Screen Combat",
+      "id_system": "M-ID",
+      "recorded_discipline": "Stagecraft",
+      "members": 7,
+      "subject_codes": [
+        "DRAM",
+        "THEA"
+      ],
+      "member_disciplines": {
+        "Drama/Theater Arts": 1,
+        "Theater Arts": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Drama/Theater Arts": 1,
+        "Theater Arts": 1
+      },
+      "decidable": false,
+      "why": "the members disagree among themselves (Drama/Theater Arts and Theater Arts), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
+      "members_say": null
+    },
+    {
       "id": "ARTD M1008",
       "title": "Graphic Design-Visual Communication: Typography",
       "id_system": "M-ID",
@@ -1609,28 +1631,6 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Business and Law), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
-      "members_say": null
-    },
-    {
-      "id": "THES M1015",
-      "title": "Advanced Principles of Stage and Screen Combat",
-      "id_system": "M-ID",
-      "recorded_discipline": "Stagecraft",
-      "members": 6,
-      "subject_codes": [
-        "DRAM",
-        "THEA"
-      ],
-      "member_disciplines": {
-        "Drama/Theater Arts": 1,
-        "Theater Arts": 1
-      },
-      "member_disciplines_on_long_codes": {
-        "Drama/Theater Arts": 1,
-        "Theater Arts": 1
-      },
-      "decidable": false,
-      "why": "the members disagree among themselves (Drama/Theater Arts and Theater Arts), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {

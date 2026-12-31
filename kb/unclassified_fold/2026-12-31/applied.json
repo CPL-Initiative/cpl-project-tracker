@@ -1,0 +1,202 @@
+{
+  "folded": [
+    {
+      "raw": "ACCTG 001-Introductory Accounting I - Credit By Exam",
+      "assigned": "Introductory Accounting I",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-30T15:39:08.23785+00:00"
+    },
+    {
+      "raw": "BUS 005-Business Law I - Credit by Exam",
+      "assigned": "Business Law I",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-30T15:39:08.23785+00:00"
+    },
+    {
+      "raw": "CLEP Financial Accounting Examination",
+      "assigned": "CLEP Financial Accounting",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-30T15:39:08.23785+00:00"
+    }
+  ],
+  "superseded": [
+    {
+      "raw": "AG 120\tIntroduction to Agriculture Education - Industry Certification",
+      "assigned": "Introduction to Agriculture Education",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "spellings": [
+        "AG 120\tIntroduction to Agriculture Education - Industry Certification"
+      ],
+      "disagreeing": [
+        "AG 120\tIntroduction to Agriculture Education - Industry Certification"
+      ],
+      "displaced": [
+        "Introduction to Agriculture Education (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "AGM 262\tHydraulics/Pneumatics - Industry Certification",
+      "assigned": "Hydraulics and Pneumatics",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "spellings": [
+        "AGM 262\tHydraulics/Pneumatics - Industry Certification"
+      ],
+      "disagreeing": [
+        "AGM 262\tHydraulics/Pneumatics - Industry Certification"
+      ],
+      "displaced": [
+        "Hydraulics and Pneumatics (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "EHS 281\tAdvanced Floral Design - Industry Certification",
+      "assigned": "Floral Design Advanced",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "spellings": [
+        "EHS 281\tAdvanced Floral Design - Industry Certification"
+      ],
+      "disagreeing": [
+        "EHS 281\tAdvanced Floral Design - Industry Certification"
+      ],
+      "displaced": [
+        "Floral Design Advanced (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "ELTEC 221\tInstrumentation Devices and Systems - Industry Certification",
+      "assigned": "Instrumentation Devices and Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "spellings": [
+        "ELTEC 221\tInstrumentation Devices and Systems - Industry Certification"
+      ],
+      "disagreeing": [
+        "ELTEC 221\tInstrumentation Devices and Systems - Industry Certification"
+      ],
+      "displaced": [
+        "Instrumentation Devices and Systems (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "FTECH 308\tFire Service Career Development/Promotions - Industry Certification",
+      "assigned": "Fire Science Career Development Promotions",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "spellings": [
+        "FTECH 308\tFire Service Career Development/Promotions - Industry Certification"
+      ],
+      "disagreeing": [
+        "FTECH 308\tFire Service Career Development/Promotions - Industry Certification"
+      ],
+      "displaced": [
+        "Fire Science Career Development Promotions (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School",
+      "assigned": "Garde Manger: Intermediate Professional Culinary Cookery",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "spellings": [
+        "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School"
+      ],
+      "disagreeing": [
+        "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School"
+      ],
+      "displaced": [
+        "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)"
+      ]
+    }
+  ],
+  "revised": [],
+  "credential_moved": [],
+  "credential_retired": [],
+  "held": [],
+  "credential_added": [
+    {
+      "raw": "ACCTG 001-Introductory Accounting I - Credit By Exam",
+      "assigned": "Introductory Accounting I",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-30T15:39:08.23785+00:00"
+    },
+    {
+      "raw": "BUS 005-Business Law I - Credit by Exam",
+      "assigned": "Business Law I",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-30T15:39:08.23785+00:00"
+    },
+    {
+      "raw": "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School",
+      "assigned": "Garde Manger: Intermediate Professional Culinary Cookery",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "spellings": [
+        "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School"
+      ],
+      "disagreeing": [
+        "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School"
+      ],
+      "displaced": [
+        "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)"
+      ]
+    }
+  ],
+  "credential_issuer_fills": [],
+  "credential_issuer_adds": [
+    {
+      "title": "Suspension and Steering (ASE A4 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A4",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2026-11-13T20:27:20.52957+00:00"
+    },
+    {
+      "title": "Brakes (ASE A5 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A5",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2026-11-13T20:27:21.99386+00:00"
+    },
+    {
+      "title": "Heating and Air Conditioning (ASE A7 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A7",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2026-11-13T20:27:24.243527+00:00"
+    },
+    {
+      "title": "Engine Performance (ASE A8 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A8",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2026-11-13T20:27:25.290928+00:00"
+    }
+  ],
+  "credential_pruned": [
+    "Fire Science Career Development Promotions (Industry Certification)",
+    "Floral Design Advanced (Industry Certification)",
+    "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)",
+    "Hydraulics and Pneumatics (Industry Certification)",
+    "Instrumentation Devices and Systems (Industry Certification)",
+    "Introduction to Agriculture Education (Industry Certification)"
+  ],
+  "articulations_repointed": 6,
+  "title_anchors_stamped": 0,
+  "audit_pruned": 3,
+  "unified_titles_count": 6295
+}

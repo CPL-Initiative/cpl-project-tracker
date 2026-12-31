@@ -1,0 +1,1891 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "foothill",
+ "load_run": "52924940816",
+ "reads": [
+  "kb/course_outcomes/foothill/read_47078468453_p1of4.json",
+  "kb/course_outcomes/foothill/read_47078468453_p2of4.json",
+  "kb/course_outcomes/foothill/read_47078468453_p3of4.json",
+  "kb/course_outcomes/foothill/read_47078468453_p4of4.json",
+  "kb/course_outcomes/foothill/read_49742113829_p1of1.json",
+  "kb/course_outcomes/foothill/read_52922608470_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 2508,
+ "inserted": 8,
+ "kept": 2500,
+ "skipped": 256,
+ "skipped_rows": [
+  {
+   "course_code": "AATA 101A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to and theory of magnetism, including magnetic fields, material typ ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 103A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course introduces the basic principles of ultrasonics and prepares the stud ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 105A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course introduces the basic principles of radiography, radiation safety, ph ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APSM 154C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 159B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 180A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APSM 181B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 002B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 004B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 14",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL 45B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduces students to multicultural American literature from the end of the Civ ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ITRN 53",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The internship is a structured worked experience with an organization or company ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 57B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course focuses on methods for establishing and maintaining a sense of class ...), so no SLO; its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 84D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course provides an overview of web-based graphic design software, with a sp ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 51A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to fundamental concepts and techniques of microphones and signal pr ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 52B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Advanced mixing and mastering techniques with Pro Tools. EQ, compression, reverb ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 55B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Designing and implementing sound effects for games and interactive media. Record ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 57C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Creative and technical aspects of composing music for film and television. Basic ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 62C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Advanced techniques for electronic music production in a variety of genres. Reco ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Avid Pro Tools Certified course completes skills needed to operate sophisticated ...), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 72C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Producing music with Apple Logic Pro software. Understanding the Logic Pro inter ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 88B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Workshop course for intermediate songwriters that focuses on contemporary and so ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUS 11D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The impact of electronic musical instruments and electronic musical technology o ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NCEL 405",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, An introductory course for the adult English-learner to the computer and interne ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "RSPT 57",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, A comprehensive introduction to the application and practice of respiratory ther ...), so no SLO; its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 101B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Industry codes and standards; performing a test, including selecting equipment, ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 103B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course dives deeper into ultrasonic inspection, including flaw detection us ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 105B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course prepares students to perform industrial radiography, including dark ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APPR 140A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course tracks the personal and professional growth of individual students. ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APSM 179A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 180B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APSM 181C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 003A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 013A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ITRN 50",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The internship is a structured worked experience with an organization or company ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ITRN 54",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The internship is a structured worked experience with an organization or company ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "KINS 5",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Examination of how the cultural, political, psychological, and historical dimens ...), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 60E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course provides a hands-on overview of emerging technologies from an educat ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 68G",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Intended for educators seeking to become Google Level 1 Certified, this course c ...), so no SLO; its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 84",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This introductory course in makerspace coordination is for students, teachers, e ...), so no SLO; its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 84E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Intended for makerspace educators and interested makers, this course provides an ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 052A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Mixing and mastering multitrack recordings using Pro Tools. EQ, compression, rev ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 1A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Study of legal and business aspects of the music industry. Emphasis on publishin ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 51B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to multitrack recording and production using Avid Pro Tools systems ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 53A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Creative applications of software plugins and outboard hardware used in contempo ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 55C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Composing, orchestrating, and implementing music for games and interactive multi ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 60A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Design, set-up, and operation of an audio/video recording studio in a small envi ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to Pro Tools with Avid Certification training material. Basic audio ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Synchronizing Pro Tools for audio post production with film, video, and multimed ...), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 82A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, An overview of the music technology industry and career opportunities. Study deg ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUS 11E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The impact of emerging electronic music styles on instrument development, record ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NCEN 400",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to college-level English coursework, providing awareness of and acc ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHYS 2A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Lectures, demonstrations, and problems in mechanics; properties of matter.), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 102A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course covers the principles of liquid penetrant testing and prepares stude ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 104A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course introduces the basic principles of ultrasonic phased arrays and prep ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 105C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, In this course students will learn the advanced radiographic techniques of compu ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ANTH 1HL",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introductory laboratory course focusing on scientific methodology to explore/exp ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APPR 140B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to the world of retailing and merchandising from a customer service ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APSM 155B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 180C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CHLD 91",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 003B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 013B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "EDUC 2",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course provides an overview of the American education system for students i ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EMS 52",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Intended to instruct a student to the level of Emergency Medical Technician (EMT ...), so no SLO; its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 10A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Study of literature from an environmental perspective. Analysis of texts across ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 12A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, An exploration and close examination of varied forms of literature related to, a ...), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 45A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The first in a two-course sequence that surveys the history of American literatu ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 49",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to literature written by and about Californians, from pre-contact C ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HUMN 13",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The impact of game design and game technology on popular culture. Topics will in ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ITRN 51",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The internship is a structured worked experience with an organization or company ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "KINS 82",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "LINC 84F",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Intended for makerspace educators and interested makers, this course provides an ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 070A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to Pro Tools with Avid Certification training material. Basic audio ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 49",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The history of music technology and sound recording from the earliest analog dev ...), so no SLO; its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 51C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Advanced recording studio techniques, concepts, and creative elements of profess ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 54A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introductory course in music theory as applied to audio production, music techno ...), so no SLO; its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 57A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Creating, editing, and mixing audio for film and video. Understanding aesthetic ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 62A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to the tools and techniques used to create and perform electronic m ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Pro Tools production concepts and techniques with Avid Certification training ma ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70F",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Advanced operation of Pro Tools in a professional music production environment. ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 86A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Setup and operation of sound reinforcement and live streaming systems for musica ...), so no SLO; its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 90A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Select group performing varied literature in contemporary styles, including pop, ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NCEN 401A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course incorporates and contextualizes basic skills reading and writing str ...), so no SLO; its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "POLI 4",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Provides students with the opportunity to develop and formulate their own perspe ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 102B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course covers the application of liquid penetrant testing and prepares stud ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 104B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Ultrasonic phased array testing laboratory, in which students will receive hands ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 105R",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course teaches students how to work safely around radioactive materials and ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APPT 143A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Basic concepts and skills of cutting, tacking, and welding. Instruction on the b ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APPT 190",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 132",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 181A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ART 004J",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 002A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 004A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "EMS 400",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Provides the student with the knowledge and skills necessary to work as an emerg ...), so no SLO; its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EMS 53",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Second of two courses required to be eligible to take the California State writt ...), so no SLO; its 17 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ITRN 52",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The internship is a structured worked experience with an organization or company ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "KINS 48",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The mechanics of fitness training, including strength, endurance, and flexibilit ...), so no SLO; its 15 objective(s) load as their own row"
+  },
+  {
+   "course_code": "KINS 84",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "LINC 78D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This introductory makerspace-oriented course covers the foundational components ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MDIA 13",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The impact of game design and game technology on popular culture. Topics will in ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 070B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Pro Tools production concepts and techniques with Avid Certification training ma ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 50A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to creating music with computers, keyboards, audio samples, and bea ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 52A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Mixing and mastering multitrack recordings using Pro Tools. EQ, compression, rev ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 55A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Recording, editing, and mastering sound for games and interactive multimedia. Wo ...), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 57B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Record, mix, and produce surround music with digital audio workstations. Calibra ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 62B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Creating and editing sounds with synthesizers, samplers, drum machines, and virt ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Avid Pro Tools Certified training material covers concepts and skills needed to ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 72B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Producing music with Ableton Live software. Compose, record, mix, improvise, pro ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 88A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Workshop course for beginning songwriters that focuses on basic songwriting styl ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHOT 71",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APPT 190",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 132",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 154C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 155B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 159B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 179A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 004J",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CHLD 91",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 002A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 002B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 003A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 003B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 004A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 004B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 013A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 013B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 14",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGR 6",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The application of orthographic projection to detail and assembly drawings, with ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "KINS 82",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "KINS 84",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHOT 71",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "SOC 54H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, A seminar in directed readings, discussions and projects in Sociology. Specific ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 101A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to and theory of magnetism, including magnetic fields, material typ ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 101B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Industry codes and standards; performing a test, including selecting equipment, ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 102A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course covers the principles of liquid penetrant testing and prepares stude ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 102B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course covers the application of liquid penetrant testing and prepares stud ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 103A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course introduces the basic principles of ultrasonics and prepares the stud ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 103B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course dives deeper into ultrasonic inspection, including flaw detection us ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 104A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course introduces the basic principles of ultrasonic phased arrays and prep ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 104B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Ultrasonic phased array testing laboratory, in which students will receive hands ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 105A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course introduces the basic principles of radiography, radiation safety, ph ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 105B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course prepares students to perform industrial radiography, including dark ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 105C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, In this course students will learn the advanced radiographic techniques of compu ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AATA 105R",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course teaches students how to work safely around radioactive materials and ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ANTH 1HL",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introductory laboratory course focusing on scientific methodology to explore/exp ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APPR 140A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course tracks the personal and professional growth of individual students. ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APPR 140B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to the world of retailing and merchandising from a customer service ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APPT 143A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Basic concepts and skills of cutting, tacking, and welding. Instruction on the b ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APPT 190",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 130",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 131",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 132",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 154C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 155B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 159B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 179A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 180A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APSM 180B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APSM 180C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APSM 181A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APSM 181B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "APSM 181C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Students will gain an overview of building automation and controls used in HVAC ...), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ART 004J",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CHLD 91",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 002A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 002B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 003A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 003B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 004A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 004B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 013A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 013B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 14",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DH 350A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DH 350B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DH 350C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DH 352",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DH 354",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DH 356",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "EDUC 2",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course provides an overview of the American education system for students i ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EMS 400",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Provides the student with the knowledge and skills necessary to work as an emerg ...), so no SLO; its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EMS 52",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Intended to instruct a student to the level of Emergency Medical Technician (EMT ...), so no SLO; its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EMS 53",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Second of two courses required to be eligible to take the California State writt ...), so no SLO; its 17 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 10A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Study of literature from an environmental perspective. Analysis of texts across ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 12A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, An exploration and close examination of varied forms of literature related to, a ...), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 45A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The first in a two-course sequence that surveys the history of American literatu ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 45B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduces students to multicultural American literature from the end of the Civ ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 49",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to literature written by and about Californians, from pre-contact C ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGR 6",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The application of orthographic projection to detail and assembly drawings, with ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HUMN 13",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The impact of game design and game technology on popular culture. Topics will in ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ITRN 50",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The internship is a structured worked experience with an organization or company ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ITRN 51",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The internship is a structured worked experience with an organization or company ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ITRN 52",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The internship is a structured worked experience with an organization or company ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ITRN 53",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The internship is a structured worked experience with an organization or company ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ITRN 54",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The internship is a structured worked experience with an organization or company ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "KINS 48",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The mechanics of fitness training, including strength, endurance, and flexibilit ...), so no SLO; its 15 objective(s) load as their own row"
+  },
+  {
+   "course_code": "KINS 5",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Examination of how the cultural, political, psychological, and historical dimens ...), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "KINS 82",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "KINS 84",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "LINC 57B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course focuses on methods for establishing and maintaining a sense of class ...), so no SLO; its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 60E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course provides a hands-on overview of emerging technologies from an educat ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 68G",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Intended for educators seeking to become Google Level 1 Certified, this course c ...), so no SLO; its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 78D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This introductory makerspace-oriented course covers the foundational components ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 84",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This introductory course in makerspace coordination is for students, teachers, e ...), so no SLO; its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 84D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course provides an overview of web-based graphic design software, with a sp ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 84E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Intended for makerspace educators and interested makers, this course provides an ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LINC 84F",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Intended for makerspace educators and interested makers, this course provides an ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MDIA 13",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The impact of game design and game technology on popular culture. Topics will in ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 052A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Mixing and mastering multitrack recordings using Pro Tools. EQ, compression, rev ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 070A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to Pro Tools with Avid Certification training material. Basic audio ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 070B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Pro Tools production concepts and techniques with Avid Certification training ma ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 1A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Study of legal and business aspects of the music industry. Emphasis on publishin ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 49",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The history of music technology and sound recording from the earliest analog dev ...), so no SLO; its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 50A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to creating music with computers, keyboards, audio samples, and bea ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 51A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to fundamental concepts and techniques of microphones and signal pr ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 51B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to multitrack recording and production using Avid Pro Tools systems ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 51C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Advanced recording studio techniques, concepts, and creative elements of profess ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 52A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Mixing and mastering multitrack recordings using Pro Tools. EQ, compression, rev ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 52B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Advanced mixing and mastering techniques with Pro Tools. EQ, compression, reverb ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 53A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Creative applications of software plugins and outboard hardware used in contempo ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 54A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introductory course in music theory as applied to audio production, music techno ...), so no SLO; its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 55A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Recording, editing, and mastering sound for games and interactive multimedia. Wo ...), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 55B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Designing and implementing sound effects for games and interactive media. Record ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 55C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Composing, orchestrating, and implementing music for games and interactive multi ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 57A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Creating, editing, and mixing audio for film and video. Understanding aesthetic ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 57B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Record, mix, and produce surround music with digital audio workstations. Calibra ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 57C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Creative and technical aspects of composing music for film and television. Basic ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 60A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Design, set-up, and operation of an audio/video recording studio in a small envi ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 62A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to the tools and techniques used to create and perform electronic m ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 62B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Creating and editing sounds with synthesizers, samplers, drum machines, and virt ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 62C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Advanced techniques for electronic music production in a variety of genres. Reco ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to Pro Tools with Avid Certification training material. Basic audio ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Pro Tools production concepts and techniques with Avid Certification training ma ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Avid Pro Tools Certified training material covers concepts and skills needed to ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Avid Pro Tools Certified course completes skills needed to operate sophisticated ...), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Synchronizing Pro Tools for audio post production with film, video, and multimed ...), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 70F",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Advanced operation of Pro Tools in a professional music production environment. ...), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 72B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Producing music with Ableton Live software. Compose, record, mix, improvise, pro ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 72C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Producing music with Apple Logic Pro software. Understanding the Logic Pro inter ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 82A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, An overview of the music technology industry and career opportunities. Study deg ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 86A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Setup and operation of sound reinforcement and live streaming systems for musica ...), so no SLO; its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 88A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Workshop course for beginning songwriters that focuses on basic songwriting styl ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 88B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Workshop course for intermediate songwriters that focuses on contemporary and so ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTEC 90A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Select group performing varied literature in contemporary styles, including pop, ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUS 11D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The impact of electronic musical instruments and electronic musical technology o ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUS 11E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, The impact of emerging electronic music styles on instrument development, record ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NCEL 405",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, An introductory course for the adult English-learner to the computer and interne ...), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NCEN 400",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Introduction to college-level English coursework, providing awareness of and acc ...), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NCEN 401A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, This course incorporates and contextualizes basic skills reading and writing str ...), so no SLO; its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHOT 71",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYS 2A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Lectures, demonstrations, and problems in mechanics; properties of matter.), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "POLI 4",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, Provides students with the opportunity to develop and formulate their own perspe ...), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "RSPT 57",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, A comprehensive introduction to the application and practice of respiratory ther ...), so no SLO; its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SOC 54H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Description, A seminar in directed readings, discussions and projects in Sociology. Specific ...), so no SLO; its 4 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 218682,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "CNSL 3"
+  },
+  {
+   "id": 218683,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "CNSL 3"
+  },
+  {
+   "id": 218684,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "CNSL 3H"
+  },
+  {
+   "id": 218685,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "CNSL 3H"
+  },
+  {
+   "id": 218686,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "ETHN 7"
+  },
+  {
+   "id": 218687,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "ETHN 7"
+  },
+  {
+   "id": 218688,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "ETHN 8"
+  },
+  {
+   "id": 218689,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "ETHN 8"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (218682, 218683, 218684, 218685, 218686, 218687, 218688, 218689);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "at": "2026-12-31 07:42:36+00",
+  "by": "S882n",
+  "sql": "select count(*), kind, course_code from course_outcomes where id in (218682, 218683, 218684, 218685, 218686, 218687, 218688, 218689) group by 2, 3",
+  "rows": 8,
+  "slo_rows": 4,
+  "objective_rows": 4,
+  "college": "Foothill College",
+  "read_run": "52922608470",
+  "courses": [
+   "CNSL 3",
+   "CNSL 3H",
+   "ETHN 7",
+   "ETHN 8"
+  ]
+ }
+}

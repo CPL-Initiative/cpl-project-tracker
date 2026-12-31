@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-31T06:32:05Z",
+ "written_at": "2026-12-31T08:29:23Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 16171,
+     "n": 16174,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2978,
+     "n": 2989,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1133,
+     "n": 1119,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 16171,
-    "failing": 2978,
-    "unread": 1133,
-    "records": 20764,
+    "complete": 16174,
+    "failing": 2989,
+    "unread": 1119,
+    "records": 20778,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 5684,
+     "n": 5688,
      "of": 6296,
-     "words": "titles carry a review stamp (1,108 AI-checked, each counted at 0.75), counting 4 titles MAP carries with no entry yet; 3,192 credentials, 2,813 of 3,615 records stamped",
+     "words": "titles carry a review stamp (1,102 AI-checked, each counted at 0.75), counting 1 titles MAP carries with no entry yet; 3,189 credentials, 2,816 of 3,612 records stamped",
      "open": "#commons/lists/exhibits"
     }
    ],
@@ -129,7 +129,7 @@
     },
     {
      "n": 2,
-     "words": "past names that no exhibit carries today, of 24 past names on record; 0 unacknowledged returned titles (target 0)",
+     "words": "past names that no exhibit carries today, of 25 past names on record; 0 unacknowledged returned titles (target 0)",
      "owner": "a curator (kb/credential_title_moves.json)",
      "carry": "keep_call",
      "open": "#commons/lists/exhibits/renamed",
@@ -152,35 +152,35 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-30T15:39:08Z",
+    "at": "2026-12-31T07:32:00Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 6292,
-    "backlog": 4,
-    "stamped": 5961,
-    "person": 2841,
-    "cohort": 3120,
-    "credentials": 3192,
-    "ai_checked": 1108,
+    "titles": 6295,
+    "backlog": 1,
+    "stamped": 5964,
+    "person": 2847,
+    "cohort": 3117,
+    "credentials": 3189,
+    "ai_checked": 1102,
     "ai_checked_weight": 0.75,
-    "credited": 5684,
-    "confirmed": 2841,
-    "records": 3615,
-    "records_stamped": 2813,
+    "credited": 5688,
+    "confirmed": 2847,
+    "records": 3612,
+    "records_stamped": 2816,
     "saved_at": "2026-12-30T15:39:08Z",
-    "fold_at": "2026-12-30T07:32:21Z",
+    "fold_at": "2026-12-31T07:32:00Z",
     "map_titles": 5918,
-    "unclassified": 4,
+    "unclassified": 1,
     "left_map": 1,
     "left_map_titles": 375,
     "left_map_decided": 374,
     "left_map_still_used": 319,
     "left_map_open_still_used": 0,
-    "below_80": 1061,
+    "below_80": 1056,
     "below_60": 215,
     "no_subject": 22,
-    "review_list": 24,
+    "review_list": 25,
     "past_names_no_exhibit": 2,
     "returned_unacknowledged": 0
    },
@@ -220,9 +220,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 12118,
+     "n": 12144,
      "of": 16020,
-     "words": "cards the auditor scores 0.85 or better; 3,709 at needs review, 192 at needs repair, 1 not ready",
+     "words": "cards the auditor scores 0.85 or better; 3,683 at needs review, 192 at needs repair, 1 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -231,7 +231,7 @@
    ],
    "issues": [
     {
-     "n": 94,
+     "n": 58,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
@@ -281,36 +281,36 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-30T08:07:45+00:00",
+    "at": "2026-12-31T08:01:33+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 16020,
-    "ready": 12118,
-    "needs_review": 3709,
+    "ready": 12144,
+    "needs_review": 3683,
     "needs_repair": 192,
     "not_ready": 1,
     "cap": 0.79,
-    "at_90": 6083,
+    "at_90": 6090,
     "receipt_credit": {
      "ai_checked_weight": 0.75,
      "bulk_confirm_minute": "2026-11-24T12:46",
      "with": {
-      "at_85": 12118,
-      "at_90": 6083,
+      "at_85": 12144,
+      "at_90": 6090,
       "needs_repair": 192
      },
      "without": {
-      "at_85": 4551,
-      "at_90": 2546,
+      "at_85": 4552,
+      "at_90": 2547,
       "needs_repair": 505
      },
-     "cards_up": 11752,
+     "cards_up": 11785,
      "cards_down": 0,
      "credited": {
-      "person": 2096,
-      "ai_checked": 1056,
-      "bulk_confirm": 9042
+      "person": 2095,
+      "ai_checked": 1055,
+      "bulk_confirm": 9078
      }
     },
     "kept_not_counted": {
@@ -325,69 +325,19 @@
      "merged": 350
     },
     "to_confirm": {
-     "cards": 44,
+     "cards": 8,
      "ruled_elsewhere": 50,
-     "disciplines": 26,
+     "disciplines": 7,
      "batch1": 0,
      "batch1_ids": [],
      "batch1_of": 639,
      "batch1_below_ready": 63,
      "batch_source": "kb/status/remint_evidence.json",
      "lift": 0.21,
-     "lifts_to_ready": 42,
+     "lifts_to_ready": 8,
      "pending": 0,
      "open": "#coci-lookup/list/seedless",
      "by_discipline": [
-      {
-       "discipline": "Kinesiology",
-       "code": "KINE",
-       "cards": 9,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 8,
-       "first": "KINE M2030",
-       "courses": "KINE M2030:72;KINE M2031:72;KINE M2032:72;KINE M1874:72;KINE M2016:74;KINE M1795:77;ATHL M1071:79;KINE M1939:80;KINE M1864:97"
-      },
-      {
-       "discipline": "Automotive Technology",
-       "code": "AUTO",
-       "cards": 3,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 3,
-       "first": "AUTO M1172",
-       "courses": "AUTO M1172:65;AUTO M1250:72;AUTO M1274:78"
-      },
-      {
-       "discipline": "Dental Technology",
-       "code": "DENT",
-       "cards": 3,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 3,
-       "first": "DENT M1063",
-       "courses": "DENT M1063:71;DENT M1141:72;DENT M1132:80"
-      },
-      {
-       "discipline": "Music",
-       "code": "MUSI",
-       "cards": 3,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 3,
-       "first": "MUSI M9053",
-       "courses": "MUSI M9053:74;MUSI M9012:79;MUSI M1001:80"
-      },
-      {
-       "discipline": "Business",
-       "code": "BUSI",
-       "cards": 2,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 2,
-       "first": "BUSI M1430",
-       "courses": "BUSI M1430:69;BUSI M9087:80"
-      },
       {
        "discipline": "Chemistry",
        "code": "CHEM",
@@ -399,104 +349,14 @@
        "courses": "CHEM M1093:70;CHEM M1089:72"
       },
       {
-       "discipline": "Dance",
-       "code": "DANC",
-       "cards": 2,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 2,
-       "first": "DANC M1223",
-       "courses": "DANC M1223:69;DANC M1367:69"
-      },
-      {
-       "discipline": "Respiratory Technologies",
-       "code": "RSPT",
-       "cards": 2,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 2,
-       "first": "RSPT M1064",
-       "courses": "RSPT M1064:72;RSPT M1066:72"
-      },
-      {
-       "discipline": "Art",
-       "code": "ARTS",
+       "discipline": "Auto Body Technology",
+       "code": "AUTB",
        "cards": 1,
        "batch1": 0,
        "pending": 0,
        "lifts_to_ready": 1,
-       "first": "ARTS M9026",
-       "courses": "ARTS M9026:74"
-      },
-      {
-       "discipline": "Astronomy",
-       "code": "ASTR",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "ASTR M1033",
-       "courses": "ASTR M1033:77"
-      },
-      {
-       "discipline": "Aviation",
-       "code": "AVIA",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "AVIA M1057",
-       "courses": "AVIA M1057:66"
-      },
-      {
-       "discipline": "Biological Sciences",
-       "code": "BIOL",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "BIOL M9017",
-       "courses": "BIOL M9017:75"
-      },
-      {
-       "discipline": "Broadcasting Technology",
-       "code": "BRDC",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "BRDC M1024",
-       "courses": "BRDC M1024:74"
-      },
-      {
-       "discipline": "English",
-       "code": "ENGL",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "ENGL M1198",
-       "courses": "ENGL M1198:79"
-      },
-      {
-       "discipline": "Film and Media Studies",
-       "code": "FTVE",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "FTVE M1036",
-       "courses": "FTVE M1036:79"
-      },
-      {
-       "discipline": "Forestry/Natural Resources",
-       "code": "ENVR",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "ENVR M1027",
-       "courses": "ENVR M1027:80"
+       "first": "AUTB M1041",
+       "courses": "AUTB M1041:71"
       },
       {
        "discipline": "Health Information Technology",
@@ -529,46 +389,6 @@
        "courses": "JOUR M1095:72"
       },
       {
-       "discipline": "Legal Assisting",
-       "code": "PARA",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 0,
-       "first": "PARA M1042",
-       "courses": "PARA M1042:97"
-      },
-      {
-       "discipline": "Machine Tool Technology",
-       "code": "MACH",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "MACH M1022",
-       "courses": "MACH M1022:73"
-      },
-      {
-       "discipline": "Nursing",
-       "code": "NRSR",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "NRSR M1036",
-       "courses": "NRSR M1036:69"
-      },
-      {
-       "discipline": "Ornamental Horticulture",
-       "code": "HORT",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "HORT M1110",
-       "courses": "HORT M1110:68"
-      },
-      {
        "discipline": "Psychology",
        "code": "PSYC",
        "cards": 1,
@@ -579,24 +399,14 @@
        "courses": "PSYC M1119:68"
       },
       {
-       "discipline": "Recreation Administration",
-       "code": "RECR",
+       "discipline": "Respiratory Technologies",
+       "code": "RSPT",
        "cards": 1,
        "batch1": 0,
        "pending": 0,
        "lifts_to_ready": 1,
-       "first": "RECR M1011",
-       "courses": "RECR M1011:80"
-      },
-      {
-       "discipline": "Welding",
-       "code": "WELD",
-       "cards": 1,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 1,
-       "first": "WELD M1137",
-       "courses": "WELD M1137:72"
+       "first": "RSPT M1064",
+       "courses": "RSPT M1064:72"
       }
      ],
      "filings_owed": [
@@ -613,7 +423,7 @@
         "at": "2026-12-18"
        },
        "cards": 698,
-       "to_confirm": 7,
+       "to_confirm": 1,
        "remint_held": 58
       },
       {
@@ -629,7 +439,7 @@
         "at": "2026-12-18"
        },
        "cards": 643,
-       "to_confirm": 1,
+       "to_confirm": 0,
        "remint_held": 84
       },
       {
@@ -669,7 +479,7 @@
      "blank_description": 537,
      "discipline_title_mismatch": 893,
      "blank_discipline": 69,
-     "seed_untouched_discipline": 94,
+     "seed_untouched_discipline": 58,
      "top_discipline_disagreement": 1052,
      "unit_anomaly": 3209
     }
@@ -706,7 +516,7 @@
     {
      "n": 2392,
      "of": 2457,
-     "words": "wordings resolve to a settled reference; 11,212 of 11,461 articulations",
+     "words": "wordings resolve to a settled reference; 11,207 of 11,456 articulations",
      "open": "#commons/lists/crs"
     }
    ],
@@ -745,14 +555,14 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-30T23:35:03Z",
+    "at": "2026-12-31T07:43:00Z",
     "every_hours": null
    },
    "facts": {
     "groups": 2241,
     "by_rule": 173,
     "rung_5": 1995,
-    "rows": 11461,
+    "rows": 11456,
     "decided": 1932,
     "decisions_through": null,
     "live_rows": 1932,
@@ -761,7 +571,7 @@
     "receipts": 2,
     "wordings": 2457,
     "settled": 2392,
-    "settled_rows": 11212,
+    "settled_rows": 11207,
     "rule_wordings": 462,
     "rule_rows": 6649,
     "rule_groups": 246,
@@ -769,7 +579,7 @@
     "curator_only": 1930,
     "confirmed": 1995,
     "confirmed_settled": 1995,
-    "curator_only_rows": 4563,
+    "curator_only_rows": 4558,
     "unsettled": 65,
     "unsettled_rows": 249,
     "head": {
@@ -871,7 +681,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-30T07:32:18Z",
+    "at": "2026-12-31T07:31:56Z",
     "every_hours": 24
    },
    "facts": {
@@ -884,7 +694,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-30",
+    "scanned_at": "2026-12-31",
     "procedures_on": 6
    },
    "sources": [
@@ -954,9 +764,9 @@
    ],
    "pair": [
     {
-     "n": 145740,
+     "n": 145751,
      "of": null,
-     "words": "outcomes read from 88,294 courses at 104 colleges",
+     "words": "outcomes read from 88,298 courses at 104 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -964,8 +774,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 145740,
-    "courses": 88294,
+    "outcomes": 145751,
+    "courses": 88298,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -1072,11 +882,11 @@
      "woodland_community",
      "yuba"
     ],
-    "reads": 216
+    "reads": 217
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-29T16:43:58Z",
+    "at": "2026-12-31T07:31:53Z",
     "every_hours": null
    },
    "sources": [
@@ -1121,7 +931,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 94,
+      "n": 58,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
@@ -1218,7 +1028,7 @@
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
       "n": 2,
-      "words": "past names that no exhibit carries today, of 24 past names on record; 0 unacknowledged returned titles (target 0)",
+      "words": "past names that no exhibit carries today, of 25 past names on record; 0 unacknowledged returned titles (target 0)",
       "owner": "a curator (kb/credential_title_moves.json)",
       "open": "#commons/lists/exhibits/renamed"
      }
@@ -1229,7 +1039,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2978,
+    "n": 2989,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1237,7 +1047,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1133,
+    "n": 1119,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -1265,7 +1075,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2978,
+    "n": 2989,
     "was": 2640,
     "since": "2026-12-24",
     "words": "active programs whose record fails a check",
@@ -1316,23 +1126,23 @@
     {
      "name": "brand-family",
      "placed": 323,
-     "untouched": 315,
+     "untouched": 316,
      "kept": 0,
      "renamed": 2,
      "moved": 0,
      "by_procedure": 5,
-     "left": 1,
+     "left": 0,
      "looked": 2
     },
     {
      "name": "course-identity",
      "placed": 211,
-     "untouched": 175,
+     "untouched": 177,
      "kept": 1,
      "renamed": 32,
      "moved": 0,
      "by_procedure": 0,
-     "left": 3,
+     "left": 1,
      "looked": 33
     },
     {
@@ -1393,12 +1203,12 @@
    ],
    "total": {
     "placed": 1870,
-    "untouched": 1626,
+    "untouched": 1629,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 109,
+    "left": 106,
     "looked": 111
    }
   },
@@ -1500,59 +1310,60 @@
   {
    "kind": "another-look",
    "n": 6,
-   "of": 38,
+   "of": 34,
    "open": "#commons/lists/exhibits/look",
    "title": "Another look at 6 exhibit titles",
    "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
    "stop": "The batch ends when its cards are decided.",
    "rules": [
-    "course-code"
+    "course-code",
+    "numerals"
    ],
    "cards": [
     {
-     "id": "b8f322552fff",
-     "current": "Fire Science Career Development Promotions (Industry Certification)",
+     "id": "b33786363d30",
+     "current": "Business Law I",
      "keys": [
-      "_UNCLASSIFIED::FTECH 308\tFire Service Career Development/Promotions - Industry Certification"
+      "_UNCLASSIFIED::BUS 005-Business Law I - Credit by Exam"
      ]
     },
     {
-     "id": "7d5f4cb1d743",
-     "current": "Floral Design Advanced (Industry Certification)",
+     "id": "a26282caf283",
+     "current": "Introductory Accounting I",
      "keys": [
-      "_UNCLASSIFIED::EHS 281\tAdvanced Floral Design - Industry Certification"
+      "_UNCLASSIFIED::ACCTG 001-Introductory Accounting I - Credit By Exam"
      ]
     },
     {
-     "id": "179f42abf3d4",
-     "current": "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)",
+     "id": "6f07dfa5774c",
+     "current": "Introduction to Animal Science (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School"
+      "_UNCLASSIFIED::ANSC 200\tIntroduction to Animal Science - Industry Certification"
      ]
     },
     {
-     "id": "957f6e933ea1",
-     "current": "Hydraulics and Pneumatics (Industry Certification)",
+     "id": "5d3335f2fc8d",
+     "current": "Introduction to Chemistry (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::AGM 262\tHydraulics/Pneumatics - Industry Certification"
+      "_UNCLASSIFIED::CHEM 143\tIntroductory College Chemistry - Industry Certification"
      ]
     },
     {
-     "id": "39fe3ccb7a10",
-     "current": "Instrumentation Devices and Systems (Industry Certification)",
+     "id": "4cdd731475cf",
+     "current": "Introduction to Customer Service (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::ELTEC 221\tInstrumentation Devices and Systems - Industry Certification"
+      "_UNCLASSIFIED::LOGST 207\tIntroduction to Customer Service - Industry Certification"
      ]
     },
     {
-     "id": "9beddd14243a",
-     "current": "Introduction to Agriculture Education (Industry Certification)",
+     "id": "3c2c7e5c6b1c",
+     "current": "Introduction to Environmental Science (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::AG 120\tIntroduction to Agriculture Education - Industry Certification"
+      "_UNCLASSIFIED::ENSCI 108\tEnvironmental Conservation - Industry Certification"
      ]
     }
    ],
-   "at": "2026-12-25T06:29:53Z"
+   "at": "2026-12-31T07:40:37Z"
   },
   {
    "kind": "job",
@@ -1578,76 +1389,77 @@
  "next_batch": {
   "kind": "another-look",
   "n": 6,
-  "of": 38,
+  "of": 34,
   "open": "#commons/lists/exhibits/look",
   "title": "Another look at 6 exhibit titles",
   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
   "stop": "The batch ends when its cards are decided.",
   "rules": [
-   "course-code"
+   "course-code",
+   "numerals"
   ],
   "cards": [
    {
-    "id": "b8f322552fff",
-    "current": "Fire Science Career Development Promotions (Industry Certification)",
+    "id": "b33786363d30",
+    "current": "Business Law I",
     "keys": [
-     "_UNCLASSIFIED::FTECH 308\tFire Service Career Development/Promotions - Industry Certification"
+     "_UNCLASSIFIED::BUS 005-Business Law I - Credit by Exam"
     ]
    },
    {
-    "id": "7d5f4cb1d743",
-    "current": "Floral Design Advanced (Industry Certification)",
+    "id": "a26282caf283",
+    "current": "Introductory Accounting I",
     "keys": [
-     "_UNCLASSIFIED::EHS 281\tAdvanced Floral Design - Industry Certification"
+     "_UNCLASSIFIED::ACCTG 001-Introductory Accounting I - Credit By Exam"
     ]
    },
    {
-    "id": "179f42abf3d4",
-    "current": "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)",
+    "id": "6f07dfa5774c",
+    "current": "Introduction to Animal Science (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School"
+     "_UNCLASSIFIED::ANSC 200\tIntroduction to Animal Science - Industry Certification"
     ]
    },
    {
-    "id": "957f6e933ea1",
-    "current": "Hydraulics and Pneumatics (Industry Certification)",
+    "id": "5d3335f2fc8d",
+    "current": "Introduction to Chemistry (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::AGM 262\tHydraulics/Pneumatics - Industry Certification"
+     "_UNCLASSIFIED::CHEM 143\tIntroductory College Chemistry - Industry Certification"
     ]
    },
    {
-    "id": "39fe3ccb7a10",
-    "current": "Instrumentation Devices and Systems (Industry Certification)",
+    "id": "4cdd731475cf",
+    "current": "Introduction to Customer Service (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::ELTEC 221\tInstrumentation Devices and Systems - Industry Certification"
+     "_UNCLASSIFIED::LOGST 207\tIntroduction to Customer Service - Industry Certification"
     ]
    },
    {
-    "id": "9beddd14243a",
-    "current": "Introduction to Agriculture Education (Industry Certification)",
+    "id": "3c2c7e5c6b1c",
+    "current": "Introduction to Environmental Science (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::AG 120\tIntroduction to Agriculture Education - Industry Certification"
+     "_UNCLASSIFIED::ENSCI 108\tEnvironmental Conservation - Industry Certification"
     ]
    }
   ],
-  "at": "2026-12-25T06:29:53Z"
+  "at": "2026-12-31T07:40:37Z"
  },
  "credential_list": {
-  "of": 3192,
-  "credit": 2897,
-  "with_issuer": 3062,
+  "of": 3189,
+  "credit": 2894,
+  "with_issuer": 3059,
   "rec_only": 195,
   "potential": 100,
   "with_ctid": 0,
   "with_cip": 0,
   "with_soc": 0,
-  "one": 2310,
+  "one": 2307,
   "two5": 414,
   "six10": 57,
   "eleven": 116,
   "max": 88,
-  "lines": 4271,
-  "at": "2026-12-30T07:34:28+00:00",
+  "lines": 4266,
+  "at": "2026-12-31T07:34:18+00:00",
   "source": "credential_reference_data.js",
   "colleges_from": "kb/exhibits_adoption.json"
  },
