@@ -4,64 +4,20 @@
  "shape": "certificate",
  "title": "Technical Theatre",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/advanced-technical-theatre-certificate/",
+ "source_url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/technical-theatre-certificate/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 8335,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 8335,
-    "output_tokens": 1851,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1851,
-  "output_tokens_details": {
-   "thinking_tokens": 752
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.07036,
- "ms": 16380,
- "seconds": 16.7,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 9,
    "listed": 9,
-   "share": 0.0,
-   "missing": [
-    "THEA130F",
-    "THEA134F",
-    "THEA141F",
-    "THEA143F",
-    "THEA153F",
-    "THEA159F",
-    "THEA160F",
-    "THEA170F",
-    "THEA178F"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
    "count": 0,
@@ -70,33 +26,31 @@
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    18.0,
+    23.0
    ],
    "stated": [
     18.0,
     23.0
    ],
    "against": "program",
-   "why": [
-    "the blocks sum to 0.0-0.0; the catalog states 18.0-23.0"
-   ]
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 5,
    "courses": 0,
-   "count": 0,
+   "count": 5,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
@@ -107,11 +61,11 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Advanced Technical Theatre Certificate",
+   "section_heading": "Technical Theatre Certificate",
    "measure": "units",
    "total_units": {
     "min": 18,
@@ -132,55 +86,147 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Describe and explain technical theatre terminology.",
+    "Identify tools, hardware and equipment associated with the implementation of the various technical theater components.",
+    "Illustrate, evaluate and employ the correct, safe and efficient use of tools, hardware and equipment associated with the implementation of the various technical theater components.",
+    "Compare and interpret the different types of drawings that theatrical designers produce.",
+    "Differentiate and explain the different types of construction techniques used in building theatrical scenery."
+   ],
    "careers": []
   },
-  "blocks": [],
-  "course_outcomes": [],
-  "missing_explained": [
+  "blocks": [
    {
-    "code": "THEA 130 F",
-    "why": "Technical Theatre Certificate section not in text; named only in the Advanced Technical Theatre Certificate list"
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 14,
+     "max": 14
+    },
+    "courses": [
+     {
+      "code": "THEA 141 F",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEA 143 F",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEA 160 F",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEA 170 F",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    },
    {
-    "code": "THEA 134 F",
-    "why": "Technical Theatre Certificate section not in text; named only in the Advanced Technical Theatre Certificate list"
+    "name": "Required Stage Crew Activity Courses",
+    "rule": "choose_units",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 1,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "THEA 153 F",
+      "units": 0.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEA 159 F",
+      "units": 0.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    },
    {
-    "code": "THEA 141 F",
-    "why": "Technical Theatre Certificate section not in text; named only in the Advanced Technical Theatre Certificate list"
-   },
-   {
-    "code": "THEA 143 F",
-    "why": "Technical Theatre Certificate section not in text; named only in the Advanced Technical Theatre Certificate list"
-   },
-   {
-    "code": "THEA 153 F",
-    "why": "Technical Theatre Certificate section not in text; named only in the Advanced Technical Theatre Certificate list"
-   },
-   {
-    "code": "THEA 159 F",
-    "why": "Technical Theatre Certificate section not in text; named only in the Advanced Technical Theatre Certificate list"
-   },
-   {
-    "code": "THEA 160 F",
-    "why": "Technical Theatre Certificate section not in text; named only in the Advanced Technical Theatre Certificate list"
-   },
-   {
-    "code": "THEA 170 F",
-    "why": "Technical Theatre Certificate section not in text; named only in the Advanced Technical Theatre Certificate list"
-   },
-   {
-    "code": "THEA 178 F",
-    "why": "Technical Theatre Certificate section not in text; named only in the Advanced Technical Theatre Certificate list"
+    "name": "Required Production Courses",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "THEA 130 F",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEA 134 F",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEA 178 F",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    }
   ],
+  "course_outcomes": [],
+  "missing_explained": [],
   "notes": [
-   "The source page is the Advanced Technical Theatre Certificate (program code 2C42491, total 34-44.5 units), not the Technical Theatre Certificate named here. The Technical Theatre Certificate appears only as a navigation link; its own requirements are not printed in the text, so no blocks were recorded.",
-   "total_units 18-23 comes from the Advanced certificate description: 'requires completion of the Technical Theatre Certificate (18-23 units)'. This range fits the 16-to-under-30-unit award type. A reviewer should confirm it against the Technical Theatre Certificate page.",
-   "The program student learning outcomes and the career fields on the page (theatrical productions, corporate events, theme parks, television, film studios) belong to the Advanced Technical Theatre Certificate. They were not recorded for this award.",
-   "All nine closed-list courses appear in the Advanced certificate's lists. THEA 141 F, 143 F, 160 F and 170 F are required there; THEA 153 F and 159 F are stage crew activity courses; THEA 130 F, 134 F and 178 F are production courses. This suggests the Technical Theatre Certificate is the base subset, but its rules must come from its own catalog page: https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/technical-theatre-certificate/ (likely URL)."
+   "The page's program code, 2C18750B, holds the state's control number.",
+   "Of the stage crew courses the page says: 'Concurrent enrollment for the following courses is required for THEA 160 F and THEA 170 F. Select 0.5 units per course selected.'",
+   "The page prints earlier numbers beside three courses: THEA 170 F was THEA 144 F, THEA 153 F was THEA 149 F and THEA 134 F was THEA 133 F.",
+   "The page names a goal, 'occupational competency as a general theatre technician', and no occupation under its own heading."
   ]
  },
- "extracted_run": "38675136988"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52844530196",
+ "hand_filed": {
+  "batch": "reread_20261230_no_course",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/technical-theatre-certificate/",
+  "retrieved": "2026-12-30 13:34-13:36 PT",
+  "match_confidence": 98,
+  "match_why": "the page is headed with the state's title and award and carries its control number, and it prints all 9 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/no-course-records-s881",
+   "by": "S881, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S881, 2026-12-30"
+  },
+  "staged_sha256": "ef1a37437ded6f4fb6c47c5c4aff478e1fefc1d3083d37e778ba2d6de6c60839",
+  "parser_notes": [
+   "the program's own page: 9 courses, 5 outcomes"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (9 listed)"
+ }
 }

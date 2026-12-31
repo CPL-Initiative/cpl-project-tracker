@@ -245,10 +245,12 @@ def missing_records_rounds(folder: str = os.path.join(HERE, "reference", "progra
 MISSING_RECORDS_ROUNDS = missing_records_rounds()
 # The wrong-page rounds (S880, kb/_program_records_read_again.py), the newest first: the programs whose record showed another
 # program's page and which their college's 2026-27 catalog does not print. Their rows are the missing-records rounds' in
-# every field. Each program holds a record that a later read emptied, so catalog_absent() takes the finding from here.
+# every field. Each program holds a record that a later read emptied, so catalog_absent() takes the finding from here. The
+# third round (S881) holds the programs whose record held no course at all, and those of the first two that were left closed.
 WRONG_PAGE_ROUND = os.path.join(HERE, "reference", "programs", "wrong_page_round_s880_2026-12-29.json")
 WRONG_PAGE_ROUND_2 = os.path.join(HERE, "reference", "programs", "wrong_page_round_s880b_2026-12-30.json")
-WRONG_PAGE_ROUNDS = (WRONG_PAGE_ROUND_2, WRONG_PAGE_ROUND)
+WRONG_PAGE_ROUND_3 = os.path.join(HERE, "reference", "programs", "wrong_page_round_s881_2026-12-30.json")
+WRONG_PAGE_ROUNDS = (WRONG_PAGE_ROUND_3, WRONG_PAGE_ROUND_2, WRONG_PAGE_ROUND)
 CATALOG_READ_ROUNDS = MISSING_RECORDS_ROUNDS + WRONG_PAGE_ROUNDS
 NOT_IN_CATALOG_ROUNDS = CATALOG_READ_ROUNDS + (INVENTORY_ONLY_ROUND, CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND,
                                                CATALOG_CHECK_ROUND, ITEM1_ROUND_B)

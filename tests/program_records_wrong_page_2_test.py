@@ -13,7 +13,8 @@ before it (tests/program_records_wrong_page_test.py).
      in the program's place, by name, or that it prints no such program. No name on the college's own list is the program's, a
      list with the program put on it goes red, and every phrase the evidence quotes prints.
   3. no record of the batch holds another program's heading. The rule that found them (names_another) named 65 of the 81
-     before the round and names 8 after it, over every record on file: the ones at the closed catalogs.
+     before the round and 8 after it, over every record on file: the ones at the closed catalogs. A later round found the
+     catalog of four of those open and answered them (reread_20261230_no_course), so the rule names the ones that are left.
   4. the 4 that are right and the 8 that are closed are untouched, and the words that say why print.
   5. the re-read line of each college posts its new records and nothing else, and nothing an earlier record held is lost.
      The re-read adds no row, so the one mended program with no live record, Long Beach City's Medical Assisting:
@@ -91,14 +92,14 @@ def as_printed(title, award):
     return "%s - %s" % (title, say[kind(award)])
 
 
-def never_live(man):
-    """The programs of the round that no receipt of a load or a re-read before it shows in the live table. The receipts of
+def never_live(man, until=None):
+    """The programs of a round that no receipt of a load or a re-read before it shows in the live table. The receipts of
     the round's own lines come later, and are not read."""
     seen, slugs = collections.defaultdict(set), "|".join(sorted(man["colleges"]))
     for path in glob.glob(os.path.join(ROOT, "kb", "receipts", "program_requirement_records*.json")):
         if re.search(r"_(?:%s)_\d+\.json$" % slugs, path):
             got = read(path)
-            if got["at"] < READ_AT:
+            if got["at"] < (until or READ_AT):
                 seen[got["college"]].update(str(x) for k in ("inserted_keys", "replaced_keys", "held_keys", "kept_keys") for x in got.get(k) or [])
     return {r["control_number"] for col in man["colleges"].values() for r in col["records"] + col["left"] if r["control_number"] not in seen[col["college"]]}
 
@@ -238,18 +239,19 @@ def main():
     check(not any(gone.values()), "no outcome or career of an earlier record is lost: %r" % {k: v for k, v in gone.items() if v})
 
     # 3. no record of the batch holds another program's heading
-    named = named_now()
-    check({k: v.rsplit("(control number ", 1)[1][:5] for k, v in named.items()} == {(CLOSED[cn], cn): other for cn, other in HELD_THERE.items()},
-          "over every record on file the rule names the eight at the closed catalogs and no other: %r" % sorted(k for k in named if k[1] not in CLOSED))
+    named, answered = named_now(), {cn for cn, slug in CLOSED.items() if RA.replaced(slug, cn)}
+    check({k: v.rsplit("(control number ", 1)[1][:5] for k, v in named.items()} == {(CLOSED[cn], cn): other for cn, other in HELD_THERE.items() if cn not in answered}
+          and answered == {"03768", "35421", "18750", "46253"},
+          "over every record on file the rule names the ones at the closed catalogs that no later round answered, and no other: %r" % sorted(k for k in named if k[1] not in CLOSED))
 
     # 4. the ones that stay
     unsaid = {}
     for cn, (slug, r) in left.items():
         rec = read(RA.record_path(slug, cn))
         text = words(" ".join(pages["right"][cn]["lines"])) if cn in pages["right"] else ""
-        if [q for q in QUOTE.findall(r["why"]) if words(q) not in text] or RA.replaced(slug, cn) or BATCH in json.dumps(rec) or (cn in CLOSED) == bool(QUOTE.findall(r["why"])):
+        if [q for q in QUOTE.findall(r["why"]) if words(q) not in text] or RA.replaced(slug, cn, MANIFEST) or BATCH in json.dumps(rec) or (cn in CLOSED) == bool(QUOTE.findall(r["why"])):
             unsaid[cn] = r["why"]
-    check(not unsaid and set(pages["right"]) == RIGHT, "twelve records stay as they are, the four that are right each for words that print: %r" % list(unsaid))
+    check(not unsaid and set(pages["right"]) == RIGHT, "the batch replaced none of the twelve it left, and the four that are right are so for words that print: %r" % list(unsaid))
     twins = [read(RA.record_path("santa_ana", cn)) for cn in ("46120", "46121")] + [ours["04337"], ours["45709"]]
     check(all(a["title"] == b["title"] and a["award"] == b["award"] and RA.held(a) == RA.held(b) and a["source_url"] == b["source_url"] for a, b in (twins[:2], twins[2:])),
           "a program the state lists under two numbers holds the same page under both, at Santa Ana and at College of the Desert")

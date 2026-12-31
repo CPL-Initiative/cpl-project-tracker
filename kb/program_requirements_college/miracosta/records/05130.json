@@ -6,61 +6,18 @@
  "award": "A.A. Degree",
  "source_url": "https://catalog.miracosta.edu/disciplines/nursing/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 11574,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 11574,
-    "output_tokens": 1293,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1293,
-  "output_tokens_details": {
-   "thinking_tokens": 445
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.07216,
- "ms": 12550,
- "seconds": 13.0,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 8,
    "listed": 8,
-   "share": 0.0,
-   "missing": [
-    "NURS100",
-    "NURS151",
-    "NURS170",
-    "NURS171",
-    "NURS172",
-    "NURS173",
-    "NURS274",
-    "NURS275"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
    "count": 0,
@@ -69,17 +26,18 @@
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    51.0,
+    51.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    51.0,
+    51.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
@@ -96,7 +54,7 @@
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 2,
    "not_verbatim": [],
    "pass": true
   },
@@ -106,22 +64,22 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Not found: no A.A. Degree in Licensed Vocational Nursing section appears in the provided text",
+   "section_heading": "Licensed Vocational Nursing",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 51,
+    "max": 51
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": null,
+   "ge_pattern": "MiraCosta College Associate in Arts general education",
    "degree_total": {
     "min": null,
     "max": null
@@ -132,49 +90,124 @@
    },
    "electives_fill_degree": false,
    "outcomes": [],
-   "careers": []
+   "careers": [
+    "licensed vocational nurse",
+    "private-duty nurse"
+   ]
   },
-  "blocks": [],
-  "course_outcomes": [],
-  "missing_explained": [
+  "blocks": [
    {
-    "code": "NURS 100",
-    "why": "A.A. degree section not in the text; named only as a prerequisite in the Certificate of Achievement section"
+    "name": "Prerequisites",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "NURS 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURS 151",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    },
    {
-    "code": "NURS 151",
-    "why": "A.A. degree section not in the text; named only as a prerequisite in the Certificate of Achievement section"
-   },
-   {
-    "code": "NURS 170",
-    "why": "A.A. degree section not in the text; named only in the Certificate of Achievement section"
-   },
-   {
-    "code": "NURS 171",
-    "why": "A.A. degree section not in the text; named only in the Certificate of Achievement section"
-   },
-   {
-    "code": "NURS 172",
-    "why": "A.A. degree section not in the text; named only in the Certificate of Achievement section"
-   },
-   {
-    "code": "NURS 173",
-    "why": "A.A. degree section not in the text; named only in the Certificate of Achievement section"
-   },
-   {
-    "code": "NURS 274",
-    "why": "A.A. degree section not in the text; named only in the Certificate of Achievement section"
-   },
-   {
-    "code": "NURS 275",
-    "why": "A.A. degree section not in the text; named only in the Certificate of Achievement section"
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "NURS 170",
+      "units": 7.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURS 171",
+      "units": 7.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURS 172",
+      "units": 7.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURS 173",
+      "units": 7.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURS 274",
+      "units": 7.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURS 275",
+      "units": 7.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    }
   ],
+  "course_outcomes": [],
+  "missing_explained": [],
   "notes": [
-   "The provided text begins mid-sentence in the 30-Unit Option for LVNs (an RN licensure path, not an award) and then shows the Certificates tab and Courses tab. No A.A. Degree section for Licensed Vocational Nursing is present; the Degrees tab content appears to have been cut off before the excerpt starts.",
-   "The Certificate of Achievement in Licensed Vocational Nursing lists prerequisites NURS 100 (3) and NURS 151 (3), required courses NURS 170, 171, 172, 173, 274, 275 (7.5 each), and Total Units 51. It also prints six program student learning outcomes and names employment settings (hospitals, skilled nursing facilities, clinics, physicians' offices, government agencies, private-duty nurse). These were not recorded because they belong to the certificate, not the requested A.A. degree.",
-   "A reviewer should check the catalog's Degrees tab for the A.A. degree requirements, which may include general education and possibly the same NURS courses."
+   "The page prints the degree under 'Associate in Arts Degree' with no list of its own: 'Students may earn the above-named associate degree by completing a certificate of achievement and the general education courses required for MiraCosta College's Associate in Arts degree'. The lists and the 51 units are those of the Certificate of Achievement in Licensed Vocational Nursing, on the same page.",
+   "The 51 units hold the two prerequisites, NURS 100 and NURS 151, 3 units each.",
+   "The page prints no figure for the degree's general education or for the whole degree.",
+   "The page prints its learning outcomes under the certificate, and the certificate's own record (22002) holds them."
   ]
  },
- "extracted_run": "38748842603"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52736720013",
+ "hand_filed": {
+  "batch": "reread_20261230_no_course",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://catalog.miracosta.edu/disciplines/nursing/",
+  "retrieved": "2026-12-30 03:04-03:05 PT",
+  "match_confidence": 95,
+  "match_why": "the degree is headed with the state's title and award, and the certificate it is built on prints all 8 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/no-course-records-s881",
+   "by": "S881, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S881, 2026-12-30"
+  },
+  "staged_sha256": "0c87fad74db291a309626ce99c1f09ab063e5ab4033106288ea502b0f4f8f114",
+  "parser_notes": [
+   "the page's Degrees tab for the rule, its Certificates tab for the lists"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
 }

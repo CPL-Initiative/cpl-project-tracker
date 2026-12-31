@@ -1,0 +1,34 @@
+{
+ "_readme": "S881, 2026-12-30, program records that hold no course (Sam opened one on CPL Pathways that day): 46293 Information Systems Security: Cybersecurity A.S. and 46579 Mathematics 2.0 A.S.-T. The catalog's list links an own page for each (run 52466978463); the earlier read opened another degree's page and the mathematics department's. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Jose City College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program, and at what address.",
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the page prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/information-systems-security-cybersecurity-associate-in-science/",
+   "why": "46293",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/mathematics/mathematics-2-associate-in-science-transfer/",
+   "why": "46579",
+   "capture_view": true,
+   "expand": true
+  }
+ ]
+}

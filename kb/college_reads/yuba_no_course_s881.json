@@ -1,0 +1,25 @@
+{
+ "_readme": "S881, 2026-12-30, program records that hold no course (Sam opened one on CPL Pathways that day): 40743 Cal-GETC. The catalog prints the certificate and sends the student to Appendix E, which stands in the PDF as a picture (run 52672750487). Its page 42 says an updated requirement sheet may be obtained from the Transfer Center's page. That page, and whether the sheet of 2026-2027 is text. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Yuba College",
+ "questions": {
+  "sheet": "Where the college keeps its Cal-GETC requirement sheet of 2026-2027."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "sheet"
+   ],
+   "url": "https://yc.yccd.edu/academics/catalog/",
+   "why": "the menu's address of the Transfer Center",
+   "links": "transfer|getc|articulat",
+   "links_cap": 60,
+   "follow": "transfer.?center|cal.?getc"
+  }
+ ]
+}
