@@ -5605,6 +5605,22 @@ module.exports = {
     seed: (page) => seedPathways(page, "light", "front", "Student"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  "cpl-pathways-links": {
+    file: "index.html",
+    title: "CPL Pathways: Resource Links, open",
+    routes: [{ hash: "cpl-pathways", name: "links" }],
+    widths: [320, 390, 768, 1024, 1440],
+    seed: async (page) => { await seedPathways(page, "light", "front", "Student"); await pressWords(page, ["Resource Links"]); },
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-links-dark": {
+    file: "index.html",
+    title: "CPL Pathways: Resource Links, open, dark",
+    routes: [{ hash: "cpl-pathways", name: "links-dark" }],
+    widths: [390, 1440],
+    seed: async (page) => { await seedPathways(page, "dark", "front", "Student"); await pressWords(page, ["Resource Links"]); },
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "cpl-pathways-front-ask": {
     file: "index.html",
     title: "CPL Pathways: Student, College or Partner, the first question of a visit",
