@@ -46,6 +46,6 @@
    "colleges": 72,
    "course_codes": 54
   },
-  "schedule": "not set yet: the job file waits for one approval in the app, and until then a new college course takes the text at the next call by hand"
+  "schedule": "not set yet: the job file waits for Sam's one approval in the Claude app, and until then a new college course takes the text at the next call by hand. Tracked as hunt-courses-statewide-objectives-nightly-schedule-s881, back on January 4, 2027; the live read of cron.job goes here once the job stands"
  }
 }
