@@ -2,34 +2,69 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "Merced College 03476 after its re-read",
-   "at": "#cpl-pathways/college/Merced College/record/03476",
+   "name": "COBI's Resource Links",
+   "at": "#today",
    "must": [
-    "Administrative Office Professional"
+    "What is CPL\\?",
+    "Common terms",
+    "CPL Fact Sheet"
+   ],
+   "never": [
+    "did not load"
+   ],
+   "steps": [
+    "Resource Links"
+   ]
+  },
+  {
+   "name": "Cal-JAC's path",
+   "at": "#cpl-pathways/partner/cal-jac",
+   "must": [
+    "EMT Academy",
+    "Firefighter EMT Certificate",
+    "Emergency Management"
    ],
    "never": [
     "did not load",
-    "Not matched with the catalog yet"
+    "No partner"
    ],
    "steps": []
   },
   {
-   "name": "American River College 04536 without the old note",
-   "at": "#cpl-pathways/college/American River College/record/04536",
+   "name": "CPL Pathways' Resource Links",
+   "at": "#cpl-pathways",
    "must": [
-    "Carpenter Apprenticeship"
+    "What is CPL\\?",
+    "Common terms"
    ],
    "never": [
-    "did not load",
-    "prints no program learning outcomes",
-    "no program learning outcomes"
+    "did not load"
    ],
    "steps": [
-    {
-     "row": ".cplpw-routcomes",
-     "with": "Program learning outcomes"
-    }
+    "Resource Links"
    ]
+  },
+  {
+   "name": "Credential Catalog's faculty reviews",
+   "at": "library/adopt/",
+   "must": [
+    "Worth a faculty review"
+   ],
+   "never": [
+    "did not load"
+   ],
+   "steps": []
+  },
+  {
+   "name": "My College, open figures",
+   "at": "#my-college",
+   "must": [
+    "college"
+   ],
+   "never": [
+    "did not load"
+   ],
+   "steps": []
   }
  ]
 }
