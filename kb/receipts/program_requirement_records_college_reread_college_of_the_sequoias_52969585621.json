@@ -1,0 +1,241 @@
+{
+ "college": "College of the Sequoias",
+ "reread_run": "52969585621",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52688041637",
+ "at": "2026-12-31T13:04:34Z",
+ "posted": 1,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 1,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "35434"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 0,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'College of the Sequoias' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52688041637;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.A- T Degree",
+   "checks": {
+    "listed": 19,
+    "placed": 17,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "REQUIRED MAJOR COURSES",
+      "rule": "all",
+      "stated": {
+       "max": 45,
+       "min": 44
+      },
+      "courses": [
+       {
+        "code": "ARTH 001",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "DRAM 001",
+          "units": null,
+          "catalog_addition": false
+         },
+         {
+          "code": "MUS 010",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "BIOL 020",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "CHLD 039",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "COMM C1000",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "EDUC 050",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ENGL C1000",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESCI 001",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "HIST C1001",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "HIST 025",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "ENGL C1002",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "MATH 010",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "MATH 011",
+        "units": 3,
+        "units_max": 4,
+        "alternatives": [
+         {
+          "code": "GEOG 002",
+          "units": null,
+          "catalog_addition": false
+         },
+         {
+          "code": "LING 011",
+          "units": null,
+          "catalog_addition": false
+         },
+         {
+          "code": "NSCI 131",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "POLS C1000",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "PSCI 020",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "Recommended elective",
+      "rule": "recommended",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "EDUC 120",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [
+      "classroom aide",
+      "substitute teaching",
+      "museum education",
+      "not-for-profit"
+     ],
+     "measure": "units",
+     "ge_units": {
+      "max": 34,
+      "min": 34
+     },
+     "outcomes": [
+      "Demonstrate professional interpersonal, verbal communication and written skills.",
+      "Demonstrate an introductory subject matter competency and knowledge of integrated studies commonly taught in elementary schools.",
+      "Apply theoretical knowledge to practice by reflecting on classroom observations and learning experiences to summarize their practical understanding of the teaching profession.",
+      "Demonstrate an understanding of the current issues in elementary education.",
+      "Articulate awareness, respect, sensitivity, and understanding needed for teaching in a diverse, local and global society",
+      "Clarify and articulate career goals of becoming a teacher."
+     ],
+     "ge_pattern": "Cal-GETC",
+     "total_units": {
+      "max": 45,
+      "min": 44
+     },
+     "degree_total": {
+      "max": 60,
+      "min": 60
+     },
+     "section_heading": "Associate in Arts in Elementary Teacher Education: Integrated Programs for Transfer (AA-T)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": 7,
+      "min": 6
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 45,
+   "total_min": 44,
+   "source_url": "https://catalog.cos.edu/areas-study/education/elementary-teacher-education/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 44688217584,
+   "program_title": "Elementary Teacher Education",
+   "control_number": "35434"
+  }
+ ]
+}
