@@ -2484,10 +2484,12 @@ block("(25b)", function () {
   m.M._state.open = { "Cerritos College|41982": true }; m.M._render(); cardOf(m.M, m.w, m.M._state.records[0]);
   // A 503 earns one retry after RECORD_RETRY_MS (600 ms) before the read fails, so two zero ticks look too early:
   // the check passed only when other blocks' work happened to delay those ticks past 600 ms (a direct run on a
-  // fast runner failed it; S761, #4050's fast job). Wait for the failure line, up to 3 s, then check.
+  // fast runner failed it; S761, #4050's fast job). Wait for the failure line, up to 80 looks of 50 ms, then check. The
+  // looks are counted, not the clock: the other blocks of this file can hold the loop for seconds, and a 3 s clock ran out
+  // before the retry's 600 ms timer had a turn (S881, #5942's shard 2). Timers fire in the order they fall due.
   const failLine = function () { const a = m.w.document.querySelector(".prh-split-rec article.prh-rec"); return a && /learning outcomes could not be read/.test(a.textContent); };
-  const until = function (t0) { return failLine() || Date.now() - t0 > 3000 ? Promise.resolve() : new Promise(function (r) { setTimeout(r, 50); }).then(function () { return until(t0); }); };
-  return until(Date.now()).then(function () {
+  const until = function (looks) { return failLine() || !looks ? Promise.resolve() : new Promise(function (r) { setTimeout(r, 50); }).then(function () { return until(looks - 1); }); };
+  return until(80).then(function () {
     const art = m.w.document.querySelector(".prh-split-rec article.prh-rec");
     check("(25b) the 503 was retried once before the read failed", asked.length === 2, asked.length);
     check("(25b) a failed read says so in the record, and draws no link",

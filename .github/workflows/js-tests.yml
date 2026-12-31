@@ -2132,7 +2132,11 @@ jobs:
       # on the college's own domain and prints the part that answers.
       - name: College page read (own-site follow, excerpts, plans)
         if: matrix.shard == 5
-        run: python3 tests/college_page_read_test.py
+        run: |
+          source scripts/test_group.sh
+          python3 tests/college_page_read_test.py
+          python3 tests/text_only_log_test.py
+          test_group_end
       - name: College page read, the frame verdict (S745)
         if: matrix.shard == 5
         run: python3 tests/college_page_read_frame_test.py
