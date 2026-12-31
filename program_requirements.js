@@ -1884,18 +1884,53 @@
     }
     return outcomeIndex[college];
   }
+  /* A course with none of its own: the outcomes of the college in its district that teaches the same course, named as that
+     college's (Sam, 2026-12-29: "yes, go ahead with sister college outcomes"). kb/sister_outcomes.json says which college, how
+     alike the two describe the course, and how often their outcomes agree (kb/_sister_outcomes.py). CPL Pathways shows the
+     same college in the same words (cpl_pathways_course.js). A list that cannot be read adds no link: the course still says
+     nothing it does not hold. */
+  var SISTER_URL = "kb/sister_outcomes.json", sisterRead = null;
+  function sistersOf(college) {
+    if (!sisterRead) {
+      sisterRead = fetch(SISTER_URL).then(function (r) { if (!r.ok) throw new Error(SISTER_URL + " answered " + r.status); return r.json(); })
+        .then(function (d) { return d.courses || {}; });
+      sisterRead.catch(function () { sisterRead = null; });
+    }
+    return sisterRead.then(function (all) {
+      var of = {}, listed = all[college] || {};
+      Object.keys(listed).forEach(function (c) { of[codeKey(c)] = listed[c]; });
+      return of;
+    });
+  }
+  function fillSisterLinks(slots, p, courses) {
+    if (!slots.length) return;
+    sistersOf(p.college).then(function (of) {
+      slots.forEach(function (slot) {
+        var s = of[slot.getAttribute("data-key")];
+        if (!s || slot.firstChild) return;
+        var code = slot.getAttribute("data-code"), info = courses[code] || {}, at = "Outcomes at " + shortCollege(s.from);
+        var b = el("button", { cls: "prh-word prh-outbtn", type: "button", text: at,
+          "aria-label": at + ", for " + code + "; " + shortCollege(p.college) + " has none on file" });
+        b.addEventListener("click", function () { openOutcomes(p, code, info, null, b, s); });
+        slot.appendChild(b);
+      });
+    }).catch(function () {});
+  }
   /* The link on each course row of a record that has outcomes, and a quiet line if the read fails. */
   function fillOutcomeLinks(body, p, courses) {
     outcomeCodes(p.college).then(function (index) {
+      var none = [];
       Array.prototype.forEach.call(body.querySelectorAll(".prh-outslot"), function (slot) {
         var codes = index[slot.getAttribute("data-key")];
-        if (!codes || slot.firstChild) return;
+        if (slot.firstChild) return;
+        if (!codes) { none.push(slot); return; }
         var code = slot.getAttribute("data-code"), info = courses[code] || {};
         var b = el("button", { cls: "prh-word prh-outbtn", type: "button", text: "Outcomes",
           "aria-label": "Learning outcomes of " + code + " at " + shortCollege(p.college) + "; show them" });
         b.addEventListener("click", function () { openOutcomes(p, code, info, codes, b); });
         slot.appendChild(b);
       });
+      fillSisterLinks(none, p, courses);
     }, function (err) {
       body.appendChild(el("p", { cls: "prh-small prh-quiet", style: "margin:0",
         text: "The courses' learning outcomes could not be read (" + (err && err.message || "no answer") + ")." }));
@@ -1934,19 +1969,29 @@
         link(o.source_url, OUTCOME_SOURCE[o.source_kind] || "the college's page"),
         (o.source_system ? " (" + o.source_system + ")" : "") + ", read " + day(o.loaded_at) + "."])];
   }
-  function openOutcomes(p, code, info, codes, opener) {
+  function readOutcomes(college, codes) {
+    return getJson(REST + "/course_outcomes?select=" + OUTCOME_SELECT + "&kind=eq.slo&college=eq." + encodeURIComponent(college) +
+      "&course_code=in.(" + codes.map(function (c) { return encodeURIComponent('"' + c.replace(/"/g, "") + '"'); }).join(",") + ")" +
+      "&order=loaded_at.desc,id.desc").then(function (rows) { return currentOutcomes(rows || []); });
+  }
+  /* codes: the spellings the college prints; sister: the college whose outcomes stand in, with none of its own on file. */
+  function openOutcomes(p, code, info, codes, opener, sister) {
     closeExhibits();
     hideTip();
     var body = el("div", {}, [el("p", { cls: "prh-quiet", text: "Reading the outcomes…" })]);
     openDialog(p, code, info, [body], "the learning outcomes", opener);
-    var url = REST + "/course_outcomes?select=" + OUTCOME_SELECT + "&kind=eq.slo&college=eq." + encodeURIComponent(p.college) +
-      "&course_code=in.(" + codes.map(function (c) { return encodeURIComponent('"' + c.replace(/"/g, "") + '"'); }).join(",") + ")" +
-      "&order=loaded_at.desc,id.desc";
-    getJson(url).then(function (rows) {
-      var cur = currentOutcomes(rows || []);
+    (sister ? outcomeCodes(sister.from).then(function (index) {
+      var own = index[codeKey(code)];
+      return own ? readOutcomes(sister.from, own) : [];
+    }) : readOutcomes(p.college, codes)).then(function (cur) {
       body.textContent = "";
       if (!cur.length) { body.appendChild(el("p", { cls: "prh-quiet", text: "No outcomes are on file for " + code + " yet." })); return; }
+      if (sister) body.appendChild(el("p", { cls: "prh-sister", text: "None on file for " + code + " at " + p.college + " yet. " + sister.from +
+        ", in the same district, teaches this course " + (sister.alike === 100 ? "with the same description, word for word."
+          : "with a description " + sister.alike + "% the same.") }));
       cur.forEach(function (o) { outcomesBlock(o).forEach(function (n) { if (n) body.appendChild(n); }); });
+      if (sister) body.appendChild(el("p", { cls: "prh-small prh-quiet", text: "Where the two colleges describe a course this alike, their outcomes agree " +
+        sister.agree + " times in 100." }));
     }, function (err) {
       body.textContent = "";
       body.appendChild(el("p", { text: "The outcomes could not be read (" + (err && err.message || "no answer") + ")." }));

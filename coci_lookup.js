@@ -306,6 +306,29 @@
     }
     outcomeCache[key].then(function (rows) { cb(null, rows); }, function (err) { cb(err, null); });
   }
+  /* A course with none of its own: the outcomes of the college in its district that teaches the same course, named as that
+     college's (Sam, 2026-12-29: "yes, go ahead with sister college outcomes"). kb/sister_outcomes.json says which college, how
+     alike the two describe the course, and how often their outcomes agree (kb/_sister_outcomes.py); CPL Pathways and Program
+     Requirements read the same file. A list or a read that fails leaves the line above it, none read yet, which is true. */
+  var sisterRead = null;
+  function withSister(college, subj, num, cb) {
+    function key(c) { return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+    if (!sisterRead) {
+      sisterRead = readJson("kb/sister_outcomes.json");
+      sisterRead.catch(function () { sisterRead = null; });
+    }
+    sisterRead.then(function (d) {
+      var listed = (d.courses || {})[college] || {}, own = Object.keys(listed).filter(function (c) { return key(c) === key(subj + num); })[0], s = own && listed[own];
+      if (s) withOutcomes(s.from, subj, num, function (err, rows) { if (!err && rows.length) cb(s, rows); });
+    }).catch(function () {});
+  }
+  function sisterNode(college, s, rows) {
+    var box = outcomesNode(null, rows);
+    box.insertBefore(el("p", { class: "sister" }, ["None read from " + college + " yet. " + s.from + ", in the same district, teaches this course " +
+      (s.alike === 100 ? "with the same description, word for word." : "with a description " + s.alike + "% the same.")]), box.firstChild);
+    box.appendChild(el("span", { class: "muted src" }, ["Where the two colleges describe a course this alike, their outcomes agree " + s.agree + " times in 100."]));
+    return box;
+  }
   function outcomesNode(err, rows) {
     var box = el("div", { class: "cplcoci-outs" });
     if (err) {
@@ -1956,10 +1979,13 @@
       dd.appendChild(el("span", { "class": "lbl" }, ["Catalog description"]));
       dd.appendChild(desc ? document.createTextNode(desc) : el("span", { "class": "muted" }, ["No catalog description in the COCI extract for this course."]));
     });
-    withOutcomes(r.college, r.subj, r.num, function (err, rows) {
-      var next = outcomesNode(err, rows);
+    function put(next) {
       if (outs.parentNode) outs.parentNode.replaceChild(next, outs);
       outs = next;
+    }
+    withOutcomes(r.college, r.subj, r.num, function (err, rows) {
+      put(outcomesNode(err, rows));
+      if (!err && !rows.length) withSister(r.college, r.subj, r.num, function (s, theirs) { put(sisterNode(r.college, s, theirs)); });
     });
   }
   /* Each drawer answers its column by name. */
