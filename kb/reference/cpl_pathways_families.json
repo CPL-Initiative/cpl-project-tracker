@@ -12,11 +12,11 @@
       },
       "stages": {
         "high_school": {
-          "control": "41752",
+          "control": "41544",
           "at": "before"
         },
         "adult_school": {
-          "control": "41752",
+          "control": "41544",
           "at": "before"
         },
         "certificate": {
@@ -76,11 +76,11 @@
       },
       "stages": {
         "high_school": {
-          "control": "17343",
+          "control": "04209",
           "at": "before"
         },
         "adult_school": {
-          "control": "17343",
+          "control": "04209",
           "at": "before"
         },
         "certificate": {

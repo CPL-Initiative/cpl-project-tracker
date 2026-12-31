@@ -5,9 +5,8 @@
 //   (a) a typed-in figure: every figure is counted from the programs, a figure says Reading only while its read is in
 //       flight, and a read that never came says TBA, never zero;
 //   (b) a figure that opens something else: each one opens exactly the rows it counts;
-//   (c) three typed pathways: they come from the rule (reaches a bachelor's, most credit first, one a college), so a
-//       pathway its college's ladder file does not join, one that shares only a word like Management, and one whose
-//       bachelor's is no longer active stay out;
+//   (c) typed pathways: one card for each family in the file of complete pathways, in its order, and each of the six stages
+//       opens its own page (tests/cpl_pathways_candidates.test.js guards the rule that fills the file);
 //   (d) a search that loses the words or the college, or that matches inside a word ("iron" in Environmental);
 //   (e) View as College: the college comes first, and a press without one says so and stays;
 //   (f) a remembered or a sent search: nothing is stored, and no request holds the words typed;
@@ -47,12 +46,14 @@ const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
   q.w.close();
 
   // ── (a) the figures ──
-  let p = await V.open({ hold: true });
+  let p = await V.open({ hold: true, slowFamilies: true });
   const front = p.root.querySelector(".cplpf-front");
   const waits = () => [...front.querySelectorAll(".cplpf-wait")].map(txt);
   check("⭐ (a) the bare address opens the front page, on every college", front && p.title() === "CPL Pathways" && p.door().querySelector("select").value === "" && !p.root.querySelector("#cplpw-list"));
   check("(a) while the list is read, each figure and each pathway says Reading, and no figure shows a number", waits().length === 6 && waits().every((t) => t === "Reading") && !front.querySelector(".cplpf-fig"), waits());
   await p.type(p.door().querySelector("input"), "weld");
+  await p.landFamilies();
+  check("(a) the featured programs come from a file of their own, so they stand while the list is still read", waits().length === 3 && p.root.querySelectorAll(".cplpf-ways > li").length === V.FAMILIES.families.length, waits());
   await p.land();
   const seen = () => front.querySelector(".cplpf-figs").textContent.replace(/\s+/g, " ").trim();
   check("⭐ (a) counted from the programs once they land", txt(p.figure(COUNTS)) === String(above0(5)) && txt(p.figure(ALL)) === String(V.ROWS.length) && txt(p.figure("colleges")) === String(V.COLLEGES.length), seen());
@@ -64,7 +65,6 @@ const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
   const said = txt(p.root.querySelector(".cplpf-front"));
   check("⭐ (a) a read that never came says TBA and why, never a zero and never Reading", ["TBA", "TBA", "TBA"].join() === [COUNTS, ALL, "colleges"].map((l) => txt(p.figure(l))).join() && /The programs did not load\. Reload to try again\./.test(said) && !/Reading/.test(said), said.slice(-400));
   check("(a) a figure with nothing behind it is no button", [COUNTS, ALL, "colleges"].every((l) => p.figure(l).tagName !== "BUTTON"));
-  check("(a) no pathway is named without the programs behind it, except the one a person drew", [...p.root.querySelectorAll(".cplpf-three")][0].querySelectorAll("li").length <= 1);
   p.w.close();
   p = await V.open({ hold: true, down: true });
   const looks = () => [COUNTS, ALL, "colleges"].map((l) => txt(p.figure(l)) + " " + p.figure(l).className).join();
@@ -108,27 +108,21 @@ const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
 
   // ── (c) from high school to a career ──
   p = await V.open();
-  const cards = () => [...[...p.root.querySelectorAll(".cplpf-three")][0].querySelectorAll("li")].map((li) => txt(li.querySelector("button")) + " | " + txt(li.querySelector("p")));
-  check("⭐ (c) reaches a bachelor's, most credit first, one a college", cards().join("\n") === ["Field Ironworkers | Cerritos College, to a bachelor\u2019s degree", "Automotive Technology | Santa Ana College, to a bachelor\u2019s degree", "Construction Technology | Norco College, to a bachelor\u2019s degree"].join("\n"), cards());
-  const F = p.w.CPL_PATHWAYS_FRONT, src = fs.readFileSync("cpl_pathways_front.js", "utf8"), code = src.replace(/\/\*[^]*?\*\/|^\s*\/\/.*$/gm, "");
+  const ways = () => [...p.root.querySelectorAll(".cplpf-ways > li")], six = (li) => [...li.querySelectorAll("ol > li > button")];
+  const cards = () => ways().map((li) => txt(li.querySelector("button")) + " | " + txt(li.querySelector("p")));
+  const heading = () => [...p.root.querySelectorAll(".cplpf-front > h3")].filter((h) => /^Featured programs/.test(txt(h)))[0];
+  check("⭐ (c) one card for each family of complete pathways, in the file's order", cards().join("\n") === ["Field Ironworkers | Cerritos College, to a bachelor\u2019s degree", "Automotive Technology | Santa Ana College, to a bachelor\u2019s degree", "Construction Technology | Norco College, to a bachelor\u2019s degree by transfer"].join("\n"), cards());
+  check("⭐ (c) under the words Sam gave", txt(heading()) === "Featured programs showing all stages, from high school to Bachelor\u2019s and Career" && p.shown(heading()), txt(heading()));
+  const NAMES = ["High school", "Adult school", "Certificate", "Associate degree", "Bachelor\u2019s degree", "Career"];
+  check("⭐ (c) each card holds the six stages, high school first", ways().slice(0, 2).every((li) => same(six(li).map(txt), NAMES)), ways().map((li) => six(li).map(txt)));
+  check("⭐ (c) a bachelor's degree a university gives is named by transfer", same(six(ways()[2]).map(txt), NAMES.map((n, i) => (i === 4 ? "Bachelor\u2019s by transfer" : n))), six(ways()[2]).map(txt));
+  const said3 = ways().flatMap(six).map((b) => b.getAttribute("aria-label"));
+  check("(c) each stage's name tells its program and its college, and starts with the word shown", new Set(said3).size === 18 && ways().flatMap(six).every((b) => b.getAttribute("aria-label").startsWith(txt(b) + ", ")) && said3[7] === "Adult school, Automotive Technology at Santa Ana College", said3);
+  const src = fs.readFileSync("cpl_pathways_front.js", "utf8"), code = src.replace(/\/\*[^]*?\*\/|^\s*\/\/.*$/gm, "");
   const names = p.w.CPL_COLLEGE_SHORT.map((r) => r.canonical);
-  check("⭐ (c) no college and no program is typed in the file", !names.some((n) => code.includes(n)) && !/Aviation|Occupational Therapy|Automotive|Field Ironworkers|42158/.test(code));
-  const rows = V.ROWS.map((r) => ({ college: V.COLLEGES[r[0]], control: r[1], title: r[2], group: /A\.S\./.test(V.LIST.awards[r[3]]) ? "degree" : "cert", here: r[5] == null ? null : r[5], adopt: r[6] }));
-  const ways = F.waysUp({ rows, bachelors: V.BACHELORS.programs, listed: (c) => (c === "El Camino" ? "El Camino College" : c), maps: [] });
-  const has = (t) => ways.some((w) => w.title === t);
-  check("(c) a shared word such as Management joins nothing", !has("Management for Welding Shops"));
-  check("(c) a bachelor's that is no longer active is no way up", !has("Dental Hygiene"));
-  const files = {}; Object.keys(V.LADDERS["index.json"].colleges).forEach((c) => { files[c] = V.LADDERS[V.LADDERS["index.json"].colleges[c] + ".json"]; });
-  const three = await F.firstThree(ways, (c) => Promise.resolve(files[c]));
-  check("⭐ (c) a pathway its college's ladder file does not join stays out", has("Respiratory Therapist") && !three.some((w) => w.title === "Respiratory Therapist"), three.map((w) => w.title));
-  // The college's file decides: the pathway is on its own list, and the degree's page, which the card opens, shows the bachelor's.
-  const shown = { "43001": { leads_to: [{ control_number: "43210" }] } }, own = [{ id: "43001", stops: [{ level: "associate", control_number: "43001" }, { level: "bachelor", control_number: "43210" }] }];
-  const joins = async (file) => (await F.firstThree(ways, (c) => Promise.resolve(c === "El Camino College" ? file : files[c]))).some((w) => w.title === "Respiratory Therapist");
-  const judged = [await joins({ programs: shown, pathways: own }), await joins({ programs: shown, pathways: [] }), await joins({ programs: { "43001": {} }, pathways: own }), await joins({ programs: shown }), await joins(null)];
-  check("⭐ (c) a pathway is on its college's own list, and the page the card opens shows the bachelor's", judged.join() === "true,false,false,false,false", judged);
-  const histo = F.waysUp({ rows: [{ college: "Norco College", control: "1", title: "Histotechnician Training", group: "degree", here: 1, adopt: 0 }], bachelors: [{ college: "Norco College", program: "Histotechnology", control: "2", status: "Active" }], listed: (c) => c, maps: [] });
-  check("(c) the titles only choose which files to read, so a word cut two ways is still asked about", histo.length === 1, histo.length);
-  check("(c) one a college, whatever the credit", three.filter((w) => w.college === "Santa Ana College").length === 1);
+  check("⭐ (c) no college and no program is typed in the file", !names.some((n) => code.includes(n)) && !/Aviation|Occupational Therapy|Automotive|Emergency|Hospitality|Field Ironworkers|42158/.test(code));
+  await p.press("College"); await p.press("Student");
+  check("(c) the file is read once, however often the page is drawn", p.asked.filter((a) => /cpl_pathways_families\.json/.test(a.url)).length === 1 && ways().length === 3);
   await p.press("Field Ironworkers");
   const stops = () => [...p.root.querySelectorAll(".cplpy-path b")].map(txt).join();
   check("⭐ (c) the pathway a person drew opens whole, at its degree's address", p.at() === "#cpl-pathways/college/Cerritos%20College/record/42158/public" && stops() === "Before college,Apprenticeship,Associate degree,Bachelor\u2019s degree,Career", [p.at(), stops()]);
@@ -136,6 +130,19 @@ const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
   check("⭐ (c) and Back returns to the front page it was pressed on", p.at() === "#cpl-pathways" && p.title() === "CPL Pathways", [p.at(), p.title()]);
   await p.press("Automotive Technology");
   check("(c) any other opens its own program", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/record/04207/public", p.at());
+  await p.back();
+  // Every stage of every card, by its own press: the address it opens is the one the file gives.
+  const wrong = [];
+  for (const [i, f] of V.FAMILIES.families.entries()) for (const [j, stage] of ["high_school", "adult_school", "certificate", "associate", "bachelor", "career"].entries()) {
+    const to = f.stages[stage], want = "#cpl-pathways/college/" + encodeURIComponent(f.college) + (to.cred ? "/credential/" + encodeURIComponent(to.cred) : "/record/" + to.control + (to.at ? "/" + to.at : "") + "/public");
+    six(ways()[i])[j].click(); await p.settle();
+    if (p.at() !== want) wrong.push([f.title, stage, p.at(), want]);
+    await p.back();
+  }
+  check("⭐ (c) each stage opens its own page: a program, a stop of its pathway, or a credential", !wrong.length, wrong);
+  p.w.close();
+  p = await V.open({ families: "down" });
+  check("⭐ (c) without the file the row and its heading are away, and the page stands", !ways().length && !p.shown(heading()) && !p.shown(p.root.querySelector(".cplpf-ways")) && txt(p.figure(ALL)) === String(V.ROWS.length) && !p.errors.length, p.errors);
   p.w.close();
 
   // ── (d) a search ──

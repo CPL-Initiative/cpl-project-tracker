@@ -6,11 +6,11 @@ transfer pathway the program ladders model. Six stages: high school, adult schoo
 bachelor's degree, career. Rows that lead to one bachelor's degree are one family and share its stages.
 
 A stage is held only when a record on file shows it, at that college:
-  high school    a class the college gives credit for whose own title names a high school or its district, or that MAP
+  high school    a class the college gives CPL for whose own title names a high school or its district, or that MAP
                  files as high school coursework
-  adult school   an adult school's class first, then a college's noncredit: a class the college gives credit for, the
+  adult school   an adult school's class first, then a college's noncredit: a class the college gives CPL for, the
                  pathway's own noncredit programs, or a school in the college's own region that teaches a class for a
-                 credential that earns credit there (library/adult-ed-cpl-starting-points/classes_by_credential.json)
+                 credential that earns CPL there (library/adult-ed-cpl-starting-points/classes_by_credential.json)
   career         the careers a program's catalog page names, an apprenticeship, or a credential that is itself the name of
                  an occupation the Centers of Excellence project
 The first two and that credential count only through a course in the pathway's own field: field_of(). In a transfer pathway
@@ -389,7 +389,7 @@ def pages_of(programs, first, last):
     written = {x["control"] for x in last if x["control"] and "cred" not in x}
 
     def before(stage):
-        return {"control": next(p["control"] for p in [certificate] + way if steps(p, stage)[1]), "at": "before"}
+        return {"control": next(p["control"] for p in way if steps(p, stage)[1]), "at": "before"}
 
     work = next(({"control": p["control"], "at": "career"} for p in way if p["control"] in written), None)
     top = {"control": bachelor["control"]} if bachelor else {"control": degree["control"]}

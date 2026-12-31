@@ -29,6 +29,16 @@ check("Las Positas's titles name the school in parentheses", () => {
   assert.ok(same(S.of({ exhibit: "MAPCXH-H", title: "High School Articulation (Granada)- Introduction to Athletic Training" }), { schools: ["Granada High School"], name: "Introduction to Athletic Training" }));
   assert.ok(same(S.of({ exhibit: "MAPCXH-H", title: "High School Articulation ( Tri Valley ROP)- Developmental Psychology of Children I" }).schools, ["Tri Valley ROP"]));
 });
+// Moreno Valley and Norco mark a high school class after its name, as MAP held them on December 31, 2026. The mark was read
+// as two schools, "High School" and "Ce", or not at all, and the pathway's Before college stop then showed no high school.
+check("the high school mark after a class gives High school with the letters of the district or the ROP", () => {
+  [["Accounting 1- HS CE(MVUSD)", "High school (MVUSD)", "Accounting 1"], ["Criminal Investigation- HS CE(CRYROP)", "High school (CRYROP)", "Criminal Investigation"],
+    ["RCOE Emergency Medical Technician (HS: RCOE)", "High school (RCOE)", "RCOE Emergency Medical Technician"], ["RCOE Intermediate Cybersecurity -ITF+ HS/CE", "High school", "RCOE Intermediate Cybersecurity -ITF+"],
+    ["Digital Electronics HS-CNUSD", "High school (CNUSD)", "Digital Electronics"], ["Video Gaming 1/Computer Programming & Game Design HSCE-MVUSD", "High school (MVUSD)", "Video Gaming 1/Computer Programming & Game Design"]]
+    .forEach(([t, where, name]) => assert.ok(same(S.of({ title: t }), { schools: [where], name }), t + " " + JSON.stringify(S.of({ title: t }))));
+  assert.ok(same(S.of({ exhibit: "MAPCxH-RATI-1-001", title: "RCOE Audio Technology I HS" }), { schools: ["High school"], name: "RCOE Audio Technology I" }), "MAP's id in small letters");
+  assert.ok(same(S.of({ title: "LAS PLUMAS HS - WELDING" }), { schools: ["Las Plumas High School"], name: "Welding" }), "a school before its class: " + JSON.stringify(S.of({ title: "LAS PLUMAS HS - WELDING" })));
+});
 // EMT 405 at Chaffey College, as its record held it on December 29, 2026.
 const EMT = [["", "", "Emergency Care and Safety Institute"], ["", "", "EMT-405 Kaiser High School"], ["", "", "Inland Counties Emergency Medical Agency"],
   ["MAPCXH-BVR-5-1-001", "Emergency Medical Responder", "Baldy View ROP - EMERGENCY MEDICAL RESPONDER 1"], ["MAPCXH-FHSE-1-001", "Emergency Medical Technician", "FONTANA HIGH SCHOOL- Emergency Medical Technician"],

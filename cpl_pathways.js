@@ -1534,13 +1534,12 @@
     } catch (e) { return Promise.resolve(null); }
   }
   // Each title in a college's file reads by shownTitle(): its pathways', their awards', and those of the programs they lead
-  // to or come from. The front page, the college's page and a program's page all read the file from here.
+  // to or come from. The college's page and a program's page both read the file from here.
   function titled(x) {
     if (x && typeof x === "object") Object.keys(x).forEach(function (k) { if (k === "title") x[k] = shownTitle(x[k]); else titled(x[k]); });
     return x;
   }
-  // The college's ladder file, or null: read once a visit per college, a failed read kept as null. The front page asks
-  // for several at once, so a read in flight is shared.
+  // The college's ladder file, or null: read once a visit per college, a failed read kept as null, a read in flight shared.
   function stackFor(college) {
     if (stackCache.colleges[college] !== undefined) return Promise.resolve(stackCache.colleges[college]);
     if (stackCache.reads[college]) return stackCache.reads[college];
@@ -1556,7 +1555,7 @@
       return v;
     }));
   }
-  // The same file as the front page asks for it: its programs, and the college's own pathways, each with its stops.
+  // The same file as the college's page asks for it: its programs, and the college's own pathways, each with its stops.
   function waysAt(college) {
     return stackFor(college).then(function (programs) { return { programs: programs || {}, pathways: stackCache.ways[college] || [] }; });
   }
@@ -4980,7 +4979,7 @@
   }
   // What a view is handed. A general education pattern is no program (Sam, 2026-11-28), so it comes apart from the rows.
   function viewCtx(maps, colleges, listed, programs) {
-    var B = window.CPL_BACCALAUREATES, counting = !!roepTable.index && !roepTable.counted, L = listMem.L, on = {}, up = viewUp();
+    var counting = !!roepTable.index && !roepTable.counted, L = listMem.L, on = {}, up = viewUp();
     var all = roepTable.error ? [] : roepPrograms().map(function (p) {
       var c = p.display && p.display.counts;
       return { college: p.college, control: String(p.control_number), title: p.title || "", award: p.award || "", pattern: !!p.ge, low: p.low || null,
@@ -4991,7 +4990,7 @@
       rows: all.filter(function (r) { return !r.pattern; }), patterns: all.filter(function (r) { return r.pattern; }),
       // One loaded since the list was written has a record of its own now.
       absent: (roepTable.absent || []).filter(function (a) { return !on[roepId(a.college, a.control)]; }),
-      maps: maps, bachelors: B ? B.programs || [] : ready ? [] : null, ladder: waysAt, colleges: colleges, listed: listed,
+      maps: maps, ladder: waysAt, colleges: colleges, listed: listed,
       reading: roepReading(), counting: counting, failed: !!roepTable.error,
       note: roepTable.error ? "The programs did not load. Reload to try again." : "",
       reviewer: !!roepSession(), go: goTo, ask: askFor, checks: function () { openCollegeRecords("", "fail"); },

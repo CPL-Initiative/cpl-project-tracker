@@ -7361,18 +7361,18 @@
    "college": null,
    "pillar": "Connect",
    "source": "kb/reference/cpl_pathways_candidates.json, built by kb/_build_cpl_pathways_candidates.py from the program, credential, adult education and transfer files",
-   "reason": "CPL Pathways features programs whose whole path is on file: high school, adult school, certificate, associate degree, bachelor's degree and career. As of December 31, 2026, 11 of 424 candidate pathways hold all six stages, and all 11 are one family, Moreno Valley College's Emergency Management. Another 58 are one stage short. Next in line are Santa Ana College's Automotive Technology, Cerritos College's Field Ironworker Supervisor and De Anza College's Automotive Technology Management, each one stage short, and West Los Angeles College's Aviation Maintenance Technology, two stages short.",
+   "reason": "CPL Pathways features programs whose whole path is on file: high school, adult school, certificate, associate degree, bachelor's degree and career. As of December 31, 2026, 27 of 424 candidate pathways hold all six stages, in four families: Moreno Valley College's Emergency Management, Cerritos College's Field Ironworker Supervisor, and Santa Ana College's Automotive Technology and Hospitality Management, the last by transfer. Another 36 are one stage short. Next in line are the bachelor's degrees of West Los Angeles College (Aviation Maintenance Technology - Avionics), De Anza College (Automotive Technology Management), Rio Hondo College (Automotive Technology) and Fullerton College (Drone and Autonomous Systems), each without a high school class on file in its own field.",
    "examples": [
-    "Santa Ana College, Automotive Technology: the adult school stage is empty, and the file names the college's adult education page to read.",
     "De Anza College, Automotive Technology Management: the high school stage is empty, and the file names the college's dual enrollment page to read.",
-    "West Los Angeles College, Aviation Maintenance Technology: the high school and adult school stages are empty."
+    "West Los Angeles College, Aviation Maintenance Technology - Avionics: the high school stage is empty, since the high school classes MAP holds there are in biology and computer science.",
+    "Chaffey College, Administration of Justice, by transfer: the adult school stage is empty."
    ],
    "found_on": "2026-12-31",
    "recheck_on": "2027-01-05",
    "owner": "Sky (Programs)",
    "frees": {
-    "n": 413,
-    "what": "programs to make complete pathways: the 424 candidates less the 11 that hold all six stages"
+    "n": 397,
+    "what": "programs to make complete pathways: the 424 candidates less the 27 that hold all six stages"
    },
    "note": "The unit is programs. The Priority List counts them as the courses of those programs and of the programs that feed them, on programs active in COCI, as it counts every job held in programs (scripts/priority_job_sizes.js). It reads both counts from the candidates file on every build, so the figures here are the day's own.",
    "leaves_when": "In kb/reference/cpl_pathways_candidates.json, every candidate pathway holds all six stages, or each stage it lacks reads none found after a search of public sources.",
@@ -9005,6 +9005,22 @@
    "by": "S881",
    "before": {
     "actions": []
+   }
+  },
+  {
+   "id": "hunt-programs-complete-pathways-s881",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "The candidate list was rebuilt on December 31, 2026 with an adult school stage filled from the published class list and with each school stage resting on a class the college itself holds: 27 of 424 candidates hold all six stages, where 11 did when the row was filed.",
+   "on": "2026-12-31",
+   "by": "S881",
+   "before": {
+    "frees": {
+     "n": 413,
+     "what": "programs to make complete pathways: the 424 candidates less the 11 that hold all six stages"
+    }
    }
   }
  ]
