@@ -62,7 +62,7 @@
     function counting() {
       var rows = programs(at), all = rows && counts(at ? programs("") : rows).length;
       if (!rows) return wait;
-      if (!all) return out("The credit counts did not load.", "See every program", { college: at });
+      if (!all) return out("The CPL counts did not load.", "See every program", { college: at });
       if (!counts(rows).length) return out("No program at " + at + " counts credit yet. " + num(all) + (all === 1 ? " at another college does." : " at other colleges do."), "See those programs", { f: "here" });
       return out("Credit for prior learning counts in " + many(counts(rows).length, "program", "programs") + (at ? " at " + at : "") + ".", "See the programs", { college: at, f: "here" });
     }
@@ -81,7 +81,7 @@
       var mine = rows.filter(test), all = mine.length || !at ? mine : programs("").filter(test), n = counts(all).length;
       all.forEach(function (r) { seen[r.col] = true; });
       return out((mine.length || !at ? "" : at + " lists no apprenticeship. ") + many(all.length, "apprenticeship program", "apprenticeship programs") + " at " + (mine.length && at ? at : many(Object.keys(seen).length, "college", "colleges")) + "." +
-        (n ? " Credit counts in " + (n < all.length ? num(n) + " of them." : n === 1 ? "it." : "all of them.") : ""), "See the programs", { college: mine.length ? at : "", words: "apprenticeship", list: true });
+        (n ? " CPL counts in " + (n < all.length ? num(n) + " of them." : n === 1 ? "it." : "all of them.") : ""), "See the programs", { college: mine.length ? at : "", words: "apprenticeship", list: true });
     }
     // A pathway a person drew whole, from before college on (cpl_pathways_data.js, kind "ladder").
     function whole() {
@@ -107,7 +107,7 @@
       if (!rows || (!set && !know.creditFailed())) return wait;
       if (set && set.recs.length) return out(many(set.recs.length, "credential matches", "credentials match") + " a course " + at + " teaches." + first(set.recs), "See credentials to adopt", { college: at });
       var could = rows.filter(function (r) { return r.ad > 0; }).length;
-      return could ? out(many(could, "program at " + at + " has", "programs at " + at + " have") + " credit to adopt.", "See those programs", { college: at, f: "adopt" }) : page(rows);
+      return could ? out(many(could, "program at " + at + " has", "programs at " + at + " have") + " CPL to adopt.", "See those programs", { college: at, f: "adopt" }) : page(rows);
     }
     /* One program, start to end: a whole pathway where one is drawn. Else the program with the greatest share of its courses
        earning credit, then ready to adopt, among those of four courses or more with one to adopt. */
@@ -216,7 +216,7 @@
     while (V.told.nextSibling) V.body.removeChild(V.told.nextSibling);
     if (!a.wait) V.body.appendChild(F.next(a.button, function () {
       F.say.guided = true;
-      F.say.view = staff(shown) ? "college" : "student";
+      F.say.view = staff(shown) ? "college" : "student"; F.say.chosen = true;
       now.go(a.to);
     }));
   }

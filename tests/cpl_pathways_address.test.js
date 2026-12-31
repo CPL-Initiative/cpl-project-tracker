@@ -81,7 +81,7 @@ function visit(p, hash) {
   // (3) the bare address: the front page, on every college until one is picked (Sam, 2026-11-06 and 2026-12-27)
   const bare = page("#cpl-pathways");
   check("(3) ⭐ the bare #cpl-pathways is the front page, on every college, with no pathway open",
-    !!bare.root.querySelector(".cplpf-front") && bare.root.querySelector(".cplpf-front select").value === "" && pathText(bare) === "" && !bare.root.querySelector("#cplpw-list"));
+    !!bare.root.querySelector(".cplpf-front") && bare.root.querySelector(".cplpf-door select").value === "" && pathText(bare) === "" && !bare.root.querySelector("#cplpw-list"));
   check("(3) ⭐ the bare tab reports itself", ask(bare) === "cpl-pathways", ask(bare));
   const every = page("#cpl-pathways/programs");
   check("(3) ⭐ /programs shows every college's programs and opens no pathway",
@@ -208,8 +208,9 @@ function visit(p, hash) {
 
   // (6) the address bar names the view on screen (2026-12-27), so a pathway can be shared by copying it
   const Dr = DRIVE, tick = () => new Promise((go) => setTimeout(go, 5)), s = page("#cpl-pathways");
-  [...s.root.querySelectorAll("button")].find((b) => b.textContent === "Find pathways").click(); await tick();
-  check("⭐ (6) Find pathways, with nothing typed, is a step with its address", s.w.location.hash === "#cpl-pathways/programs", s.w.location.hash);
+  s.root.querySelector(".cplpf-side").click(); await tick();
+  [...s.root.querySelectorAll("button")].find((b) => b.textContent === "Search").click(); await tick();
+  check("⭐ (6) Search, with nothing typed, is a step with its address", s.w.location.hash === "#cpl-pathways/programs", s.w.location.hash);
   const steps0 = s.w.history.length, at = () => s.w.location.hash;
   const college = [...Dr.colSelect(s.root).options].map((o) => o.value).find((c) => c === "Cerritos College");
   Dr.chooseCollege(s.w, s.root, college); await land();

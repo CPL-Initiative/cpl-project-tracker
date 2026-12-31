@@ -97,21 +97,28 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   // A record the list marks low says so on its own page. What its checks found is the college's to read (Sam, 2026-12-30:
   // "I don't think we want the students viewing all the notes on what does and doesn't match up...but we do want the
   // citrus folks to see it").
-  const STILL = "Confidence 75 of 100. Still being matched with the catalog.";
+  const SURE = /^Confidence 75 of 100\. Some details are still being matched with the catalog\. Confirm with the (\d{4}\u2013\d{4} )?catalog( \(opens in a new tab\))? and a counselor\.$/;
   const HAND = "This record was filed by hand from the college's catalog at a confidence of 75 of 100, so check it against the catalog.";
   const asLow = { hash: at(NORCO, "50001"), records: RECORDS, ladders: WAY, list: (l) => { l.low_under = 70; l.low_codes = ["hand_filed_low_confidence"]; l.flags = [HAND]; l.low = [[3, 75, [0]]]; return l; } };
-  const low = (q) => q.root.querySelector(".cplpy-low"), source = (q) => txt(q.root.querySelector(".cplpy-source"));
+  const low = (q) => q.root.querySelector(".cplpy-low"), sure = (q) => txt(q.root.querySelector(".cplpy-main .cplpy-sure")), source = (q) => txt(q.root.querySelector(".cplpy-source"));
+  const sureWord = (q) => [...q.root.querySelectorAll(".cplpy-main .cplpy-sure button")].find((b) => txt(b) === "counselor");
   let q = await V.open(asLow);
-  check("⭐ (k) a program filed by hand under 80 shows a student its low bar and one short line, never the note (Sam, 2026-12-30)", low(q) && txt(low(q)) === STILL && txt(q.root).indexOf(HAND) < 0 && low(q).nextElementSibling === q.root.querySelector(".cplpy-source"), low(q) && txt(low(q)));
-  check("(k) and its confidence is said once", !/Confidence/.test(source(q)) && /control number 50001\. Confirm your plan/.test(source(q)), source(q));
+  check("⭐ (k) a program filed by hand under 80 shows a student its low bar, that details are open, and who has the final word, never the note (Sam, 2026-12-30 and 12-31)", SURE.test(sure(q)) && !low(q) && txt(q.root).indexOf(HAND) < 0, sure(q));
+  check("(k) and its confidence is said once", !/Confidence|counselor/.test(source(q)) && /control number 50001\.$/.test(source(q)), source(q));
   await click(q, word(q, "College"));
   check("⭐ (k) the college's line leads to the catalog check", low(q) && txt(low(q)) === "Confidence 75 of 100. Catalog check.", low(q) && txt(low(q)));
   low(q).querySelector("button").click();
   check("(k) with the keyboard on its heading", q.w.document.activeElement === q.root.querySelector(".cplpy-review h3"));
   q = await V.open(Object.assign({}, asLow, { hash: at(NORCO, "50003") }));
-  check("⭐ (k) one the list does not mark has no such line, and its source says its bar", !low(q) && /Confidence 88 of 100\./.test(source(q)), [low(q) && txt(low(q)), source(q)]);
+  check("⭐ (k) one with nothing open says its confidence and who has the final word, and nothing more", /^Confidence 88 of 100\. Confirm with the /.test(sure(q)) && !low(q), sure(q));
+  sureWord(q).click(); await q.settle();
+  check("(k) a counselor is one press away", /counselor/i.test(txt(q.root.querySelector(".cplpw-cside"))), txt(q.root.querySelector(".cplpw-cside")));
+  await click(q, word(q, "College"));
+  check("⭐ (k) the college reads its bar in the source's line, and no student's line", !sure(q) && /Confidence 88 of 100\./.test(source(q)), [sure(q), source(q)]);
+  await click(q, word(q, "Partner"));
+  check("⭐ (k) a partner reads the student's line, and no catalog check", /^Confidence 88 of 100\. Confirm with the /.test(sure(q)) && !q.root.querySelector(".cplpy-review"), sure(q));
   q = await V.open(Object.assign({ hold: true }, asLow)); await q.land();
-  check("⭐ (k) a page opened before the list came says it once the list is in", low(q) && txt(low(q)) === STILL, [low(q) && txt(low(q)), source(q)]);
+  check("⭐ (k) a page opened before the list came says it once the list is in", SURE.test(sure(q)), [sure(q), source(q)]);
   p.w.close();
 
   // A certificate's stop and its degree's say how many of its courses count there, in the words of the fold below.
@@ -284,8 +291,8 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("⭐ (f) a contacts list that cannot be read says so, and never that nobody is on file", /The contacts did not load\. Close and reopen to try again\./.test(txt(side(p))) && !/on file/.test(txt(side(p))), txt(side(p)));
   p.w.close();
   p = await V.open({ hash: at(CERR, "41002"), records: RECORDS, ladders: { "cerritos.json": { programs: {}, pathways: [] } } });
-  check("⭐ (f) a program with no credit there offers no credit page, and points to the college's programs that have some", !word(p, /^Get credit/) && !!word(p, "See programs with credit"), txt(p.root.querySelector(".cplpy-side")));
-  await click(p, word(p, "See programs with credit"));
+  check("⭐ (f) a program with no credit there offers no credit page, and points to the college's programs that have some", !word(p, /^Get credit/) && !!word(p, "See programs with CPL"), txt(p.root.querySelector(".cplpy-side")));
+  await click(p, word(p, "See programs with CPL"));
   check("(f) which opens them", p.at() === "#cpl-pathways/college/Cerritos%20College/programs/here" && p.rows().length === 2, [p.at(), p.rows()]);
   p.w.close();
 

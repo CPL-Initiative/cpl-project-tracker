@@ -165,7 +165,7 @@
     })) : []);
     asks.forEach(function (r) { r.at = (teaches(r.c.t, s.school) || [])[0] || null; });
     var taught = asks.some(function (r) { return r.at; });
-    R().fill(V.asks, asks.length ? [R().heading("No credit yet")].concat(K.table("Certifications no college gives credit for yet", ["Certification", "Class"].concat(taught ? ["Taught at"] : [], ["Request"]), asks, FEW, function (r) {
+    R().fill(V.asks, asks.length ? [R().heading("No CPL yet")].concat(K.table("Certifications no college gives credit for yet", ["Certification", "Class"].concat(taught ? ["Taught at"] : [], ["Request"]), asks, FEW, function (r) {
       var b = r.c.ask ? F().word(r.c.ask.review ? "See its review" : "Request", function () { now.request(r.c, b, r.at && !r.c.ask.review ? r.at.college : ""); }) : null;
       if (b) b.setAttribute("aria-label", b.textContent + ": " + r.c.t + (r.at && !r.c.ask.review ? " at " + r.at.college : ""));
       return [K.th([F().word(r.c.t, function () { now.go({ college: "", cred: r.c.t, school: s.school }); })]), K.td(r.names[0] + (r.names.length > 1 ? " and " + w.many(r.names.length - 1, "more class", "more classes") : ""), "Class")]

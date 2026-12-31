@@ -217,9 +217,14 @@ async function open(opts) {
     trail: () => [...root.querySelectorAll(".cplpf-trail li")].map(txt).join(" / "),
     part: (heading) => { const h = [...root.querySelectorAll(".cplpf-box > h3")].filter(shown).find((x) => txt(x) === heading); return h ? h.parentNode : null; },   // a box of the page, by its heading
     chip: () => txt(root.querySelector('#cplpw-list [aria-current="true"]')),
-    figure: (label) => { const li = [...root.querySelectorAll(".cplpf-three li")].find((x) => txt(x.querySelector("p")) === label); return li && li.firstElementChild; }
+    // The front page's own question, Student, College or Partner: a test starts as a student unless it says unasked.
+    side: async (name) => { const b = [...root.querySelectorAll(".cplpf-side")].filter(shown).find((x) => txt(x.querySelector("b")) === name); if (!b) throw new Error("no side " + name); b.click(); await settle(); },
+    door: () => root.querySelector(".cplpf-door"),
+    look: async (words, college) => { const d = p.door(); d.querySelector("input").value = words; if (college !== undefined) d.querySelector("select").value = college; await p.press("Search"); },
+    figure: (label) => { const li = [...root.querySelectorAll(".cplpf-three li, .cplpf-figs li")].find((x) => typeof label === "string" ? txt(x.querySelector("p")) === label : label.test(txt(x.querySelector("p")))); return li && li.firstElementChild; }
   };
   await settle();
+  if (!opts.unasked && [...root.querySelectorAll(".cplpf-side")].some(shown)) await p.side("Student");
   return p;
 }
 module.exports = { open, course, all, earns, record, ROWS, COLLEGES, LIST, BACHELORS, CREDENTIALS, LADDERS, SEARCH, STORIES, txt, tick };

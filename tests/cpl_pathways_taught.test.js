@@ -134,11 +134,11 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   check("(3) an ROP's own course names the ROP and the college", /Colton-Redlands-Yucaipa ROP teaches this course, and Norco College awards credit for it\./.test(words), words);
 
   /* (4) the filters */
-  same("(4) four words above the list, with how many", filters(p), ["All credentials (11)", "Adult ed (6)", "Noncredit (4)", "No credit yet (3)"]);
+  same("(4) four words above the list, with how many", filters(p), ["All credentials (11)", "Adult ed (6)", "Noncredit (4)", "No CPL yet (3)"]);
   {
     // The mock's Ready to build: what is taught and earns credit nowhere yet, the most taught first (Sam, 2026-12-30).
     const q = await start("credentials/no-credit"), n = cells(q).map((c) => c[1]);
-    check("(4) ⭐ No credit yet has an address and holds only what no college gives credit for", q.w.location.hash === "#cpl-pathways/credentials/no-credit" && n.length === 3 && n.every((t) => ["Medical assistant (CCMA)", "Notary public", "Tax preparer"].includes(t)) && /3 of 11 credentials\. None of them earns credit at a California community college yet\./.test(txt(q.root)), n.join(" | ") + " · " + q.w.location.hash);
+    check("(4) ⭐ No CPL yet has an address and holds only what no college gives credit for", q.w.location.hash === "#cpl-pathways/credentials/no-credit" && n.length === 3 && n.every((t) => ["Medical assistant (CCMA)", "Notary public", "Tax preparer"].includes(t)) && /3 of 11 credentials\. None of them earns credit at a California community college yet\./.test(txt(q.root)), n.join(" | ") + " · " + q.w.location.hash);
   }
   await p.press(/^Adult ed \(/);
   same("(4) ⭐ Adult ed: its address, its title and its rows, the most programs first", [p.at(), p.title(), cells(p).map((c) => c[1])],
@@ -174,7 +174,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
 
   /* (7) the file is late, or never comes */
   p = await start("credentials", { slowTaught: true });
-  check("(7) ⭐ before the file lands the column stands empty, and its filters say no figure", cells(p).length === 8 && cells(p).every((c) => c[8] === "") && filters(p).join() === "All credentials,Adult ed,Noncredit,No credit yet", filters(p).join());
+  check("(7) ⭐ before the file lands the column stands empty, and its filters say no figure", cells(p).length === 8 && cells(p).every((c) => c[8] === "") && filters(p).join() === "All credentials,Adult ed,Noncredit,No CPL yet", filters(p).join());
   const box = p.root.querySelector("#cplpwc-find"); box.focus(); box.value = "osha"; box.dispatchEvent(new p.w.Event("input", { bubbles: true }));
   await p.landTaught(); await p.settle();
   check("(7) ⭐ it fills where the list stands: the words being typed, and the keyboard, stay", p.root.querySelector("#cplpwc-find") === box && box.value === "osha" && p.w.document.activeElement === box && labels(p)["OSHA 30 Card"] === "Adult ed and noncredit, 2 programs" && filters(p)[1] === "Adult ed (6)", filters(p).join() + " " + JSON.stringify(labels(p)));

@@ -267,9 +267,9 @@
     n = Object.keys(at).length; h = Object.keys(on).length;
     if (ctx.college || n === 1 && got.named.length > 1) {
       n = got.named.length; h = got.named.filter(function (p) { return counts(p, "here"); }).length;
-      if (n) return W.many(n, "pathway") + " at " + (ctx.college || got.named[0].college) + "." + (h ? " Credit counts in " + (h < n ? num(h) + " of them." : n === 1 ? "it." : "all of them.") : "");
+      if (n) return W.many(n, "pathway") + " at " + (ctx.college || got.named[0].college) + "." + (h ? " CPL counts in " + (h < n ? num(h) + " of them." : n === 1 ? "it." : "all of them.") : "");
     }
-    if (n) return n === 1 ? "One college offers it." + (h ? " Credit counts there." : "") : num(n) + " colleges offer it." + (h ? " Credit counts at " + (h < n ? num(h) + " of them." : n === 2 ? "both." : "all of them.") : "");
+    if (n) return n === 1 ? "One college offers it." + (h ? " CPL counts there." : "") : num(n) + " colleges offer it." + (h ? " CPL counts at " + (h < n ? num(h) + " of them." : n === 2 ? "both." : "all of them.") : "");
     if (creds && creds.length) return W.many(creds.length, "credential") + " by that name" + (creds.length === 1 ? " earns" : " earn") + " credit" + (ctx.college ? " at a California community college." : ".");
     return "";
   }

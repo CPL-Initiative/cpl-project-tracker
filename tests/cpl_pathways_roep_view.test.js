@@ -142,7 +142,7 @@ let opened = null;
   T._roepView.who = "public";
   T._renderRoepProgram(root, rec);
   check("(e) a student sees none of it", !root.querySelector(".cplpw-rgaps, .cplpw-rmeasures, .cplpy-review"));
-  check("(e) and the page tells the reader to confirm with a counselor", /Confirm your plan with a counselor\./.test(root.querySelector(".cplpy-source").textContent));
+  check("(e) and the page tells the reader to confirm with a counselor", /Confirm with the .* and a counselor\./.test(root.querySelector(".cplpy-main .cplpy-sure").textContent));
 
   // (f) links and toggles
   check("(f) no link is a bare #", [...root.querySelectorAll("a")].every((a) => a.getAttribute("href") && a.getAttribute("href") !== "#"));

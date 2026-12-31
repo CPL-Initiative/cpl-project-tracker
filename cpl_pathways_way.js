@@ -16,7 +16,7 @@
 //                    follows the credit into a bachelor's degree, or null; k.trained, the training committees;
 //                    k.classes(credential), the classes of the college's region that lead to a credential
 //                    (cpl_pathways_school.js, near), and k.toClass(credential, school), its page and the route from there;
-//                    k.student; k.reviewer; k.open(to), another stop; k.said(), what a student has changed; k.P, the
+//                    k.student; k.staff, a college's own reader (never a partner); k.reviewer; k.open(to), another stop; k.said(), what a student has changed; k.P, the
 //                    tab's own course parts (PARTS in cpl_pathways.js).
 //   show(k, opener)  the part of the page that is open besides, k.part: a course beside it or Get credit below it
 //                    (cpl_pathways_course.js), the list to take along in its place (cpl_pathways_list.js), or, as a
@@ -296,7 +296,7 @@
         if (ps.length > 1) {
           var lo = ps.filter(function (x) { return has(x.min) && x.unit === "units"; }), few = ps.filter(function (x) { return x.here > 0; }).length;
           o = { name: "Certificates of achievement", strong: ps.length + " certificates", text: lo.length ? amount(Math.min.apply(null, lo.map(function (x) { return x.min; })), Math.max.apply(null, lo.map(function (x) { return has(x.max) ? x.max : x.min; })), "units") + " each" : "",
-            credit: few ? "Credit counts in " + (few === ps.length ? "each of them" : few + " of them") : "", to: o.to };
+            credit: few ? "CPL counts in " + (few === ps.length ? "each of them" : few + " of them") : "", to: o.to };
         } else o = { strong: size || upper(AWARD[l]), text: (differs ? p.title : "") + (p.counted ? (differs ? ", " : "") + many(p.courses, "course") + (p.choice ? " to choose from" : "") : ""), credit: creditWords(p), to: o.to };
         return put(l, o);
       }
@@ -694,7 +694,7 @@
     now.sheet = el("div", "cplpy-sheet", [now.have, now.path, now.split]);
     box.appendChild(now.sheet);
     paintMain(); paintSide(); paintHave();
-    var checks = k.rec && !k.student ? review(k) : null;
+    var checks = k.rec && k.staff ? review(k) : null;
     if (checks) box.appendChild(checks);
     var bar = el("div", "cplpw-gbar-host");
     box.appendChild(bar);
@@ -737,7 +737,7 @@
     return { k: k, rec: rec, P: k.P, F: F, el: el, h3: h3, big: big, quiet: quiet, words: words, out: out, named: named, opens: opens, some: some, plain: { amount: amount, many: many, said: said, short: short(rec.college), of: of, award: awardShort(rec.award), unit: now.p.unit },
       bring: BRING, military: MILITARY, creds: now.creds, bare: bareCred, evidence: evidence, credentials: function (cs) { return credentialRows(k, cs); }, areas: areas, listed: listed(rec), info: function (code) { return info[code] || {}; },
       title: function (code) { var a = areas.filter(function (x) { return x.code === code; })[0]; return a ? a.title : k.P.name(info[code] || {}); },
-      ask: asks, card: card, ticks: function () { return k.student ? ticks(k) : { groups: [], codes: [] }; }, got: function () { return got(k); }, left: function () { return left(k); },
+      ask: asks, card: card, sure: function (code) { return k.staff ? null : sureness(k, code); }, ticks: function () { return k.student ? ticks(k) : { groups: [], codes: [] }; }, got: function () { return got(k); }, left: function () { return left(k); },
       add: openList, contact: function (b, who) { contact(k, b, who); }, find: function (b) { findClass(k, b); }, print: function () { if (typeof window.print === "function") window.print(); } };
   }
   // Where the program asks for a course: the row and its group of courses.
@@ -980,7 +980,7 @@
     var rec = k.rec, p = now.p, unit = p.unit, hand = k.hand && String(k.hand.control) === p.control ? k.hand : null, blocks = blocksOf(rec);
     now.certs = el("div", "cplpyq"); now.certList = el("div", "cplpyq-list");
     now.certs.hidden = now.certList.hidden = true;
-    add(h2(stopTitle(p, head0(k))), now.beside, big(bigWords(rec, hand)), k.P.equivalent(rec), now.certs);
+    add(h2(stopTitle(p, head0(k))), now.beside, big(bigWords(rec, hand)), k.staff ? null : sureness(k), k.P.equivalent(rec), now.certs);
     blocks.forEach(function (x) {
       if (x.block && x.block.kind === "state_list") { add(h3(blockWords(x.block, unit)), quiet("Not matched with the catalog yet."), cards(k, x.block)); return; }
       if (x.block) { if ((x.block.courses || []).length || blocks.length < 2) add(h3(blockWords(x.block, unit)), cards(k, x.block)); else add(h3(blockWords(x.block, unit))); return; }
@@ -1082,16 +1082,36 @@
     var x = spare(k), h = k.hand.stops.associate || {}, on = blocksOf(k.rec).filter(function (b) { return b.group; })[0];
     now.geNote.textContent = (h.ge || "") + (x ? " The " + (on ? laneWords(on.lanes)[laneOf(k.rec, on.group, on.lanes)] + " option" : "degree") + " also takes " + amount(x, null, "elective units") + " to reach " + k.hand.total + "." : "");
   }
-  /* A record the list marks low says so here too (Sam, 2026-11-28 and 2026-12-28): its bar, and what its checks found is
-     the college's to read, never the student's (Sam, 2026-12-30). */
-  function lowLine(k) {
-    return k.rec.low ? el("p", "cplpf-quiet cplpy-low", [k.P.confidence(k.rec.low.bar), ". "].concat(k.student ? "Still being matched with the catalog." : [checkWord(), "."])) : null;
+  /* A student reads one line under a program's sentence, and under a course's: the overall confidence, whether anything is
+     still being matched, and who has the final word (Sam, 2026-12-31: "we do need to be able to indicate to students overall
+     confidence and gaps notes on any programs or courses they are viewing so they consult their college catalog and
+     counselors for authoritative info"). What the checks found stays the college's to read (Sam, 2026-12-30). */
+  function sureness(k, code) {
+    var rec = k.rec, bar = barOf(rec), url = rec.source_url || "", year = catalogOf(rec);
+    var ask = F.word("counselor", function () { contact(k, ask, "counselor"); });
+    return el("p", "cplpf-quiet cplpy-sure", (bar == null ? [] : [k.P.confidence(bar), ". "]).concat(unmatched(rec, code) ? "Some details are still being matched with the catalog. " : "", "Confirm with the ",
+      /^https:\/\//.test(url) ? out(url, year) : year, " and a ", ask, "."));
   }
+  // The findings that leave a course list open. A reader's own note, a major with no total printed and the like do not: 98 of
+  // every 100 records carry one (counted 2026-12-31), and a line that is always there tells a student nothing.
+  var OPEN = { "Catalog and state file differ": 1, "Check not met": 1, "Possible misread": 1 };
+  function unmatched(rec, code) {
+    var gaps = ((rec.display || {}).gaps || []).filter(function (g) { return OPEN[g.kind]; }), lists = blocksOf(rec).filter(function (x) { return x.block && x.block.kind === "state_list"; });
+    if (rec.low) return true;
+    if (!code) return gaps.length > 0 || lists.length > 0;
+    var named = new RegExp("(^|[^A-Za-z0-9.])" + String(code).split(/[^A-Za-z0-9]+/).filter(Boolean).join("[^A-Za-z0-9]*") + "(?![A-Za-z0-9])", "i");
+    return gaps.some(function (g) { return named.test(g.text || ""); }) || lists.some(function (x) { return (x.block.courses || []).some(function (c) { return c.code === code; }); });
+  }
+  // The list's own mark wins: a record filed by hand is low there while its measures read high.
+  function barOf(rec) { var b = ((rec.display || {}).checks || {}).confidence_bar; return rec.low && typeof rec.low.bar === "number" ? rec.low.bar : b && typeof b.value === "number" ? b.value : null; }
+  function catalogOf(rec) { return (rec.catalog_year ? rec.catalog_year.replace("-", "\u2013") + " " : "") + "catalog"; }
+  // For the college: a record the list marks low says so at the foot too, with the way to its catalog check (Sam, 2026-11-28 and 2026-12-28).
+  function lowLine(k) { return k.rec.low && k.staff ? el("p", "cplpf-quiet cplpy-low", [k.P.confidence(k.rec.low.bar), ". ", checkWord(), "."]) : null; }
   function checkWord() { return F.word("Catalog check", function () { var h = now.box.querySelector(".cplpy-review h3"); if (h) { h.focus(); if (h.scrollIntoView) h.scrollIntoView({ block: "start" }); } }); }
   function source(k) {
-    var rec = k.rec, c = (rec.display && rec.display.checks) || {}, bar = c.confidence_bar && typeof c.confidence_bar.value === "number" ? c.confidence_bar.value : null, year = (rec.catalog_year ? rec.catalog_year.replace("-", "–") + " " : "") + "catalog";
+    var rec = k.rec, bar = barOf(rec), year = catalogOf(rec), says = bar != null && !rec.low && k.staff;
     return el("p", "cplpf-quiet cplpy-source", ["From the ", /^https:\/\//.test(rec.source_url || "") ? out(rec.source_url, year) : year, ", control number " + rec.control_number + ". ",
-      el("span", "cplpw-rstatus", bar != null && !rec.low ? "Confidence " + bar + " of 100" : ""), bar != null && !rec.low ? ". " : "", "Confirm your plan with a counselor."]);
+      el("span", "cplpw-rstatus", says ? "Confidence " + bar + " of 100" : ""), says ? ". " : "", k.staff ? "Confirm your plan with a counselor." : ""]);
   }
   function fold(words, body, open, toggled) {
     var d = el("details", "cplpy-fold", [el("summary", null, words), body]);
@@ -1137,7 +1157,7 @@
       go = getCredit(k);
       add(go);
     } else add(h3("Credit for what you know"), quiet(p.counted ? "No course here earns credit yet." : "Ask the college what your training and work can earn here."),
-      words([k.others ? F.word("See programs with credit", k.others) : null]));
+      words([k.others ? F.word("See programs with CPL", k.others) : null]));
     credit(add, k);
     var online, ask, to = out("https://assist.org/", "Transfer to CSU or UC");
     k.P.transfer(to, rec.college);

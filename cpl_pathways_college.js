@@ -78,18 +78,18 @@
     if (ctx.failed || !ctx.reading && !f.all) return "";
     if (ctx.reading) return "Reading the programs…";
     function part(n) { return n < f.all ? num(n) + " of them" : f.all === 1 ? "it" : "all of them"; }
-    var all = [W.many(f.all, "program"), go({ list: true })], here = " Credit counts in ";
+    var all = [W.many(f.all, "program"), go({ list: true })], here = " CPL counts in ";
     if (ctx.counting && f.uncounted) return [all, ". Reading the credit…"];
     if (college && f.adopt) {
-      return [[num(f.adopt), go({ f: "adopt" }), W.many(f.adopt, "program") + " with credit to adopt"], " of ", all,
-        (f.adopt === 1 ? " has" : " have") + " credit to adopt."].concat(f.here ? [here, [W.many(f.here, "program"), go({ f: "here" }), W.many(f.here, "program") + " where credit counts"], "."] : []);
+      return [[num(f.adopt), go({ f: "adopt" }), W.many(f.adopt, "program") + " with CPL to adopt"], " of ", all,
+        (f.adopt === 1 ? " has" : " have") + " CPL to adopt."].concat(f.here ? [here, [W.many(f.here, "program"), go({ f: "here" }), W.many(f.here, "program") + " where CPL counts"], "."] : []);
     }
     return [all, "."].concat(f.here ? [here, [part(f.here), go({ f: "here" })], "."]
       : f.adopt ? [" Another college credits a course in ", [part(f.adopt), go({ f: "adopt" })], "."] : []);
   }
 
   /* ── The college's programs, each pathway one row ──
-     A student sees the ones where credit counts, the most credit first; where none does yet, what earns credit at another
+     A student sees the ones where CPL counts, the most credit first; where none does yet, what earns credit at another
      college. A college sees the pathway with the most credit that has a course to open, then the most courses to open. */
   function paintPrograms(ctx, rows, f, college) {
     var F = kit(), K = R(), num = K.num, key = college ? "adopt" : f.here ? "here" : "there", by = key === "here" ? "here" : "adopt";
@@ -102,12 +102,12 @@
       say = first > 0 ? "Most credit first, then most to adopt" : "Most to adopt first";
     }
     var l = K.listed(on, college ? FEW.college : FEW.student, function (p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: !i }); }), foot = F.el("p", "cplps-more");
-    if (by === "here" && f.here > 1) foot.appendChild(F.word("See all " + num(f.here) + " with credit", go({ f: "here" })));
-    if (college && f.adopt > 1) foot.appendChild(F.word("See all " + num(f.adopt), go({ f: "adopt" }))).setAttribute("aria-label", "See all " + num(f.adopt) + " programs with credit to adopt");
+    if (by === "here" && f.here > 1) foot.appendChild(F.word("See all " + num(f.here) + " with CPL", go({ f: "here" })));
+    if (college && f.adopt > 1) foot.appendChild(F.word("See all " + num(f.adopt), go({ f: "adopt" }))).setAttribute("aria-label", "See all " + num(f.adopt) + " programs with CPL to adopt");
     var every = F.next(f.all > 1 ? "See all " + num(f.all) + " programs" : "See as a list", go({ list: true }));
     every.classList.add("second");   // a real button (Sam, 2026-12-28), outlined beside the page's one filled button
     foot.appendChild(every);
-    K.fill(V.programs, [K.heading(college && f.adopt ? "Programs with credit to adopt" : key === "here" ? "Programs where credit counts" : "Programs"), say && quiet(say), l.ul, foot,
+    K.fill(V.programs, [K.heading(college && f.adopt ? "Programs with CPL to adopt" : key === "here" ? "Programs where CPL counts" : "Programs"), say && quiet(say), l.ul, foot,
       f.uncounted && !ctx.counting ? quiet(words().many(f.uncounted, "program") + (f.uncounted === 1 ? " is" : " are") + " not counted yet.") : null]);
   }
 
@@ -147,7 +147,7 @@
      A signed-in reviewer also sees the records that fail a check. ── */
   function paintReview(ctx, rows, f, college) {
     var F = kit(), K = R(), at = ctx.college, mine = {}, line = F.el("p", "cplpw-colstat"), fig = F.el("span", "cplpf-wait", "Reading"), fails, low;
-    if (!college || !ctx.review && !f.low) { K.fill(V.review, []); return; }
+    if (!college || F.say.partner || !ctx.review && !f.low) { K.fill(V.review, []); return; }
     function figure(n, to) { var b = F.word(K.num(n), go(to)); b.className += " cplpf-fig"; return b; }
     low = F.card([figure(f.low, { f: "low" }), F.el("p", null, f.low === 1 ? "program with low confidence" : "programs with low confidence")]);
     if (!ctx.review) { K.fill(V.review, [K.heading("Catalog check"), F.el("ul", "cplpf-three", [low])]); return; }
