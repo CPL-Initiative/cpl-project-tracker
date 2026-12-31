@@ -1,0 +1,19 @@
+{
+ "_readme": "Where Las Positas College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/las_positas.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Las Positas College",
+ "slug": "las_positas",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726"
+ ],
+ "lists": [],
+ "without": {
+  "12882": "its catalog page prints no outcomes",
+  "18814": "its catalog page prints no outcomes",
+  "37520": "its catalog page prints no outcomes",
+  "37525": "its catalog page prints no outcomes",
+  "38885": "its catalog page prints no outcomes",
+  "43953": "its catalog page prints no outcomes"
+ }
+}

@@ -15,7 +15,7 @@ prints and the page's address. An outcome that does not stand on those lines sto
 THE RULES, by name (RULES). Each says which printed set belongs to a record, the bare flag its row carries and a 0-100
 confidence. A sure match is by control number, or by exact title and award. An unsure one is loaded too, under a flag
 of its own and a lower confidence, with its reason on the record: REVIEWED names those pairs one by one, so none is a
-score's guess (kb/_program_outcomes_pairs.py holds those of rounds 3 to 5, kb/program_outcomes_places/ those of round 6).
+score's guess (kb/_program_outcomes_pairs.py holds those of rounds 3 to 5, kb/program_outcomes_places/ those of rounds 6 and 7).
 A record no rule reaches is a skip, counted and named with its reason. Six colleges print their outcomes by department, and by program in a few of them only:
 San Diego's Continuing Education (round 2) and the five of round 5. Such a row says so in its flag and names the department.
 
@@ -120,12 +120,23 @@ RULES = {
                              "the record's catalog page prints the program under another award only"),
     "own_page_of_two_versions": ("outcomes_of_the_programs_newer_version", 65, "own_page",
                                  "the catalog prints one page for the program, and the state lists a newer version of it apart"),
+    "own_page_of_the_active_version": ("outcomes_of_the_programs_active_version", 85, "own_page",
+                                       "the catalog prints one page for the program; the record is the version the state lists as "
+                                       "active, and the state lists an older version of it apart"),
     "own_page_words_of_something_else": ("outcomes_worded_for_something_else", 50, "own_page",
                                          "the record's own catalog page prints the set, and its words are the college's plans for the "
                                          "program or another program's outcomes"),
     "own_page_other_number": ("page_prints_another_control_number", 85, "own_page",
                               "the page prints the record's own title and award, with a control number the state gives to "
                               "another program"),
+    "own_page_names_the_colleges_set": ("outcomes_of_the_college_itself", 75, "own_page",
+                                        "the certificate's own catalog page says that its outcomes are the college's institutional "
+                                        "outcomes, which the catalog prints on a page of their own"),
+    "program_page": ("outcomes_from_the_colleges_program_page", 80, "own_page",
+                     "the catalog prints no outcomes for the program, and the college's own page of it, outside the catalog, does"),
+    "program_page_of_several_awards": ("outcomes_set_by_the_department", 75, "department_set",
+                                       "the catalog prints no outcomes for the program; the college's own page of its field names the degrees "
+                                       "and certificates it covers, this one among them, and prints one list for them all"),
     "page_of_the_newer_version": ("outcomes_of_the_programs_newer_version", 65, "own_page",
                                   "the record's page is now its newer version's, and prints that version's number"),
     "department_set": ("outcomes_set_by_the_department", 50, "department_set",
@@ -169,10 +180,17 @@ def batch_of(slug: str) -> str:
     return "plo_%s_%s" % (slug, DAY)
 
 
-# The later reads round 6 found on file at its colleges.
-SEEN = dict.fromkeys(P.BY_PLACE, (
+# The later reads rounds 6 and 7 found on file at their colleges.
+SEEN = dict.fromkeys(P.ROUND_6, (
     "reread_20261229_empty_1", "reread_20261229_wrong_page_1", "reread_20261230_wrong_page_2", "hand_filed_20261229_missing_12",
     "hand_filed_20261229_missing_13", "hand_filed_20261229_missing_15", "hand_filed_20261230_missing_18", "hand_filed_20261230_held_3"))
+SEEN.update(dict.fromkeys(P.ROUND_7, (
+    "reread_20261229_empty_1", "reread_20261229_wrong_page_1", "reread_20261230_wrong_page_2", "reread_20261230_own_entry",
+    "reread_20261230_no_course", "hand_filed_20261214", "hand_filed_20261215_matches", "hand_filed_20261228_missing",
+    *("hand_filed_%s_missing_%s" % at for at in (("20261228", 2), ("20261229", 3), ("20261229", 5), ("20261229", 6), ("20261229", 7),
+                                                 ("20261229", 8), ("20261229", 10), ("20261229", 11), ("20261229", 13), ("20261229", 15),
+                                                 ("20261229", 16), ("20261230", 17), ("20261230", 19), ("20261230", 20), ("20261230", 21),
+                                                 ("20261230", 22), ("20261230", 23))))))
 
 
 def read_again(slug: str, cn: str) -> dict | None:
@@ -617,11 +635,11 @@ def match_own_page(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
 # The round 4 colleges publish no eLumen view. Santa Ana's pages print the program's control number, which says whose set it
 # is. The others print none, so the title and award a page prints say it. Where either differs from the record's, a session
 # read the two (PAIRS.PAGE); where nobody has, the record waits. Foothill prints one set above a program's awards.
-PAGE_KINDS = (("AS-T", r"\bA\.?\s?S\.?\s?-?\s?T\b|\bAssociate (?:in|of) Science(?: Degree)?s? for Transfer"),
-              ("AA-T", r"\bA\.?\s?A\.?\s?-?\s?T\b|\bAssociate (?:in|of) Arts(?: Degree)?s? for Transfer"),
-              ("AS", r"\bA\.?\s?S\b|\bAssociate (?:in|of) Science"), ("AA", r"\bA\.?\s?A\b|\bAssociate (?:in|of) Arts"),
-              ("BS", r"\bBachelor of Science|\bB\.?\s?S\b"), ("NONCREDIT", r"\bnon[- ]?credit\b|\bCertificate of (?:Completion|Competency)"),
-              ("CERTIFICATE", r"\bCertificate of Ach(?:ie|ei)vement|\bCoA\b"))
+PAGE_KINDS = (("AS-T", r"\bA\.?\s?S\.?\s?-?\s?T\b|\bAssociates? (?:in|of) Science(?: Degree)?s? for Transfer"),
+              ("AA-T", r"\bA\.?\s?A\.?\s?-?\s?T\b|\bAssociates? (?:in|of) Arts(?: Degree)?s? for Transfer"),
+              ("AS", r"\bA\.?\s?S\b|\bAssociates? (?:in|of) Science"), ("AA", r"\bA\.?\s?A\b|\bAssociates? (?:in|of) Arts"),
+              ("BS", r"\bBachelor of Science|\bB\.?\s?S\b"), ("NONCREDIT", r"\bnon[- ]?credit\b|\bCertificates? of (?:Completion|Competency)"),
+              ("CERTIFICATE", r"\bCertificates? of Ach(?:ie|ei)vement|\bCoA\b"))
 PAGE_DIFFERS = ("its catalog page prints another title or another award, or a second record has the same ones, and nobody has read "
                 "the two side by side")
 
@@ -872,13 +890,19 @@ def match_by_department(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
 
 
 # ── a list read line by line: the college's file says which record it is for ──
-# Round 6's catalogs print their lists in layouts of their own, and a third of its records name a page their list does not stand
-# on. A session read each list beside its record (kb/program_outcomes_places/<slug>.json). What the page prints still decides:
+# The catalogs of rounds 6 and 7 print their lists in layouts of their own, and many of the records name a page their list does not
+# stand on. A session read each list beside its record (kb/program_outcomes_places/<slug>.json). What the page prints still decides:
 # the record's control number, or its own title and award where the college has no second record of both. Only where neither
 # says it does the file give a rule and its reason, or where one list stands above several of a program's options or awards.
 # A list the page prints for another record, by its number or by its title and award, is that record's alone: a record read from
 # the page of its newer version (Communication Studies, and 2.0) takes nothing from it, and the build stops where a file says so.
+# Round 7 reads for the active programs whose record holds a course list. outside, in the college's file, names its other records with
+# no outcomes and says why each is not one of them: the receipt counts them, and they take no row in rechecks.
 ABSENT = "the catalog does not print this program"
+# The rules a file may give a program whose own title and award stand beside the list: they say what the list is, not whose.
+PRINTED_ANOTHER_WAY = ("own_page_set_of_the_program", "own_page_by_course", "own_page_names_the_colleges_set", "program_page",
+                       "program_page_of_several_awards")
+OUTSIDE = "outside the round: "
 
 
 def match_place(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
@@ -890,7 +914,7 @@ def match_place(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
         for p in place["programs"]:
             cn, r = p["record"], rows[P.place_key(place, p)]
             number, own, page = r["control_number"], names(recs[cn]), {(page_title(r["title"]), k) for k in page_kinds(r["award"], r["title"])}
-            sure = None if p.get("rule") == "own_page_set_of_the_program" else "own_page_own_number" if number == cn else "own_page" if (
+            sure = None if p.get("rule") in PRINTED_ANOTHER_WAY else "own_page_own_number" if number == cn else "own_page" if (
                 not number and own in page and twins[own] == 1) else None
             if bool(sure) == bool(p.get("rule")) or cn in got or cn in doc["without"]:
                 raise SystemExit("%s %s: the page says %s, the college's file %s" % (slug, cn, sure or "neither its number nor its title and award",
@@ -899,7 +923,8 @@ def match_place(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
             if whose and p.get("rule") != "own_page_set_of_the_program":
                 raise SystemExit("%s %s: the page prints this list for %s, which has a record of its own" % (slug, cn, whose[0]))
             got[cn] = (sure or p["rule"], slug, r, p.get("why"))
-    return got, {cn: doc["without"].get(cn, PAGE_UNREAD) for cn in recs if cn not in got}
+    outside = {cn: OUTSIDE + why for cn, why in (doc.get("outside") or {}).items()}
+    return got, {cn: doc["without"].get(cn) or outside.get(cn) or PAGE_UNREAD for cn in recs if cn not in got}
 
 
 # ── the colleges, and the round that loads each ──────────────────────────────
@@ -922,7 +947,7 @@ COLLEGES = {
 # undo statement.
 ROUNDS = {1: ("de_anza", "rio_hondo", "santiago_canyon"), 2: (SD,), 
           3: ("antelope_valley", "contra_costa", "merced", "glendale_community", SF),
-          4: READ_BY_PAGE, 5: BY_DEPARTMENT, 6: P.BY_PLACE}
+          4: READ_BY_PAGE, 5: BY_DEPARTMENT, 6: P.ROUND_6, 7: P.ROUND_7}
 # What a read-only SELECT said just before a round was handed over: the college's live rows with no outcome are the same
 # records as the committed ones (their control numbers, compared by md5), so every row of the batch is among them. Where
 # the two differ (PAIRS.LIVE_LACKS, PAIRS.LIVE_ONLY), the entry names the rows, and the md5 is of the committed records
@@ -945,10 +970,14 @@ LIVE_CHECK = {
 LIVE_CHECK.update({slug: {"read_at": "2026-12-28T14:39Z", "rows_with_no_outcome": n, "same_records_as_committed": True}
                    for slug, n in (("sierra", 73), ("mt_san_jacinto", 114), ("victor_valley", 185), ("el_camino", 162), ("ca_ada", 51))})
 LIVE_CHECK.update({
-    slug: {"read_at": "2026-12-30T11:02Z", "rows_with_no_outcome": n, "same_records_as_committed": slug not in PAIRS.LIVE_LACKS and slug not in PAIRS.LIVE_OLDER,
+    slug: {"read_at": read_at, "rows_with_no_outcome": n, "same_records_as_committed": slug not in PAIRS.LIVE_LACKS and slug not in PAIRS.LIVE_OLDER,
            **({"committed_with_no_live_row": sorted(PAIRS.LIVE_LACKS[slug])} if slug in PAIRS.LIVE_LACKS else {}),
            **({"live_rows_older_than_the_committed_record": sorted(PAIRS.LIVE_OLDER[slug])} if slug in PAIRS.LIVE_OLDER else {})}
-    for slug, n in zip(P.BY_PLACE, (24, 29, 27, 19, 15, 25, 11, 9, 8, 8, 4, 5, 8, 3, 2, 16))})
+    for slugs, read_at, rows in (
+        (P.ROUND_6, "2026-12-30T11:02Z", (24, 29, 27, 19, 15, 25, 11, 9, 8, 8, 4, 5, 8, 3, 2, 16)),
+        (P.ROUND_7, "2026-12-31T03:07Z", (126, 25, 31, 22, 18, 15, 30, 9, 11, 9, 8, 6, 7, 8, 6, 7,
+                                          11, 7, 10, 4, 5, 4, 5, 3, 2, 2, 3, 3, 15, 3, 10, 2, 2, 4, 2, 6, 2, 3, 4, 1, 2, 3, 4, 2, 1, 1, 5, 1)))
+    for slug, n in zip(slugs, rows, strict=True)})
 # After the load: the read-back's own answer for a college (rows, with_outcomes, outcomes), with read_at and apply_run.
 LIVE_RESULT: dict[str, dict] = {
     slug: {"rows": rows, "with_outcomes": rows, "outcomes": outcomes, "read_at": "2026-12-28T00:29Z", "apply_run": run}
@@ -1063,7 +1092,8 @@ def migration_sql(rnd: int, built: dict) -> str:
     """One statement for the round. built: slug -> (load, skips, records)."""
     n = sum(len(b[2]) for b in built.values())
     said, vals = [], []
-    for slug, (load, _skips, recs) in built.items():
+    took = [s for s in built if built[s][2]]
+    for slug, (load, _skips, recs) in ((s, built[s]) for s in took):
         college = COLLEGES[slug]["college"]
         said.append("--   %s, batch %s: %d outcomes on %d records that hold none; receipt %s"
                     % (college, batch_of(slug), sum(len(p["added"]) for p in load), len(load), os.path.relpath(receipt_path(slug), ROOT)))
@@ -1073,9 +1103,12 @@ def migration_sql(rnd: int, built: dict) -> str:
             said.append("--     %d: %s (%s, %d)" % (k, RULES[rule][3], RULES[rule][0], RULES[rule][1]))
         vals += ["  (%s, %s, %s, %s)" % (_q(college), _q(cn), _qj([a["text"] for a in recs[cn]["plo_handover"]["added"]]),
                                          _qj(checks_block(recs[cn]["plo_handover"]))) for cn in sorted(recs)]
+    if len(took) < len(built):
+        said.append("--   No record of these %d colleges takes a list, and the receipt of each says why: %s"
+                    % (len(built) - len(took), ", ".join(COLLEGES[s]["college"] for s in built if s not in took)))
     said, vals = "\n".join(said), ",\n".join(vals)
-    names = ", ".join(COLLEGES[s]["college"] for s in built)
-    who = "%d colleges print" % len(built) if len(built) > 1 else "the college prints"
+    names = ", ".join(COLLEGES[s]["college"] for s in took)
+    who = "%d colleges print" % len(took) if len(took) > 1 else "the college prints"
     return f"""-- declared-rows: public.program_requirement_records {n}
 -- The learning outcomes {who}, added to {n} program records that hold none (S880, the missing pieces
 -- run, step 3; Sam, 2026-12-26). Built by kb/_program_outcomes_add.py --round {rnd}; --check fails when this file no longer
@@ -1117,6 +1150,8 @@ def rollback_sql(rnd: int, built: dict) -> str:
 -- key, only while their outcomes are still the ones the load left. A statement restores all its rows or raises. To take
 -- back one college alone, keep its statement and set the first line to its number of rows."""]
     for slug, (_load, _skips, recs) in built.items():
+        if not recs:                # a college that takes nothing has nothing to give back
+            continue
         k, college, batch = len(recs), COLLEGES[slug]["college"], batch_of(slug)
         vals = ",\n".join("  (%s, %s)" % (_q(cn), _qj(recs[cn]["record"]["program"]["outcomes"])) for cn in sorted(recs))
         out.append(f"""
@@ -1153,7 +1188,7 @@ def receipt(slug: str, rnd: int, load: list[dict], skips: list[dict]) -> dict:
     added = sum(len(x["added"]) for x in load)
     left = [s for s in skips if not s["holds"]]
     return {"session": SESSION, "college": COLLEGES[slug]["college"], "table": "public.program_requirement_records",
-            "status": "applied" if slug in LIVE_RESULT else "handed over, not applied", "round": rnd, "migration": os.path.relpath(p["migration"], ROOT),
+            "status": "applied" if slug in LIVE_RESULT else "handed over, not applied" if load else "nothing to add", "round": rnd, "migration": os.path.relpath(p["migration"], ROOT),
             "rollback": os.path.relpath(p["rollback"], ROOT), "batch": batch_of(slug),
             "cohort_filter": "checks->'plo_handover'->>'batch' = '%s'" % batch_of(slug),
             "printed_sets": sorted({"kb/program_outcomes_printed/%s.json" % x["file"] for x in load}),
@@ -1163,7 +1198,8 @@ def receipt(slug: str, rnd: int, load: list[dict], skips: list[dict]) -> dict:
             "skipped": skips, "rows": rows,
             "undo": "Apply %s through kb/migrations/.apply: its %s statement empties the %d rows' outcome lists again, each found "
                     "by checks->'plo_handover'->>'batch' = '%s'." % (os.path.relpath(p["rollback"], ROOT), COLLEGES[slug]["college"],
-                                                                     len(load), batch_of(slug)),
+                                                                     len(load), batch_of(slug))
+                    if load else "Nothing to undo: the batch %s holds no row." % batch_of(slug),
             "live_check_before": LIVE_CHECK.get(slug), "live_select": live_select([slug]),
             "live_select_expected": {"rows": len(load), "with_outcomes": len(load), "outcomes": added},
             "live_select_result": LIVE_RESULT.get(slug)}
@@ -1211,7 +1247,7 @@ def before_round(slug: str, rec: dict) -> dict:
 LEADS = os.path.join(HERE, "program_outcomes_leads.json")
 NEXT_CATALOG = "2027-28"
 # The day a college's pages were read, where it is not the first day.
-LOOKED = {**dict.fromkeys(BY_DEPARTMENT, "2026-12-28"), **dict.fromkeys(P.BY_PLACE, "2026-12-30")}
+LOOKED = {**dict.fromkeys(BY_DEPARTMENT, "2026-12-28"), **dict.fromkeys(P.ROUND_6, "2026-12-30"), **dict.fromkeys(P.ROUND_7, "2026-12-31")}
 # The batches filed by hand whose records without outcomes get a row (COBIx's notes on #5722 and #5730): every batch of the
 # missing-records rounds that the filer lists, so a new round needs no edit here. by_hand() reads the records read again
 # (READ_AGAIN.BATCHES, manifests of the same shape) with them. The catalog each record was read from prints none for it. Such
@@ -1224,7 +1260,7 @@ CATALOG_NONE = ("catalog_prints_none", "the 2026-27 catalog its record was read 
 
 def recheck_reason(slug: str, cn: str, why: str) -> str | None:
     """A bare name for why a record is left with none, or nothing for one a new catalog cannot fill (it has no live row)."""
-    if why == NOT_LIVE:
+    if why == NOT_LIVE or why.startswith(OUTSIDE):
         return None
     if cn in PAIRS.DEPARTMENT_LEFT.get(slug, {}):
         return PAIRS.DEPARTMENT_LEFT[slug][cn][0]

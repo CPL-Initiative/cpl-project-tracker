@@ -1,0 +1,66 @@
+{
+ "_readme": "Where Lemoore College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/lemoore.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Lemoore College",
+ "slug": "lemoore",
+ "source": "https://westhillslemoore.elumenapp.com/catalog/26-27/",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52889235215"
+ ],
+ "lists": [
+  {
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,liberal-arts-arts-and-humanities-aa-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "heading": "996",
+   "outcomes": "998; 1000; 1002; 1004",
+   "labels": "997",
+   "then": "Apply Now Print Program Page",
+   "programs": [
+    {
+     "record": "19303",
+     "title": "Liberal Arts: Arts & Humanities",
+     "award": "A.A. Degree",
+     "control_number": null,
+     "named": "997"
+    }
+   ]
+  },
+  {
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,liberal-arts-math-and-science-aa-spring-2026?tenant=westhillslemoore.elumenapp.com",
+   "heading": "1171",
+   "outcomes": "1173; 1175; 1177; 1179",
+   "labels": "1172",
+   "then": "Apply Now Print Program Page",
+   "programs": [
+    {
+     "record": "19306",
+     "title": "Liberal Arts: Math & Science",
+     "award": "A.A. Degree",
+     "control_number": null,
+     "named": "1172"
+    }
+   ]
+  },
+  {
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,information-technology-aa-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "heading": "561",
+   "outcomes": "563; 565; 567",
+   "labels": "562",
+   "then": "Apply Now Print Program Page",
+   "programs": [
+    {
+     "record": "42593",
+     "title": "Information Technology",
+     "award": "A.A. Degree",
+     "control_number": null,
+     "named": "1; 3"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "20343": "its catalog page prints no outcomes"
+ },
+ "outside": {
+  "30832": "the state lists the program as active for teach-out only, not active"
+ }
+}

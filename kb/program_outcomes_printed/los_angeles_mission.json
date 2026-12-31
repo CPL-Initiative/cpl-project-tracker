@@ -1,0 +1,20 @@
+{
+ "_readme": "The learning outcomes Los Angeles Mission College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Los Angeles Mission College",
+ "slug": "los_angeles_mission",
+ "road": "catalog_pdf",
+ "source": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf",
+ "read_date": "2026-12-29",
+ "read_runs": [
+  "52553219799"
+ ],
+ "places": "kb/program_outcomes_places/los_angeles_mission.json",
+ "text_sha256": "cb40ac731cb3a427303cddf758b73551284bdfd0ac1938c6b44d0e6786eef081",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}

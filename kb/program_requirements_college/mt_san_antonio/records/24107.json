@@ -92,7 +92,11 @@
    },
    "open_elective_units": null,
    "ge_pattern": null,
-   "outcomes": []
+   "outcomes": [
+    "Students will identify how governments influence trade.",
+    "Students will list and explain the foundations upon which business is built and the economic challenges facing the United States.",
+    "Students will develop a working knowledge of marketing terminology."
+   ]
   },
   "blocks": [
    {
@@ -138,5 +142,49 @@
    "No units or hours are printed beside any course, and no total is stated, so units and total_units are null. Measure is left as 'units' because the text does not state hours, even though this is a noncredit program."
   ]
  },
- "extracted_run": "38059865531"
+ "extracted_run": "38059865531",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_antonio_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-international-business/international-business-level-1/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "International Business – Level 1",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": "24107",
+   "filed_in": "kb/program_outcomes_printed/mt_san_antonio.json",
+   "key": "International Business – Level 1 – Certificate of Completion"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will identify how governments influence trade.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will list and explain the foundations upon which business is built and the economic challenges facing the United States.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will develop a working knowledge of marketing terminology.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

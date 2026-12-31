@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Pathway for future Special Education teachers, and satisfies the specialization unit requirement for the Child Development Permit at the Master Teacher level. In conjunction with core units, the holder can be employed as a Preschool teacher, if paired with Child Development Lead Teacher certificate, holder can be employed as Lead Preschool Teacher or Mentor Teacher."
+   ],
    "careers": [
     "Special Education teachers",
     "Preschool teacher",
@@ -205,5 +207,35 @@
    "Careers taken from the program outcome paragraph: 'Pathway for future Special Education teachers', employment as Preschool teacher, Lead Preschool Teacher or Mentor Teacher."
   ]
  },
- "extracted_run": "39726645292"
+ "extracted_run": "39726645292",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_orange_coast_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/working-with-exceptional-children-specialization-coa/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Working with Exceptional Children Specialization",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "42118",
+   "filed_in": "kb/program_outcomes_printed/orange_coast.json",
+   "key": "Working with Exceptional Children Specialization – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Pathway for future Special Education teachers, and satisfies the specialization unit requirement for the Child Development Permit at the Master Teacher level. In conjunction with core units, the holder can be employed as a Preschool teacher, if paired with Child Development Lead Teacher certificate, holder can be employed as Lead Preschool Teacher or Mentor Teacher.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

@@ -1,0 +1,17 @@
+{
+ "_readme": "The learning outcomes Monterey Peninsula College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Monterey Peninsula College",
+ "slug": "monterey_peninsula",
+ "road": "catalog_page",
+ "source": "https://catalog.mpc.edu/",
+ "read_date": "2026-12-31",
+ "read_runs": [],
+ "places": "kb/program_outcomes_places/monterey_peninsula.json",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}

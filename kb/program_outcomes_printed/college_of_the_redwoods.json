@@ -1,0 +1,20 @@
+{
+ "_readme": "The learning outcomes College of the Redwoods prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "College of the Redwoods",
+ "slug": "college_of_the_redwoods",
+ "road": "catalog_page",
+ "source": "https://redwoods.elumenapp.com/catalog/2026-2027/",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884639652",
+  "52889235215"
+ ],
+ "places": "kb/program_outcomes_places/college_of_the_redwoods.json",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}

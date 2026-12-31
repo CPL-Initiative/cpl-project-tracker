@@ -1,0 +1,80 @@
+{
+ "_readme": "The learning outcomes Yuba College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Yuba College",
+ "slug": "yuba",
+ "road": "catalog_pdf",
+ "source": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52672750487"
+ ],
+ "places": "kb/program_outcomes_places/yuba.json",
+ "text_sha256": "dedfc75ada7fac7339190834b4943ca192981dbe20e2fd90509b540847ef34cf",
+ "counts": {
+  "programs": 2,
+  "with_outcomes": 2,
+  "with_control_number": 0,
+  "outcomes": 8
+ },
+ "programs": [
+  {
+   "key": "p.60 PHOTOGRAPHIC IMAGING – ASSOCIATE IN SCIENCE",
+   "title": "PHOTOGRAPHIC IMAGING",
+   "award": "ASSOCIATE IN SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=60",
+   "heading": "Students who complete this program should be able to:",
+   "lines": [
+    "Students who complete this program should be able to:",
+    "1. Demonstrate how to use photography equipment and software.",
+    "2. Effectively communicate using visual and technical language",
+    "related to photography.",
+    "3. Describe photography’s place in Art History and the Contemporary",
+    "Art world.",
+    "4. Promote their work in both commercial and fine arts settings."
+   ],
+   "outcomes": [
+    "Demonstrate how to use photography equipment and software.",
+    "Effectively communicate using visual and technical language related to photography.",
+    "Describe photography’s place in Art History and the Contemporary Art world.",
+    "Promote their work in both commercial and fine arts settings."
+   ],
+   "named": [
+    "PHOTOGRAPHIC IMAGING",
+    "ASSOCIATE IN SCIENCE"
+   ]
+  },
+  {
+   "key": "p.77 ACCOUNTING – ASSOCIATE IN SCIENCE",
+   "title": "ACCOUNTING",
+   "award": "ASSOCIATE IN SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=77",
+   "heading": "Students who complete this program should be able to:",
+   "lines": [
+    "Students who complete this program should be able to:",
+    "1. Create accurate, professional, and appropriate accounting",
+    "documents and reports for the business entity served.",
+    "2. Assimilate financial data using accounting concepts and methods",
+    "to understand, analyze, and communicate issues in quantitative",
+    "terms.",
+    "3. Analyze accounting data/information in addressing and evaluating",
+    "problems and issues in making informed business decisions.",
+    "4. Demonstrate effective use of technology applicable to the",
+    "accounting field."
+   ],
+   "outcomes": [
+    "Create accurate, professional, and appropriate accounting documents and reports for the business entity served.",
+    "Assimilate financial data using accounting concepts and methods to understand, analyze, and communicate issues in quantitative terms.",
+    "Analyze accounting data/information in addressing and evaluating problems and issues in making informed business decisions.",
+    "Demonstrate effective use of technology applicable to the accounting field."
+   ],
+   "named": [
+    "ACCOUNTING",
+    "ASSOCIATE IN SCIENCE"
+   ]
+  }
+ ]
+}

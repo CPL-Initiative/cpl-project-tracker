@@ -1,0 +1,672 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Mt. San Antonio College. 95 active programs hold a catalog record with a course list and no outcomes. Thirteen of their pages are read already, and the Outcomes tab of one of them prints outcomes where the others' tabs hold a link alone (Business: Small Business Management, Level III); this plan opens the rest. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Mt. San Antonio College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/animal-science/animal-science-degree/",
+   "why": "08043 Animal Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/architectural-design-concentration/architectural-design-concentration-level-l-certificate/",
+   "why": "08081 Architectural Design Concentration Level I",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/radio-broadcasting/audio-media-degree/",
+   "why": "11120 Audio Media",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-small-business-management-level-ii-certificate/",
+   "why": "11596 Business: Small Business Mgmt - Level II",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/computer-networking-technology/computer-networking-technology-certificate/",
+   "why": "12544 Computer and Networking Technology - Level I",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/interior-design/interior-design-iii-certificate/",
+   "why": "14115 Interior Design: Level III",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/interior-design/interior-design-ii-certificate/",
+   "why": "15228 Interior Design - Level II",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/photography/photography-digital-technician-certificate/",
+   "why": "19893 Photography Digital Technician",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-retail-management-level-iii-certificate/",
+   "why": "22154 Business:  Retail Management - Level III",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/photography/photography-level-ii/",
+   "why": "22181 Photography - Level II",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/mental-health-technology-psychiatric-technician/mental-health-technology-psychiatric-technician-certificate/",
+   "why": "22182 Mental Health Technology - Psychiatric Technician",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/child-development/as-early-childhood-education-transfer/",
+   "why": "33876 Early Childhood Education",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/plant-science/plant-science-transfer/",
+   "why": "35586 Agriculture Plant Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/television/video-engineering-certificate/",
+   "why": "36441 Video Engineering",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/television/film-television-electronic-media/",
+   "why": "36697 Film, Television, and Electronic Media",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/kinesiology-wellness/dance-aa/",
+   "why": "36926 Dance",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/photography/drone-camera-operator/",
+   "why": "37023 Drone Camera Operator",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/animation/virtual-reality-designer/",
+   "why": "37042 Virtual Reality Designer",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/theater-arts/technical-theater/",
+   "why": "37052 Technical Theater",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/human-prosection/human-prosection-cert/",
+   "why": "37437 Human Prosection",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/nutrition/nutrition-certificate/",
+   "why": "37884 Nutrition",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/computer-database-management-systems/big-data-analytics/",
+   "why": "37886 Big Data Analytics",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/kinesiology-wellness/kinesiology-aa-t/",
+   "why": "37907 Kinesiology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/child-development/early-intervention/",
+   "why": "38085 Child Development - Early Intervention and Inclusion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/biology-as-degree/",
+   "why": "38731 Biology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/kinesiology-wellness/pilates-professional-teacher-training-cadillac-chair-auxiliary-certificate/",
+   "why": "39709 Pilates Professional Teacher Training: Cadillac, Chair, Auxiliary",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/anthropology/aa-anthropology-transfer/",
+   "why": "39842 Anthropology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/social-justice/aa-social-justice-transfer/",
+   "why": "39844 Social Justice Studies: General",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/geology/as-geology-transfer/",
+   "why": "39845 Geology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/fashion/fashion-historical-costuming/",
+   "why": "40154 Fashion Historical Costuming",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/computer-network-administration-and-security-management/cis-professional-certificate-information-operating-systems-security/",
+   "why": "40184 CIS Professional in Information and Operating Systems Security",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/cis-cloud-computing-amazon-web-services/",
+   "why": "40185 CIS Cloud Computing for Amazon Web Services",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/music/music-studies-level-i/",
+   "why": "40299 Music Studies - Level I",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/fashion/fashion-retailing-fundamentals/",
+   "why": "40525 Fashion Retailing Fundamentals Online",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/computer-programming/cis-professional-certificate-python-programming/",
+   "why": "40567 CIS Professional in Python Programming",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/geology/geotech-certificate/",
+   "why": "40968 Geotech",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/electronics/electronics-technology-level-1-certificate/",
+   "why": "41116 Electronics Technology - Level 1",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/electronics/electronics-technology-level-2-certificate/",
+   "why": "41117 Electronics Technology - Level 2",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/electronics/electronics-engineering-technology-as/",
+   "why": "41118 Electronics Engineering Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-fundamentals/",
+   "why": "41543 Engineering Fundamentals",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-chemical-materials-engineering-applications-degree/",
+   "why": "41560 Engineering with Emphasis in Chemical and Materials Engineering Applications AS",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-electrical-engineering-applications-degree/",
+   "why": "41561 Engineering with Emphasis in Electrical Engineering Applications AS",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/computer-database-management-systems/big-data-analytics-degree/",
+   "why": "41646 Big Data Analytics for Business",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-chemical-materials-engineering-applications-level-2/",
+   "why": "41656 Engineering with Emphasis in Chemical and Materials Engineering Applications - Level 2",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-mechanical-engineering-applications-level-2/",
+   "why": "41657 Engineering with Emphasis in Mechanical Engineering Applications Level 2",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-civil-engineering-applications-level-1/",
+   "why": "41660 Engineering with Emphasis in Civil Engineering Applications Level 1",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-software-engineering-applications-certificate-level-1/",
+   "why": "41661 Engineering with Emphasis in Software Engineering Applications Level 1",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-civil-engineering-applications-level-2/",
+   "why": "41662 Engineering with Emphasis in Civil Engineering Applications Level 2",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-civil-engineering-applications-degree/",
+   "why": "41663 Engineering with Emphasis in Civil Engineering Applications AS",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-chemical-materials-engineering-applications-level-1/",
+   "why": "41665 Engineering with Emphasis in Chemical and Materials Engineering Applications - Level 1",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-mechanical-engineering-applications-degree/",
+   "why": "41666 Engineering with Emphasis in Mechanical Engineering Applications",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-mechanical-engineering-applications-level-1/",
+   "why": "41667 Engineering with Emphasis in Mechanical Engineering Applications Level 1",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/engineering-emphasis-electrical-engineering-applications-level-1/",
+   "why": "41668 Engineering with Emphasis in Electrical Engineering Applications Level - 1",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/communication/forensics-competition-management/",
+   "why": "41685 Forensics Competition Management",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/computer-networking-technology/computer-networking-technology-industry-certification/",
+   "why": "41807 Computer Networking Technology Industry Certification",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/geography/geographic-information-systems-gis-degree/",
+   "why": "41812 Geographic Information Systems (GIS)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/geography/geographic-information-systems-gis/",
+   "why": "41815 Geographic Information Systems (GIS)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/technical-sales-certificate/",
+   "why": "41903 Technical Sales",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/public-health/public-health-tranfer/",
+   "why": "41993 Public Health",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/theater-arts/theater-performance/",
+   "why": "41998 Theater Performance",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/american-language/american-language-foundational-english-for-english-language-learners/",
+   "why": "42019 American Language Foundational English for English Language Learners",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/american-language/american-laguage-communication-for-english-language-learners/",
+   "why": "42021 American Language Communication for English Language Learners",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/physics-engineering/surveying-engineering-technology-certificate/",
+   "why": "42022 Surveying Technology; 42359 Surveying Engineering Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/music/commercial-music-certificate/",
+   "why": "42337 Commercial Music",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/music/commercial-music-degree/",
+   "why": "42340 Commercial Music",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/social-media-marketing-certificate/",
+   "why": "42545 Social Media Marketing",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/animal-science/agriculture-animal-science-degree/",
+   "why": "42652 Agriculture Animal Sciences",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-administration2-transfer/",
+   "why": "42657 Business Administration 2.0",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/construction-management/construction-management-level-i-certificate/",
+   "why": "42732 Construction Management - Level I",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/construction-management/construction-management-level-ii-certificate/",
+   "why": "42788 Construction Management - Level II",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/fire-officer-certification-technology/wildland-fire-technology-certificate/",
+   "why": "42876 Wildland Fire Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/paralegal-legal-assistant/e-discovery-and-litigation-support/",
+   "why": "42952 eDiscovery Litigation Support",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/television/post-production-for-film-and-television-certificate/",
+   "why": "43373 Post Production for Film and Television",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/child-development/child-development-early-intervention-and-inclusion-as-degree/",
+   "why": "43411 Child Development - Early Intervention and Inclusion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/child-development/child-development-classroom-curriculum-certificate/",
+   "why": "43617 Child Development - Classroom Curriculum",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/child-development/child-and-adolescent-development-transfer/",
+   "why": "43715 Child and Adolescent Development",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/photography/social-media-content-creator-level-1-certificate/",
+   "why": "43853 Social Media Content Creator - Level I",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/photography/social-media-content-creator-level-2-certificate/",
+   "why": "44198 Social Media Content Creator - Level II",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/interior-design/real-estate-styling-and-staging-certificate/",
+   "why": "44929 Real Estate Styling and Staging",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/communication/communication-studies2-transfer/",
+   "why": "45123 Communication Studies 2.0",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/biology-ast-degree/",
+   "why": "45453 Biology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-international-business/international-business-level-1/",
+   "why": "24107 International Business - Level 1, whose record holds the address of the Level 2 page",
+   "capture_view": true
+  }
+ ]
+}

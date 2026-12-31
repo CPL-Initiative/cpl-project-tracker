@@ -97,7 +97,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Successfully pass 3 out of 8 Automotive Service Excellence Education Foundation (ASEEF) exams.",
+    "Apply theories, principles, and concepts to address skills learned that would apply to the ASEEF Certified areas of the Automotive Technology Program.",
+    "Exhibit strong and effective written and oral communication skills.",
+    "Exhibit strong electrical and mechanical analytical diagnostic skills.",
+    "Recognize the importance of and practice ethical behavior in a professional work setting, both within the workforce and within the community.",
+    "Successfully complete 100% of P-1 ASEEF specific tasks.",
+    "Successfully complete 95% of the P-2 ASEEF specific tasks.",
+    "Successfully complete 65% of the P-3 ASEEF specific tasks."
+   ],
    "careers": []
   },
   "blocks": [
@@ -171,5 +180,85 @@
    "filed_by": "S811 (SkyPlover's worker)"
   },
   "staged_sha256": "5bd877405a781880226d7ad244d9d696933ee1199604fc1bcd20fd7ff73432b7"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_skyline_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 65,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_renamed",
+  "why": "the page names it Automotive Chassis, Alignment and Brake Technology",
+  "source": {
+   "address": "https://catalog.skylinecollege.edu/current/programs/automotive-chassis-alignment-and-brake-technology-ca.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Automotive Chassis, Alignment and Brake Technology",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/skyline.json",
+   "key": "Automotive Chassis, Alignment and Brake Technology – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Successfully pass 3 out of 8 Automotive Service Excellence Education Foundation (ASEEF) exams.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply theories, principles, and concepts to address skills learned that would apply to the ASEEF Certified areas of the Automotive Technology Program.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Exhibit strong and effective written and oral communication skills.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Exhibit strong electrical and mechanical analytical diagnostic skills.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Recognize the importance of and practice ethical behavior in a professional work setting, both within the workforce and within the community.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Successfully complete 100% of P-1 ASEEF specific tasks.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Successfully complete 95% of the P-2 ASEEF specific tasks.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Successfully complete 65% of the P-3 ASEEF specific tasks.",
+    "lines": [
+     10
+    ]
+   }
+  ]
  }
 }

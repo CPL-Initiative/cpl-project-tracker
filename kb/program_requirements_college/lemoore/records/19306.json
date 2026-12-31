@@ -142,7 +142,12 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Student will be able to identify and describe the structures and functions of living organisms.",
+    "Student will be able to identify the composition of matter and types of energy.",
+    "Student will be able to use mathematics to understand and interpret the world around them.",
+    "Student will be able to perform quantitative analysis on sampled data."
+   ],
    "careers": []
   },
   "blocks": [
@@ -560,5 +565,56 @@
    "The Recommended Sequence is cut off partway through Semester 3; it was not used for requirements."
   ]
  },
- "extracted_run": "38979392604"
+ "extracted_run": "38979392604",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_lemoore_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,liberal-arts-math-and-science-aa-spring-2026?tenant=westhillslemoore.elumenapp.com",
+   "heading": "Program Outcomes",
+   "printed_title": "Liberal Arts: Math & Science",
+   "printed_award": "A.A. Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/lemoore.json",
+   "key": "Liberal Arts: Math & Science – A.A. Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Student will be able to identify and describe the structures and functions of living organisms.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Student will be able to identify the composition of matter and types of energy.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Student will be able to use mathematics to understand and interpret the world around them.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Student will be able to perform quantitative analysis on sampled data.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

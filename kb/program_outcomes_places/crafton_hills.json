@@ -1,0 +1,15 @@
+{
+ "_readme": "Where Crafton Hills College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/crafton_hills.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Crafton Hills College",
+ "slug": "crafton_hills",
+ "source": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52685684387"
+ ],
+ "lists": [],
+ "without": {
+  "35822": "its catalog page prints no outcomes",
+  "45714": "it is a general education pattern, and its catalog page prints no outcomes"
+ }
+}

@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply prompt engineering techniques to effectively use AI tools for a range of professional tasks.",
+    "Utilize AI applications to streamline and automate common business and office functions, such as document creation, meeting organization, and task management.",
+    "Interpret and analyze data using AI-assisted methods to support decision-making and business insights."
+   ],
    "careers": []
   },
   "blocks": [
@@ -179,5 +183,50 @@
    "The page names no careers."
   ]
  },
- "extracted_run": "42354853403"
+ "extracted_run": "42354853403",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_the_siskiyous_20261227",
+  "flag": "outcomes_printed_by_course",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_by_course",
+  "why": "the page prints the same three outcomes under each of the certificate's two courses, BA 0501 and BA 0502",
+  "source": {
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,program,artificial-intelligence-skill-building-fall-2026?tenant=siskiyous.elumenapp.com",
+   "heading": "Program Outcomes",
+   "printed_title": "Artificial Intelligence Skill Building",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_the_siskiyous.json",
+   "key": "Artificial Intelligence Skill Building – None"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply prompt engineering techniques to effectively use AI tools for a range of professional tasks.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize AI applications to streamline and automate common business and office functions, such as document creation, meeting organization, and task management.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Interpret and analyze data using AI-assisted methods to support decision-making and business insights.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

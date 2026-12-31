@@ -40,7 +40,7 @@ THE SOURCES, by --slug:
                               under a department.
   ca_ada                      Cañada: the department's own page prints its outcomes, and its page of degrees links its
                               programs. The catalog is closed by its robots.txt, so nothing of it is read.
-  the colleges of round 6 (BY_PLACE)       lists a session read line by line in the saved text of page reads.
+  the colleges of rounds 6 and 7 (BY_PLACE)     lists a session read line by line in the saved text of page reads.
                               kb/program_outcomes_places/<slug>.json says where each stands and which record it is for;
                               --page names the saved text of the reads it lists, in its order. A place that does not
                               hold what the file says stops the build.
@@ -88,12 +88,40 @@ COLLEGES = {"de_anza": "De Anza College", "antelope_valley": "Antelope Valley Co
             "cosumnes_river": "Cosumnes River College", "santa_rosa_junior": "Santa Rosa Junior College", "ohlone": "Ohlone College",
             "miracosta": "MiraCosta College", "sacramento_city": "Sacramento City College", "allan_hancock": "Allan Hancock College",
             "copper_mountain": "Copper Mountain College", "imperial_valley": "Imperial Valley College",
-            "san_diego_miramar": "San Diego Miramar College", "norco": "Norco College", "mendocino": "Mendocino College"}
+            "san_diego_miramar": "San Diego Miramar College", "norco": "Norco College", "mendocino": "Mendocino College",
+            "mt_san_antonio": "Mt. San Antonio College", "palomar": "Palomar College", "berkeley_city": "Berkeley City College",
+            "compton": "Compton College", "cerritos": "Cerritos College", "skyline": "Skyline College",
+            "college_of_the_desert": "College of the Desert", "american_river": "American River College",
+            "porterville": "Porterville College", "san_diego_mesa": "San Diego Mesa College",
+            "college_of_the_canyons": "College of the Canyons", "las_positas": "Las Positas College",
+            "pasadena_city": "Pasadena City College", "chabot": "Chabot College", "folsom_lake": "Folsom Lake College",
+            "gavilan": "Gavilan College", "lassen": "Lassen College", "orange_coast": "Orange Coast College", "taft": "Taft College",
+            "college_of_the_siskiyous": "College of the Siskiyous", "lemoore": "Lemoore College",
+            "college_of_the_redwoods": "College of the Redwoods", "east_los_angeles": "East Los Angeles College",
+            "chaffey": "Chaffey College", "crafton_hills": "Crafton Hills College", "fresno_city": "Fresno City College",
+            "grossmont": "Grossmont College", "lake_tahoe_community": "Lake Tahoe Community College",
+            "long_beach_city": "Long Beach City College", "los_angeles_city": "Los Angeles City College",
+            "los_angeles_valley": "Los Angeles Valley College", "monterey_peninsula": "Monterey Peninsula College",
+            "palo_verde": "Palo Verde College", "west_los_angeles": "West Los Angeles College",
+            "woodland_community": "Woodland Community College", "yuba": "Yuba College", "barstow_community": "Barstow Community College",
+            "cabrillo": "Cabrillo College", "college_of_alameda": "College of Alameda", "evergreen_valley": "Evergreen Valley College",
+            "los_angeles_harbor": "Los Angeles Harbor College", "los_angeles_mission": "Los Angeles Mission College",
+            "los_angeles_southwest": "Los Angeles Southwest College", "los_medanos": "Los Medanos College",
+            "modesto_junior": "Modesto Junior College", "san_joaquin_delta": "San Joaquin Delta College",
+            "solano_community": "Solano Community College", "west_valley": "West Valley College"}
 CURRIQUNET = ("reedley", "merritt", "santa_ana", "cuesta", "irvine_valley", "feather_river")
-# Round 6: colleges whose lists were read line by line. Each has a file under kb/program_outcomes_places/.
-BY_PLACE = ("los_angeles_trade_technical", "san_diego_city", "shasta", "los_angeles_pierce", "college_of_san_mateo", "cosumnes_river",
-            "santa_rosa_junior", "ohlone", "miracosta", "sacramento_city", "allan_hancock", "copper_mountain", "imperial_valley",
-            "san_diego_miramar", "norco", "mendocino")
+# Rounds 6 and 7: colleges whose lists were read line by line. Each has a file under kb/program_outcomes_places/.
+ROUND_6 = ("los_angeles_trade_technical", "san_diego_city", "shasta", "los_angeles_pierce", "college_of_san_mateo", "cosumnes_river",
+           "santa_rosa_junior", "ohlone", "miracosta", "sacramento_city", "allan_hancock", "copper_mountain", "imperial_valley",
+           "san_diego_miramar", "norco", "mendocino")
+ROUND_7 = ("mt_san_antonio", "palomar", "berkeley_city", "compton", "cerritos", "skyline", "college_of_the_desert", "american_river",
+           "porterville", "san_diego_mesa", "college_of_the_canyons", "las_positas", "pasadena_city", "chabot", "folsom_lake", "gavilan",
+           "lassen", "orange_coast", "taft", "college_of_the_siskiyous", "lemoore", "college_of_the_redwoods", "east_los_angeles",
+           "chaffey", "crafton_hills", "fresno_city", "grossmont", "lake_tahoe_community", "long_beach_city", "los_angeles_city",
+           "los_angeles_valley", "monterey_peninsula", "palo_verde", "west_los_angeles", "woodland_community", "yuba", "barstow_community",
+           "cabrillo", "college_of_alameda", "evergreen_valley", "los_angeles_harbor", "los_angeles_mission", "los_angeles_southwest",
+           "los_medanos", "modesto_junior", "san_joaquin_delta", "solano_community", "west_valley")
+BY_PLACE = ROUND_6 + ROUND_7
 PLACES = os.path.join(HERE, "program_outcomes_places")
 EL_API = "https://api-prod.elumenapp.com"
 EL_DELAY = 2.5
@@ -918,20 +946,26 @@ def ca_rows(texts: list[str]) -> tuple[list[dict], dict]:
 
 
 # ── a list read line by line ─────────────────────────────────────────────────
-# Round 6's colleges print their outcomes in catalogs of many layouts, and most of the pages had been read for other work. A
-# session read every list and wrote its places into the college's file (kb/program_outcomes_places/<slug>.json):
+# The colleges of rounds 6 and 7 print their outcomes in catalogs of many layouts, and many of the pages had been read for other
+# work. A session read every list and wrote its places into the college's file (kb/program_outcomes_places/<slug>.json):
 #   address      the page, where each program has one of its own; else the file's source, a PDF
 #   heading, lead, outcomes, labels, aside     places in the read. labels are the names of groups inside the list, which
 #                stay in lines; aside are the page's own top and foot, which do not
+#   opens        for a list set as one paragraph (Porterville): the words each outcome begins with, as its line prints them,
+#                in order. The paragraph is cut there, and only the mark between two outcomes falls away (;  and  2.)
 #   then         the start of the line printed after the last outcome, or null where the page ends with it
 #   programs     the record each list is for; the title, award and control number the page prints, in the lines named
-#                points to; and for a match that is not exact its rule and the reason
+#                points to; and for a match that is not exact its rule and the reason. page is the program's own page, where that page
+#                says that its outcomes stand on another (Long Beach City's Cal-GETC): named counts its lines
 #   without      the records that take nothing, each with its reason
 # A place is a line of the read, counted from 1 as the read printed it, blank lines too: "25-26" on a web page, "36:25-26"
 # on page 36 of a PDF, where the page stands once until another is named; "; " parts two items and " + " joins the two
 # places of an item that a page's end breaks. A read that prints one section of a PDF alone (pdf_section in its plan, for a page
 # that also names staff) gives no page number: section_page in the file is the page the section starts on, and its lines are
-# counted from the section's first.
+# counted from the section's first. Two catalogs print their outcomes in a tab of the page that the page's text leaves out
+# (Mt. San Antonio, West Valley): tab in the file is its label, or the labels its pages give it, and the label and the tab's
+# lines are counted on after the page's last line. A short page read without the capture's view prints its short lines joined by
+# a middle dot: each piece between two dots counts as a line (San Diego Mesa's and Taft's own pages of their programs).
 READ_SECTION = "--- the PDF's section the plan names ("
 LIGATURES = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl"})
 PLACE_MARK = re.compile(r"^(?:\d{1,2}[.)]|[•●])\s+")
@@ -939,8 +973,8 @@ NUMBER_LAST = re.compile(r"^(.*\S)\s+(\d{1,2}\.)$")
 # A program's heading over its list, which is no outcome: Program Learning Outcomes (PLOs), UNIVERSITY STUDIES DEGREE LEARNING
 # OUTCOMES:, each word with a capital. heading_only (_course_outcomes_headings.py) knows a course's.
 PLACE_HEAD = re.compile(r"^(?:[A-Z][\w'’]*\s+)*(?:Outcome|OUTCOME)(?:[sS]|\(s\))?(?:\s*\([^)]*\))?\s*:?$")
-# A label a college prints with an outcome: PSLO 1: before it, (PSLO-1) behind it.
-PLACE_LABEL = re.compile(r"^(?:P?SLO|PLSO|PLO)\s*#?\s*\d{1,2}\s*[.:]\s*|\s*\((?:P?SLO|PLSO|PLO)[ -]?\d{1,2}\)(?=\.?$)")
+# A label a college prints with an outcome: PSLO 1: or EPSLOs #1: before it, (PSLO-1) behind it.
+PLACE_LABEL = re.compile(r"^(?:EPSLOs?|P?SLO|PLSO|PLO)\s*#?\s*\d{1,2}\s*[.:]\s*|\s*\((?:P?SLO|PLSO|PLO)[ -]?\d{1,2}\)(?=\.?$)")
 
 
 def places(slug: str) -> dict:
@@ -971,8 +1005,9 @@ def place_key(place: dict, program: dict) -> str:
 
 
 def place_pages(doc: dict, texts: list[str]) -> dict[tuple, list[str]]:
-    """The lines of each page the reads printed, by address and PDF page: a blank line stays, as an empty one. A letter the
-    PDF's text sets in another form is the common one, and one it breaks is as the college's file mends it (mended)."""
+    """The lines of each page the reads printed, by address and PDF page: a blank line stays, as an empty one. The tab the
+    college's file names stands after its page's lines, under its label. A letter the PDF's text sets in another form is the
+    common one, and one it breaks is as the college's file mends it (mended)."""
     out, page, mended = {}, None, dict.fromkeys(doc.get("mended") or {}, 0)
 
     def clean(x: str) -> str:
@@ -983,7 +1018,10 @@ def place_pages(doc: dict, texts: list[str]) -> dict[tuple, list[str]]:
 
     for facts, part in read_parts(texts):
         if facts["url"] != doc["source"]:
-            out.setdefault((facts["url"], None), [clean(x) for x in captured(part)])
+            tabs, named = tabs_of(part), doc.get("tab") or []
+            tab = next(([k] + tabs[k] for k in ([named] if isinstance(named, str) else named) if tabs.get(k)), [])
+            shown = captured(part) if READ_WHOLE not in part else [C.cq_line(x) for x in re.split(r"\n| · ", part.split(READ_WHOLE, 1)[1].split("\n--- ", 1)[0])]
+            out.setdefault((facts["url"], None), [clean(x) for x in shown + tab])
             continue
         page = None
         for line in part.split("\n"):
@@ -998,6 +1036,32 @@ def place_pages(doc: dict, texts: list[str]) -> dict[tuple, list[str]]:
     return out
 
 
+# What a paragraph sets between two of its outcomes: a mark, the next one's number, or its lead-in said again (cut_apart also takes
+# off the words before the first outcome where they stand again, the course each one is printed behind).
+BETWEEN = r"""\s*(?:[;,•●▪]|(?<![\w-])and|(?<!\S)\(?%d[.)]|(?<=\n)%d|
+(?i:upon (?:successful )?completion of (?:the|this) [\w -]{4,20}?,? (?:the )?students? (?:will|should) be able to:?))\s*$""".replace("\n", "").replace(" ", r"\s+")
+
+
+def cut_apart(lines: list[str], opens: list[str]) -> tuple[list[str], list[list[str]]] | None:
+    """A paragraph cut where its outcomes open: (the lines before the first one, the lines of each), or None when its lines do
+    not hold those words in that order. What stands between two outcomes (BETWEEN) is in neither."""
+    text, at, starts, pieces = "\n".join(lines), 0, [], []
+    for words in opens:
+        at = text.replace("\n", " ").find(words, at)          # words a line's end parts are found too
+        if at < 0:
+            return None
+        starts.append(at)
+        at += len(words)
+    for n, (a, b) in enumerate(zip([0] + starts, starts + [len(text)])):
+        piece = text[a:b] if n else re.sub(r"(?<!\S)\(?1[.)]?\s*$", "", text[:b])
+        between = re.compile(BETWEEN % (n + 1, n + 1))
+        again = re.compile(r"\s*%s\s*$" % r"\s+".join(map(re.escape, " ".join(pieces[0]).split()))) if n and pieces[0] else None
+        while 0 < n < len(opens) and (m := between.search(piece) or again and again.search(piece)):
+            piece = piece[:m.start()]
+        pieces.append([x.strip() for x in piece.split("\n") if x.strip()])
+    return pieces[0], pieces[1:]
+
+
 def place_list(doc: dict, pages: dict, words: set[str], place: dict) -> tuple[list[str], list[str], list[str]]:
     """One list, from its places: (the heading and any lead-in, the lines under them, the outcomes). It is held to what the
     file says of it: every line from the heading to the last outcome is in one of its fields, the line after it is the one the
@@ -1008,7 +1072,8 @@ def place_list(doc: dict, pages: dict, words: set[str], place: dict) -> tuple[li
         raise SystemExit("%s, the list at %s %s: %s" % (doc["slug"], address, place["heading"], why))
 
     def line(at: tuple) -> str:
-        return pages[(address, at[0])][at[1] - 1]
+        page = pages.get((address, at[0]), [])
+        return page[at[1] - 1] if at[1] <= len(page) else stop("the read has no line %d there" % at[1])
 
     def lines_of(field: str) -> list[list[tuple]]:
         return [[(p, n) for p, a, b in item for n in range(a, b + 1)] for item in spans(place.get(field))]
@@ -1025,9 +1090,15 @@ def place_list(doc: dict, pages: dict, words: set[str], place: dict) -> tuple[li
     if (after is None) != (place["then"] is None) or not (after or "").startswith(place["then"] or ""):
         stop("the line after it is %r" % (after or "")[:80])
     shown, texts = [line(x) for x in head], [[line(x) for x in item] for item in items]
-    if head[0] == items[0][0]:          # the heading, its lead-in and the first outcome stand on one line
-        before, cut, texts[0][0] = shown[0].partition(doc["lead_in_ends"])
-        shown = [(before + cut).strip()]
+    if place.get("opens"):              # one paragraph, cut where each outcome opens
+        before, texts = cut_apart(sum(texts, []), place["opens"]) or stop("its paragraph does not hold the words its outcomes open with")
+        if before and items[0][0] not in head:
+            stop("its first outcome opens after words in none of its fields: %s" % before[0][:80])
+        shown = [line(x) for x in head if x not in items[0]] + ([joined(before, words)] if before else [])
+        items = [[(*items[0][0], n)] for n in range(len(texts))]
+    elif items[0][0] in head:           # the lead-in, or the heading with it, and the first outcome stand on one line
+        before, cut, texts[0][0] = line(items[0][0]).partition(doc["lead_in_ends"])
+        shown = [line(x) for x in head if x != items[0][0]] + [(before + cut).strip()]
         if not cut:
             stop("its first line has no %r" % doc["lead_in_ends"])
     if doc.get("number_last"):          # the PDF's text sets an item's number at the end of its first line
@@ -1051,7 +1122,7 @@ def place_rows(slug: str, texts: list[str]) -> tuple[list[dict], dict]:
         address, page = place.get("address") or doc["source"], spans(place["heading"])[0][0][0]
         shown, lines, outcomes = place_list(doc, pages, words, place)
         for program in place["programs"]:
-            named = [pages[(address, p)][n - 1] for item in spans(program["named"]) for p, a, b in item for n in range(a, b + 1)]
+            named = [pages[(program.get("page") or address, p)][n - 1] for item in spans(program["named"]) for p, a, b in item for n in range(a, b + 1)]
             said = (" ".join(named), joined(named, words))      # a title the line's end breaks (Cal-/GETC) is joined as an outcome is
             absent = [k for k in ("title", "award", "control_number") if program.get(k) and not any(program[k] in x for x in said)]
             new = row(key=place_key(place, program), title=program["title"], award=program["award"], control_number=program.get("control_number"),
@@ -1132,7 +1203,7 @@ def main(argv=None) -> int:
     if not a.date and a.slug not in BY_PLACE:
         ap.error("--date is required")
     if a.slug in BY_PLACE:
-        rows, source = place_rows(a.slug, saved(a.page))
+        rows, source = place_rows(a.slug, saved(a.page or []))
     elif a.slug == "rio_hondo":
         with open(a.page[0], encoding="utf-8") as fh:
             page = json.load(fh)

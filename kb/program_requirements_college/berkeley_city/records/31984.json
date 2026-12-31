@@ -146,7 +146,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Define core concepts in the study of political science (such as government, regime, state, institutions, sovereignty, constitution, democracy, authoritarianism, justice, and globalization).",
+    "Discuss the institutional structures that produce and maintain political and social inequalities.",
+    "Identify, compare, and contrast major theoretical perspectives in the discipline."
+   ],
    "careers": []
   },
   "blocks": [
@@ -274,5 +278,49 @@
    "combined": "General Education (Cal-GETC) and Elective Courses / 41-42"
   }
  ],
- "read_run": "39891604919"
+ "read_run": "39891604919",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_berkeley_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40071",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Political Science",
+   "printed_award": "AA-T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/berkeley_city.json",
+   "key": "Political Science – AA-T Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Define core concepts in the study of political science (such as government, regime, state, institutions, sovereignty, constitution, democracy, authoritarianism, justice, and globalization).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Discuss the institutional structures that produce and maintain political and social inequalities.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify, compare, and contrast major theoretical perspectives in the discipline.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

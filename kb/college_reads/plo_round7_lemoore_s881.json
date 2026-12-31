@@ -1,0 +1,51 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Lemoore College. Four active programs hold a catalog record with a course list and no outcomes. An eLumen catalog's page shows its outcomes only after a call to the catalog's own content address, so the plan opens that address. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Lemoore College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "elumenapp.com": "Lemoore College's own 2026-2027 catalog (westhillslemoore.elumenapp.com), served on its catalog vendor's domain, with the vendor's API its pages call (api-prod.elumenapp.com)"
+ },
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,liberal-arts-arts-and-humanities-aa-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "why": "19303 Liberal Arts: Arts & Humanities",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,liberal-arts-math-and-science-aa-spring-2026?tenant=westhillslemoore.elumenapp.com",
+   "why": "19306 Liberal Arts: Math & Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,retail-business-management-coa-fall-2021?tenant=westhillslemoore.elumenapp.com",
+   "why": "20343 Business: Retail Business Management",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,information-technology-aa-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "why": "42593 Information Technology",
+   "capture_view": true
+  }
+ ]
+}

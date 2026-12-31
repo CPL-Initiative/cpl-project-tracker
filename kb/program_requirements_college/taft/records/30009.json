@@ -132,7 +132,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Employ evidence-based reasoning when analyzing information in the completion of allied health problems in related careers."
+   ],
    "careers": [
     "psychological technician",
     "medical assistant",
@@ -266,5 +268,36 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_taft_20261227",
+  "flag": "outcomes_from_the_colleges_program_page",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "program_page",
+  "why": "its catalog page prints none; the college's own page of the degree, Liberal Arts with Area of Emphasis: Allied Health, prints one",
+  "source": {
+   "address": "https://www.taftcollege.edu/o/academics/page/liberal-arts-with-area-of-emphasis-allied-health",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Liberal Arts with Area of Emphasis: Allied Health",
+   "printed_award": "Associate in Arts",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/taft.json",
+   "key": "Liberal Arts with Area of Emphasis: Allied Health – Associate in Arts"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Employ evidence-based reasoning when analyzing information in the completion of allied health problems in related careers.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

@@ -138,7 +138,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply appropriate physical principles and use appropriate mathematical techniques to analyze a given real world physical problem.",
+    "Use algebra, trigonometry, and calculus to set up mathematical descriptions of physical systems and to calculate measurable quantities that provide an understanding of the physical environment in terms of the concepts listed in the program content.",
+    "Demonstrate basic experimental knowledge including experimental design, data analysis including error analysis, and interpretation of laboratory results."
+   ],
    "careers": []
   },
   "blocks": [
@@ -207,5 +211,49 @@
   ]
  },
  "extracted_run": "49096388993",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_berkeley_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40911",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Physics",
+   "printed_award": "AS-T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/berkeley_city.json",
+   "key": "Physics – AS-T Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply appropriate physical principles and use appropriate mathematical techniques to analyze a given real world physical problem.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use algebra, trigonometry, and calculus to set up mathematical descriptions of physical systems and to calculate measurable quantities that provide an understanding of the physical environment in terms of the concepts listed in the program content.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate basic experimental knowledge including experimental design, data analysis including error analysis, and interpretation of laboratory results.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

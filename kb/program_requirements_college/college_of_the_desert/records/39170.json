@@ -117,7 +117,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Fulfill the requirements for an entry-level position in their field.",
+    "Apply critical thinking skills to execute daily duties in their area of employment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -158,5 +161,43 @@
    "No careers or outcomes for this program appear in the supplied text. The outcomes and career fields printed nearby belong to the California Residential Codes and Construction programs."
   ]
  },
- "extracted_run": "39056007346"
+ "extracted_run": "39056007346",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_the_desert_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=111",
+   "heading": "Learning Outcomes",
+   "printed_title": "California Plumbing Codes",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_the_desert.json",
+   "key": "p.111 California Plumbing Codes – Certificate of Completion"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Fulfill the requirements for an entry-level position in their field.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply critical thinking skills to execute daily duties in their area of employment.",
+    "lines": [
+     4,
+     5
+    ]
+   }
+  ]
+ }
 }
