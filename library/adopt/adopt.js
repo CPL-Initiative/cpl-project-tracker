@@ -129,16 +129,12 @@
     return c.a.some(function (a) { return sc[a[0]]; }) ? "here" : "open";
   }
 
+  // The words a search reads on a row; each typed word must start one of them: "aws" finds AWS, never "chainsaws".
+  function hay(c) { return (c.t + " " + (c.aka || []).join(" ") + " " + (c.i || "") + " " + (c.k || "") + " " + (c.c || []).map(function (x) { return x[1] || ""; }).join(" ")).toLowerCase(); }
+  function starts(q) { return q.toLowerCase().split(/\s+/).filter(Boolean).map(function (w) { return new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); }); }
   function match(c, f, sc, anyStanding) {
     if (!anyStanding && any(f.standing) && !f.standing[stdOf(c, sc)]) return false;  // no status picked: every status
-    if (f.q) {
-      var hay = (c.t + " " + (c.aka || []).join(" ") + " " + (c.i || "") + " " + (c.k || "") + " " + (c.c || []).map(function (x) { return x[1] || ""; }).join(" ")).toLowerCase();
-      var words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
-      for (var w = 0; w < words.length; w++) {
-        var re = new RegExp("(^|[^a-z0-9])" + words[w].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-        if (!re.test(hay)) return false;  // a word starts a word: "aws" finds AWS, never "chainsaws"
-      }
-    }
+    if (f.q) { var h = hay(c); if (!starts(f.q).every(function (re) { return re.test(h); })) return false; }
     if (any(f.sectors) && !f.sectors[groupKey(c)]) return false;
     if (any(f.types)) { if (!(c.y || []).some(function (y) { return f.types[y]; })) return false; }
     if (f.rec && any(f.rec) && !((f.rec.sw && c.sw) || (f.rec.ai && c.ai))) return false;
@@ -1094,12 +1090,17 @@
     });
   }
 
+  // One press asks her about the credential on screen, at the college in hand.
+  function askWord(title, at) {
+    var one = Object.keys(state.sc || {}), i = at != null ? at : one.length === 1 ? one[0] : null;
+    return '<button type="button" class="word" data-ask-sierra="' + esc("How do I get credit for " + title + (i == null ? "" : " at " + D.colleges[i][0]) + "?") + '" aria-label="Ask Sierra about ' + esc(title) + '">Ask Sierra</button>';
+  }
   function openPanel(ci, at, toReq, toSec, keepScroll) {
     var keepTop = keepScroll ? $("ad-panel").scrollTop : 0;
     var c = R[ci], sc = state.sc, p = $("ad-panel");
     if (state.link && state.link.on !== c) unlink();
     state.sel = at != null ? [ci, at] : null;
-    var types = (c.y || []).map(function (i) { return D.types[i]; }).join(", "), ways = [degreeRoute(c, at), issuerPage(c)].filter(Boolean);
+    var types = (c.y || []).map(function (i) { return D.types[i]; }).join(", "), ways = [degreeRoute(c, at), issuerPage(c), askWord(c.t, at)].filter(Boolean);
     var html = "<h2>" + esc(c.t) + '</h2><p class="meta">' + esc([c.i, types || c.k, groupLabel(D, groupKey(c))].filter(Boolean).join(" · ")) + "</p>"
       + '<div class="pills"><span class="pill ' + (c.std === "harvested" ? "harv" : c.std === "awarded" ? "here" : "std") + '">' + esc(STD[stdOf(c, sc)]) + "</span>" + badgeBtns(c, false) + "</div>"
       + (c.std !== "awarded" && evidence(c, true) ? '<p class="ev">' + esc(evidence(c, true)) + "</p>" : "")
@@ -1322,6 +1323,7 @@
     syncStandingToScope();
     var sk = JSON.stringify([f.colleges, f.regions, f.areas]);
     if (state.lastScopeKey !== sk) { state.lastScopeKey = sk; buildStanding(); }
+    if (said && said !== pickedNow()) { said = ""; $("ad-asked").hidden = true; }   // the filters moved on from her question
     if (reset) state.shown = PAGE;
     compute();
     drawSel();
@@ -1498,8 +1500,57 @@
     wireOne("kpi-harvested", function () { return "harvested"; }, "table", credit);
   }
 
+  /* ── Sierra (Sam, 2026-12-31: "incorporate sierra as we've done with pathways") ──
+     A question asked here opens her beside the page and the list follows it: the credential and the college it names become
+     the filters. Her panel hands each later question to CPL_SIERRA_HEARD, so a follow-up moves the list too. Words that name
+     nothing in the list leave it as it stands, and her answer goes on either way. */
+  var sent = "", said = "";
+  function plainWords(q) { return String(q || "").replace(/\s+/g, " ").trim(); }
+  function pickedNow() { return JSON.stringify([f.q, f.colleges, f.regions, f.areas, f.sectors, f.types, f.rec, f.standing]); }
+  function heard(q) {
+    var S = window.CPL_PATHWAYS_SAY;
+    if (!D || !S) return false;
+    var names = D.colleges.map(function (c) { return c[0]; });
+    function carried(words) { var res = starts(words); return R.filter(function (c) { var h = c._h || (c._h = hay(c)); return res.every(function (re) { return re.test(h); }); }); }
+    function forReview(words) { return reviewRows(D, { q: words }); }   // no college credits these yet, and faculty may be asked to
+    var r = S.read(q, { colleges: names, finds: function (words) { return carried(words).length + forReview(words).length; } }), at = r.college ? names.indexOf(r.college) : -1, words = r.have || r.want;
+    // the words as they were typed: EMT, never emt
+    var typed = words && new RegExp(words.split(" ").map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("[^A-Za-z0-9]+"), "i").exec(q);
+    if (!words && at < 0) return false;
+    var sc = null, rows = words ? carried(words) : R, best;
+    if (at >= 0) { sc = {}; sc[at] = true; }
+    best = sc ? "here" : "awarded";
+    f.q = typed ? typed[0] : words; $("ad-q").value = f.q;
+    f.colleges = sc || {}; f.regions = {}; f.areas = {}; f.sectors = {}; f.types = {}; f.rec = {}; f.standing = {};
+    if (rows.some(function (c) { return stdOf(c, sc) === best; })) f.standing[best] = true;   // else every status: what could earn credit
+    state.hadScope = !!sc;
+    redrawPickers();
+    if (state.view !== "list") setView("list");
+    redraw(true);
+    said = pickedNow(); $("ad-asked-q").textContent = "\u201C" + q + "\u201D"; $("ad-asked").hidden = false;
+    $(!rows.length && !$("review").hidden ? "review" : "results").scrollIntoView();
+    return true;
+  }
+  function askSierra(q, from) {
+    var B = window.CPL_SIERRA_BAR;
+    q = plainWords(q); if (!q) return;
+    heard(q); sent = q;
+    if (B) B.ask(q, from); else window.location.href = "../../sierra/?ask=" + encodeURIComponent(q);
+  }
+  window.CPL_SIERRA_HEARD = function (q) {
+    q = plainWords(q); if (!q) return;
+    if (sent.indexOf(q) === 0) { sent = ""; return; }   // the page's own question comes back once, and is read already
+    heard(q);
+  };
+
   function wire() {
     var t = null;
+    $("ad-ask").addEventListener("submit", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var box = $("ad-ask-q"), q = box.value; if (!plainWords(q)) { box.focus(); return; }
+      box.value = ""; askSierra(q, box);
+    });
+    $("ad-asked-clear").addEventListener("click", clearAll);
     $("ad-q").addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { redraw(true); }, 160); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (b) { b.addEventListener("click", function () { setView(b.getAttribute("data-view")); }); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-sort]"), function (b) { b.addEventListener("click", function () { setSort(b.getAttribute("data-sort")); }); });
@@ -1532,6 +1583,7 @@
       if (b.id === "ad-adopt-more") { state.adoptAll = true; drawAdoptable(); return; }
       if (b.hasAttribute("data-open")) { var at = b.getAttribute("data-at"); openPanel(Number(b.getAttribute("data-open")), at == null ? null : Number(at), b.hasAttribute("data-req"), b.getAttribute("data-sec")); }
       else if (b.hasAttribute("data-review")) openReview(Number(b.getAttribute("data-review")));
+      else if (b.hasAttribute("data-ask-sierra")) askSierra(b.getAttribute("data-ask-sierra"), b);
       else if (b.hasAttribute("data-col")) { f.colleges = {}; f.colleges[b.getAttribute("data-col")] = true; redrawPickers(); redraw(true); }
       else if (b.hasAttribute("data-pick")) { f.colleges = {}; f.colleges[b.getAttribute("data-pick")] = true; redrawPickers(); redraw(true); }
       else if (b.hasAttribute("data-q")) { $("ad-q").value = b.getAttribute("data-q"); redraw(true); }

@@ -60,7 +60,7 @@
   var FILLER = ("toward towards many much unit units bring brings brought long cost costs a an the and or but so to at in on of for from with my your our their his her me i i'm i've i'd im ive am is are was were be been do does did can could will would should how what where when which who why if it its this that there here some any " +
     "have has had got get gets getting hold holds earned earn took take taking finished finish completed complete passed pass served serve worked work working want wants wanting like hope hoping plan planning looking look trying try going go goes stay stays staying remain also already now just still recently need needs interested thinking think become becoming study studying transfer transferring enroll enrolling start starting use count counts apply help please hi hello hey sierra thanks thank " +
     "college colleges community school credit credits cpl prior learning class classes course courses program programs degree degrees major career job jobs field pathway pathways certificate certificates cert certs certification certifications certified license licenses licensed licence card cards training trained experience years year ago last already now also about into as well just really currently new old high next near nearby closest years' " +
-    "campus university universities online evening evenings weekend weekends night nights spring summer fall winter semester student students people person anyone veteran veterans you we they he she them being give gives given accept accepts accepted earns worth waived exam exams test tests good best better great right easy hard fast short free available " +
+    "campus university universities online evening evenings weekend weekends night nights spring summer fall winter semester student students people person anyone veteran veterans you we they he she them being give gives given accept accepts accepted earns worth waived exam exams test tests good best better great right easy hard fast short free available live lives living " +
     "one two three four five six seven eight nine ten s t re ve ll d m").split(" ");
   var DROP = Object.create(null);   // a plain object answers to "constructor", a word a reader may type
   FILLER.forEach(function (w) { DROP[w] = true; });
@@ -101,7 +101,7 @@
      as credit or count ("Does EMT count here?"), or a program beside the word program ("Is there a welding program?") or
      after a college that has or offers it. Asked on three live pages on 2026-12-29, 20 of 37 such questions had drawn the
      offer of a search for "online", "diploma", "aid", "pay" or "time". */
-  var CREDIT = /(^| )(?:credits?|counts?|accept(?:s|ed)?|earns?|worth|waived?)(?= |$)/;
+  var CREDIT = /(^| )(?:credits?|counts?|accept(?:s|ed)?|earns?|worth|waived?|gets? for)(?= |$)/;   // "What can I get for a food handler card?"
   var TOWARD = /(?:^| )(?:counts? (?:for|to|in|into)|(?:counts?|credits?|units?) towards?)(?= )/;   // "what counts for nursing"
   var PROGRAM = /^(?:programs?|degrees?|majors?|certificates?|pathways?|academy|academies|apprenticeships?)$/, INTO = /^(?:in|for|of|as)$/;
   var OFFERS = /(?:^| )(?:colleges?|schools?|where|who|\|) (?:[a-z]+ ){0,3}?(?:have|has|offers?|teach|teaches|learn) ([^|]+)/;

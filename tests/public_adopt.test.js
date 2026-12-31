@@ -353,6 +353,28 @@ function pick(d, id, key, on) {
   check("the List says how many asked, beside the credential", Array.from(d.querySelectorAll("#ad-tbl td .askn")).some((x) => x.textContent === "3 asked"));
 
   // Without adopt_more.json the page stands on the settled credentials.
+  // Sierra (Sam, 2026-12-31: "incorporate sierra as we've done with pathways"): a question opens her and moves the list.
+  const sr = await load(), sw = sr.w, sd = sr.d, toHer = [], el = (id) => sd.getElementById(id), chipsNow = () => [].map.call(sd.querySelectorAll("#ad-sel .ch"), (c) => c.textContent.replace(/[^\w ()+]/g, "").trim()).join("|");
+  sw.eval(fs.readFileSync("cpl_pathways_say.js", "utf8")); sw.CPL_SIERRA_BAR = { ask: (q, from) => { toHer.push([q, from && from.id]); sw.CPL_SIERRA_HEARD(q); } };   // her page hands each question back once
+  const askHer = (q) => { el("ad-ask-q").value = q; el("ad-ask").dispatchEvent(new sw.Event("submit", { bubbles: true, cancelable: true })); };
+  const whole = titles(sd).join();
+  askHer("I have an EMT license and want credit at Beta College"); await tick(20);
+  check("a question goes to Sierra word for word, and the field is empty again", JSON.stringify(toHer) === '[["I have an EMT license and want credit at Beta College","ad-ask-q"]]' && el("ad-ask-q").value === "", JSON.stringify(toHer));
+  check("the list follows it: the credential and the college it names, as typed", el("ad-q").value === "EMT" && titles(sd).join() === "EMT" && /Beta/.test(chipsNow()) && /Earns credit here/.test(chipsNow()), el("ad-q").value + " " + titles(sd).join() + " " + chipsNow());
+  check("the question stands above the list with a way back", !el("ad-asked").hidden && /EMT license/.test(el("ad-asked-q").textContent));
+  sw.CPL_SIERRA_HEARD("I also passed AP Biology"); await tick(20);
+  check("a follow-up in her panel moves the list too, and is not sent to her twice", titles(sd).join() === "AP Biology" && el("ad-q").value === "AP Biology" && toHer.length === 1, titles(sd).join());
+  sw.CPL_SIERRA_HEARD("Is financial aid available?"); await tick(20);
+  check("words that name nothing here leave the list as it stands", titles(sd).join() === "AP Biology" && /AP Biology/.test(el("ad-asked-q").textContent));
+  sw.CPL_SIERRA_HEARD("I have a Certified Welder card"); await tick(20);
+  check("a credential no college credits yet leads to its faculty review", el("ad-q").value === "Welder" && titles(sd).length === 0 && /Certified Welder/.test(el("ad-review").textContent) && !/Coder/.test(el("ad-review").textContent), el("ad-q").value);
+  el("kpi-harvested").click(); await tick(20);
+  check("the question leaves once the filters move on by hand", el("ad-asked").hidden);
+  sw.CPL_SIERRA_HEARD("I have an EMT license and want credit at Beta College"); await tick(20); el("ad-asked-clear").click(); await tick(20);
+  check("Clear gives the whole list back", el("ad-asked").hidden && el("ad-q").value === "" && titles(sd).join() === whole, titles(sd).join());
+  sd.querySelector("#ad-list .cred h3 button").click(); await tick(20);
+  const askWord = sd.querySelector("#pn-body [data-ask-sierra]"); askWord.click();
+  check("a credential's panel asks her about it", toHer.length === 2 && /^How do I get credit for .+\?$/.test(toHer[1][0]) && askWord.textContent === "Ask Sierra" && askWord.getAttribute("aria-label").indexOf("Ask Sierra") === 0, JSON.stringify(toHer[1]));
   const lone = await load("", { more: null });
   check("no adopt_more.json: the page still paints and hides the harvested tile", titles(lone.d).length === 3 && lone.d.getElementById("kpi-harvested").hidden);
 
