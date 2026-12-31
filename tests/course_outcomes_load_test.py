@@ -1239,8 +1239,8 @@ def _():
     for code in ("PE 105ABC", "COMS 292ABCD"):
         own = _filed("el_camino", code)
         assert own and load.family_rows(own) == ([], []), code
-    stray = [dict(r, flags=["tenant_college_differs"]) for r in _filed("chaffey", "GEOG 16ABC")]
-    assert load.family_rows(stray) == ([], []), "another college's outline"
+    stray = [dict(r, flags=["control_number_conflict"]) for r in _filed("chaffey", "GEOG 16ABC")]
+    assert load.family_rows(stray) == ([], []), "an outline whose control number is another course's"
 
 
 def _family_case():

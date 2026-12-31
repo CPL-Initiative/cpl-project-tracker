@@ -4,7 +4,7 @@
 A college's curriculum site (curriQunet, CurricUNET) lists the reports of each course and marks the ones any reader may open. A course page
 links such a report only where the site's newest list on file marks it public, by the one rule of kb/public_outline_reports.py. A report no
 list on file marks is named without a link until a fresh list says. An address that opens no report (a catalog page, a PDF, the statewide
-outline) links as before. An outline read from eLumen links the college's public view, since its own address answers programs only.
+outline) links as before. An outline read from eLumen links the college's public view, since its own address opens for a program only.
 
 Run: python3 kb/_build_outline_links.py           write outline_links.js
      python3 kb/_build_outline_links.py --check   exit 1 where the file links a report no list on file marks public (tests/outline_links.test.js
@@ -31,7 +31,7 @@ HEAD = """/* outline_links.js: which course outline addresses a page may link.
  * opens a report (reportId=) is linked only where the site's own list marks that report public. Every other address, a
  * catalog page or a PDF, is linked as it stands. A page that gets "" back names the source without a link.
  *
- * eLumen answers a program, never a reader, at the address an outline is read from. Its reader's page is the college's
+ * The address an eLumen outline is read from opens for a program only. A person reads the same outline on the college's
  * public view, https://<college>.elumenapp.com/public/, so that is where such a link goes.
  *
  * Written by kb/_build_outline_links.py from the lists in kb/course_outline_index. Do not edit it by hand.

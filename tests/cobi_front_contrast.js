@@ -121,7 +121,7 @@ async function measure(page, only) {
   }
   return out;
 }
-module.exports = measure;
+module.exports = Object.assign(measure, { behind });   /* behind: also read for the band of College Collections (a11y.config.js) */
 
 if (require.main === module) (async function () {
   const http = require("http"), fs = require("fs"), path = require("path"), { chromium } = require("playwright");

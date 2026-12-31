@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import collections
 import csv
+import functools
 import glob
 import gzip
 import hashlib
@@ -61,6 +62,7 @@ def _load(name: str, file: str):
 census = _load("program_source_census", "_program_source_census.py")
 cor = _load("course_outline_census", "_course_outline_census.py")
 index_mod = _load("course_outline_index", "_course_outline_index.py")
+public_reports = index_mod.public_reports  # which reports a host marks public: the only ones a read asks for (S881)
 routes_mod = _load("cor_route_templates", "cor_route_templates.py")
 # Santa Rosa Junior College's SRweb portal: its outline's parser, the courses to ask for, and its gate (S880).
 srweb = _load("course_outcomes_srweb", "_course_outcomes_srweb.py")
@@ -378,6 +380,8 @@ _OBJ_RECORD = _load("objectives_by_system", "_objectives_by_system.py")
 OBJECTIVES_BY_SYSTEM = _OBJ_RECORD.OBJECTIVES_BY_SYSTEM
 # A report whose template prints no objectives section (Feather River's 485): the same one source, never a copy.
 prints_objectives = _OBJ_RECORD.prints_objectives
+# The words a report prints over its objectives, where a topic of the content has carried such a heading too (S881).
+own_heading = _OBJ_RECORD.own_heading
 NO_OBJECTIVES = {"objectives": [], "objectives_heading": None, "objectives_lead": None, "objectives_fingerprint": None}
 
 
@@ -1183,24 +1187,64 @@ def opened_with_nothing(host_dir: str, fingerprint: str, now: datetime | None = 
     return out
 
 
-def new_only(courses: list[dict], have: dict, opened: dict | None = None) -> tuple[list[dict], dict]:
+@functools.lru_cache(maxsize=1)
+def _loader():
+    """The loader (kb/_course_outcomes_load.py), loaded once a run."""
+    return _load("course_outcomes_load", "_course_outcomes_load.py")
+
+
+@functools.lru_cache(maxsize=1)
+def _posted_kinds() -> dict:
+    """{(college, course key): the kinds the load receipts posted for it}, read once a run."""
+    kinds: dict[tuple, set] = {}
+    for college, key, kind in _loader().posted_on_receipts()[0]:
+        kinds.setdefault((college, key), set()).add(kind)
+    return kinds
+
+
+def both_loaded(slugs: list[str]) -> set:
+    """{(slug, course key)} of every course whose SLOs and objectives both stand on load receipts, whatever page they came
+    from. new_only() leaves such a course out: a read of it could add nothing (S881). Fresno City's came from its class
+    syllabi, so its outline host held no filed read, and a new-only reread asked for all 1,157 outlines where 230 courses
+    lack a kind. A load rolled back later still counts here, as in the loader's own posted_on_receipts(). A statewide
+    substitute stands on no load receipt, so it never counts."""
+    out = set()
+    for slug in slugs:
+        try:
+            name = _loader().college_of(slug)
+        except SystemExit:
+            continue                                    # no record names the college, so no load posted for it
+        out |= {(slug, key) for (college, key), kinds in _posted_kinds().items()
+                if college == name and {"slo", "objective"} <= kinds}
+    return out
+
+
+def new_only(courses: list[dict], have: dict, opened: dict | None = None, loaded=()) -> tuple[list[dict], dict]:
     """(the wanted courses no filed read holds SLOs for, the count line the read's head carries). The reread of a loaded
     college asks only for these (hunt-courses-reread-repeats-loaded-read; #4365: City College of San Francisco's
     reread asked for 1,422 loaded pages to find 2 new courses). A course a read answered with no SLOs is asked again,
     except one in `opened` (opened_with_nothing): its newest read is recent, by today's parser, and found no outcome
     or no page, so the same read again would find the same. Those are counted and named on the count line.
     On a district's outlines a course is held once the group of every asked college that names it printed SLOs
-    (college_groups, by the outline's own host), so an outline that prints Mesa's alone is still asked for City."""
+    (college_groups, by the outline's own host), so an outline that prints Mesa's alone is still asked for City.
+    A course in `loaded` (both_loaded) for every college that names it is left out too, and counted apart."""
     slugs = sorted({s for c in courses for s in c.get("named_by") or []})
     groups = {h: college_groups(h, slugs) for h in {host_slug(c.get("report") or "") for c in courses}}
 
     def is_held(c: dict) -> bool:
         titles = [t for s, t in groups[host_slug(c.get("report") or "")].items() if s in (c.get("named_by") or [])]
         return _read_key(c) in have or bool(titles) and all(_read_key(c) + (t,) in have for t in titles)
-    not_held = [c for c in courses if not is_held(c)]
+    def is_loaded(c: dict) -> bool:
+        key = _course_key.fold(_course_key.raw_key(c.get("code")) or "")
+        return bool(loaded and c.get("named_by")) and all((s, key) in loaded for s in c["named_by"])
+    lacking = [c for c in courses if not is_held(c)]
+    not_held = [c for c in lacking if not is_loaded(c)]
     left = [c for c in not_held if _read_key(c) not in (opened or {})]
-    count = {"wanted_all": len(courses), "already_read": len(courses) - len(not_held), "asked": len(left),
+    count = {"wanted_all": len(courses), "already_read": len(courses) - len(lacking), "asked": len(left),
              "why": "a complete filed read already holds SLOs for the courses not asked again"}
+    if loaded:
+        count.update(already_loaded=len(lacking) - len(not_held),
+                     loaded_why="its SLOs and its objectives are both loaded already, from another page")
     if opened is not None:
         aside = [c for c in not_held if _read_key(c) in opened]
         runs: dict[str, int] = {}
@@ -1273,6 +1317,24 @@ def folded_unread(index: dict, slugs: list[str]) -> list[dict]:
             if why:
                 out.append({"college": slug, "code": code, "why": why,
                             "courses": [{"course_id": e.get("course_id"), "title": e.get("title")} for e in entries]})
+    return out
+
+
+def not_public_unread(index: dict, slugs: list[str]) -> list[dict]:
+    """Each (college, code) its records name whose outline has no report the host marks public (S881): never asked for,
+    and named in the read's not_read with the reason, so the course is counted as waiting and never dropped in silence.
+    On a shared-code host only the college's own rows count."""
+    pats = SHARED_CODE_HOSTS.get(urllib.parse.urlparse(index.get("url") or "").netloc.lower())
+    held = index.get("index") or {}
+    out = []
+    for slug, codes in index_mod.record_codes(slugs, index_mod.index_decimals(index),
+                                              index_mod.index_subjects(index)).items():
+        for code in sorted({index_mod.index_key(x, held, index.get("url")) for x in codes}):
+            entries = [e for e in held.get(code) or []
+                       if not pats or re.search(pats.get(slug) or r"(?!)", e.get("proposal_type") or "")]
+            why = public_reports.why_held(entries)
+            if why:
+                out.append({"college": slug, "code": code, "why": why})
     return out
 
 
@@ -2120,6 +2182,34 @@ PDF_PATTERNS = ("PDF_PAGE_HEAD", "PDF_CONTINUED", "PDF_HEAD", "PDF_CONTENT_HEAD"
                 "PDF_SPO_STOP", "LEAD", "LEAD_ENDS")
 
 
+# A report whose course content has carried an objectives heading of its own (S881, OWN_OBJECTIVES_HEADING in
+# kb/_objectives_by_system.py). The base parse takes the first objectives heading that holds lines, and on these reports
+# the content stands above the objectives: Delta's AJ 30 lists "Course objectives" as a topic of its first week, so its
+# read filed 17 topics and passed over the section below them. The objectives are the lines under the report's own
+# words, the last time they stand above the SLO heading. They stood there once on every page that prints objectives: the
+# 1,301 Saddleback and 876 Rio Hondo pages whose headings a read filed, and the 47 trial pages of the other four.
+# The step runs on the parsed row with the page's text, before the host steps below and in reparse, never inside the
+# base parse. It is no part of a parser fingerprint, as settle_lists is none: a list already under the report's words
+# comes back as it was, so no count a recall gate holds can move, and the loader takes the same topics out of the reads
+# filed before it (settle_lists).
+def own_section(row: dict, text: str) -> dict:
+    """The row with the objectives its report prints under its own words. Where the base parse took other lines, those
+    stay on the row as a topic of the content (page_words). A page that never prints the words, one that did not answer
+    200, and a row from any other report come back as they were."""
+    own = own_heading(row.get("report"))
+    if not own or row.get("status") != 200:
+        return row
+    ends = [m.start() for m in SLO_TITLE.finditer(text or "") if _heads_section(text, m)]
+    lines = (text or "")[:ends[-1] if ends else None].split("\n")
+    at = [i for i, x in enumerate(lines) if HEAD_NUMBER.sub("", x.strip(), count=1).rstrip(": \t") == own]
+    if not at:
+        return row
+    got = objectives_of("\n".join(lines[at[-1]:]))
+    if got["objectives_fingerprint"] == row.get("objectives_fingerprint"):
+        return row
+    return {**(_headings.topic_out(row) if row.get("objectives") else row), **got}
+
+
 # Where a host's objectives end, when the base parser's stop list does not name that heading (S778). Citrus College's
 # CourseLeaf outline (catalog.citruscollege.edu/course-outlines/{CODE}/) prints its objectives as a list under "Course
 # Objectives" and goes straight on to "Major Course Content", which _obj_ends does not stop at, so trial 47858970264
@@ -2156,6 +2246,9 @@ OBJ_END_PARTS = ("host_objectives_end",)
 # printed; PHOTO 009: 171 filed, 4 printed). Like the objectives cut, it runs on the parsed row, after read_one and in
 # reparse, never inside the base parse, and joins this host's fingerprint alone.
 SLO_END_BY_HOST = {"sjcc.curriqunet.com": re.compile(r"^course lecture content:?$", re.I),
+                   # Fresno City's report 238 prints the outcomes last, and since 2026 a section on equity after them
+                   # (trial 53005513845: ACCTG 19 6 filed, 1 printed; the other 11 pages end with the outcomes; S881).
+                   "fresno.curriqunet.com": re.compile(r"^diversity,? equity,? and inclusion:?$", re.I),
                    # Victor Valley's report 270 numbers its sections ("16. Student Learning Outcomes", "17. Course
                    # Content"); the marker comes off the filed item, so "Course Content" ends the outcomes (trial
                    # 50208672883: ENGL 101 57 filed, 4 printed; PHT 040 14 filed, 2 printed; S837).
@@ -2422,7 +2515,8 @@ TEMPLATE_PARTS = ("host_template_section", "host_template_outline")
 
 
 def needs_page_text(report: str | None) -> bool:
-    """True when a full read must hand the page's whole text to settle_row: an HTML outline reader host (S791), or a
+    """True when a full read must hand the page's whole text to settle_row: an HTML outline reader host (S791), a report
+    whose content can carry an objectives heading (own_section, S881), or a
     host whose objectives heading carries its lead-in (OBJ_INLINE_HEAD_BY_HOST). Without it, settle_row runs
     host_objectives_inline_head on no text: full read 49955150703 (Clovis, S826) filed objectives on 2 of 428 pages
     after #4913, as read 48546903287 had before it, while the trial pages #4913 was tested on held their text. Mt. San
@@ -2431,7 +2525,8 @@ def needs_page_text(report: str | None) -> bool:
         return False
     netloc = urllib.parse.urlparse(report).netloc.lower()
     return (bool(outline_reader(report)) or netloc in OBJ_INLINE_HEAD_BY_HOST or netloc in NUMBERED_OUTLINE_HOSTS
-            or netloc in TEMPLATE_BY_HOST or netloc == srweb.HOST or report.startswith(MTSAC_PAGE))
+            or netloc in TEMPLATE_BY_HOST or netloc == srweb.HOST or report.startswith(MTSAC_PAGE)
+            or bool(own_heading(report)))
 
 
 # College of the Sequoias' outline PDFs (S788n, COBIx's note on #4474). The Curriculum Committee page links each
@@ -3911,7 +4006,8 @@ def settle_row(rows: list[dict], row: dict) -> str:
     rows[-1] = host_own_cards(host_list_after_heading(rows[-1], row.get("_html") or ""), row.get("_html") or "")
     rows[-1] = elcamino.settle(rows[-1], text)
     rows[-1] = outline_reader_parse(host_pdf_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
-        host_outcomes_end(host_objectives_end(host_objectives_inline_head(rows[-1], text)))), text), text), text), text)
+        host_outcomes_end(host_objectives_end(host_objectives_inline_head(own_section(rows[-1], text), text)))),
+        text), text), text), text)
     rows[-1] = mtsac_page(settle_lists(srweb.settle(rows[-1], text)), text)
     return text
 
@@ -3970,7 +4066,8 @@ def reparse(folder: str) -> int:
                    offered_at=offered_at(text))
         row = host_own_cards(host_list_after_heading(apply_sections(row, page_html), page_html), page_html)
         d["rows"][i] = outline_reader_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
-            host_outcomes_end(host_objectives_end(host_objectives_inline_head(row, text)))), text), text), text)
+            host_outcomes_end(host_objectives_end(host_objectives_inline_head(own_section(row, text), text)))),
+            text), text), text)
         d["rows"][i] = mtsac_page(settle_lists(srweb.settle(d["rows"][i], text)), text)
     if srweb.on_host(d.get("host")):
         # Every field of its rows comes from the page text filed beside them, so the reparse is the current parser's.
@@ -4066,7 +4163,12 @@ def main(argv=None) -> int:
     if a.catalog:
         index, a.slugs = catalog_index(a.catalog), a.catalog
     elif a.index:
-        index = json.load(open(a.index))
+        # Only the addresses of reports the host marks public (kb/public_outline_reports.py): a report marked otherwise is
+        # never asked for, and an index that lists no public report starts no read.
+        index = public_reports.open_index(a.index)
+        nothing = public_reports.none_public(index)
+        if nothing:
+            raise SystemExit("%s: no read. %s." % (os.path.relpath(a.index, os.path.dirname(HERE)), nothing))
     else:
         ap.error("--index FILE or --catalog SLUG (or --reparse FOLDER)")
     if outcomes_only(index["url"]) and not a.trial:
@@ -4111,10 +4213,13 @@ def main(argv=None) -> int:
         courses, skipped = new_only(courses, held_outcomes(OUT_DIR, host, index["url"],
                                                            [s for s in a.slugs.split(",") if s], void),
                                     opened_with_nothing(os.path.join(OUT_DIR, host), parser_fingerprint(index["url"]),
-                                                        void=void))
+                                                        void=void),
+                                    both_loaded([s for s in a.slugs.split(",") if s]))
         # Every skip counted and printed with its reason.
         print("--new-only: %d of %d wanted courses are not asked again (%s); %d asked" % (
             skipped["already_read"], skipped["wanted_all"], skipped["why"], skipped["asked"]), flush=True)
+        if skipped.get("already_loaded"):
+            print("--new-only: %d more are not asked again (%s)" % (skipped["already_loaded"], skipped["loaded_why"]), flush=True)
         if skipped["opened_with_nothing"]:
             print("--new-only: %d more are not asked again (%s): %s; runs %s" % (
                 skipped["opened_with_nothing"], skipped["opened_why"], ", ".join(skipped["opened_codes"]),
@@ -4155,8 +4260,15 @@ def main(argv=None) -> int:
             # And what a college's own lists hold that its route leaves unread, each with its reason (left_out, S880).
             "not_read": (shared_code_unread(index, [s for s in a.slugs.split(",") if s])
                          + folded_unread(index, [s for s in a.slugs.split(",") if s]) + renamed_unread(index)
+                         # And the courses whose outline the host marks not public (not_public_unread, S881).
+                         + (not_public_unread(index, [s for s in a.slugs.split(",") if s])
+                            if public_reports.lists_reports(index) else [])
                          # And the State's courses that share one pointless code with a course asked for (S880).
                          + (index.get("listed_left") or []) + list(index.get("left_out") or []))}
+    waits = [x for x in head["not_read"] if x["why"] in public_reports.WHYS]
+    if waits:
+        print("not asked for, with no report the host marks public: %d courses (%s)" % (
+            len(waits), ", ".join(sorted({"%s %s" % (x["college"], x["code"]) for x in waits})[:12])), flush=True)
     if skipped:
         # A reread that asked only for the courses no filed read holds SLOs for; "wanted" above counts those asked.
         head["new_only"] = skipped

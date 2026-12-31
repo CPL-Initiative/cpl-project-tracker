@@ -18,7 +18,7 @@
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 
-const src = fs.readFileSync("coci_lookup.js", "utf8");
+const src = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("coci_lookup.js", "utf8");
 const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
 function txt(el) { return (el && el.textContent || "").trim(); }
@@ -264,7 +264,7 @@ const rowByTitle = (doc, t) => visibleRows(doc).find((tr) => txt(cellOf(doc, tr,
     && sis.indexOf("Rig a load") > 0, sis);
   check("outcomes: and says how often the two agree", /their outcomes agree 65 times in 100\./.test(sis), sis);
   // A report its site does not mark public is named, never linked (outline_links.js, S881).
-  check("outcomes: a report no list marks public is named without a link", /As printed in the course outline of record \(curriqunet\), read 2026-10-13\./.test(sis)
+  check("outcomes: a report no list marks public is named without a link", /As printed in the course outline of record \(CurriQunet\), read 2026-10-13\./.test(sis)
     && !doc.querySelector('.cplcoci-outs a[href*="reportId="]'), sis);
   rig();
 

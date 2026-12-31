@@ -272,6 +272,8 @@
   /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
      (outline_links.js). A page that has not read that list links no report. */
   function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
+  /* The system an outcome was read from, in parentheses, or "" where it has no name to print (outcome_source_words.js). */
+  function sourceName(o) { var N = window.CPL_OUTCOME_SOURCE, name = N ? N.word(o.source_system) : ""; return name ? " (" + name + ")" : ""; }
   var outcomeCache = {};
   // The newer read wins by its date, never by the run number's size (Sam, 2026-11-30, r-cor-read-ranking-newer-read-wins-
   // sam-2026-11-30): a 14-digit Grok run must not outrank a later tracker reread. The table keeps no read date, so the
@@ -360,7 +362,7 @@
       var a = OUTCOME_SOURCE[o.source_kind] || "the college's page", page = sourcePage(o.source_url);
       if (page) a = el("a", { href: page, target: "_blank", rel: "noopener" }, [a]);
       box.appendChild(el("span", { class: "muted src" }, ["As printed in ", a,
-        (o.source_system ? " (" + o.source_system + ")" : "") + ", read " + String(o.loaded_at || "").slice(0, 10) + "."]));
+        sourceName(o) + ", read " + String(o.loaded_at || "").slice(0, 10) + "."]));
     });
     return box;
   }

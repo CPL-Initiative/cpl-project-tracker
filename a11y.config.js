@@ -70,8 +70,8 @@ async function seedPublicLibrarySierra(page, theme) {
   }, null, { timeout: 5000 }).catch(() => {});
   await page.waitForTimeout(150);
 }
-// The public header's one Resource Links word (the funding page, Sam 2026-10-26): Enter opens
-// the list, Tab reaches its first link, Escape shuts it and hands focus back to the word.
+// The public header's one word for its list, Resource Links (the funding page, Sam 2026-10-26; a Library piece says Links): Enter
+// opens the list, Tab reaches its first link, Escape shuts it and hands focus back to the word.
 async function resourceLinksChecks(page) {
   const st = () => page.evaluate(() => {
     const w = document.querySelector("[data-cplh-links]"), p = w && document.getElementById(w.getAttribute("aria-controls"));
@@ -79,23 +79,24 @@ async function resourceLinksChecks(page) {
     return { open: !!p && !p.hidden, expanded: w && w.getAttribute("aria-expanded"), onWord: document.activeElement === w,
       inPanel: !!p && p.contains(document.activeElement), fits: !!r && r.left >= 0 && r.right <= innerWidth + 0.5 };
   });
-  const out = [];
+  const out = [], says = (await page.textContent("[data-cplh-links]")).trim();
   await page.focus("[data-cplh-links]");
   await page.keyboard.press("Enter");
   let s = await st();
-  out.push({ name: "Enter on Resource Links opens the list, inside the window", ok: s.open && s.expanded === "true" && s.fits, detail: JSON.stringify(s) });
+  out.push({ name: "Enter on " + says + " opens the list, inside the window", ok: s.open && s.expanded === "true" && s.fits, detail: JSON.stringify(s) });
   await page.keyboard.press("Tab");
   s = await st();
   out.push({ name: "Tab reaches the list's first link", ok: s.inPanel, detail: JSON.stringify(s) });
   await page.keyboard.press("Escape");
   s = await st();
-  out.push({ name: "Escape shuts the list and hands focus back to Resource Links", ok: !s.open && s.onWord && s.expanded === "false", detail: JSON.stringify(s) });
+  out.push({ name: "Escape shuts the list and hands focus back to " + says, ok: !s.open && s.onWord && s.expanded === "false", detail: JSON.stringify(s) });
   return out;
 }
 /* The blue masthead (library/public_band.css, cpl-band-mast), measured from its pixels, since its ground is a light no computed color shows. At five widths:
    room over and under its words, no line where it meets the band under it, every word at 4.5 to 1 on what lies behind it, and a word at rest with no line, border or fill but the gold one
-   under the chosen theme. Then the line under the pointer and at keyboard focus, the skip link over the words, and the list that Resource Links opens. */
-async function mastheadChecks(page) {
+   under the chosen theme. Then the line under the pointer and at keyboard focus, the skip link over the words, and the list that Resource Links opens.
+   A page that leaves room under its masthead ({ flat: true }) has a plain blue bar instead of the join; { noSkip: true } is a page that has never had a skip link. */
+async function mastheadChecks(page, { flat, noSkip } = {}) {
   const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) }), WORDS = ".cpl-band-mast .cplh-in :is(a,button,.cplh-theme>span):not(.cplh-panel *)";
   for (const width of [1440, 1024, 800, 390, 320]) {
     await page.setViewportSize({ width, height: 900 }); await page.mouse.move(width / 2, 890); await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await page.waitForTimeout(150);
@@ -103,9 +104,9 @@ async function mastheadChecks(page) {
       const line = c.textDecorationLine + (c.textDecorationLine === "none" ? "" : " " + c.textDecorationColor), gold = getComputedStyle(document.querySelector(".cpl-band-mast")).getPropertyValue("--band-gold").trim();
       const probe = document.createElement("i"); probe.style.color = gold; document.body.appendChild(probe); const want = on ? "underline " + getComputedStyle(probe).color : "none"; probe.remove();
       return { says: e.textContent.trim(), ink: c.color.match(/[\d.]+/g).slice(0, 3).map(Number), x: r.left, y: r.top, w: r.width, h: r.height, plain: line === want && parseFloat(c.borderTopWidth) === 0 && parseFloat(c.borderBottomWidth) === 0 && /^rgba\(0, 0, 0, 0\)$/.test(c.backgroundColor), act: /^(A|BUTTON)$/.test(e.tagName) }; }), WORDS);
-    const join = await page.evaluate(() => document.querySelector(".cpl-band-mast").getBoundingClientRect().bottom), reach = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".cpl-band-below")).borderTopWidth));
+    const join = await page.evaluate(() => document.querySelector(".cpl-band-mast").getBoundingClientRect().bottom), reach = await page.evaluate(() => { const b = document.querySelector(".cpl-band-below"); return b && parseFloat(getComputedStyle(b).borderTopWidth); });
     const room = { masthead: join, "the band behind it": reach, over: Math.min(...words.map((w) => w.y)), under: join - Math.max(...words.map((w) => w.y + w.h)) };
-    say(width + "px: the band reaches up by the masthead's whole height, and there is room over and under the words", Math.abs(join - reach) < 0.5 && room.over >= 8 && room.under >= 8, room);
+    say(width + (flat ? "px: the masthead stands alone" : "px: the band reaches up by the masthead's whole height") + ", and there is room over and under the words", (flat ? reach === null : reach !== null && Math.abs(join - reach) < 0.5) && room.over >= 8 && room.under >= 8, room);
     const bare = await page.addStyleTag({ content: ".cpl-band-mast *,.cpl-band-below *{visibility:hidden!important}.cpl-band-mast .cplh-name::before{visibility:visible!important}" });
     const shot = (await page.screenshot({ clip: { x: 0, y: 0, width, height: Math.ceil(join) + 30 } })).toString("base64"); await bare.evaluate((e) => e.remove());
     const read = await page.evaluate(async ([png, all, at]) => {
@@ -114,9 +115,12 @@ async function mastheadChecks(page) {
       const low = all.map((w) => { const ink = lum(...w.ink); let min = 99; for (let y = Math.floor(w.y); y < w.y + w.h; y++) for (let x = Math.floor(w.x); x < w.x + w.w; x++) { const i = (y * W + x) * 4, on = lum(d[i], d[i + 1], d[i + 2]); min = Math.min(min, (Math.max(ink, on) + 0.05) / (Math.min(ink, on) + 0.05)); } return { says: w.says, ratio: +min.toFixed(2) }; }).sort((a, b) => a.ratio - b.ratio)[0];
       // How far a row stands from the rows two above and two below it, over the whole width: a line crosses all of it, the seal's drawing only a part.
       const step = (y) => { let sum = 0; for (let x = 0; x < W; x++) { let far = 0; for (let k = 0; k < 3; k++) far = Math.max(far, Math.abs(d[(y * W + x) * 4 + k] - (d[((y - 2) * W + x) * 4 + k] + d[((y + 2) * W + x) * 4 + k]) / 2)); sum += far; } return sum / W; };
-      const y = Math.round(at), here = Math.max(...[-2, -1, 0, 1, 2].map((o) => step(y + o))), near = []; for (let o = 4; o < 25; o++) near.push(step(y - o), step(y + o)); return { low, here: +here.toFixed(2), near: +Math.max(...near).toFixed(2) };
+      const y = Math.round(at), here = Math.max(...[-2, -1, 0, 1, 2].map((o) => step(y + o))), near = []; for (let o = 4; o < 25; o++) near.push(step(y - o), step(y + o));
+      const at0 = [0, 1, 2].map((k) => d[k]), odd = []; for (let i = 0; i < W * (y - 1) * 4; i += 4) if (at0.some((v, k) => Math.abs(d[i + k] - v) > 2)) odd.push(i / 4);
+      return { low, here: +here.toFixed(2), near: +Math.max(...near).toFixed(2), blue: at0, odd: odd.length };
     }, [shot, words, join]);
-    say(width + "px: the masthead and the band under it are one blue, with no line between them", read.here <= read.near + 0.5, { join: read.here, "rows near it": read.near });
+    if (flat) say(width + "px: the masthead is one plain blue from edge to edge", read.odd === 0 && read.blue[2] > read.blue[0] + 60, { blue: read.blue, "pixels of another color": read.odd });
+    else say(width + "px: the masthead and the band under it are one blue, with no line between them", read.here <= read.near + 0.5, { join: read.here, "rows near it": read.near });
     say(width + "px: every word in it stands at 4.5 to 1 on what lies behind it", words.length >= 5 && read.low.ratio >= 4.5, { words: words.length, lowest: read.low });
     const odd = words.filter((w) => !w.plain || (w.act && w.h < 24)).map((w) => w.says); say(width + "px: a word at rest is a word alone, 24px tall, with gold under the chosen theme", odd.length === 0, odd);
   }
@@ -124,8 +128,8 @@ async function mastheadChecks(page) {
   await page.setViewportSize({ width: 1280, height: 900 }); await page.hover(DARK); const over = await line(DARK); await page.mouse.move(640, 890);
   await page.evaluate(() => { document.activeElement.blur(); }); await page.focus(".cpl-band-mast .cplh-name"); await page.keyboard.press("Tab"); const ring = await page.evaluate(() => { const c = getComputedStyle(document.activeElement); return [document.activeElement.matches(".cpl-band-mast .cplh-end :is(a,button)"), c.textDecorationLine, c.outlineStyle !== "none" && parseFloat(c.outlineWidth) >= 2]; });
   say("a word takes a line under the pointer, and a line and a ring at keyboard focus", over === "underline" && ring[0] && ring[1] === "underline" && ring[2], { pointer: over, focus: ring });
-  await page.focus('body a[href^="#"]'); const skip = await page.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(); return [0.1, 0.5, 0.9].map((k) => { const on = document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2); return on === e ? "itself" : on && on.textContent.trim().slice(0, 30); }); });
-  say("the skip link stands over the masthead's words when the keyboard reaches it", skip.every((x) => x === "itself"), skip);
+  if (!noSkip) await page.focus('body a[href^="#"]'); const skip = noSkip ? [] : await page.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(); return [0.1, 0.5, 0.9].map((k) => { const on = document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2); return on === e ? "itself" : on && on.textContent.trim().slice(0, 30); }); });
+  if (!noSkip) say("the skip link stands over the masthead's words when the keyboard reaches it", skip.length === 3 && skip.every((x) => x === "itself"), skip);
   return out.concat(await resourceLinksChecks(page));
 }
 // A page whose Ask Sierra is the bar's own chip (the funding page since 2026-10-26, Sam: "Add
@@ -482,6 +486,74 @@ async function cobiFrontChecks(page) {
   s = Object.assign(await at('.cfr-dock [data-cfr-open="all"]'), { fits: s.fits, sideways: s.sideways });
   say("on a phone the bar at the foot opens every view, and Escape comes back to it", s.on && s.fits && s.sideways <= 0, s);
   return out.concat(await cobiFrontNames(page), await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
+}
+/* College Collections under COBI's one row, as a browser draws it, with counts as long as the cards are sized for. At three widths the
+   rest of COBI's header is gone, the band runs from the top of the window with the row on it, and each card's count and title are one
+   line in one size; on a phone a title may stand beneath its count and is never cut. The words on the row, the band and the card in use
+   are read against the page's own pixels, since the light behind them is a picture to every other measure. Then a press on the view the
+   visit came from, which brings the whole header back, and a college's panel, which the view makes room for. */
+async function seedCollectionsRow(page, theme, panel) {   /* past the team phrase, where a card has its count beside its title */
+  await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
+  await page.evaluate(() => { if (location.hash !== "#commons/lists/subjects") location.hash = "commons/lists/subjects"; });
+  await page.waitForSelector("#commons-root .ccol-tab .ccol-pill", { state: "attached", timeout: 60000 });
+  await seedFront(page, theme, panel);
+}
+async function collectionsRowChecks(page, theme) {
+  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) });
+  const go = async (hash) => { await page.evaluate((h) => { location.hash = h; }, hash); await page.waitForTimeout(900); };
+  await page.reload({ waitUntil: "load" });   /* the day greeted, so the Tab key starts at the top */
+  await seedCollectionsRow(page, theme);
+  /* COBI's display serif comes from another site, which this run does not reach; without it a narrower face would stand in and no pair
+     would ever break. Sierra keeps the same face in the repository. */
+  await page.addStyleTag({ content: "@font-face{font-family:'Playfair Display';font-weight:600;src:url(sierra/fonts/playfair-display-latin-600-normal.woff2)}" });
+  const serif = await page.evaluate(() => document.fonts.load("20px 'Playfair Display'").then((f) => f.map((x) => x.family + " " + x.weight + " " + x.status), String));
+  say("the cards are measured in COBI's own display serif", /^"?Playfair Display"? 600 loaded$/.test(String(serif)), serif);
+  await go("exhibits");
+  await go("commons/lists/subjects");
+  for (const width of [1900, 1440, 1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(400);
+    const s = await page.evaluate(() => {
+      const LONG = { training_agencies: "175", agency_issuers: "8,888" }, cards = Array.from(document.querySelectorAll("#commons-root .ccol-tab"));
+      cards.forEach((b) => { b.querySelector(".ccol-pill").textContent = LONG[b.id.replace("ccol-tab-", "")] || "88,888"; });
+      window.scrollTo(0, 0);
+      const box = (q) => document.querySelector(q).getBoundingClientRect(), lines = (n) => { const g = document.createRange(); g.selectNodeContents(n); return new Set(Array.from(g.getClientRects()).filter((r) => r.width > 1).map((r) => Math.round(r.top))).size; };
+      const row = box(".cfr-over"), band = box(".ccol-head"), title = box(".ccol-head h2"), parts = cards.flatMap((b) => Array.from(b.children, (n) => getComputedStyle(n)));
+      return { cards: cards.length, pairs: cards.filter((b) => /^[\d,]+ [A-Z][A-Za-z ]+$/.test(b.textContent) && b.children.length === 2).length, rest: [".cfr-sky", ".cfr-bar", ".cfr-menu", ".cfr-shelf", ".cfr-lead", ".cfr-range"].filter((q) => box(q).height > 0), way: Array.from(document.querySelectorAll(".cfr-over nav li"), (n) => n.textContent.trim()).join(" / "),
+        joined: row.top === 0 && row.height >= 48 && Math.abs(band.top) < 1 && band.left < 1 && band.right > document.documentElement.clientWidth - 1 && title.top >= row.bottom - 1,
+        broken: cards.filter((b) => lines(b) > 1).map((b) => b.textContent), cut: cards.filter((b) => Array.from(b.children).some((n) => lines(n) > 1) || b.scrollWidth > b.parentNode.clientWidth).map((b) => b.textContent),
+        size: ((all) => [Math.min(...all), Math.max(...all)])(parts.map((c) => parseFloat(c.fontSize))), faces: Array.from(new Set(parts.map((c) => c.fontFamily.split(",")[0]))), sideways: document.documentElement.scrollWidth - innerWidth };
+    });
+    say(`at ${width}px one row stands for COBI's header, on the band, and names where the visit began`, !s.rest.length && s.joined && s.way === "COBI / Exhibits / College Collections" && s.sideways <= 0, s);
+    say(`at ${width}px each card's count and title are ${width > 560 ? "one line" : "whole"}, all in one size`, s.pairs > 9 && s.pairs === s.cards && !s.cut.length && s.size[1] - s.size[0] < 0.1 && s.faces.length === 1 && (width <= 560 || !s.broken.length), s);
+    const words = await page.evaluate(() => Array.from(document.querySelectorAll(".cfr-over nav a,.cfr-over [aria-current],.cfr-over>.cfr-w,.ccol-head h2,.ccol-intro,.ccol-head-acts .ccol-word,.ccol-lc:has(>[aria-current=true]) :is(.ccol-pill,.ccol-name)")).flatMap((n) => {
+      const g = document.createRange(), c = getComputedStyle(n); g.selectNodeContents(n);
+      return Array.from(g.getClientRects()).filter((r) => r.width > 4 && r.height > 4 && r.bottom < innerHeight).map((r) => ({ says: n.textContent.trim().slice(0, 30), x: r.x, y: r.y, w: r.width, h: r.height, color: c.color, need: parseFloat(c.fontSize) >= 24 ? 3 : 4.5 }));
+    }));
+    const clear = await page.addStyleTag({ content: ".cfr-over *,.cfr-over li::before,.ccol-head *,.ccol-lc *{color:transparent!important;text-decoration-color:transparent!important}" });
+    await page.waitForTimeout(150);
+    const read = await require("./tests/cobi_front_contrast.js").behind(page, words), low = read.filter((r) => !(r.got >= r.need)), least = read.reduce((a, b) => (b.got / b.need < a.got / a.need ? b : a));
+    await clear.evaluate((n) => n.remove());
+    const is = await page.evaluate(() => window.CPL_THEME.effective()), card = read.slice(-2).map((r) => r.says + " " + r.got.toFixed(2));
+    say(`at ${width}px, ${theme}, every word on the row, the band and the card in use reads on what is behind it`, is === theme && read.length > 9 && !low.length, { is, measured: read.length, closest: least, card, under: low });
+  }
+
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.evaluate(() => document.activeElement.blur());
+  const walked = [];
+  for (let i = 0; i < 3; i++) { await page.keyboard.press("Tab"); walked.push(await page.evaluate(() => { const n = document.activeElement, r = n.getBoundingClientRect(); return n.textContent.trim() + (r.width > 1 && r.height >= 24 && r.top >= 0 ? "" : ", out of sight or under 24px"); })); }
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(900);
+  const back = await page.evaluate(() => ({ at: location.hash, header: [".cfr-bar", ".cfr-menu", ".cfr-over"].map((q) => document.querySelector(q).getBoundingClientRect().height > 0), on: document.activeElement.className }));
+  say("Tab reaches Skip to the page, COBI and Exhibits; Enter opens Exhibits with COBI's whole header and the keyboard on the view", walked.join() === "Skip to the page,COBI,Exhibits" && back.at === "#exhibits" && back.header.join() === "true,true,false" && /cpl-main/.test(back.on), { walked, back });
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await seedCommonsDataOpen(page, theme, "panel");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
+  const stands = await page.evaluate(() => { const [row, band, bar, panel] = [".cfr-over", ".ccol-head", "#cmf-cview", "#cdd-panel"].map((q) => document.querySelector(q).getBoundingClientRect()); return { row: row.bottom, band: [band.left, band.right], bar: [bar.left, bar.right], panel: [panel.left, panel.top], sideways: document.documentElement.scrollWidth - innerWidth }; });
+  say("a college's panel opens under the row and beside the band and the bottom bar, over neither", Math.abs(stands.panel[1] - stands.row) < 1 && stands.band[0] < 1 && Math.abs(stands.band[1] - stands.panel[0]) < 1 && stands.bar[0] > 0 && stands.bar[1] <= stands.panel[0] && stands.sideways <= 0, stands);
+  return out;
 }
 /* Every college's name where it stands, on the mountains and under the bars: all of them there, ten pixels or a phone's
    eleven, none on the rock, on its neighbor, on the words above or out of the band, and the page itself never wider than the
@@ -3666,6 +3738,19 @@ module.exports = {
     seed: (page) => seedFront(page, th, k),
     mayHideBelow: FRONT_HIDES,
   }]))),
+  /* College Collections keeps one row of that header over its own band: the way back, Resource Links and the account (December 31, 2026).
+     The row on the band, then each of the two panels open from it (on a phone the account opens from the foot of the window). */
+  ...Object.fromEntries([["", "the way back over its band"], ["links", "Resource Links open"], ["me", "the account open"]].flatMap(([k, says]) => ["light", "dark"].map((th) => [["cobi-collections", k, th === "dark" && th].filter(Boolean).join("-"), {
+    file: "index.html",
+    title: `COBI's row on College Collections: ${says}${th === "dark" ? ", dark" : ""}`,
+    routes: [{ hash: "commons/lists/subjects", name: says }],
+    widths: k || th === "dark" ? [390, 1440] : [320, 390, 768, 1024, 1440],
+    settle: 1200,
+    routeSettle: 400,
+    seed: (page) => seedCollectionsRow(page, th, k),
+    ...(k ? {} : { keyboard: (page) => collectionsRowChecks(page, th) }),
+    mayHideBelow: FRONT_HIDES,
+  }]))),
 
   /* ── The Common SUBJ explainer (2026-11-04) ─────────────────────────────
      Linked from the Common Subjects Reference's page ("What a Common SUBJ is"). */
@@ -3797,7 +3882,21 @@ module.exports = {
 
   /* The public Library's own pages (S469; Sam, 2026-10-25: "GitHub Pages now"): a piece made
      as a Claude artifact, copied under library/<slug>/ by scripts/library_page.py. */
-  "library-ell-iet": { file: "library/ell-iet-cpl-starting-points/index.html", title: "ELL IET CPL Starting Points (public Library page)" },
+  /* The masthead of a piece comes from library/piece_header.js: measured where the piece's own header joins it (here, in light, dark and the team's view, and
+     on the summit address, whose header starts below the page's margin), and where the page leaves room under it (library-college-collections-plan,
+     library-pathways-partners and cpl-opportunity). */
+  "library-ell-iet": { file: "library/ell-iet-cpl-starting-points/index.html", title: "ELL IET CPL Starting Points (public Library page)",
+    seed: (page) => page.waitForSelector(".cpl-band-mast", { timeout: 20000 }), keyboard: mastheadChecks },
+  "library-ell-iet-team": { file: "library/ell-iet-cpl-starting-points/index.html", title: "ELL IET CPL Starting Points, the team's header (public Library page)", widths: [320, 390, 800, 1280],
+    seed: async (page) => {
+      await page.evaluate(() => localStorage.setItem("cpl_team_pass", "seed")); await page.reload({ waitUntil: "load" });
+      await page.waitForSelector(".cpl-band-mast .cplh-back", { timeout: 20000 }); await page.evaluate(() => localStorage.removeItem("cpl_team_pass"));
+    },
+    keyboard: mastheadChecks },
+  "library-college-collections-plan": { file: "library/college-collections-plan/index.html", title: "College Collections Plan (public Library page)",
+    seed: (page) => page.waitForSelector(".cpl-band-mast", { timeout: 20000 }), keyboard: (page) => mastheadChecks(page, { flat: true }) },
+  "library-pathways-partners": { file: "library/cpl-pathways-partners-ppm-cvc-assist/index.html", title: "CPL Pathways partners, a sketch for discussion (public Library page)",
+    seed: (page) => page.waitForSelector(".cpl-band-mast", { timeout: 20000 }), keyboard: (page) => mastheadChecks(page, { flat: true, noSkip: true }) },
   /* The Innovation Showcase pages (Dec 8, 2026; scripts/innovation_showcase/build.py). The slideshow is read paused on its
      first story and on its closing slide (?still=1, ?cta=1), so the measurement is of a fixed frame. */
   "library-innovation-showcase": { file: "library/cpl-innovation-showcase/index.html", title: "CPL Innovation Showcase (public Library page)",
@@ -3820,7 +3919,8 @@ module.exports = {
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
   "library-noncredit": { file: "library/noncredit-to-credit-how-noncredit-learning-can-result-in-cre-mw53clp5/index.html", title: "Noncredit to Credit (public Library page)" },
   "library-ell-iet-dark": { file: "library/ell-iet-cpl-starting-points/index.html", title: "ELL IET CPL Starting Points, dark", widths: [390, 1280],
-    seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
+    seed: async (page) => { await page.waitForSelector(".cpl-band-mast", { timeout: 20000 }); await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")); },
+    keyboard: mastheadChecks },
   "library-cpl-overview": { file: "library/cpl-initiative-overview/index.html", title: "The CPL Initiative overview (public Library page)" },
   "library-cpl-overview-dark": { file: "library/cpl-initiative-overview/index.html", title: "The CPL Initiative overview, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
@@ -3858,7 +3958,8 @@ module.exports = {
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
   /* The Chancellor's Summit address (S531; Sam, 2026-10-30: "Can I host it from git or the library itself?"):
      a captioned film and its transcript. */
-  "library-chancellor-address": { file: "library/chancellor-summit-address/index.html", title: "Chancellor's Summit address (public Library page)" },
+  "library-chancellor-address": { file: "library/chancellor-summit-address/index.html", title: "Chancellor's Summit address (public Library page)",
+    seed: (page) => page.waitForSelector(".cpl-band-mast", { timeout: 20000 }), keyboard: mastheadChecks },
   "library-chancellor-address-dark": { file: "library/chancellor-summit-address/index.html", title: "Chancellor's Summit address, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
 
@@ -4146,6 +4247,8 @@ module.exports = {
     file: "library/cpl-opportunity/index.html",
     title: "CPL opportunity visual (shareable)",
     mayHideBelow: [],
+    seed: (page) => page.waitForSelector(".cpl-band-mast", { timeout: 20000 }),
+    keyboard: (page) => mastheadChecks(page, { flat: true }),
   },
   "cpl-opportunity-dark": {
     file: "library/cpl-opportunity/index.html",

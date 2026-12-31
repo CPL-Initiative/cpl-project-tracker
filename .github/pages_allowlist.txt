@@ -740,6 +740,7 @@ publish nav_overlay.js
 publish nc_cip_picker.js
 publish nc_learning_partners.js
 publish our_process.js
+publish outcome_source_words.js
 publish outline_links.js
 publish package.json
 publish partners

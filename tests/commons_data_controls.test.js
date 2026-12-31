@@ -39,7 +39,7 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
 const SESSION = fs.readFileSync("cpl_session.js", "utf8");
 const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");
-const SRC = fs.readFileSync("commons_data.js", "utf8");
+const SRC = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("commons_data.js", "utf8");
 const DATA = JSON.parse(fs.readFileSync("kb/status/commons_data.json", "utf8"));
 const STATUS = fs.existsSync("kb/status/commons.json") ? JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")) : {};
 
@@ -387,10 +387,11 @@ function audit(x, where, bad, seen) {
       DATA.live.state !== "read" || (rows.length === held.length && held.length > 0 && JSON.stringify(rows) === JSON.stringify(held.map((c) => c.name).sort())
         && new RegExp(" " + (DATA.colleges.length - held.length) + " are not read yet\\.").test(txt(sv.d.querySelector("#cdd-slos-sum")))),
       [rows.length, held.length]);
-    const np = held.filter((c) => c.objectives_printed === false).map((c) => c.name).sort();
+    /* A college whose first read printed none and whose later read brought some has them (Columbia and four more, December 31). */
+    const np = held.filter((c) => c.objectives_printed === false && !((LV[String(c.id)] || {}).outcomes || {}).objective_courses).map((c) => c.name).sort();
     const npRows = Array.from(sv.d.querySelectorAll('#cdd-slos-table td[data-noobj]')).map((td) => td.closest("tr").getAttribute("data-slos-row")).sort();
     check("slos 1b: a college whose course outlines print no objectives says so in words, never a missing figure",
-      JSON.stringify(np) === JSON.stringify(npRows) && /print no objectives/.test(txt(sv.d.querySelector("#cdd-slos-sum"))) === (np.length > 0), [np, npRows]);
+      JSON.stringify(np) === JSON.stringify(npRows) && ((txt(sv.d.querySelector("#cdd-slos-sum")).match(/(\d+) prints? no objectives\./) || [])[1] || "0") === String(np.length), [np, npRows]);
     const cu = DATA.colleges.filter((c) => c.name === "Cuesta College")[0];
     if (cu && held.indexOf(cu) >= 0) {
       sv.d.querySelector('#cdd-slos-table button[data-slos-college="cuesta-college"]').click(); await settle();
@@ -538,7 +539,7 @@ function audit(x, where, bad, seen) {
         cb.getAttribute("aria-expanded") === "true" && /Prepare financial statements\./.test(txt(tx)) && !/Old wording/.test(txt(tx))
         && JSON.stringify(blocks) === JSON.stringify(["slo", "objective"]) && /Explain the accounting cycle/.test(txt(tx)), [blocks, txt(tx).slice(0, 160)]);
       check("drill 3b ⭐: a list from the statewide outline names it, never the college's page nor the loader's own code (S881)",
-        /As printed in the statewide course outline, read /.test(txt(tx)) && /\(courseleaf\)/.test(txt(tx)) && !/ccn_template|the college's page/.test(txt(tx)), txt(tx).slice(-260));
+        /As printed in the statewide course outline, read /.test(txt(tx)) && /\(CourseLeaf\)/.test(txt(tx)) && !/ccn_template|the college's page/.test(txt(tx)), txt(tx).slice(-260));
       const eb = more.querySelector('button[data-course="ACCT A200"]');
       eb.click(); await settle();
       const et = z.d.getElementById(eb.getAttribute("aria-controls"));
