@@ -1,7 +1,7 @@
 ---
 title: "Implementation Funding tab / the $35M model — lane state"
 created: 2026-08-28
-updated: 2026-12-27
+updated: 2026-12-31
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -23,6 +23,8 @@ related:
 - **DECIDED (Sam, 2026-12-17, S835): noncredit Priority 2 counts the day it is filed.** *"can you count the nc attestation on the day it's filed?"* The page earns Priority 2 from the live commitments and p2 attestations (`earnFraction`, `ncTransReported`) before the overnight build; the build then agrees. Its $0 note is one plain instruction with no step heading, and its *How to meet it* closes the note and opens Priority 2's How to meet it. #5030; tests 7a/7b, W3e, W3f.
 **The page is used by colleges every day (Sam, 2026-12-17):** *"I want to be very careful about changes to this page because the colleges are actively using it daily."* Anything seen on it waits for his word. #5030 (S835) is live and its two follow-up tests are closed; its rulings (`r-funding-*-sam-2026-12-17`): verbatim in [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S880)*.
 
+**LIVE (#5963, December 31): the day to confirm participation ends at midnight in California.** The page read the date as UTC, so a college that had not confirmed would have read *Confirm now* from 3:59 PM Pacific on the day itself. `partDeadlinePassed()` in `cpl_funding.js` now ends the day at 11:59:59 PM Pacific; no figure, date or word changed. Guard: `tests/cpl_funding_college_dashboard.test.js`, both sides of midnight. Scenario 4's date is December 31, 2026. **Open, and Sam's:** whether that date moves; nothing on the page changes without his word.
+
 **Found (S833):** Feather River's credit $0 was right, and 15 of 17 eligible colleges with nothing applied have not set up default credit: lessons, *S833*.
 
 **LIVE (S800, 2026-12-12): Priority 2 (noncredit) is Noncredit to Credit CPL Transition Support** (#4666, #4670): verbatim in [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S817)*.
@@ -33,6 +35,8 @@ related:
 
 **The S814 hero-cards fix (#4842) and the S801 pointer line:** verbatim in [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S815, second block)*; guard `tests/funding_hero_cards.test.js`.
 
+**Four finished pointer lines** (Sam's phone asks of October 29; the My College view; the attestation form in his words; how NC-2 is counted): [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S881, fifth checkpoint)*.
+
 **The noncredit exhibit count** (MAP's mode of learning, #3185; open: 289 Las Positas courses with a blank funding category): [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S816)*.
 
 ✅ **Refresh everything, the published scenario on every visit, and My CPL Funding (Sam, 2026-09-30):** moved verbatim to [`cpl_funding_lessons.md`](../../cpl_funding_lessons.md), *Moved from the lane (S480)*. ⭐ **No "funding model" in college-facing text** (card 14); ⭐ **"through apportionment" is for the seed grant only.**
@@ -41,15 +45,11 @@ related:
 
 ⭐ **Scenario 4 is published** (Sam, on the tab, 2026-10-23 22:06Z): the paragraph as it stood, `docs/cpl_funding_lessons.md`, *Moved from the lane (S667 checkpoint)*.
 
-✅ **Sam's phone asks of 2026-10-29 (S518, #2558):** lessons, *Moved from the lane (S530)*.
-
 ⛔ **NEVER PIN A FIGURE THE DAILY CRON REGENERATES** (it turned `main` red on 2026-09-16), **nor its absence** (#1666). Derive every expectation from the artifact, keyed to a measure, the rival asserted absent. ⚠️ **A mutation that changes nothing proves nothing.** [note](../../kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md)
 
 **An address without github.io is Sam's, with Malone (Sheet 146 card 1, 2026-10-30, "later": *"No need to ask about this anymore. I will work on it with Malone later"*):** no card asks it again; the options (a map.rccd.edu forwarding address, or a custom domain) and Sheet 140's other three cards: lessons, *Moved from the lane (S520)*.
 
 ⏳ **The memo's opening waits on Sam's paste (Sheet 129 card 1; `cpl_memory` `sam-sheet-129-rulings-2026-10-26`):** he pastes the chosen opening (`MEMO_LEAD_PROPOSED_128`) under *Edit the memo's text*, never SQL; `memo_lead` read unsaved at S503. The paragraph as it stood, with the 115 or 116 colleges and the *studentsr* typo still open beside it: [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S833 checkpoint)*.
-
-✅ **The My College view and the one public page (Sam, 2026-10-15):** lessons, *Moved from the lane (S491)*.
 
 ⭐ **THE EXPLAINER READS THE MODEL, NOT COPIES OF IT (S265):** the card sentence is the config's `description`; the requirements and the deadline come from `_requirements()`; each priority's target, FTES reimbursement rate and progress and each condition's count from `_publicProgress()` (#1809). ⚠️ **The two vocabulary guards cannot see it**: `funding_model_page.test.js` scans its prose. ⚠️ **Its print stylesheet is the PDF's design**: never hide `.cplfund-caret`.
 
@@ -94,15 +94,11 @@ related:
 
 ✅ **Follow up, Nudge, and who sent it (Sam, 2026-10-31):** verbatim in [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S833 checkpoint)*; guard `tests/cpl_funding_nudge.test.js`. **DECIDED (Sam, 2026-12-19, in session S841; `r-no-cobi-nudge-team-sends-sam-2026-12-19`):** *"No need for the nudge. We'll take care of it."* COBI sends no Nudge; the team does.
 
-✅ **The attestation form in Sam's words (#2476):** lessons, *Moved from the lane (S494)*; `NC_LEAD_TYPES` matches `cna_lead_chk`.
-
 ✅ **COBI's Share menu opens the public page (Sam, 2026-10-29, S520, #2565):** *CPL Funding* (`data-nav-link="public-funding"`, `funding-model/`), after the Public Library; his words: lessons, *S520*. Guard `tests/share_public_funding.test.js`.
 
 ✅ **THE PUBLIC PAGE'S HEADER (Sam, 2026-10-26, #2478; on the blue since 2026-12-27, #5595).** **LIVE ([#5624](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5624), seen 3:26 PM PT, Dec 27): links on the page and the memo carry no underline at rest** (Sam: *"yes, let's lose the underlines on funding page"*, `r-links-carry-no-underline-sam-2026-12-27`). The line returns under the pointer and at keyboard focus; 227 clickable words were measured and none moved, and no figure or word changed. Guard: `tests/public_links_rest_plain.test.js`. COBI's own funding tab keeps its lines until its UI pass. The links' order and the version's place: lessons, *Moved from the lane (S507)* and *(S506)*. **Edit this page shows only inside COBI's Public page view** (`edit_page.js`: `window.self !== window.top`), never at the public address. Step 1 names the chosen view in words (Sheet 133 card 2).
 
 ⭐ **WCAG 2.2 AA (the Summit sweep, 10-30):** keep `funding-model-mycpl` in every sweep, the one target that opens My Institution; the rest moved verbatim to lessons, *Moved from the lane (SkyCloudberry)*.
-
-✅ **How NC-2 is counted (Sam, Open Asks Sheet 125 card 1, 2026-10-24: *name-then-attest*):** lessons, *Moved from the lane (S503)*.
 
 **LIVE (#4618, 2026-12-12): Sam's S795 funding page rulings** (the Noncredit Lead shows on file or not yet on file, read from MAP; the noncredit attestation also serves *Noncredit Priority 2 attestation*; **DECIDED** the Nudge stays as it is; the follow-up guide republished with four Look up lists, [guide](https://claude.ai/artifact/XqJpfTdCWPhAkGFLA3gsBq)). The paragraph as it stood: [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S797 checkpoint)*.
 

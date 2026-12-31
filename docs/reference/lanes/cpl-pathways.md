@@ -26,7 +26,7 @@ which also holds this lane's paragraphs as they stood in the My College lane unt
 
 ## Status
 
-As of December 31, 2026, 4:30 AM PT. A line is live on `main` unless it says otherwise; a pull request without a link is merged.
+As of December 31, 2026, 7:50 AM PT. A line is live on `main` unless it says otherwise; a pull request without a link is merged.
 
 **What the page is (Sam, December 28):** *"cpl pathways are really all CCC pathways and any with cpl opportunities available or
 adoptable embedded on the course cards. should be an opportunity for everyone to see what's already approved and what could be
@@ -34,6 +34,11 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
 
 ### What is on it
 
+- **Its own header, with a path back** (Sam, December 31; #5968, looked at live at 7:30 AM PT). COBI's header is off the page while CPL
+  Pathways is open and returns on every other view. The path begins with COBI, then the view the visit came from: *COBI / CPL Pathways*,
+  *COBI / My College / CPL Pathways / Citrus College*, *COBI / Credential Catalog / CPL Pathways*. Each step is a link, and nothing is
+  stored. `BARE` and `COBI_FRONT.begun()` in `cobi_front.js` hold the rule, `cpl_pathways_frame.js` draws the path, and
+  `tests/cobi_front.test.js` *B2* guards both.
 - **A page for each credential** (#5895): the route across the top (Class, Certification, Credit, Program, Degree, Work), then the
   colleges that give credit, the programs it counts in, the classes toward it, the regions and the skills. Its doors: *Colleges and
   classes* on a program's certification, *Degree route* on the Adult Ed page and in the Credential Catalog (settled credentials only),
@@ -52,7 +57,10 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
   MAP's exhibits to adopt, the college's own first, or MAP's own form answered field by field (#5902). It says *In MAP* where the college
   gives the credit already (#5929), and writes nothing in MAP.
 - **A request reaches the college:** *Draft letter* opens a letter to every CPL coordinator on file, for a person to send (#5926,
-  #5934). The team reads every request, its status and its letter at `#cpl-pathways/requests`, behind the team phrase (#5930).
+  #5934). The team reads every request, its status and its letter at `#cpl-pathways/requests`, behind the team phrase (#5930). There the
+  phrase's field has a visible edge (#5970, looked at live), and *a reviewer's sign-in* opens the sign-in form on the page itself, whose
+  link comes back to it ([#5972](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5972), in tests). A check fails when a `cpl_pathways*.js` file names a color that
+  `index.html` does not hold.
 - **A program with no catalog record shows the state's course list** (#5937): about 80 programs, each card marked *Not matched with the
   catalog yet*. The nightly build writes them from committed files (`kb/_build_state_list_programs.py`: an index and one file for each
   college in `kb/status/state_list_programs/`) and never as table rows, because a row would count as a catalog record. A program leaves
@@ -106,6 +114,9 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
 
 ## Rulings in force
 
+- **CPL Pathways first, then the Credential Catalog and the Adult Ed and noncredit page take its good features, in harmony** (Sam, December
+  31, about 6:46 AM PT). This page keeps its own header and a simple path back, and figures stand without a box and stay filters.
+  `r-pathways-first-then-catalog-and-adult-ed-in-harmony-sam-2026-12-31`
 - **One pathway, five views** (Sam, December 30, about 1:12 PM PT, on [the mock](https://claude.ai/artifact/WXCZ27k1HRCbXWpdszBJNy)):
   *"one pathway looks like the right idea"*. `r-one-pathway-five-views-sam-2026-12-30`,
   `r-best-features-of-each-view-on-our-views-sam-2026-12-30`
@@ -131,21 +142,25 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
 
 ## Next
 
-1. **The employer view:** [a picture](https://claude.ai/artifact/Uva8LmYCKVF9vNstCoBgxf) of one job in one region (emergency medical
+1. **The good features, on the Catalog and then on the Adult Ed and noncredit page** (Sam, December 31). The Catalog's part, in his
+   order, is the [library lane](library.md)'s, *The Credential Catalog*; the Adult Ed and noncredit page follows it. **Open figures that
+   filter, on the other views,** are on `claude/open-figures-s881`: one style, `cpl-figs` in `commons_look.js`, which College Data
+   Collection, the Collection ETA and College Collections' lists take there. The Adult Ed page and My College are to come.
+2. **The employer view:** [a picture](https://claude.ai/artifact/Uva8LmYCKVF9vNstCoBgxf) of one job in one region (emergency medical
    technicians, Inland Empire and Desert) is with Sam, and nothing is built until he reacts. To become real it needs a link from each
    program and credential to its jobs. It names a region's workforce board as a place, never as a partner
    (`sam-hold-lwda-frame-the-video-build-the-sierra-surface-field`), and leaves pay out.
-2. **222 programs with no catalog record and no verdict** are a reading list, the
-   [program requirements lane](program-requirements-harvest.md)'s (*NEXT, first*).
-3. **Left of a request:** *Request Adopt* on a phone, and `/sent`, which draws only once a request is saved.
-4. **Colleges that teach it, the rules still to write:** notary public (West Los Angeles CAOT 023A to C, and East Los Angeles LAW 002, by
+3. **222 programs with no catalog record and no verdict** are a reading list, the
+   [program requirements lane](program-requirements-harvest.md)'s (*the missing pieces run*).
+4. **Left of a request:** *Request Adopt* on a phone, and `/sent`, which draws only once a request is saved.
+5. **Colleges that teach it, the rules still to write:** notary public (West Los Angeles CAOT 023A to C, and East Los Angeles LAW 002, by
    its outcomes and not its title), loan signing agent and dialysis technician. Left out of *Related credit*: College of the Canyons'
    *Medical Assisting*, whose units sit in two screenwriting courses (MEA 108, 208); read that exhibit in MAP first. Modesto Junior
    College's exhibits for MDAST 322, 323, 325 and 326 say *Industry Certification* and never name the one they accept.
-5. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`): 17 working pages open every night at 12:19 UTC with the live database, and
-   a page joins with one row. A session asks for its own look by a new line in `kb/live_pages/.run` on a `claude/` branch. Left: dark and
-   the signed-in views; Safari and Firefox; one CVC chip at rest.
-6. **Retiring the Adult Ed page** is Sam's to say.
+6. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`): 17 working pages open every night at 12:19 UTC with the live database, and
+   a page joins with one row. Started by hand on December 31, all 17 pass (run 52994179845); the schedule had not fired by 7:52 AM PT, so
+   look again January 1. A session asks for its own look by a new line in `kb/live_pages/.run` on a `claude/` branch. Left: dark and the signed-in views; Safari and Firefox; one CVC chip at rest.
+7. **Retiring the Adult Ed page** is Sam's to say.
 
 **A stop before the fire certificate:** we hold no fire pre-apprenticeship. The statewide one Sky 881 found on the web is Cal-JAC's
 Firefighter Pre-Apprenticeship Academy, an EMT academy, and EMT has its route at Moreno Valley already. A stop needs a class we hold; Sam
