@@ -1,0 +1,538 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Cabrillo College, second read. The catalog names its programs on its department pages. The first read (run 52884639652) printed 20 of them, and none names 09602 General Science A.S. or 36878 Academic Writing and Research Literacy. This one prints the other 50. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Cabrillo College",
+ "outside_hosts": {
+  "elumenapp.com": "Cabrillo College's own 2026-2027 catalog (cabrillo.elumenapp.com), served on its catalog vendor's domain, with the vendor's API its pages call (api-prod.elumenapp.com)"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs-and-courses?tenant=cabrillo.elumenapp.com",
+   "why": "the page that opens the catalog's programs",
+   "capture_view": true,
+   "links": "/catalog/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,career-and-academic-pathways?tenant=cabrillo.elumenapp.com",
+   "why": "the pathways and the programs each names",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,accounting?tenant=cabrillo.elumenapp.com",
+   "why": "Accounting - ACCT: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,adaptive-physical-education?tenant=cabrillo.elumenapp.com",
+   "why": "Adaptive Physical Education - ADAPT: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,allied-health?tenant=cabrillo.elumenapp.com",
+   "why": "Allied Health - ALH: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,american-sign-language?tenant=cabrillo.elumenapp.com",
+   "why": "American Sign Language - ASL: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,anthropology?tenant=cabrillo.elumenapp.com",
+   "why": "Anthropology - ANTHR: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,art?tenant=cabrillo.elumenapp.com",
+   "why": "Art - ART: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,art-history?tenant=cabrillo.elumenapp.com",
+   "why": "Art History - AH/ARTH: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,art-photography?tenant=cabrillo.elumenapp.com",
+   "why": "Art Photography - AP: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,athletics?tenant=cabrillo.elumenapp.com",
+   "why": "Athletics - ATH: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,business?tenant=cabrillo.elumenapp.com",
+   "why": "Business - BUS: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,communication-studies?tenant=cabrillo.elumenapp.com",
+   "why": "Communication Studies - COMM: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,computer-science?tenant=cabrillo.elumenapp.com",
+   "why": "Computer Science - CS: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,construction-and-energy-management?tenant=cabrillo.elumenapp.com",
+   "why": "Construction and Energy Management - CEM: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,criminal-justice?tenant=cabrillo.elumenapp.com",
+   "why": "Criminal Justice - CJ: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,culinary-arts-and-hospitality-management?tenant=cabrillo.elumenapp.com",
+   "why": "Culinary Arts and Hospitality Management - CAHM: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,dance?tenant=cabrillo.elumenapp.com",
+   "why": "Dance - DANCE: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,dental-hygiene?tenant=cabrillo.elumenapp.com",
+   "why": "Dental Hygiene - DH: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,digital-media?tenant=cabrillo.elumenapp.com",
+   "why": "Digital Media - DM: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,early-childhood-education?tenant=cabrillo.elumenapp.com",
+   "why": "Early Childhood Education - ECE: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,economics?tenant=cabrillo.elumenapp.com",
+   "why": "Economics - ECON: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,engineering-technology?tenant=cabrillo.elumenapp.com",
+   "why": "Engineering Technology - ETECH: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,ethnic-studies?tenant=cabrillo.elumenapp.com",
+   "why": "Ethnic Studies - ETHN: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,finance?tenant=cabrillo.elumenapp.com",
+   "why": "Finance - FIN: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,fire-technology?tenant=cabrillo.elumenapp.com",
+   "why": "Fire Technology - FT: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,french?tenant=cabrillo.elumenapp.com",
+   "why": "French - FR: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,gender-studies?tenant=cabrillo.elumenapp.com",
+   "why": "Gender and Women's Studies - WS: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,german?tenant=cabrillo.elumenapp.com",
+   "why": "German - GRMN: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,history?tenant=cabrillo.elumenapp.com",
+   "why": "History - HIST: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,horticulture?tenant=cabrillo.elumenapp.com",
+   "why": "Horticulture - HORT: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,human-services?tenant=cabrillo.elumenapp.com",
+   "why": "Human Services - HSERV: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,internships-and-work-experience?tenant=cabrillo.elumenapp.com",
+   "why": "Internships and Work Experience - WORK: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,italian?tenant=cabrillo.elumenapp.com",
+   "why": "Italian - ITAL: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,japanese?tenant=cabrillo.elumenapp.com",
+   "why": "Japanese - JAPAN: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,journalism?tenant=cabrillo.elumenapp.com",
+   "why": "Journalism - JOURN: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,kinesiology?tenant=cabrillo.elumenapp.com",
+   "why": "Kinesiology - KIN: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,mathematics?tenant=cabrillo.elumenapp.com",
+   "why": "Mathematics - MATH/STAT: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,medical-assisting?tenant=cabrillo.elumenapp.com",
+   "why": "Medical Assisting - MA: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,music?tenant=cabrillo.elumenapp.com",
+   "why": "Music - MUS: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,nursing?tenant=cabrillo.elumenapp.com",
+   "why": "Nursing - N: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,nutrition?tenant=cabrillo.elumenapp.com",
+   "why": "Nutrition - NUTR: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,philosophy?tenant=cabrillo.elumenapp.com",
+   "why": "Philosophy - PHILO: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,political-science?tenant=cabrillo.elumenapp.com",
+   "why": "Political Science - PS/POLS: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,psychology?tenant=cabrillo.elumenapp.com",
+   "why": "Psychology - PSYCH/PSYC: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,radiologic-technology?tenant=cabrillo.elumenapp.com",
+   "why": "Radiologic Technology - RT: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,real-estate?tenant=cabrillo.elumenapp.com",
+   "why": "Real Estate - RE: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,sociology?tenant=cabrillo.elumenapp.com",
+   "why": "Sociology - SOC: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,spanish?tenant=cabrillo.elumenapp.com",
+   "why": "Spanish - SPAN: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,special-education?tenant=cabrillo.elumenapp.com",
+   "why": "Special Education - SPED: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,theatre-arts?tenant=cabrillo.elumenapp.com",
+   "why": "Theatre Arts - TA: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,welding?tenant=cabrillo.elumenapp.com",
+   "why": "Welding - W: the department and the awards it lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 120
+  }
+ ]
+}
