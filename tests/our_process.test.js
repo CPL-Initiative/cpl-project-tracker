@@ -61,7 +61,7 @@ const root = document.getElementById("our-process-root");
 check("renders the .opv container", root && root.querySelector(".opv"));
 check("renders all four system cards", root && root.querySelectorAll(".op-node").length === 4);
 check("renders the checkpoint loop svg", root && root.querySelector(".op-loop-flow"));
-check("renders the four TMC problem stats", root && root.querySelectorAll(".op-problem .op-stat").length === 4);
+check("renders the four TMC problem stats", root && root.querySelectorAll(".op-problem.cpl-figs > div > .n + .l").length === 4);
 check("renders the illustrated builder mock rows", root && root.querySelectorAll(".op-mock .op-mslot").length >= 4);
 
 // "Getting set up" (S576, 2026-11-04): the teammate's steps and the admin's steps.

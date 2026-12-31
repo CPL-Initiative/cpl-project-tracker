@@ -127,6 +127,19 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   });
   check("figure: four cards, the gaps word and three freshness words open a list", o.d.querySelectorAll("button.cdd-tile[data-filter]").length === 4 && o.d.querySelectorAll(".cdd-tiles button.cdd-openw").length === 1 && o.d.querySelectorAll(".cdd-tiles button.cdd-partw").length === 3);
 
+  // The open figures (December 31, 2026): the one in use says so, and a second press lets go of its filter.
+  const inUse = () => Array.from(o.d.querySelectorAll('.cdd-tiles [aria-pressed="true"]')).map((b) => b.getAttribute("data-filter")).join();
+  ["unread", "gaps", "stale"].forEach((f) => {
+    tile(o, f).click();
+    const on = inUse() === f && rows(o).length === D.listFor(M, f).length && o.w.location.hash === "#collect/" + f;
+    tile(o, f).click();
+    check("figure " + f + " ⭐: a second press shows every college again, lets go of the mark and the address, and keeps the focus on the figure",
+      on && isAll(o) && inUse() === "" && o.w.location.hash === "#collect" && reported(o) === "commons/collect" && o.d.activeElement === tile(o, f));
+  });
+  check("figure: the row takes the shared open style, and no figure draws a box of its own", o.d.querySelector(".cdd-tiles").classList.contains("cpl-figs")
+    && Array.from(o.d.querySelectorAll(".cdd-tiles .cdd-tile")).every((t) => t.querySelector(":scope > .cpl-fig-n, :scope > .cpl-figs") && t.querySelector(":scope > .cpl-fig-l"))
+    && !/\.cdd-tile[^{]*\{[^}]*(?:border:1px|background:|box-shadow)/.test(css));
+
   // ── (2) each filter's colleges ──
   tile(o, "unread").click();
   check("filter unread ⭐: only the colleges with no committed capture, and each reads Not collected yet, never 0%",

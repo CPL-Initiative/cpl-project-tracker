@@ -47,7 +47,8 @@
                 // whether the load that populated `owners`/`live` was made while
                 // signed in; a change means those gated reads must be redone
                 loadedSignedIn: false,
-                cand: null, refreshing: false };
+                cand: null, refreshing: false,
+                unowned: false };   // the two owner tables list only the rows with no owner
 
   // ── Auth (shared cpl_sb magic-link session + cpl_team_pass phrase) ──
   function isValidJwt(t) { return typeof t === "string" && t.split(".").length === 3 && t.length > 40; }
@@ -89,11 +90,6 @@
         + " color: var(--text-muted); border-radius:10px; padding:2px 9px; vertical-align:middle; }",
       ".gov-principle { border-left:3px solid var(--seal-blue); padding:8px 12px; margin:0 0 16px;"
         + " background: var(--surface-subtle); font-size:.92rem; }",
-      ".gov-stat { display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:10px; margin:0 0 18px; }",
-      ".gov-stat .box { border:1px solid var(--border); border-radius:8px;"
-        + " background: var(--surface-subtle); padding:10px 12px; }",
-      ".gov-stat .box .n { font-size:1.4rem; font-weight:700; color: var(--navy-primary); }",
-      ".gov-stat .box .l { font-size:.72rem; color: var(--text-muted); }",
       ".gov-table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:.82rem; margin:0 0 6px; }",
       ".gov-table th { text-align:left; padding:6px 8px; border-bottom:2px solid var(--border-strong);"
         + " color: var(--text-muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.03em; }",
@@ -423,8 +419,17 @@
       return;
     }
     var R = state.reg, L = state.live || {};
-    var unowned = (R.decision_rights || []).concat(R.cadences || [])
-      .filter(function (r) { return !ownerOf(r); }).length;
+    var owned = (R.decision_rights || []).concat(R.cadences || []);
+    var unowned = owned.filter(function (r) { return !ownerOf(r); }).length;
+    var some = unowned > 0 && unowned < owned.length, only = state.unowned && some;
+    function listed(r) { return !only || !ownerOf(r); }
+    /* An open figure (cpl-figs, the look every COBI view shares, commons_look.js): a link to the list another tab holds,
+       a button on this page, or text. */
+    function fig(n, label, act) {
+      var tag = !act ? "div" : act.indexOf("href") === 0 ? "a" : "button";
+      return "<" + tag + (tag === "button" ? ' type="button"' : "") + (act ? " " + act : "") + '><span class="n">' + n
+        + '</span> <span class="l">' + label + "</span></" + tag + ">";
+    }
 
     var h = '<div class="gov"><h2>Governance <span class="gov-draft">Draft · for review</span></h2>';
     // A failed owners read must announce itself. Without this the page renders a
@@ -440,12 +445,11 @@
       + "it cannot quietly disagree with reality. <b>Click any owner cell to assign one.</b></p>";
     h += '<div class="gov-principle">' + esc(R._principle || "") + "</div>";
 
-    h += '<div class="gov-stat">'
-      + '<div class="box"><div class="n">' + (R.decision_rights || []).length + '</div><div class="l">Decision rights</div></div>'
-      + '<div class="box"><div class="n gov-noown">' + unowned + '</div><div class="l">Rows with no owner</div></div>'
-      + '<div class="box"><div class="n">' + (L.total || "—") + '</div><div class="l">Colleges in scope</div></div>'
-      + '<div class="box"><div class="n' + (L.total && L.pc < L.total ? " gov-noown" : "") + '">'
-      + (L.total ? (L.total - L.pc) : "—") + '</div><div class="l">Route a student nowhere</div></div>'
+    h += '<div class="cpl-figs">'
+      + fig((R.decision_rights || []).length, "Decision rights", "data-gov-rights")
+      + fig(unowned, "Rows with no owner", some ? 'data-gov-unowned aria-pressed="' + only + '"' : "")
+      + fig(L.total || "—", "Colleges in scope", L.total ? 'href="#map-users/contacts"' : "")
+      + fig(L.total ? L.total - L.pc : "—", "Route a student nowhere", L.total && L.pc < L.total ? 'href="#map-users/gaps"' : "")
       + "</div>";
 
     // ── Drift candidates ──────────────────────────────────────────────────
@@ -461,7 +465,7 @@
       + '<span class="gov-live">Share it with anyone who should be in this conversation.</span></div>';
 
     // ── Decision rights ──
-    h += "<h3>Who decides what</h3>";
+    h += '<h3 id="gov-rights-h">Who decides what</h3>';
     h += '<p class="gov-intro">The load-bearing question for each element: <b>whose call is this?</b> '
       + "Where the answer is “the college,” our job is to route to a determination they already made — never to "
       + "make one for them. Where it is ours, say so plainly; ambiguity produces both over-reach and paralysis.</p>";
@@ -471,7 +475,7 @@
       + '<th scope="col">Element</th><th scope="col">What it drives</th><th scope="col">Who decides</th>'
       + '<th scope="col">Our owner</th><th scope="col">When it\'s empty</th>'
       + "</tr></thead><tbody>";
-    (R.decision_rights || []).forEach(function (d) {
+    (R.decision_rights || []).filter(listed).forEach(function (d) {
       h += "<tr>"
         + '<td><span class="gov-id">' + esc(d.id) + '</span><br><span class="gov-el">' + esc(d.element) + "</span>"
         + (d.load_bearing ? ' <span class="gov-chip">load-bearing</span>' : "") + "</td>"
@@ -506,7 +510,7 @@
       + '<col style="width:34%"></colgroup><thead><tr>'
       + '<th scope="col">Loop</th><th scope="col">Frequency</th><th scope="col">Owner</th><th scope="col">State</th>'
       + "</tr></thead><tbody>";
-    (R.cadences || []).forEach(function (c) {
+    (R.cadences || []).filter(listed).forEach(function (c) {
       h += "<tr><td><span class=\"gov-id\">" + esc(c.id) + '</span><br><span class="gov-el">'
         + esc(c.loop) + "</span></td><td>" + esc(c.frequency) + "</td><td>" + owner(c) + "</td>"
         + "<td>" + cadenceState(c) + (c.note ? '<div class="gov-note">' + esc(c.note) + "</div>" : "")
@@ -612,8 +616,8 @@
       // save itself had always worked — only the UI lied. (Sam, 2026-08-07.)
       var saving = saveOwner(id, name, note);
       render(root);
-      // The repaint replaced the cell that opened the dialog; focus its successor.
-      var cell = root.querySelector('[data-own="' + String(id).replace(/["\\]/g, "") + '"]');
+      // The repaint replaced the cell that opened the dialog; focus its successor, or the filter that no longer lists the row.
+      var cell = root.querySelector('[data-own="' + String(id).replace(/["\\]/g, "") + '"]') || root.querySelector("[data-gov-unowned]");
       if (cell && cell.focus) cell.focus();
       saving.catch(function () {
         alert("Could not save that owner. Unlock with the team phrase "
@@ -854,6 +858,20 @@
     root.querySelectorAll("[data-own]").forEach(function (b) {
       b.addEventListener("click", function () { openOwnerDialog(root, b.getAttribute("data-own")); });
     });
+    // Decision rights goes to its table. Rows with no owner filters both owner tables; pressed again, it lets go.
+    function toRights() {
+      var h = root.querySelector("#gov-rights-h");
+      if (h.scrollIntoView) h.scrollIntoView();
+    }
+    var rights = root.querySelector("[data-gov-rights]"), none = root.querySelector("[data-gov-unowned]");
+    if (rights) rights.addEventListener("click", function () {
+      toRights(); root.querySelector(".gov-scroll").focus({ preventScroll: true });
+    });
+    if (none) none.addEventListener("click", function () {
+      state.unowned = !state.unowned; render(root);
+      root.querySelector("[data-gov-unowned]").focus({ preventScroll: true });
+      if (state.unowned) toRights();
+    });
     var rf = root.querySelector("[data-gov-refresh]");
     if (rf) rf.addEventListener("click", function () {
       if (state.refreshing) return;
@@ -933,6 +951,6 @@
 
   // tabs.js dispatches cpl-tab-activated on WINDOW, not document.
   window.addEventListener("cpl-tab-activated", function (e) {
-    if (e && e.detail && e.detail.tab === "governance") activate();
+    if (e && e.detail && e.detail.tab === "governance") activate(); else state.unowned = false;
   });
 })();

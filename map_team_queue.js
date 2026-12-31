@@ -449,11 +449,6 @@
       ".mtq-intro { color: var(--text-muted); max-width: var(--cpl-measure,none); margin: 0 0 14px; font-size: .92rem; }",
       ".mtq-principle { border-left:3px solid var(--seal-blue); padding:8px 12px; margin:0 0 16px;"
         + " background: var(--surface-subtle); font-size:.9rem; }",
-      ".mtq-stat { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 14px; }",
-      ".mtq-stat .box { flex:1 1 150px; border:1px solid var(--border); border-radius:8px;"
-        + " background: var(--surface-subtle); padding:10px 12px; }",
-      ".mtq-stat .box .n { font-size:1.4rem; font-weight:700; color: var(--navy-primary); }",
-      ".mtq-stat .box .l { font-size:.72rem; color: var(--text-muted); }",
       ".mtq-item { border:1px solid var(--border); border-left:4px solid var(--border-strong);"
         + " border-radius:8px; padding:11px 13px; margin:0 0 9px; background: var(--surface); }",
       ".mtq-item.waiting { border-left-color: var(--seal-blue); }",
@@ -529,7 +524,13 @@
     }).catch(function () { return null; });
   }
 
-  var state = { items: null, loading: false, error: null, loadedSignedIn: false, showClear: false };
+  var state = { items: null, loading: false, error: null, loadedSignedIn: false, showClear: false,
+                only: null };   // the figure whose items alone are listed: a key of IS
+  var IS = {
+    waiting: function (i) { return i.state === "waiting"; },
+    person: function (i) { return i.state === "waiting" && !!i.personWaiting; },
+    unknown: function (i) { return i.state === "unknown"; }
+  };
 
   /* The view a sign-in link returns to (cpl_session.js viewAddress); the address arrival() below opens.
      The one switch on the page shows the cleared items beside the waiting ones: #map-queue/clear. Off is the bare
@@ -541,7 +542,7 @@
      re-fires cpl-tab-activated for the open tab; that is no visit, so a box ticked since stays. A bare address
      changes nothing: the first visit opens with cleared items hidden, a later one as the box was left. */
   var away = true, seenHash = null;
-  window.addEventListener("cpl-tab-activated", function (e) { if (e && e.detail && e.detail.tab !== "map-queue") away = true; });
+  window.addEventListener("cpl-tab-activated", function (e) { if (e && e.detail && e.detail.tab !== "map-queue") { away = true; state.only = null; } });
   function arrive() {
     var h = String(location.hash || ""), visit = away || h !== seenHash;
     away = false; seenHash = h;
@@ -601,7 +602,7 @@
     var n = it.state === "unknown" ? "?" : (it.count == null ? "—" : it.count);
     var old = it.ageDays != null && it.ageDays >= 14;
 
-    var h = '<div class="' + cls + '">'
+    var h = '<div class="' + cls + '" data-item="' + esc(it.id) + '" tabindex="-1">'
       + '<div class="mtq-head">'
       + '<span class="mtq-n' + (it.state === "clear" ? " clear" : "") + '">' + esc(n) + "</span>"
       + '<span class="mtq-t">' + esc(it.title) + "</span>";
@@ -733,11 +734,24 @@
     }
 
     var items = state.items;
-    var open = items.filter(function (i) { return i.state === "waiting"; });
-    var unk = items.filter(function (i) { return i.state === "unknown"; });
-    var people = open.filter(function (i) { return i.personWaiting; });
-    var oldest = open.reduce(function (m, i) {
-      return (i.ageDays != null && (m == null || i.ageDays > m)) ? i.ageDays : m; }, null);
+    var oldest = items.filter(IS.waiting).reduce(function (m, i) {
+      return (i.ageDays != null && (!m || i.ageDays > m.ageDays)) ? i : m; }, null);
+    var measured = items.filter(function (i) { return i.lane === "measured"; });
+    var tracked = items.filter(function (i) { return i.lane === "tracked"; });
+    var shownMeasured = state.showClear ? measured : measured.filter(function (i) { return i.state !== "clear"; });
+    var clearCount = measured.length - measured.filter(function (i) { return i.state !== "clear"; }).length;
+    // A figure is a filter where it lists some of the items below and leaves some out; one is in use at a time.
+    var base = shownMeasured.concat(tracked);
+    function some(k) { var n = base.filter(IS[k]).length; return n > 0 && n < base.length; }
+    var only = state.only && some(state.only) ? state.only : null;
+    if (only) { shownMeasured = shownMeasured.filter(IS[only]); tracked = tracked.filter(IS[only]); }
+    // An open figure (cpl-figs, the look every COBI view shares, commons_look.js).
+    function fig(n, label, act) {
+      var tag = act ? "button" : "div";
+      return "<" + tag + (act ? ' type="button" data-fig="' + act + '"' : "") + (IS[act] ? ' aria-pressed="' + (act === only) + '"' : "")
+        + '><span class="n">' + n + '</span> <span class="l">' + label + "</span></" + tag + ">";
+    }
+    function counted(k, label) { return fig(items.filter(IS[k]).length, label, some(k) && k); }
 
     var h = '<div class="mtq"><h2>MAP Team Queue</h2>'
       + '<p class="mtq-intro">What is waiting on the MAP team, oldest first. The college-facing half of this '
@@ -751,21 +765,16 @@
       + 'measurement cannot. Items that <i>cannot</i> be measured are separated below and show how long it '
       + 'has been since a human confirmed them.</div>';
 
-    h += '<div class="mtq-stat">'
-      + '<div class="box"><div class="n">' + open.length + '</div><div class="l">items waiting</div></div>'
-      + '<div class="box"><div class="n">' + people.length + '</div><div class="l">with a person on the other end</div></div>'
-      + '<div class="box"><div class="n">' + (oldest == null ? "—" : oldest) + '</div><div class="l">days, oldest item</div></div>'
-      + '<div class="box"><div class="n">' + unk.length + '</div><div class="l">could not be measured</div></div>'
+    h += '<div class="cpl-figs">'
+      + counted("waiting", "items waiting")
+      + counted("person", "with a person on the other end")
+      + fig(oldest ? oldest.ageDays : "—", "days, oldest item", oldest && "oldest")
+      + counted("unknown", "could not be measured")
       + "</div>";
 
-    var measured = items.filter(function (i) { return i.lane === "measured"; });
-    var tracked = items.filter(function (i) { return i.lane === "tracked"; });
-    var shownMeasured = state.showClear ? measured : measured.filter(function (i) { return i.state !== "clear"; });
-    var clearCount = measured.length - measured.filter(function (i) { return i.state !== "clear"; }).length;
-
-    h += "<h3>Measured — computed from live sources every time this page opens</h3>";
+    if (shownMeasured.length || !only) h += "<h3>Measured — computed from live sources every time this page opens</h3>";
     h += shownMeasured.map(itemHtml).join("");
-    if (clearCount) {
+    if (clearCount && !only) {
       h += '<p class="mtq-note"><label><input type="checkbox" data-showclear'
         + (state.showClear ? " checked" : "") + "> show " + clearCount
         + " cleared item(s)</label> — kept rather than removed, so “nothing here” and "
@@ -791,6 +800,19 @@
     wireCollegeLists(root);
     var cb = root.querySelector("[data-showclear]");
     if (cb) cb.addEventListener("change", function () { state.showClear = cb.checked; render(root); });
+    // A filter lets go on the second press. The age goes to the oldest item, which a filter may have left out.
+    root.querySelectorAll("[data-fig]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-fig");
+        if (k === "oldest") {
+          if (only && !IS[only](oldest)) { state.only = null; render(root); }
+          root.querySelector('[data-item="' + oldest.id + '"]').focus();
+          return;
+        }
+        state.only = only === k ? null : k; render(root);
+        root.querySelector('[data-fig="' + k + '"]').focus({ preventScroll: true });
+      });
+    });
     root.querySelectorAll("[data-goto]").forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();

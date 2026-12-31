@@ -322,6 +322,34 @@ BLOCKS.push((async function () {
     /at the top right of the page \(<b>Account<\/b> on a phone\)/.test(outRoot.innerHTML) && outRoot.innerHTML.indexOf("ℹ") === -1);
 })());
 
+// ── Open figures: what each opens or lists, the state it says, and the second press ─────
+BLOCKS.push((async function () {
+  const w = makeWin(), api = w.CPL_ADMIN_TAB, root = w.document.getElementById("admin-root");
+  await api._loadGates();
+  api.render(root);
+  const fig = (label) => Array.from(root.querySelectorAll(".cpl-figs > *")).filter((f) => f.querySelector(".l").textContent === label)[0];
+  const n = (label) => Number(fig(label).querySelector(".n").textContent), rows = () => root.querySelectorAll("#adm-items tbody tr");
+  const inUse = () => fig("Not checked yet").getAttribute("aria-pressed"), at = () => (w.document.activeElement || {}).id;
+  const unchecked = api._navItems().filter((it) => !it.link && !api._tabGate(it.tab).measured).length, first = rows().length;
+  check("figures: open, no box; Sites, which no one place on the page lists, stays text",
+    ["Menu items", "Tables", "Not checked yet"].every((l) => fig(l).tagName === "BUTTON") && fig("Sites").tagName === "DIV"
+    && Array.from(root.querySelectorAll(".cpl-figs > *")).every((f) => !!f.title) && !/\.adm-stat/.test(ADMIN_SRC));
+  check("figures: none in use on arrival", inUse() === "false" && first > n("Not checked yet"), first + " rows");
+  fig("Not checked yet").click();
+  check("figures: ⭐ Not checked yet lists just those, says it is in use and keeps the focus", inUse() === "true"
+    && rows().length === unchecked && n("Not checked yet") === unchecked && w.document.activeElement === fig("Not checked yet"), rows().length + " of " + unchecked);
+  fig("Not checked yet").click();
+  check("figures: ⭐ a second press lets go", inUse() === "false" && rows().length === first, rows().length + " of " + first);
+  fig("Not checked yet").click(); api._state.q = "zzz"; fig("Menu items").click();
+  check("figures: Menu items lists every one and goes to the table", inUse() === "false" && rows().length === n("Menu items") && at() === "adm-items", rows().length + " at " + at());
+  fig("Tables").click();
+  const sum = Array.from(root.querySelectorAll("#adm-gates tbody tr td:nth-child(2)")).reduce((s, td) => s + Number(td.textContent), 0);
+  check("figures: Tables goes to the table that divides them by who can read them", at() === "adm-gates" && sum === n("Tables"), sum + " at " + at());
+  fig("Not checked yet").click();
+  w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab: "dashboard" } })); api.render(root);
+  check("figures: the filter lasts the visit, no longer", inUse() === "false");
+})());
+
 // ── (e) the three non-ok states ─────────────────────────────────────────────
 BLOCKS.push((async function () {
   {
@@ -1226,7 +1254,7 @@ BLOCKS.push((async function () {
   const nonLinkUnmapped = val(() =>
     items.filter((i) => !i.link && !api._tabGate(i.tab).measured).length);
   const shown = val(() => Number((root.innerHTML.match(
-    /<div class="n">(\d+)<\/div><div class="l">Not checked yet/) || [])[1]));
+    /<span class="n">(\d+)<\/span> <span class="l">Not checked yet/) || [])[1]));
   check(`'Not checked yet' counts pages, not launchers (${shown} shown, ${wouldCount} launchers skipped)`,
     wouldCount === 2 && shown === nonLinkUnmapped);
   check("the row says it opens another page", /Opens another page/.test(root.innerHTML));

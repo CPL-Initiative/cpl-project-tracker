@@ -67,14 +67,9 @@
     "#tab-pipeline .pl-mermaid:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }",
     "#tab-pipeline .pl-mermaid svg { display:block; margin:0 auto; max-width:100%; height:auto; }",
     "#tab-pipeline .pl-status { color:var(--text-muted); font-size:.78rem; margin-top:6px; }",
-    "#tab-pipeline .pl-receipt { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px,100%), 1fr)); gap:12px; margin-top:10px; }",
-    "#tab-pipeline .pl-stat { background:var(--surface-opaque); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }",
-    "#tab-pipeline .pl-stat-label { font-size:.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px; }",
-    "#tab-pipeline .pl-stat-value { font-size:1.6rem; font-weight:700; color:var(--text-strong); margin-top:4px; font-variant-numeric:tabular-nums; }",
-    "#tab-pipeline .pl-stat-delta { font-size:.78rem; color:var(--text-muted); margin-top:2px; }",
     // Above its target is the one state here a reader acts on: the receipt
     // invariant has to fall to zero. Muted crimson, and the word says it too.
-    "#tab-pipeline .pl-stat.above .pl-stat-value { color:var(--red-alert); }",
+    "#tab-pipeline .pl-stat.above .n { color:var(--red-alert); }",
     "#tab-pipeline .pl-roadmap { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(140px,100%), 1fr)); gap:10px; margin-top:10px; }",
     "#tab-pipeline .pl-phase { background:var(--surface-opaque); border:1px solid var(--border); border-left:4px solid var(--border-strong); border-radius:8px; padding:10px 12px; font-size:.82rem; }",
     "#tab-pipeline .pl-phase-id { font-weight:700; color:var(--text-strong); }",
@@ -347,13 +342,15 @@
     var status = $("pl-receipt-status");
     if (!root) return;
     root.classList.remove("pl-loading");
+    root.classList.add("cpl-figs", "cpl-figs-grid");   // open figures, the look every COBI view shares (commons_look.js)
     root.innerHTML = "";
+    // Each stays text: this tab holds no list of the rows it counts.
+    function stat(value, label, line, cls) {
+      root.appendChild(el("div", { class: "pl-stat" + (cls || "") }, [el("span", { class: "n" }, [value]), " ",
+        el("span", { class: "l" }, [label]), " ", el("span", { class: "s" }, [line])]));
+    }
     if (!audit) {
-      var miss = el("div", { class: "pl-stat" });
-      miss.appendChild(el("div", { class: "pl-stat-label" }, ["kb/row_audit/latest.json"]));
-      miss.appendChild(el("div", { class: "pl-stat-value" }, ["Missing"]));
-      miss.appendChild(el("div", { class: "pl-stat-delta" }, ["Commit and push the auditor output."]));
-      root.appendChild(miss);
+      stat("Missing", "kb/row_audit/latest.json", "Commit and push the auditor output.");
       return audit;
     }
     var counts = countTags(audit.rows || []);
@@ -365,26 +362,18 @@
       var fixable = r.tag === "mid_id_off_scheme" ? offScheme.fixable : n;
       var unfixable = r.tag === "mid_id_off_scheme" ? offScheme.unfixable : 0;
       var ok = (fixable === r.target);
-      var stat = el("div", { class: "pl-stat " + (ok ? "at" : "above") });
-      stat.appendChild(el("div", { class: "pl-stat-label" }, [r.label]));
-      stat.appendChild(el("div", { class: "pl-stat-value" }, [fmt(fixable)]));
       var delta = (ok ? "At target " : "Above target ") + r.target;
       if (r.tag === "mid_id_off_scheme" && unfixable > 0) {
         delta += "; " + fmt(unfixable) + " more with a blank discipline " + (unfixable === 1 ? "is" : "are") + " not counted";
       }
-      stat.appendChild(el("div", { class: "pl-stat-delta" }, [delta]));
-      root.appendChild(stat);
+      stat(fmt(fixable), r.label, delta, ok ? " at" : " above");
     });
 
     // Supporting tags
     SUPPORTING_RULES.forEach(function (r) {
       var n = counts[r.tag] || 0;
       if (n === 0) return; // hide zero-count supporting rules to reduce noise
-      var stat = el("div", { class: "pl-stat" });
-      stat.appendChild(el("div", { class: "pl-stat-label" }, [r.label]));
-      stat.appendChild(el("div", { class: "pl-stat-value" }, [fmt(n)]));
-      stat.appendChild(el("div", { class: "pl-stat-delta" }, ["rows flagged"]));
-      root.appendChild(stat);
+      stat(fmt(n), r.label, "rows flagged");
     });
 
     // Footer with timestamp + total

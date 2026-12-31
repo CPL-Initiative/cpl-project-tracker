@@ -200,6 +200,13 @@ M0.census_live = Object.assign({}, M0.census_live, { gap: 5751 });
   check("(3) the clock's own page: its heading and the big date", txt(root().querySelector("#eta-band-h")) === "Collection ETA" &&
     txt(root().querySelector("[data-eta-date]")) === "December 21, 2026");
 
+  // (3) The open figures (December 31, 2026): a figure College Data Collection opens as a list of colleges is the link to that list.
+  const figs = [...root().querySelectorAll(".eta-tiles > .eta-cell")], links = figs.filter((f) => f.tagName === "A");
+  check("(3) ⭐ Colleges collected and Overall completeness open the college list they count; the sums stay plain", links.map((a) => a.getAttribute("href")).join() === "#collect/collected,#collect/overall"
+    && D.FILTERS.collected && D.FILTERS.overall && Number(txt(links[0].querySelector(".cpl-fig-n")).split(" ")[0]) === D.listFor(M, "collected").length && figs.length === 7, links.map((a) => a.outerHTML.slice(0, 90)));
+  check("(3) the figures take the shared open style, number first, with no box of their own", figs.every((f) => f.firstElementChild.matches(".cpl-fig-n, .cpl-figs") && f.querySelector(".cpl-fig-l"))
+    && root().querySelectorAll(".eta-grid.cpl-figs > *, .eta-tiles.cpl-figs > *").length === 11 && !/\.eta-cell \{[^}]*(?:border:1px|background)/.test(E.CSS));
+
   // (4) Sam, in session, S661: the controls that move the date are chips; the words that open or reset stay words.
   const pills = ["eta-mode", "tworeads", "costs", "college", "unblockcatalogs", "comis", "sis", "lever-coci"];
   check("(4) ⭐ every control that moves the projected date is a chip (Sam, S661)", pills.every((k) => { const b = root().querySelector('[data-eta="' + k + '"]'); return b && b.classList.contains("eta-pill"); }));

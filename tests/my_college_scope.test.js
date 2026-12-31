@@ -284,6 +284,32 @@ block("briefing blocks", function () {
     !closed.some(function (b) { return /opens in a new tab/.test(b.text || ""); }));
 });
 
+// ── 7c. ⭐ The roll-up's totals stand open and list the colleges behind them ─────
+// Open figures, December 31, 2026: each total says when it is in use, one at a time, and lets go on a second press.
+block("roll-up figures", function () {
+  const row = (waiting, students, suppressed) => ({ articulated_waiting: waiting, students: students, suppressed: !!suppressed });
+  const { root } = load({ scope: "statewide", summary: {
+    "Allan Hancock College": row(100, 50), "Bakersfield College": row(900, 400, true), "Cabrillo College": row(0, 30) } });
+  const figs = [...root.querySelectorAll(".cb-roll.cpl-figs > button")];
+  const inUse = () => figs.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.querySelector(".l").textContent).join();
+  const listed = () => [...root.querySelectorAll(".cb-dist tbody tr")].filter((tr) => !tr.hidden).map((tr) => tr.querySelector(".cb-pick").textContent).join();
+  check("the three totals are open figures, none in use on arrival", figs.length === 3 && inUse() === "" && listed() === COLLEGES.join(),
+    figs.length + " " + inUse());
+  check("…and draw no box of their own", !/\.cb-roll-c\{/.test(BRIEFING));
+  figs[0].click();
+  check("⭐ units waiting lists the one college with units waiting, and says it is in use",
+    listed() === "Allan Hancock College" && inUse() === "units already articulated and waiting", listed() + " | " + inUse());
+  figs[2].click();
+  check("one total is in use at a time: the colleges in these totals, the withheld one left out",
+    listed() === "Allan Hancock College,Cabrillo College" && inUse() === "colleges in these totals", listed() + " | " + inUse());
+  figs[2].click();
+  check("⭐ a second press lets go: every college again", listed() === COLLEGES.join() && inUse() === "", listed() + " | " + inUse());
+  const every = load({ scope: "statewide", summary: {
+    "Allan Hancock College": row(100, 50), "Bakersfield College": row(900, 400), "Cabrillo College": row(0, 30) } }).root;
+  check("a total every college is behind would filter nothing, so it stays text",
+    [...every.querySelectorAll(".cb-roll > *")].map((f) => f.tagName).join() === "BUTTON,DIV,DIV");
+});
+
 // ── 8. The remembered choice, and its escape hatch ────────────────────────────
 block("persistence", function () {
   /* ⭐ A REMEMBERED CHOICE IS A SHORTCUT, NOT A DESTINATION (Sam, 2026-08-21:

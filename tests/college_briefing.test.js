@@ -961,7 +961,17 @@ const nr2 = wn2.document.getElementById("college-briefing-root");
 N.render(nr2);
 const ntxt = nr2.textContent, nbtxt = blockOf(N).textContent;
 check("(N) the waiting breakdown renders", /What that waiting credit actually is/.test(ntxt));
-check("(N) …and reconciles to the headline in the box above", /5,000 units/.test(ntxt));
+check("(N) …and reconciles to the headline figure above", /5,000 units in the first figure above/.test(ntxt));
+{
+  // Where you stand's figures stand open (December 31, 2026). The waiting units have one section that breaks them out,
+  // so that figure opens it; the other three have no single place, and stay text.
+  const figs = [...nr2.querySelectorAll('[data-sec="stand"] .cpl-figs > *')], sec = nr2.querySelector('[data-sec="waiting"]');
+  check("(N) four open figures, no box of their own", figs.length === 4 && !/\.cb-box\{[^}]*(?:border|background)/.test(fs.readFileSync("college_briefing.js", "utf8")));
+  check("(N) the waiting units are the one that opens a section", figs.map((f) => f.tagName).join() === "BUTTON,DIV,DIV,DIV" &&
+    figs[0].type === "button" && figs[0].querySelector(".n").textContent === "5,000", figs.map((f) => f.tagName).join());
+  sec.open = false; figs[0].click();
+  check("(N) ⭐ pressed, it opens the breakdown and puts the reader there", sec.open && nr2.ownerDocument.activeElement === sec.querySelector("summary"));
+}
 check("(N) …and names basic military service as the good news",
   /basic military service/i.test(ntxt) && /one decision applied repeatedly/.test(ntxt));
 check("(N) the priority split renders with real tab names",

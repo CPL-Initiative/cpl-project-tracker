@@ -139,11 +139,8 @@
 
   /* tmc */
   .op-tmc { border-radius:15px; }
-  .op-problem { display:flex; flex-wrap:wrap; gap:16px; margin:0 0 38px; }
-  .op-stat { flex:1 1 150px; border:1px solid var(--op-line); border-radius:13px; padding:20px 18px; background:var(--op-panel); }
-  .op-stat .op-n { font-family:var(--op-serif); font-size:clamp(28px,4vw,40px); line-height:1; color:var(--op-amber); font-variant-numeric:tabular-nums; }
-  .op-stat.op-pain .op-n { color:var(--op-coral); }
-  .op-stat .op-k { font-family:var(--op-mono); font-size:11px; letter-spacing:.05em; color:var(--op-ink-soft); margin-top:9px; display:block; text-transform:uppercase; line-height:1.5; }
+  /* open figures, the look every COBI view shares (cpl-figs, commons_look.js), in this page's ink */
+  .op-problem.cpl-figs { --fig-ink:var(--op-ink); margin:0 0 38px; }
   .op-split { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start; }
   @media (max-width:820px){ .op-split { grid-template-columns:1fr; gap:26px; } }
   .op-splith { font-size:20px; margin:0 0 6px; }
@@ -401,11 +398,11 @@
             the Curriculum team is living right now — a stack of transfer degrees waiting for approval, and not much
             time to clear it. It does the tedious matching <em>and</em> gives reviewers a queue to work.</p>
         </div>
-        <div class="op-problem op-reveal">
-          <div class="op-stat op-pain"><span class="op-n">200+</span><span class="op-k">transfer degrees<br>awaiting approval</span></div>
-          <div class="op-stat"><span class="op-n">45</span><span class="op-k">official state<br>degree templates</span></div>
-          <div class="op-stat"><span class="op-n">143,000+</span><span class="op-k">college courses<br>indexed to match</span></div>
-          <div class="op-stat"><span class="op-n">115</span><span class="op-k">colleges' catalogs<br>already loaded</span></div>
+        <div class="op-problem op-reveal cpl-figs">
+          <div><span class="n">200+</span> <span class="l">transfer degrees<br>awaiting approval</span></div>
+          <div><span class="n">45</span> <span class="l">official state<br>degree templates</span></div>
+          <div><span class="n">143,000+</span> <span class="l">college courses<br>indexed to match</span></div>
+          <div><span class="n">115</span> <span class="l">colleges' catalogs<br>already loaded</span></div>
         </div>
         <div class="op-split">
           <div class="op-reveal">

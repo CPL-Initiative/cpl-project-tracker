@@ -91,6 +91,14 @@ async function open(html, team) {
   check("⭐ a link inside a sentence is a little bolder, in the room it took", /:is\(p,li,dd,figcaption,footer,li > span\) > a:not\(\.where a,nav a,\[data-piece-band\] a\)\{font-weight:600;letter-spacing:-\.01em\}/.test(screen));
   check("a line drawn as a word's bottom border is clear at rest and back under the pointer and at keyboard focus (the program map page)",
     /#barClose\)\{color:var\(--link,var\(--cobalt\)\);border-bottom-color:transparent\}/.test(screen) && /#barClose\):is\(:hover,:focus-visible\)\{border-bottom-color:currentcolor\}/.test(screen));
+  // A piece's row of figures stands open, as on COBI's opening page: no box, border or shadow, and two even columns on a phone. Only a row a piece marks
+  // as a list takes it: the adult education page draws its own figures, some of them buttons with a bar under the one in use.
+  const fig = (screen.match(/\[role="list"\] > :is\(\.fact,\.fig\)\{([^}]*)\}/) || [])[1] || "";
+  check("⭐ a piece's figures stand open", /padding:0;background:none;border:0;border-radius:0;box-shadow:none/.test(fig), fig);
+  check("⭐ two even columns on a phone, and every rule keeps to a row marked as a list",
+    /@media screen and \(max-width:560px\)\{:root\[data-piece-links\] \[role="list"\]:has\(> :is\(\.fact,\.fig\)\)\{gap:20px;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\}/.test(screen) &&
+    (screen.match(/[^{}]*\.(?:fact|fig)\b[^{}]*(?=\{)/g) || []).every((s) => /\[role="list"\]/.test(s) || /:is\(\.fact a,\.fig b a/.test(s)));
+  check("the name under a number that is a link takes the line under the pointer", /\.fig:has\(a:is\(:hover,:focus-visible\)\) > span\{text-decoration:underline/.test(screen));
   check("paper keeps its lines", !/data-piece-links/.test(css.slice(0, css.indexOf("@media screen"))));
   // The Credential Catalog and My CPL Story carry the class in their own markup and color their own words: "Counted for the filters below." sits on a white
   // chip there, and read white on white while these rules reached every band.
