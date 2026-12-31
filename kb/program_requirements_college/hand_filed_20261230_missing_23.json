@@ -230,11 +230,12 @@
      "public": false,
      "flags": [
       "current_catalog_prints_totals_only",
+      "places_none_of_list",
       "courses_not_read"
      ],
      "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/cal-getc-fall-2026",
      "outcomes": 5,
-     "sha256": "5df3d982dbd4e3c8ffbaf01eda98f85db667da6deb03f3322cef3385d8ab6fc8"
+     "sha256": "8752599384710a2df396d595fddf5338788f9c2766a33ab2a28fd6fd8611af37"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"De Anza College\" -f only=10131,23075,30957,39306,45279"

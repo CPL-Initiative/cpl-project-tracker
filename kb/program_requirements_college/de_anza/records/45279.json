@@ -1956,6 +1956,7 @@
   "machine_bar": 0,
   "flags": [
    "current_catalog_prints_totals_only",
+   "places_none_of_list",
    "courses_not_read"
   ],
   "parser_issues": [],
@@ -1966,7 +1967,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "3ddea1c444b3c948b76a8ad4cae79cbd1969fcfb8d829a0e02cc6b52d981be0f",
+  "staged_sha256": "737083ef0a3e5d45cdb8e6e0d32159ab5e26c2bf82f595ca2dbdd0b10a4f0c85",
   "parser_notes": [
    "the program's own page: 1 list, 0 course rows, 5 outcomes"
   ],

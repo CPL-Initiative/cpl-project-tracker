@@ -43,6 +43,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       and Porterville (7 each); the words of its records: tests/missing_records_s880w_test.py
   kb/reference/programs/catalog_check_round_s880x_2026-12-30.json   Los Angeles City, San Diego Mesa and West Valley (6 each), Chabot,
       Moorpark, Ventura, the Siskiyous and Taft (5 each); the words of its records: tests/missing_records_s880x_test.py
+  kb/reference/programs/catalog_check_round_s880y_2026-12-30.json   Coalinga, De Anza, Foothill, Madera and Moreno Valley (5 each),
+      American River, Compton and Reedley (4 each); the words of its records: tests/missing_records_s880y_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -185,6 +187,14 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "ventura": re.compile(r"list of \d+ names, programs and departments together"),
     "college_of_the_siskiyous": re.compile(r"list of \d+ degrees and certificates"),
     "taft": re.compile(r"list of \d+ degrees and certificates"),
+    "coalinga": re.compile(r"list of programs names '[^']+' with the award"),
+    "de_anza": re.compile(r"own page of the 2026-2027 catalog prints '[^']+' with the award"),
+    "foothill": re.compile(r"list of degrees and certificates names '"),
+    "madera": re.compile(r"table 'Associate Degree and Certificate Programs' names '"),
+    "moreno_valley": re.compile(r"list of \d+ programs"),
+    "american_river": re.compile(r"list of \d+ degrees and certificates \(PDF pp\.\d"),
+    "compton": re.compile(r"table of degrees and certificates \(PDF p\.\d"),
+    "reedley": re.compile(r"menus of the catalog's \d+ departments name"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -419,6 +429,12 @@ PINS = {
                      "Moorpark College": 5, "Ventura College": 5, "College of the Siskiyous": 5, "Taft College": 5},
         "answers": {"a": 23, "c": 19, "d": 1}, "freed": ["37831", "41927", "41990", "45741"], "own_gap": [("taft", "38661")],
         "unread": ["45363", "46197", "46319"], "renames": [], "batch": HF.MISSING_22, "records": 23, "public": 20, "replaced": []},
+    "catalog_check_round_s880y_2026-12-30.json": {
+        "colleges": {"Coalinga College": 5, "De Anza College": 5, "Foothill College": 5, "Madera College": 5, "Moreno Valley College": 5,
+                     "American River College": 4, "Compton College": 4, "Reedley College": 4},
+        "answers": {"a": 29, "b": 1, "c": 7}, "freed": ["06104", "11042", "31970", "34003", "16714", "37970", "38172", "38175"],
+        "own_gap": [], "renames": [], "batch": HF.MISSING_23,
+        "records": 29, "public": 26, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -436,9 +452,12 @@ for path in B.MISSING_RECORDS_ROUNDS:
 twice = [k for k, n in collections.Counter((r["slug"], r["cn"]) for d in ROUNDS.values() for r in d["programs"]).items() if n > 1]
 check(not twice, "no program is in two of these rounds: %r" % twice[:5])
 COLS = {s: G.read_college_dir(os.path.join(COLLEGE_DIR, s)) for s in {r["slug"] for d in ROUNDS.values() for r in d["programs"]}}
-COUNTED = dict(OWN)     # and the second listing of a title and award whose other listing has the course list (named_gap)
+# and the second listing of a title and award whose other listing has the course list (named_gap). A program with a record on file is one to
+# load, and the census gives it no such label: De Anza's catalog prints its certificate of 49 units (23075) and its certificate of 18 (30956),
+# both Automotive Chassis Technology, each on a page of its own.
+COUNTED = dict(OWN)
 COUNTED.update({(r["college"], r["cn"]): "listed_twice" for d in ROUNDS.values() for r in d["programs"]
-                if (G.named_gap(COLS[r["slug"]], r["cn"], "no_closed_list", r["title"]) or ("",))[0] == "listed_twice"})
+                if not r.get("record") and (G.named_gap(COLS[r["slug"]], r["cn"], "no_closed_list", r["title"]) or ("",))[0] == "listed_twice"})
 everywhere = B.not_in_catalog_round()
 for path in B.MISSING_RECORDS_ROUNDS:
     name, rest = os.path.basename(path), tuple(p for p in B.MISSING_RECORDS_ROUNDS if p != path)
