@@ -160,17 +160,24 @@
   function td(k, label) { var x = el("td", null, k); x.setAttribute("data-l", label); return x; }
   function th(k) { var x = el("th", null, k); x.setAttribute("scope", "row"); return x; }
 
-  // The colleges that already teach toward it, for credit: each can be asked. The list comes with the classes' own file.
+  // A list whose file could not be read says so under its own heading.
+  function unread(ctx, host, heading, what) {
+    if (now === ctx) R().fill(host, [heading, el("p", null, "The " + what + " did not load. Reload to try again.")]);
+  }
+  // The colleges that already teach toward it, for credit: each can be asked. The list comes with the classes' own file:
+  // null where that file could not be read, none where it names no college.
   function paintTeaches(m, ctx, c) {
-    var host = el("div", "cplpcr-teach"), ask = m.ask && !m.ask.review;
+    var host = el("div", "cplpcr-teach"), ask = m.ask && !m.ask.review, head = el("h4", "cplpf-h3", "Colleges that teach it");
+    function failed() { unread(ctx, host, head, "colleges"); }
     ctx.teaches(m.title).then(function (list) {
-      if (now !== ctx || !list || !list.length) return;
-      R().fill(host, [el("h4", "cplpf-h3", "Colleges that teach it")].concat(table("Colleges that teach toward " + m.title, ["College", "Courses"].concat(ask ? ["Request"] : []), list, FEW, function (r) {
+      if (!list) return failed();
+      if (now !== ctx || !list.length) return;
+      R().fill(host, [head].concat(table("Colleges that teach toward " + m.title, ["College", "Courses"].concat(ask ? ["Request"] : []), list, FEW, function (r) {
         var b = ask ? F().word("Request", function () { ctx.request(c, b, r.college); }) : null;
         if (b) b.setAttribute("aria-label", "Request: " + m.title + " at " + r.college);
         return [th([F().word(r.college, function () { ctx.go({ college: r.college, cred: m.title }); })]), td(W().said(few(r.codes)), "Courses")].concat(b ? [td([b], "Request")] : []);
       })));
-    }, function () {});
+    }, failed);
     return host;
   }
   function paintCredit(m, ctx, c) {
@@ -216,9 +223,8 @@
           return [th([F().word(p.title, function () { ctx.go({ college: ctx.college, control: p.control }); })]), td(w.award(p.award) || p.award, "Award"), td(w.said(p.codes), "Courses")];
         }))));
     }, function () {
-      if (now !== ctx) return;
-      V.key = null;   // opened again, the page asks again
-      R().fill(V.programs, [R().heading("Programs"), el("p", null, "The programs did not load. Reload to try again.")]);
+      if (now === ctx) V.key = null;   // opened again, the page asks again
+      unread(ctx, V.programs, R().heading("Programs"), "programs");
     });
   }
   function paintClasses(m, ctx) {

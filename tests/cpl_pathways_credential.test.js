@@ -63,6 +63,11 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
   check("⭐ (g) and its own Request, spoken with the college", JSON.stringify(askedOf) === JSON.stringify([["Forklift operator", "Norco College"]]) && body(page, 0)[1].querySelector("td button").getAttribute("aria-label") === "Request: Forklift operator at Norco College", askedOf);
   const rel = body(page, 0, 1).map((r) => txt(r.cells[0]));
   check("(g) related credit lists the Catalog's colleges, the picked one first, and passes over a title the Catalog lost", rel[0] === "Chaffey College" && !/lost/.test(txt(part(page, 0))), rel);
+  for (const [name, teaches, want] of [["could not be read", () => Promise.resolve(null), true], ["was refused", () => Promise.reject(new Error("no file")), true], ["names no college", () => Promise.resolve([]), false]]) {
+    page = C.draw(Object.assign(ctxOf(p, c), { name: NONE.t, college: "Norco College " + name, teaches })); await tick(); await tick();
+    const said = /Colleges that teach it ?The colleges did not load\. Reload to try again\./.test(txt(part(page, 0)));
+    check("⭐ (g) a list whose file " + name + (want ? " says so under its heading" : " leaves no heading and no message"), said === want && /Colleges that teach it/.test(txt(part(page, 0))) === want && /Related credit/.test(txt(part(page, 0))), txt(part(page, 0)).slice(0, 220));
+  }
   m = C.model(ctxOf(p), EMT); check("(g) a credential with credit has no related list", m.related.length === 0);
 
   const could = EMT.c.find((x) => name(x[0]) === "Crafton Hills College");
