@@ -6,15 +6,16 @@
  "source": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
  "read_date": "2026-12-31",
  "read_runs": [
-  "52886227726"
+  "52886227726",
+  "52889235215"
  ],
  "places": "kb/program_outcomes_places/american_river.json",
- "text_sha256": "fb47b7291501d0def2f900b17601596f2517623cfae828e0fec9b17cd2bf015c",
+ "text_sha256": "94d282791ffbf0a8046abe863a48ff724d514cfd2d87ef3c2139ab2c0c55dbe4",
  "counts": {
-  "programs": 8,
-  "with_outcomes": 8,
+  "programs": 9,
+  "with_outcomes": 9,
   "with_control_number": 0,
-  "outcomes": 65
+  "outcomes": 70
  },
  "programs": [
   {
@@ -193,6 +194,40 @@
    "named": [
     "Elevator Apprenticeship Level IV",
     "Certificate"
+   ]
+  },
+  {
+   "key": "p.375 Automotive Component Service Technician – Certificate",
+   "title": "Automotive Component Service Technician",
+   "award": "Certificate",
+   "control_number": null,
+   "department": null,
+   "address": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=375",
+   "heading": "Student Learning Outcomes",
+   "lines": [
+    "Student Learning Outcomes",
+    "Upon completion of this program, the student will be able to:",
+    "• diagnose and repair automotive major automotive",
+    "components.",
+    "• describe the relationship between automotive",
+    "components.",
+    "• complete service and repair tasks to industry time and",
+    "quality standards.",
+    "• follow Federal Environmental Protection Agency (EPA)",
+    "guidelines for handling and use of hazardous material",
+    "found in an automotive shop.",
+    "• demonstrate safe work practices in the auto shop."
+   ],
+   "outcomes": [
+    "diagnose and repair automotive major automotive components.",
+    "describe the relationship between automotive components.",
+    "complete service and repair tasks to industry time and quality standards.",
+    "follow Federal Environmental Protection Agency (EPA) guidelines for handling and use of hazardous material found in an automotive shop.",
+    "demonstrate safe work practices in the auto shop."
+   ],
+   "named": [
+    "Automotive Component Service",
+    "Technician Certificate"
    ]
   },
   {

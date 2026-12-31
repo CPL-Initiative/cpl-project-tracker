@@ -1,0 +1,21 @@
+{
+ "_readme": "The learning outcomes Los Angeles Valley College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Los Angeles Valley College",
+ "slug": "los_angeles_valley",
+ "road": "catalog_pdf",
+ "source": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726",
+  "52889235215"
+ ],
+ "places": "kb/program_outcomes_places/los_angeles_valley.json",
+ "text_sha256": "e875326240301f34a8b7315ea795f1ae89f9c4bd232b229bad08521956ac3304",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}

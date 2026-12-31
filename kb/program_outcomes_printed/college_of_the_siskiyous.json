@@ -6,16 +6,43 @@
  "source": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/2026-27cataloghomepage",
  "read_date": "2026-12-31",
  "read_runs": [
-  "52748676871"
+  "52748676871",
+  "52889235215"
  ],
  "places": "kb/program_outcomes_places/college_of_the_siskiyous.json",
  "counts": {
-  "programs": 1,
-  "with_outcomes": 1,
+  "programs": 2,
+  "with_outcomes": 2,
   "with_control_number": 0,
-  "outcomes": 12
+  "outcomes": 15
  },
  "programs": [
+  {
+   "key": "Artificial Intelligence Skill Building – None",
+   "title": "Artificial Intelligence Skill Building",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,program,artificial-intelligence-skill-building-fall-2026?tenant=siskiyous.elumenapp.com",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "BA 0501: Introduction to Artificial Intelligence",
+    "Apply prompt engineering techniques to effectively use AI tools for a range of professional tasks.",
+    "Utilize AI applications to streamline and automate common business and office functions, such as document creation, meeting organization, and task management.",
+    "Interpret and analyze data using AI-assisted methods to support decision-making and business insights."
+   ],
+   "outcomes": [
+    "Apply prompt engineering techniques to effectively use AI tools for a range of professional tasks.",
+    "Utilize AI applications to streamline and automate common business and office functions, such as document creation, meeting organization, and task management.",
+    "Interpret and analyze data using AI-assisted methods to support decision-making and business insights."
+   ],
+   "named": [
+    "Artificial Intelligence Skill Building",
+    "Career Development and College Preparation (CDCP)"
+   ],
+   "page_sha256": "523fc8c689e01134d5e04ec11c29b01ac1d35d664277012adb366a9e1555c65c"
+  },
   {
    "key": "Foundations for Academic Success – None",
    "title": "Foundations for Academic Success",

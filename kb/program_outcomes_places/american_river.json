@@ -5,7 +5,8 @@
  "source": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
  "read_date": "2026-12-31",
  "read_runs": [
-  "52886227726"
+  "52886227726",
+  "52889235215"
  ],
  "lists": [
   {
@@ -127,6 +128,21 @@
      "award": "Certificate",
      "control_number": null,
      "named": "182:40-41"
+    }
+   ]
+  },
+  {
+   "heading": "375:1",
+   "lead": "375:2",
+   "outcomes": "375:3-4; 5-6; 7-8; 9-11; 12",
+   "then": "Career Information",
+   "programs": [
+    {
+     "record": "20119",
+     "title": "Automotive Component Service Technician",
+     "award": "Certificate",
+     "control_number": null,
+     "named": "374:57-58"
     }
    ]
   }

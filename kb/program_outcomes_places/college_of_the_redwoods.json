@@ -1,0 +1,20 @@
+{
+ "_readme": "Where College of the Redwoods prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/college_of_the_redwoods.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "College of the Redwoods",
+ "slug": "college_of_the_redwoods",
+ "source": "https://redwoods.elumenapp.com/catalog/2026-2027/",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884639652",
+  "52889235215"
+ ],
+ "lists": [],
+ "without": {
+  "33453": "its catalog page has the outcomes heading and no outcome under it",
+  "45557": "its catalog page has the outcomes heading and no outcome under it",
+  "45595": "its catalog page has the outcomes heading and no outcome under it"
+ },
+ "outside": {
+  "31005": "the state lists the program as active for teach-out only, not active"
+ }
+}

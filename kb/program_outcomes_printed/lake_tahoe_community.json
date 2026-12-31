@@ -1,0 +1,19 @@
+{
+ "_readme": "The learning outcomes Lake Tahoe Community College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Lake Tahoe Community College",
+ "slug": "lake_tahoe_community",
+ "road": "catalog_page",
+ "source": "https://ltcc.elumenapp.com/catalog/2026-2027/",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52889235215"
+ ],
+ "places": "kb/program_outcomes_places/lake_tahoe_community.json",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}
