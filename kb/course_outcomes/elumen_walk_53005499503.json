@@ -1,14 +1,14 @@
 {
  "run": "53005499503",
- "at": "2026-12-31T17:43:14Z",
+ "at": "2026-12-31T18:16:47Z",
  "tenants": [
   {
-   "tenant": "cabrillo",
+   "tenant": "mjc",
    "signed_in": true,
-   "departments": 72,
-   "listed": 1528,
+   "departments": 131,
+   "listed": 1311,
    "deactivated": 0,
-   "read": 1528,
+   "read": 1311,
    "unread": 0,
    "stopped": null
   }
