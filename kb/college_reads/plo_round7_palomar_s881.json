@@ -1,0 +1,120 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Palomar College. 24 active programs hold a catalog record with a course list and no outcomes. Two of their pages are read already (run 52642965300). Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Palomar College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-SheetMetal-AS-CA",
+   "why": "05146 Apprenticeship-Sheet Metal; 22545 Apprenticeship-Sheet Metal",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/SpeechCommunication-AA",
+   "why": "05196 Speech Communication",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-Carpentry-AS-CA",
+   "why": "08929 Apprenticeship-Carpentry; 22528 Apprenticeship-Carpentry",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-DrywallLather-AS-CA",
+   "why": "10883 Apprenticeship-Drywall/Lather; 22537 Apprenticeship-Drywall/Lather",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-SoundTechnician-AS-CA",
+   "why": "15493 Apprenticeship-Sound Technician; 22533 Apprenticeship-Sound Technician",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-AcousticalInstaller-AS-CA",
+   "why": "16889 Apprenticeship-Acoustical Installer; 22539 Apprenticeship-Acoustical Installer",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-InsideWireman-AS-CA",
+   "why": "16969 Apprenticeship-Inside Wireman; 22530 Apprenticeship-Inside Wireman",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-Plasterer-AS-CA",
+   "why": "17591 Apprenticeship-Plasterer; 22538 Apprenticeship-Plasterer",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJustice-AST",
+   "why": "32940 Administration of Justice",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WoodworkingFundamentals-CA",
+   "why": "33736 Woodworking Fundamentals",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-IntelligentTransportationSystems-AS-CA",
+   "why": "36764 Apprenticeship-Intelligent Transportation Systems; 36765 Apprenticeship-Intelligent Transportation Systems",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/Pre-Apprenticeship-CertificateCompetency",
+   "why": "36802 Pre-Apprenticeship",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ScreenPrinterI-CA",
+   "why": "42250 Screen Printer I",
+   "capture_view": true
+  }
+ ]
+}

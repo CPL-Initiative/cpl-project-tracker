@@ -1,0 +1,88 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Skyline College. 14 active programs hold a catalog record with a course list and no outcomes. One of their pages is read already (run 52200521969). Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Skyline College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/biotechnology-as.php",
+   "why": "07636 Biotechnology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/automotive-chassis-alignment-and-brake-technology-ca.php",
+   "why": "10525 Automotive Chassis Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php",
+   "why": "18608 Interdisciplinary Studies (Opt I): Arts & Humanities; 18612 Interdisciplinary Studies (Opt II,III,IV): Arts & Humanities",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-letters-and-science-aa.php",
+   "why": "18609 Interdisciplinary Studies (Opt I): Letters & Science; 18613 Interdisciplinary Studies (Opt II,III,IV): Letters & Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-natural-sciences-aa.php",
+   "why": "18611 Interdisciplinary Studies (Opt I): Social & Natural Sciences; 18615 Interdisc Studies (Opt II,III,IV): Social & Natural Sciences",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-behavioral-sciences-aa.php",
+   "why": "18682 Interdisc. Studies (Opt I): Social & Behavioral Sciences; 18683 Inter. Studies (Opt II,III,IV): Social & Behavioral Sciences",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-health-and-physical-education-aa.php",
+   "why": "18827 Interdisciplinary Studies (Opt 1): Health & Physical Educ",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/geology-for-transfer-as-t.php",
+   "why": "32293 Geology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/social-justice-studies-for-transfer-aa-t.php",
+   "why": "37144 Social Justice Studies",
+   "capture_view": true
+  }
+ ]
+}

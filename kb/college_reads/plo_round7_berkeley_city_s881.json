@@ -1,0 +1,196 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Berkeley City College. 22 active programs hold a catalog record with a course list and no outcomes. Two of their pages are read already (run 52701726448). Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Berkeley City College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40014",
+   "why": "31138 English",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/41010",
+   "why": "31835 Elementary Teacher Education",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40071",
+   "why": "31984 Political Science",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39985",
+   "why": "33548 Economics",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/41007/40939/41092",
+   "why": "35267 Multimedia Arts Core",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39970",
+   "why": "37851 Art History",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40073",
+   "why": "39386 Sociology",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40065",
+   "why": "39856 Anthropology",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39984",
+   "why": "41766 Business Administration 2.0",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40068",
+   "why": "41794 History",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40072",
+   "why": "41795 Psychology",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40067",
+   "why": "41796 Global Studies",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40015",
+   "why": "41834 Child and Adolescent Development",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40074",
+   "why": "41867 Social and Human Service Work Readiness",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40066",
+   "why": "41869 Community Health Worker",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40061",
+   "why": "41902 Biology",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40797",
+   "why": "42381 Social Work and Human Services",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40911",
+   "why": "42838 Physics",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39972",
+   "why": "43006 Communication Studies 2.0",
+   "cq_view": true,
+   "cq_catalog": 10327
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/41176",
+   "why": "43827 Advanced Virtual Production",
+   "cq_view": true,
+   "cq_catalog": 10327
+  }
+ ]
+}
