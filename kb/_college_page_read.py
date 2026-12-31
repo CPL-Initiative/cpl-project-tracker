@@ -1160,6 +1160,12 @@ def refusal(rec: dict) -> str | None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from _text_only_log import text_only_log
+    with text_only_log():
+        return read_plan(argv)
+
+
+def read_plan(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if not argv:
         print(__doc__)
