@@ -14440,9 +14440,12 @@
   // late — the requirement is simply not due. A read that fails is treated as
   // NOT passed: the softer framing is the safe default, and a clock error must
   // never accuse 115 colleges.
+  // The day ends in California, not in Greenwich: read as UTC it ended at 3:59 PM
+  // Pacific, with eight hours of it left (S881). An offset of -08:00 is midnight in
+  // winter and 1 AM in summer, so a college is never late early.
   function partDeadlinePassed() {
     try {
-      var d = Date.parse(participationDeadline() + "T23:59:59Z");
+      var d = Date.parse(participationDeadline() + "T23:59:59-08:00");
       return isFinite(d) && Date.now() > d;
     } catch (e) { return false; }
   }
