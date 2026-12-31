@@ -44,8 +44,26 @@
   "file": "tests/outcome_statements_sql_proof.py",
   "checks": "25 of 25, the database half included",
   "run_on": "2026-12-30, a throwaway PostgreSQL 16 on the worker's machine",
-  "in_ci": "suite (1) of js-tests.yml runs it on every head; the count it printed for the reviewed head stands in the body of pull request 5899"
+  "in_ci": "lints (1) of js-tests.yml runs it on every head; the count it printed for the reviewed head stands in the body of pull request 5899"
  },
  "if_the_first_fill_runs_out_of_time": "The file's limit is 280 seconds, under the runner's own 300-second wait for an answer. Past it the whole file rolls back: no table, no function, nothing half made, and the page goes on as before.",
- "applied": null
+ "applied": {
+  "at": "2026-12-30 23:34 UTC",
+  "by": "supabase-migrate.yml run 52862941994, after #5904 merged",
+  "check_after": {
+   "slo": {
+    "statements": 244193,
+    "in_two_or_more": 30500,
+    "at_two_or_more_colleges": 9679,
+    "ids_short": 0
+   },
+   "plo": {
+    "statements": 48619,
+    "in_two_or_more": 14409,
+    "at_two_or_more_colleges": 1793,
+    "ids_short": 0
+   }
+  },
+  "nightly_refresh": "2026-12-30_s881_outcome_statements_schedule.sql applied through the connector on 2026-12-30: cron.job holds outcome-statements-nightly, 47 3 * * *, active (read live)"
+ }
 }
