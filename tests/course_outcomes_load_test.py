@@ -1289,6 +1289,44 @@ def _():
     assert load.family_split([plain], {key: [{"flags": []}]}) == ([plain], []), "only family rows are held here"
 
 
+@check("GUARD: a page read again gives its newest read's lists alone: Shasta's FIRS 70 loads its own objectives, never the topic an "
+       "older read filed; a list found again stays, and a read asked for another college drops nothing")
+def _():
+    page = "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4659?entityType=Course&reportId=1"
+    topic = ["Fire service history", "Station duties"]
+    own = ["Recognize the components of career preparation and goal setting.", "Complete a job application."]
+    slo = ["Identify fire department resource capabilities.", "Describe the elements of fire protection."]
+
+    def doc(run, at, objectives, outcomes=slo, slugs="shasta", status=200, collects=("slo", "objective")):
+        return {"run": run, "at": at, "slugs": slugs, "part": 1, "of": 1, "complete": True, "collects": list(collects), "rows": [
+            {"code": "FIRS 70", "title": "Fire Protection Organization", "course_id": 4659, "report": page, "named_by": ["shasta"],
+             "status": status, "shape": "list" if outcomes else "none", "heading": "Student Learning Outcomes", "lead": None,
+             "outcomes": outcomes, "maps_to": None, "fingerprint": load.fingerprint(outcomes) if outcomes else None,
+             "objectives": objectives, "objectives_heading": "Objectives" if objectives else None, "objectives_lead": None,
+             "objectives_fingerprint": load.fingerprint(objectives) if objectives else None}]}
+
+    def rows(*docs):
+        with tempfile.TemporaryDirectory() as folder:
+            paths = []
+            for d in docs:
+                paths.append(os.path.join(folder, "read_%s_p1of1.json" % d["run"]))
+                json.dump(d, open(paths[-1], "w"))
+            got, left = load.rows_from(paths, "shasta")
+        return sorted((r["kind"], r["outcomes"][0], r["read_run"]) for r in got), [(x.get("kind"), x["why"]) for x in left]
+    old = doc("43168135589", "2026-11-11T09:00:00Z", topic)
+    new = doc("53046982126", "2026-12-31T22:18:43Z", own)
+    again = [("objective", "read 53046982126 opened the page again and holds another list")]
+    want = [("objective", own[0], "53046982126"), ("slo", slo[0], "43168135589")]   # a list found twice keeps its first run
+    assert rows(old, new) == (want, again), rows(old, new)
+    assert rows(new, old)[0][0] == want[0] and rows(new, old)[1] == again, rows(new, old)   # the date decides, not the order
+    gone = rows(old, doc("53046982126", "2026-12-31T22:18:43Z", []))
+    assert gone == ([want[1]], [("objective", "read 53046982126 opened the page again and finds no list of this kind on it")]), gone
+    for newer in (doc("53046982126", "2026-12-31T22:18:43Z", own, slugs="lassen"), doc("53046982126", "2026-12-31T22:18:43Z", [], outcomes=[], status=500)):
+        assert ("objective", topic[0], "43168135589") in rows(old, newer)[0], rows(old, newer)
+    one = doc("53046982126", "2026-12-31T22:18:43Z", own, outcomes=[], collects=("objective",))
+    assert want[1] in rows(old, one)[0], ("a read of objectives alone says nothing of the SLOs", rows(old, one))
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):
