@@ -451,7 +451,7 @@ async function cobiFrontChecks(page) {
    rest of COBI's header is gone, the band runs from the top of the window with the row on it, and each card's count and title are one
    line in one size; on a phone a title may stand beneath its count and is never cut. The words on the row, the band and the card in use
    are read against the page's own pixels, since the light behind them is a picture to every other measure. Then a press on the view the
-   visit came from, which brings the whole header back. */
+   visit came from, which brings the whole header back, and a college's panel, which the view makes room for. */
 async function seedCollectionsRow(page, theme, panel) {   /* past the team phrase, where a card has its count beside its title */
   await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
   await page.evaluate(() => { if (location.hash !== "#commons/lists/subjects") location.hash = "commons/lists/subjects"; });
@@ -506,6 +506,13 @@ async function collectionsRowChecks(page, theme) {
   await page.waitForTimeout(900);
   const back = await page.evaluate(() => ({ at: location.hash, header: [".cfr-bar", ".cfr-menu", ".cfr-over"].map((q) => document.querySelector(q).getBoundingClientRect().height > 0), on: document.activeElement.className }));
   say("Tab reaches Skip to the page, COBI and Exhibits; Enter opens Exhibits with COBI's whole header and the keyboard on the view", walked.join() === "Skip to the page,COBI,Exhibits" && back.at === "#exhibits" && back.header.join() === "true,true,false" && /cpl-main/.test(back.on), { walked, back });
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await seedCommonsDataOpen(page, theme, "panel");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
+  const stands = await page.evaluate(() => { const [row, band, bar, panel] = [".cfr-over", ".ccol-head", "#cmf-cview", "#cdd-panel"].map((q) => document.querySelector(q).getBoundingClientRect()); return { row: row.bottom, band: [band.left, band.right], bar: [bar.left, bar.right], panel: [panel.left, panel.top], sideways: document.documentElement.scrollWidth - innerWidth }; });
+  say("a college's panel opens under the row and beside the band and the bottom bar, over neither", Math.abs(stands.panel[1] - stands.row) < 1 && stands.band[0] < 1 && Math.abs(stands.band[1] - stands.panel[0]) < 1 && stands.bar[0] > 0 && stands.bar[1] <= stands.panel[0] && stands.sideways <= 0, stands);
   return out;
 }
 /* Every college's name where it stands, on the mountains and under the bars: all of them there, ten pixels or a phone's
