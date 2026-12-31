@@ -200,6 +200,33 @@ def build(core: dict, adoption: dict) -> tuple[dict, dict]:
     return lists, {"families": report, "unplaced": sorted(unplaced), "unmatched": unmatched}
 
 
+# A class filed under a license it does not lead to. The groups were made by words, and two groups matched the wrong thing:
+# the nursing board's own name (Board of Vocational Nurses and Psychiatric Technicians) and the X-ray safety certificate of a
+# dental assistant. The words are looked for in the class's own name. Every class of both groups was read on December 30, 2026.
+OTHER_LICENSE = {
+    "psychiatric-technician": r"vocational nurs",
+    "radiologic-and-x-ray-technician": r"\bdental\b",
+}
+
+
+def refile(core: dict) -> list[tuple[str, str, str]]:
+    """Take each such class out of the wrong group, only when another group holds it too, so no class leaves the page."""
+    gone = []
+    for f in core["fams"]:
+        words = OTHER_LICENSE.get(f["id"])
+        if not words:
+            continue
+        others = {(q[0], q[1]) for g in core["fams"] if g is not f for q in g["progs"]}
+        out = [q for q in f["progs"] if re.search(words, q[1], re.I) and (q[0], q[1]) in others]
+        if not out:
+            continue
+        f["progs"] = [q for q in f["progs"] if q not in out]
+        f["programs"] = max(f["programs"] - len(out), 0)
+        f["consortia"] = min(f["consortia"], len({q[4] for q in f["progs"] if q[4]}))
+        gone += [(f["id"], q[0], q[1]) for q in out]
+    return gone
+
+
 def settle(core: dict) -> None:
     """Set what the page counts from its lists: each credential's status, and the noncredit programs' two totals."""
     own = {"credit": set(), "potential": set()}
@@ -257,6 +284,8 @@ def main() -> int:
         print("skipped (no canonical credential files exhibit %s): %s" % (ex, fid))
     for f in core["fams"]:
         f["potential"] = lists[f["id"]]
+    for fid, school, name in refile(core):
+        print("left %s, a class of another license: %s, %s" % (fid, school, name))
     settle(core)
     new = json.dumps(core, separators=(",", ":"))  # caep_core.json is compact JSON; keep it so
     if a.check:
