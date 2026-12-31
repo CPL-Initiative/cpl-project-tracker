@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 326,
+    "rows": 327,
     "frees": 21358,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -11,7 +11,7 @@
       "courses": 21358,
       "credentials": 847,
       "other": 5003,
-      "programs": 2364
+      "programs": 2365
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -31,8 +31,8 @@
         "frees": 9304
       },
       "programs_tool_gap": {
-        "rows": 6,
-        "frees": 1291
+        "rows": 7,
+        "frees": 1292
       },
       "outline_gap_split": {
         "rows": 2,
@@ -8695,6 +8695,34 @@
       ],
       "pillar": "Build",
       "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-mpc-cal-getc-s881",
+      "key": "hunt-programs-mpc-cal-getc-s881",
+      "kind": "programs_tool_gap",
+      "college": "Monterey Peninsula College",
+      "pillar": "Collect",
+      "source": "kb/program_requirements_college/monterey_peninsula/capture.json (run 47643034868 of December 6, 2026), which names the certificate's page and left it unfiled as a general education page",
+      "reason": "Monterey Peninsula's 2026-2027 online catalog has a page titled 'General Education: California General Education Transfer Curriculum (Cal-GETC), Certificate of Achievement', and the state's program 45371 has no catalog record. The read of December 6, 2026 kept the page's address and none of its text. The site answered the reads of December 25 and 27 with a bot check, and its host is on kb/reference/blocked_hosts.json, so the round of December 31, 2026 asked the site for nothing. The row hunt-programs-mpc-catalog-challenge-s878n holds the question of whether the host may leave that list.",
+      "examples": [
+        "https://catalog.mpc.edu/programs-study/general-education/general-education-calgetc-coa/ (the site answers our reader with a bot check)"
+      ],
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-13",
+      "owner": "A person supplies the page, or the host leaves the blocked list; then COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "programs"
+      },
+      "leaves_when": "45371 has a record of the certificate's own page, or the round's file says that the current catalog does not print it.",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "from": "S881, round s880z (kb/reference/programs/catalog_check_round_s880z_2026-12-31.json)",
+      "examples_note": "one item"
     },
     {
       "area": "programs",
