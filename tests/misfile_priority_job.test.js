@@ -6,7 +6,7 @@
 //       (ten per message, the recommendation first, departments and never TOP). Red when the job falls back to one at a time;
 //   (2) ⭐ a file ruling takes its course off the count and off Start with, and reads as an act;
 //   (4) an unsure, later, puts the course back;
-//   (5) ⭐ every course ruled: the job leaves Sam's numbered list and says the next re-mint has them;
+//   (5) ⭐ every course ruled: the job needs no person, keeps its place in the list and says the next re-mint has them;
 //   (7) the inventory's order: likely, split, look, each by confidence, and every row with a course.
 // The answers saved in College Collections since the build are the round's to read (tests/commons_job_round.test.js).
 // Run from repo root: node tests/misfile_priority_job.test.js
@@ -44,8 +44,8 @@ const job = (doc) => doc.items.find((x) => x.id === "misfile");
   check("(2) ⭐ and reads as an act", one && one.sam_acted.length === 1 && one.sam_acted[0].what === "ruled " + ROWS[0].mid + " to " + ROWS[0].subject[0], one && one.sam_acted);
 
   const all = job(await build(ROWS.map((x) => rule(x, x.call === "split" ? "split" : x.call === "move" ? "move" : "keep"))));
-  check("(5) ⭐ every course ruled: off Sam's numbered list, waiting for the re-mint", all && all.list === "cobi" && all.list_n === null
-    && /ruled, waiting for the next re-mint/.test(all.metric) && all.needs_sam.awaiting === false, all && [all.list, all.metric]);
+  check("(5) ⭐ every course ruled: the job needs no person, and waits for the re-mint", all && all.list === "cobi" && all.waits_on === "cobi" && all.open_question === null && all.list_n > 0
+    && /ruled, waiting for the next re-mint/.test(all.metric) && all.needs_sam.awaiting === false, all && [all.list, all.waits_on, all.list_n, all.metric]);
 
   const back = job(await build([rule(ROWS[0], "move"), Object.assign(rule(ROWS[0], "unsure"), { at: "2030-01-01T00:00:00Z" })]));
   check("(4) a later unsure puts the course back", back && back.n === N, back && back.n);

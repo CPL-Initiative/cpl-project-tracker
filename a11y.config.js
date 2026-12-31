@@ -1665,7 +1665,7 @@ async function seedCommonsOutcomes(page, theme, tab) {
 }
 
 // The canonical lists' own tools (Sam, 2026-12-24): every list's key numbers open and one list hidden, then the AI Assist
-// panel with every item, its prompt and its two folded sections (COBI is working on, Settled and parked), or Arrange lists.
+// panel with every item, its prompt and its folded section (Done and parked), or Arrange lists.
 async function seedCommonsListsDesk(page, theme, which) {
   await seedCommonsLists(page, theme);
   await page.evaluate((w) => {
@@ -1674,7 +1674,7 @@ async function seedCommonsListsDesk(page, theme, which) {
     if (w === "ai") { one("#ccol-ai-open"); }
   }, which);
   await page.waitForTimeout(1500);
-  if (which === "ai") await page.evaluate(() => ["#ccol-ai-all", "#ccol-ai-copy", "#ccol-ai-cobi-b", "#ccol-ai-park-b"].forEach((s) => { const b = document.querySelector("#commons-root " + s); if (b) b.click(); }));
+  if (which === "ai") await page.evaluate(() => ["#ccol-ai-all", "#ccol-ai-copy", "#ccol-ai-park-b"].forEach((s) => { const b = document.querySelector("#commons-root " + s); if (b) b.click(); }));
   await page.waitForTimeout(400);
 }
 

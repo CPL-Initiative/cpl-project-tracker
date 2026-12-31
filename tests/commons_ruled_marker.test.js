@@ -112,10 +112,11 @@ const STAMP = { now: "2026-12-26T00:00:00Z", head: "0".repeat(40) };
       cor.Collect === "needs action" && cor.Curate === "waits on Collect" && cor.Connect === "waits on Collect"
         && pick.Collect === "done" && pick.Curate === "needs action" && pick.Connect === "waits on Curate", JSON.stringify([cor, pick]));
     check("(R8) ⭐ every item of the list says where Collect, Curate and Connect stand, each in words", doc.items.length > 0
-      && doc.items.every((it) => Object.keys(it.pillars).join() === "Collect,Curate,Connect" && Object.values(it.pillars).every((s) => /^(needs action|COBI is working on it|waits on (Collect|Curate)|done)$/.test(s))),
+      && doc.items.every((it) => Object.keys(it.pillars).join() === "Collect,Curate,Connect" && Object.values(it.pillars).every((s) => /^(needs action|COBI is working on it|waiting on the college|waits on (Collect|Curate)|done)$/.test(s))),
       doc.items.map((it) => it.id + " " + JSON.stringify(it.pillars)).slice(0, 3).join(" | "));
     check("(R8) a job that blocks the next wave is marked so, the held codes among them", held.wave === true && doc.items.filter((it) => it.wave).every((it) => /^(held|hunt|catalogs)$/.test(it.id)), doc.items.filter((it) => it.wave).map((it) => it.id).join());
-    const rank = (s) => s === "needs action" ? 3 : s === "COBI is working on it" ? 2 : /^waits on /.test(s) ? 1 : 0, busy = doc.card_items.filter((c) => c.jobs.length);
+    /* A college that holds a job reads so on it (Sam, 2026-12-31), behind COBI's work and ahead of a pillar that only waits. */
+    const rank = (s) => s === "needs action" ? 4 : s === "COBI is working on it" ? 3 : s === "waiting on the college" ? 2 : /^waits on /.test(s) ? 1 : 0, busy = doc.card_items.filter((c) => c.jobs.length);
     check("(R8) ⭐ a card reads each pillar at its open jobs' strongest state", busy.length > 0 && busy.every((c) => Object.keys(c.pillars).join() === "Collect,Curate,Connect"
       && Object.keys(c.pillars).every((p) => rank(c.pillars[p]) === Math.max(...doc.items.filter((it) => it.card === c.card).map((it) => rank(it.pillars[p]))))), busy.map((c) => c.card + " " + JSON.stringify(c.pillars)).join(" | "));
     check("(R8) ⭐ the held job's acts are its own rulings, newest first: Dec 1, 2026, approved, the code, its college and the code it files under", held.sam_acted.length === HELD_RULINGS.length

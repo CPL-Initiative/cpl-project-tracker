@@ -18,8 +18,8 @@
 //       opens #coci-lookup/list/seedless (the guard fails a list without one); batch 1 ranks first; the subject rulings
 //       made whose statewide filing COBI owes are COBI's job, with their held remint groups; the Courses goal line names
 //       the in-doubt cards and the disciplines to confirm.
-//   (E) ⭐ the held subject codes' job counts only what a decision frees (Sam, 2026-11-29). In one stage the job that frees
-//       more leads, and a tie goes to the one that blocks the next wave.
+//   (E) ⭐ the held subject codes' job counts only what a decision frees (Sam, 2026-11-29), at each college that holds one. The
+//       job that reaches more courses leads (Sam, 2026-12-31), and a tie goes to the one that blocks the next wave.
 //   (F) every job in plain words: no glyph, no internal name and no UTC stamp. ⭐ Each opens a live address on this site.
 //       ⭐ A bot's link is one scheme and one whole UUID, so a wrong id or scheme in the registry never makes another link
 //       (Sam, 2026-11-30). ⭐ The rulings a round reads live are read to the last page.
@@ -317,19 +317,21 @@ let base;
     { code: "AED", by_reason: { route_i_below_its_floor: 1 }, colleges: [{ college: "Cerritos College" }] }] } };
   const ten = await list(TEN), hj = ten.get("held") || {};
   check("(E) ⭐ the metric is what a decision frees (4 courses under 2 codes), never the 10 held in all", hj.name === "Pick a common subject code" && hj.metric === "2 local codes; a decision frees 4 courses for an M-ID", hj.metric);
-  check("(E) ⭐ it blocks the next wave and ranks by those 4 courses, a ruling a curator can make now", hj.wave === true && !!hj.rank && hj.rank.unit === "course" && hj.rank.courses === 4 && hj.rank.ready === 1 && hj.rank.score === 4, JSON.stringify(hj.rank));
+  check("(E) ⭐ it blocks the next wave, a curator can rule on it now, and its size is counted from the two codes a decision frees", hj.wave === true && hj.waits === "person" && hj.x === 4
+    && JSON.stringify(hj.covers) === JSON.stringify({ codes: [["Ohlone College", "RT"], ["Cerritos College", "AED"]] }), JSON.stringify([hj.wave, hj.waits, hj.x, hj.covers]));
   const note = hj.key ? ten.note(hj).split("\n") : [], after = (k) => note[note.findIndex((l) => l.indexOf(k) === 0) + 1];
   check("(E) ⭐ its prompt says one save is for one local code at one college, on its own line under the metric", after("Metric: ") === "One save is for one local code at one college.", note.slice(0, 5).join(" | "));
   check("(E) ⭐ the prompt gives the job, the metric, the view, the count, where to start, the ruling and what holds, in that order",
     note.slice(1).map((l) => (/^(Job|Metric|View|How it was counted|Start with|I can rule on|Holds): /.exec(l) || ["", "-"])[1]).join() === "Job,Metric,-,View,How it was counted,Start with,I can rule on,Holds,-"
     && note.indexOf("Start with: First row a decision frees: RT at Ohlone College.") > 0 && note.some((l) => /^How it was counted: kb\/status\/held_subject_codes\.json/.test(l)) && note.some((l) => /^Holds: The 6 courses with practicum/.test(l)), note.join(" | "));
 
-  /* The other job of its stage, given one local code with no common subject and n credit courses. */
-  const TITLES = J("kb/status/local_subject_titles.json"), planted = (n) => TITLES.columns.map((c) => ({ code: "ZZT", printed_name: "A planted code", credit_courses: n }[c] || null));
-  const stagePair = async (n) => (await list(Object.assign({}, TEN, { "kb/status/local_subject_titles.json": Object.assign({}, TITLES, { colleges: [{ slug: "ohlone", college: "Ohlone College", rows: [planted(n)] }] }) })))
-    .all.filter((j) => j.key === "held" || j.key === "codes").map((j) => j.key + " " + j.rank.score).join();
-  const tied = await stagePair(4), ahead = await stagePair(5);
-  check("(E) ⭐ in one stage the job that frees more leads, and a tie goes to the one that blocks the next wave", tied === "held 4,codes 4" && ahead === "codes 5,held 4", tied + " | " + ahead);
+  /* The other job a person answers by local code, given one code with no common subject: at the same size, then one course more. */
+  const TITLES = J("kb/status/local_subject_titles.json"), planted = TITLES.columns.map((c) => ({ code: "ZZT", printed_name: "A planted code", credit_courses: 4 }[c] || null));
+  const two = await list(Object.assign({}, TEN, { "kb/status/local_subject_titles.json": Object.assign({}, TITLES, { colleges: [{ slug: "ohlone", college: "Ohlone College", rows: [planted] }] }) }));
+  const ranked = (n) => two.F.jobItems(two.M, two.F.needsModel(two.M), Object.assign({}, two.M._opts, { sizeOf: (c) => (c && c.codes ? { courses: c.codes.some((x) => x[1] === "ZZT") ? n : 4 } : null) }))
+    .filter((j) => j.key === "held" || j.key === "codes").map((j) => j.key + " " + j.size.courses).join();
+  const tied = ranked(4), ahead = ranked(5);
+  check("(E) ⭐ the job that reaches more courses leads, and a tie goes to the one that blocks the next wave", tied === "held 4,codes 4" && ahead === "codes 5,held 4", tied + " | " + ahead);
 
   // ── (F) every job, in plain words ──
   const said = base.all.concat(bk.all, ten.all, badList.all, h36).map(words);
