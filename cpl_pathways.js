@@ -2791,7 +2791,11 @@
     return ol;
   }
   function outcomeDay(ts) { return statDay(ts); }
+  /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
+     (outline_links.js). A page that has not read that list links no report. */
+  function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
   function outcomeSource(url, words) {
+    url = sourcePage(url);
     if (!url) return words;
     var a = el("a", null, words);
     a.href = url; a.target = "_blank"; a.rel = "noopener";
@@ -6728,7 +6732,7 @@
       window.CPL_TABS.loadScript("cpl_pathways_credential.js", "CPL_PATHWAYS_CREDENTIAL", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_school.js", "CPL_PATHWAYS_SCHOOL", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_requests.js", "CPL_PATHWAYS_REQUESTS", pageLanded);
-      window.CPL_TABS.loadScript("cpl_pathways_partner.js", "CPL_PATHWAYS_PARTNER", pageLanded);
+      window.CPL_TABS.loadScript("cpl_pathways_partner_facts.js", "CPL_PARTNER_PATHS", function () { window.CPL_TABS.loadScript("cpl_pathways_partner.js", "CPL_PATHWAYS_PARTNER", pageLanded); });
       window.CPL_TABS.loadScript("cpl_pathways_course.js", "CPL_PATHWAYS_COURSE", landed);
       window.CPL_TABS.loadScript("cpl_pathways_list.js", "CPL_PATHWAYS_LIST", landed);
       window.CPL_TABS.loadScript("cpl_pathways_sent.js", "CPL_PATHWAYS_SENT", landed);

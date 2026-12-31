@@ -1085,6 +1085,60 @@ def _():
     assert rec["held_back"] == 2 and rec["held_back_never_posted"] == 0 and never == [], (rec, never)
 
 
+def _stand_in(code, at="2026-12-31T12:00:00+00:00", flags=("statewide_template",)):
+    """A live objective row that is not the college's own: the statewide outline's text for a common course."""
+    return {"id": 900, "college": "Hx College", "course_code": code, "kind": "objective", "read_run": 20261231, "loaded_at": at,
+            "source_url": "https://www.cccco.edu/template.pdf", "fingerprint": "statewide", "outcomes": ["x"], "flags": list(flags)}
+
+
+@check("GUARD: kind=missing posts, of both kinds, only what the college lacks: its first SLOs stay the current ones, and a "
+       "statewide substitute, newer than the read, neither counts as its own nor holds its objectives back (S881)")
+def _():
+    tmp, table = _held_case(), []
+    first = os.path.join(tmp, "course_outcomes", "hx", "read_2_p1of1.json")
+    os.rename(first, first + ".later")            # load 11 ran before read 2 was filed: ART 1's SLOs alone
+    code, rec, _, _ = _held_load(tmp, "11", table)
+    assert code == 0 and [(k["course_code"], k["kind"]) for k in rec["inserted_keys"]] == [("ART 1", "slo")], rec
+    os.rename(first + ".later", first)
+    d = json.load(open(first))                    # read 2 words ART 1's SLO another way, as an outline does beside a catalog
+    d["rows"][0]["outcomes"] = ["Draw a hand from life."]
+    d["rows"][0]["fingerprint"] = load.fingerprint(d["rows"][0]["outcomes"])
+    json.dump(d, open(first, "w"))
+    table.append(_stand_in("ART 1"))
+    os.environ.pop("SUPABASE_SERVICE_KEY", None)
+    code, rec, text, never = _held_load(tmp, "12", table, "--kind", "missing")
+    assert code == 0 and sorted((k["course_code"], k["kind"]) for k in rec["inserted_keys"]) == [
+        ("ART 1", "objective"), ("ART 2", "objective"), ("ART 2", "slo")], rec["inserted_keys"]
+    assert rec["kind"] == "missing" and rec["held_back"] == 1 and rec["older_read_held"] == 0 and rec["beside_other_read"] == 0, rec
+    assert "to post, 1 slo, 2 objective row(s); skipped, 1 slo, 0 objective row(s)" in text, text
+    # Every course it skips is named with its reason, in the log and on the receipt.
+    assert rec["left_rows"] == [{"college": "Hx College", "kind": "slo", "courses": ["ART 1"],
+                                 "why": "the college's own SLOs are on file and stay the current ones"}], rec["left_rows"]
+    assert "  skipped, the college's own SLOs are on file and stay the current ones: Hx College, 1 course(s): ART 1" in text, text
+    # The substitute gives way: named with its live id, still in the table, and older than the college's own block.
+    assert rec["statewide_gives_way_rows"] == [{"college": "Hx College", "course_code": "ART 1", "kind": "objective", "live_ids": [900]}], rec
+    assert "give way to the college's own (they stay in the table beneath): 1 course(s): ART 1" in text, text
+    mine = [r for r in table if r["course_code"] == "ART 1" and r["kind"] == "objective"]
+    assert len(mine) == 2 and sorted(bool(r.get("flags")) for r in mine) == [False, True], mine
+    assert never == [], "the rows a kind=missing load leaves are on file already; the queue offers no load of them"
+    code, rec, _, _ = _held_load(tmp, "13", table, "--kind", "missing")
+    assert code == 0 and rec["posted"] == 0 and rec["inserted"] == 0, "the same load again adds nothing"
+
+
+@check("GUARD: a statewide substitute holds no older read's objectives back, and a misfiled row is not the college's own (S881)")
+def _():
+    row = {"college": "Hx College", "course_code": "ART 1", "kind": "objective", "read_run": "2", "source_url": "u",
+           "fingerprint": "own", "outcomes": ["Use charcoal."]}
+    dates = {"2": (_when("2026-12-09T00:00:00Z"), 2)}
+    key = ("Hx College", "ART 1", "objective")
+    assert load.other_read_split([row], {key: [_stand_in("ART 1")]}, dates) == ([row], [], []), "the college's own waits on a substitute"
+    held = load.other_read_split([row], {key: [_stand_in("ART 1", flags=())]}, dates)[1]
+    assert len(held) == 1, "a newer row of the college's own still holds an older read's block"
+    assert load.own_keys({key: [_stand_in("ART 1")]}) == set() == load.own_keys({key: [_stand_in("ART 1", flags=("tenant_college_differs",))]})
+    assert load.own_keys({key: [_stand_in("ART 1", flags=("one_source",))]}) == {load._posted_key(*key)}
+    assert "flags" in load.OTHER_SELECT, "the live read by college must carry the flags"
+
+
 @check("GUARD: a row whose code a plan moved after it was posted counts as posted under either code (S880)")
 def _():
     row = {"college": "De Anza College", "course_code": "ACCT 1A", "kind": "slo", "read_run": "46312672023",

@@ -52,7 +52,7 @@
     ["Statewide recommendation", "", "Credit that faculty across the state recommend for a credential, for any college to adopt."]
   ];
   var AWAY = '<i class="cpllk-vh"> (opens in a new tab)</i>';   // heard, not seen
-  var D = null, frame, body, goal = null;
+  var D = null, frame, body, goal = null, from = null;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function at(url) { return /^https:/.test(url) ? url : BASE + url; }
   function ask(x, cls) { return '<button type="button"' + (cls ? ' class="' + cls + '"' : "") + ' data-cpllk="' + x[0] + '" aria-haspopup="dialog">' + esc(x[1]) + "</button>"; }
@@ -78,10 +78,19 @@
     n = sec.querySelector("h2");
     if (n) n.style.setProperty("display", "none", "important");   // the window's own title says it
     sec.classList.remove("collapsed");
-    d.documentElement.setAttribute("data-theme", document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+    tone();
+    d.addEventListener("keydown", leave);   // a key pressed inside the section never reaches the window
     [].forEach.call(sec.querySelectorAll("a[href]"), function (a) { a.target = "_blank"; a.rel = "noopener"; });
     fit(sec);
     if (d.defaultView.ResizeObserver) new d.defaultView.ResizeObserver(function () { fit(sec); }).observe(sec);
+  }
+  /* The section is dark where the window is: its words lighter than its ground. The page's data-theme cannot say, since COBI
+     leaves it off while it follows the device. */
+  function sum(color) { return (String(color).match(/[\d.]+/g) || []).slice(0, 3).reduce(function (a, n) { return a + Number(n); }, 0); }
+  function tone() {
+    var c = getComputedStyle(D), d = null;
+    try { d = frame.contentDocument; } catch (e) { /* another site's copy */ }
+    if (d && d.documentElement) d.documentElement.setAttribute("data-theme", sum(c.color) > sum(c.backgroundColor) ? "dark" : "light");
   }
   function fit(sec) {
     frame.style.height = Math.ceil(sec.getBoundingClientRect().bottom + sec.ownerDocument.defaultView.scrollY + 12) + "px";
@@ -99,13 +108,30 @@
     frame = D.querySelector("iframe"); body = D.querySelector(".cpllk-body");
     frame.addEventListener("load", dress);
     ["wheel", "touchmove", "keydown"].forEach(function (k) { body.addEventListener(k, function () { goal = null; }, { passive: true }); });   // the reader has moved: stay where they are
-    D.addEventListener("click", function (e) { if (e.target === D || e.target.closest("[data-cpllk-close]")) D.close ? D.close() : D.removeAttribute("open"); });
+    D.addEventListener("click", function (e) { if (e.target === D || e.target.closest("[data-cpllk-close]")) shut(); });
+    D.addEventListener("keydown", leave);
+    D.addEventListener("close", home);
   }
-  function open(part) {
+  function shut() { if (D.close) D.close(); else { D.removeAttribute("open"); home(); } }
+  /* Escape closes the window alone: what the page has open under it stays. */
+  function leave(e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); shut(); } }
+  /* Focus goes back to the word that opened the window. Where the list that word stands in has shut, it goes to the word that
+     opens the list; on a phone COBI's own stands in another list, so the look goes on from there. */
+  function home() {
+    var i, list, words;
+    for (i = 0; i < 4 && from && (list = from.closest("[hidden]")); i++) {
+      words = [].slice.call(document.querySelectorAll('[aria-controls="' + list.id + '"]'));
+      from = words.filter(function (w) { return w.getClientRects().length; })[0] || words.filter(function (w) { return w.closest("[hidden]"); })[0] || words[0];
+    }
+    if (from) from.focus({ preventScroll: true });
+    from = null;
+  }
+  function open(part, by) {
     if (!D) build();
+    if (!D.open) from = by || document.activeElement;   // the window's own Common terms opens nothing new
     goal = part === "terms" ? "terms" : "cpl";
     if (!frame.getAttribute("src")) frame.src = at("fact-sheet/") + "#what-is-cpl";
-    if (!D.open) { if (D.showModal) D.showModal(); else D.setAttribute("open", ""); }
+    if (!D.open) { if (D.showModal) D.showModal(); else D.setAttribute("open", ""); tone(); }
     seek();
     D.querySelector(goal === "terms" ? "#cpllk-terms" : "#cpllk-h").focus({ preventScroll: true });
   }
@@ -116,7 +142,7 @@
     s.textContent = [
       ".cpllk-vh { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",
       ".cpllk { box-sizing:border-box; width:min(960px, calc(100vw - 32px)); max-width:none; height:min(88vh, 900px); max-height:none; margin:auto; padding:0; border:1px solid " + edge + "; border-radius:12px; background:" + bg + "; color:" + ink + "; font-size:1rem; line-height:1.5; overflow:hidden; }",
-      ".cpllk[open] { display:flex; flex-direction:column; } .cpllk::backdrop { background:color-mix(in srgb, CanvasText 45%, transparent); }",
+      ".cpllk[open] { display:flex; flex-direction:column; } .cpllk::backdrop { background:color-mix(in srgb, CanvasText 45%, transparent); background:light-dark(color-mix(in srgb, CanvasText 45%, transparent), color-mix(in srgb, Canvas 65%, transparent)); }",
       ".cpllk-top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 22px; padding:14px 24px 12px; border-bottom:1px solid " + edge + "; }",
       ".cpllk-top h2 { flex:1 1 auto; margin:0; color:" + strong + "; font-size:1.5rem; line-height:1.2; } .cpllk :is(h2, h3):focus { outline:none; }",
       ":is(.cpllk-top, .cplh-nav) :is(button[data-cpllk], button[data-cpllk-close]), .cpllk-top a { min-height:25px; margin:0; padding:0; border:0; background:none; color:" + link + "; font:inherit; font-weight:600; text-align:left; text-decoration:none; cursor:pointer; }",
@@ -128,7 +154,7 @@
     ].join("\n");
     document.head.appendChild(s);
   }
-  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-cpllk]"); if (b) open(b.getAttribute("data-cpllk")); });
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-cpllk]"); if (b) open(b.getAttribute("data-cpllk"), b); });
   /* A page whose header already holds the public list. */
   function join() {
     [].forEach.call(document.querySelectorAll("[data-cplh-links]"), function (w) {
