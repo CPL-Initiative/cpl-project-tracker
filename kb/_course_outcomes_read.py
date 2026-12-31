@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import collections
 import csv
+import functools
 import glob
 import gzip
 import hashlib
@@ -1184,24 +1185,64 @@ def opened_with_nothing(host_dir: str, fingerprint: str, now: datetime | None = 
     return out
 
 
-def new_only(courses: list[dict], have: dict, opened: dict | None = None) -> tuple[list[dict], dict]:
+@functools.lru_cache(maxsize=1)
+def _loader():
+    """The loader (kb/_course_outcomes_load.py), loaded once a run."""
+    return _load("course_outcomes_load", "_course_outcomes_load.py")
+
+
+@functools.lru_cache(maxsize=1)
+def _posted_kinds() -> dict:
+    """{(college, course key): the kinds the load receipts posted for it}, read once a run."""
+    kinds: dict[tuple, set] = {}
+    for college, key, kind in _loader().posted_on_receipts()[0]:
+        kinds.setdefault((college, key), set()).add(kind)
+    return kinds
+
+
+def both_loaded(slugs: list[str]) -> set:
+    """{(slug, course key)} of every course whose SLOs and objectives both stand on load receipts, whatever page they came
+    from. new_only() leaves such a course out: a read of it could add nothing (S881). Fresno City's came from its class
+    syllabi, so its outline host held no filed read, and a new-only reread asked for all 1,157 outlines where 230 courses
+    lack a kind. A load rolled back later still counts here, as in the loader's own posted_on_receipts(). A statewide
+    substitute stands on no load receipt, so it never counts."""
+    out = set()
+    for slug in slugs:
+        try:
+            name = _loader().college_of(slug)
+        except SystemExit:
+            continue                                    # no record names the college, so no load posted for it
+        out |= {(slug, key) for (college, key), kinds in _posted_kinds().items()
+                if college == name and {"slo", "objective"} <= kinds}
+    return out
+
+
+def new_only(courses: list[dict], have: dict, opened: dict | None = None, loaded=()) -> tuple[list[dict], dict]:
     """(the wanted courses no filed read holds SLOs for, the count line the read's head carries). The reread of a loaded
     college asks only for these (hunt-courses-reread-repeats-loaded-read; #4365: City College of San Francisco's
     reread asked for 1,422 loaded pages to find 2 new courses). A course a read answered with no SLOs is asked again,
     except one in `opened` (opened_with_nothing): its newest read is recent, by today's parser, and found no outcome
     or no page, so the same read again would find the same. Those are counted and named on the count line.
     On a district's outlines a course is held once the group of every asked college that names it printed SLOs
-    (college_groups, by the outline's own host), so an outline that prints Mesa's alone is still asked for City."""
+    (college_groups, by the outline's own host), so an outline that prints Mesa's alone is still asked for City.
+    A course in `loaded` (both_loaded) for every college that names it is left out too, and counted apart."""
     slugs = sorted({s for c in courses for s in c.get("named_by") or []})
     groups = {h: college_groups(h, slugs) for h in {host_slug(c.get("report") or "") for c in courses}}
 
     def is_held(c: dict) -> bool:
         titles = [t for s, t in groups[host_slug(c.get("report") or "")].items() if s in (c.get("named_by") or [])]
         return _read_key(c) in have or bool(titles) and all(_read_key(c) + (t,) in have for t in titles)
-    not_held = [c for c in courses if not is_held(c)]
+    def is_loaded(c: dict) -> bool:
+        key = _course_key.fold(_course_key.raw_key(c.get("code")) or "")
+        return bool(loaded and c.get("named_by")) and all((s, key) in loaded for s in c["named_by"])
+    lacking = [c for c in courses if not is_held(c)]
+    not_held = [c for c in lacking if not is_loaded(c)]
     left = [c for c in not_held if _read_key(c) not in (opened or {})]
-    count = {"wanted_all": len(courses), "already_read": len(courses) - len(not_held), "asked": len(left),
+    count = {"wanted_all": len(courses), "already_read": len(courses) - len(lacking), "asked": len(left),
              "why": "a complete filed read already holds SLOs for the courses not asked again"}
+    if loaded:
+        count.update(already_loaded=len(lacking) - len(not_held),
+                     loaded_why="its SLOs and its objectives are both loaded already, from another page")
     if opened is not None:
         aside = [c for c in not_held if _read_key(c) in opened]
         runs: dict[str, int] = {}
@@ -2175,6 +2216,9 @@ OBJ_END_PARTS = ("host_objectives_end",)
 # printed; PHOTO 009: 171 filed, 4 printed). Like the objectives cut, it runs on the parsed row, after read_one and in
 # reparse, never inside the base parse, and joins this host's fingerprint alone.
 SLO_END_BY_HOST = {"sjcc.curriqunet.com": re.compile(r"^course lecture content:?$", re.I),
+                   # Fresno City's report 238 prints the outcomes last, and since 2026 a section on equity after them
+                   # (trial 53005513845: ACCTG 19 6 filed, 1 printed; the other 11 pages end with the outcomes; S881).
+                   "fresno.curriqunet.com": re.compile(r"^diversity,? equity,? and inclusion:?$", re.I),
                    # Victor Valley's report 270 numbers its sections ("16. Student Learning Outcomes", "17. Course
                    # Content"); the marker comes off the filed item, so "Course Content" ends the outcomes (trial
                    # 50208672883: ENGL 101 57 filed, 4 printed; PHT 040 14 filed, 2 printed; S837).
@@ -4135,10 +4179,13 @@ def main(argv=None) -> int:
         courses, skipped = new_only(courses, held_outcomes(OUT_DIR, host, index["url"],
                                                            [s for s in a.slugs.split(",") if s], void),
                                     opened_with_nothing(os.path.join(OUT_DIR, host), parser_fingerprint(index["url"]),
-                                                        void=void))
+                                                        void=void),
+                                    both_loaded([s for s in a.slugs.split(",") if s]))
         # Every skip counted and printed with its reason.
         print("--new-only: %d of %d wanted courses are not asked again (%s); %d asked" % (
             skipped["already_read"], skipped["wanted_all"], skipped["why"], skipped["asked"]), flush=True)
+        if skipped.get("already_loaded"):
+            print("--new-only: %d more are not asked again (%s)" % (skipped["already_loaded"], skipped["loaded_why"]), flush=True)
         if skipped["opened_with_nothing"]:
             print("--new-only: %d more are not asked again (%s): %s; runs %s" % (
                 skipped["opened_with_nothing"], skipped["opened_why"], ", ".join(skipped["opened_codes"]),

@@ -469,7 +469,8 @@ def _reader(root=KB):
     mod.HERE = root
     templates = mod.routes_mod.templates
     mod.routes_mod.templates = lambda path=os.path.join(root, "cor_routes.json"): templates(path)
-    mod.college_groups = _loader(root).group_titles
+    loader = _loader(root)
+    mod.college_groups, mod._loader = loader.group_titles, lambda: loader     # its receipts from root too (both_loaded)
     return mod
 
 
@@ -525,7 +526,8 @@ def reread_asks(root=KB):
             # nothing for (opened_with_nothing), which a new-only reread leaves out.
             aside = rd.opened_with_nothing(os.path.join(root, "course_outcomes", folder),
                                            rd.parser_fingerprint(index.get("url") or ""), void=void)
-            left, n = rd.new_only(courses, have, aside)
+            loaded = rd.both_loaded([slug])       # SLOs and objectives both loaded, from whatever page (S881)
+            left, n = rd.new_only(courses, have, aside, loaded)
             seen = opened_since(root, folder, slug, index.get("at"), void) if index_rel else {}
             opened = {}
             for c in left:
@@ -539,7 +541,7 @@ def reread_asks(root=KB):
                 why = {x["code"]: x["why"] for x in rd.not_public_unread(index, [slug])}
                 listed = rd.wanted_courses(filed_index, [slug])
                 for name, words in (("closed", PUBLIC.WHYS[0]), ("unmarked", PUBLIC.WHYS[1])):
-                    short = len(rd.new_only([c for c in listed if why.get(c["code"]) == words], have, aside)[0])
+                    short = len(rd.new_only([c for c in listed if why.get(c["code"]) == words], have, aside, loaded)[0])
                     if short:
                         cache[(slug, index_rel)][name] = short
         return cache[(slug, index_rel)]

@@ -76,6 +76,77 @@ def _():
         assert len(shared) == 1, shared
 
 
+@check("GUARD: a new-only reread leaves out a course whose SLOs and objectives are both loaded, from whatever page, and asks "
+       "for one that lacks a kind (S881)")
+def _():
+    # Fresno City's SLOs and objectives came from its class syllabi, so its outline host held no filed read, and a
+    # new-only read of its outlines would have asked for all 1,157.
+    class Loader:
+        posted_on_receipts = staticmethod(lambda: ({("Hx College", "ART1", "slo"), ("Hx College", "ART1", "objective"), ("Hx College", "ART2", "slo"),
+                                                    ("Hx College", "ART3", "objective"), ("Zed College", "ART4", "slo"), ("Zed College", "ART4", "objective")}, []))
+
+        @staticmethod
+        def college_of(slug):
+            if slug == "hx":
+                return "Hx College"
+            raise SystemExit("no loaded records name the college for %s" % slug)
+    keep, reader._loader = reader._loader, lambda: Loader
+    reader._posted_kinds.cache_clear()
+    try:
+        loaded = reader.both_loaded(["hx", "no_records"])
+    finally:
+        reader._loader = keep
+        reader._posted_kinds.cache_clear()
+    assert loaded == {("hx", "ART1")}, loaded
+    wanted = [{"code": "ART %d" % i, "course_id": i, "report": "https://hx.curriqunet.com/%d" % i, "named_by": ["hx"]} for i in range(1, 5)]
+    left, counts = reader.new_only(wanted, {}, {}, loaded)
+    assert [c["code"] for c in left] == ["ART 2", "ART 3", "ART 4"], left
+    assert counts["already_loaded"] == 1 and counts["already_read"] == 0 and counts["asked"] == 3 and counts["wanted_all"] == 4, counts
+    # Two colleges share the outline: it is asked for while either lacks a kind.
+    both = [dict(wanted[0], named_by=["hx", "zed"])]
+    assert reader.new_only(both, {}, {}, loaded)[0] == both and reader.new_only(both, {}, {}, loaded | {("zed", "ART1")})[0] == []
+    # A course a filed read of the host holds is counted as read, never twice.
+    counts = reader.new_only(wanted, {reader._read_key(wanted[0]): "10"}, {}, loaded)[1]
+    assert counts["already_read"] == 1 and counts["already_loaded"] == 0 and counts["asked"] == 3, counts
+
+
+FRESNO_ACCTG_19 = """Course Outline Report
+ACCTG 19 - Work Experience Education
+Objectives
+1. Develop and implement a planned program of Cooperative Work Education, which includes new or expanded responsibilities or learning opportunities.
+Methods of Instruction
+Lecture/Discussion
+Course Content
+Lecture Content:
+
+Lab Content:
+
+Improvement of Communication Skills
+Development of a Positive Work Attitude
+Student Learning Outcomes
+1. Develop and implement a planned program of Cooperative Work Education, which includes new or expanded responsibilities or learning opportunities.
+Diversity, Equity, and Inclusion
+Description of approaches faculty may use to accommodate and engage diverse student bodies, advance equitable student outcomes, and promote the inclusion of all students (Title 5 \u00a7 55001).
+Description of Approaches
+
+To reduce financial barriers, this course does not use a textbook."""
+
+
+@check("GUARD: Fresno City's outcomes end where its section on equity begins (S881)")
+def _():
+    # As printed on report 238 (trial 53005513845): ACCTG 19 prints one outcome and filed six.
+    report = "https://fresno.curriqunet.com/Report/Course/GetReport/1?reportId=238"
+    row = {"code": "ACCTG 19", "report": report, "status": 200}
+    row.update(reader.parse_page("", FRESNO_ACCTG_19, reader.page_system(report), report))
+    one = ["Develop and implement a planned program of Cooperative Work Education, which includes new or expanded responsibilities or learning opportunities."]
+    assert len(row["outcomes"]) > 1 and "Diversity, Equity, and Inclusion" in row["outcomes"], "the base parse no longer runs on"
+    cut = reader.host_outcomes_end(row)
+    assert cut["outcomes"] == one == cut["objectives"] and cut["shape"] == "paragraph" and cut["fingerprint"] == reader.fingerprint(one), cut
+    other = dict(row, report=report.replace("fresno.", "butte."))
+    assert reader.host_outcomes_end(other) == other, "the rule reached another college"
+    assert reader.parser_fingerprint("https://fresno.curriqunet.com/") != reader.parser_fingerprint("https://butte.curriqunet.com/")
+
+
 @check("GUARD: a district outline's SLO groups count as held, each for its own college; an untitled group for every one (S880)")
 def _():
     # The San Diego district prints City's, Mesa's and Miramar's SLOs apart, and the row itself files none, so a
