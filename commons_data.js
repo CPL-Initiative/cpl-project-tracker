@@ -2207,43 +2207,48 @@
     list.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": "Colleges", tabindex: "0" }, [table]));
     return list;
   }
-  /* The statewide figures, each the button that opens what it counts. keep, when given, is the test a figure passes to
-     be drawn (the CPL Commons bottom bar draws only the ones no Commons card carries). */
+  /* The statewide figures, each the button that opens what it counts, in the open style every COBI view shares (cpl-figs in
+     commons_look.js). A second press on the figure in use shows every college again. keep, when given, is the test a figure
+     passes to be drawn (the CPL Commons bottom bar draws only the ones no Commons card carries). */
+  function figNum(v) {
+    var m = /^(\S+)( of .+)$/.exec(String(v));
+    return el("span", { cls: "cdd-v cpl-fig-n" + (v === "TBA" ? " cdd-tba" : /[a-z]{3} \d/i.test(v) ? " cpl-fig-date" : "") }, m ? [m[1], el("small", { text: m[2] })] : [String(v)]);
+  }
   function tileGrid(M, keep) {
-    var grid = el("div", { cls: "cdd-tiles", role: "group", "aria-label": "Statewide figures" });
+    var grid = el("div", { cls: "cdd-tiles cpl-figs cpl-figs-grid", role: "group", "aria-label": "Statewide figures" });
     tiles(M).filter(Boolean).concat(extCall("tiles", [M, extHost()])).filter(function (t) { return !keep || keep(t); }).forEach(function (t) {
       /* The card is its figure, its name and its confidence. How the figure is counted is a method note, never on the face (Sam,
          2026-12-29, r-microcopy-minimal-labels-sam-2026-12-29): it is the card's hover, a button's description and a plain
          card's spoken text. A figure that reads TBA keeps its reason in sight, and t.s is a caution the figure needs. */
       var face = t.v === "TBA" || t.tba ? t.d : t.s || "", note = face === t.d ? "" : t.d || "", plainCard = !t.view && !t.pane && (!t.f || !!t.parts || !!t.open || !listFor(M, t.f).length);
-      var kids = [el("span", { cls: "cdd-v" + (t.v === "TBA" ? " cdd-tba" : ""), text: t.v }), el("span", { cls: "cdd-l", text: t.l }),
+      var kids = [t.parts ? null : figNum(t.v), el("span", { cls: "cdd-l cpl-fig-l", text: t.l }),
         t.conf ? el("span", { cls: "cdd-conf", text: t.conf }) : null, face ? el("span", { cls: "cdd-d", text: face }) : null,
         note && plainCard ? el("span", { cls: "cdd-sr", "data-tile-note": "", text: note }) : null];
       if (t.parts) {
-        /* One card, several counts: each count is the word that opens the colleges it counts (a button may not hold
-           another, so the card is a group of them). */
-        var line = el("span", { cls: "cdd-v cdd-vparts" });
+        /* One name, several counts: each count is its own figure that opens the colleges it counts (a button may not hold
+           another, so they stand as a row inside a group). */
+        var line = el("span", { cls: "cdd-v cdd-vparts cpl-figs" });
         t.parts.forEach(function (p, i) {
-          if (i) line.appendChild(document.createTextNode(", "));
+          var both = function () { return [el("b", { text: fmt(p[1]) }), " ", el("span", { text: p[2] || p[0] })]; };
+          if (i) line.appendChild(document.createTextNode(" "));
           /* A zero count is plain text: a word that opened it would empty the list. */
-          if (!p[1]) { line.appendChild(el("span", { cls: "cdd-partz", "data-zero": p[0], text: "0 " + (p[2] || p[0]) })); return; }
-          var pb = el("button", { type: "button", cls: "cmn-word cdd-partw", "data-filter": p[0], "aria-pressed": S.filter === p[0] ? "true" : "false",
-            text: fmt(p[1]) + " " + (p[2] || p[0]) });
-          pb.addEventListener("click", function () { pick(p[0]); });
+          if (!p[1]) { line.appendChild(el("span", { cls: "cdd-partz", "data-zero": p[0] }, both())); return; }
+          var pb = el("button", { type: "button", cls: "cdd-partw", "data-filter": p[0], "aria-pressed": S.filter === p[0] ? "true" : "false" }, both());
+          pb.addEventListener("click", function () { press(p[0]); });
           line.appendChild(pb);
         });
         grid.appendChild(el("div", { cls: "cdd-tile cdd-split", role: "group", "aria-label": t.l, "data-tile": t.l, title: note || null }, [line].concat(kids.slice(1))));
       } else if (t.open) {
         /* A figure summed over many colleges stays plain; the underlined word in it opens the colleges that hold it. */
         var ow = el("button", { type: "button", cls: "cmn-word cdd-openw", "data-filter": t.open.f, "aria-pressed": S.filter === t.open.f ? "true" : "false", "aria-label": t.open.word + (t.open.say || ""), text: t.open.word });
-        ow.addEventListener("click", function () { pick(t.open.f); });
+        ow.addEventListener("click", function () { press(t.open.f); });
         grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l, title: note || null }, kids.concat([el("span", { cls: "cdd-d" }, [ow])])));
       } else if (t.f && !listFor(M, t.f).length) {
         /* A card whose count is zero would open an empty list: it draws plain (review of #3257). */
         grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l, "data-zero": t.f, title: note || null }, kids));
       } else if (t.f) {
         var b = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-filter": t.f, "aria-pressed": S.filter === t.f ? "true" : "false", title: note || null }, kids);
-        b.addEventListener("click", function () { pick(t.f); });
+        b.addEventListener("click", function () { press(t.f); });
         grid.appendChild(b);
       } else if (t.pane) {
         /* A card whose figure is a module's: it opens that module's pane in the side panel (#3360). */
@@ -2624,8 +2629,10 @@
     ]);
   }
 
-  /* A figure's click: draw its list and put the filter in the address, the only place it lives. */
-  function pick(filter) {
+  /* A figure's click: draw its list and put the filter in the address, the only place it lives. The figure in use, pressed again,
+     lets go: every college shows and the focus stays on the figure (from). */
+  function press(filter) { pick(S.filter === filter ? "all" : filter, filter); }
+  function pick(filter, from) {
     if (!VIEW.root || !VIEW.M) return;
     var y = window.scrollY;
     render(VIEW.root, VIEW.M, filter);
@@ -2637,7 +2644,7 @@
     }
     try { if (window.scrollTo && y) window.scrollTo(0, y); } catch (e) { /* jsdom */ }
     /* All colleges has no card since #3229: the focus goes to the list's heading, never lost to the body. */
-    var t = VIEW.root.querySelector('.cdd-tiles [data-filter="' + S.filter + '"]') || VIEW.root.querySelector("#cdd-list-h");
+    var t = VIEW.root.querySelector('.cdd-tiles [data-filter="' + (from || S.filter) + '"]') || VIEW.root.querySelector("#cdd-list-h");
     if (t && t.focus) t.focus();
   }
 
@@ -2690,26 +2697,22 @@
     ".cdd .cdd-trail a { display:inline-block; min-height:24px; line-height:24px; }",
     ".cdd-stamp { margin:0; color:var(--cmn-ink-2); background:var(--cmn-surface); border:1px solid var(--cmn-line); border-left:4px solid var(--cmn-gold); border-radius:12px; padding:12px 16px; max-width:var(--cpl-measure,none); }",
     ".cdd-stamp strong { color:var(--cmn-heading); }",
-    ".cdd-tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap:12px; }",
-    ".cdd-tile { all:unset; position:relative; box-sizing:border-box; display:flex; flex-direction:column; gap:2px; min-width:0; padding:12px 14px; background:var(--cmn-surface); border:1px solid var(--cmn-line); border-left:3px solid var(--cmn-line); border-radius:0 10px 10px 0; color:var(--cmn-ink); font-family:inherit; }",
-    "button.cdd-tile { cursor:pointer; }",
-    "button.cdd-tile .cdd-l { color:var(--cmn-link); text-decoration:underline; text-underline-offset:3px; }",
-    "button.cdd-tile:hover .cdd-l { color:var(--cmn-heading); }",
-    "button.cdd-tile[aria-pressed=\"true\"] { border-left-color:var(--cmn-accent); background:var(--cmn-pill-bg); }",
-    "button.cdd-tile[aria-pressed=\"true\"] .cdd-l { text-decoration-thickness:3px; color:var(--cmn-heading); }",
-    "button.cdd-tile:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
-    ".cdd-v { font-family:var(--cmn-serif); font-size:1.7rem; line-height:1.15; font-weight:700; color:var(--cmn-title); font-variant-numeric:tabular-nums; }",
-    ".cdd-v.cdd-tba { color:var(--cmn-muted); }",
-    ".cdd-l { font-weight:700; font-size:.92rem; color:var(--cmn-heading); }",
+    /* The figures stand open on the page: the look is cpl-figs, shared (commons_look.js). A name with several counts keeps them in one row,
+       across both columns of a phone. */
+    ".cdd-tiles { margin:10px 0 6px; }",
+    ".cdd-tiles .cdd-conf { font-weight:400; color:var(--cmn-muted); }",
+    ".cdd-vparts.cpl-figs { display:flex; gap:12px 18px; margin:0; }",
+    ".cdd-vparts > * { padding-bottom:3px; }",
+    "@media (max-width: 560px) { .cdd-split { grid-column:1 / -1; } }",
+    ".cdd-tiles .cdd-v.cdd-tba, .cdd-vparts > .cdd-partz > b { color:var(--cmn-muted); }",
     ".cdd-d { font-size:.84rem; color:var(--cmn-muted); line-height:1.4; overflow-wrap:anywhere; }",
-    /* Issue 3229: a completeness figure's confidence, in words, beside it; a card of several counts, each a word. */
+    /* Issue 3229: a completeness figure's confidence, in words, beside it. */
     ".cdd-conf { display:block; font-size:.84rem; font-weight:600; color:var(--cmn-ink-2); line-height:1.4; }",
     ".cdd-pr .cdd-conf { grid-column:1 / -1; }",
-    ".cdd-vparts { display:block; font-size:1.2rem; line-height:1.35; }",
-    ".cdd-vparts button.cdd-partw { display:inline-block; min-height:24px; font-family:var(--cmn-serif); font-size:1.2rem; font-weight:700; line-height:1.3; }",
-    ".cdd-vparts button.cdd-partw[aria-pressed=\"true\"] { color:var(--cmn-heading); text-decoration-thickness:3px; }",
-    ".cdd-vparts .cdd-partz { font-family:var(--cmn-serif); font-size:1.2rem; font-weight:700; line-height:1.3; color:var(--cmn-muted); }",
-    "button.cdd-openw[aria-pressed=\"true\"] { color:var(--cmn-heading); text-decoration-thickness:3px; }",
+    /* The word inside a figure summed over many colleges: a blue word, underlined on hover and focus, with the bar while it is in use. */
+    "button.cdd-openw { text-decoration:none; border-bottom:3px solid transparent; }",
+    "button.cdd-openw:is(:hover, :focus-visible) { text-decoration:underline; }",
+    "button.cdd-openw[aria-pressed=\"true\"] { color:var(--cmn-heading); border-bottom-color:var(--cmn-link); }",
     ".cdd-list > .cdd-h3:focus { outline:none; } .cdd-list > .cdd-h3:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:3px; }",
     ".cdd-list { display:grid; gap:12px; }",
     ".cdd-h3 { margin:0; font-family:var(--cmn-serif); font-size:1.25rem; color:var(--cmn-heading); }",
@@ -2870,7 +2873,6 @@
     ".cdd-c-api { width:28%; } .cdd-c-holder { width:18%; } .cdd-c-need { width:11%; } .cdd-c-status { width:13%; } .cdd-c-ev { width:30%; }",
     ".cdd-apitable .cdd-ev .cdd-partname { font-size:.8rem; }",
     "@media (prefers-reduced-motion: no-preference) { .cdd-grip::after { transition:background-color .15s ease; } }",
-    "@media (prefers-reduced-motion: no-preference) { button.cdd-tile { transition:background-color .15s ease; } }",
     /* One column under 560px: each college becomes a block with its labels, and the sort words wrap above. */
     /* S648: the list's table is a block per college whenever its own box is under 760px (a container query), so a
        narrow main column beside the side menu never squeezes a figure or a heading word to one character a line. */

@@ -450,6 +450,7 @@ publish cpl_pathways_guide.js
 publish cpl_pathways_list.js
 publish cpl_pathways_membership_data.js
 publish cpl_pathways_partner.js
+publish cpl_pathways_partner_facts.js
 publish cpl_pathways_requests.js
 publish cpl_pathways_roep_data.js
 publish cpl_pathways_say.js
@@ -739,6 +740,7 @@ publish nav_overlay.js
 publish nc_cip_picker.js
 publish nc_learning_partners.js
 publish our_process.js
+publish outline_links.js
 publish package.json
 publish partners
 publish path_chart.js

@@ -666,6 +666,15 @@ def read_elsewhere(filed: dict | None, src: dict | None) -> bool:
     return bool(own and named and own != named)
 
 
+def other_page(filed: dict | None, src: dict | None) -> bool:
+    """Whether a record was filed from another page than its sources.json entry names (S881). What the reader saw of the
+    entry's page, its length among it, then says nothing of the record: San Diego City's Photography (22360) was first
+    read from the Digital Photography page, 16,000 characters and cut, and then from its own page, whole."""
+    own = (filed or {}).get("source_url")
+    named = ((src or {}).get("source") or {}).get("url") if isinstance((src or {}).get("source"), dict) else None
+    return bool(own and named and own.rstrip("/") != named.rstrip("/"))
+
+
 # A heading can print the award ahead of the title: "Certificate of Achievement Child Development Teacher".
 _AWARD_AHEAD = re.compile(r"^\s*(?:certificate of (?:achievement|accomplishment|completion|competency|proficiency)"
                           r"|associate (?:in|of) (?:arts|science)(?: degree)?(?: for transfer)?)\s+(?=\S)", re.I)
@@ -852,7 +861,9 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
     chars = (src or {}).get("text_chars")
     # Conversion 10: the reader keeps TEXT_CAP characters and drops the rest silently; a read that reached the cap is
     # flagged (the filing's text_truncated, or its text_chars at the cap). The cap itself does not change here.
-    if (src or {}).get("text_truncated") is True or (isinstance(chars, (int, float)) and chars >= TEXT_CAP):
+    # The mark is of the entry's page, so it holds only while the record is filed from that page (other_page).
+    if not other_page(filed, src) and ((src or {}).get("text_truncated") is True
+                                       or (isinstance(chars, (int, float)) and chars >= TEXT_CAP)):
         discounts["text_truncated"] = TEXT_TRUNCATED
         flags.append(flag("text_truncated"))
     if kept_failing or filed.get("kept_failing"):

@@ -1867,6 +1867,9 @@
   var OUTCOME_SELECT = "course_code,course_title,heading,lead,outcomes,maps_to,shape,fingerprint," +
     "source_url,source_kind,source_system,read_run,loaded_at";
   var OUTCOME_SOURCE = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
+  /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
+     (outline_links.js). A page that has not read that list links no report. */
+  function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
   function codeKey(code) { return String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   var outcomeIndex = {};
   function outcomeCodes(college) {
@@ -1962,11 +1965,12 @@
         var m = maps[i] && maps[i].length ? maps[i] : null;
         return el("li", {}, [t, m ? el("span", { cls: "prh-alts", text: "Maps to: " + m.join("; ") }) : null]);
       }));
+    var from = OUTCOME_SOURCE[o.source_kind] || "the college's page", page = sourcePage(o.source_url);
     return [el("h4", { text: (o.heading || "Learning outcomes") + " (" + o.outcomes.length + ")" }),
       o.lead ? el("p", { cls: "prh-small", text: o.lead }) : null,
       list,
       el("p", { cls: "prh-small prh-quiet" }, ["As printed in ",
-        link(o.source_url, OUTCOME_SOURCE[o.source_kind] || "the college's page"),
+        page ? link(page, from) : from,
         (o.source_system ? " (" + o.source_system + ")" : "") + ", read " + day(o.loaded_at) + "."])];
   }
   function readOutcomes(college, codes) {

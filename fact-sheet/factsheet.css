@@ -327,16 +327,14 @@ strong { color: var(--ink); }
 .note { font-size: .9rem; color: var(--muted); background: var(--surface-subtle);
   border-left: 3px solid var(--mustard-fill); padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 12px 0; }
 
-/* ── KPI cards (live) ──────────────────────────────────────────────────── */
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(218px, 1fr)); gap: 12px; }
-.kpi {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow); padding: 13px 15px; border-top: 4px solid var(--seal-blue-text);
-}
-.kpi .kpi-label { font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.kpi .kpi-value { font-size: 1.72rem; color: var(--seal-blue-text); line-height: 1.05; margin: 3px 0 2px; }
-.kpi .kpi-sub { font-size: .74rem; color: var(--faint); margin: 0 0 7px; }
-.kpi.savings { border-top-color: var(--hunter); }
+/* ── KPI figures (live) ────────────────────────────────────────────────── */
+/* Open figures, the look of COBI's opening page: no box. The number stands first,
+   its label under it, then its own breakdown. */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(218px, 1fr)); gap: 36px 40px; margin-top: 20px; }
+.kpi { display: flex; flex-direction: column; }
+.kpi .kpi-label { font-size: .92rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.kpi .kpi-value { order: -1; font-size: clamp(1.9rem, 2.6vw, 2.6rem); color: var(--seal-blue-text); line-height: 1; margin: 0 0 5px; }
+.kpi .kpi-sub { font-size: .86rem; color: var(--muted); margin: 0 0 8px; }
 .kpi.savings .kpi-value { color: var(--hunter); }
 .kpi .bd { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; padding: 3px 0; border-top: 1px dashed var(--border); }
 .kpi .bd:first-of-type { border-top: none; }
@@ -345,15 +343,12 @@ strong { color: var(--ink); }
 .kpi .bd .note { background: none; border: none; padding: 0; margin: 0; display: block; font-size: .76rem; color: var(--faint); }
 .kpi .kpi-fn { font-size: .68rem; color: var(--faint); line-height: 1.35; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
 
-/* ── Stat tiles (Vision 2030 / impact / success) ──────────────────────── */
-.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-.stat {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow); padding: 16px 18px; text-align: left;
-}
-.stat .big { font-size: 1.85rem; color: var(--seal-blue-text); line-height: 1.05; }
+/* ── Stat figures (Vision 2030 / impact / success), open as the KPIs are ─ */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; margin: 20px 0; }
+.stat .big { font-size: clamp(1.9rem, 2.3vw, 2.1rem); color: var(--seal-blue-text); line-height: 1; }
 .stat.green .big { color: var(--hunter); }
-.stat .cap { font-size: .92rem; color: var(--muted); margin-top: 4px; }
+.stat .cap { font-size: .92rem; font-weight: 600; line-height: 1.35; color: var(--ink); margin-top: 5px; }
+@media (max-width: 560px) { .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; } }
 
 /* ── Tables ────────────────────────────────────────────────────────────── */
 .tbl-wrap { overflow-x: auto; }
@@ -666,7 +661,7 @@ button.fs-show-all[hidden] { display: none !important; }
   h3, h4 { break-after: avoid; }
   .card, .kpi, .stat, .res, figure, .person, .strategy, table.data, .story,
   .cpl-img-added, [data-fsk] { box-shadow: none; break-inside: avoid; }
-  .kpi-grid, .stat-grid { gap: 8px; }
+  .kpi-grid, .stat-grid { gap: 14px 24px; }
   .kpi .kpi-value { font-size: 15pt; }
   .stat .big { font-size: 14pt; }
   /* Multi-column lists paginate unpredictably across a page break — single-col

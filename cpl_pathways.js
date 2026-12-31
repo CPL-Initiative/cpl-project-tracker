@@ -2791,7 +2791,11 @@
     return ol;
   }
   function outcomeDay(ts) { return statDay(ts); }
+  /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
+     (outline_links.js). A page that has not read that list links no report. */
+  function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
   function outcomeSource(url, words) {
+    url = sourcePage(url);
     if (!url) return words;
     var a = el("a", null, words);
     a.href = url; a.target = "_blank"; a.rel = "noopener";
@@ -5291,12 +5295,13 @@
       var r = readSaid(text), college = r.college || pickedCollege, words = r.have || r.want;
       saidLast = { said: r.said, college: college, have: r.have, want: r.want };
       if (F) F.say.guided = true;
-      if (words || college) goTo({ college: college, words: words });
+      var card = cardFor(r.said, r.have, college);
+      if (card) goTo({ college: college, cred: card }); else if (words || college) goTo({ college: college, words: words });
       saidLast.key = hereKey();
       sierraBeside();
       if (askBeside() || !words && !college) askSierra(r.said, from);
     }
-    loadAdopt().then(run, run);
+    (SAYS_CARD.test(text) ? Promise.all([loadAdopt(), loadTaught()]) : loadAdopt()).then(run, run);
   }
   // What the words name on this site: programs and credentials, at the college named or in the whole state.
   function readSaid(text) {
@@ -5352,11 +5357,12 @@
     countsRead[k].catch(function () { delete countsRead[k]; });
     return countsRead[k];
   }
-  /* A sentence typed at a step goes to her with the page it was asked on. What the reader says of themselves (a certificate
+  /* A sentence typed at a step goes to her word for word, with the page it was asked on beside it, never inside it (Sam,
+     2026-12-31: "it added a whole sentence with Murrietta that I never typed"). What the reader says of themselves (a certificate
      they hold, a college, where they are headed) moves the page too (follow); a question leaves it, and her line offers
      the page that fits, one press away. */
   function askHere(text, from) {
-    askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
+    askSierra(text, from, hereWords().replace(/\.$/, ""));
     readHere(text);
   }
   // heard: typed in her own panel. One that names nothing there goes on with what was asked before, so the line stays.
@@ -5387,7 +5393,10 @@
      page, and the search where the words name no one credential. The browser's Back returns to the page it was said on, and
      a reader who has moved on by the time the lists are read stays put. */
   function follow(a) {
-    var college = a.college, words = a.have || a.want, key = a.key, c = a.have ? credAt(college, a.have) : null, own = c ? { college: college, cred: c.t } : { college: college, words: words };
+    if (a.have && SAYS_CARD.test(a.said) && !taughtState.read) { loadTaught().then(function () { follow(a); }, function () { taughtState.read = true; follow(a); }); return; }
+    var college = a.college, words = a.have || a.want, key = a.key, c = a.have ? credAt(college, a.have) : null, card = cardFor(a.said, a.have, college);
+    if (card) c = null;
+    var own = card ? { college: college, cred: card } : c ? { college: college, cred: c.t } : { college: college, words: words };
     function land(to) {
       if (saidLast !== a || hereKey() !== key) return;
       goTo(to);
@@ -5425,6 +5434,16 @@
       return fits.sort(function (x, y) { return (y.t.toLowerCase() === own) - (x.t.toLowerCase() === own) || y.n - x.n || x.t.length - y.t.length; })[0];
     }
     return C ? best(C.here) || best(C.could.filter(function (c) { return c.course; })) : null;
+  }
+  /* A license or certification said by name opens its own page, one adult schools and colleges teach toward, where all that
+     carries the words is a college's or high school's course (Sam, 2026-12-31: "i have a dental assisting license" opened the
+     course Dental Assisting Orientation, not Dental assistant (RDA)). Two that fit alike name none. */
+  var SAYS_CARD = /\b(?:licen[sc]ed?|licen[sc]es|certifications?|certified|certs?|cards?|registered)\b/i;
+  function cardFor(said, have, college) {
+    var T = have && SAYS_CARD.test(said) ? taught() : null, c = T && credAt(college, have), long = function (r) { return frame().wordsOf(r.t).length; };
+    if (!T || c && !/^(California Community Colleges|Local High School)$/.test(c.i)) return "";
+    var fits = T.asks.filter(carries(have, true)).sort(function (x, y) { return long(x) - long(y); });
+    return fits.length && !(fits[1] && long(fits[1]) === long(fits[0])) ? fits[0].t : "";
   }
   function courseCodes(c) {
     return String(c.course || "").split(/\s*[,;]\s*/).map(function (x) { return x.split(":")[0].trim(); }).filter(function (x) { return x && !/^and \d+ more$/.test(x); });
@@ -5485,13 +5504,13 @@
   function hereWords() {
     var L = listMem.L || {}, it = shownIdent !== "none" ? shownItem : null, at = pickedCollege ? " at " + pickedCollege : "";
     var p = it && (it.prog || it);
-    return "I am looking at " + (p ? shownTitle(p.title || p.name || "this pathway") + (p.award ? " (" + awardShort(p.award) + ")" : "") + (p.college ? " at " + p.college : at) : L.partner ? "the " + partnerName(L.partner) + " path, from its academy to a college degree" : L.asked ? "the credit requests" : L.site ? (L.site === "*" ? "the adult schools and college noncredit programs whose classes lead to a certification" : "the classes " + L.site + " teaches and the certifications they lead to") : L.cred ? "the credential \u201C" + L.cred + "\u201D" + (L.school ? ", which " + L.school + " teaches toward," : "") + at : L.found ? "the pathways for \u201C" + L.q + "\u201D" + at : pickedCollege ? "the pathways" + at : "the pathways of every California community college") + ".";
+    return (p ? shownTitle(p.title || p.name || "this pathway") + (p.award ? " (" + awardShort(p.award) + ")" : "") + (p.college ? " at " + p.college : at) : L.partner ? "the " + partnerName(L.partner) + " path, from its academy to a college degree" : L.asked ? "the credit requests" : L.site ? (L.site === "*" ? "the adult schools and college noncredit programs whose classes lead to a certification" : "the classes of " + L.site + ", an adult school or college noncredit program, and the certifications they lead to") : L.cred ? "the credential \u201C" + L.cred + "\u201D" + (L.school ? ", which " + L.school + " teaches toward," : "") + at : L.found ? "the pathways for \u201C" + L.q + "\u201D" + at : pickedCollege ? "the pathways" + at : "the pathways of every California community college") + ".";
   }
   function askBeside() { return !window.matchMedia || window.matchMedia("(min-width:1100px)").matches; }
-  function askSierra(question, from) {
+  function askSierra(question, from, page) {
     var B = window.CPL_SIERRA_BAR;
     sentToHer.push(plainWords(question));
-    if (B && typeof B.ask === "function") { B.ask(question, from); return true; }
+    if (B && typeof B.ask === "function") { B.ask(question, from, page); return true; }
     window.open("sierra/?ask=" + encodeURIComponent(question), "_blank", "noopener");
     return false;
   }
@@ -6725,7 +6744,7 @@
       window.CPL_TABS.loadScript("cpl_pathways_credential.js", "CPL_PATHWAYS_CREDENTIAL", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_school.js", "CPL_PATHWAYS_SCHOOL", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_requests.js", "CPL_PATHWAYS_REQUESTS", pageLanded);
-      window.CPL_TABS.loadScript("cpl_pathways_partner.js", "CPL_PATHWAYS_PARTNER", pageLanded);
+      window.CPL_TABS.loadScript("cpl_pathways_partner_facts.js", "CPL_PARTNER_PATHS", function () { window.CPL_TABS.loadScript("cpl_pathways_partner.js", "CPL_PATHWAYS_PARTNER", pageLanded); });
       window.CPL_TABS.loadScript("cpl_pathways_course.js", "CPL_PATHWAYS_COURSE", landed);
       window.CPL_TABS.loadScript("cpl_pathways_list.js", "CPL_PATHWAYS_LIST", landed);
       window.CPL_TABS.loadScript("cpl_pathways_sent.js", "CPL_PATHWAYS_SENT", landed);

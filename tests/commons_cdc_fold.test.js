@@ -76,7 +76,7 @@ async function go(x, hash) { x.w.location.hash = hash; x.w.dispatchEvent(new x.w
   /* (F1) */
   const shown = {};
   y.querySelectorAll("#cmf-cview-colleges .cdd-tiles .cdd-tile").forEach((t) => { shown[txt(t.querySelector(".cdd-l"))] = txt(t.querySelector(".cdd-v")); });
-  const value = (t) => (t.v === "TBA" || t.tba ? "TBA" : t.parts ? t.parts.map((q) => Number(q[1]).toLocaleString("en-US") + " " + (q[2] || q[0])).join(", ") : t.v);
+  const value = (t) => (t.v === "TBA" || t.tba ? "TBA" : t.parts ? t.parts.map((q) => Number(q[1]).toLocaleString("en-US") + " " + (q[2] || q[0])).join(" ") : t.v);
   const kept = T.filter((t) => t.l !== "Programs active in COCI complete"), off = kept.filter((t) => shown[t.l] !== value(t));
   check("(F1) ⭐ each figure in the bar is commons_data.js's own tile value", kept.length > 9 && !off.length, off.map((t) => t.l + ": " + shown[t.l] + " vs " + value(t)).join("; "));
   check("(F1) the page and the test read one clock, so no capture changes age between the draw and the compare", x.w.Date.now() === NOW && new x.w.Date().getTime() === NOW, String(x.w.Date.now()));
@@ -127,6 +127,9 @@ async function go(x, hash) { x.w.location.hash = hash; x.w.dispatchEvent(new x.w
   if (word) { word.click(); await settle(); }
   rows = list();
   check("(F2) a confidence level in the bar opens the colleges it counts", !!word && rows.length === nLevel && x.w.location.hash === "#commons/bar/colleges/" + level && onTab("colleges"), x.w.location.hash + " " + rows.length + "/" + nLevel);
+  if (word) { y.querySelector('#cmf-cview-colleges [data-tile="Confidence"] button[data-filter="' + level + '"]').click(); await settle(); }
+  check("(F2) ⭐ pressed again it lets go: every college, no figure in use, #commons/bar/colleges", list().length === DATA.colleges.length && x.w.location.hash === "#commons/bar/colleges"
+    && !y.querySelector('#cmf-cview-colleges .cdd-tiles [aria-pressed="true"]'), x.w.location.hash + " " + list().length);
   await go(x, "#commons/bar/colleges/collected");
   const nColl = X.listFor(CM, "collected").length;
   rows = list();

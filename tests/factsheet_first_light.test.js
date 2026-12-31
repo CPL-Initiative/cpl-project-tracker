@@ -43,6 +43,14 @@ check("no font is fetched from another host", !/fonts\.googleapis|fonts\.gstatic
 check("the screen's body face is Source Sans 3", /--font-body:\s*'Source Sans 3'/.test(code));
 check("the display face is Playfair Display", /--font-display:\s*'Playfair Display'/.test(code));
 
+// ── the figures stand open: no box, the number first, two columns on a phone ──
+const figRules = (code.match(/(^|[\s}])\.(kpi|stat)(\.[\w-]+)?\s*\{[^}]*\}/g) || []).join("\n");
+check("no KPI or stat figure draws a box", /\.kpi/.test(figRules) && !/border|background|box-shadow|padding/.test(figRules.replace(/break-inside[^;}]*/g, "")));
+check("a KPI's number stands before its label, a stat's caption under its number",
+  /\.kpi \.kpi-value \{ order: -1;/.test(code) && /\.stat \.cap \{[^}]*font-weight: 600/.test(code));
+check("on a phone the stat figures stand in two even columns",
+  /@media \(max-width: 560px\) \{ \.stat-grid \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/.test(code));
+
 // ── dark never reaches paper ──
 // The page opens Light unless the reader picks Dark (Sam, Open Asks Sheet 126 card 2,
 // 2026-10-24): the dark values sit under the reader's choice alone, and the device's

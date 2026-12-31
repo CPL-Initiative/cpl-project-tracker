@@ -248,7 +248,7 @@
   // Shell
   // ══════════════════════════════════════════════════════════════════════════
   function buildShell(root) {
-    clear(root);
+    clear(root); root.removeAttribute("style");   // the page's loading box (dashed, centered) is inline on the root
     var wrap = el("div", "cpl-mem");
     // masthead
     var head = el("header", "mem-head");
@@ -431,20 +431,21 @@
     FAMS.forEach(function (fam) {
       var fb = el("div", "mem-fam");
       fb.appendChild(el("div", "mem-fam-label", fam));
-      var row = el("div", "mem-fam-tiles");
+      var row = el("div", "mem-fam-tiles cpl-figs");   // open figures, the look every COBI view shares (commons_look.js)
       KINDS.filter(function (x) { return x.fam === fam; }).forEach(function (x) {
         var total = DATA.filter(function (d) { return d.kind === x.k && d.status !== "superseded"; }).length;
         var n = DATA.filter(function (d) { return d.kind === x.k && matchesEntry(d, { kinds: true }); }).length;
-        var t = el("button", "mem-tile"); t.type = "button";
-        t.style.setProperty("--kc", "var(" + x.tok + ")");
-        if (state.kinds[x.k]) t.classList.add("is-active");
+        var t = el("button"); t.type = "button"; t.setAttribute("data-kind", x.k);
         t.setAttribute("aria-pressed", !!state.kinds[x.k]);
         t.title = "Filter: " + x.label + " · " + x.fam + " family · " + n + " of " + total + " shown";
-        var nWrap = el("span", "tile-n", String(n));
-        if (n !== total) nWrap.appendChild(el("span", "tile-tot", " /" + total));
-        t.appendChild(nWrap);
-        t.appendChild(el("span", "tile-l", x.label));
-        t.onclick = function () { if (state.kinds[x.k]) delete state.kinds[x.k]; else state.kinds[x.k] = 1; render(); };
+        var nWrap = el("span", "n", String(n));
+        if (n !== total) nWrap.appendChild(el("small", null, " /" + total));
+        t.appendChild(nWrap); t.appendChild(document.createTextNode(" "));
+        t.appendChild(el("span", "l", x.label));
+        t.onclick = function () {
+          if (state.kinds[x.k]) delete state.kinds[x.k]; else state.kinds[x.k] = 1;
+          render(); tilesEl.querySelector('[data-kind="' + x.k + '"]').focus({ preventScroll: true });
+        };
         row.appendChild(t);
       });
       fb.appendChild(row); tilesEl.appendChild(fb);
@@ -2025,16 +2026,11 @@
       ".cpl-mem .mem-errbtn:hover{text-decoration-thickness:2px;}",
       ".cpl-mem .mem-errbtn:disabled{opacity:.6;cursor:default;}",
       // tiles
-      ".cpl-mem .mem-tiles{display:flex;flex-wrap:wrap;gap:14px 18px;margin:12px 0 4px;}",
-      ".cpl-mem .mem-fam{display:flex;flex-direction:column;gap:5px;min-width:0;}",
-      ".cpl-mem .mem-fam-label{font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);font-weight:700;padding-left:2px;}",
-      ".cpl-mem .mem-fam-tiles{display:flex;gap:8px;flex-wrap:wrap;}",
-      ".cpl-mem .mem-tile{--kc:var(--k-fact);display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:74px;padding:7px 11px 8px;cursor:pointer;text-align:left;border-radius:10px;border:1px solid var(--border);border-left:4px solid var(--kc);background:color-mix(in srgb, var(--kc) 9%, var(--surface-opaque));transition:transform .08s ease, box-shadow .1s ease;}",
-      ".cpl-mem .mem-tile:hover{transform:translateY(-1px);}",
-      ".cpl-mem .mem-tile.is-active{border-color:var(--kc);background:color-mix(in srgb, var(--kc) 20%, var(--surface-opaque));box-shadow:0 0 0 2px color-mix(in srgb, var(--kc) 55%, transparent);}",
-      ".cpl-mem .mem-tile .tile-n{font-size:1.35rem;font-weight:700;color:var(--kc);line-height:1;}",
-      ".cpl-mem .mem-tile .tile-l{font-size:.74rem;font-weight:600;color:var(--text-body);}",
-      ".cpl-mem .mem-tile .tile-tot{font-size:.72rem;font-weight:600;color:var(--text-muted);}",
+      ".cpl-mem .mem-tiles{display:flex;flex-wrap:wrap;gap:16px clamp(24px,3vw,46px);margin:16px 0 4px;}",
+      ".cpl-mem .mem-fam{display:flex;flex-direction:column;gap:8px;min-width:0;}",
+      ".cpl-mem .mem-fam-label{font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);font-weight:700;}",
+      ".cpl-mem .mem-fam-tiles{margin:0;}",
+      "@media (max-width:560px){.cpl-mem .mem-fam{width:100%;}}",
       // filters
       ".cpl-mem .mem-filters{display:flex;flex-direction:column;gap:8px;margin:12px 0;}",
       ".cpl-mem .mf-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;}",

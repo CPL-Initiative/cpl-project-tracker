@@ -132,6 +132,32 @@ function makeWin(opts) {
                    G._state.live = s; return out === ""; })());
 })();
 
+// Open figures (December 31, 2026): what each opens or lists, the state it says, and the second press.
+(function () {
+  const w = makeWin({ teamPass: "p" }), G = w.CPL_GOVERNANCE, r = w.document.getElementById("governance-root");
+  G._state.reg = REG; G._state.live = { total: 123, pc: 98 };
+  G.render(r);
+  const figs = () => [...r.querySelectorAll(".cpl-figs > *")], fig = (i) => figs()[i], n = (i) => Number(fig(i).querySelector(".n").textContent);
+  const rows = () => [...r.querySelectorAll(".gov-table tr")].filter((tr) => tr.querySelector("[data-own]"));
+  const all = rows().length, unowned = () => rows().filter((tr) => /needs an owner/.test(tr.textContent)).length, inUse = () => fig(1).getAttribute("aria-pressed");
+  check("figures: open, no box: two act on this page, two open the list MAP Users holds", figs().map((f) => f.tagName).join() === "BUTTON,BUTTON,A,A"
+    && fig(2).getAttribute("href") === "#map-users/contacts" && fig(3).getAttribute("href") === "#map-users/gaps" && !/\.gov-stat/.test(SRC), figs().map((f) => f.tagName).join());
+  check("figures: none in use on arrival, every row listed", inUse() === "false" && n(1) === unowned() && unowned() < all, unowned() + " of " + all);
+  fig(1).click();
+  check("figures: ⭐ Rows with no owner lists just those, and says it is in use", inUse() === "true" && rows().length === n(1) && unowned() === n(1)
+    && w.document.activeElement === fig(1), rows().length + " listed, " + n(1) + " counted");
+  const id = rows()[0].querySelector("[data-own]").getAttribute("data-own"), was = n(1);
+  r.querySelector('[data-own="' + id + '"]').click();
+  w.document.getElementById("gov-own-name").value = "Member One";
+  w.document.querySelector("[data-own-save]").click();
+  check("figures: a row given an owner leaves the list, and focus goes to the figure", n(1) === was - 1 && rows().length === was - 1
+    && !r.querySelector('[data-own="' + id + '"]') && w.document.activeElement === fig(1), rows().length + " of " + was);
+  fig(1).click();
+  check("figures: ⭐ a second press lets go: every row again", inUse() === "false" && rows().length === all, rows().length + " of " + all);
+  fig(1).click(); w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab: "dashboard" } })); G.render(r);
+  check("figures: the filter lasts the visit, no longer", inUse() === "false" && rows().length === all);
+})();
+
 // Owner curation. The register ships every owner null on purpose, so the tab HAS
 // to provide a way to fill them in — shipping the review without the pen was the
 // original defect (Sam: "how do I add an owner? Doesn't appear to be editable").

@@ -476,6 +476,14 @@ check(B.TEXT_CAP == PP.TEXT_CAP == 16000 and "text_truncated" in [f["code"] for 
       "a read whose text reached the 16,000-character cap is flagged text_truncated, the bar times 0.9; one under it "
       "is not")
 code10 = open(os.path.join(ROOT, "kb", "_program_requirements_college.py"), encoding="utf-8").read()
+# S881: the mark is of the page in the sources.json entry. San Diego City's Photography (22360) was filed again from its
+# own page, and the entry still names the Digital Photography page, 16,000 characters and cut.
+_cut = {"text_chars": 16000, "source": {"url": "https://catalog.test/iq/1/2/15667"}}
+_same, _own = (dict(filed(score()), source_url="https://catalog.test/iq/1/2/%s" % n) for n in ("15667/", "15711"))
+check("text_truncated" in [f["code"] for f in B.assess(_same, _cut)[B.FLAGS]]
+      and "text_truncated" not in [f["code"] for f in B.assess(_own, _cut)[B.FLAGS]]
+      and B.assess(_own, _cut)[B.BAR]["value"] > B.assess(_same, _cut)[B.BAR]["value"],
+      "a record filed from another page than its entry's carries no text_truncated for that page; one filed from it does")
 check(code10.count('text_truncated=len(src.get("text") or "") >= P.TEXT_CAP') == 2,
       "both filings of sources.json mark text_truncated")
 

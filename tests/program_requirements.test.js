@@ -2373,7 +2373,11 @@ const OUTCOME_ROWS = [
   { course_code: "ENGLC 1000", course_title: null, heading: "Learning Outcomes", lead: null,
     outcomes: ["Write an argument."], maps_to: null, shape: "paragraph",
     fingerprint: "c".repeat(32), source_url: "https://example.org/catalog/englc1000", source_kind: "catalog",
-    source_system: "elumen", read_run: 300, loaded_at: "2026-10-14T01:00:00Z" }
+    source_system: "elumen", read_run: 300, loaded_at: "2026-10-14T01:00:00Z" },
+  { course_code: "ENGLC 1000", course_title: null, heading: "Outcomes in the outline", lead: null,
+    outcomes: ["Revise an argument."], maps_to: null, shape: "paragraph",
+    fingerprint: "d".repeat(32), source_url: "https://outlines.example.org/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=9", source_kind: "course_outline",
+    source_system: "curriqunet", read_run: 300, loaded_at: "2026-10-14T01:00:00Z" }
 ];
 function outcomesFetch(asked, fail) {
   function res(status, body, range) {
@@ -2427,6 +2431,8 @@ block("(25)", function () {
         const d2 = m.w.document.querySelector(".prh-exdialog");
         check("(25) a paragraph prints as one paragraph, and a catalog source says so",
           !!d2 && !d2.querySelector("ol") && /Write an argument\./.test(d2.textContent) && /the catalog's course page/.test(d2.textContent));
+        check("(25) the catalog's page is linked, and a report no list marks public is named without a link (outline_links.js, S881)",
+          !!d2.querySelector('a[href="https://example.org/catalog/englc1000"]') && !d2.querySelector('a[href*="reportId="]') && /As printed in the course outline of record \(curriqunet\)/.test(d2.textContent), d2.textContent);
         m.M.closeExhibits();
       });
     });

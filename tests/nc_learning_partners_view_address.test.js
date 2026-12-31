@@ -11,7 +11,9 @@
 //   (2) pressing All reports the bare tab, though the address still says outreach;
 //   (3) ⭐ words combine in any order, one per section, and the address is built in section order;
 //   (4) a later visit by an address opens its filters; a re-fired activation on the same address keeps a pick made since;
-//   (5) a bare #nc-learning-partners opens every default (Needs Input on the questions); an unknown word leaves them.
+//   (5) a bare #nc-learning-partners opens every default (Needs Input on the questions); an unknown word leaves them;
+//   (6) ⭐ each open figure at the top opens the section that holds what it counts and lists just that; the register's
+//       figure is a filter: it says when it is in use, and a second press goes back to All (December 31, 2026).
 //
 // Run from repo root: `npm test` (or `node tests/nc_learning_partners_view_address.test.js`).
 const fs = require("fs");
@@ -94,6 +96,39 @@ const nOutreach = DATA.opportunities.filter((o) => o.kind === "outreach").length
       c.lit("nclp-sec-q") === "Needs Input" && c.stash() === "nc-learning-partners", c.stash());
     const d = await bootAt("#nc-learning-partners/elsewhere/tier-9");
     check("(5) unknown words leave every default", d.S.opp === "all" && d.S.uc === "all" && d.S.q === "open" && d.stash() === "nc-learning-partners", d.stash());
+  }
+
+  {
+    const e = await bootAt("#nc-learning-partners"), row = e.doc.querySelector(".cpl-figs");
+    const figs = () => Array.prototype.slice.call(e.doc.querySelectorAll(".cpl-figs > *"));
+    const fig = (t) => figs().filter((f) => f.querySelector(".l").textContent === t)[0];
+    const said = (f) => f.querySelector(".n").textContent, open = DATA.opportunities.filter((o) => o.status === "open").length;
+    const shut = (sec) => { e.doc.getElementById(sec).open = false; };
+    check("(6) five figures, each a button that opens a section, in the shared open style", !!row && figs().length === 5 &&
+      figs().every((f) => f.tagName === "BUTTON" && f.type === "button"), String(figs().length));
+    check("(6) and no box of its own", !/\.nclp-stat/.test(SRC));
+    const f = fig("opportunities open");
+    check("(6) no figure is in use on arrival", !e.doc.querySelector('.cpl-figs [aria-pressed="true"]') && f.getAttribute("aria-pressed") === "false");
+    shut("nclp-sec-opp"); click(e.w, f);
+    check("(6) ⭐ opportunities open: in use, and the register lists just those", f.getAttribute("aria-pressed") === "true" && e.doc.getElementById("nclp-sec-opp").open &&
+      e.lit("nclp-sec-opp") === "Open" && said(f) === String(open) && e.cards("nclp-sec-opp") === open && open < DATA.opportunities.length, e.lit("nclp-sec-opp") + " " + e.cards("nclp-sec-opp"));
+    check("(6) and the view has an address", e.stash() === "nc-learning-partners/open", e.stash());
+    click(e.w, f);
+    check("(6) ⭐ a second press lets go: the whole register", f.getAttribute("aria-pressed") === "false" && e.lit("nclp-sec-opp") === "All" &&
+      e.cards("nclp-sec-opp") === DATA.opportunities.length && e.stash() === "nc-learning-partners", e.lit("nclp-sec-opp"));
+    click(e.w, f); click(e.w, e.word("nclp-sec-opp", "outreach"));
+    check("(6) another filter word takes the figure out of use", f.getAttribute("aria-pressed") === "false" && e.lit("nclp-sec-opp") === "outreach");
+    click(e.w, e.word("nclp-sec-q", "All")); shut("nclp-sec-q"); click(e.w, fig("questions need input"));
+    check("(6) questions need input opens the open questions on Needs Input", e.doc.getElementById("nclp-sec-q").open && e.lit("nclp-sec-q") === "Needs Input" &&
+      said(fig("questions need input")) === String(e.cards("nclp-sec-q")), String(e.cards("nclp-sec-q")));
+    click(e.w, e.word("nclp-sec-tax", "Tier 1")); shut("nclp-sec-tax"); click(e.w, fig("use cases mapped"));
+    check("(6) use cases mapped opens every tier", e.doc.getElementById("nclp-sec-tax").open && e.lit("nclp-sec-tax") === "All tiers");
+    for (const t of ["dormant statewide exhibits", "college-slots, zero transcriptions"]) {
+      shut("nclp-sec-dorm"); click(e.w, fig(t));
+      check("(6) " + t + " opens their list", e.doc.getElementById("nclp-sec-dorm").open && e.doc.activeElement === e.doc.querySelector("#nclp-sec-dorm > summary"));
+    }
+    const g = await bootAt("#nc-learning-partners/open");
+    check("(6) the address opens it with the figure in use", g.lit("nclp-sec-opp") === "Open" && g.doc.querySelector('.cpl-figs [aria-pressed="true"] .l').textContent === "opportunities open");
   }
 
   let pass = 0;
