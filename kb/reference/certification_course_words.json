@@ -1,0 +1,109 @@
+{
+ "_about": "Words that find the credit courses that teach toward a certification no college gives credit for yet, one entry per name on the Adult Ed page. `title` must match the course's title in the state's course list and `not` must not (regular expressions, any case). scripts/build_pathways_classes.js reads this and writes `teach` in classes_by_credential.json, which CPL Pathways shows as *Colleges that teach it*. Every title each entry matches was read on December 30, 2026; read them again after a change: node scripts/build_pathways_classes.js --titles \"Phlebotomy\".",
+ "words": {
+  "Medical assistant (CCMA)": {
+   "title": "medical assist",
+   "not": "work experience|dental|electrocardio"
+  },
+  "Home health and home care aide": {
+   "title": "home health aide?\\b|home care aide?\\b|personal care aide",
+   "not": ""
+  },
+  "Phlebotomy technician (CPT1)": {
+   "title": "phlebotom",
+   "not": "intravenous|work experience"
+  },
+  "EKG / ECG technician": {
+   "title": "\\b(EKG|ECG)\\b|electrocardiogra",
+   "not": "RADT|emergency medical|orthopedic|professional (experience|practice)"
+  },
+  "Teacher assistant / paraeducator": {
+   "title": "para-?educat|paraprofession|instructional aide|teacher'?s? aide",
+   "not": "substance|residential|information|counsel"
+  },
+  "Dental assistant (RDA)": {
+   "title": "dental assist|\\bRDA\\b",
+   "not": "veterinary|cooperative|work experience|supervised clinic"
+  },
+  "Forklift operator": {
+   "title": "fork ?lift|lift truck",
+   "not": ""
+  },
+  "Medical administrative and office assistant": {
+   "title": "medical (office|front office|administrative|reception\\w*|secretar\\w*)|administrative medical",
+   "not": "veterinary|laboratory|sterile|pharmacology|disease|clinical|externship"
+  },
+  "Security guard card": {
+   "title": "security guard|guard card|security officer|powers? to arrest",
+   "not": "college security|school security|cyber"
+  },
+  "Landscaping contractor (C-27)": {
+   "title": "landscap\\w*.{0,18}\\b(contract|construct|install|maint|manage|irrigat)",
+   "not": "paint|photo|draw|architect|work experience|golf|pest|graphics|nursery"
+  },
+  "Tax preparer": {
+   "title": "income tax|tax prep|enrolled agent|individual taxation|taxation of individuals",
+   "not": "business|corporat|partnership|international|payroll|estate|entit|gift|fiduciar"
+  },
+  "Veterinary assistant": {
+   "title": "veterinary (assist|medical office|office)|intro\\w* to veterinary tech",
+   "not": "work experience"
+  },
+  "Radiologic and X-ray technician": {
+   "title": "(intro\\w*|orientation|fundamentals|theory|principles) (of|to|in) (radiologic|radiograph)|limited.{0,12}x-ray|x-ray tech",
+   "not": "dental|veterinary|exposure|imaging|pathology|positioning"
+  },
+  "Registered behavior technician (RBT)": {
+   "title": "behaviou?r(al)? tech|applied behaviou?r",
+   "not": ""
+  },
+  "Physical therapy aide": {
+   "title": "physical therap\\w* aide|intro\\w* to physical therapy|careers in physical therapy",
+   "not": "assist"
+  },
+  "Sterile processing technician": {
+   "title": "central service|steril\\w* process",
+   "not": ""
+  },
+  "Healthcare interpreter": {
+   "title": "(medical|health ?care) interpret|interpret\\w* in (health|medic)",
+   "not": "coaching"
+  },
+  "Court reporter (CSR)": {
+   "title": "court report|machine shorthand|realtime (writ|report)",
+   "not": ""
+  },
+  "Dispensing optician (ABO)": {
+   "title": "optic(al|ian) dispens|optician",
+   "not": "work experience"
+  },
+  "Psychiatric technician": {
+   "title": "psychiatric tech",
+   "not": "work experience|advanced|surgical|intermediate"
+  },
+  "Heavy equipment (backhoe, scissor lift)": {
+   "title": "heavy equip\\w* operat|construction equip\\w* operat|aerial lift|backhoe|scissor lift",
+   "not": "logging|career planning|insulation|blueprint"
+  },
+  "IV therapy": {
+   "title": "\\bI\\.?V\\.? therap|intravenous therap",
+   "not": ""
+  },
+  "Peer support specialist": {
+   "title": "peer support specialist|peer specialist",
+   "not": "supervisor"
+  },
+  "Emergency dispatcher": {
+   "title": "public safety dispatch|dispatcher public safety|fire dispatcher|emergency (medical )?dispatch|dispatch academy",
+   "not": "update|advanced|tactical"
+  },
+  "Data cabling installer": {
+   "title": "(voice|data|video|network|telecommunication\\w*|telecommunicatn|communications|structured|fiber)\\b.{0,34}cabling|cabling (infrastructure|systems|specialist|installation)",
+   "not": "electrical materials|soldering"
+  },
+  "Home inspector": {
+   "title": "home inspect|building inspection",
+   "not": "work experience|experimental|disabled"
+  }
+ }
+}

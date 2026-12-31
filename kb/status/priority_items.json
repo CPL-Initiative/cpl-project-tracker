@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-31T01:00:45Z",
- "head": "47928e1fd44cea3e3c61de08bcca7443d57b883a",
+ "generated_at": "2026-12-31T01:18:24Z",
+ "head": "ede0959658c7934a8c749b75785411761487413a",
  "items": [
   {
    "id": "skills",
@@ -6058,8 +6058,8 @@
   }
  ],
  "phase1": {
-  "census_at": "2026-12-30T23:01:00.000Z",
-  "collect_day": "2026-12-30",
+  "census_at": "2026-12-31T01:08:00.000Z",
+  "collect_day": "2026-12-31",
   "curate_day": "2026-12-30",
   "lines": [
    {
@@ -6069,10 +6069,10 @@
     "n": 19207,
     "of": 19341,
     "left": 134,
-    "done14": 546,
+    "done14": 541,
     "p7": 88,
     "need": 34,
-    "eta": "2027-01-03"
+    "eta": "2027-01-04"
    },
    {
     "key": "slos",
@@ -6081,10 +6081,10 @@
     "n": 71908,
     "of": 88735,
     "left": 16827,
-    "done14": 12354,
-    "p7": 1145,
+    "done14": 11955,
+    "p7": 1144,
     "need": 4207,
-    "eta": "2027-01-18"
+    "eta": "2027-01-20"
    },
    {
     "key": "objectives",
@@ -6093,10 +6093,10 @@
     "n": 57449,
     "of": 88735,
     "left": 31286,
-    "done14": 10372,
+    "done14": 9973,
     "p7": 976,
     "need": 7822,
-    "eta": "2027-02-10"
+    "eta": "2027-02-13"
    },
    {
     "key": "curate",
@@ -6112,15 +6112,11 @@
    }
   ],
   "notes": {
-   "collect": "Set by program records: about 134 offered programs left at about 39 a day, the last 14 days' rate (546 collected, 0 added).",
+   "collect": "Set by program records: about 134 offered programs left at about 39 a day, the last 14 days' rate (541 collected, 0 added).",
    "curate": "Date from the last 14 days: 4,825 curated, 271 added, 4,579 left at 345 items a day."
   },
   "daily": {
    "collect": [
-    {
-     "day": "2026-12-01",
-     "n": 239
-    },
     {
      "day": "2026-12-02",
      "n": 28
@@ -6236,6 +6232,10 @@
     {
      "day": "2026-12-30",
      "n": 241
+    },
+    {
+     "day": "2026-12-31",
+     "n": 2
     }
    ],
    "curate": [

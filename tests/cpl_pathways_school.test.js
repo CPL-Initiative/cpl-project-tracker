@@ -103,6 +103,18 @@ const CLASSES = { regions: ["Inland Empire/Desert", "Los Angeles"], colleges: { 
   check("(h) the colleges close to the school, its consortium's first, and none from elsewhere", tables[2][1].map((r) => r.split(" / ")[0]).join() === "Norco College,Chaffey College", tables[2]);
   [...page.querySelectorAll("button")].forEach((b) => { if (/^(AWS Welder|Request)$/.test(b.textContent)) b.click(); });
   check("(h) the certification opens the route from this school, and Request the request", JSON.stringify(went) === JSON.stringify([{ college: "", cred: "AWS Welder", school: "Norco Adult School" }, ["request", "Forklift operator"]]), went);
+  // ── (i) a certification no college credits yet names the closest college that teaches it, and the request goes there ──
+  const TEACH = Object.assign({}, CLASSES, { teach: { "Forklift operator": { "Foothill College": ["WH 1"], "Chaffey College": ["WHSE 10", "WHSE 11"] } },
+    points: { "Norco Adult School": [33.9, -117.5], "Chaffey College": [34.1, -117.6], "Foothill College": [37.4, -122.1] } });
+  const q2 = await V.open({ classes: TEACH }); q2.w.eval(require("fs").readFileSync("cpl_pathways_credential.js", "utf8"));
+  if (!q2.w.CPL_PATHWAYS_SCHOOL) q2.w.eval(require("fs").readFileSync("cpl_pathways_school.js", "utf8"));
+  const S2 = q2.w.CPL_PATHWAYS_SCHOOL, asked = []; await S2.load();
+  check("⭐ (i) the closest college that teaches it comes first, or the reader's own", S2.teaches("Forklift operator", "Norco Adult School").map((x) => x.college).join() === "Chaffey College,Foothill College" && S2.teaches("Forklift operator", "Foothill College")[0].college === "Foothill College", S2.teaches("Forklift operator", "Norco Adult School"));
+  check("(i) a certification with no such course, and a name that is no certification, find none", S2.teaches("Notary public", "").length === 0 && S2.teaches("constructor", "").length === 0);
+  const pg = S2.draw(Object.assign(sctx("Norco Adult School"), { request: (c, by, at) => asked.push([c.t, at]) })), row = [...pg.querySelectorAll("table")].find((t) => /no college gives credit/.test(t.caption.textContent));
+  check("⭐ (i) the school's page names that college and its courses", [...row.tBodies[0].rows].map((r) => [...r.cells].map(txt).join(" / ")).join() === "Forklift operator / Forklift / Chaffey CollegeWHSE 10 and WHSE 11 / Request" && txt(row.tHead).includes("Taught at"), txt(row));
+  const ask = [...row.querySelectorAll("button")].find((b) => txt(b) === "Request"); ask.click();
+  check("⭐ (i) Request goes to that college, and says so", JSON.stringify(asked) === JSON.stringify([["Forklift operator", "Chaffey College"]]) && ask.getAttribute("aria-label") === "Request: Forklift operator at Chaffey College", [asked, ask.getAttribute("aria-label")]);
   page = SW.CPL_PATHWAYS_SCHOOL.draw(sctx("Cabrillo"));
   check("(h) the Adult Ed page's short name for a college finds its page", /Sewing/.test(txt(page)), txt(page));
   page = SW.CPL_PATHWAYS_SCHOOL.draw(sctx("Nowhere School"));
