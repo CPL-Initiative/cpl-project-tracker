@@ -1,8 +1,8 @@
-run=2026-12-27T06:25Z S880n Clovis Community College, a fresh outline index
+run=2026-12-31T22:49Z S881 Irvine Valley (its site also holds Saddleback), a fresh outline list with the public mark of each report
 discover=
-index=https://clovis.curriqunet.com/
+index=https://saddleback.curriqunet.com/
 pdflist=
-slugs=clovis_community
-report=outline
-status=
-client=
+slugs=irvine_valley
+report=^Official Course Outline of Record$
+status=Active \(Fully Approved\)
+client=^Irvine Valley College$
