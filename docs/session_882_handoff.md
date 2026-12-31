@@ -198,15 +198,13 @@ Took the queue lock at 11:13Z. Sky 881's draft [#5953](https://github.com/CPL-In
 
 Mode: single (programs ready for a paid read 0, floor 25; no outline read, trial or index left tonight; 90 hunt rows due, 12 worked; no new Library, rule or re-analysis request; the credential watch due and run). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 11:12-11:45 UTC, December 31. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 at the close (#5954 and #5955 are ready, in tests; the merge workflow merges each on a passing `test`). Waiting on COBIx: none. Hunt rows added: 2.
 
-## Partial learning-outcome lists (worker notes, 2026-12-31 22:29 UTC)
+## Partial learning-outcome lists (worker notes, 2026-12-31 22:47 UTC)
 
-Branch `claude/program-outcomes-partial-s881`. 112 program records at nine colleges show fewer outcomes than the college prints.
+Branch `claude/program-outcomes-partial-s881`. 112 program records at nine colleges showed fewer outcomes than the college prints; every pair is read.
 
-- **Done:** the recount and the reading of all 112 pairs. 107 committed records still hold what they held at `3962f6ac`; five Glendale rows are live only (11155, 19546, 19577, 21302, 21303).
-- **Open:** the tool's new mode, the records, the receipts, the SQL with its rollback, the tests, the pull request text. Nothing is written to a record or a table yet.
-- **Stay as they are:** Antelope Valley 43842 and 38016 (the other sets are another certificate's or stand under its courses); Cañada 35986, 36721, 31401 and Mt. San Jacinto 41764 (the printed list is the department's, the record holds the certificate's own; 31401 and 36721 want one more look at their notes); Reedley 01757 (ruled); Glendale 19546 and 21302 (near matches, flagged).
-- **Split, word for word (Glendale, 15):** 02549, 02555, 02599, 10055, 11162, 11175, 11177, 11189, 11190, 11191, 19111, 19577, 21317, 33294, 43038.
-- **Completed with their own set only:** Antelope Valley 41924 (2, not 4) and 20174 (6, not 7). Every other pair is completed from the printed set.
-- **Held text that was another award's, named in the receipt:** Foothill 37177 holds five outcomes of 40841; Glendale 02598 holds the transfer degree's three.
-- **Next:** the verdict table, then the mode in `kb/_program_outcomes_add.py`. Earlier rounds' `--check` must still see each record as they found it.
-- Sam's words this stretch: none reached this worker. No lane file moved. Memory rows are the conductor's (this worker holds no Supabase).
+- **Built and committed:** `kb/_program_outcomes_add.py --partial` with its table `kb/program_outcomes_partial.json`, 100 records, nine receipts (`kb/receipts/*_plo_partial_s881.json`), the SQL `kb/migrations/2026-12-31_s881_plo_partial.sql` and its rollback, two certificate files, `tests/program_outcomes_partial_test.py` (run by the Taft test) and `tests/program_outcomes_partial_sql_proof.py`.
+- **Verdicts:** 88 completed, 15 split, 5 kept (two of them flagged), 4 told apart. 105 live rows, 216 outcomes before and 443 after; 31 held outcomes the printed sets lack are named in the receipts.
+- **Checked:** rounds 1 to 7 still build the same; nine guards each go red when taken out; the SQL, a second run and the rollback ran on a throwaway Postgres.
+- **Kept or told apart:** Antelope Valley 43842 and 38016; Reedley 01757; Glendale 19546 and 21302 (near matches, flagged); Cañada 31401, 35986, 36721 and Mt. San Jacinto 41764 (the printed list is the department's).
+- **Open:** the related tests and `scripts/check_generated.sh` were still running when this was pushed; the pull request text; then the live step, which is the conductor's (`.apply` names the SQL file, after the merge).
+- Sam's words this stretch: none reached this worker. No lane file moved. Memory rows are the conductor's.
