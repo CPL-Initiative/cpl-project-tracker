@@ -4,6 +4,7 @@ the end of a sentence its page broke off, which joins the line above. The label 
 ("ACCT 120 SLO1 -", "CSLO 2:") leaves its line, and the outcome's own words stay. Letters a page broke are made whole.
 The outline form's own words leave too (S881): its help text, the number of a part of the form ("PART 2:"), and the
 lead-in ("Upon completion of the course, students will be able to:"), which becomes the list's lead where it has none.
+So does an objective list that is a topic of the course content under a heading like the objectives' own (S881).
 settle_lists runs the rules. One copy, used by
 the reader (kb/_course_outcomes_read.py settle_row and its reparses), the LA and Ventura districts' readers
 (kb/_laccd_elumen_read.py, kb/_vcccd_course_search_read.py) and the loader (kb/_course_outcomes_load.py, for the reads
@@ -67,10 +68,24 @@ Where the broken letters came from (the same table):
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
+import os
 import re
 import unicodedata
 import urllib.parse
+
+
+def _beside(name: str, file: str):
+    """A module of this folder by its file, for each reader loads this one by path."""
+    spec = importlib.util.spec_from_file_location(name, os.path.join(os.path.dirname(os.path.abspath(__file__)), file))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+# The words each report prints over its objectives: kb/_objectives_by_system.py holds them, never a copy here.
+own_heading = _beside("objectives_by_system", "_objectives_by_system.py").own_heading
 
 # The whole line, and nothing beside it: "Course Outcomes", "Student Learning Objectives (SLO's):", "Course Objectives
 # Continued". A heading that groups the lines under it ("LAB OBJECTIVES", "Part 2: Local Course Objectives",
@@ -157,6 +172,7 @@ AFTER_WORDS = {SAME: "the lines after it left too, for the course's SLO row hold
 BUTTON, SECTION, EMPTY, LABEL = "button", "section", "empty", "label"
 APPROVALS, EDITOR = "approvals", "editor"
 HELP, LEAD, PART, BASE, TERM, HALF, RUBRIC = "help", "lead_in", "part", "base_course", "term", "lecture_lab", "rubric"
+TOPIC = "content_topic"
 PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's next section",
                   EMPTY: "the mark of an empty field", LABEL: "the label of an empty field",
                   APPROVALS: "the course's approvals (general education areas, C-ID descriptors and their status)",
@@ -164,7 +180,8 @@ PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's
                   HELP: "the form's help text", LEAD: "a lead-in, kept as the list's lead where it had none",
                   PART: "the number of a part of the form", BASE: "the form's mark of a base course",
                   TERM: "the term the outcomes under it took effect", HALF: "\"Lecture\" or \"Lab\" alone on a line",
-                  RUBRIC: "a scoring rubric"}
+                  RUBRIC: "a scoring rubric",
+                  TOPIC: "a topic of the course content, under a heading like the objectives' own"}
 # The keys a settled row keeps its record under; a row parsed again drops them first.
 RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off", "other_course_labels", "letters_mended")
 # The label before an outcome: the course's code or a cross-listed pair of codes, when printed, the name, and the number.
@@ -621,10 +638,26 @@ def _letters_mended(row: dict) -> dict:
     return {**new, "letters_mended": count} if count else new
 
 
+def topic_out(row: dict) -> dict:
+    """The row without its objective list, which the reader took from the course content. `page_words` keeps the heading
+    and every line, and the list that a later step files is the report's own."""
+    words = {k: {why: list(x) for why, x in v.items()} for k, v in (row.get("page_words") or {}).items()}
+    words.setdefault("objective", {})[TOPIC] = [row.get("objectives_heading") or ""] + list(row["objectives"])
+    return {**_with_objectives(row, []), "page_words": words}
+
+
+def _topics_out(row: dict) -> dict:
+    """The row without an objective list that stands under other words than its report prints over its objectives
+    (OWN_OBJECTIVES_HEADING), and the row itself for every other list and every other report."""
+    own, printed = own_heading(row.get("report")), row.get("objectives_heading")
+    return topic_out(row) if own and printed and printed != own and row.get("objectives") else row
+
+
 def settle_lists(row: dict, slos_read: bool = True) -> dict:
-    """The read row as its lists are filed, and the row itself when every line stays. The lines from outside each list
-    leave first (foreign_lines), then every heading (settle_headings, which looks for the button), then the button; the
-    ends of broken sentences are joined when nothing stands between a line and its end, the labels leave, and the
-    letters a page broke are made whole last."""
+    """The read row as its lists are filed, and the row itself when every line stays. A topic of the course content that
+    was read as the objectives leaves whole (_topics_out). The lines from outside each list leave next (foreign_lines),
+    then every heading (settle_headings, which looks for the button), then the button; the ends of broken sentences are
+    joined when nothing stands between a line and its end, the labels leave, and the letters a page broke are made whole
+    last."""
     return _letters_mended(_labels_off(_ends_joined(_form_out(
-        _words_out(settle_headings(_words_out(row, foreign_lines), slos_read), buttons)))))
+        _words_out(settle_headings(_words_out(_topics_out(row), foreign_lines), slos_read), buttons)))))

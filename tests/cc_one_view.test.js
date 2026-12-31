@@ -61,9 +61,9 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   p.w.close();
   p = await at("#commons/lists/courses", { in: true });
   await p.go("#commons/bar/programs");
-  check("(L) ⭐ the bar opens over the list in hand", /^Programs/.test(openTab(p)) && /^Courses/.test(txt(p.$(".ccol-tab[aria-current]"))), txt(p.$(".ccol-tab[aria-current]")));
-  await p.press(p.$$("#commons-root .ccol-tab").filter((b) => /^Credentials/.test(txt(b)))[0]);
-  check("(L) ⭐ another list opens beneath the bar, and the bar stays", /^Programs/.test(openTab(p)) && /^Credentials/.test(txt(p.$(".ccol-tab[aria-current]"))), openTab(p) + " / " + txt(p.$(".ccol-tab[aria-current]")));
+  check("(L) ⭐ the bar opens over the list in hand", /^Programs/.test(openTab(p)) && /^Courses/.test(txt(p.$(".ccol-tab[aria-current] .ccol-name"))), txt(p.$(".ccol-tab[aria-current]")));
+  await p.press(p.$$("#commons-root .ccol-tab").filter((b) => /^Credentials/.test(txt(b.querySelector(".ccol-name"))))[0]);
+  check("(L) ⭐ another list opens beneath the bar, and the bar stays", /^Programs/.test(openTab(p)) && /^Credentials/.test(txt(p.$(".ccol-tab[aria-current] .ccol-name"))), openTab(p) + " / " + txt(p.$(".ccol-tab[aria-current]")));
   const shut = p.$$("#cmf-cview button").filter((b) => txt(b) === "Close")[0];
   shut.focus(); await p.press(shut);
   check("(C) ⭐ Close takes the bar away and puts the open list's address back", !p.$("#cmf-cview") && p.hash() === "#commons/lists/credentials", p.hash());
@@ -176,13 +176,18 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
       const far = (size, cx, cy) => Math.hypot((x - cx) / len(size[0], W), (y - cy) / len(size[1], H));
       lay(ink(L.soft), ramp(far(L.halo, 0, 0), [[0, L.halo[2] * k], [1, 0]]));
       lay(ink(L.beam), ramp(Math.atan2(y - L.at[1], x - L.at[0]) * 180 / Math.PI, RAYS.map((r) => [r[0], L.rays * k * r[1] / 100])));
-      if (L.glow) lay(mix(ink(L.beam), ink("--on-seal-blue"), 0.41), ramp(far(L.glow, 0, -10), [[0, L.glow[2] * k], [0.34, L.glow[2] * k * 0.62], [1, 0]]));
+      if (L.glow) {   /* near-white at its middle and the beam's own blue from 34% out, blended by each stop's share as a browser blends them */
+        const t = far(L.glow, 0, -10), f = Math.min(1, t / 0.34), pale = L.glow[2] * k * (1 - f), blue = ramp(t, [[0, 0], [0.34, L.glow[2] * k * 0.62], [1, 0]]);
+        if (pale + blue > 0) lay(mix(mix(ink(L.beam), ink("--on-seal-blue"), 0.41), ink(L.beam), pale / (pale + blue)), pale + blue);
+      }
       lay(ink(L.base), ramp(far(L.fade, L.at[0], L.at[1]), [[L.fade[2] / 100, 0], [0.45, L.fade[3]], [1, L.fade[4]]]));
       return c;
     };
     const under = (L, c) => (L === LIGHT.band ? mix([255, 255, 255], c, SEAL.ink / 100) : c);   /* the band's seal over the light, at its strongest */
+    /* COBI's one row stands over the band (cobi_front.js): its way back has a wash of the band's own blue, this strong, between the words and the light */
+    const WASH = +(/\.cfr-over nav\{[^}]*?background:" \+ mix\("--seal-blue", (\d+)\)/.exec(src("cobi_front.js")) || [])[1] || 0;
     /* The lowest contrast of a word's color over the box [left, top, right, bottom] it fills. */
-    const low = (word, L, k, W, H, box) => { let m = 99; for (let x = box[0]; x <= box[2]; x += 4) for (let y = box[1]; y <= box[3]; y += 3) m = Math.min(m, ratio(ink(word), under(L, ground(L, k, W, H, x, y)))); return +m.toFixed(2); };
+    const low = (word, L, k, W, H, box, wash) => { let m = 99; for (let x = box[0]; x <= box[2]; x += 4) for (let y = box[1]; y <= box[3]; y += 3) m = Math.min(m, ratio(ink(word), mix(ink(L.base), under(L, ground(L, k, W, H, x, y)), (wash || 0) / 100))); return +m.toFixed(2); };
     const used = [...new Set(Object.keys(LIGHT).flatMap((k) => [LIGHT[k].base, LIGHT[k].beam, LIGHT[k].soft]))];
     check("(L) ⭐ every color the light names is set for this page, so the band is never left blank", used.every((t) => !!ink(t)), used.filter((t) => !ink(t)));
     /* The ghosted seal (Sam, 2026-12-26: "barely visible ... a subtle CO marker"): white on nothing, never stronger than SEAL.ink, first in the band's stack and drawn once. */
@@ -191,16 +196,20 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
     const band = (sheet.match(/\.ccol-head\{background-image:url\([^}]+\}/g) || []), layers = (r) => r.split(";background-size:")[1].split(";")[0].split(",").length;
     check("(L) ⭐ it lies over the light once, at three widths, with a size for every layer under it", band.length === 3 && band.every((r) => r.indexOf("url(" + SEAL.file + "),") > 0 && /background-repeat:no-repeat/.test(r) && layers(r) === 6), band.map(layers));
     check("(L) ⭐ the site publishes its file", new RegExp("^publish " + SEAL.file.replace(".", "\\.") + "$", "m").test(src(".github/pages_allowlist.txt")));
-    const W = "--on-seal-blue", seen = { title: low(W, LIGHT.band, 1, 1128, 217, [32, 30, 372, 70]), subtitle: low(W, LIGHT.band, 1, 1128, 217, [32, 80, 560, 100]),
-      phoneTitle: low(W, LIGHT.band, 0.5, 362, 250, [16, 24, 250, 56]), phoneSubtitle: low(W, LIGHT.band, 0.5, 362, 250, [16, 62, 350, 102]),
-      /* A chosen list, an open figure since December 31, 2026: its count, its name and its line, at 1440 and at 390 wide. */
-      count: low("--cmn-link", LIGHT.card, 1, 264, 130, [12, 6, 140, 55]), card: low("--cmn-heading", LIGHT.card, 1, 264, 130, [12, 53, 160, 75]), cardLine: low("--cmn-ink-2", LIGHT.card, 1, 264, 130, [12, 86, 252, 104]),
-      phoneCount: low("--cmn-link", LIGHT.card, 1, 171, 137, [8, 4, 105, 45]), phoneCard: low("--cmn-heading", LIGHT.card, 1, 171, 137, [8, 44, 150, 66]), phoneLine: low("--cmn-ink-2", LIGHT.card, 1, 171, 137, [8, 77, 163, 113]), assist: low("--seal-blue", LIGHT.assist, 1, 88, 34, [0, 0, 88, 34]) };
-    check("(L) ⭐ every word stays readable over it: 3 to 1 for the large title, 4.5 to 1 for the rest", seen.title >= 3 && Object.keys(seen).every((k) => k === "title" || seen[k] >= 4.5), seen);
-    const night = DARK.map((l) => { first = l + ";--seal-blue-text:" + INKS[INKS.length - 1]; const r = low("--seal-blue-text", LIGHT.card, 1, 264, 130, [12, 6, 140, 55]); first = ""; return r; });
+    /* The band as it stands with COBI's one row over it, 1440 and 390 wide: the row's way back and its words at the right, then the band's own. */
+    const W = "--on-seal-blue", seen = { title: low(W, LIGHT.band, 1, 1440, 226, [32, 58, 372, 100]), subtitle: low(W, LIGHT.band, 1, 1440, 226, [32, 106, 673, 130]),
+      way: low(W, LIGHT.band, 1, 1440, 226, [32, 12, 420, 36], WASH), links: low(W, LIGHT.band, 1, 1440, 226, [1194, 12, 1408, 36]), phoneWay: low(W, LIGHT.band, 0.5, 390, 307, [16, 12, 255, 60], WASH), phoneLinks: low(W, LIGHT.band, 0.5, 390, 307, [271, 12, 374, 36]),
+      phoneTitle: low(W, LIGHT.band, 0.5, 390, 307, [16, 58, 300, 93]), phoneSubtitle: low(W, LIGHT.band, 0.5, 390, 307, [16, 100, 374, 147]),
+      /* A chosen list, one row since December 31, 2026: its count and its title, which starts the row where nobody is signed in, then its line, at 1440, 1900 and 390 wide. */
+      count: low("--cmn-link", LIGHT.card, 1, 270, 96, [12, 9, 110, 42]), card: low("--cmn-heading", LIGHT.card, 1, 270, 96, [12, 9, 258, 42]), cardLine: low("--cmn-ink-2", LIGHT.card, 1, 270, 96, [12, 52, 258, 72]),
+      wideCount: low("--cmn-link", LIGHT.card, 1, 362, 106, [12, 8, 140, 54]), wideCard: low("--cmn-heading", LIGHT.card, 1, 362, 106, [12, 8, 350, 54]),
+      phoneCount: low("--cmn-link", LIGHT.card, 1, 187, 87, [8, 8, 90, 36]), phoneCard: low("--cmn-heading", LIGHT.card, 1, 187, 87, [8, 8, 179, 60]), phoneLine: low("--cmn-ink-2", LIGHT.card, 1, 187, 87, [8, 45, 179, 75]), assist: low("--seal-blue", LIGHT.assist, 1, 88, 34, [0, 0, 88, 34]) };
+    check("(L) ⭐ every word stays readable over it: 3 to 1 for the large title, 4.5 to 1 for the rest", seen.title >= 3 && Object.keys(seen).every((k) => k === "title" || seen[k] >= 4.5), JSON.stringify(seen));
+    check("(L) ⭐ the way back needs its wash: without it the light in the corner takes the first word under 4.5 to 1", WASH > 0 && low(W, LIGHT.band, 1, 1440, 226, [32, 12, 70, 36]) < 4.5, [WASH, low(W, LIGHT.band, 1, 1440, 226, [32, 12, 70, 36])]);
+    const night = DARK.map((l) => { first = l + ";--seal-blue-text:" + INKS[INKS.length - 1]; const r = low("--seal-blue-text", LIGHT.card, 1, 270, 96, [12, 9, 110, 42]); first = ""; return r; });
     check("(L) ⭐ in both dark rules the chosen card's count keeps 4.5 to 1 over its deeper gold", night.length === 2 && night.every((r) => r >= 4.5), night);
-    const at = (x, y) => lum(ground(LIGHT.band, 1, 1128, 217, x, y));
-    check("(L) ⭐ it falls from the title's corner, and the CO blue is itself again across the band", at(12, 6) > 2 * at(564, 60) && at(564, 60) > at(1080, 110) && ratio(ground(LIGHT.band, 1, 1128, 217, 1080, 110), ink("--seal-blue")) < 1.1, [at(12, 6), at(564, 60), at(1080, 110)]);
+    const at = (x, y) => lum(ground(LIGHT.band, 1, 1440, 226, x, y));
+    check("(L) ⭐ it falls from the window's corner, and the CO blue is itself again across the band", at(12, 6) > 2 * at(720, 60) && at(720, 60) > at(1380, 110) && ratio(ground(LIGHT.band, 1, 1440, 226, 1380, 110), ink("--seal-blue")) < 1.1, [at(12, 6), at(720, 60), at(1380, 110)]);
     check("(L) ⭐ every ray starts above and to the left of what it lights", Object.keys(LIGHT).every((k) => LIGHT[k].at[0] < 0 && LIGHT[k].at[1] < 0), Object.keys(LIGHT).map((k) => LIGHT[k].at));
     check("(L) a chosen card's light is milder than the band's", LIGHT.card.rays < LIGHT.band.rays && LIGHT.card.halo[2] < LIGHT.band.halo[2]);
     check("(L) ⭐ each light lies over its flat color and never takes its place", !/(\.ccol-head|aria-current=true\]\)|#ccol-ai-open)\{[^}]*background:(radial|conic|linear)-gradient/.test(sheet) && /\.ccol-head\{[^}]*background:var\(--seal-blue\)/.test(sheet) && /\.ccol-head\{background-image:url\(commons_seal\.svg\),radial-gradient/.test(sheet) && /aria-current=true\]\)\{background-color:var\(--cmn-card-sun\);background-image:/.test(sheet) && /#ccol-ai-open\{[^}]*background-color:var\(--cmn-sun\);background-image:/.test(sheet));
