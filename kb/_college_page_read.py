@@ -31,6 +31,7 @@ catalog's own JSON exactly as the harvest's capture reads it (cq_view_read), and
 one with "cq_outcomes": true and "cq_catalog" prints that entry's program outcomes
 alone, one JSON line an entry (cq_outcomes_read).
 A plan with "pdf_section" prints that section of each PDF alone (pdf_section_lines).
+A page with "part" prints the lines it names and nothing else, whatever its kind (part_lines).
 A page with "markup": "<regex>" also prints each link, button or frame whose words
 match as the page's own markup writes it (MARKUP_JS): a list whose links lead to no
 address shows what a click on it would open.
@@ -414,6 +415,62 @@ def pdf_section_lines(pages: list[str], sec: dict) -> list[str]:
         if len(out) >= int(sec.get("lines") or PDF_SECTION_LINES):
             break
     return out
+
+
+# "part" on a page of a plan (S881), or a list of them, does for every kind of page what pdf_section does for a PDF: a page
+# of HTML_FULL_CAP characters or less, a capture view and a catalog entry each print whole, with the contacts a program
+# page names. "from" and "to" are read over the lines joined by line ends, blank lines aside, so a heading can be told from
+# the menu link with the same words by the line after it. "only" keeps the lines that match; "span" keeps a PDF to those
+# pages; "break" starts a line at each match, for a vendor's JSON, which is one line; "width" cuts each line.
+PART_LINES = 120
+CONTACT_LINE = re.compile(STAFF_LINE.pattern + r"|\b(?:coordinator|director|professor|counselor|contact|faculty|phone|tel)s?\s*:|"
+                          r"\(?\b\d{3}\)?[-. ]\s?\d{3}[-. ]\d{4}\b", re.I)
+
+
+def part_lines(pages: list[str], part: dict, numbered: bool = False) -> list[str]:
+    """The lines of a page that part names, each PDF page's number over its own where numbered, at most part["lines"]."""
+    first, last = (part.get("span") or [1, len(pages)])[:2]
+    rows = [(n, line.strip()) for n, page in enumerate(pages, 1) if first <= n <= last
+            for line in (re.sub("(?=%s)" % part["break"], "\n", page or "") if part.get("break") else page or "").split("\n") if line.strip()]
+    text, lo, hi = "\n".join(line for _, line in rows), 0, len(rows)
+    if part.get("from"):
+        opens = re.compile(part["from"], re.I | re.M).search(text)
+        if not opens:
+            return []
+        lo = text.count("\n", 0, opens.start())
+        after = text.find("\n", opens.end())           # the line that opens it never closes it
+        ends = re.compile(part["to"], re.I | re.M).search(text, after) if part.get("to") and after >= 0 else None
+        hi = text.count("\n", 0, ends.start()) if ends else hi
+    only = re.compile(part["only"], re.I) if part.get("only") else None
+    out, at = [], None
+    for n, line in rows[lo:hi]:
+        if only and not only.search(line):
+            continue
+        if len(out) >= int(part.get("lines") or PART_LINES):
+            break
+        if numbered and at != n:
+            out.append("[pdf page %d]" % n)
+            at = n
+        out.append("(a line left out: it may name staff)" if CONTACT_LINE.search(line) else line[:int(part.get("width") or len(line))])
+    return out
+
+
+def print_part(rec: dict) -> None:
+    """The lines a page's "part" names. A curriQunet entry's own title and the rows of its course blocks stand over them,
+    and the program entries under a section are lines of its page."""
+    v = rec.get("cq_view") or {}
+    e, kids = v.get("entry") or {}, ["id %s · %s" % (m.get("id"), m.get("text")) for m in v.get("more_programs") or []]
+    pages = rec.get("pages") or [rec.get("text") or "", "\n".join(kids), *("%s\n%s" % (label, body) for label, body in rec.get("dropped_panels") or [])]
+    count = sum(1 for page in pages for line in (page or "").split("\n") if line.strip())
+    if not count:
+        return
+    if e:
+        print("the entry: id %s · %s · aliaspath %s" % (e.get("id"), e.get("text") or "(no title)", e.get("aliaspath")))
+        print("\n".join((v.get("rows") or [])[:CQ_ROWS_SHOWN]) or "(no rows of a course block)")
+    for part in rec["part"] if isinstance(rec["part"], list) else [rec["part"]]:
+        got = part_lines(pages, part, numbered=bool(rec.get("pages")))
+        print("--- the lines the plan names (%d of %d) ---" % (len(got), count))
+        print(unfolded("\n".join(got), cap=CAPTURE_LINES_MAX) or "(no line opens it)")
 
 
 # The page's main region when it marks one (a college site wraps every page in a
@@ -1052,6 +1109,8 @@ def print_page(n: int, rec: dict, pattern: re.Pattern, plan: dict | None = None)
         for f in rec["followed"]:
             print("- %s -> %s" % (f["text"], f["href"]))
     text = rec.get("text") or ""
+    if rec.get("part"):
+        return print_part(rec)
     if (plan or {}).get("subject_context") and (rec.get("pages") or text):
         # A headings read (S698): nothing but the lines above each subject's first course, so a whole
         # catalog fits the 5,000 lines the GitHub MCP returns of a job log.
@@ -1212,7 +1271,7 @@ def main(argv: list[str] | None = None) -> int:
                                    panel_chars=plan_cap(plan, "panel_chars", DROPPED_CAP, DROPPED_CAP_MAX))
                 if target.get("frame_check") and not parent and rec.get("access") == "ok":
                     rec["frame"] = frame_headers(reader, rec.get("final_url") or url)
-                rec["answers"] = target.get("answers") or []
+                rec["answers"], rec["part"] = target.get("answers") or [], target.get("part")
                 if parent:
                     rec["from"] = parent
                 records.append(rec)
@@ -1242,7 +1301,7 @@ def main(argv: list[str] | None = None) -> int:
                     if i and reader.load(url).get("access") != "ok":
                         break
                     sub = finish(submit_form(reader, spec), pattern)
-                    sub["answers"], sub["from"] = rec["answers"], n
+                    sub["answers"], sub["from"], sub["part"] = rec["answers"], n, rec["part"]
                     records.append(sub)
                     print_page(len(records), sub, pattern, plan)
                     # "then" (S736): further submits or link clicks on the page the last one reached, in order, so a
@@ -1251,7 +1310,7 @@ def main(argv: list[str] | None = None) -> int:
                         if sub.get("access") != "ok":
                             break
                         sub = finish(submit_form(reader, nxt), pattern)
-                        sub["answers"], sub["from"] = rec["answers"], n
+                        sub["answers"], sub["from"], sub["part"] = rec["answers"], n, rec["part"]
                         records.append(sub)
                         print_page(len(records), sub, pattern, plan)
     finally:
