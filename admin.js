@@ -60,6 +60,7 @@
     gates: null,         // table -> {select_gate, write_gates, rls_enabled}
     q: "",               // filter box
     showAll: false,      // include tabs with no data surface
+    unchecked: false,    // the menu inventory lists only the items not checked yet
     // ── Arrange (drag and drop) ──
     // `draft` is the working arrangement. It is built from the live nav + the
     // overlay and mutated locally; nothing reaches the database until Save, so
@@ -987,10 +988,6 @@
       // The shared reviewer sign-in mounts here. Left-aligned and narrowed so
       // the form reads as a form inside the centred explanatory block.
       ".adm-signin { max-width:340px; margin:14px auto 0; text-align:left; }",
-      ".adm-stat { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 14px; }",
-      ".adm-stat .box { flex:1 1 130px; border:1px solid var(--border); border-radius:8px; background: var(--surface-subtle); padding:10px 12px; cursor:help; }",
-      ".adm-stat .box .n { font-size:1.4rem; font-weight:700; color: var(--navy-primary); }",
-      ".adm-stat .box .l { font-size:.7rem; color: var(--text-muted); text-transform:uppercase; letter-spacing:.05em; }",
       ".adm-toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 10px; }",
       ".adm-input { padding:6px 10px; border:1px solid var(--border-strong); border-radius:6px; font-size:.82rem; background: var(--surface-opaque); color: var(--text-body); min-width:min(220px, 100%); }",
       ".adm-check { font-size:.82rem; color: var(--text-body); display:flex; align-items:center; gap:5px; min-height:24px; }",
@@ -1364,7 +1361,7 @@
   /* An arrival is read on a visit: the first, one after another tab, or a new address. The header's unlock
      re-fires cpl-tab-activated for the open tab; that is no visit, so a view switched to since stays. */
   var away = true, seenHash = null;
-  window.addEventListener("cpl-tab-activated", function (e) { if (e && e.detail && e.detail.tab !== "admin") away = true; });
+  window.addEventListener("cpl-tab-activated", function (e) { if (e && e.detail && e.detail.tab !== "admin") { away = true; state.unchecked = false; } });
   function arrive() {
     var h = String(location.hash || ""), visit = away || h !== seenHash;
     away = false; seenHash = h;
@@ -1920,25 +1917,28 @@
         if (c.id === "server") serverTables++;
       });
     }
-    h += '<div class="adm-stat">'
-      + '<div class="box" title="The items in the menu right now. Counted from the menu itself, '
-      + 'so the number cannot go out of date."><div class="n">'
-      + items.length + '</div><div class="l">Menu items</div></div>'
-      + '<div class="box" title="The sites a person can pick at the top of the page. One menu item can appear '
-      + 'on several of them."><div class="n">'
-      + ((window.CPL_ORGS && window.CPL_ORGS.ORGS) ? window.CPL_ORGS.ORGS.length : "?") + '</div><div class="l">Sites</div></div>'
-      + '<div class="box" title="How many tables of information the site keeps, each with its access rules '
-      + 'checked live just now."><div class="n">'
-      + tableCount + '</div><div class="l">Tables</div></div>'
-      + '<div class="box" title="Tables anyone who opens the page can read. Right for things we publish on '
-      + 'purpose — worth a second look for anything else."><div class="n">'
-      + openTables + '</div><div class="l">Anyone can read</div></div>'
-      + '<div class="box" title="Tables nothing can read through the website at all — only our own scheduled '
-      + 'jobs, which hold a separate key."><div class="n">'
-      + serverTables + '</div><div class="l">Our jobs only</div></div>'
-      + '<div class="box" title="Menu items where we have not worked out which tables they use. Their access '
-      + 'rules are unknown — which is not the same as none."><div class="n">'
-      + unmapped + '</div><div class="l">Not checked yet</div></div>'
+    var some = unmapped > 0 && unmapped < items.length, only = state.unchecked && some;
+    /* An open figure (cpl-figs, the look every COBI view shares, commons_look.js): a button where the page holds what it
+       counts, else text. */
+    function fig(n, label, note, act) {
+      var tag = act ? "button" : "div";
+      return "<" + tag + (act ? ' type="button" data-fig="' + act + '"' : "")
+        + (act === "unchecked" ? ' aria-pressed="' + only + '"' : "")
+        + ' title="' + note + '"><span class="n">' + n + '</span> <span class="l">' + label + "</span></" + tag + ">";
+    }
+    h += '<div class="cpl-figs">'
+      + fig(items.length, "Menu items", "The items in the menu right now. Counted from the menu itself, "
+        + "so the number cannot go out of date.", "items")
+      + fig((window.CPL_ORGS && window.CPL_ORGS.ORGS) ? window.CPL_ORGS.ORGS.length : "?", "Sites",
+        "The sites a person can pick at the top of the page. One menu item can appear on several of them.")
+      + fig(tableCount, "Tables", "How many tables of information the site keeps, each with its access rules "
+        + "checked live just now.", tableCount && "gates")
+      + fig(openTables, "Anyone can read", "Tables anyone who opens the page can read. Right for things we publish on "
+        + "purpose — worth a second look for anything else.", openTables && "gates")
+      + fig(serverTables, "Our jobs only", "Tables nothing can read through the website at all — only our own scheduled "
+        + "jobs, which hold a separate key.", serverTables && "gates")
+      + fig(unmapped, "Not checked yet", "Menu items where we have not worked out which tables they use. Their access "
+        + "rules are unknown — which is not the same as none.", some && "unchecked")
       + "</div>";
 
     // ── Section 1: arrange the menu ──
@@ -1952,9 +1952,10 @@
     h += renderArrange();
 
     // ── Section 2: the menu inventory ──
-    h += "<h3>Every menu item, and what protects it</h3>";
+    h += '<h3 id="adm-items-h">Every menu item, and what protects it</h3>';
     var q = state.q.trim().toLowerCase();
     var rows = items.filter(function (it) {
+      if (only && (it.link || tabGate(it.tab).measured)) return false;
       if (q && (it.label + " " + it.tab + " " + it.group).toLowerCase().indexOf(q) === -1) return false;
       if (!state.showAll) {
         var g = tabGate(it.tab);
@@ -1974,7 +1975,7 @@
       + '<span class="adm-count">' + rows.length + " of " + items.length + "</span>"
       + "</div>";
 
-    h += '<div class="adm-tablewrap" role="region" tabindex="0" aria-label="Every menu item, and who can read it">'
+    h += '<div class="adm-tablewrap" id="adm-items" role="region" tabindex="0" aria-label="Every menu item, and who can read it">'
       + '<table class="adm-table">'
       + "<colgroup><col style=\"width:24%\"><col style=\"width:17%\"><col style=\"width:22%\">"
       + "<col style=\"width:16%\"><col style=\"width:21%\"></colgroup>"
@@ -2052,8 +2053,8 @@
     }
 
     // ── Section 3: what the gates mean ──
-    h += "<h3>What each of these means</h3>";
-    h += '<div class="adm-tablewrap" role="region" tabindex="0" aria-label="What each answer means">'
+    h += '<h3 id="adm-gates-h">What each of these means</h3>';
+    h += '<div class="adm-tablewrap" id="adm-gates" role="region" tabindex="0" aria-label="What each answer means">'
       + '<table class="adm-table">'
       + "<colgroup><col style=\"width:20%\"><col style=\"width:12%\"><col style=\"width:68%\"></colgroup>"
       + '<thead><tr><th scope="col">Who can read it</th><th scope="col">Tables</th>'
@@ -2111,6 +2112,22 @@
     });
     var all = root.querySelector("[data-showall]");
     if (all) all.addEventListener("change", function () { state.showAll = all.checked; render(root); });
+    // Not checked yet filters the inventory; pressed again, it lets go. Each other figure goes to the table that holds what it
+    // counts; Menu items lists every one of them there.
+    function goTo(id) { var h = root.querySelector("#adm-" + id + "-h"); if (h.scrollIntoView) h.scrollIntoView(); }
+    root.querySelectorAll("[data-fig]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-fig");
+        if (id === "unchecked") {
+          state.unchecked = !state.unchecked; render(root);
+          root.querySelector('[data-fig="unchecked"]').focus({ preventScroll: true });
+          if (state.unchecked) goTo("items");
+          return;
+        }
+        if (id === "items") { state.q = ""; state.showAll = true; state.unchecked = false; render(root); }
+        goTo(id); root.querySelector("#adm-" + id).focus({ preventScroll: true });
+      });
+    });
 
     wireArrange(root);
     wireFront(root);
