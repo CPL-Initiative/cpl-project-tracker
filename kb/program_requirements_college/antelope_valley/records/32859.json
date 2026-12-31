@@ -143,7 +143,11 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Demonstrate an appreciation of a holistic approach to understanding human biological, linguistic, and cultural diversity, especially those features that separates humans from other species.",
-    "Clearly express self when writing or speaking about anthropology demonstrating knowledge of anthropological terminology, major anthropological concepts, and the main theories that offer various explanations and understandings of diverse cultural, archaeological, and biological processes that impact societies."
+    "Clearly express self when writing or speaking about anthropology demonstrating knowledge of anthropological terminology, major anthropological concepts, and the main theories that offer various explanations and understandings of diverse cultural, archaeological, and biological processes that impact societies.",
+    "Demonstrate an understanding of the scientific method and incorporate the scientific method to analyze aspects of the human condition (biology, behavior, language, artifacts).",
+    "Evaluate anthropological data, draw reasonable conclusions, recognize ethical implications of these conclusions, and apply these conclusions to scientific and social problems.",
+    "Utilize appropriate fieldwork techniques for anthropology.",
+    "Demonstrate an understanding and appreciation for the role of anthropology in the workplace and the real world."
    ],
    "careers": []
   },
@@ -363,5 +367,78 @@
   ]
  },
  "extracted_run": 45133183717,
- "read_run": "38979725726"
+ "read_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=31",
+   "heading": "Learning Outcomes",
+   "printed_title": "Anthropology AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32859",
+   "printed_sets": [
+    "Anthropology AA-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "80c3ca6d-ed8a-11f0-a9ac-fd8820549066",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Demonstrate an appreciation of a holistic approach to understanding human biological, linguistic, and cultural diversity, especially those features that separates humans from other species.",
+    "Clearly express self when writing or speaking about anthropology demonstrating knowledge of anthropological terminology, major anthropological concepts, and the main theories that offer various explanations and understandings of diverse cultural, archaeological, and biological processes that impact societies."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an appreciation of a holistic approach to understanding human biological, linguistic, and cultural diversity, especially those features that separates humans from other species.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Clearly express self when writing or speaking about anthropology demonstrating knowledge of anthropological terminology, major anthropological concepts, and the main theories that offer various explanations and understandings of diverse cultural, archaeological, and biological processes that impact societies.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of the scientific method and incorporate the scientific method to analyze aspects of the human condition (biology, behavior, language, artifacts).",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate anthropological data, draw reasonable conclusions, recognize ethical implications of these conclusions, and apply these conclusions to scientific and social problems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Utilize appropriate fieldwork techniques for anthropology.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate an understanding and appreciation for the role of anthropology in the workplace and the real world.",
+    "lines": [
+     7
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

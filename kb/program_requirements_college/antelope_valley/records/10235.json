@@ -145,7 +145,12 @@
    "electives_fill_degree": true,
    "outcomes": [
     "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
-    "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry"
+    "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry entry level standard.",
+    "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and/or dispose of equipment at the end of life cycle.",
+    "Analyze load calculations to determine \"Winter Heat Loss\" and \"Summer Heat Gain\" to determine equipment type and size. Make equipment recommendations to meet the need efficiently and reliably.",
+    "Interpret prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "Analyze systems and components for proper installation, operation and efficiency.",
+    "Diagnose and facilitate repair to the smallest repairable unit on an air conditioning unit."
    ],
    "careers": [
     "entry level service positions",
@@ -220,5 +225,85 @@
    },
    "words": "Completion of General Education requirements, plus electives (as needed to reach 60 units)\n40"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=14",
+   "heading": "Learning Outcomes",
+   "printed_title": "Air Conditioning Specialist AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "10235",
+   "printed_sets": [
+    "Air Conditioning Specialist AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "d6dd468e-ca52-11f0-8f3d-11a185ec5a6e",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+    "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry entry level standard.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and/or dispose of equipment at the end of life cycle.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze load calculations to determine \"Winter Heat Loss\" and \"Summer Heat Gain\" to determine equipment type and size. Make equipment recommendations to meet the need efficiently and reliably.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Interpret prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Analyze systems and components for proper installation, operation and efficiency.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Diagnose and facilitate repair to the smallest repairable unit on an air conditioning unit.",
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

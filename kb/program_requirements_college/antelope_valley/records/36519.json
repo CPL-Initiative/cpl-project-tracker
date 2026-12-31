@@ -125,7 +125,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Apply knowledge of math, science, and engineering to identify, define, and solve electrical engineering related problems."
+    "Apply knowledge of math, science, and engineering to identify, define, and solve electrical engineering related problems.",
+    "Design and perform tests/experiments, analyze and interpret data, and prepare technical reports as a member of a group.",
+    "Effectively employ techniques, skills, and computational tools necessary for electrical engineering."
    ],
    "careers": []
   },
@@ -302,5 +304,56 @@
    "PHYS211 printed with 5 units; closed list stores no units for it."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=51",
+   "heading": "Learning Outcomes",
+   "printed_title": "Electrical Engineering AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "36519",
+   "printed_sets": [
+    "Electrical Engineering AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "74fe3e47-ca57-11f0-8f3d-3b484a99bf52",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Apply knowledge of math, science, and engineering to identify, define, and solve electrical engineering related problems."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Apply knowledge of math, science, and engineering to identify, define, and solve electrical engineering related problems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design and perform tests/experiments, analyze and interpret data, and prepare technical reports as a member of a group.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Effectively employ techniques, skills, and computational tools necessary for electrical engineering.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

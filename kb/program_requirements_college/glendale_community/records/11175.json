@@ -131,7 +131,10 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "define and use core concepts used in the ceramic area; describe, analyze and provide criticism of ceramic work; produce original work that demonstrates a high level of craft; and demonstrate skill in a broad range of ceramic techniques."
+    "Define and use core concepts used in the ceramic area.",
+    "Describe, analyze, and provide criticism of ceramic work.",
+    "Produce original work that demonstrates a high level of craft.",
+    "Demonstrate skill in a broad range of ceramic techniques."
    ],
    "careers": [
     "commercial ceramic industry",
@@ -264,5 +267,63 @@
   }
  ],
  "read_run": 41012563119,
- "catalog_year": "2025-2026"
+ "catalog_year": "2025-2026",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_glendale_community_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "split_one_entry",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=9",
+   "heading": "Learning Outcomes",
+   "printed_title": "Ceramics (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11175",
+   "printed_sets": [
+    "Ceramics A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "7665339a-aa1e-11f0-bf2a-313fa220127d",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "define and use core concepts used in the ceramic area; describe, analyze and provide criticism of ceramic work; produce original work that demonstrates a high level of craft; and demonstrate skill in a broad range of ceramic techniques."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Define and use core concepts used in the ceramic area.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Describe, analyze, and provide criticism of ceramic work.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Produce original work that demonstrates a high level of craft.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate skill in a broad range of ceramic techniques.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

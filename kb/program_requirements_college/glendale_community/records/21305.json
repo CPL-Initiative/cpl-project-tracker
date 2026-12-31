@@ -129,7 +129,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "analyze simple business or technical problems relevant to programming, and prepare solutions to them; implement a program in either C/C++ or Java, using objects; and demonstrate an understanding of the operations and processes of a computer relevant to programming."
+    "Analyze a computer information system's problems relevant to a business and prepare solutions.",
+    "Create a business proposal addressing the Information Systems recommendations and findings.",
+    "Demonstrate an understanding of the operations and processes that Information Technology plays in a business environment."
    ],
    "careers": [
     "entry-level Programmers",
@@ -346,5 +348,58 @@
   }
  ],
  "read_run": 41040709338,
- "catalog_year": "2025-2026"
+ "catalog_year": "2025-2026",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_glendale_community_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Computer Information Systems (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "21305",
+   "printed_sets": [
+    "Computer Information Systems Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "1a8835ce-2868-11f1-a98b-a5c136bfcd97",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "analyze simple business or technical problems relevant to programming, and prepare solutions to them; implement a program in either C/C++ or Java, using objects; and demonstrate an understanding of the operations and processes of a computer relevant to programming."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Analyze a computer information system's problems relevant to a business and prepare solutions.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create a business proposal addressing the Information Systems recommendations and findings.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of the operations and processes that Information Technology plays in a business environment.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": [
+   "analyze simple business or technical problems relevant to programming, and prepare solutions to them; implement a program in either C/C++ or Java, using objects; and demonstrate an understanding of the operations and processes of a computer relevant to programming."
+  ]
+ }
 }

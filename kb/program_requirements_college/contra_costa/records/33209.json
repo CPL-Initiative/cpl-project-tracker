@@ -160,7 +160,9 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Students will be able to effectively judge the “news value” of information concerning events and issues in contemporary society for the reading, viewing and listening public.",
-    "Students will be able to gather news and other information according to the ethical guidelines of the Society of Professional Journalists."
+    "Students will be able to gather news and other information according to the ethical guidelines of the Society of Professional Journalists.",
+    "Students will be able to produce (write, photograph, video, design, etc. — depending on a student’s specialty) news, feature and opinion pieces that adhere to basic standards of accuracy and clarity, and in the style dictated by the Associated Press Stylebook.",
+    "Students will be able to apply their journalistic skills, ethics and decision-making abilities to performing their journalistic duties in media when they transfer to four-year universities and as media professionals."
    ],
    "careers": [
     "journalism",
@@ -353,5 +355,64 @@
   ]
  },
  "extracted_run": "44687786167",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=59",
+   "heading": "Learning Outcomes",
+   "printed_title": "Journalism",
+   "printed_award": "Associate of Arts (A.A.) for Transfer",
+   "printed_control_number": "33209",
+   "printed_sets": [
+    "Journalism - A.A.-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "377edecf-593b-11f1-bbb6-b7edb4151b8a",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will be able to effectively judge the “news value” of information concerning events and issues in contemporary society for the reading, viewing and listening public.",
+    "Students will be able to gather news and other information according to the ethical guidelines of the Society of Professional Journalists."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will be able to effectively judge the “news value” of information concerning events and issues in contemporary society for the reading, viewing and listening public.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to gather news and other information according to the ethical guidelines of the Society of Professional Journalists.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to produce (write, photograph, video, design, etc. — depending on a student’s specialty) news, feature and opinion pieces that adhere to basic standards of accuracy and clarity, and in the style dictated by the Associated Press Stylebook.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to apply their journalistic skills, ethics and decision-making abilities to performing their journalistic duties in media when they transfer to four-year universities and as media professionals.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

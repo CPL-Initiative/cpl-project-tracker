@@ -132,7 +132,11 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Understand and apply ethics to effectively operate as a business manager within the global business environment."
+    "Understand and apply ethics to effectively operate as a business manager within the global business environment.",
+    "Prepare and analyze basic financial statements, financial ratios and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+    "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including the effective use of appropriate technologies, written reports, and formal presentations.",
+    "Understand and analyze the legal and social environment of business, in particular civil and criminal law, consumer protection, contracts, employment and personal property rights.",
+    "Understand and apply economic theory and policy, including supply and demand and market equilibrium, the American banking system, and the Federal Reserve System."
    ],
    "careers": [
     "positions in business"
@@ -342,5 +346,71 @@
   ]
  },
  "extracted_run": 45133183717,
- "read_run": "38979725726"
+ "read_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_set_named_for_another",
+  "why": "a set it holds is named Business Administration AS-T",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=19",
+   "heading": "Learning Outcomes",
+   "printed_title": "Business Administration 2.0 AS-T",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "41303",
+   "printed_sets": [
+    "Business Administration AS-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "be335494-ed8a-11f0-a9ac-41d21ee134df",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Understand and apply ethics to effectively operate as a business manager within the global business environment."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Understand and apply ethics to effectively operate as a business manager within the global business environment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Prepare and analyze basic financial statements, financial ratios and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including the effective use of appropriate technologies, written reports, and formal presentations.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Understand and analyze the legal and social environment of business, in particular civil and criminal law, consumer protection, contracts, employment and personal property rights.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Understand and apply economic theory and policy, including supply and demand and market equilibrium, the American banking system, and the Federal Reserve System.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

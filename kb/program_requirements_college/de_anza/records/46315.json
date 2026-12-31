@@ -138,7 +138,8 @@
     "Apply statistical methods such as hypothesis testing, confidence intervals, regression and ANOVA to analyze data in scientific, social and engineering contexts",
     "Use computational tools and statistical software to perform data analysis and simulation, emphasizing reproducibility and accuracy",
     "Design and execute a statistical investigation, including data collection, cleaning, modeling and interpretation, demonstrating awareness of ethical considerations",
-    "Evaluate critically the statistical arguments presented in academic studies, media or professional reports by identifying assumptions, limitations and potential sources of bias"
+    "Evaluate critically the statistical arguments presented in academic studies, media or professional reports by identifying assumptions, limitations and potential sources of bias",
+    "Communicate statistical findings clearly and effectively in written, visual and oral formats to both technical and nontechnical audiences"
    ],
    "careers": [
     "statistics",
@@ -258,5 +259,78 @@
    "Total Required 22.5-24.5 units matches the Min/Max Units metadata."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_de_anza_20261231",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "complete_partial_list",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/statistics-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Statistics",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "46315",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "statistics-fall-2026",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Interpret and summarize univariate and multivariate data using appropriate descriptive statistics and graphical displays",
+    "Apply statistical methods such as hypothesis testing, confidence intervals, regression and ANOVA to analyze data in scientific, social and engineering contexts",
+    "Use computational tools and statistical software to perform data analysis and simulation, emphasizing reproducibility and accuracy",
+    "Design and execute a statistical investigation, including data collection, cleaning, modeling and interpretation, demonstrating awareness of ethical considerations",
+    "Evaluate critically the statistical arguments presented in academic studies, media or professional reports by identifying assumptions, limitations and potential sources of bias"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Interpret and summarize univariate and multivariate data using appropriate descriptive statistics and graphical displays",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply statistical methods such as hypothesis testing, confidence intervals, regression and ANOVA to analyze data in scientific, social and engineering contexts",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Use computational tools and statistical software to perform data analysis and simulation, emphasizing reproducibility and accuracy",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Design and execute a statistical investigation, including data collection, cleaning, modeling and interpretation, demonstrating awareness of ethical considerations",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate critically the statistical arguments presented in academic studies, media or professional reports by identifying assumptions, limitations and potential sources of bias",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Communicate statistical findings clearly and effectively in written, visual and oral formats to both technical and nontechnical audiences",
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

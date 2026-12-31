@@ -125,7 +125,10 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "schedule appointments, perform medical office duties, handle financial matters including medical insurance collection, manage electronic health records and other ancillary medical records, and to complete the insurance and reimbursement process."
+    "Perform administrative duties such as scheduling appointments, maintaining patient records (paper and electronic), and utilization of computer software.",
+    "Communicate effectively with patients, physicians, and co-workers and serve as a liaison between the physician and others.",
+    "Apply HIPAA rules in regard to privacy and display ethical, responsible, and professional behavior.",
+    "Demonstrate the ability to educate patients on general office policies, including insurance procedures, reimbursement processes, billing, and coding practices, while accurately identifying and applying medical terminology related to the human body systems."
    ],
    "careers": [
     "medical assistant"
@@ -272,5 +275,65 @@
    "words": "college-page-read runs 41007920360, 41007934919, 41008605528, 41008701146, 41010097745, 41010558303, 41011004508, 41011433297, 41011482188 (kb/program_requirements_units/glendale_community.json) (each course description's own line in the 2025-2026 PDF, number, title, units, then the body naming the course: '101 · FINANCIAL ACCOUNTING · 5.0 Units · ACCTG 101 ...', '298 · UNDERGRADUATE RESEARCH IN MICROBIOLOGY AND MOLECULAR BIOLOGY · 4.0 Units B I O L 2 9 8 ...', '131 · ADAPTED SELF DEFENSE · 1.0 Unit · PE 131 ...')"
   }
  ],
- "catalog_year": "2025-2026"
+ "catalog_year": "2025-2026",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_glendale_community_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=62",
+   "heading": "Learning Outcomes",
+   "printed_title": "Administrative Medical Assistant (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "35628",
+   "printed_sets": [
+    "Administrative Medical Assistant A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "f5b3a7af-aa07-11f0-bf2a-85139fc052aa",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "schedule appointments, perform medical office duties, handle financial matters including medical insurance collection, manage electronic health records and other ancillary medical records, and to complete the insurance and reimbursement process."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Perform administrative duties such as scheduling appointments, maintaining patient records (paper and electronic), and utilization of computer software.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate effectively with patients, physicians, and co-workers and serve as a liaison between the physician and others.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply HIPAA rules in regard to privacy and display ethical, responsible, and professional behavior.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the ability to educate patients on general office policies, including insurance procedures, reimbursement processes, billing, and coding practices, while accurately identifying and applying medical terminology related to the human body systems.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [
+   "schedule appointments, perform medical office duties, handle financial matters including medical insurance collection, manage electronic health records and other ancillary medical records, and to complete the insurance and reimbursement process."
+  ]
+ }
 }

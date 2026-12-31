@@ -129,6 +129,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
+    "Write Unix/Linux commands including redirection and pipes, to manipulate files, directories, their contents and their permissions.",
+    "Create regular expressions to perform pattern matching.",
+    "Analyze a problem and interpret technical specifications to create and program algorithmic solutions.",
     "Write multiple table database queries in SQL.",
     "Create, build, and publish interactive Web pages using HTML and JavaScript.",
     "Write object-oriented server-side web site programs that interact with databases.",
@@ -286,5 +289,85 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_city_of_san_francisco_20261231",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "complete_partial_list",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=351",
+   "heading": "Learning Outcomes",
+   "printed_title": "Web Application Programming",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.351 Web Application Programming – Certificate of Achievement",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Write multiple table database queries in SQL.",
+    "Create, build, and publish interactive Web pages using HTML and JavaScript.",
+    "Write object-oriented server-side web site programs that interact with databases.",
+    "Operate effectively within a team, gaining work experience."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Write Unix/Linux commands including redirection and pipes, to manipulate files, directories, their contents and their permissions.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create regular expressions to perform pattern matching.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze a problem and interpret technical specifications to create and program algorithmic solutions.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Write multiple table database queries in SQL.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Create, build, and publish interactive Web pages using HTML and JavaScript.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Write object-oriented server-side web site programs that interact with databases.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Operate effectively within a team, gaining work experience.",
+    "lines": [
+     9
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

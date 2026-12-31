@@ -1,0 +1,2976 @@
+{
+ "session": "S881",
+ "college": "Antelope Valley College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "verdicts": "kb/program_outcomes_partial.json",
+ "migration": "kb/migrations/2026-12-31_s881_plo_partial.sql",
+ "rollback": "kb/migrations/2026-12-31_s881_plo_partial_rollback.sql",
+ "batch": "plo_partial_antelope_valley_20261231",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_partial_antelope_valley_20261231'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/antelope_valley.json",
+  "kb/program_outcomes_printed/antelope_valley_public_view.json"
+ ],
+ "counts": {
+  "pairs_read": 46,
+  "completed": 44,
+  "split": 0,
+  "flag_only": 0,
+  "lists_that_stand": 2,
+  "rows": 44,
+  "outcomes_before": 86,
+  "outcomes_after": 194,
+  "held_and_not_printed": 20
+ },
+ "stands": [
+  {
+   "control_number": "38016",
+   "title": "Nursing Skills Lab",
+   "award": "Noncredit program",
+   "verdict": "keep",
+   "why": "the outcomes stand under its courses, NS 911L to NS 924L, where the record already holds them; the one other set is the Registered Nursing degree's (02138)",
+   "holds": 1
+  },
+  {
+   "control_number": "43842",
+   "title": "Skilled Parenting",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "keep",
+   "why": "the record holds all three outcomes of its own set, Skilled Parenting Certificate PLOs; the other four are the set of Child and Family Education, a certificate with its own record (20198)",
+   "holds": 3
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "02139",
+   "title": "General Business",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "28c5d524-ed91-11f0-a9ac-bb10c16e252b",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=19",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Understand and apply ethical principles to work effectively as a business manager in a diverse, globalized business setting.",
+    "Prepare and analyze basic financial statements, financial ratios, cash flow projections, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+    "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including effective use of appropriate technologies, preparation of written reports, and delivery of formal presentations.",
+    "Exhibit an understanding of the legal and social envi"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Understand and apply ethical principles to work effectively as a business manager in a diverse, globalized business setting.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prepare and analyze basic financial statements, financial ratios, cash flow projections, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including effective use of appropriate technologies, preparation of written reports, and delivery of formal presentations.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Exhibit an understanding of the legal and social environment of business, particularly regarding civil and criminal law, consumer protection, contracts, employment, and personal property rights.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate proficiency in business technology and software applications, utilizing critical thinking and analytical skills to solve real-world business problems.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Understand and apply ethical principles to work effectively as a business manager in a diverse, globalized business setting.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Prepare and analyze basic financial statements, financial ratios, cash flow projections, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including effective use of appropriate technologies, preparation of written reports, and delivery of formal presentations.",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    },
+    {
+     "text": "Exhibit an understanding of the legal and social envi",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Exhibit an understanding of the legal and social envi"
+   ]
+  },
+  {
+   "control_number": "02147",
+   "title": "Mechanical Engineering",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "16d36533-ca5c-11f0-8f3d-d1716b8a4934",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=51",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Apply knowledge of math, science, and engineering to identify, define, and solve mechanical engineering related problems.",
+    "Design and perform tests/experiments, analyze and interpret data, and prepare technical reports as a member of a group."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of math, science, and engineering to identify, define, and solve mechanical engineering related problems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design and perform tests/experiments, analyze and interpret data, and prepare technical reports as a member of a group.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively employ techniques, skills, and computational tools necessary for mechanical engineering.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Apply knowledge of math, science, and engineering to identify, define, and solve mechanical engineering related problems.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Design and perform tests/experiments, analyze and interpret data, and prepare technical reports as a member of a group.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "02150",
+   "title": "Air Conditioning & Refrigeration Specialist",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "9e372b54-ca52-11f0-8f3d-33a723f23edf",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=14",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze load calculations to determine \"Winter Heat Loss\" and \"Summer Heat Gain\" to determine equipment type and size. Make equipment recommendations to meet the need efficiently and reliably.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze systems and components for proper installation, operation and efficiency.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry entry level standard.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Diagnose and facilitate repair to the smallest repairable unit on an air conditioning unit.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Interpret prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and/or dispose of equipment at the end-of-life cycle.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Analyze prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Demonstrate proper refrigerant handling techniques in recovery, recycling and reclamation when installing, repairing and removing refrigeration equipment.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Diagnose and facilitate repair to the smallest repairable unit on a refrigeration unit.",
+     "lines": [
+      13
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "Install, analyze, diagnose and repair refrigeration equipment using proper handtools, meters, gauges and test instruments.",
+     "lines": [
+      14
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "02152",
+   "title": "Automotive Collision Repair Specialist",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "afa2dfa5-ed87-11f0-a9ac-398bc202c7b5",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=12",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipmen",
+    "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body c"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipmen",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body construction.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate, analyze and repair damaged automotive body panels/structures using body solder, fiberglass and plastic composite materials.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipmen",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body c",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body c"
+   ]
+  },
+  {
+   "control_number": "02182",
+   "title": "Administration of Justice",
+   "award": "A.A. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "3c602129-ca51-11f0-8f3d-c33181b51531",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=30",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and due process"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and due process of the law.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze and evaluate crime scenes, identify unique criminal components, then properly collect, preserve, and document evidence.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply the individual components of the criminal justice system to a newly arrested offender.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and due process",
+     "is": "part_of",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "10234",
+   "title": "Refrigeration Specialist",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "fd6c99b7-ca5c-11f0-8f3d-11c315c042cc",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=14",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Install, analyze, diagnose and repair refrigeration equipment using proper handtools, meters, gauges and test instruments.",
+    "Demonstrate proper refrigerant handling techniques in recovery, recycling and reclamation when installing, repairing and removing refrigeration equipment.",
+    "Analyze systems and components for proper installation, operation and efficiency."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Install, analyze, diagnose and repair refrigeration equipment using proper handtools, meters, gauges and test instruments.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proper refrigerant handling techniques in recovery, recycling and reclamation when installing, repairing and removing refrigeration equipment.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze systems and components for proper installation, operation and efficiency.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Diagnose and facilitate repair to the smallest repairable unit on a refrigeration unit.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Install, analyze, diagnose and repair refrigeration equipment using proper handtools, meters, gauges and test instruments.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Demonstrate proper refrigerant handling techniques in recovery, recycling and reclamation when installing, repairing and removing refrigeration equipment.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Analyze systems and components for proper installation, operation and efficiency.",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "10235",
+   "title": "Air Conditioning Specialist",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "d6dd468e-ca52-11f0-8f3d-11a185ec5a6e",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=14",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+    "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry entry level standard.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and/or dispose of equipment at the end of life cycle.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze load calculations to determine \"Winter Heat Loss\" and \"Summer Heat Gain\" to determine equipment type and size. Make equipment recommendations to meet the need efficiently and reliably.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Interpret prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Analyze systems and components for proper installation, operation and efficiency.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Diagnose and facilitate repair to the smallest repairable unit on an air conditioning unit.",
+     "lines": [
+      8
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry",
+     "is": "part_of",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "10237",
+   "title": "Automotive Refinishing Specialist",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "7b211a38-ed87-11f0-a9ac-190e4d6a4030",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=12",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipmen",
+    "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+    "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coating"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipmen",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coatings to industry standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate, analyze, color-sand and final detail a vehicle for customer delivery to industry standard.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipmen",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coating",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coating"
+   ]
+  },
+  {
+   "control_number": "10238",
+   "title": "Automotive Collision Repair and Refinishing Specialist",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "60fd3bfb-ed84-11f0-a9ac-1f6ee458fab8",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=12",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment",
+    "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body construction.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate, analyze and repair damaged automotive body panels/structures using body solder, fiberglass and plastic composite materials.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coatings to industry standards.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Evaluate, analyze, color-sand and final detail a vehicle for customer delivery to industry standard.",
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common",
+     "is": "part_of",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "16508",
+   "title": "Wildland Fire Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "756b2277-ca5d-11f0-8f3d-a18b500fb544",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=132",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+    "Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+    "Analyze and evaluate critical aspects of the fire protection job relative to safe work practices, standards, proper use of tools, power equipment, apparatus, and personal"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze and evaluate critical aspects of the fire protection job relative to safe work practices, standards, proper use of tools, power equipment, apparatus, and personal protective equipment.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Use and properly interpret drawings, plans, and maps including, topographic and street maps to identify location of the fire protection equipment or incident location as well as hazards associated with incident location.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Value diversity within the community and/or agency served by Emergency Services Personnel through good citizenship and understanding the fire fighter's role in the modern community.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Analyze and evaluate critical aspects of the fire protection job relative to safe work practices, standards, proper use of tools, power equipment, apparatus, and personal",
+     "is": "part_of",
+     "printed": [
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "16569",
+   "title": "Wildland Fire Technology",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "6e87adaf-ca5d-11f0-8f3d-4342ceb0cc73",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=132",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+    "Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+    "Analyze and evaluate critical aspects of the fire protection job"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze and evaluate critical aspects of the fire protection job relative to safe work practices, standards, proper use of tools, power equipment, apparatus, and personal protective equipment.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Use and properly interpret drawings, plans, and maps including, topographic and street maps to identify location of the fire protection equipment or incident location as well as hazards associated with incident location.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Value diversity within the community and/or agency served by Emergency Services Personnel through good citizenship and understanding the fire fighter's role in the modern community.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Analyze and evaluate critical aspects of the fire protection job",
+     "is": "part_of",
+     "printed": [
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "16876",
+   "title": "Respiratory Care/Therapy",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "3465c7d9-ca5d-11f0-8f3d-c343367849c8",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=72",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Upon completion of the program, the student will demonstrate the ability to comprehend, apply, and evaluate clinical information relevant to their role as an entry level and/or advance-practice therapist (knowledge domain).",
+    "Upon completion of the program, the student will demonstrate the technical proficiency in all the skills necessary to fulfill the role as an entry-level and/or advanced-practice therapist (psychomotor domain).",
+    "Upon completion of the program, the student will demonstrate professional behavior consistent with employer expectations for entry-level and/or advanced-practice therapist (affective domain)."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "70% of a cohort will successfully complete the program within 2 years from admission.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Pass the national credentialing examinations and obtain state license to practice.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply critical thinking and information technology as the foundations for clinical decision making and patient care.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Collaborate with the patient, significant others, and members of the health care team to develop a plan of care.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Practice as a registered respiratory care practitioner within legal, ethical, professional, and regulatory standards of respiratory care practice.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Upon completion of the program, the student will demonstrate the ability to comprehend, apply, and evaluate clinical information relevant to their role as an entry level and/or advance-practice therapist (knowledge domain).",
+     "is": "not_printed"
+    },
+    {
+     "text": "Upon completion of the program, the student will demonstrate the technical proficiency in all the skills necessary to fulfill the role as an entry-level and/or advanced-practice therapist (psychomotor domain).",
+     "is": "not_printed"
+    },
+    {
+     "text": "Upon completion of the program, the student will demonstrate professional behavior consistent with employer expectations for entry-level and/or advanced-practice therapist (affective domain).",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Upon completion of the program, the student will demonstrate the ability to comprehend, apply, and evaluate clinical information relevant to their role as an entry level and/or advance-practice therapist (knowledge domain).",
+    "Upon completion of the program, the student will demonstrate the technical proficiency in all the skills necessary to fulfill the role as an entry-level and/or advanced-practice therapist (psychomotor domain).",
+    "Upon completion of the program, the student will demonstrate professional behavior consistent with employer expectations for entry-level and/or advanced-practice therapist (affective domain)."
+   ]
+  },
+  {
+   "control_number": "17571",
+   "title": "Firefighter I Academy",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "c2462e77-ca57-11f0-8f3d-890c219d20fc",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=62",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze and evaluate critical aspects of fire suppression operations related to safe work practices, proper use of tools, power equipment, and personal protective equipment.",
+    "Analyze, evaluate and troubleshoot various fire emergency scenarios using standard decision making principles to develop a safe and effective operat"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate critical aspects of fire suppression operations related to safe work practices, proper use of tools, power equipment, and personal protective equipment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, evaluate and troubleshoot various fire emergency scenarios using standard decision making principles to develop a safe and effective operational strategy to bring an incident to a successful conclusion.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply proper maintenance and safety standards related to fire department ladders and power saws.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Assure that actions and decisions are based on ethical work practices and human factors directly related to the duties and responsibilities of a firefighter.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze and evaluate critical aspects of fire suppression operations related to safe work practices, proper use of tools, power equipment, and personal protective equipment.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Analyze, evaluate and troubleshoot various fire emergency scenarios using standard decision making principles to develop a safe and effective operat",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Analyze, evaluate and troubleshoot various fire emergency scenarios using standard decision making principles to develop a safe and effective operat"
+   ]
+  },
+  {
+   "control_number": "19463",
+   "title": "Deaf Studies: American Sign Language",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "7ee3163c-feb2-11ef-80b4-5106afae6728",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=79",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in th"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify career opportunities available to persons that sign.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Qualify to enter into AVC's DFST -Interpreter Training Program.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in th",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in th"
+   ]
+  },
+  {
+   "control_number": "20148",
+   "title": "General Business",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "e1e2866f-ca57-11f0-8f3d-ada0f8863d97",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=19",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Understand and apply ethics to effectively operate as a business manager within the global business environment.",
+    "Prepare and analyze basic financial statements, financial ratios, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+    "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including the effective use of appropriate technologies, written reports, and formal presentations."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Understand and apply ethics to effectively operate as a business manager within the global business environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prepare and analyze basic financial statements, financial ratios, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including the effective use of appropriate technologies, written reports, and formal presentations.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate an understanding of the legal and social environment of business, in particular civil and criminal law, consumer protection, contracts, employment and personal property rights.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Understand and apply ethics to effectively operate as a business manager within the global business environment.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Prepare and analyze basic financial statements, financial ratios, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including the effective use of appropriate technologies, written reports, and formal presentations.",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "20165",
+   "title": "Air Conditioning Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "dbe19bbb-ca52-11f0-8f3d-112cee9410ed",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=14",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+    "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry entry level standard."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry entry level standard.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and/or dispose of equipment at the end of life cycle.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze load calculations to determine \"Winter Heat Loss\" and \"Summer Heat Gain\" to determine equipment type and size. Make equipment recommendations to meet the need efficiently and reliably.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Interpret prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Analyze systems and components for proper installation, operation and efficiency.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Diagnose and facilitate repair to the smallest repairable unit on an air conditioning unit.",
+     "lines": [
+      8
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry entry level standard.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "20168",
+   "title": "Refrigeration Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "0f75254a-ca5d-11f0-8f3d-91050bc64f98",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=14",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze and evaluate critical aspects of the refrigeration industry related to safe work practices and industry standards both in the shop and in the field. Using safe shop practices and the proper use of personal protective equipment, hand tools, meters, gauges and test instruments."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate critical aspects of the refrigeration industry related to safe work practices and industry standards both in the shop and in the field. Using safe shop practices and the proper use of personal protective equipment, hand tools, meters, gauges and test instruments.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to a refrigeration industry entry level standard.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and /or dispose and equipment at the end of the life cycle. A successful student must be able to comply with current standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Determine the proper installation requirements and use industry standard practices to layout and install equipment.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Analyze systems and components for proper installation, operation and efficiency.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Diagnose and facilitate repair to the smallest repairable component on a refrigeration unit.",
+     "lines": [
+      8
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze and evaluate critical aspects of the refrigeration industry related to safe work practices and industry standards both in the shop and in the field. Using safe shop practices and the proper use of personal protective equipment, hand tools, meters, gauges and test instruments.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "20171",
+   "title": "Automotive Collision Repair Specialist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "4e15e7fb-ca53-11f0-8f3d-6b8bd3becb7f",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=12",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structure panels in a variety of joints/configurations common to automobile body construction.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate, analyze and repair damaged automotive body panels/structures using body solder, fiberglass and plastic composite materials.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "20172",
+   "title": "Automotive Refinishing Specialist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "75e69fc4-ca53-11f0-8f3d-1780d8432a6c",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=12",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment.",
+    "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedure"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coatings to industry standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate, analyze, color-sand and final detail a vehicle for customer delivery to industry standard.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedure",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedure"
+   ]
+  },
+  {
+   "control_number": "20174",
+   "title": "Automotive Collision Repair and Refinishing Specialist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "47469646-ca53-11f0-8f3d-839e3fa844d4",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=12",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body construction.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate, analyze and repair damaged automotive body panels/structures using body solder, fiberglass and plastic composite materials.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coatings to industry standards.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Evaluate, analyze, color-sand and final detail a vehicle for customer delivery to industry standard.",
+     "lines": [
+      9
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": [],
+   "sets_left_out": [
+    {
+     "set": "Automotive Collision Repair Specialist Cert",
+     "why": "another certificate's set",
+     "outcomes": [
+      "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structure panels in a variety of joints/configurations common to automobile body construction."
+     ]
+    },
+    {
+     "set": "Automotive Refinishing Specialist Cert",
+     "why": "another certificate's set",
+     "outcomes": []
+    }
+   ]
+  },
+  {
+   "control_number": "20186",
+   "title": "Welding",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "55adad2b-ca5d-11f0-8f3d-ad0c4b0149c7",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=29",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using gas welding processes.",
+    "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using arc welding processes.",
+    "Inspect and evaluate welds to assure that they meet industry standards.",
+    "Analyze and evaluate the welding area to assure safe work practices, proper equipment usage, and proper use of personal protective"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using gas welding processes.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using arc welding processes.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Inspect and evaluate welds to assure that they meet industry standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze and evaluate the welding area to assure safe work practices, proper equipment usage, and proper use of personal protective equipment.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Read and properly interpret industry standard blueprints and architectural drawings.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using gas welding processes.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Demonstrate proper techniques for repairing, fabricating, or cutting metal components or structures using arc welding processes.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Inspect and evaluate welds to assure that they meet industry standards.",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    },
+    {
+     "text": "Analyze and evaluate the welding area to assure safe work practices, proper equipment usage, and proper use of personal protective",
+     "is": "part_of",
+     "printed": [
+      4
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "20198",
+   "title": "Child and Family Education",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "0bc97ba8-ca55-11f0-8f3d-41585e85d936",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=32",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental",
+    "Students will demonstrate positive interaction strategies that suppo"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Students will demonstrate positive interaction strategies that suppo",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Students will demonstrate positive interaction strategies that suppo"
+   ]
+  },
+  {
+   "control_number": "20202",
+   "title": "School-Aged Child Care",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "3d450ca1-ca5d-11f0-8f3d-6ba7e678b04c",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=32",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmentally appropriate practices and positive learning outcomes."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmentally appropriate practices and positive learning outcomes.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will develop strategies that promote respectful, reciprocal partnerships between program teachers, families, and their communities.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmentally appropriate practices and positive learning outcomes.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "32805",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "777fba7c-ed88-11f0-a9ac-af8a3877f2ce",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=39",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Write an APA style research paper that reviews, synthesizes, and critiques psychological findings."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Write an APA style research paper that reviews, synthesizes, and critiques psychological findings.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Critically evaluate the design, methodology, findings, and generalizability of research reports.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate the major theoretical perspectives, history, and research methodology commonly used in the field of psychology",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Write an APA style research paper that reviews, synthesizes, and critiques psychological findings.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "32844",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "efcd03ff-da29-11f0-8623-bf5d0655ceb5",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=30",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and due process of the law.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze and evaluate crime scenes, identify unique criminal components, then properly collect, preserve, and document evidence.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply the individual components of the criminal justice system to a newly arrested offender.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and",
+     "is": "part_of",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "32859",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "80c3ca6d-ed8a-11f0-a9ac-fd8820549066",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=31",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Demonstrate an appreciation of a holistic approach to understanding human biological, linguistic, and cultural diversity, especially those features that separates humans from other species.",
+    "Clearly express self when writing or speaking about anthropology demonstrating knowledge of anthropological terminology, major anthropological concepts, and the main theories that offer various explanations and understandings of diverse cultural, archaeological, and biological processes that impact societies."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an appreciation of a holistic approach to understanding human biological, linguistic, and cultural diversity, especially those features that separates humans from other species.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Clearly express self when writing or speaking about anthropology demonstrating knowledge of anthropological terminology, major anthropological concepts, and the main theories that offer various explanations and understandings of diverse cultural, archaeological, and biological processes that impact societies.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of the scientific method and incorporate the scientific method to analyze aspects of the human condition (biology, behavior, language, artifacts).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate anthropological data, draw reasonable conclusions, recognize ethical implications of these conclusions, and apply these conclusions to scientific and social problems.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Utilize appropriate fieldwork techniques for anthropology.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate an understanding and appreciation for the role of anthropology in the workplace and the real world.",
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Demonstrate an appreciation of a holistic approach to understanding human biological, linguistic, and cultural diversity, especially those features that separates humans from other species.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Clearly express self when writing or speaking about anthropology demonstrating knowledge of anthropological terminology, major anthropological concepts, and the main theories that offer various explanations and understandings of diverse cultural, archaeological, and biological processes that impact societies.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "33006",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "d0a6a5cb-ed89-11f0-a9ac-75683daf4649",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=42",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students in program courses will enter and participate in the academic community by first understanding the impact of professional discourse, the role of rhetoric, and the function of research.",
+    "Students in program courses will demonstrate the ability to access, read, interpret, analyze, and evaluate textual materials across traditions, genres, and media, with critical attention to both diversity and complexity."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students in program courses will enter and participate in the academic community by first understanding the impact of professional discourse, the role of rhetoric, and the function of research.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students in program courses will demonstrate the ability to access, read, interpret, analyze, and evaluate textual materials across traditions, genres, and media, with critical attention to both diversity and complexity.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students in program courses will develop both an awareness of different audiences and the persuasive skills needed to deliver effective written arguments and verbal presentations.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students in program courses will enter and participate in the academic community by first understanding the impact of professional discourse, the role of rhetoric, and the function of research.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Students in program courses will demonstrate the ability to access, read, interpret, analyze, and evaluate textual materials across traditions, genres, and media, with critical attention to both diversity and complexity.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "34002",
+   "title": "Airframe Manufacturing Technology",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "218c379a-ed96-11f0-a503-0722347936df",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=17",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze and evaluate critical aspects of the aerospace manufacturing industries related to the planning design of plant facilities, which ensures both production efficiency and safe work practices/environment that ensure quality of production work.",
+    "Assess and evaluate composite tooling requirements to ensure quality and efficiency for manufactured parts.",
+    "Recognize engineering requirements in order to set-up and prepare facilities and workflow from the perspective of engineering needs and requirements as well as the needs and requirements of the technicians.",
+    "Produce an actual or simulated improvement plan to eliminate waste, production inefficiencies, and poor facility design using pertinent and statistical process control data."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to apply knowledge, techniques, skills, and modern tools of mathematics, science, engineering, and technology to solve broadly defined engineering problems appropriate to aerospace manufacturing and maintenance.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate an ability to design systems, components, or processes that meet specified needs for broadly defined engineering problems appropriate to aerospace science and technology.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will demonstrate an ability to apply written, oral, and graphical communication in broadly defined technical and non-technical environments, and an ability to identify and use appropriate technical literature.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will demonstrate an ability to conduct standard tests, measurements, and experiments, and to analyze and interpret the results to improve processes.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will demonstrate an ability to function effectively as a member as well as a leader on technical teams.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze and evaluate critical aspects of the aerospace manufacturing industries related to the planning design of plant facilities, which ensures both production efficiency and safe work practices/environment that ensure quality of production work.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Assess and evaluate composite tooling requirements to ensure quality and efficiency for manufactured parts.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Recognize engineering requirements in order to set-up and prepare facilities and workflow from the perspective of engineering needs and requirements as well as the needs and requirements of the technicians.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Produce an actual or simulated improvement plan to eliminate waste, production inefficiencies, and poor facility design using pertinent and statistical process control data.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Analyze and evaluate critical aspects of the aerospace manufacturing industries related to the planning design of plant facilities, which ensures both production efficiency and safe work practices/environment that ensure quality of production work.",
+    "Assess and evaluate composite tooling requirements to ensure quality and efficiency for manufactured parts.",
+    "Recognize engineering requirements in order to set-up and prepare facilities and workflow from the perspective of engineering needs and requirements as well as the needs and requirements of the technicians.",
+    "Produce an actual or simulated improvement plan to eliminate waste, production inefficiencies, and poor facility design using pertinent and statistical process control data."
+   ]
+  },
+  {
+   "control_number": "36519",
+   "title": "Electrical Engineering",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "74fe3e47-ca57-11f0-8f3d-3b484a99bf52",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=51",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Apply knowledge of math, science, and engineering to identify, define, and solve electrical engineering related problems."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of math, science, and engineering to identify, define, and solve electrical engineering related problems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design and perform tests/experiments, analyze and interpret data, and prepare technical reports as a member of a group.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively employ techniques, skills, and computational tools necessary for electrical engineering.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Apply knowledge of math, science, and engineering to identify, define, and solve electrical engineering related problems.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "39337",
+   "title": "Business Information Professional",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "26407f6f-ca54-11f0-8f3d-6bcd9a708412",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=137",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Demonstrate advanced keyboarding competence, proofreading, and document formatting skills while applying the principles of grammar and communication.",
+    "Demonstrate and format electronic spreadsheets utilizing advanced formulas and functions to manage financial and statistical data."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate advanced keyboarding competence, proofreading, and document formatting skills while applying the principles of grammar and communication.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and format electronic spreadsheets utilizing advanced formulas and functions to manage financial and statistical data.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop and demonstrate advanced database skills in managing and manipulating various data into forms and reports.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Demonstrate advanced keyboarding competence, proofreading, and document formatting skills while applying the principles of grammar and communication.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Demonstrate and format electronic spreadsheets utilizing advanced formulas and functions to manage financial and statistical data.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "41303",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "verdict": "complete",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "application": "public_view",
+   "rule": "public_view_set_named_for_another",
+   "why": "a set it holds is named Business Administration AS-T",
+   "printed": "be335494-ed8a-11f0-a9ac-41d21ee134df",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=19",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Understand and apply ethics to effectively operate as a business manager within the global business environment."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Understand and apply ethics to effectively operate as a business manager within the global business environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prepare and analyze basic financial statements, financial ratios and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including the effective use of appropriate technologies, written reports, and formal presentations.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Understand and analyze the legal and social environment of business, in particular civil and criminal law, consumer protection, contracts, employment and personal property rights.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Understand and apply economic theory and policy, including supply and demand and market equilibrium, the American banking system, and the Federal Reserve System.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Understand and apply ethics to effectively operate as a business manager within the global business environment.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "41820",
+   "title": "Metrology Sciences for Aerospace Manufacturing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "51a783aa-ca5c-11f0-8f3d-272a82fe15aa",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=152",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze and evaluate critical aspects of metrology as it pertains to the aerospace manufacturing industry, which includes aspects related to safe work practices, standards and tolerances, standard shop practices, proper use of tools, equipment, operating systems, and personal protective equipment."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate critical aspects of metrology as it pertains to the aerospace manufacturing industry, which includes aspects related to safe work practices, standards and tolerances, standard shop practices, proper use of tools, equipment, operating systems, and personal protective equipment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, evaluate, and troubleshoot, aerospace manufacturing defects, flaws, and out of tolerance as it relates to the proper methods of setting up metrology systems for inspection, detection, and correction.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze and evaluate critical aspects of metrology as it pertains to the aerospace manufacturing industry, which includes aspects related to safe work practices, standards and tolerances, standard shop practices, proper use of tools, equipment, operating systems, and personal protective equipment.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "41924",
+   "title": "Advanced ESL",
+   "award": "Noncredit program",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "2ecc0537-d70b-11f0-805a-89ea644d7971",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=43",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Recognize aurally and orally produce the segmental, suprasegmental, and lexical components of advanced level ESL."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Recognize aurally and orally produce the segmental, suprasegmental, and lexical components of advanced level ESL.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Produce written and/or oral discourse using proper grammar and parts of speech, demonstrating literacy skills of advanced level ESL.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Recognize aurally and orally produce the segmental, suprasegmental, and lexical components of advanced level ESL.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": [],
+   "sets_left_out": [
+    {
+     "set": "High Intermediate ESL Cert",
+     "why": "another certificate's set; it has its own record (35323)",
+     "outcomes": [
+      "Recognize aurally and orally produce the segemental, suprasegmental, and lexical components of high-intermediate English.",
+      "Produce written and/or oral discourse using proper grammar and parts of speech, demonstrating literacy skills at the high-intermediate level of English."
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43686",
+   "title": "Chicana and Chicano Studies",
+   "award": "A.A. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "98cada7d-ca54-11f0-8f3d-8f7f0430b1d0",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=155",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, antiblackness, racial capitalism, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, exploitation colonialism, xenophobia, intersectionality, and anti-racism as analyzed in Chicana and Chicano Studies."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, antiblackness, racial capitalism, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, exploitation colonialism, xenophobia, intersectionality, and anti-racism as analyzed in Chicana and Chicano Studies.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply theory and knowledge produced by Chicana, Chicano, Latina, and Latino American communities to describe understanding of the critical events, histories, cultures, intellectual traditions, contributions, lived-experiences and social struggles of those groups with a particular emphasis on subjection or subject formation, agency and group-affirmation.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Chicana, Chicano, Latina, and Latino American communities.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain and assess, while critically situating within historical context, how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced, enacted, and studied by Chicana, Chicano, Latina, Latino, and Latinx Americans are relevant to current and structural issues at the communal, local, national, international, and transnational political levels as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, antiblackness, racial capitalism, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, exploitation colonialism, xenophobia, intersectionality, and anti-racism as analyzed in Chicana and Chicano Studies.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "43840",
+   "title": "Child and Family Education Specialization with Core 8 Option (24 Unit)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "11cacef6-ca55-11f0-8f3d-7783446efe6a",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=32",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+    "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "43841",
+   "title": "Child and Family Education Associate Teacher (12 Unit)",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "ed434e4a-ca54-11f0-8f3d-81a37526b456",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=32",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Comprehensive Understanding: Graduates will demonstrate a strong foundational understanding of child development and family education principles, as evidenced by their ability to apply these concepts in diverse contexts.",
+    "Effective Communication: Graduates will exhibit excellent communication skills, enabling them to engage collaboratively with families and colleagues to support children's well-being and development."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Comprehensive Understanding: Graduates will demonstrate a strong foundational understanding of child development and family education principles, as evidenced by their ability to apply these concepts in diverse contexts.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Effective Communication: Graduates will exhibit excellent communication skills, enabling them to engage collaboratively with families and colleagues to support children's well-being and development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Practical Application: Graduates will showcase their ability to apply theoretical knowledge in practical scenarios, including classroom observations, assessments, and community engagement activities.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Career Readiness: Graduates will possess the skills and confidence needed to embark on successful careers in Child and Family Education, becoming valuable assets to their communities and the field as a whole.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Comprehensive Understanding: Graduates will demonstrate a strong foundational understanding of child development and family education principles, as evidenced by their ability to apply these concepts in diverse contexts.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Effective Communication: Graduates will exhibit excellent communication skills, enabling them to engage collaboratively with families and colleagues to support children's well-being and development.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "44641",
+   "title": "Computational Biology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "8afbd0c3-feb1-11ef-80b4-13c88a91ae0c",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=49",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Develop computational skills relevant to solving problems in biology."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Develop computational skills relevant to solving problems in biology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop relevant skills in math, statistics and biology that enable success in the field of bioinformatics.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Gain research skills that allow them to apply their academic training to real-world problems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop written and oral communication skills that are crucial to articulating research goals and reporting research results.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Develop computational skills relevant to solving problems in biology.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "44644",
+   "title": "Geology Fundamentals",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "6425d0ad-feb5-11ef-80b4-4570eeb7238f",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=54",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will understand the unifying principles of physical and historical geology and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
+    "Students will understand the relevance of the scientific method and have a working knowledge of how the scientific method applies to the study and evaluation of physical and historical geologic principles."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will understand the unifying principles of physical and historical geology and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will understand the relevance of the scientific method and have a working knowledge of how the scientific method applies to the study and evaluation of physical and historical geologic principles.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to comprehend and explain the interrelationships between geology and the other scientific disciplines.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will understand the unifying principles of physical and historical geology and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Students will understand the relevance of the scientific method and have a working knowledge of how the scientific method applies to the study and evaluation of physical and historical geologic principles.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "44647",
+   "title": "Case Management Work Readiness",
+   "award": "Noncredit program",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "0b2fb66b-feb0-11ef-80b4-cfe3fc87124c",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=39",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Demonstrate the skills of effective oral and written communication.",
+    "Students will name three attitudes and barriers to effective collaboration."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the skills of effective oral and written communication.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will name three attitudes and barriers to effective collaboration.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Complete a standard intake form including basic demographic information.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Accurately perform/use assessment/screen tools of case management.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Compose a referral document inclusive of appropriate rationale and listing supporting documents.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate basic understanding of wordprocessing, spreadsheet, and email software skills to communicate effectively and efficiently in the workplace.",
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Demonstrate the skills of effective oral and written communication.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Students will name three attitudes and barriers to effective collaboration.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "45773",
+   "title": "AI Strategies for Entrepreneurs, Small Business Owners, and Employees",
+   "award": "Noncredit program",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "7f33e402-d709-11f0-805a-9953e3f9bf36",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=137",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Build foundational AI literacy."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Build foundational AI literacy.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply AI to workforce and business practices.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Address ethical, legal, and societal dimensions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate and strategize with AI for career and organizational advantage.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Build foundational AI literacy.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "45775",
+   "title": "Artificial Intelligence Education",
+   "award": "Noncredit program",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "b670369c-d709-11f0-805a-cf74b65f92e3",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=168",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Understand the basic principles and concepts of AI and its everyday applications.",
+    "Design and implement AI-enhanced curricula and oversee student progress using AI tools.",
+    "Utilize AI to enhance teaching methods and monitor student use of AI in academic settings.",
+    "Apply AI to foster creativity, address ethical considerations, and improve efficiency in their work."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a foundational understanding of AI technologies.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Integrate AI into educational practices.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Enhance teaching and monitoring capabilities.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply AI for creative and ethical considerations.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Improve office productivity with AI.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Develop personal AI automations.",
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Understand the basic principles and concepts of AI and its everyday applications.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Design and implement AI-enhanced curricula and oversee student progress using AI tools.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Utilize AI to enhance teaching methods and monitor student use of AI in academic settings.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Apply AI to foster creativity, address ethical considerations, and improve efficiency in their work.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Understand the basic principles and concepts of AI and its everyday applications.",
+    "Design and implement AI-enhanced curricula and oversee student progress using AI tools.",
+    "Utilize AI to enhance teaching methods and monitor student use of AI in academic settings.",
+    "Apply AI to foster creativity, address ethical considerations, and improve efficiency in their work."
+   ]
+  },
+  {
+   "control_number": "45779",
+   "title": "Structural Steel Welding Performance",
+   "award": "Noncredit program",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "5646a364-d70a-11f0-805a-5f4a41f7617d",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=29",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will be able to demonstrate competency in Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW)b"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to demonstrate competency in Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW)by interpreting welding symbols, codes, and electrode classifications as defined by the American Welding Society.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to successfully pass a practical Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW) qualification exam in conformance with Los Angeles Department of Building and Safety (LADBS) and American Welding Society (AWS) standards.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Read and interpret the five different kinds of joints as defined by the American Welding Society and Square, vee- groove, and fillet welds that can be placed into the joints.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Identify the provisions and requirements of the Los Angeles City Building Code as they relate to welded structures and welder qualifications.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will be able to demonstrate competency in Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW)b",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Students will be able to demonstrate competency in Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW)b"
+   ]
+  },
+  {
+   "control_number": "45923",
+   "title": "General Engineering",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "f8015e5d-ca57-11f0-8f3d-7f822ded5ba5",
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=51",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Apply knowledge of math, science, and engineering to identify, define, and solve engineering related problems.",
+    "Design and perform tests/experiments, analyze and interpret data, and prepare technical reports as a member of a group."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of math, science, and engineering to identify, define, and solve general engineering related problems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design and perform tests/experiments, analyze, and interpret data, and prepare technical reports as a member of a group.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively employ techniques, skills, and computational tools necessary for general engineering.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Apply knowledge of math, science, and engineering to identify, define, and solve engineering related problems.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Design and perform tests/experiments, analyze and interpret data, and prepare technical reports as a member of a group.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": [
+    "Apply knowledge of math, science, and engineering to identify, define, and solve engineering related problems."
+   ]
+  },
+  {
+   "control_number": "46295",
+   "title": "Physics 2.0",
+   "award": "A.S. T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "application": "own_page",
+   "rule": "own_page",
+   "printed": "physics-2-0-as-t-fall-2026",
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/physics-2-0-as-t-fall-2026",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will demonstrate an understanding of the fundamental principles and concepts of physics that include mechanics, electromagnetism, thermodynamics, modern physics, and quantum mechanics. (Knowledge-based PLO)"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate an understanding of the fundamental principles and concepts of physics that include mechanics, electromagnetism, thermodynamics, modern physics, and quantum mechanics. (Knowledge-based PLO)",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will competently apply this knowledge and analyze physical systems by constructing mathematical models in which they identify the essential aspects of a problem, formulate a strategy for solution, make appropriate approximations, evaluate the correctness of their solution, and communicate their work clearly. (Critical and analytical thinking-PLO)",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will use basic computational techniques for modeling physical systems, including those that don't have analytical answers. (Computational-PLO)",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will explore physical systems by setting up experiments, collecting and analyzing data, identifying sources of uncertainty, and interpreting their results in terms of the fundamental principles and concepts of physics. (Experimental hands-on application PLO)",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will communicate physics concepts, processes, and results effectively, both verbally and in writing. (Communication PLO)",
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will demonstrate an understanding of the fundamental principles and concepts of physics that include mechanics, electromagnetism, thermodynamics, modern physics, and quantum mechanics. (Knowledge-based PLO)",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-31_s881_plo_partial_rollback.sql through kb/migrations/.apply: its Antelope Valley College statement gives the 44 rows the lists they held before, each found by checks->'plo_handover'->>'batch' = 'plo_partial_antelope_valley_20261231'.",
+ "live_select": "select json_object_agg(college, json_build_object('rows', n, 'outcomes', k)) from (select college, count(*) as n, sum(jsonb_array_length(record->'program'->'outcomes')) as k from public.program_requirement_records where checks->'plo_handover'->>'batch' like 'plo\\_partial\\_%' group by college) t;",
+ "live_select_expected": {
+  "rows": 44,
+  "outcomes": 194
+ },
+ "live_select_result": null
+}

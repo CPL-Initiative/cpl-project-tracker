@@ -125,7 +125,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "recognize, analyze, and assess current economic challenges facing global and domestic businesses; analyze, evaluate, and explain business problems using basic concepts and terminology of accounting and finance; and understand and apply the four P’s of marketing, business law, investments, and management."
+    "Recognize, analyze, and assess current economic challenges facing global and domestic businesses.",
+    "Analyze, evaluate, and explain business problems using basic concepts and terminology of accounting and finance.",
+    "Understand and apply the four P’s of marketing, business law, investments, and management."
    ],
    "careers": []
   },
@@ -281,5 +283,56 @@
   }
  ],
  "read_run": 41012563119,
- "catalog_year": "2025-2026"
+ "catalog_year": "2025-2026",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_glendale_community_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "split_one_entry",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=16",
+   "heading": "Learning Outcomes",
+   "printed_title": "Business Administration 2.0 (AS-T)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "43038",
+   "printed_sets": [
+    "Business Administration 2.0 A.S.-T Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "601cd800-2201-11f0-a9b8-d9268f41f66b",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "recognize, analyze, and assess current economic challenges facing global and domestic businesses; analyze, evaluate, and explain business problems using basic concepts and terminology of accounting and finance; and understand and apply the four P’s of marketing, business law, investments, and management."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Recognize, analyze, and assess current economic challenges facing global and domestic businesses.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze, evaluate, and explain business problems using basic concepts and terminology of accounting and finance.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Understand and apply the four P’s of marketing, business law, investments, and management.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

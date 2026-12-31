@@ -145,7 +145,11 @@
    "electives_fill_degree": true,
    "outcomes": [
     "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment",
-    "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common"
+    "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body construction.",
+    "Evaluate, analyze and repair damaged automotive body panels/structures using body solder, fiberglass and plastic composite materials.",
+    "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+    "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coatings to industry standards.",
+    "Evaluate, analyze, color-sand and final detail a vehicle for customer delivery to industry standard."
    ],
    "careers": [
     "auto collision industry",
@@ -293,5 +297,78 @@
    },
    "words": "Completion of General Education requirements, plus electives as needed to reach 60 units.\n22"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=12",
+   "heading": "Learning Outcomes",
+   "printed_title": "Automotive Collision Repair and Refinishing Specialist AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "10238",
+   "printed_sets": [
+    "Automotive Collision Repair and Refinishing Specialist AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "60fd3bfb-ed84-11f0-a9ac-1f6ee458fab8",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment",
+    "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body construction.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate, analyze and repair damaged automotive body panels/structures using body solder, fiberglass and plastic composite materials.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coatings to industry standards.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Evaluate, analyze, color-sand and final detail a vehicle for customer delivery to industry standard.",
+    "lines": [
+     7
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

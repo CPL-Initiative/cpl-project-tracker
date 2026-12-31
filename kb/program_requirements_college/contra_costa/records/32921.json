@@ -144,7 +144,8 @@
     "Students will develop analytical and conceptual skills.",
     "Students will demonstrate knowledge of the institutions of government and politics at the local, state, national and international levels.",
     "Students will demonstrate knowledge of historical themes and issues affecting current political events, processes, and institutions.",
-    "Students will be able to compare and contrast alternative economic and political systems."
+    "Students will be able to compare and contrast alternative economic and political systems.",
+    "Students will develop basic knowledge and values obtained from the political science curriculum needed for responsible and active citizenship participation."
    ],
    "careers": [
     "political consultant",
@@ -312,5 +313,73 @@
    "Careers taken from the Potential Careers section; the description at the top repeats the same list but is truncated at its start."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=74",
+   "heading": "Learning Outcomes",
+   "printed_title": "Political Science",
+   "printed_award": "Associate of Arts (A.A.) for Transfer",
+   "printed_control_number": "32921",
+   "printed_sets": [
+    "Political Science - A.A.-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "d1795b98-593b-11f1-bbb6-21b6bf81d6e7",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will develop analytical and conceptual skills.",
+    "Students will demonstrate knowledge of the institutions of government and politics at the local, state, national and international levels.",
+    "Students will demonstrate knowledge of historical themes and issues affecting current political events, processes, and institutions.",
+    "Students will be able to compare and contrast alternative economic and political systems."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will develop analytical and conceptual skills.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate knowledge of the institutions of government and politics at the local, state, national and international levels.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate knowledge of historical themes and issues affecting current political events, processes, and institutions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to compare and contrast alternative economic and political systems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will develop basic knowledge and values obtained from the political science curriculum needed for responsible and active citizenship participation.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

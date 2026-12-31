@@ -123,7 +123,9 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Comprehensive Understanding: Graduates will demonstrate a strong foundational understanding of child development and family education principles, as evidenced by their ability to apply these concepts in diverse contexts.",
-    "Effective Communication: Graduates will exhibit excellent communication skills, enabling them to engage collaboratively with families and colleagues to support children's well-being and development."
+    "Effective Communication: Graduates will exhibit excellent communication skills, enabling them to engage collaboratively with families and colleagues to support children's well-being and development.",
+    "Practical Application: Graduates will showcase their ability to apply theoretical knowledge in practical scenarios, including classroom observations, assessments, and community engagement activities.",
+    "Career Readiness: Graduates will possess the skills and confidence needed to embark on successful careers in Child and Family Education, becoming valuable assets to their communities and the field as a whole."
    ],
    "careers": [
     "Child and Family Education"
@@ -181,5 +183,64 @@
    "'Program Goals and Objectives' were not recorded as outcomes."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=32",
+   "heading": "Learning Outcomes",
+   "printed_title": "Child and Family Education Associate Teacher Certificate (12 Unit)",
+   "printed_award": null,
+   "printed_control_number": "43841",
+   "printed_sets": [
+    "Child and Family Education Associate Teacher Certificate (12 Unit)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "ed434e4a-ca54-11f0-8f3d-81a37526b456",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Comprehensive Understanding: Graduates will demonstrate a strong foundational understanding of child development and family education principles, as evidenced by their ability to apply these concepts in diverse contexts.",
+    "Effective Communication: Graduates will exhibit excellent communication skills, enabling them to engage collaboratively with families and colleagues to support children's well-being and development."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Comprehensive Understanding: Graduates will demonstrate a strong foundational understanding of child development and family education principles, as evidenced by their ability to apply these concepts in diverse contexts.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Effective Communication: Graduates will exhibit excellent communication skills, enabling them to engage collaboratively with families and colleagues to support children's well-being and development.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Practical Application: Graduates will showcase their ability to apply theoretical knowledge in practical scenarios, including classroom observations, assessments, and community engagement activities.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Career Readiness: Graduates will possess the skills and confidence needed to embark on successful careers in Child and Family Education, becoming valuable assets to their communities and the field as a whole.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

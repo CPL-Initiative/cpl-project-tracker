@@ -131,7 +131,8 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "develop a clear action plan to launch a successful real estate career after graduation; and meet the requirements necessary to take and pass the California Department of Real Estate Brokers licensing exam."
+    "Develop a clear action plan to launch a successful real estate career after graduation",
+    "Meet the requirements necessary to take and pass the California Department of Real Estate Brokers licensing exam"
    ],
    "careers": []
   },
@@ -351,5 +352,49 @@
   }
  ],
  "read_run": 41009271854,
- "catalog_year": "2025-2026"
+ "catalog_year": "2025-2026",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_glendale_community_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "split_one_entry",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=79",
+   "heading": "Learning Outcomes",
+   "printed_title": "Real Estate Broker (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "02555",
+   "printed_sets": [
+    "Real Estate Broker A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "5f41afc3-3791-11ee-aace-a958ff0e3cee",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "develop a clear action plan to launch a successful real estate career after graduation; and meet the requirements necessary to take and pass the California Department of Real Estate Brokers licensing exam."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Develop a clear action plan to launch a successful real estate career after graduation",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Meet the requirements necessary to take and pass the California Department of Real Estate Brokers licensing exam",
+    "lines": [
+     3
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

@@ -122,7 +122,8 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Analyze and evaluate critical aspects of metrology as it pertains to the aerospace manufacturing industry, which includes aspects related to safe work practices, standards and tolerances, standard shop practices, proper use of tools, equipment, operating systems, and personal protective equipment."
+    "Analyze and evaluate critical aspects of metrology as it pertains to the aerospace manufacturing industry, which includes aspects related to safe work practices, standards and tolerances, standard shop practices, proper use of tools, equipment, operating systems, and personal protective equipment.",
+    "Analyze, evaluate, and troubleshoot, aerospace manufacturing defects, flaws, and out of tolerance as it relates to the proper methods of setting up metrology systems for inspection, detection, and correction."
    ],
    "careers": [
     "Tool & Die Maker",
@@ -172,5 +173,49 @@
    "The page includes internal eLumen workflow and checklist text, such as AP&P instructions. It was ignored as not part of the requirements."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=152",
+   "heading": "Learning Outcomes",
+   "printed_title": "Metrology Sciences for Aerospace Manufacturing Cert",
+   "printed_award": null,
+   "printed_control_number": "41820",
+   "printed_sets": [
+    "Metrology Sciences for Aerospace Manufacturing (MSAM)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "51a783aa-ca5c-11f0-8f3d-272a82fe15aa",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Analyze and evaluate critical aspects of metrology as it pertains to the aerospace manufacturing industry, which includes aspects related to safe work practices, standards and tolerances, standard shop practices, proper use of tools, equipment, operating systems, and personal protective equipment."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Analyze and evaluate critical aspects of metrology as it pertains to the aerospace manufacturing industry, which includes aspects related to safe work practices, standards and tolerances, standard shop practices, proper use of tools, equipment, operating systems, and personal protective equipment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze, evaluate, and troubleshoot, aerospace manufacturing defects, flaws, and out of tolerance as it relates to the proper methods of setting up metrology systems for inspection, detection, and correction.",
+    "lines": [
+     3
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

@@ -102,7 +102,8 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Use analytic strategies to interpret meaning of pre-academic spoken and written texts.",
-    "Use learned language structures, vocabulary, and strategies to produce written and spoken texts on pre-"
+    "Use learned language structures, vocabulary, and strategies to produce written and spoken texts on pre-academic topics.",
+    "Apply college resources to support beginning academic work."
    ],
    "careers": []
   },
@@ -216,5 +217,55 @@
    "1 bare alternative codes written as objects",
    "December 30, 2026: the figures are hours, for a noncredit course carries no units."
   ]
+ },
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_city_of_san_francisco_20261231",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "complete_partial_list",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=171",
+   "heading": "Learning Outcomes",
+   "printed_title": "ESL Pre-Academic",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.171 ESL Pre-Academic – Certificate of Competency",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Use analytic strategies to interpret meaning of pre-academic spoken and written texts.",
+    "Use learned language structures, vocabulary, and strategies to produce written and spoken texts on pre-"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Use analytic strategies to interpret meaning of pre-academic spoken and written texts.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use learned language structures, vocabulary, and strategies to produce written and spoken texts on pre-academic topics.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply college resources to support beginning academic work.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": []
  }
 }

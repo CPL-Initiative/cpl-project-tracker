@@ -148,7 +148,9 @@
    },
    "electives_fill_degree": true,
    "outcomes": [
-    "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and due process"
+    "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and due process of the law.",
+    "Analyze and evaluate crime scenes, identify unique criminal components, then properly collect, preserve, and document evidence.",
+    "Identify and apply the individual components of the criminal justice system to a newly arrested offender."
    ],
    "careers": [
     "Police Officer",
@@ -345,5 +347,56 @@
    "Program outcomes list contains a single outcome under 'Program Outcomes Administration of Justice AA'."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=30",
+   "heading": "Learning Outcomes",
+   "printed_title": "Administration of Justice AA",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "2182",
+   "printed_sets": [
+    "Administration of Justice AA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "3c602129-ca51-11f0-8f3d-c33181b51531",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and due process"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and due process of the law.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze and evaluate crime scenes, identify unique criminal components, then properly collect, preserve, and document evidence.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and apply the individual components of the criminal justice system to a newly arrested offender.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

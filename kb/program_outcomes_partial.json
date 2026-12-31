@@ -1,0 +1,654 @@
+{
+ "_readme": "Program records that hold some of the learning outcomes their program prints, each read beside the printed set, 2026-12-31; read by kb/_program_outcomes_add.py --partial. verdict: complete (the printed set takes the place of the shorter list), split (one entry holds several printed outcomes word for word and comes apart into them), keep (the record's list stands), differs (the printed set is another program's or award's, and the record's list stands). why: the reason for keep and differs. takes and leaves: the named sets of the public view that are the program's own, and those that are not. live_only: a live row with no committed record, and what it held when it was read.",
+ "read_date": "2026-12-31",
+ "pairs": {
+  "antelope_valley": {
+   "02139": {
+    "title": "General Business",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "02147": {
+    "title": "Mechanical Engineering",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "02150": {
+    "title": "Air Conditioning & Refrigeration Specialist",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "02152": {
+    "title": "Automotive Collision Repair Specialist",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "02182": {
+    "title": "Administration of Justice",
+    "award": "A.A. Degree",
+    "verdict": "complete"
+   },
+   "10234": {
+    "title": "Refrigeration Specialist",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "10235": {
+    "title": "Air Conditioning Specialist",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "10237": {
+    "title": "Automotive Refinishing Specialist",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "10238": {
+    "title": "Automotive Collision Repair and Refinishing Specialist",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "16508": {
+    "title": "Wildland Fire Technology",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "verdict": "complete"
+   },
+   "16569": {
+    "title": "Wildland Fire Technology",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "16876": {
+    "title": "Respiratory Care/Therapy",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "17571": {
+    "title": "Firefighter I Academy",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "verdict": "complete"
+   },
+   "19463": {
+    "title": "Deaf Studies: American Sign Language",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "verdict": "complete"
+   },
+   "20148": {
+    "title": "General Business",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "verdict": "complete"
+   },
+   "20165": {
+    "title": "Air Conditioning Specialist",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "20168": {
+    "title": "Refrigeration Specialist",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "20171": {
+    "title": "Automotive Collision Repair Specialist",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "verdict": "complete"
+   },
+   "20172": {
+    "title": "Automotive Refinishing Specialist",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "verdict": "complete"
+   },
+   "20174": {
+    "title": "Automotive Collision Repair and Refinishing Specialist",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "verdict": "complete",
+    "takes": [
+     "Automotive Collision Repair & Refinishing Specialist Cert"
+    ],
+    "leaves": {
+     "Automotive Collision Repair Specialist Cert": "another certificate's set",
+     "Automotive Refinishing Specialist Cert": "another certificate's set"
+    }
+   },
+   "20186": {
+    "title": "Welding",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "20198": {
+    "title": "Child and Family Education",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "verdict": "complete"
+   },
+   "20202": {
+    "title": "School-Aged Child Care",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "verdict": "complete"
+   },
+   "32805": {
+    "title": "Psychology",
+    "award": "A.A- T Degree",
+    "verdict": "complete"
+   },
+   "32844": {
+    "title": "Administration of Justice",
+    "award": "A.S. T Degree",
+    "verdict": "complete"
+   },
+   "32859": {
+    "title": "Anthropology",
+    "award": "A.A- T Degree",
+    "verdict": "complete"
+   },
+   "33006": {
+    "title": "English",
+    "award": "A.A- T Degree",
+    "verdict": "complete"
+   },
+   "34002": {
+    "title": "Airframe Manufacturing Technology",
+    "award": "Baccalaureate of Science (B.S.) Degree.",
+    "verdict": "complete"
+   },
+   "36519": {
+    "title": "Electrical Engineering",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "38016": {
+    "title": "Nursing Skills Lab",
+    "award": "Noncredit program",
+    "verdict": "keep",
+    "why": "the outcomes stand under its courses, NS 911L to NS 924L, where the record already holds them; the one other set is the Registered Nursing degree's (02138)"
+   },
+   "39337": {
+    "title": "Business Information Professional",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "41303": {
+    "title": "Business Administration 2.0",
+    "award": "A.S. T Degree",
+    "verdict": "complete",
+    "takes": [
+     "Business Administration AS-T"
+    ]
+   },
+   "41820": {
+    "title": "Metrology Sciences for Aerospace Manufacturing",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "complete"
+   },
+   "41924": {
+    "title": "Advanced ESL",
+    "award": "Noncredit program",
+    "verdict": "complete",
+    "takes": [
+     "Advanced ESL Certificate"
+    ],
+    "leaves": {
+     "High Intermediate ESL Cert": "another certificate's set; it has its own record (35323)"
+    }
+   },
+   "43686": {
+    "title": "Chicana and Chicano Studies",
+    "award": "A.A. Degree",
+    "verdict": "complete"
+   },
+   "43840": {
+    "title": "Child and Family Education Specialization with Core 8 Option (24 Unit)",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "43841": {
+    "title": "Child and Family Education Associate Teacher (12 Unit)",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "complete"
+   },
+   "43842": {
+    "title": "Skilled Parenting",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "keep",
+    "why": "the record holds all three outcomes of its own set, Skilled Parenting Certificate PLOs; the other four are the set of Child and Family Education, a certificate with its own record (20198)"
+   },
+   "44641": {
+    "title": "Computational Biology",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "44644": {
+    "title": "Geology Fundamentals",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "complete"
+   },
+   "44647": {
+    "title": "Case Management Work Readiness",
+    "award": "Noncredit program",
+    "verdict": "complete"
+   },
+   "45773": {
+    "title": "AI Strategies for Entrepreneurs, Small Business Owners, and Employees",
+    "award": "Noncredit program",
+    "verdict": "complete"
+   },
+   "45775": {
+    "title": "Artificial Intelligence Education",
+    "award": "Noncredit program",
+    "verdict": "complete"
+   },
+   "45779": {
+    "title": "Structural Steel Welding Performance",
+    "award": "Noncredit program",
+    "verdict": "complete"
+   },
+   "45923": {
+    "title": "General Engineering",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "46295": {
+    "title": "Physics 2.0",
+    "award": "A.S. T Degree",
+    "verdict": "complete"
+   }
+  },
+  "ca_ada": {
+   "31401": {
+    "title": "Math for Surveying and Computer-aided Design",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "verdict": "differs",
+    "why": "the certificate's page prints its own list, which the record holds whole; the printed set is the list of the Engineering department"
+   },
+   "35986": {
+    "title": "Engineering",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "verdict": "differs",
+    "why": "the certificate's page prints its own list, which the record holds whole; the printed set is the list of the Engineering department"
+   },
+   "36721": {
+    "title": "Business Information Worker",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "verdict": "differs",
+    "why": "the certificate's page prints its own list, which the record holds whole; the printed set is the list of the Business department"
+   }
+  },
+  "city_of_san_francisco": {
+   "11818": {
+    "title": "Web Application Programming",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "36979": {
+    "title": "ESL Pre-Academic",
+    "award": "Noncredit program",
+    "verdict": "complete"
+   },
+   "37731": {
+    "title": "Fire Protection",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "42499": {
+    "title": "Nurse Assistant/Home Health Aide",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   }
+  },
+  "contra_costa": {
+   "01393": {
+    "title": "Engineering",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "01434": {
+    "title": "Psychology",
+    "award": "A.A. Degree",
+    "verdict": "complete"
+   },
+   "07613": {
+    "title": "Medical Assisting",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "32819": {
+    "title": "English",
+    "award": "A.A- T Degree",
+    "verdict": "complete"
+   },
+   "32921": {
+    "title": "Political Science",
+    "award": "A.A- T Degree",
+    "verdict": "complete"
+   },
+   "33097": {
+    "title": "Early Childhood Education",
+    "award": "A.S. T Degree",
+    "verdict": "complete"
+   },
+   "33209": {
+    "title": "Journalism",
+    "award": "A.A- T Degree",
+    "verdict": "complete"
+   },
+   "35126": {
+    "title": "Automotive Service Technician",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "37157": {
+    "title": "Social Justice: Latino and Chicano Studies",
+    "award": "A.A- T Degree",
+    "verdict": "complete"
+   },
+   "41346": {
+    "title": "Business Administration 2.0",
+    "award": "A.S. T Degree",
+    "verdict": "complete"
+   },
+   "42384": {
+    "title": "Project Management",
+    "award": "Noncredit program",
+    "verdict": "complete",
+    "note": "the record held four sentences of the program's description"
+   },
+   "45537": {
+    "title": "Communication Studies 2.0",
+    "award": "A.A- T Degree",
+    "verdict": "complete",
+    "takes": [
+     "Contra Costa College Communication Studies",
+     "Communications Studies - A.A.-T"
+    ]
+   }
+  },
+  "de_anza": {
+   "31820": {
+    "title": "Political Science",
+    "award": "A.A- T Degree",
+    "verdict": "complete"
+   },
+   "46315": {
+    "title": "Statistics",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "complete"
+   }
+  },
+  "foothill": {
+   "06016": {
+    "title": "Business Administration",
+    "award": "A.A. Degree",
+    "verdict": "complete"
+   },
+   "11058": {
+    "title": "Music Technology",
+    "award": "A.A. Degree",
+    "verdict": "complete"
+   },
+   "19477": {
+    "title": "Accounting",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "verdict": "complete"
+   },
+   "20087": {
+    "title": "Music Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "verdict": "complete"
+   },
+   "36426": {
+    "title": "Game Audio II",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "37177": {
+    "title": "Makerspace Coordinator",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "verdict": "complete",
+    "note": "the record held five outcomes of STEAM Instructional Leadership (40841), a certificate on the same page"
+   },
+   "40360": {
+    "title": "Audio Post Production",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "complete"
+   },
+   "40363": {
+    "title": "Electronic Music",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "complete"
+   },
+   "40369": {
+    "title": "Game Audio I",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "complete"
+   },
+   "40841": {
+    "title": "STEAM Instructional Leadership",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "complete"
+   },
+   "42517": {
+    "title": "Financial Accounting",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "42519": {
+    "title": "CPA Exam Preparation - Business Environment and Concepts",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "42521": {
+    "title": "Bookkeeping",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "complete"
+   },
+   "42901": {
+    "title": "Tax Specialist",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "complete"
+   },
+   "42902": {
+    "title": "CPA Exam Preparation - Financial Accounting Reporting",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "44600": {
+    "title": "Business and Marketing",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "verdict": "complete"
+   }
+  },
+  "glendale_community": {
+   "02549": {
+    "title": "Business Administration",
+    "award": "A.A. Degree",
+    "verdict": "split"
+   },
+   "02555": {
+    "title": "Real Estate Broker",
+    "award": "A.S. Degree",
+    "verdict": "split"
+   },
+   "02557": {
+    "title": "Mass Communications",
+    "award": "A.A. Degree",
+    "verdict": "complete"
+   },
+   "02598": {
+    "title": "Administration of Justice",
+    "award": "A.S. Degree",
+    "verdict": "complete",
+    "note": "the record held the three outcomes of the transfer degree (32168)"
+   },
+   "02599": {
+    "title": "Child Development: Teacher",
+    "award": "A.S. Degree",
+    "verdict": "split"
+   },
+   "10055": {
+    "title": "Choreographic Studies & Dance Technique",
+    "award": "A.A. Degree",
+    "verdict": "split"
+   },
+   "11155": {
+    "title": "Mass Communications",
+    "award": "A.S. Degree",
+    "verdict": "complete",
+    "live_only": {
+     "outcomes": [
+      "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; research and explain the historical influences of dominant communication technologies on society, culture and human behavior."
+     ],
+     "read_at": "2026-12-31T18:59:03Z"
+    }
+   },
+   "11161": {
+    "title": "Computer Programmer",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete"
+   },
+   "11162": {
+    "title": "Computer Software Technician",
+    "award": "A.S. Degree",
+    "verdict": "split"
+   },
+   "11175": {
+    "title": "Ceramics",
+    "award": "A.S. Degree",
+    "verdict": "split"
+   },
+   "11177": {
+    "title": "Choreographic Studies & Dance Technique",
+    "award": "A.S. Degree",
+    "verdict": "split"
+   },
+   "11189": {
+    "title": "Child Development: Infant/Toddler",
+    "award": "A.S. Degree",
+    "verdict": "split"
+   },
+   "11190": {
+    "title": "Child Development: School-Age Care",
+    "award": "A.S. Degree",
+    "verdict": "split"
+   },
+   "11191": {
+    "title": "Child Development: Master Teacher",
+    "award": "A.S. Degree",
+    "verdict": "split"
+   },
+   "17645": {
+    "title": "Web Development",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "19111": {
+    "title": "Dance Teaching",
+    "award": "A.S. Degree",
+    "verdict": "split"
+   },
+   "19546": {
+    "title": "Medical Front Office",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "keep",
+    "flag": "outcomes_in_one_entry",
+    "why": "one entry holds the printed outcomes run together, but not word for word (it says learn where the printed set says earn), so it stays as it is, flagged",
+    "live_only": {
+     "outcomes": [
+      "the student will acquire the basic communication skills; learn the specialized medical terminologies needed to complete appropriate forms in preparing, maintaining/filing, and charting medical records including insurance claims; and use appropriate computer programs to key basic documents and to navigate the Internet (the student should achieve a minimum speed of 25 words per minute)."
+     ],
+     "read_at": "2026-12-31T18:59:03Z"
+    }
+   },
+   "19577": {
+    "title": "Child Development: Site Supervisor",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "verdict": "split",
+    "live_only": {
+     "outcomes": [
+      "develop an understanding of young children, and of the multiple interacting influences on children’s development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+      "understand and value the importance and complex characteristics of children’s families and communities",
+      "use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children’s learning and development",
+      "articulate and understand the goals, benefits, and uses of observation and assessment, develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+      "plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all young children",
+      "and identify as a member of the early childhood profession, understand and use ethical guidelines and other professional standards related to early childhood practice"
+     ],
+     "read_at": "2026-12-31T18:59:03Z"
+    }
+   },
+   "21302": {
+    "title": "Cinematography and Editing",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "keep",
+    "flag": "outcomes_in_one_entry",
+    "why": "one entry holds the printed outcomes run together, but not word for word (the printed set repeats part of a word, eff effective), so it stays as it is, flagged",
+    "live_only": {
+     "outcomes": [
+      "students will demonstrate an effective ability to work as a member of a team to achieve the challenges of technical and conceptual goals of the project from origination to the completion of the high quality final deliverable media productions; demonstrate mastery of conceptual editing techniques to support storytelling and solving story problems through the use of editing dialogue, sound design, music, and sound effects to complete the creation of the master for final deliverables; and demonstrate an understanding of composition, film language and lighting techniques to support the creative vision of the director."
+     ],
+     "read_at": "2026-12-31T18:59:03Z"
+    }
+   },
+   "21303": {
+    "title": "Mass Communications",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "complete",
+    "live_only": {
+     "outcomes": [
+      "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions",
+      "research and explain the historical influences of dominant communication technologies on society, culture and human behavior"
+     ],
+     "read_at": "2026-12-31T18:59:03Z"
+    }
+   },
+   "21305": {
+    "title": "Computer Information Systems",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "verdict": "complete"
+   },
+   "21317": {
+    "title": "Choreographic Studies & Dance Technique",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "split"
+   },
+   "33294": {
+    "title": "Art History",
+    "award": "A.A- T Degree",
+    "verdict": "split"
+   },
+   "33911": {
+    "title": "Medical Coding Specialist",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "35628": {
+    "title": "Administrative Medical Assistant",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "37960": {
+    "title": "Computer Information Systems",
+    "award": "A.S. Degree",
+    "verdict": "complete"
+   },
+   "43038": {
+    "title": "Business Administration 2.0",
+    "award": "A.S. T Degree",
+    "verdict": "split"
+   }
+  },
+  "mt_san_jacinto": {
+   "41764": {
+    "title": "Crime Scene Investigation",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "verdict": "differs",
+    "why": "the certificate's page prints its own list, which the record holds whole; the printed set is the list of the Administration of Justice department"
+   }
+  },
+  "reedley": {
+   "01757": {
+    "title": "Animal Science",
+    "award": "A.S. Degree",
+    "verdict": "keep",
+    "why": "the record keeps its own page's list; the printed set is the transfer degree's (33596)"
+   }
+  }
+ }
+}

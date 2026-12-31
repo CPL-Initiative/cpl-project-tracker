@@ -122,7 +122,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in th"
+    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "Identify career opportunities available to persons that sign.",
+    "Qualify to enter into AVC's DFST -Interpreter Training Program."
    ],
    "careers": []
   },
@@ -288,5 +290,58 @@
   ]
  },
  "extracted_run": "45612549421",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=79",
+   "heading": "Learning Outcomes",
+   "printed_title": "Deaf Studies: American Sign Language Cert",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "19463",
+   "printed_sets": [
+    "Deaf Studies: American Sign Language Cert"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "7ee3163c-feb2-11ef-80b4-5106afae6728",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in th"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify career opportunities available to persons that sign.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Qualify to enter into AVC's DFST -Interpreter Training Program.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": [
+   "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in th"
+  ]
+ }
 }

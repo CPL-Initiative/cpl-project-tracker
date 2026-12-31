@@ -127,7 +127,11 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Demonstrate the skills of effective oral and written communication.",
-    "Students will name three attitudes and barriers to effective collaboration."
+    "Students will name three attitudes and barriers to effective collaboration.",
+    "Complete a standard intake form including basic demographic information.",
+    "Accurately perform/use assessment/screen tools of case management.",
+    "Compose a referral document inclusive of appropriate rationale and listing supporting documents.",
+    "Demonstrate basic understanding of wordprocessing, spreadsheet, and email software skills to communicate effectively and efficiently in the workplace."
    ],
    "careers": [
     "case manager"
@@ -179,5 +183,78 @@
    "'case manager' is taken from 'a case manager position in human services' in the Program Goals and Objectives paragraph."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=39",
+   "heading": "Learning Outcomes",
+   "printed_title": "Case Management Work Readiness Cert (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": "44647",
+   "printed_sets": [
+    "Case Management Work Readiness Cert"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "0b2fb66b-feb0-11ef-80b4-cfe3fc87124c",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Demonstrate the skills of effective oral and written communication.",
+    "Students will name three attitudes and barriers to effective collaboration."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the skills of effective oral and written communication.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will name three attitudes and barriers to effective collaboration.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Complete a standard intake form including basic demographic information.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Accurately perform/use assessment/screen tools of case management.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Compose a referral document inclusive of appropriate rationale and listing supporting documents.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate basic understanding of wordprocessing, spreadsheet, and email software skills to communicate effectively and efficiently in the workplace.",
+    "lines": [
+     7
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

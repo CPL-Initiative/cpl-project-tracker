@@ -122,7 +122,10 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Build foundational AI literacy."
+    "Build foundational AI literacy.",
+    "Apply AI to workforce and business practices.",
+    "Address ethical, legal, and societal dimensions.",
+    "Evaluate and strategize with AI for career and organizational advantage."
    ],
    "careers": []
   },
@@ -172,5 +175,63 @@
    "The page includes internal eLumen curriculum and workflow text (Checklist, Workflow Agreement). It was ignored."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=137",
+   "heading": "Learning Outcomes",
+   "printed_title": "AI Strategies for Entrepreneurs, Small Business Owners, and Employees Certificate (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": "45773",
+   "printed_sets": [
+    "AI Strategies for Entrepreneurs, Small Business Owners, and Employees Certificate (Noncredit)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "7f33e402-d709-11f0-805a-9953e3f9bf36",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Build foundational AI literacy."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Build foundational AI literacy.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply AI to workforce and business practices.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Address ethical, legal, and societal dimensions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate and strategize with AI for career and organizational advantage.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

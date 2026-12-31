@@ -127,9 +127,11 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Upon completion of the program, the student will demonstrate the ability to comprehend, apply, and evaluate clinical information relevant to their role as an entry level and/or advance-practice therapist (knowledge domain).",
-    "Upon completion of the program, the student will demonstrate the technical proficiency in all the skills necessary to fulfill the role as an entry-level and/or advanced-practice therapist (psychomotor domain).",
-    "Upon completion of the program, the student will demonstrate professional behavior consistent with employer expectations for entry-level and/or advanced-practice therapist (affective domain)."
+    "70% of a cohort will successfully complete the program within 2 years from admission.",
+    "Pass the national credentialing examinations and obtain state license to practice.",
+    "Apply critical thinking and information technology as the foundations for clinical decision making and patient care.",
+    "Collaborate with the patient, significant others, and members of the health care team to develop a plan of care.",
+    "Practice as a registered respiratory care practitioner within legal, ethical, professional, and regulatory standards of respiratory care practice."
    ],
    "careers": [
     "respiratory care",
@@ -364,5 +366,76 @@
    "Courses require a minimum grade of C."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=72",
+   "heading": "Learning Outcomes",
+   "printed_title": "Respiratory Care/Therapy AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "16876",
+   "printed_sets": [
+    "Respiratory Care/Therapy AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "3465c7d9-ca5d-11f0-8f3d-c343367849c8",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Upon completion of the program, the student will demonstrate the ability to comprehend, apply, and evaluate clinical information relevant to their role as an entry level and/or advance-practice therapist (knowledge domain).",
+    "Upon completion of the program, the student will demonstrate the technical proficiency in all the skills necessary to fulfill the role as an entry-level and/or advanced-practice therapist (psychomotor domain).",
+    "Upon completion of the program, the student will demonstrate professional behavior consistent with employer expectations for entry-level and/or advanced-practice therapist (affective domain)."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "70% of a cohort will successfully complete the program within 2 years from admission.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Pass the national credentialing examinations and obtain state license to practice.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply critical thinking and information technology as the foundations for clinical decision making and patient care.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Collaborate with the patient, significant others, and members of the health care team to develop a plan of care.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Practice as a registered respiratory care practitioner within legal, ethical, professional, and regulatory standards of respiratory care practice.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": [
+   "Upon completion of the program, the student will demonstrate the ability to comprehend, apply, and evaluate clinical information relevant to their role as an entry level and/or advance-practice therapist (knowledge domain).",
+   "Upon completion of the program, the student will demonstrate the technical proficiency in all the skills necessary to fulfill the role as an entry-level and/or advanced-practice therapist (psychomotor domain).",
+   "Upon completion of the program, the student will demonstrate professional behavior consistent with employer expectations for entry-level and/or advanced-practice therapist (affective domain)."
+  ]
+ }
 }

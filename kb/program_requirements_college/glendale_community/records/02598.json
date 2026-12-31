@@ -150,9 +150,10 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Identify major topics, developments, debates, and issues in the field of administration of justice.",
-    "Apply their knowledge of key concepts in administration of justice to discuss, analyze, and synthesize a variety of theoretical and practical foci within the discipline.",
-    "Gain a global, national, and local perspective on issues pertaining to the administration of justice preparing them for multiple pathways for future study and career opportunities."
+    "Understand criminal law, law enforcement procedures, crisis intervention, legal aspects of evidence and forensic science.",
+    "Cultivate aspects of community relations.",
+    "Examine techniques used in investigation procedures.",
+    "Explore different aspects of special crimes."
    ],
    "careers": []
   },
@@ -409,5 +410,69 @@
   }
  ],
  "read_run": 41012563119,
- "catalog_year": "2025-2026"
+ "catalog_year": "2025-2026",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_glendale_community_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=5",
+   "heading": "Learning Outcomes",
+   "printed_title": "Administration of Justice (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "02598",
+   "printed_sets": [
+    "Administration of Justice A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "99368b3b-aa1c-11f0-bf2a-0b5ab14ddb9f",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Identify major topics, developments, debates, and issues in the field of administration of justice.",
+    "Apply their knowledge of key concepts in administration of justice to discuss, analyze, and synthesize a variety of theoretical and practical foci within the discipline.",
+    "Gain a global, national, and local perspective on issues pertaining to the administration of justice preparing them for multiple pathways for future study and career opportunities."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Understand criminal law, law enforcement procedures, crisis intervention, legal aspects of evidence and forensic science.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Cultivate aspects of community relations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Examine techniques used in investigation procedures.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Explore different aspects of special crimes.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [
+   "Identify major topics, developments, debates, and issues in the field of administration of justice.",
+   "Apply their knowledge of key concepts in administration of justice to discuss, analyze, and synthesize a variety of theoretical and practical foci within the discipline.",
+   "Gain a global, national, and local perspective on issues pertaining to the administration of justice preparing them for multiple pathways for future study and career opportunities."
+  ]
+ }
 }

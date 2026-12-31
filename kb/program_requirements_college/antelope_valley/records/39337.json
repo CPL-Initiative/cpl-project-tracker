@@ -145,7 +145,8 @@
    "electives_fill_degree": true,
    "outcomes": [
     "Demonstrate advanced keyboarding competence, proofreading, and document formatting skills while applying the principles of grammar and communication.",
-    "Demonstrate and format electronic spreadsheets utilizing advanced formulas and functions to manage financial and statistical data."
+    "Demonstrate and format electronic spreadsheets utilizing advanced formulas and functions to manage financial and statistical data.",
+    "Develop and demonstrate advanced database skills in managing and manipulating various data into forms and reports."
    ],
    "careers": [
     "business office environments"
@@ -330,5 +331,57 @@
    "GE courses in the recommended pathway (ENGLC1000, COMMC1000, MUSC102, BIOL104, POLSC1000) are suggestions within GE areas and were not placed in blocks."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=137",
+   "heading": "Learning Outcomes",
+   "printed_title": "Business Information Professional AS",
+   "printed_award": "Certificate requiring 60 or more semester units",
+   "printed_control_number": "39337",
+   "printed_sets": [
+    "Business Information Professional AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "26407f6f-ca54-11f0-8f3d-6bcd9a708412",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Demonstrate advanced keyboarding competence, proofreading, and document formatting skills while applying the principles of grammar and communication.",
+    "Demonstrate and format electronic spreadsheets utilizing advanced formulas and functions to manage financial and statistical data."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Demonstrate advanced keyboarding competence, proofreading, and document formatting skills while applying the principles of grammar and communication.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate and format electronic spreadsheets utilizing advanced formulas and functions to manage financial and statistical data.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop and demonstrate advanced database skills in managing and manipulating various data into forms and reports.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

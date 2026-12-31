@@ -145,11 +145,13 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.",
-    "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
-    "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
-    "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
-    "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals."
+    "Students will be able to demonstrate appropriate critical thinking and problem-solving skills, creative skills, and collaborative and teamwork skills to provide assistance in a maker or fabrication environment.",
+    "Students will be able to teach, model, and encourage maker mindsets and skills.",
+    "Students will be able to apply a design thinking process to develop innovative solutions to problems.",
+    "Students will be able to use both high and low tech tools in an iterative process to develop prototypes.",
+    "Students will be able to design and produce products using industry standard maker software and equipment.",
+    "Students will be able to organize and manage a makerspace/maker projects with attention to safe and responsible practices.",
+    "Students will be able to curate and create instructional materials, tools, strategies, and resources that promote maker mindsets and skills."
    ],
    "careers": [
     "classified personnel"
@@ -335,5 +337,91 @@
    "Page header lists Certificate(s): 12-18 units for all certificates; this certificate's own total is 16."
   ]
  },
- "extracted_run": "39726637264"
+ "extracted_run": "39726637264",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_foothill_20261231",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "complete_partial_list",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Makerspace Coordinator",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "learning-in-new-media-classrooms: Makerspace Coordinator",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.",
+    "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+    "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+    "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+    "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will be able to demonstrate appropriate critical thinking and problem-solving skills, creative skills, and collaborative and teamwork skills to provide assistance in a maker or fabrication environment.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to teach, model, and encourage maker mindsets and skills.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to apply a design thinking process to develop innovative solutions to problems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to use both high and low tech tools in an iterative process to develop prototypes.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to design and produce products using industry standard maker software and equipment.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will be able to organize and manage a makerspace/maker projects with attention to safe and responsible practices.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Students will be able to curate and create instructional materials, tools, strategies, and resources that promote maker mindsets and skills.",
+    "lines": [
+     9
+    ]
+   }
+  ],
+  "not_printed": [
+   "Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.",
+   "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+   "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+   "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+   "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals."
+  ]
+ }
 }

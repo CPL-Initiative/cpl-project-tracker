@@ -155,7 +155,11 @@
    "outcomes": [
     "Demonstrate an understanding of business-related terms/issues so that they can communicate effectively in an organizational context",
     "Demonstrate an understanding of business situations after reviewing existing industry-related media or case studies, and discern the bigger picture problem(s) existing in the business",
-    "Demonstrate, based on their studies and research, the functional framework(s) needed to behave ethically in business relationships"
+    "Demonstrate, based on their studies and research, the functional framework(s) needed to behave ethically in business relationships",
+    "Determine, based on the context of business situations, the general legal principles that apply, and discern whether a crime has or is being committed against a business",
+    "Conceptualize the four management functions universally accepted, and used in the management of organizations",
+    "Conceptualize in a business industry article or situation, the salient issue(s) crucial to business effectiveness and problem resolution",
+    "Analyze and identify the critical mistakes made by managers in the management of certain organizations, and be able to prescribe a solution(s) that will help place the organization on the right track"
    ],
    "careers": [
     "Accountant",
@@ -287,5 +291,86 @@
   ]
  },
  "extracted_run": "44687786167",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=79",
+   "heading": "Learning Outcomes",
+   "printed_title": "Business Administration 2.0",
+   "printed_award": "Associate of Science (A.S.) for Transfer",
+   "printed_control_number": "41346",
+   "printed_sets": [
+    "Business Administration 2.0"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "2f5a063e-593a-11f1-bbb6-5575634e22b3",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Demonstrate an understanding of business-related terms/issues so that they can communicate effectively in an organizational context",
+    "Demonstrate an understanding of business situations after reviewing existing industry-related media or case studies, and discern the bigger picture problem(s) existing in the business",
+    "Demonstrate, based on their studies and research, the functional framework(s) needed to behave ethically in business relationships"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of business-related terms/issues so that they can communicate effectively in an organizational context",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of business situations after reviewing existing industry-related media or case studies, and discern the bigger picture problem(s) existing in the business",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate, based on their studies and research, the functional framework(s) needed to behave ethically in business relationships",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Determine, based on the context of business situations, the general legal principles that apply, and discern whether a crime has or is being committed against a business",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Conceptualize the four management functions universally accepted, and used in the management of organizations",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Conceptualize in a business industry article or situation, the salient issue(s) crucial to business effectiveness and problem resolution",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Analyze and identify the critical mistakes made by managers in the management of certain organizations, and be able to prescribe a solution(s) that will help place the organization on the right track",
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

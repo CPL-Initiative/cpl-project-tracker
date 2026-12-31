@@ -122,7 +122,13 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Analyze and evaluate critical aspects of the refrigeration industry related to safe work practices and industry standards both in the shop and in the field. Using safe shop practices and the proper use of personal protective equipment, hand tools, meters, gauges and test instruments."
+    "Analyze and evaluate critical aspects of the refrigeration industry related to safe work practices and industry standards both in the shop and in the field. Using safe shop practices and the proper use of personal protective equipment, hand tools, meters, gauges and test instruments.",
+    "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to a refrigeration industry entry level standard.",
+    "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and /or dispose and equipment at the end of the life cycle. A successful student must be able to comply with current standards.",
+    "Analyze prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "Determine the proper installation requirements and use industry standard practices to layout and install equipment.",
+    "Analyze systems and components for proper installation, operation and efficiency.",
+    "Diagnose and facilitate repair to the smallest repairable component on a refrigeration unit."
    ],
    "careers": [
     "entry-level technician"
@@ -182,5 +188,84 @@
   ]
  },
  "extracted_run": "45574354887",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=14",
+   "heading": "Learning Outcomes",
+   "printed_title": "Refrigeration Specialist Cert",
+   "printed_award": "Certificate requiring 18 to fewer than 30 semester units (valid only through 2018-2019)",
+   "printed_control_number": "20168",
+   "printed_sets": [
+    "Refrigeration Specialist Cert"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "0f75254a-ca5d-11f0-8f3d-91050bc64f98",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Analyze and evaluate critical aspects of the refrigeration industry related to safe work practices and industry standards both in the shop and in the field. Using safe shop practices and the proper use of personal protective equipment, hand tools, meters, gauges and test instruments."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Analyze and evaluate critical aspects of the refrigeration industry related to safe work practices and industry standards both in the shop and in the field. Using safe shop practices and the proper use of personal protective equipment, hand tools, meters, gauges and test instruments.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to a refrigeration industry entry level standard.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and /or dispose and equipment at the end of the life cycle. A successful student must be able to comply with current standards.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Determine the proper installation requirements and use industry standard practices to layout and install equipment.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Analyze systems and components for proper installation, operation and efficiency.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Diagnose and facilitate repair to the smallest repairable component on a refrigeration unit.",
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

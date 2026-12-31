@@ -123,7 +123,8 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Students will understand the unifying principles of physical and historical geology and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
-    "Students will understand the relevance of the scientific method and have a working knowledge of how the scientific method applies to the study and evaluation of physical and historical geologic principles."
+    "Students will understand the relevance of the scientific method and have a working knowledge of how the scientific method applies to the study and evaluation of physical and historical geologic principles.",
+    "Students will be able to comprehend and explain the interrelationships between geology and the other scientific disciplines."
    ],
    "careers": []
   },
@@ -197,5 +198,57 @@
    "No careers are named; the description mentions only internships and transfer."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=54",
+   "heading": "Learning Outcomes",
+   "printed_title": "Geology Fundamentals Cert",
+   "printed_award": null,
+   "printed_control_number": "44644",
+   "printed_sets": [
+    "Geology Fundamentals Cert"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "6425d0ad-feb5-11ef-80b4-4570eeb7238f",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will understand the unifying principles of physical and historical geology and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
+    "Students will understand the relevance of the scientific method and have a working knowledge of how the scientific method applies to the study and evaluation of physical and historical geologic principles."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will understand the unifying principles of physical and historical geology and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will understand the relevance of the scientific method and have a working knowledge of how the scientific method applies to the study and evaluation of physical and historical geologic principles.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to comprehend and explain the interrelationships between geology and the other scientific disciplines.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

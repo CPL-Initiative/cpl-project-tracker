@@ -127,7 +127,9 @@
    "outcomes": [
     "Demonstrate an understanding of behavior, cognitive & biological processes.",
     "Demonstrate an understanding of APA style, format and written psychological reports.",
-    "Demonstrate an understanding of ethical principles in psychological"
+    "Demonstrate an understanding of ethical principles in psychological research.",
+    "Demonstrate an understanding of research and apply psychological concepts and theories to scientific and/or popular media.",
+    "Demonstrate an understanding of cross cultural and contemporary psychological perspectives."
    ],
    "careers": [
     "Psychiatric nursing assistant or orderly",
@@ -258,5 +260,72 @@
    "The third program outcome is cut off in the text ('...ethical principles in psychological'); recorded as printed without completion. Further outcomes may be missing."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=77",
+   "heading": "Learning Outcomes",
+   "printed_title": "Psychology",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "01434",
+   "printed_sets": [
+    "Psychology - A.A. degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "89921623-3ccd-11f0-9f83-c93296985ef1",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Demonstrate an understanding of behavior, cognitive & biological processes.",
+    "Demonstrate an understanding of APA style, format and written psychological reports.",
+    "Demonstrate an understanding of ethical principles in psychological"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of behavior, cognitive & biological processes.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of APA style, format and written psychological reports.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of ethical principles in psychological research.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate an understanding of research and apply psychological concepts and theories to scientific and/or popular media.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate an understanding of cross cultural and contemporary psychological perspectives.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

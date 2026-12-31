@@ -122,7 +122,8 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Recognize aurally and orally produce the segmental, suprasegmental, and lexical components of advanced level ESL."
+    "Recognize aurally and orally produce the segmental, suprasegmental, and lexical components of advanced level ESL.",
+    "Produce written and/or oral discourse using proper grammar and parts of speech, demonstrating literacy skills of advanced level ESL."
    ],
    "careers": []
   },
@@ -171,5 +172,49 @@
    "Page includes internal eLumen workflow text (Recommended Sequence, Workflow Agreement) that is not a requirement."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=43",
+   "heading": "Learning Outcomes",
+   "printed_title": "Advanced ESL Certificate (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": "41924",
+   "printed_sets": [
+    "Advanced ESL Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "2ecc0537-d70b-11f0-805a-89ea644d7971",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Recognize aurally and orally produce the segmental, suprasegmental, and lexical components of advanced level ESL."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Recognize aurally and orally produce the segmental, suprasegmental, and lexical components of advanced level ESL.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Produce written and/or oral discourse using proper grammar and parts of speech, demonstrating literacy skills of advanced level ESL.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

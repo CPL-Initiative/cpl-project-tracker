@@ -159,7 +159,9 @@
    "electives_fill_degree": true,
    "outcomes": [
     "Evaluate how political decisions are shaped by institutions and processes",
-    "Assess the impact of political decisions on individuals and groups"
+    "Assess the impact of political decisions on individuals and groups",
+    "Demonstrate the capacity to critically analyze and apply political values",
+    "Demonstrate the capacity to participate effectively in the political process"
    ],
    "careers": [],
    "degree_total_minimum": true
@@ -469,5 +471,61 @@
    "now": true,
    "words": "electives as needed to reach at least 90 units"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_de_anza_20261231",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "complete_partial_list",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/political-science-for-transfer-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Political Science for Transfer",
+   "printed_award": "Associate in Arts for Transfer (A.A.-T.) Degree",
+   "printed_control_number": "31820",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "political-science-for-transfer-fall-2026",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Evaluate how political decisions are shaped by institutions and processes",
+    "Assess the impact of political decisions on individuals and groups"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Evaluate how political decisions are shaped by institutions and processes",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Assess the impact of political decisions on individuals and groups",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate the capacity to critically analyze and apply political values",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the capacity to participate effectively in the political process",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

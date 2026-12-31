@@ -146,7 +146,9 @@
    "outcomes": [
     "Install, analyze, diagnose and repair refrigeration equipment using proper handtools, meters, gauges and test instruments.",
     "Demonstrate proper refrigerant handling techniques in recovery, recycling and reclamation when installing, repairing and removing refrigeration equipment.",
-    "Analyze systems and components for proper installation, operation and efficiency."
+    "Analyze systems and components for proper installation, operation and efficiency.",
+    "Analyze prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "Diagnose and facilitate repair to the smallest repairable unit on a refrigeration unit."
    ],
    "careers": [
     "entry level service positions"
@@ -220,5 +222,72 @@
    },
    "words": "Completion of General Education requirements, plus electives as needed to reach 60 units.\n40"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=14",
+   "heading": "Learning Outcomes",
+   "printed_title": "Refrigeration Specialist AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "10234",
+   "printed_sets": [
+    "Refrigeration Specialist AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "fd6c99b7-ca5c-11f0-8f3d-11c315c042cc",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Install, analyze, diagnose and repair refrigeration equipment using proper handtools, meters, gauges and test instruments.",
+    "Demonstrate proper refrigerant handling techniques in recovery, recycling and reclamation when installing, repairing and removing refrigeration equipment.",
+    "Analyze systems and components for proper installation, operation and efficiency."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Install, analyze, diagnose and repair refrigeration equipment using proper handtools, meters, gauges and test instruments.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proper refrigerant handling techniques in recovery, recycling and reclamation when installing, repairing and removing refrigeration equipment.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze systems and components for proper installation, operation and efficiency.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Diagnose and facilitate repair to the smallest repairable unit on a refrigeration unit.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": []
+ }
 }

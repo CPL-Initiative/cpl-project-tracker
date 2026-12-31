@@ -122,10 +122,11 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Demonstrate knowledge of Project Management methodology",
-    "Demonstrate Project Management practices, tools, and concepts.",
-    "Demonstrate the ability to use easily available software to manage a project, create presentations, and documents.",
-    "Learn the aspects of Project Management, including scheduling, presentation, charting, and planning."
+    "Define and explain the aspects of Project Management as it relates to planning, implementation, and execution.",
+    "Demonstrate ability to apply project management processes, skills, and tools to successfully complete a project within a given schedule.",
+    "Using Project Management software, create Gantt charts, Timelines, Network Diagrams, and solve scheduling problems.",
+    "Write a Project Charter, including the formulation of a work breakdown structure, risk identification, and Communication Plan.",
+    "Apply understanding of the 10 Project Management knowledge areas necessary to sit for the CAPM exam (Certified Associate in Project Management) in the development of a Project Management Plan."
    ],
    "careers": [
     "Project Management"
@@ -169,5 +170,78 @@
    "The catalog text is cut off at the end (Development Criteria section); this does not affect the requirements."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=80",
+   "heading": "Learning Outcomes",
+   "printed_title": "Project Management",
+   "printed_award": "Non-Credit award requiring from 96 to fewer than 144 hours",
+   "printed_control_number": "42384",
+   "printed_sets": [
+    "Project Management Certificate of Completion"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "76afd1be-3dcc-11ed-9432-ef0fd85ff063",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Demonstrate knowledge of Project Management methodology",
+    "Demonstrate Project Management practices, tools, and concepts.",
+    "Demonstrate the ability to use easily available software to manage a project, create presentations, and documents.",
+    "Learn the aspects of Project Management, including scheduling, presentation, charting, and planning."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Define and explain the aspects of Project Management as it relates to planning, implementation, and execution.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate ability to apply project management processes, skills, and tools to successfully complete a project within a given schedule.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Using Project Management software, create Gantt charts, Timelines, Network Diagrams, and solve scheduling problems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Write a Project Charter, including the formulation of a work breakdown structure, risk identification, and Communication Plan.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply understanding of the 10 Project Management knowledge areas necessary to sit for the CAPM exam (Certified Associate in Project Management) in the development of a Project Management Plan.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": [
+   "Demonstrate knowledge of Project Management methodology",
+   "Demonstrate Project Management practices, tools, and concepts.",
+   "Demonstrate the ability to use easily available software to manage a project, create presentations, and documents.",
+   "Learn the aspects of Project Management, including scheduling, presentation, charting, and planning."
+  ]
+ }
 }
