@@ -5230,7 +5230,11 @@
    },
    "pillar": "Collect",
    "from": "Sam, 2026-12-16 (Session 819); kb/reference/college_collection_paths.json",
-   "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): no reply from the college is recorded in the repo (kb/reference/college_collection_paths.json, last changed Dec 21). The curator's email is the open route; the row stays."
+   "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): no reply from the college is recorded in the repo (kb/reference/college_collection_paths.json, last changed Dec 21). The curator's email is the open route; the row stays.",
+   "actions": [
+    "Paste a URL",
+    "Name a contact"
+   ]
   },
   {
    "area": "programs",
@@ -6583,7 +6587,12 @@
     "n": 20,
     "what": "course outlines"
    },
-   "key": "hunt-courses-madera-20-outlines-print-form-words-s880"
+   "key": "hunt-courses-madera-20-outlines-print-form-words-s880",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ]
   },
   {
    "area": "courses",
