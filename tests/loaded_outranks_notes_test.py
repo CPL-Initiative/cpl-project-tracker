@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
@@ -172,6 +173,35 @@ check("⭐ the live read: Diablo Valley's five Active courses stay five; SLOs on
       and dvc["outcomes"]["slo_renamed_credited"] == 2 and dvc["outcomes"]["objective_courses_on_active"] == 1
       and dvc["outcomes"]["objective_renamed_credited"] == 1 and dvc["outcomes"]["slo_courses"] == 3
       and sol3["outcomes"]["slo_courses_on_active"] == 0 and sol3["outcomes"]["slo_renamed_credited"] == 0, (dvc, sol3))
+# The district's crosswalk is the second file of renamed courses (Riverside City's AHS 1 is ARTH C1100; S881).
+RCC, NCO, REE = "Riverside City College", "Norco College", "Reedley College"
+CROSS = json.load(open(CK.RENAMED_CROSSWALK))["rows"]
+MATCHED = [r for r in CROSS if r["status"] == "matched"]
+check("⭐ every matched row of the district and Reedley crosswalk is a pair at its own college, each from a public page, and "
+      "an unmatched row is none",
+      len(MATCHED) == 99 and all(r["source_url"].startswith("https://") for r in MATCHED)
+      and all(set(CK._variants(r["new_code"])) <= RP.get(r["college"], {}).get(CK.raw_key(r["old_code"]), set()) for r in MATCHED)
+      and not any(CK.raw_key(r["old_code"]) in RP.get(r["college"], {}) for r in CROSS if r["status"] != "matched"),
+      [r["old_code"] for r in MATCHED if CK.raw_key(r["old_code"]) not in RP.get(r["college"], {})])
+check("⭐ Riverside City's AHS 1 and MAT 1A are credited with the rows under ARTH C1100 and MATH C2210; FIT C30, which the "
+      "crosswalk could not match, is not, and Reedley's ANTHRO 2 is credited at Reedley alone",
+      RC({"AHS1", "MAT1A", "FITC30"}, {"ARTHC1100", "MATHC2210"}, names=(RCC,)) == {"AHS1", "MAT1A"}
+      and RC({"ANTHRO2"}, {"ANTH2"}, names=(REE,)) == {"ANTHRO2"} and RC({"ANTHRO2"}, {"ANTH2"}, names=(NCO,)) == set())
+with tempfile.TemporaryDirectory() as _d:
+    _one = os.path.join(_d, "pairs.json")
+    def _pairs_of(doc):
+        json.dump(doc, open(_one, "w"))
+        return CK.renamed_pairs(_one)
+    _row = {"college": NCO, "old_code": "AHS 1", "new_code": "ARTH C1100", "status": "matched", "source_url": "https://rccd.edu/x"}
+    check("⭐ GUARD: a crosswalk row pairs nothing without its public page, its college or its new code",
+          _pairs_of({"rows": [_row]}) == {NCO: {"AHS1": {"ARTHC1100"}}}
+          and all(_pairs_of({"rows": [dict(_row, **{k: None})]}) == {} for k in ("source_url", "college", "new_code", "old_code", "status")))
+    try:
+        _pairs_of({"rowz": []})
+        _formless = False
+    except ValueError:
+        _formless = True
+    check("⭐ GUARD: a renamed-courses file in a form the module does not know fails the read", _formless)
 check("the statewide sum carries the credited counts, so the figure can be taken out again",
       L.statewide(dblock["colleges"])["outcomes"]["slo_renamed_credited"] == 2, L.statewide(dblock["colleges"]).get("outcomes"))
 

@@ -36,9 +36,12 @@ A RENAMED COURSE (S878n, 2026-12-25; hunt-courses-active-programs-name-renumbere
 a course (Diablo Valley's 2026-2027 catalog moved BIOSC 116 to BIOL 116 and ECON 220 to ECON C2002) while the state's
 course list for an Active program still names the old code. The outline, and its SLOs, are on file under the new
 code, so the old code counted as lacking them (live read 2026-12-25T09:42Z: 20 at Diablo Valley). The pairs come from
-kb/reference/elumen_renamed_course_pages.json, each read from the college's own course page ("Formerly BIOSC-116");
-none is typed here and none comes from a title match. renamed_credits() credits an Active-program course when:
-  - the file lists it as an old code at that college (the rule is the college's, never statewide);
+two files, and none is typed here or comes from a title match:
+  - kb/reference/elumen_renamed_course_pages.json, each read from the college's own course page ("Formerly BIOSC-116");
+  - kb/reference/renamed_course_codes_rccd_reedley.json, whose matched rows each name the district's or the college's
+    public page that shows the rename (Riverside City, Moreno Valley, Norco and Reedley, 99 rows; AHS 1 is ARTH C1100).
+renamed_credits() credits an Active-program course when:
+  - a file lists it as an old code at that college (the rule is the college's, never statewide);
   - it holds no row of that kind under its own code;
   - a row of that kind is on file under the new code the file pairs it with.
 It credits; it moves nothing: the Active course list keeps both codes, so the count of Active courses is unchanged,
@@ -195,7 +198,10 @@ crk as materialized (select c.college, coalesce(a.rest, c.code_key) code_key fro
 
 
 # The renamed course pages (see the docstring). One file, read here for the Python count and the SQL alike.
-RENAMED_PAGES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reference", "elumen_renamed_course_pages.json")
+_REFERENCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reference")
+RENAMED_PAGES = os.path.join(_REFERENCE, "elumen_renamed_course_pages.json")
+RENAMED_CROSSWALK = os.path.join(_REFERENCE, "renamed_course_codes_rccd_reedley.json")
+RENAMED_FILES = (RENAMED_PAGES, RENAMED_CROSSWALK)
 
 
 def _variants(code) -> tuple:
@@ -204,21 +210,35 @@ def _variants(code) -> tuple:
     return tuple(dict.fromkeys(k for k in (r, fold(r)) if k))
 
 
-def renamed_pairs(path: str = "") -> dict:
-    """{college name: {old key: {new keys}}} from the renamed-pages file, each code under its raw and folded key.
-    An entry with no "college" name, or a page with no page_code, gives no pair. The file must parse: a broken file
-    fails here, it never reads as no pairs."""
-    with open(path or RENAMED_PAGES, encoding="utf-8") as f:
-        doc = json.load(f)
-    out: dict[str, dict[str, set]] = {}
-    for entry in (doc.get("colleges") or {}).values():
-        name = (entry.get("college") or "").strip()
-        if not name:
-            continue
+def _page_pairs(doc: dict):
+    """(college, old code, new code) for each course page that prints the code it had before ("Formerly BIOSC-116")."""
+    for entry in doc["colleges"].values():
         for old, page in (entry.get("pages") or {}).items():
-            news = _variants((page or {}).get("page_code"))
-            for o in _variants(old):
-                if news and o not in news:
+            yield entry.get("college"), old, (page or {}).get("page_code")
+
+
+def _crosswalk_pairs(doc: dict):
+    """(college, old code, new code) for each matched row; a row with no public page that shows the rename gives none."""
+    for r in doc["rows"]:
+        if r.get("status") == "matched" and r.get("source_url"):
+            yield r.get("college"), r.get("old_code"), r.get("new_code")
+
+
+def renamed_pairs(path: str = "") -> dict:
+    """{college name: {old key: {new keys}}} from the files of renamed courses, each code under its raw and folded key.
+    path reads one file alone. A row with no college or no new code gives no pair. Each file must parse and have a
+    form this module knows: a broken file fails here, it never reads as no pairs."""
+    out: dict[str, dict[str, set]] = {}
+    for one in (path,) if path else RENAMED_FILES:
+        with open(one, encoding="utf-8") as f:
+            doc = json.load(f)
+        form = _page_pairs if "colleges" in doc else _crosswalk_pairs if "rows" in doc else None
+        if form is None:
+            raise ValueError("%s holds neither course pages nor a crosswalk" % one)
+        for name, old, new in form(doc):
+            name, news = (name or "").strip(), _variants(new)
+            for o in _variants(old) if name and news else ():
+                if o not in news:
                     out.setdefault(name, {}).setdefault(o, set()).update(news)
     return out
 
