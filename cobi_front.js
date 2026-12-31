@@ -85,6 +85,9 @@
   var HALO = "text-shadow:" + ["0 0 1px", "0 0 2px", "0 0 4px", "0 0 6px", "0 0 2px", "0 0 3px", "0 0 5px", "0 0 8px", "0 0 14px"].map(function (s) { return s + " var(--front-halo)"; }).join(",");
   function sky(stops) { return "linear-gradient(180deg," + stops.map(function (s, i) { return "var(--front-sky-" + (s[1] == null ? i : s[1]) + ") " + s[0]; }).join(",") + ")"; }
 
+  /* Views that open with a header of their own (2026-12-31). COBI's header leaves the page there, and the view's back
+     path begins with FRONT.begun(): COBI's own page, or the view the visit came from. */
+  var BARE = { "cpl-pathways": true };
   var F = "html.cfr-on ", H = F + ".header", IN = "html.cfr-on[data-cfr-state=inside] ";
   var CSS = [
     /* the ground: plain paper, and the whole width of the window now that no menu stands beside the view */
@@ -95,6 +98,7 @@
     /* the band */
     H + "{display:block;position:relative;isolation:isolate;z-index:150;padding:0;border:0;box-shadow:none;color:var(--on-seal-blue);background:var(--seal-blue)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;height:min(740px,100vh);min-height:600px;font:400 1.0625rem/1.5 var(--cfr-text)}",
     F + ".header>*{visibility:hidden}html.cfr-on.cfr-ready .header>*{visibility:visible}",
+    "html.cfr-on[data-cfr-bare] .header{display:none}",
     /* until the page has loaded, the still stands in the band, each part where the front will draw it (drawStill). The old
        header's parts still take room there, unseen, so on a view the band is held to the height it will have. CPL Analytics
        waits, since Today is drawn above it. */
@@ -262,6 +266,7 @@
     var tab = (location.hash || "").replace(/^#/, "").split("/")[0], site = /[?&]org=([^&#]+)/.exec(location.search);
     try { site = site ? decodeURIComponent(site[1]).toLowerCase() : localStorage.getItem("cplOrg.v1"); } catch (e) { site = null; }
     root.setAttribute("data-cfr-state", (tab ? tab === "dashboard" : !site || site === "cpl") ? "home" : "inside");
+    root.toggleAttribute("data-cfr-bare", !!BARE[tab]);
   })();
   var skylines = get("cobi_front/ridges.json");
   skylines.catch(function () { /* the sky stands without them; draw() is never called */ });
@@ -409,7 +414,7 @@
   function putBack() {
     while (undo.length) undo.pop()();
     $$(".cfr,.cfr-sky,.cfr-bar,.cfr-nav,.cfr-shelf,.cfr-lead,.cfr-how,.cfr-range,.cfr-skip").forEach(function (n) { n.remove(); });
-    ["data-cfr-state", "data-cfr-year", "data-cfr-ridge", "data-cfr-look"].forEach(function (n) { root.removeAttribute(n); });
+    ["data-cfr-state", "data-cfr-bare", "data-cfr-year", "data-cfr-ridge", "data-cfr-look"].forEach(function (n) { root.removeAttribute(n); });
     root.classList.remove("cfr-on", "cfr-ready", "cfr-up");
     if (!root.className) root.removeAttribute("class");
     sheet.remove(); under.remove();
@@ -520,8 +525,27 @@
     try { parts = JSON.parse(view && view.getAttribute("data-sections") || "[]") || []; } catch (e) { parts = []; }
     here.innerHTML = tab === "dashboard" ? "" : parts.filter(function (s) { return document.getElementById(s.id); }).map(function (s) { return '<a class="cfr-w" href="#' + esc(tab + "/" + s.slug) + '" data-cfr-tab="' + esc(tab) + '" data-cfr-part="' + esc(s.slug) + '">' + esc(s.label) + "</a>"; }).join("");
   }
+  /* where a visit to a view with its own header began: COBI's own page, then the view open before it, or the page of
+     this site whose link was followed. Kept in memory for the visit; nothing is stored. */
+  var seen = null;
+  function tabOf(hash) { return (hash || "").replace(/^#/, "").split("/")[0] || "dashboard"; }
+  function outside() {
+    var from, here = new URL(".", location.href);
+    try { from = new URL(document.referrer); } catch (e) { return null; }
+    var rest = from.origin === here.origin && from.pathname.indexOf(here.pathname) === 0 ? from.pathname.slice(here.pathname.length) : "";
+    if (!rest || /^(?:index|CPL_Dashboard)\.html$/.test(rest)) return null;
+    var hit = views().filter(function (x) { return !x.view.tab && x.view.href && new URL(x.view.href, here).pathname.replace(/index\.html$/, "") === from.pathname.replace(/index\.html$/, ""); })[0];
+    return hit ? [hit.view.name, from.href] : /^library\//.test(rest) ? ["CPL Library", new URL("library/", here).href] : null;
+  }
+  FRONT.begun = function () {
+    var at = seen && viewOf(seen.tab), old = seen && $('nav.cpl-tabs .cpl-tab[data-tab="' + seen.tab + '"]');
+    var before = !seen ? outside() : seen.tab === "dashboard" ? null : at ? [at.view.name, seen.hash] : old ? [readItem(old).name, seen.hash] : null;
+    return [["COBI", "#dashboard"]].concat(before ? [before] : []);
+  };
   function sync() {
     var tab = current(), was = home(), now = tab === "dashboard";
+    if (!BARE[tab]) seen = { tab: tab, hash: tabOf(location.hash) === tab ? location.hash || "#" + tab : "#" + tab };
+    root.toggleAttribute("data-cfr-bare", !!BARE[tab]);
     root.setAttribute("data-cfr-state", now ? "home" : "inside");
     range.setAttribute("tabindex", now ? "0" : "-1");
     if (now) range.removeAttribute("aria-hidden"); else range.setAttribute("aria-hidden", "true");
@@ -1179,6 +1203,10 @@
     }));
     document.addEventListener("keydown", live(function (e) { if (e.key === "Escape") { if (openKey) shut(true); else if (at >= 0) drop(); } }));
     window.addEventListener("cpl-tab-activated", live(sync));
+    window.addEventListener("hashchange", live(function (e) {
+      var was = "#" + (String(e.oldURL || "").split("#")[1] || "");
+      if (seen && tabOf(was) === seen.tab) seen.hash = was;
+    }));
     ["cpl-session-changed", "cpl-auth-change", "cpl-team-pass-unlocked", "focus", "storage"].forEach(function (n) { window.addEventListener(n, live(drawWords)); });
     /* the foot of the band moves when the page scrolls, when the window changes, and when a view changes the band's height */
     document.head.appendChild(under); underBand();
