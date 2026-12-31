@@ -40,6 +40,7 @@ on:
       - "JS tests"
       - "Library — publish approved drafts"
       - "Live data checks"
+      - "Live pages"
       - "MAP Custom Report load (staging)"
       - "MID outcomes compare (read-only)"
       - "My College public layer"

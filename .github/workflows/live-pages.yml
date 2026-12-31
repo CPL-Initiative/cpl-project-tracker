@@ -1,0 +1,45 @@
+name: Live pages
+# Opens the pages on kb/live_pages/pages.json as a visitor, on the published site with its live database, and says what each
+# one showed (scripts/live_pages.js). It reads only: the script stops every request that would write, and masks email
+# addresses. Every night it runs on main, and a page that fails twice fails the run, which the Workflow failure watch reports.
+#
+# A session looks at a live page the same way: on a claude/** branch of its own, add the page to the list and write a new
+# line in kb/live_pages/.run. The report and its pictures are committed to that branch (kb/live_pages/latest), so keep them out of a
+# pull request. A dispatch on such a branch does the same.
+on:
+  schedule:
+    - cron: '19 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['kb/live_pages/.run']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  open:
+    if: github.actor != 'github-actions[bot]' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install the browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.62.1
+          bash scripts/install_browser.sh node
+      - name: Open the pages
+        run: node scripts/live_pages.js kb/live_pages/latest kb/live_pages/pages.json
+      - name: File the report on a session's branch
+        if: ${{ !cancelled() && startsWith(github.ref, 'refs/heads/claude/') }}
+        run: |
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add kb/live_pages/latest && git commit -q -m "Live pages: the report"
+          for n in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1

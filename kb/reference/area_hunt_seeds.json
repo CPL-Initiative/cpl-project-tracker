@@ -4880,7 +4880,7 @@
    "from": "S803n night run, the 11:12Z firing of 2026-12-13",
    "found_on": "2026-12-13",
    "recheck_on": "2027-01-03",
-   "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 37970, 38172 and 38175 hold no live row. No second paid read of the same PDF window was sent."
+   "recheck_note": "S881, 2026-12-31 (round s880y): each of the three has a record of its own section of the 2026-2027 catalog, read by hand with no paid read: 37970 at confidence 90 (PDF p.76, 10 courses), 38172 at 85 (PDF p.85, 5 courses) and 38175 at 90 (PDF pp.107-108, 22 courses), all in the batch hand_filed_20261230_missing_23. The row closes when Compton's load of that batch has its receipt."
   },
   {
    "area": "programs",

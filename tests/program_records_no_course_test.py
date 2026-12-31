@@ -470,7 +470,9 @@ def main():
                 r["state_courses"] != {"listed": b, "active": sum(st == "Active" for _, st in state[cn].values())}) or (TEACH_OUT in r["evidence"]) != (status[cn] == {"Active - Teachout Only"}):
             figures[cn] = (phrase, sorted(status[cn]))
     check(not figures, "the courses another program shares, the state's own count and its teach-out mark are counted from that record and the state's file: %r" % figures)
-    check({k for k, there in away.items() if not there} == {("07610", "20332")}, "each program the evidence names by number holds a record, but for the one it says has none: %r" % sorted(k for k, v in away.items() if not v))
+    # On December 30 one of them had none, and its row says so: Coalinga 20332, which round s880y has filed since (hand_filed_20261230_missing_23).
+    check(away[("07610", "20332")] and "20332, which has no record here yet" in rows["07610"]["evidence"] and all(away.values()),
+          "each program the evidence names by number holds a record, the one that had none that day too: %r" % sorted(k for k, v in away.items() if not v))
     gone = {cn: RA.lost(r["before"], ours[cn], r.get("another_programs") or []) for cn, (_, _, r) in entry.items()}
     aside = {cn: r["another_programs"] for cn, (_, _, r) in entry.items() if r.get("another_programs")}
     newer = {cn: read(RA.record_path(entry[cn][0], other))["record"]["program"]["outcomes"] for cn, (other, _) in ASIDE.items() if other}

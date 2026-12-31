@@ -1,0 +1,27 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): American River College's 4 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The catalog is one PDF of 1,001 pages. This reads the copy filed by hand (kb/hand_filed_catalogs/american_river.json), the file every record of the college was read from, and prints it line for line, so each program is judged against the whole text and against a program printed under a new title. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "American River College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\S"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  1,
+  1000
+ ],
+ "pdf_page_cap": 1000,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
+   "hand_filed": true,
+   "why": "the 2026-2027 catalog, whole, from the copy filed by hand"
+  }
+ ]
+}

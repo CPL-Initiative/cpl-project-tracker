@@ -152,6 +152,11 @@ prints none of its 5, and West Valley's 6 were answered from what was on file, b
 carry their verdict in kb/reference/programs/catalog_check_round_s880x_2026-12-30.json, and tests/missing_records_s880x_test.py reads
 the records again, word for word.
 
+THE BATCH MISSING_23 (S880, the same ask at eight more colleges). It holds the programs of Coalinga, De Anza, Foothill, Madera and
+Moreno Valley (5 each) and of American River, Compton and Reedley (4 each) that had no record and that their 2026-27 catalogs print.
+All 37 carry their verdict in kb/reference/programs/catalog_check_round_s880y_2026-12-30.json, and tests/missing_records_s880y_test.py
+reads the records again, word for word.
+
 THE BATCH MISSING_24 (S881, the same ask at sixteen more colleges, one to four programs each). It holds the 14 programs that had no
 record and that their 2026-27 catalogs print: Woodland's 4, Cuyamaca's and Modesto's 3 each, Santiago Canyon's 2, and one each of
 San Bernardino Valley and Columbia. The other ten colleges print none of theirs, except that Monterey Peninsula's catalog is closed to
@@ -269,6 +274,9 @@ MISSING_21 = "hand_filed_20261230_missing_21"
 # The ones of Los Angeles City's and San Diego Mesa's 6 missing programs each, and Chabot's, Moorpark's, Ventura's and Taft's 5 each, whose
 # current catalog prints them; the Siskiyous prints none of its 5, and West Valley's pages were not read (S880).
 MISSING_22 = "hand_filed_20261230_missing_22"
+# The ones of Coalinga's, De Anza's, Foothill's, Madera's and Moreno Valley's 5 missing programs each, and American River's, Compton's and
+# Reedley's 4 each, whose current catalog prints them (S880).
+MISSING_23 = "hand_filed_20261230_missing_23"
 # The ones of Woodland's 4 missing programs, Cuyamaca's and Modesto's 3 each, Santiago Canyon's and San Bernardino Valley's 4 each, and
 # Columbia's 1, whose current catalog prints them; ten more colleges print none of theirs that a read could open (S881).
 MISSING_24 = "hand_filed_20261231_missing_24"

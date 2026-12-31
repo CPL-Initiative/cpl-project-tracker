@@ -3727,7 +3727,25 @@ const MAP_STATUS_LINE: Record<string, string> = {
   read: "the harvest has read the college's term-by-term map for this program",
 };
 
-function displayLines(d: any, college: string, measure: string, total: string): string {
+// A visitor from a college: the audience they chose, or their own words ("I'm a counselor at Citrus", "I teach welding at
+// Cerritos College", "our catalog"). The notes on what a college has yet to match are for them alone (Sam, 2026-12-30: "I
+// don't think we want the students viewing all the notes on what does and doesn't match up...but we do want the citrus folks
+// to see it"). Anyone else's lists never carry one, so there is nothing for Sierra to let slip.
+const COLLEGE_AUDIENCES = new Set(["faculty", "administrator"]);
+const COLLEGE_ROLE = "counselor|faculty|instructor|professor|articulation officer|dean|cpl coordinator|curriculum (?:chair|specialist)|"
+  + "department chair|registrar|evaluator|administrator|vice president|college (?:staff|employee)";
+function fromCollege(audience: string | null, words: string, college?: string | null): boolean {
+  if (audience && COLLEGE_AUDIENCES.has(audience)) return true;
+  const w = String(words || "").replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ");
+  // One to three words may stand between ("the CPL coordinator", "a full-time welding instructor"), never another person ("a
+  // student and my counselor").
+  const role = new RegExp(`\\b(?:i am|i'm|we are|we're|as) (?:(?:an?|the|your) )?(?:(?!(?:and|with|for|to|at|my|who|whose|student)\\b)[\\w-]+ ){0,3}(?:${COLLEGE_ROLE})\\b`, "i");
+  if (role.test(w) || /\bour (?:(?:own|college's|current|online) )?(?:catalog|curriculum|program course file|articulations?|department|faculty)\b/i.test(w)) return true;
+  const short = String(college || "").replace(/ (?:community |city )?college$/i, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`\\bi (?:work|teach|counsel|advise)\\b (?:(?!(?:and|but|while|so|or)\\b)[\\w.'-]+ ){0,6}(?:college|district${short ? "|" + short : ""})\\b`, "i").test(w);
+}
+
+function displayLines(d: any, college: string, measure: string, total: string, forCollege = false): string {
   if (!d || !d.figure) return "";
   const f = d.figure;
   const upTo = fmtAmount(f.up_to, null, measure) || `0 ${measure}`;
@@ -3743,7 +3761,7 @@ function displayLines(d: any, college: string, measure: string, total: string): 
   } else out += `  Recommended-path figure: TBA. ${f.path_why || "No pathway map has been read for this program."}\n`;
   const m = d.map || {};
   if (MAP_STATUS_LINE[m.status]) out += `  Term-by-term map: ${MAP_STATUS_LINE[m.status]}${m.host ? ` (${m.host})` : ""}.\n`;
-  const differ = (d.gaps || []).filter((g: any) => g.owner === "college").slice(0, 4);
+  const differ = forCollege ? (d.gaps || []).filter((g: any) => g.owner === "college").slice(0, 4) : [];
   // Each college-owned gap names its own kind (S335): a MAP articulation that names a second
   // course is the college's to reconcile too, and is no catalog difference.
   for (const g of differ) out += `  ${g.kind || "Catalog and state file differ"} (${college}'s to reconcile): ${g.text}\n`;
@@ -3752,7 +3770,7 @@ function displayLines(d: any, college: string, measure: string, total: string): 
   return out;
 }
 
-function requirementLines(rec: any, titles: Map<string, string>, college?: string): string {
+function requirementLines(rec: any, titles: Map<string, string>, college?: string, forCollege = false): string {
   const r = (rec && rec.record) || {};
   const prog = r.program || {};
   const measure = rec.measure || prog.measure || "units";
@@ -3820,7 +3838,7 @@ function requirementLines(rec: any, titles: Map<string, string>, college?: strin
   if (prog.ge_pattern) out += `  General education: the ${prog.ge_pattern} pattern, beside the major.\n`;
   // The careers the catalog names (Sam's rule 5, 2026-10-11), as printed.
   if (Array.isArray(prog.careers) && prog.careers.length) out += `  Careers the catalog names for it: ${prog.careers.join("; ")}.\n`;
-  out += displayLines(disp, college || "the college", measure, total);
+  out += displayLines(disp, college || "the college", measure, total, forCollege);
   return out;
 }
 
@@ -3850,7 +3868,7 @@ function programsShown(rows: any[], terms: string[], named?: string[]): any {
 }
 
 function buildProgramCoursesContext(college: string, rows: any[], terms: string[],
-                                    recs?: Map<string, any> | null, named?: string[]): string {
+                                    recs?: Map<string, any> | null, named?: string[], forCollege = false): string {
   if (!college || !rows || rows.length === 0) return "";
   const { shown, rest } = programsShown(rows, terms, named);
   if (shown.length === 0) return "";
@@ -3877,7 +3895,9 @@ function buildProgramCoursesContext(college: string, rows: any[], terms: string[
       if (shown.some((g: any) => checked(g) && recs && (((recs.get(String(g.control)) || {}).display || {}).map || {}).status === "read")) {
         ctx += `- Where the map is read, a course's line names the term the college's map gives it, in braces ({the college's map: Semester 1}). Give that term as the map prints it and say it comes from the college's map. A course whose line names no term is not on the map; never give it one.\n`;
       }
-      ctx += `- Where the catalog and the state's Program Course File differ, the catalog's version stands, and ${college} reconciles the two. Mention a difference only to a visitor who says they work at a college. For anyone else, answer from the catalog's version and leave the difference out.\n`;
+      ctx += `- Where the catalog and the state's Program Course File differ, the catalog's version stands${forCollege
+        ? `, and ${college} reconciles the two. This visitor works at a college: when they ask about a course that a line marked "to reconcile" touches, tell them what the line says`
+        : `. Answer from the catalog's version and leave any difference out`}.\n`;
       ctx += `- These requirement records and CPL marks are a beta draft read from public catalogs and MAP. Suggest the visitor confirm a plan with a ${college} counselor.\n`;
     }
   } else {
@@ -3899,7 +3919,7 @@ function buildProgramCoursesContext(college: string, rows: any[], terms: string[
       const titles = new Map<string, string>();
       for (const c of g.courses) if (c.course_code && c.course_title) titles.set(courseKey(c.course_code), c.course_title);
       ctx += `CATALOG REQUIREMENTS, from ${college}'s ${rec.catalog_year || "current"} catalog (read from the catalog and checked against the state's Program Course File):\n`;
-      ctx += requirementLines(rec, titles, college);
+      ctx += requirementLines(rec, titles, college, forCollege);
       continue;
     }
     if (!g.size) {
@@ -8217,7 +8237,8 @@ Deno.serve(async (req: Request) => {
         const settled = !!(check && check.found.some((f: any) => f.courses.size > 0));
         const plain = settled && reqs ? new Map([...reqs].map(([k, r]: any) => [k, { ...r, display: null }])) : reqs;
         programsContext += buildProgramCoursesContext(
-          singleProfile.college, listRows, expandWithSynonyms(asked), plain as any, named);
+          singleProfile.college, listRows, expandWithSynonyms(asked), plain as any, named,
+          fromCollege(audienceKey, `${trimmedQuery}. ${priorUserText}`, singleProfile.college));
         if (check) credentialCheck = buildCredentialCheck(check, programsShown(listRows, expandWithSynonyms(asked), named).shown, reqs);
       }
     } else if (!singleProfile?.college) {

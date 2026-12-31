@@ -1,0 +1,62 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Reedley College's 4 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The third read (run 52762960283) found the Cal-GETC certificate in the Counseling department, and an entry for Computer Science, A.S.-T that printed its title and nothing else. This read opens both as a visitor sees them, that entry's own record in the catalog's JSON, and the areas of study, which may name the two noncredit programs (Leadership Development, Student Success). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Reedley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Reedley College (reedley.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3255",
+   "why": "the entries of the Counseling department, by name and number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3515",
+   "why": "the Counseling department as a visitor sees it: Cal-GETC, Certificate of Achievement (45205)",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3514/3696",
+   "why": "Computer Science, Associate in Science Degree for Transfer (45755), as a visitor sees it",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getPage?catalogId=23&id=3696",
+   "why": "the same entry in the catalog's own JSON (45755)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3088/3088/3088",
+   "why": "the areas of study",
+   "cq_view": true,
+   "cq_catalog": 23
+  }
+ ]
+}

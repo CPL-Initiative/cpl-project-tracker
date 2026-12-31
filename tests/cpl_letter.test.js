@@ -72,6 +72,10 @@ const at = (...names) => ({ credentials: [{ name: "EMT", at: names }] });
   check("(b) two letters on a page keep their own names", new Set([...d.querySelectorAll("textarea")].map((x) => x.id)).size === 3);
   const open = (a) => { const u = a.href, q = new URLSearchParams(u.split("?")[1]); return [decodeURIComponent(u.split("?")[0]), q.get("subject"), q.get("body").replace(/\r\n/g, "\n")]; };
   check("⭐ (b) Open in email carries the address, the subject and every word", JSON.stringify(open(mail)) === JSON.stringify(["mailto:cpl@example.edu", ask().subject, ask().body]), open(mail));
+  const two = draw({ email: "one@example.edu,\ntwo@example.edu, one@example.edu" });
+  check("⭐ (b) a college that names several coordinators: each one on To, once, and each one in the email", /To: CPL coordinators at Moreno Valley College, one@example\.edu, two@example\.edu(?!,)/.test(facts(two))
+    && two.querySelector("a").href.startsWith("mailto:one@example.edu,two@example.edu?subject="), facts(two));
+  check("(b) words that are no address are none on file", /No email on file\./.test(facts(draw({ email: "see the CPL page" }))) && /, cpl@example\.edu/.test(facts(draw({ email: "CPL Office <cpl@example.edu>" }))));
   check("(b) and with no address it opens with none", draw({ email: "" }).querySelector("a").href.startsWith("mailto:?subject=") && draw({ email: "a&b?c@example.edu" }).querySelector("a").href.startsWith("mailto:a%26b%3Fc@example.edu?subject="));
   box.value += "\nPat"; box.dispatchEvent(new w.Event("input"));
   let took = "";
