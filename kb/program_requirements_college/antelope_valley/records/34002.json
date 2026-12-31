@@ -126,10 +126,11 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Analyze and evaluate critical aspects of the aerospace manufacturing industries related to the planning design of plant facilities, which ensures both production efficiency and safe work practices/environment that ensure quality of production work.",
-    "Assess and evaluate composite tooling requirements to ensure quality and efficiency for manufactured parts.",
-    "Recognize engineering requirements in order to set-up and prepare facilities and workflow from the perspective of engineering needs and requirements as well as the needs and requirements of the technicians.",
-    "Produce an actual or simulated improvement plan to eliminate waste, production inefficiencies, and poor facility design using pertinent and statistical process control data."
+    "Students will be able to apply knowledge, techniques, skills, and modern tools of mathematics, science, engineering, and technology to solve broadly defined engineering problems appropriate to aerospace manufacturing and maintenance.",
+    "Students will demonstrate an ability to design systems, components, or processes that meet specified needs for broadly defined engineering problems appropriate to aerospace science and technology.",
+    "Students will demonstrate an ability to apply written, oral, and graphical communication in broadly defined technical and non-technical environments, and an ability to identify and use appropriate technical literature.",
+    "Students will demonstrate an ability to conduct standard tests, measurements, and experiments, and to analyze and interpret the results to improve processes.",
+    "Students will demonstrate an ability to function effectively as a member as well as a leader on technical teams."
    ],
    "careers": [
     "lead worker",
@@ -496,5 +497,83 @@
    "Recommended Pathway sequences (AFAB 122 units, AERO 126.5 units) are scheduling guidance only and were not recorded as blocks."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=17",
+   "heading": "Learning Outcomes",
+   "printed_title": "Airframe Manufacturing Technology BS",
+   "printed_award": "Baccalaureate of Science (B.S.) degree",
+   "printed_control_number": "34002",
+   "printed_sets": [
+    "Airframe Manufacturing Technology BS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "218c379a-ed96-11f0-a503-0722347936df",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Analyze and evaluate critical aspects of the aerospace manufacturing industries related to the planning design of plant facilities, which ensures both production efficiency and safe work practices/environment that ensure quality of production work.",
+    "Assess and evaluate composite tooling requirements to ensure quality and efficiency for manufactured parts.",
+    "Recognize engineering requirements in order to set-up and prepare facilities and workflow from the perspective of engineering needs and requirements as well as the needs and requirements of the technicians.",
+    "Produce an actual or simulated improvement plan to eliminate waste, production inefficiencies, and poor facility design using pertinent and statistical process control data."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will be able to apply knowledge, techniques, skills, and modern tools of mathematics, science, engineering, and technology to solve broadly defined engineering problems appropriate to aerospace manufacturing and maintenance.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate an ability to design systems, components, or processes that meet specified needs for broadly defined engineering problems appropriate to aerospace science and technology.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate an ability to apply written, oral, and graphical communication in broadly defined technical and non-technical environments, and an ability to identify and use appropriate technical literature.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate an ability to conduct standard tests, measurements, and experiments, and to analyze and interpret the results to improve processes.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will demonstrate an ability to function effectively as a member as well as a leader on technical teams.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": [
+   "Analyze and evaluate critical aspects of the aerospace manufacturing industries related to the planning design of plant facilities, which ensures both production efficiency and safe work practices/environment that ensure quality of production work.",
+   "Assess and evaluate composite tooling requirements to ensure quality and efficiency for manufactured parts.",
+   "Recognize engineering requirements in order to set-up and prepare facilities and workflow from the perspective of engineering needs and requirements as well as the needs and requirements of the technicians.",
+   "Produce an actual or simulated improvement plan to eliminate waste, production inefficiencies, and poor facility design using pertinent and statistical process control data."
+  ],
+  "notes_answered": {
+   "Outcomes recorded are the four numbered items under 'Program Goals and Objectives' ('graduates will be able to:').": "",
+   "A separate 'Program Outcomes' section at the end is cut off mid-sentence ('1.Students will be able to apply knowledge, techniqu') and was not recorded;": "",
+   "a reviewer should check the full page.": ""
+  }
+ }
 }

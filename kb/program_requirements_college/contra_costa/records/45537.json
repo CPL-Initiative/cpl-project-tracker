@@ -151,7 +151,11 @@
     "Recognize the cultural, ethical, and political dimensions of communication systems while demonstrating self-awareness and adaptability in diverse communication contexts.",
     "Construct and deliver effective public presentations, incorporating research, writing, and delivery skills grounded in communication theory.",
     "Analyze and critique oral and written communication using critical thinking and best practices.",
-    "Apply interpersonal communication theory and skills to foster effective interactions in personal and professional contexts."
+    "Apply interpersonal communication theory and skills to foster effective interactions in personal and professional contexts.",
+    "Have self-confidence and self-awareness when presenting speeches to audiences of varied demographics and size.",
+    "Be able to present and critically analyze oral and written communication based on best practices and communication theory.",
+    "Have the research and writing skills necessary for effective communication.",
+    "Be able to transfer into the CSU system with lower-division classes completed to such majors as Communication Studies, Mass Communication, Organizational Communication, Pre-Law, and Public Relations."
    ],
    "careers": [
     "public relations",
@@ -302,5 +306,101 @@
    "Careers taken from the 'Potential Careers' section, which refers to mass communication."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_set_named_for_another",
+  "why": "a set it holds is named Contra Costa College Communication Studies and Communications Studies - A.A.-T",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=54",
+   "heading": "Learning Outcomes",
+   "printed_title": "Communication Studies 2.0",
+   "printed_award": "Associate of Arts (A.A.) for Transfer",
+   "printed_control_number": null,
+   "printed_sets": [
+    "Contra Costa College Communication Studies",
+    "Communications Studies - A.A.-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "50c9e58d-593a-11f1-bbb6-b503f547a672",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Recognize the cultural, ethical, and political dimensions of communication systems while demonstrating self-awareness and adaptability in diverse communication contexts.",
+    "Construct and deliver effective public presentations, incorporating research, writing, and delivery skills grounded in communication theory.",
+    "Analyze and critique oral and written communication using critical thinking and best practices.",
+    "Apply interpersonal communication theory and skills to foster effective interactions in personal and professional contexts."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Recognize the cultural, ethical, and political dimensions of communication systems while demonstrating self-awareness and adaptability in diverse communication contexts.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Construct and deliver effective public presentations, incorporating research, writing, and delivery skills grounded in communication theory.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze and critique oral and written communication using critical thinking and best practices.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply interpersonal communication theory and skills to foster effective interactions in personal and professional contexts.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Have self-confidence and self-awareness when presenting speeches to audiences of varied demographics and size.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Be able to present and critically analyze oral and written communication based on best practices and communication theory.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Have the research and writing skills necessary for effective communication.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Be able to transfer into the CSU system with lower-division classes completed to such majors as Communication Studies, Mass Communication, Organizational Communication, Pre-Law, and Public Relations.",
+    "lines": [
+     10
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "Outcomes recorded are those printed under 'Contra Costa College Communication Studies', a discipline-wide list the award appears to share.": "",
+   "A separate list headed 'Communications Studies - A.A.-T' is cut off after a partial first outcome ('Have self-confidence and self-awareness when prese');": "",
+   "it was not recorded because the text is truncated.": ""
+  }
+ }
 }

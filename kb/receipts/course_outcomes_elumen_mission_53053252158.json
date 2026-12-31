@@ -1,0 +1,6353 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_mission",
+ "load_run": "53053252158",
+ "reads": [
+  "kb/course_outcomes/elumen_mission/read_53005499503_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 1085,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "Mission College",
+   "kind": "objective",
+   "why": "the college's own objectives are on file and stay the current ones",
+   "courses": [
+    "ACC 77",
+    "ACC001A",
+    "ACC001B",
+    "ACC023",
+    "ACC033",
+    "ACC034",
+    "ACC046",
+    "ACC051A",
+    "ACC051B",
+    "ACC052",
+    "ACC057A",
+    "ACC058A",
+    "ACC058B",
+    "ACC059A",
+    "ACC061",
+    "ACC066",
+    "ACC067",
+    "ACC070",
+    "ACC073",
+    "ACC075",
+    "ANT 001",
+    "ANT 001L",
+    "ANT 002",
+    "ANT 003",
+    "ANT 055",
+    "ARB 001",
+    "ARB 002",
+    "ARB 003",
+    "ART 001D",
+    "ART 004",
+    "ART 007",
+    "ART 011",
+    "ART 032",
+    "ART 035C",
+    "ART 035D",
+    "ART 039B",
+    "ART 047C",
+    "ART 047D",
+    "ART 048C",
+    "ART 048D",
+    "ART 049C",
+    "ART 049D",
+    "ART 065C",
+    "ART 065D",
+    "ART 067C",
+    "ART 067D",
+    "ART 075C",
+    "ART 075D",
+    "ART 078B",
+    "ART 078C",
+    "ART 078D",
+    "ART 085C",
+    "ART 085D",
+    "ART 088C",
+    "ART 088D",
+    "ART031A",
+    "ART031B",
+    "ART033A",
+    "ART033B",
+    "ART033C",
+    "ART034A",
+    "ART034B",
+    "ART035A",
+    "ART035B",
+    "ART039A",
+    "ART047A",
+    "ART047B",
+    "ART048A",
+    "ART048B",
+    "ART049A",
+    "ART049B",
+    "ART065A",
+    "ART065B",
+    "ART067A",
+    "ART067B",
+    "ART075A",
+    "ART075B",
+    "ART078A",
+    "ART085A",
+    "ART085B",
+    "ART088A",
+    "ART088B",
+    "ARTH C1100",
+    "ARTH C1200",
+    "AST 001",
+    "AST 003",
+    "AST 003H",
+    "AST 004",
+    "ATHL 001",
+    "ATHL 002",
+    "ATHL 003",
+    "ATHL 004",
+    "ATHL 038E",
+    "ATHL 038F",
+    "ATHL 038G",
+    "ATHL 038J",
+    "ATHL 083",
+    "ATHL 084",
+    "ATHL 085",
+    "ATHL 086",
+    "ATHL 089",
+    "ATHL 092",
+    "ATHL 094",
+    "ATHL 096",
+    "ATHL 098",
+    "ATHL 099",
+    "BIO 001A",
+    "BIO 001AH",
+    "BIO 001B",
+    "BIO 001BH",
+    "BIO 004",
+    "BIO 010",
+    "BIO 010L",
+    "BIO 011",
+    "BIO 012",
+    "BIO 012H",
+    "BIO 014",
+    "BIO 014H",
+    "BIO 016",
+    "BIO 017",
+    "BIO 017H",
+    "BIO 018",
+    "BIO 018H",
+    "BIO 019",
+    "BIO 019H",
+    "BIO 025",
+    "BIO 025H",
+    "BIO 030",
+    "BIO 030L",
+    "BIO 031L",
+    "BIO 032",
+    "BIO 047",
+    "BIO 048",
+    "BIO 048H",
+    "BIO022",
+    "BUS 011",
+    "BUS 012",
+    "BUS 021L",
+    "BUS 028A",
+    "BUS 040",
+    "BUS 074",
+    "BUS 084",
+    "BUS 104",
+    "BUS 107",
+    "BUS 109",
+    "BUS 112",
+    "BUS 21",
+    "BUS010",
+    "BUS022",
+    "BUS023",
+    "BUS037",
+    "BUS041",
+    "BUS051",
+    "BUS052",
+    "BUS054",
+    "BUS056A",
+    "BUS061",
+    "BUS064B",
+    "BUS078B",
+    "BUS102",
+    "BUS108",
+    "BUS111",
+    "BUS114",
+    "BUS115",
+    "BUS118",
+    "BUS160",
+    "CAP 010A",
+    "CAP 033A",
+    "CAP 070",
+    "CAP 071E",
+    "CAP 092B",
+    "CAP 100",
+    "CAP 101",
+    "CAP 111",
+    "CAP044",
+    "CAP046D",
+    "CAP062B",
+    "CAP063B",
+    "CHD 001",
+    "CHD 13",
+    "CHD002",
+    "CHD003",
+    "CHD004",
+    "CHD005",
+    "CHD006",
+    "CHD007",
+    "CHD008A",
+    "CHD010",
+    "CHD014",
+    "CHD015",
+    "CHD016",
+    "CHD017",
+    "CHD018",
+    "CHD020",
+    "CHD021",
+    "CHD022",
+    "CHD024",
+    "CHD025",
+    "CHD026",
+    "CHI 001",
+    "CHI 002",
+    "CHM 001A",
+    "CHM 001AH",
+    "CHM 001B",
+    "CHM 001BH",
+    "CHM 002",
+    "CHM 002L",
+    "CHM 012A",
+    "CHM 012AH",
+    "CHM 012B",
+    "CHM 012BH",
+    "CHM 030A",
+    "CHM 060",
+    "CIS 007",
+    "CIS 034",
+    "CIS 047",
+    "CIS 056",
+    "CIS 063",
+    "CIS001",
+    "CIS008",
+    "CIS033",
+    "CIS035",
+    "CIS037A",
+    "CIS039",
+    "CIS040",
+    "CIS043",
+    "CIS044",
+    "CIS045",
+    "CIS050",
+    "CIS051",
+    "CIS052",
+    "CIS053",
+    "CIS054",
+    "CIS055",
+    "CIS057",
+    "CIT 016",
+    "CIT 78",
+    "CIT011",
+    "CIT012",
+    "CIT013",
+    "CIT014",
+    "CIT017",
+    "CIT018",
+    "CIT021",
+    "CIT022",
+    "CIT023",
+    "CIT024",
+    "COM 012",
+    "COM 014",
+    "COM 018H",
+    "COM 020",
+    "COM 020H",
+    "COM 081",
+    "COM 090B",
+    "COM 090C",
+    "COM 8",
+    "COM010",
+    "COM015",
+    "COM080",
+    "COM090A",
+    "COMM 082",
+    "COMM 084",
+    "COMM C1000",
+    "COMM C1000H",
+    "COMM3401",
+    "COU 000A",
+    "COU 002",
+    "COU 005",
+    "COU 007",
+    "COU 007H",
+    "COU 008",
+    "COU 012",
+    "COU 012A",
+    "COU 012C",
+    "COU 017",
+    "COU 55",
+    "COU 812",
+    "COU 812A",
+    "COU 812C",
+    "CTZN 800",
+    "ECN 003",
+    "ECN 006",
+    "ECON C2001",
+    "ECON C2002",
+    "EGR010",
+    "EGR010H",
+    "EGR023",
+    "EGR024",
+    "EGR024L",
+    "EGR025",
+    "EGR026",
+    "EGR030",
+    "EMSA4401",
+    "EMSA4402",
+    "EMSA4403",
+    "EMSA4404",
+    "EMSA4405",
+    "EMSA4406",
+    "EMSA4407",
+    "EMSA4408",
+    "EMSA4409",
+    "EMSA4411",
+    "EMSA4412",
+    "EMSA4413",
+    "EMSA4416",
+    "EMSA4417",
+    "EMSA4418"
+   ]
+  },
+  {
+   "college": "Mission College",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ACC 77",
+    "ACC001A",
+    "ACC001B",
+    "ACC023",
+    "ACC033",
+    "ACC034",
+    "ACC046",
+    "ACC051A",
+    "ACC051B",
+    "ACC052",
+    "ACC057A",
+    "ACC058A",
+    "ACC058B",
+    "ACC059A",
+    "ACC061",
+    "ACC066",
+    "ACC067",
+    "ACC070",
+    "ACC073",
+    "ACC075",
+    "ANT 001",
+    "ANT 001L",
+    "ANT 002",
+    "ANT 003",
+    "ANT 055",
+    "ARB 001",
+    "ARB 002",
+    "ARB 003",
+    "ART 001D",
+    "ART 004",
+    "ART 007",
+    "ART 011",
+    "ART 032",
+    "ART 035C",
+    "ART 035D",
+    "ART 039B",
+    "ART 047C",
+    "ART 047D",
+    "ART 048C",
+    "ART 048D",
+    "ART 049C",
+    "ART 049D",
+    "ART 065C",
+    "ART 065D",
+    "ART 067C",
+    "ART 067D",
+    "ART 075C",
+    "ART 075D",
+    "ART 078B",
+    "ART 078C",
+    "ART 078D",
+    "ART 085C",
+    "ART 085D",
+    "ART 088C",
+    "ART 088D",
+    "ART031A",
+    "ART031B",
+    "ART033A",
+    "ART033B",
+    "ART033C",
+    "ART034A",
+    "ART034B",
+    "ART035A",
+    "ART035B",
+    "ART039A",
+    "ART047A",
+    "ART047B",
+    "ART048A",
+    "ART048B",
+    "ART049A",
+    "ART049B",
+    "ART065A",
+    "ART065B",
+    "ART067A",
+    "ART067B",
+    "ART075A",
+    "ART075B",
+    "ART078A",
+    "ART085A",
+    "ART085B",
+    "ART088A",
+    "ART088B",
+    "ARTH C1100",
+    "ARTH C1200",
+    "AST 001",
+    "AST 003",
+    "AST 003H",
+    "AST 004",
+    "ATHL 001",
+    "ATHL 002",
+    "ATHL 003",
+    "ATHL 004",
+    "ATHL 038E",
+    "ATHL 038F",
+    "ATHL 038G",
+    "ATHL 038J",
+    "ATHL 083",
+    "ATHL 084",
+    "ATHL 085",
+    "ATHL 086",
+    "ATHL 089",
+    "ATHL 092",
+    "ATHL 094",
+    "ATHL 096",
+    "ATHL 098",
+    "ATHL 099",
+    "BIO 001A",
+    "BIO 001AH",
+    "BIO 001B",
+    "BIO 001BH",
+    "BIO 004",
+    "BIO 010",
+    "BIO 010L",
+    "BIO 011",
+    "BIO 012",
+    "BIO 012H",
+    "BIO 014",
+    "BIO 014H",
+    "BIO 016",
+    "BIO 017",
+    "BIO 017H",
+    "BIO 018",
+    "BIO 018H",
+    "BIO 019",
+    "BIO 019H",
+    "BIO 025",
+    "BIO 025H",
+    "BIO 030",
+    "BIO 030L",
+    "BIO 031L",
+    "BIO 032",
+    "BIO 047",
+    "BIO 048",
+    "BIO 048H",
+    "BIO022",
+    "BUS 011",
+    "BUS 012",
+    "BUS 021L",
+    "BUS 028A",
+    "BUS 040",
+    "BUS 074",
+    "BUS 084",
+    "BUS 104",
+    "BUS 107",
+    "BUS 109",
+    "BUS 112",
+    "BUS 21",
+    "BUS010",
+    "BUS022",
+    "BUS023",
+    "BUS037",
+    "BUS041",
+    "BUS051",
+    "BUS052",
+    "BUS054",
+    "BUS056A",
+    "BUS061",
+    "BUS064B",
+    "BUS078B",
+    "BUS102",
+    "BUS108",
+    "BUS111",
+    "BUS114",
+    "BUS115",
+    "BUS118",
+    "BUS160",
+    "CAP 010A",
+    "CAP 033A",
+    "CAP 070",
+    "CAP 071E",
+    "CAP 092B",
+    "CAP 100",
+    "CAP 101",
+    "CAP 111",
+    "CAP044",
+    "CAP046D",
+    "CAP062B",
+    "CAP063B",
+    "CHD 001",
+    "CHD 13",
+    "CHD002",
+    "CHD003",
+    "CHD004",
+    "CHD005",
+    "CHD006",
+    "CHD007",
+    "CHD008A",
+    "CHD010",
+    "CHD014",
+    "CHD015",
+    "CHD016",
+    "CHD017",
+    "CHD018",
+    "CHD020",
+    "CHD021",
+    "CHD022",
+    "CHD024",
+    "CHD025",
+    "CHD026",
+    "CHI 001",
+    "CHI 002",
+    "CHM 001A",
+    "CHM 001AH",
+    "CHM 001B",
+    "CHM 001BH",
+    "CHM 002",
+    "CHM 002L",
+    "CHM 012A",
+    "CHM 012AH",
+    "CHM 012B",
+    "CHM 012BH",
+    "CHM 030A",
+    "CHM 060",
+    "CIS 007",
+    "CIS 034",
+    "CIS 047",
+    "CIS 056",
+    "CIS 063",
+    "CIS001",
+    "CIS008",
+    "CIS033",
+    "CIS035",
+    "CIS037A",
+    "CIS039",
+    "CIS040",
+    "CIS043",
+    "CIS044",
+    "CIS045",
+    "CIS050",
+    "CIS051",
+    "CIS052",
+    "CIS053",
+    "CIS054",
+    "CIS055",
+    "CIS057",
+    "CIT 016",
+    "CIT 78",
+    "CIT011",
+    "CIT012",
+    "CIT013",
+    "CIT014",
+    "CIT017",
+    "CIT018",
+    "CIT021",
+    "CIT022",
+    "CIT023",
+    "CIT024",
+    "COM 012",
+    "COM 014",
+    "COM 018H",
+    "COM 020",
+    "COM 020H",
+    "COM 081",
+    "COM 090B",
+    "COM 090C",
+    "COM 8",
+    "COM010",
+    "COM015",
+    "COM080",
+    "COM090A",
+    "COMM 082",
+    "COMM 084",
+    "COMM C1000",
+    "COMM C1000H",
+    "COMM3401",
+    "COU 002",
+    "COU 005",
+    "COU 007",
+    "COU 007H",
+    "COU 008",
+    "COU 012",
+    "COU 017",
+    "COU 55",
+    "COU 812",
+    "COU 812A",
+    "COU 812C",
+    "CTZN 800",
+    "ECN 003",
+    "ECN 006",
+    "ECON C2001",
+    "ECON C2002",
+    "EGR010",
+    "EGR010H",
+    "EGR023",
+    "EGR024",
+    "EGR024L",
+    "EGR025",
+    "EGR026",
+    "EGR030",
+    "EMSA4401",
+    "EMSA4402",
+    "EMSA4403",
+    "EMSA4404",
+    "EMSA4405",
+    "EMSA4406",
+    "EMSA4407",
+    "EMSA4408",
+    "EMSA4409",
+    "EMSA4411",
+    "EMSA4412",
+    "EMSA4413",
+    "EMSA4416",
+    "EMSA4417",
+    "EMSA4418",
+    "ENG 005A",
+    "ENG 005B",
+    "ENG 006",
+    "ENG 007A",
+    "ENG 007B",
+    "ENG 011",
+    "ENG 013",
+    "ENG 015",
+    "ENG 043",
+    "ENG 048",
+    "ENG070",
+    "ENGL C1001",
+    "ENGL C1003",
+    "ETH 001A",
+    "ETH 013",
+    "ETH 044",
+    "ETH 044H",
+    "FDR 105",
+    "FDR 106A",
+    "FDR 106B",
+    "FDR 72",
+    "FDR 73",
+    "FDR 74",
+    "FDR 78",
+    "FDR 79",
+    "FDR 81",
+    "FDR 82",
+    "FDR 85",
+    "FDR 86",
+    "FDR050",
+    "FDR051A",
+    "FDR051B",
+    "FDR054",
+    "FDR055",
+    "FDR056",
+    "FDR058",
+    "FDR059",
+    "FDR060",
+    "FDR075",
+    "FDR076",
+    "FDR096",
+    "FDR152",
+    "FDR153",
+    "FDR153L",
+    "FPT051",
+    "FPT052",
+    "FPT053",
+    "FPT054",
+    "FPT055",
+    "FPT056",
+    "FPT057",
+    "FPT060",
+    "FPT065",
+    "FPT065C",
+    "FPT065L",
+    "FPT180",
+    "FPT200",
+    "FPT201",
+    "FPT300A",
+    "FPT300B",
+    "FPT300C",
+    "FPT300D",
+    "FPT301",
+    "FPT302",
+    "FPT303",
+    "FPT304",
+    "FPT865",
+    "FPT865C",
+    "FPT865L",
+    "GDS 011",
+    "GDS 012",
+    "GDS 015",
+    "GDS 016",
+    "GDS 039A",
+    "GDS 043A",
+    "GDS 081",
+    "GDS 74",
+    "GDS010",
+    "GDS022",
+    "GDS032",
+    "GDS035",
+    "GDS040",
+    "GDS045",
+    "GDS046",
+    "GDS049",
+    "GDS055A",
+    "GDS056",
+    "GDS061",
+    "GDS062",
+    "GDS064",
+    "GDS065",
+    "GDS067",
+    "GDS069",
+    "GDS070",
+    "GDS072",
+    "GDS073",
+    "GDS075",
+    "GDS076",
+    "GDS077",
+    "GDS080",
+    "GDS085",
+    "GDS086",
+    "GDS087",
+    "GDS089",
+    "GDS089B",
+    "GDS810",
+    "GDS835",
+    "GDS845",
+    "GDS856",
+    "GDS861",
+    "GDS862",
+    "GDS864",
+    "GDS865",
+    "GDS870",
+    "GDS872",
+    "GDS873",
+    "GDS874",
+    "GDS875",
+    "GDS881",
+    "GDS889",
+    "GDS889B",
+    "GEO 001",
+    "GEO 001L",
+    "HIS 004A",
+    "HIS 004AH",
+    "HIS 004B",
+    "HIS 004BH",
+    "HIS 015",
+    "HIS 015H",
+    "HIS 016",
+    "HIS 016H",
+    "HIS 020",
+    "HIS 031",
+    "HIS 033",
+    "HIS 033H",
+    "HIS 044",
+    "HIS 044H",
+    "HIST C1001",
+    "HIST C1001H",
+    "HIST C1002",
+    "HIST C1002H",
+    "HMT 76",
+    "HOC001",
+    "HOC022",
+    "HOC023A",
+    "HOC023B",
+    "HOC024",
+    "HOC025A",
+    "HOC026A",
+    "HOC027",
+    "HOC028",
+    "HOC032",
+    "HOC033A",
+    "HOC033B",
+    "HOC034",
+    "HOC035A",
+    "HOC036A",
+    "HOC042",
+    "HOC043A",
+    "HOC043B",
+    "HOC044",
+    "HOC045A",
+    "HOC046A",
+    "HOC047",
+    "HUM 001A",
+    "HUM 001B",
+    "HUM 007",
+    "HUM 015",
+    "HUM 016",
+    "HUM 018",
+    "HUM 018H",
+    "HUM 020",
+    "HUM 022",
+    "HUM 024",
+    "INS810",
+    "INS815",
+    "JPN 002",
+    "KIN 050D",
+    "KIN 081",
+    "KIN014A",
+    "KIN014B",
+    "KIN014C",
+    "KIN014D",
+    "KIN015A",
+    "KIN015B",
+    "KIN015C",
+    "KIN015D",
+    "KIN019A",
+    "KIN019B",
+    "KIN020A",
+    "KIN020B",
+    "KIN020C",
+    "KIN020D",
+    "KIN021A",
+    "KIN021B",
+    "KIN021C",
+    "KIN021D",
+    "KIN023A",
+    "KIN023B",
+    "KIN023C",
+    "KIN023D",
+    "KIN030A",
+    "KIN030B",
+    "KIN030C",
+    "KIN030D",
+    "KIN032A",
+    "KIN032B",
+    "KIN032C",
+    "KIN032D",
+    "KIN033A",
+    "KIN033B",
+    "KIN033C",
+    "KIN035A",
+    "KIN035B",
+    "KIN035C",
+    "KIN037A",
+    "KIN037B",
+    "KIN037C",
+    "KIN037D",
+    "KIN039A",
+    "KIN039B",
+    "KIN039C",
+    "KIN039D",
+    "KIN040A",
+    "KIN040B",
+    "KIN040C",
+    "KIN040D",
+    "KIN041A",
+    "KIN041B",
+    "KIN041C",
+    "KIN041D",
+    "KIN042A",
+    "KIN042B",
+    "KIN042C",
+    "KIN046A",
+    "KIN046B",
+    "KIN046C",
+    "KIN046D",
+    "KIN047A",
+    "KIN047B",
+    "KIN047C",
+    "KIN047D",
+    "KIN048A",
+    "KIN048B",
+    "KIN050A",
+    "KIN050B",
+    "KIN050C",
+    "KIN051A",
+    "KIN051B",
+    "KIN051C",
+    "KIN053A",
+    "KIN053B",
+    "KIN053C",
+    "KIN055A",
+    "KIN055B",
+    "KIN061A",
+    "KIN061B",
+    "KIN061C",
+    "KIN061D",
+    "KIN063A",
+    "KIN063B",
+    "KIN066",
+    "KIN067",
+    "KIN068",
+    "KIN069",
+    "KIN078",
+    "KIN079",
+    "LIN 001",
+    "MAT 001",
+    "MAT 002",
+    "MAT 003A",
+    "MAT 003AH",
+    "MAT 003B",
+    "MAT 004A",
+    "MAT 004B",
+    "MAT 004C",
+    "MAT 011",
+    "MAT 012",
+    "MAT 20",
+    "MAT005",
+    "MAT015",
+    "MTT010",
+    "MTT012",
+    "MTT020",
+    "MTT022",
+    "MTT030",
+    "MTT032",
+    "MTT034",
+    "MTT040",
+    "MTT042",
+    "MTT050",
+    "MUS 005",
+    "MUS 010",
+    "MUS 016",
+    "MUS 017",
+    "MUS080",
+    "MUS082",
+    "NCE910A",
+    "NCE910B",
+    "NCE920A",
+    "NCE920B",
+    "NCE920GW",
+    "NCE920PL",
+    "NCE924",
+    "NCE930FD",
+    "NCE931",
+    "NCE932",
+    "NCE933",
+    "NCE934",
+    "NCE940FD",
+    "NCE940LS",
+    "NCE940RW",
+    "NCE945GE",
+    "NCE950LS",
+    "NCE950RW",
+    "NCE960LS",
+    "NCE960RW",
+    "NCE965GE",
+    "NCE970LS",
+    "NCE970RW",
+    "NCE980",
+    "NCH001CW",
+    "NCH002CW",
+    "NCH003CW",
+    "NTR001",
+    "NTR006",
+    "NTR015",
+    "NTR015H",
+    "NTR040",
+    "PHI 001",
+    "PHI 003",
+    "PHI 005",
+    "PHT801",
+    "PHT802",
+    "PHT803",
+    "PHT804",
+    "PHT805",
+    "PHT806",
+    "PHT807",
+    "PHT808",
+    "PHT809",
+    "PHT810",
+    "PHT811",
+    "PHT812",
+    "PHY 002A",
+    "PHY 002B",
+    "PHY 004A",
+    "PHY 004B",
+    "PHY 004C",
+    "POL 002",
+    "POL 004",
+    "POL 007",
+    "POLS C1000",
+    "POLS C1000H",
+    "PSY 007",
+    "PSY 010",
+    "PSY 012",
+    "PSY 015",
+    "PSY 015H",
+    "PSY 025",
+    "PSY 045",
+    "PSY021",
+    "PSY022",
+    "PSY030",
+    "PSY821",
+    "PSY822",
+    "PSYC C1000",
+    "PSYC C1000H",
+    "PSYC3401",
+    "RNB020",
+    "RNB023",
+    "RNB024",
+    "RNB025",
+    "RNB027",
+    "RNB033",
+    "RNB034",
+    "RNB035",
+    "RNB037",
+    "RNB042",
+    "RNB043",
+    "RNB044",
+    "RNB045",
+    "RNB047",
+    "RNB049",
+    "SJS 001",
+    "SJS 002",
+    "SJS 003",
+    "SOC 001",
+    "SOC 001H",
+    "SOC 002",
+    "SOC 002H",
+    "SOC 016",
+    "SOC 021",
+    "SOC 040",
+    "SOC 045",
+    "SOC 047",
+    "SOC 050",
+    "SOC 060",
+    "SOC054",
+    "SOC058",
+    "SOCI3402",
+    "SOCI4401",
+    "SPA 002",
+    "SPA 003",
+    "SPA 004",
+    "SPA 050A",
+    "SPA 050B",
+    "SPA 1",
+    "STAT C1000",
+    "STAT C1000E",
+    "STAT C1000H",
+    "TRN101A",
+    "TRN101B",
+    "TRN101C",
+    "TRN102",
+    "TRN103",
+    "TRN104",
+    "TRN105",
+    "TRN106",
+    "TRN107",
+    "TRN108",
+    "TRN109",
+    "TRN110",
+    "TRN121",
+    "TRN122",
+    "TRN123",
+    "TRN131",
+    "TRN132",
+    "TRN133",
+    "TRN134",
+    "TRN141",
+    "TRN142",
+    "TRN143",
+    "TRN144",
+    "TRN151",
+    "TRN152",
+    "TRN153",
+    "TRN154",
+    "TRN155",
+    "TRN201",
+    "TRN202",
+    "TRN203A",
+    "TRN203B",
+    "TRN204",
+    "TRN205",
+    "TRN206",
+    "TRN207",
+    "TRN208",
+    "TRN209",
+    "TRN210",
+    "TRN401",
+    "TRN402",
+    "TRN403",
+    "TRN404",
+    "TRN405",
+    "TRN501",
+    "TRN502",
+    "TRN503A",
+    "TRN503B",
+    "TRN503C",
+    "TRN503D",
+    "TRN504",
+    "WRK300CD",
+    "WRK300FP",
+    "WRK300GW",
+    "WRK300HM",
+    "WRK300MT",
+    "WRK300TN",
+    "WRK801",
+    "WRK802",
+    "WRK803",
+    "WRK804TN"
+   ]
+  }
+ ],
+ "statewide_gives_way": 15,
+ "statewide_gives_way_rows": [
+  {
+   "college": "Mission College",
+   "course_code": "ENGL C1000",
+   "kind": "objective",
+   "live_ids": [
+    215891
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "ENGL C1000E",
+   "kind": "objective",
+   "live_ids": [
+    215892
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "ENGL C1001",
+   "kind": "objective",
+   "live_ids": [
+    215893
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "ENGL C1003",
+   "kind": "objective",
+   "live_ids": [
+    215894
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "HIST C1001",
+   "kind": "objective",
+   "live_ids": [
+    215895
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "HIST C1001H",
+   "kind": "objective",
+   "live_ids": [
+    215896
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "HIST C1002",
+   "kind": "objective",
+   "live_ids": [
+    215897
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "HIST C1002H",
+   "kind": "objective",
+   "live_ids": [
+    215898
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "POLS C1000",
+   "kind": "objective",
+   "live_ids": [
+    215899
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "POLS C1000H",
+   "kind": "objective",
+   "live_ids": [
+    215900
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "PSYC C1000",
+   "kind": "objective",
+   "live_ids": [
+    215901
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "PSYC C1000H",
+   "kind": "objective",
+   "live_ids": [
+    215902
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "STAT C1000",
+   "kind": "objective",
+   "live_ids": [
+    215903
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "STAT C1000E",
+   "kind": "objective",
+   "live_ids": [
+    215904
+   ]
+  },
+  {
+   "college": "Mission College",
+   "course_code": "STAT C1000H",
+   "kind": "objective",
+   "live_ids": [
+    215905
+   ]
+  }
+ ],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 840,
+ "inserted": 840,
+ "kept": 0,
+ "skipped": 5,
+ "skipped_rows": [
+  {
+   "course_code": "COU 000A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "872326c4-1876-11ef-84dc-192107792502",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "COU 012A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b101feea-325d-11ef-89e1-9fe28ce8e887",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "COU 012C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c84593af-3275-11ef-89e1-9bddefc082a6",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HOC004",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c7f1d7fc-e90f-11ed-80bd-35a691c26921",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LSR900",
+   "status": 200,
+   "shape": "none",
+   "course_id": "631b5cd5-b4d9-11e7-829a-a31ef96edef0",
+   "why": "the outline prints no SLOs and no objectives"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 226400,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 005A"
+  },
+  {
+   "id": 226401,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 005B"
+  },
+  {
+   "id": 226402,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 006"
+  },
+  {
+   "id": 226403,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 007A"
+  },
+  {
+   "id": 226404,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 007B"
+  },
+  {
+   "id": 226405,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 011"
+  },
+  {
+   "id": 226406,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 013"
+  },
+  {
+   "id": 226407,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 014"
+  },
+  {
+   "id": 226408,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ENG 014"
+  },
+  {
+   "id": 226409,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 015"
+  },
+  {
+   "id": 226410,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 025"
+  },
+  {
+   "id": 226411,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ENG 025"
+  },
+  {
+   "id": 226412,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 043"
+  },
+  {
+   "id": 226413,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 048"
+  },
+  {
+   "id": 226414,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 054"
+  },
+  {
+   "id": 226415,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ENG 054"
+  },
+  {
+   "id": 226416,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG 12"
+  },
+  {
+   "id": 226417,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ENG 12"
+  },
+  {
+   "id": 226418,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENG070"
+  },
+  {
+   "id": 226419,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 226420,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 226421,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 226422,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 226423,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 226424,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 226425,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 930LC"
+  },
+  {
+   "id": 226426,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 930LC"
+  },
+  {
+   "id": 226427,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 940LC"
+  },
+  {
+   "id": 226428,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 940LC"
+  },
+  {
+   "id": 226429,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 940LS"
+  },
+  {
+   "id": 226430,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 940LS"
+  },
+  {
+   "id": 226431,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 940PL"
+  },
+  {
+   "id": 226432,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 940PL"
+  },
+  {
+   "id": 226433,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 940RW"
+  },
+  {
+   "id": 226434,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 940RW"
+  },
+  {
+   "id": 226435,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 945GE"
+  },
+  {
+   "id": 226436,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 945GE"
+  },
+  {
+   "id": 226437,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 950 RW"
+  },
+  {
+   "id": 226438,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 950 RW"
+  },
+  {
+   "id": 226439,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 950EC"
+  },
+  {
+   "id": 226440,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 950EC"
+  },
+  {
+   "id": 226441,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 950LS"
+  },
+  {
+   "id": 226442,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 950LS"
+  },
+  {
+   "id": 226443,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 950PL"
+  },
+  {
+   "id": 226444,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 950PL"
+  },
+  {
+   "id": 226445,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 950RW"
+  },
+  {
+   "id": 226446,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 950RW"
+  },
+  {
+   "id": 226447,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 955EC"
+  },
+  {
+   "id": 226448,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 955EC"
+  },
+  {
+   "id": 226449,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 960 RW"
+  },
+  {
+   "id": 226450,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 960 RW"
+  },
+  {
+   "id": 226451,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 960EC"
+  },
+  {
+   "id": 226452,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 960EC"
+  },
+  {
+   "id": 226453,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 960LS"
+  },
+  {
+   "id": 226454,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 960LS"
+  },
+  {
+   "id": 226455,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 960RW"
+  },
+  {
+   "id": 226456,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 960RW"
+  },
+  {
+   "id": 226457,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 965EC"
+  },
+  {
+   "id": 226458,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 965EC"
+  },
+  {
+   "id": 226459,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 965GE"
+  },
+  {
+   "id": 226460,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 965GE"
+  },
+  {
+   "id": 226461,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 970AM"
+  },
+  {
+   "id": 226462,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 970AM"
+  },
+  {
+   "id": 226463,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 970LS"
+  },
+  {
+   "id": 226464,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 970LS"
+  },
+  {
+   "id": 226465,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 970RW"
+  },
+  {
+   "id": 226466,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 970RW"
+  },
+  {
+   "id": 226467,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 980"
+  },
+  {
+   "id": 226468,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 980"
+  },
+  {
+   "id": 226469,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ESL 985"
+  },
+  {
+   "id": 226470,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ESL 985"
+  },
+  {
+   "id": 226471,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ETH 001A"
+  },
+  {
+   "id": 226472,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ETH 002"
+  },
+  {
+   "id": 226473,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ETH 002"
+  },
+  {
+   "id": 226474,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ETH 003"
+  },
+  {
+   "id": 226475,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ETH 003"
+  },
+  {
+   "id": 226476,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ETH 004"
+  },
+  {
+   "id": 226477,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ETH 004"
+  },
+  {
+   "id": 226478,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ETH 005"
+  },
+  {
+   "id": 226479,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "ETH 005"
+  },
+  {
+   "id": 226480,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ETH 013"
+  },
+  {
+   "id": 226481,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ETH 044"
+  },
+  {
+   "id": 226482,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "ETH 044H"
+  },
+  {
+   "id": 226483,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 052"
+  },
+  {
+   "id": 226484,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "FDR 052"
+  },
+  {
+   "id": 226485,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 053"
+  },
+  {
+   "id": 226486,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "FDR 053"
+  },
+  {
+   "id": 226487,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 053S"
+  },
+  {
+   "id": 226488,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "FDR 053S"
+  },
+  {
+   "id": 226489,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 105"
+  },
+  {
+   "id": 226490,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 106A"
+  },
+  {
+   "id": 226491,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 106B"
+  },
+  {
+   "id": 226492,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 72"
+  },
+  {
+   "id": 226493,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 73"
+  },
+  {
+   "id": 226494,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 74"
+  },
+  {
+   "id": 226495,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 78"
+  },
+  {
+   "id": 226496,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 79"
+  },
+  {
+   "id": 226497,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 81"
+  },
+  {
+   "id": 226498,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 82"
+  },
+  {
+   "id": 226499,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 85"
+  },
+  {
+   "id": 226500,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR 86"
+  },
+  {
+   "id": 226501,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR050"
+  },
+  {
+   "id": 226502,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR051A"
+  },
+  {
+   "id": 226503,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR051B"
+  },
+  {
+   "id": 226504,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR054"
+  },
+  {
+   "id": 226505,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR055"
+  },
+  {
+   "id": 226506,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR056"
+  },
+  {
+   "id": 226507,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR058"
+  },
+  {
+   "id": 226508,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR059"
+  },
+  {
+   "id": 226509,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR060"
+  },
+  {
+   "id": 226510,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR075"
+  },
+  {
+   "id": 226511,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR076"
+  },
+  {
+   "id": 226512,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR096"
+  },
+  {
+   "id": 226513,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR152"
+  },
+  {
+   "id": 226514,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR153"
+  },
+  {
+   "id": 226515,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FDR153L"
+  },
+  {
+   "id": 226516,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT 064"
+  },
+  {
+   "id": 226517,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "FPT 064"
+  },
+  {
+   "id": 226518,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT 064L"
+  },
+  {
+   "id": 226519,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "FPT 064L"
+  },
+  {
+   "id": 226520,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT051"
+  },
+  {
+   "id": 226521,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT052"
+  },
+  {
+   "id": 226522,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT053"
+  },
+  {
+   "id": 226523,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT054"
+  },
+  {
+   "id": 226524,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT055"
+  },
+  {
+   "id": 226525,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT056"
+  },
+  {
+   "id": 226526,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT057"
+  },
+  {
+   "id": 226527,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT060"
+  },
+  {
+   "id": 226528,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT065"
+  },
+  {
+   "id": 226529,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT065C"
+  },
+  {
+   "id": 226530,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT065L"
+  },
+  {
+   "id": 226531,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT180"
+  },
+  {
+   "id": 226532,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT200"
+  },
+  {
+   "id": 226533,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT201"
+  },
+  {
+   "id": 226534,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT300A"
+  },
+  {
+   "id": 226535,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT300B"
+  },
+  {
+   "id": 226536,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT300C"
+  },
+  {
+   "id": 226537,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT300D"
+  },
+  {
+   "id": 226538,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT301"
+  },
+  {
+   "id": 226539,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT302"
+  },
+  {
+   "id": 226540,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT303"
+  },
+  {
+   "id": 226541,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT304"
+  },
+  {
+   "id": 226542,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT865"
+  },
+  {
+   "id": 226543,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT865C"
+  },
+  {
+   "id": 226544,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "FPT865L"
+  },
+  {
+   "id": 226545,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 011"
+  },
+  {
+   "id": 226546,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 012"
+  },
+  {
+   "id": 226547,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 015"
+  },
+  {
+   "id": 226548,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 016"
+  },
+  {
+   "id": 226549,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 039A"
+  },
+  {
+   "id": 226550,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 041"
+  },
+  {
+   "id": 226551,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GDS 041"
+  },
+  {
+   "id": 226552,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 043A"
+  },
+  {
+   "id": 226553,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 047"
+  },
+  {
+   "id": 226554,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GDS 047"
+  },
+  {
+   "id": 226555,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 051"
+  },
+  {
+   "id": 226556,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GDS 051"
+  },
+  {
+   "id": 226557,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 066"
+  },
+  {
+   "id": 226558,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GDS 066"
+  },
+  {
+   "id": 226559,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 081"
+  },
+  {
+   "id": 226560,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 082"
+  },
+  {
+   "id": 226561,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GDS 082"
+  },
+  {
+   "id": 226562,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 166"
+  },
+  {
+   "id": 226563,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GDS 166"
+  },
+  {
+   "id": 226564,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 74"
+  },
+  {
+   "id": 226565,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 84"
+  },
+  {
+   "id": 226566,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GDS 84"
+  },
+  {
+   "id": 226567,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 846"
+  },
+  {
+   "id": 226568,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GDS 846"
+  },
+  {
+   "id": 226569,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 866"
+  },
+  {
+   "id": 226570,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GDS 866"
+  },
+  {
+   "id": 226571,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 869"
+  },
+  {
+   "id": 226572,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GDS 869"
+  },
+  {
+   "id": 226573,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS 884"
+  },
+  {
+   "id": 226574,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GDS 884"
+  },
+  {
+   "id": 226575,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS010"
+  },
+  {
+   "id": 226576,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS022"
+  },
+  {
+   "id": 226577,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS032"
+  },
+  {
+   "id": 226578,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS035"
+  },
+  {
+   "id": 226579,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS040"
+  },
+  {
+   "id": 226580,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS045"
+  },
+  {
+   "id": 226581,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS046"
+  },
+  {
+   "id": 226582,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS049"
+  },
+  {
+   "id": 226583,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS055A"
+  },
+  {
+   "id": 226584,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS056"
+  },
+  {
+   "id": 226585,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS061"
+  },
+  {
+   "id": 226586,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS062"
+  },
+  {
+   "id": 226587,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS064"
+  },
+  {
+   "id": 226588,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS065"
+  },
+  {
+   "id": 226589,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS067"
+  },
+  {
+   "id": 226590,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS069"
+  },
+  {
+   "id": 226591,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS070"
+  },
+  {
+   "id": 226592,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS072"
+  },
+  {
+   "id": 226593,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS073"
+  },
+  {
+   "id": 226594,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS075"
+  },
+  {
+   "id": 226595,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS076"
+  },
+  {
+   "id": 226596,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS077"
+  },
+  {
+   "id": 226597,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS080"
+  },
+  {
+   "id": 226598,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS085"
+  },
+  {
+   "id": 226599,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS086"
+  },
+  {
+   "id": 226600,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS087"
+  },
+  {
+   "id": 226601,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS089"
+  },
+  {
+   "id": 226602,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS089B"
+  },
+  {
+   "id": 226603,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS810"
+  },
+  {
+   "id": 226604,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS835"
+  },
+  {
+   "id": 226605,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS845"
+  },
+  {
+   "id": 226606,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS856"
+  },
+  {
+   "id": 226607,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS861"
+  },
+  {
+   "id": 226608,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS862"
+  },
+  {
+   "id": 226609,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS864"
+  },
+  {
+   "id": 226610,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS865"
+  },
+  {
+   "id": 226611,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS870"
+  },
+  {
+   "id": 226612,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS872"
+  },
+  {
+   "id": 226613,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS873"
+  },
+  {
+   "id": 226614,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS874"
+  },
+  {
+   "id": 226615,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS875"
+  },
+  {
+   "id": 226616,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS881"
+  },
+  {
+   "id": 226617,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS889"
+  },
+  {
+   "id": 226618,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GDS889B"
+  },
+  {
+   "id": 226619,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GEDS 800"
+  },
+  {
+   "id": 226620,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GEDS 800"
+  },
+  {
+   "id": 226621,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GEDS 801"
+  },
+  {
+   "id": 226622,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "GEDS 801"
+  },
+  {
+   "id": 226623,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GEO 001"
+  },
+  {
+   "id": 226624,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "GEO 001L"
+  },
+  {
+   "id": 226625,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 004A"
+  },
+  {
+   "id": 226626,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 004AH"
+  },
+  {
+   "id": 226627,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 004B"
+  },
+  {
+   "id": 226628,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 004BH"
+  },
+  {
+   "id": 226629,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 015"
+  },
+  {
+   "id": 226630,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 015H"
+  },
+  {
+   "id": 226631,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 016"
+  },
+  {
+   "id": 226632,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 016H"
+  },
+  {
+   "id": 226633,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 020"
+  },
+  {
+   "id": 226634,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 031"
+  },
+  {
+   "id": 226635,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 033"
+  },
+  {
+   "id": 226636,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 033H"
+  },
+  {
+   "id": 226637,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 044"
+  },
+  {
+   "id": 226638,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIS 044H"
+  },
+  {
+   "id": 226639,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 226640,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 226641,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 226642,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 226643,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HMT 75"
+  },
+  {
+   "id": 226644,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HMT 75"
+  },
+  {
+   "id": 226645,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HMT 76"
+  },
+  {
+   "id": 226646,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 001A"
+  },
+  {
+   "id": 226647,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 001A"
+  },
+  {
+   "id": 226648,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 002"
+  },
+  {
+   "id": 226649,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 002"
+  },
+  {
+   "id": 226650,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 003"
+  },
+  {
+   "id": 226651,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 003"
+  },
+  {
+   "id": 226652,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 005"
+  },
+  {
+   "id": 226653,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 005"
+  },
+  {
+   "id": 226654,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 006"
+  },
+  {
+   "id": 226655,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 006"
+  },
+  {
+   "id": 226656,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 008"
+  },
+  {
+   "id": 226657,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 008"
+  },
+  {
+   "id": 226658,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 010"
+  },
+  {
+   "id": 226659,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 010"
+  },
+  {
+   "id": 226660,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 012"
+  },
+  {
+   "id": 226661,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 012"
+  },
+  {
+   "id": 226662,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 019A"
+  },
+  {
+   "id": 226663,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 019A"
+  },
+  {
+   "id": 226664,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 019AL"
+  },
+  {
+   "id": 226665,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 019AL"
+  },
+  {
+   "id": 226666,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 019B"
+  },
+  {
+   "id": 226667,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 019B"
+  },
+  {
+   "id": 226668,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 020"
+  },
+  {
+   "id": 226669,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 020"
+  },
+  {
+   "id": 226670,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 050"
+  },
+  {
+   "id": 226671,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 050"
+  },
+  {
+   "id": 226672,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 050A"
+  },
+  {
+   "id": 226673,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 050A"
+  },
+  {
+   "id": 226674,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 051"
+  },
+  {
+   "id": 226675,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 051"
+  },
+  {
+   "id": 226676,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 052"
+  },
+  {
+   "id": 226677,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 052"
+  },
+  {
+   "id": 226678,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 053"
+  },
+  {
+   "id": 226679,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 053"
+  },
+  {
+   "id": 226680,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 054"
+  },
+  {
+   "id": 226681,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 054"
+  },
+  {
+   "id": 226682,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 060"
+  },
+  {
+   "id": 226683,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 060"
+  },
+  {
+   "id": 226684,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 061"
+  },
+  {
+   "id": 226685,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 061"
+  },
+  {
+   "id": 226686,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 062"
+  },
+  {
+   "id": 226687,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 062"
+  },
+  {
+   "id": 226688,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 064"
+  },
+  {
+   "id": 226689,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 064"
+  },
+  {
+   "id": 226690,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC 905"
+  },
+  {
+   "id": 226691,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HOC 905"
+  },
+  {
+   "id": 226692,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC001"
+  },
+  {
+   "id": 226693,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC004"
+  },
+  {
+   "id": 226694,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC022"
+  },
+  {
+   "id": 226695,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC023A"
+  },
+  {
+   "id": 226696,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC023B"
+  },
+  {
+   "id": 226697,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC024"
+  },
+  {
+   "id": 226698,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC025A"
+  },
+  {
+   "id": 226699,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC026A"
+  },
+  {
+   "id": 226700,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC027"
+  },
+  {
+   "id": 226701,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC028"
+  },
+  {
+   "id": 226702,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC032"
+  },
+  {
+   "id": 226703,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC033A"
+  },
+  {
+   "id": 226704,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC033B"
+  },
+  {
+   "id": 226705,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC034"
+  },
+  {
+   "id": 226706,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC035A"
+  },
+  {
+   "id": 226707,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC036A"
+  },
+  {
+   "id": 226708,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC042"
+  },
+  {
+   "id": 226709,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC043A"
+  },
+  {
+   "id": 226710,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC043B"
+  },
+  {
+   "id": 226711,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC044"
+  },
+  {
+   "id": 226712,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC045A"
+  },
+  {
+   "id": 226713,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC046A"
+  },
+  {
+   "id": 226714,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HOC047"
+  },
+  {
+   "id": 226715,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HUM 001A"
+  },
+  {
+   "id": 226716,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HUM 001B"
+  },
+  {
+   "id": 226717,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HUM 007"
+  },
+  {
+   "id": 226718,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HUM 015"
+  },
+  {
+   "id": 226719,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HUM 016"
+  },
+  {
+   "id": 226720,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HUM 018"
+  },
+  {
+   "id": 226721,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HUM 018H"
+  },
+  {
+   "id": 226722,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HUM 020"
+  },
+  {
+   "id": 226723,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HUM 022"
+  },
+  {
+   "id": 226724,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HUM 024"
+  },
+  {
+   "id": 226725,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "HUM 030"
+  },
+  {
+   "id": 226726,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "HUM 030"
+  },
+  {
+   "id": 226727,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "INS 010"
+  },
+  {
+   "id": 226728,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "INS 010"
+  },
+  {
+   "id": 226729,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "INS 015"
+  },
+  {
+   "id": 226730,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "INS 015"
+  },
+  {
+   "id": 226731,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "INS810"
+  },
+  {
+   "id": 226732,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "INS815"
+  },
+  {
+   "id": 226733,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "JPN 002"
+  },
+  {
+   "id": 226734,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "JPN 1"
+  },
+  {
+   "id": 226735,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "JPN 1"
+  },
+  {
+   "id": 226736,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 001A"
+  },
+  {
+   "id": 226737,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 001A"
+  },
+  {
+   "id": 226738,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 001C"
+  },
+  {
+   "id": 226739,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 001C"
+  },
+  {
+   "id": 226740,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 017A"
+  },
+  {
+   "id": 226741,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 017A"
+  },
+  {
+   "id": 226742,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 017B"
+  },
+  {
+   "id": 226743,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 017B"
+  },
+  {
+   "id": 226744,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 017C"
+  },
+  {
+   "id": 226745,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 017C"
+  },
+  {
+   "id": 226746,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 017D"
+  },
+  {
+   "id": 226747,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 017D"
+  },
+  {
+   "id": 226748,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 021E"
+  },
+  {
+   "id": 226749,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 021E"
+  },
+  {
+   "id": 226750,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 038A"
+  },
+  {
+   "id": 226751,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 038A"
+  },
+  {
+   "id": 226752,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 038B"
+  },
+  {
+   "id": 226753,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 038B"
+  },
+  {
+   "id": 226754,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 038C"
+  },
+  {
+   "id": 226755,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 038C"
+  },
+  {
+   "id": 226756,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 038D"
+  },
+  {
+   "id": 226757,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 038D"
+  },
+  {
+   "id": 226758,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 050D"
+  },
+  {
+   "id": 226759,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 052A"
+  },
+  {
+   "id": 226760,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 052A"
+  },
+  {
+   "id": 226761,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 063C"
+  },
+  {
+   "id": 226762,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 063C"
+  },
+  {
+   "id": 226763,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 063D"
+  },
+  {
+   "id": 226764,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 063D"
+  },
+  {
+   "id": 226765,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 064A"
+  },
+  {
+   "id": 226766,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 064A"
+  },
+  {
+   "id": 226767,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 064B"
+  },
+  {
+   "id": 226768,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 064B"
+  },
+  {
+   "id": 226769,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 072"
+  },
+  {
+   "id": 226770,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 072"
+  },
+  {
+   "id": 226771,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 076"
+  },
+  {
+   "id": 226772,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 076"
+  },
+  {
+   "id": 226773,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 077"
+  },
+  {
+   "id": 226774,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 077"
+  },
+  {
+   "id": 226775,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 080"
+  },
+  {
+   "id": 226776,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 080"
+  },
+  {
+   "id": 226777,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 081"
+  },
+  {
+   "id": 226778,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 088"
+  },
+  {
+   "id": 226779,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 088"
+  },
+  {
+   "id": 226780,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 090"
+  },
+  {
+   "id": 226781,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 090"
+  },
+  {
+   "id": 226782,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 093"
+  },
+  {
+   "id": 226783,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 093"
+  },
+  {
+   "id": 226784,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 095"
+  },
+  {
+   "id": 226785,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 095"
+  },
+  {
+   "id": 226786,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN 097"
+  },
+  {
+   "id": 226787,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "KIN 097"
+  },
+  {
+   "id": 226788,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN014A"
+  },
+  {
+   "id": 226789,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN014B"
+  },
+  {
+   "id": 226790,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN014C"
+  },
+  {
+   "id": 226791,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN014D"
+  },
+  {
+   "id": 226792,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN015A"
+  },
+  {
+   "id": 226793,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN015B"
+  },
+  {
+   "id": 226794,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN015C"
+  },
+  {
+   "id": 226795,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN015D"
+  },
+  {
+   "id": 226796,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN019A"
+  },
+  {
+   "id": 226797,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN019B"
+  },
+  {
+   "id": 226798,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN020A"
+  },
+  {
+   "id": 226799,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN020B"
+  },
+  {
+   "id": 226800,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN020C"
+  },
+  {
+   "id": 226801,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN020D"
+  },
+  {
+   "id": 226802,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN021A"
+  },
+  {
+   "id": 226803,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN021B"
+  },
+  {
+   "id": 226804,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN021C"
+  },
+  {
+   "id": 226805,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN021D"
+  },
+  {
+   "id": 226806,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN023A"
+  },
+  {
+   "id": 226807,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN023B"
+  },
+  {
+   "id": 226808,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN023C"
+  },
+  {
+   "id": 226809,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN023D"
+  },
+  {
+   "id": 226810,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN030A"
+  },
+  {
+   "id": 226811,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN030B"
+  },
+  {
+   "id": 226812,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN030C"
+  },
+  {
+   "id": 226813,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN030D"
+  },
+  {
+   "id": 226814,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN032A"
+  },
+  {
+   "id": 226815,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN032B"
+  },
+  {
+   "id": 226816,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN032C"
+  },
+  {
+   "id": 226817,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN032D"
+  },
+  {
+   "id": 226818,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN033A"
+  },
+  {
+   "id": 226819,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN033B"
+  },
+  {
+   "id": 226820,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN033C"
+  },
+  {
+   "id": 226821,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN035A"
+  },
+  {
+   "id": 226822,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN035B"
+  },
+  {
+   "id": 226823,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN035C"
+  },
+  {
+   "id": 226824,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN037A"
+  },
+  {
+   "id": 226825,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN037B"
+  },
+  {
+   "id": 226826,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN037C"
+  },
+  {
+   "id": 226827,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN037D"
+  },
+  {
+   "id": 226828,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN039A"
+  },
+  {
+   "id": 226829,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN039B"
+  },
+  {
+   "id": 226830,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN039C"
+  },
+  {
+   "id": 226831,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN039D"
+  },
+  {
+   "id": 226832,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN040A"
+  },
+  {
+   "id": 226833,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN040B"
+  },
+  {
+   "id": 226834,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN040C"
+  },
+  {
+   "id": 226835,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN040D"
+  },
+  {
+   "id": 226836,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN041A"
+  },
+  {
+   "id": 226837,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN041B"
+  },
+  {
+   "id": 226838,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN041C"
+  },
+  {
+   "id": 226839,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN041D"
+  },
+  {
+   "id": 226840,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN042A"
+  },
+  {
+   "id": 226841,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN042B"
+  },
+  {
+   "id": 226842,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN042C"
+  },
+  {
+   "id": 226843,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN046A"
+  },
+  {
+   "id": 226844,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN046B"
+  },
+  {
+   "id": 226845,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN046C"
+  },
+  {
+   "id": 226846,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN046D"
+  },
+  {
+   "id": 226847,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN047A"
+  },
+  {
+   "id": 226848,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN047B"
+  },
+  {
+   "id": 226849,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN047C"
+  },
+  {
+   "id": 226850,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN047D"
+  },
+  {
+   "id": 226851,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN048A"
+  },
+  {
+   "id": 226852,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN048B"
+  },
+  {
+   "id": 226853,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN050A"
+  },
+  {
+   "id": 226854,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN050B"
+  },
+  {
+   "id": 226855,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN050C"
+  },
+  {
+   "id": 226856,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN051A"
+  },
+  {
+   "id": 226857,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN051B"
+  },
+  {
+   "id": 226858,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN051C"
+  },
+  {
+   "id": 226859,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN053A"
+  },
+  {
+   "id": 226860,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN053B"
+  },
+  {
+   "id": 226861,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN053C"
+  },
+  {
+   "id": 226862,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN055A"
+  },
+  {
+   "id": 226863,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN055B"
+  },
+  {
+   "id": 226864,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN061A"
+  },
+  {
+   "id": 226865,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN061B"
+  },
+  {
+   "id": 226866,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN061C"
+  },
+  {
+   "id": 226867,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN061D"
+  },
+  {
+   "id": 226868,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN063A"
+  },
+  {
+   "id": 226869,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN063B"
+  },
+  {
+   "id": 226870,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN066"
+  },
+  {
+   "id": 226871,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN067"
+  },
+  {
+   "id": 226872,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN068"
+  },
+  {
+   "id": 226873,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN069"
+  },
+  {
+   "id": 226874,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN078"
+  },
+  {
+   "id": 226875,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "KIN079"
+  },
+  {
+   "id": 226876,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LIN 001"
+  },
+  {
+   "id": 226877,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 001A"
+  },
+  {
+   "id": 226878,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 001A"
+  },
+  {
+   "id": 226879,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 010"
+  },
+  {
+   "id": 226880,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 010"
+  },
+  {
+   "id": 226881,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 900"
+  },
+  {
+   "id": 226882,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 900"
+  },
+  {
+   "id": 226883,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 940A"
+  },
+  {
+   "id": 226884,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 940A"
+  },
+  {
+   "id": 226885,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 940B"
+  },
+  {
+   "id": 226886,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 940B"
+  },
+  {
+   "id": 226887,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 941"
+  },
+  {
+   "id": 226888,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 941"
+  },
+  {
+   "id": 226889,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 942A"
+  },
+  {
+   "id": 226890,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 942A"
+  },
+  {
+   "id": 226891,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 942B"
+  },
+  {
+   "id": 226892,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 942B"
+  },
+  {
+   "id": 226893,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 942C"
+  },
+  {
+   "id": 226894,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 942C"
+  },
+  {
+   "id": 226895,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 943"
+  },
+  {
+   "id": 226896,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 943"
+  },
+  {
+   "id": 226897,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 950"
+  },
+  {
+   "id": 226898,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 950"
+  },
+  {
+   "id": 226899,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "LSR 952"
+  },
+  {
+   "id": 226900,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "LSR 952"
+  },
+  {
+   "id": 226901,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 000C"
+  },
+  {
+   "id": 226902,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MAT 000C"
+  },
+  {
+   "id": 226903,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 000D"
+  },
+  {
+   "id": 226904,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MAT 000D"
+  },
+  {
+   "id": 226905,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 000G"
+  },
+  {
+   "id": 226906,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MAT 000G"
+  },
+  {
+   "id": 226907,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 001"
+  },
+  {
+   "id": 226908,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 001X"
+  },
+  {
+   "id": 226909,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MAT 001X"
+  },
+  {
+   "id": 226910,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 002"
+  },
+  {
+   "id": 226911,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 003"
+  },
+  {
+   "id": 226912,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MAT 003"
+  },
+  {
+   "id": 226913,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 003A"
+  },
+  {
+   "id": 226914,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 003AH"
+  },
+  {
+   "id": 226915,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 003AS"
+  },
+  {
+   "id": 226916,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MAT 003AS"
+  },
+  {
+   "id": 226917,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 003B"
+  },
+  {
+   "id": 226918,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 004A"
+  },
+  {
+   "id": 226919,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 004B"
+  },
+  {
+   "id": 226920,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 004C"
+  },
+  {
+   "id": 226921,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 011"
+  },
+  {
+   "id": 226922,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 012"
+  },
+  {
+   "id": 226923,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT 20"
+  },
+  {
+   "id": 226924,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT005"
+  },
+  {
+   "id": 226925,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MAT015"
+  },
+  {
+   "id": 226926,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MTT010"
+  },
+  {
+   "id": 226927,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MTT012"
+  },
+  {
+   "id": 226928,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MTT020"
+  },
+  {
+   "id": 226929,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MTT022"
+  },
+  {
+   "id": 226930,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MTT030"
+  },
+  {
+   "id": 226931,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MTT032"
+  },
+  {
+   "id": 226932,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MTT034"
+  },
+  {
+   "id": 226933,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MTT040"
+  },
+  {
+   "id": 226934,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MTT042"
+  },
+  {
+   "id": 226935,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MTT050"
+  },
+  {
+   "id": 226936,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 005"
+  },
+  {
+   "id": 226937,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 006"
+  },
+  {
+   "id": 226938,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 006"
+  },
+  {
+   "id": 226939,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 007"
+  },
+  {
+   "id": 226940,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 007"
+  },
+  {
+   "id": 226941,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 008"
+  },
+  {
+   "id": 226942,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 008"
+  },
+  {
+   "id": 226943,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 009"
+  },
+  {
+   "id": 226944,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 009"
+  },
+  {
+   "id": 226945,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 010"
+  },
+  {
+   "id": 226946,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 016"
+  },
+  {
+   "id": 226947,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 017"
+  },
+  {
+   "id": 226948,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 030A"
+  },
+  {
+   "id": 226949,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 030A"
+  },
+  {
+   "id": 226950,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 030B"
+  },
+  {
+   "id": 226951,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 030B"
+  },
+  {
+   "id": 226952,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 031A"
+  },
+  {
+   "id": 226953,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 031A"
+  },
+  {
+   "id": 226954,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 031B"
+  },
+  {
+   "id": 226955,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 031B"
+  },
+  {
+   "id": 226956,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 031C"
+  },
+  {
+   "id": 226957,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 031C"
+  },
+  {
+   "id": 226958,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 032A"
+  },
+  {
+   "id": 226959,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 032A"
+  },
+  {
+   "id": 226960,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 032B"
+  },
+  {
+   "id": 226961,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 032B"
+  },
+  {
+   "id": 226962,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 033A"
+  },
+  {
+   "id": 226963,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 033A"
+  },
+  {
+   "id": 226964,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 033B"
+  },
+  {
+   "id": 226965,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 033B"
+  },
+  {
+   "id": 226966,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 036A"
+  },
+  {
+   "id": 226967,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 036A"
+  },
+  {
+   "id": 226968,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 036C"
+  },
+  {
+   "id": 226969,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 036C"
+  },
+  {
+   "id": 226970,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 036D"
+  },
+  {
+   "id": 226971,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 036D"
+  },
+  {
+   "id": 226972,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 039A"
+  },
+  {
+   "id": 226973,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 039A"
+  },
+  {
+   "id": 226974,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 039B"
+  },
+  {
+   "id": 226975,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 039B"
+  },
+  {
+   "id": 226976,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 039C"
+  },
+  {
+   "id": 226977,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 039C"
+  },
+  {
+   "id": 226978,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 039D"
+  },
+  {
+   "id": 226979,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 039D"
+  },
+  {
+   "id": 226980,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 041A"
+  },
+  {
+   "id": 226981,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 041A"
+  },
+  {
+   "id": 226982,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 041B"
+  },
+  {
+   "id": 226983,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 041B"
+  },
+  {
+   "id": 226984,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 041C"
+  },
+  {
+   "id": 226985,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 041C"
+  },
+  {
+   "id": 226986,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 041D"
+  },
+  {
+   "id": 226987,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 041D"
+  },
+  {
+   "id": 226988,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 048A"
+  },
+  {
+   "id": 226989,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 048A"
+  },
+  {
+   "id": 226990,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 048B"
+  },
+  {
+   "id": 226991,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 048B"
+  },
+  {
+   "id": 226992,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 048C"
+  },
+  {
+   "id": 226993,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 048C"
+  },
+  {
+   "id": 226994,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 048D"
+  },
+  {
+   "id": 226995,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 048D"
+  },
+  {
+   "id": 226996,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 050"
+  },
+  {
+   "id": 226997,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 050"
+  },
+  {
+   "id": 226998,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 081"
+  },
+  {
+   "id": 226999,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 081"
+  },
+  {
+   "id": 227000,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS 083"
+  },
+  {
+   "id": 227001,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "MUS 083"
+  },
+  {
+   "id": 227002,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS080"
+  },
+  {
+   "id": 227003,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "MUS082"
+  },
+  {
+   "id": 227004,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE 010"
+  },
+  {
+   "id": 227005,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "NCE 010"
+  },
+  {
+   "id": 227006,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE 940PL"
+  },
+  {
+   "id": 227007,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "NCE 940PL"
+  },
+  {
+   "id": 227008,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE 950PL"
+  },
+  {
+   "id": 227009,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "NCE 950PL"
+  },
+  {
+   "id": 227010,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE910A"
+  },
+  {
+   "id": 227011,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE910B"
+  },
+  {
+   "id": 227012,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE920A"
+  },
+  {
+   "id": 227013,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE920B"
+  },
+  {
+   "id": 227014,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE920EC"
+  },
+  {
+   "id": 227015,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "NCE920EC"
+  },
+  {
+   "id": 227016,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE920GW"
+  },
+  {
+   "id": 227017,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE920PL"
+  },
+  {
+   "id": 227018,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE924"
+  },
+  {
+   "id": 227019,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE930EC"
+  },
+  {
+   "id": 227020,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "NCE930EC"
+  },
+  {
+   "id": 227021,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE930FD"
+  },
+  {
+   "id": 227022,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE931"
+  },
+  {
+   "id": 227023,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE932"
+  },
+  {
+   "id": 227024,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE933"
+  },
+  {
+   "id": 227025,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE934"
+  },
+  {
+   "id": 227026,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE940EC"
+  },
+  {
+   "id": 227027,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "NCE940EC"
+  },
+  {
+   "id": 227028,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE940FD"
+  },
+  {
+   "id": 227029,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE940LS"
+  },
+  {
+   "id": 227030,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE940RW"
+  },
+  {
+   "id": 227031,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE945GE"
+  },
+  {
+   "id": 227032,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE950EC"
+  },
+  {
+   "id": 227033,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "NCE950EC"
+  },
+  {
+   "id": 227034,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE950LS"
+  },
+  {
+   "id": 227035,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE950RW"
+  },
+  {
+   "id": 227036,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE955EC"
+  },
+  {
+   "id": 227037,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "NCE955EC"
+  },
+  {
+   "id": 227038,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE960EC"
+  },
+  {
+   "id": 227039,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "NCE960EC"
+  },
+  {
+   "id": 227040,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE960LS"
+  },
+  {
+   "id": 227041,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE960RW"
+  },
+  {
+   "id": 227042,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE965EC"
+  },
+  {
+   "id": 227043,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "NCE965EC"
+  },
+  {
+   "id": 227044,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE965GE"
+  },
+  {
+   "id": 227045,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE970LS"
+  },
+  {
+   "id": 227046,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE970RW"
+  },
+  {
+   "id": 227047,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCE980"
+  },
+  {
+   "id": 227048,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCH001CW"
+  },
+  {
+   "id": 227049,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NCH002CW"
+  },
+  {
+   "id": 227050,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NTR001"
+  },
+  {
+   "id": 227051,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NTR006"
+  },
+  {
+   "id": 227052,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NTR015"
+  },
+  {
+   "id": 227053,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NTR015H"
+  },
+  {
+   "id": 227054,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NTR040"
+  },
+  {
+   "id": 227055,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "NTR040H"
+  },
+  {
+   "id": 227056,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "NTR040H"
+  },
+  {
+   "id": 227057,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHI 001"
+  },
+  {
+   "id": 227058,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHI 002"
+  },
+  {
+   "id": 227059,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "PHI 002"
+  },
+  {
+   "id": 227060,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHI 003"
+  },
+  {
+   "id": 227061,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHI 005"
+  },
+  {
+   "id": 227062,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT801"
+  },
+  {
+   "id": 227063,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT802"
+  },
+  {
+   "id": 227064,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT803"
+  },
+  {
+   "id": 227065,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT804"
+  },
+  {
+   "id": 227066,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT805"
+  },
+  {
+   "id": 227067,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT806"
+  },
+  {
+   "id": 227068,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT807"
+  },
+  {
+   "id": 227069,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT808"
+  },
+  {
+   "id": 227070,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT809"
+  },
+  {
+   "id": 227071,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT810"
+  },
+  {
+   "id": 227072,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT811"
+  },
+  {
+   "id": 227073,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHT812"
+  },
+  {
+   "id": 227074,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHY 002A"
+  },
+  {
+   "id": 227075,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHY 002B"
+  },
+  {
+   "id": 227076,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHY 003"
+  },
+  {
+   "id": 227077,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "PHY 003"
+  },
+  {
+   "id": 227078,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHY 004A"
+  },
+  {
+   "id": 227079,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHY 004B"
+  },
+  {
+   "id": 227080,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHY 004C"
+  },
+  {
+   "id": 227081,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHY 004D"
+  },
+  {
+   "id": 227082,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "PHY 004D"
+  },
+  {
+   "id": 227083,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PHY 010"
+  },
+  {
+   "id": 227084,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "PHY 010"
+  },
+  {
+   "id": 227085,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "POL 002"
+  },
+  {
+   "id": 227086,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "POL 003"
+  },
+  {
+   "id": 227087,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "POL 003"
+  },
+  {
+   "id": 227088,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "POL 004"
+  },
+  {
+   "id": 227089,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "POL 006"
+  },
+  {
+   "id": 227090,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "POL 006"
+  },
+  {
+   "id": 227091,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "POL 007"
+  },
+  {
+   "id": 227092,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "POL 020"
+  },
+  {
+   "id": 227093,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "POL 020"
+  },
+  {
+   "id": 227094,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 227095,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 227096,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY 007"
+  },
+  {
+   "id": 227097,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY 010"
+  },
+  {
+   "id": 227098,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY 012"
+  },
+  {
+   "id": 227099,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY 015"
+  },
+  {
+   "id": 227100,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY 015H"
+  },
+  {
+   "id": 227101,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY 025"
+  },
+  {
+   "id": 227102,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY 045"
+  },
+  {
+   "id": 227103,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY021"
+  },
+  {
+   "id": 227104,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY022"
+  },
+  {
+   "id": 227105,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY030"
+  },
+  {
+   "id": 227106,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY821"
+  },
+  {
+   "id": 227107,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSY822"
+  },
+  {
+   "id": 227108,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 227109,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 227110,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "PSYC3401"
+  },
+  {
+   "id": 227111,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB020"
+  },
+  {
+   "id": 227112,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB023"
+  },
+  {
+   "id": 227113,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB024"
+  },
+  {
+   "id": 227114,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB025"
+  },
+  {
+   "id": 227115,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB027"
+  },
+  {
+   "id": 227116,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB033"
+  },
+  {
+   "id": 227117,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB034"
+  },
+  {
+   "id": 227118,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB035"
+  },
+  {
+   "id": 227119,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB037"
+  },
+  {
+   "id": 227120,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB042"
+  },
+  {
+   "id": 227121,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB043"
+  },
+  {
+   "id": 227122,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB044"
+  },
+  {
+   "id": 227123,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB045"
+  },
+  {
+   "id": 227124,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB047"
+  },
+  {
+   "id": 227125,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "RNB049"
+  },
+  {
+   "id": 227126,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SJS 001"
+  },
+  {
+   "id": 227127,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SJS 002"
+  },
+  {
+   "id": 227128,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SJS 003"
+  },
+  {
+   "id": 227129,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC 001"
+  },
+  {
+   "id": 227130,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC 001H"
+  },
+  {
+   "id": 227131,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC 002"
+  },
+  {
+   "id": 227132,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC 002H"
+  },
+  {
+   "id": 227133,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC 016"
+  },
+  {
+   "id": 227134,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC 021"
+  },
+  {
+   "id": 227135,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC 040"
+  },
+  {
+   "id": 227136,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC 045"
+  },
+  {
+   "id": 227137,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC 047"
+  },
+  {
+   "id": 227138,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC 050"
+  },
+  {
+   "id": 227139,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC 060"
+  },
+  {
+   "id": 227140,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC054"
+  },
+  {
+   "id": 227141,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOC058"
+  },
+  {
+   "id": 227142,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOCI3402"
+  },
+  {
+   "id": 227143,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SOCI4401"
+  },
+  {
+   "id": 227144,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SPA 001L"
+  },
+  {
+   "id": 227145,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "SPA 001L"
+  },
+  {
+   "id": 227146,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SPA 002"
+  },
+  {
+   "id": 227147,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SPA 002L"
+  },
+  {
+   "id": 227148,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "SPA 002L"
+  },
+  {
+   "id": 227149,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SPA 003"
+  },
+  {
+   "id": 227150,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SPA 004"
+  },
+  {
+   "id": 227151,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SPA 050A"
+  },
+  {
+   "id": 227152,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SPA 050B"
+  },
+  {
+   "id": 227153,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "SPA 1"
+  },
+  {
+   "id": 227154,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 227155,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "STAT C1000E"
+  },
+  {
+   "id": 227156,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 227157,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN 010"
+  },
+  {
+   "id": 227158,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "TRN 010"
+  },
+  {
+   "id": 227159,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN 101"
+  },
+  {
+   "id": 227160,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "TRN 101"
+  },
+  {
+   "id": 227161,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN 301"
+  },
+  {
+   "id": 227162,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "TRN 301"
+  },
+  {
+   "id": 227163,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN 302"
+  },
+  {
+   "id": 227164,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "TRN 302"
+  },
+  {
+   "id": 227165,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN 303"
+  },
+  {
+   "id": 227166,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "TRN 303"
+  },
+  {
+   "id": 227167,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN 421"
+  },
+  {
+   "id": 227168,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "TRN 421"
+  },
+  {
+   "id": 227169,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN 441"
+  },
+  {
+   "id": 227170,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "TRN 441"
+  },
+  {
+   "id": 227171,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN101A"
+  },
+  {
+   "id": 227172,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN101B"
+  },
+  {
+   "id": 227173,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN101C"
+  },
+  {
+   "id": 227174,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN102"
+  },
+  {
+   "id": 227175,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN103"
+  },
+  {
+   "id": 227176,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN104"
+  },
+  {
+   "id": 227177,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN105"
+  },
+  {
+   "id": 227178,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN106"
+  },
+  {
+   "id": 227179,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN107"
+  },
+  {
+   "id": 227180,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN108"
+  },
+  {
+   "id": 227181,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN109"
+  },
+  {
+   "id": 227182,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN110"
+  },
+  {
+   "id": 227183,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN121"
+  },
+  {
+   "id": 227184,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN122"
+  },
+  {
+   "id": 227185,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN123"
+  },
+  {
+   "id": 227186,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN131"
+  },
+  {
+   "id": 227187,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN132"
+  },
+  {
+   "id": 227188,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN133"
+  },
+  {
+   "id": 227189,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN134"
+  },
+  {
+   "id": 227190,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN141"
+  },
+  {
+   "id": 227191,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN142"
+  },
+  {
+   "id": 227192,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN143"
+  },
+  {
+   "id": 227193,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN144"
+  },
+  {
+   "id": 227194,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN151"
+  },
+  {
+   "id": 227195,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN152"
+  },
+  {
+   "id": 227196,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN153"
+  },
+  {
+   "id": 227197,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN154"
+  },
+  {
+   "id": 227198,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN155"
+  },
+  {
+   "id": 227199,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN201"
+  },
+  {
+   "id": 227200,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN202"
+  },
+  {
+   "id": 227201,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN203A"
+  },
+  {
+   "id": 227202,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN203B"
+  },
+  {
+   "id": 227203,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN204"
+  },
+  {
+   "id": 227204,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN205"
+  },
+  {
+   "id": 227205,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN206"
+  },
+  {
+   "id": 227206,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN207"
+  },
+  {
+   "id": 227207,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN208"
+  },
+  {
+   "id": 227208,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN209"
+  },
+  {
+   "id": 227209,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN210"
+  },
+  {
+   "id": 227210,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN401"
+  },
+  {
+   "id": 227211,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN402"
+  },
+  {
+   "id": 227212,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN403"
+  },
+  {
+   "id": 227213,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN404"
+  },
+  {
+   "id": 227214,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN405"
+  },
+  {
+   "id": 227215,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN501"
+  },
+  {
+   "id": 227216,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN502"
+  },
+  {
+   "id": 227217,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN503A"
+  },
+  {
+   "id": 227218,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN503B"
+  },
+  {
+   "id": 227219,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN503C"
+  },
+  {
+   "id": 227220,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN503D"
+  },
+  {
+   "id": 227221,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "TRN504"
+  },
+  {
+   "id": 227222,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "VIE 001"
+  },
+  {
+   "id": 227223,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "VIE 001"
+  },
+  {
+   "id": 227224,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "VIE 002"
+  },
+  {
+   "id": 227225,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "VIE 002"
+  },
+  {
+   "id": 227226,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "VIE 049A"
+  },
+  {
+   "id": 227227,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "VIE 049A"
+  },
+  {
+   "id": 227228,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "VIE 049B"
+  },
+  {
+   "id": 227229,
+   "kind": "slo",
+   "college": "Mission College",
+   "course_code": "VIE 049B"
+  },
+  {
+   "id": 227230,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "WRK300CD"
+  },
+  {
+   "id": 227231,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "WRK300FP"
+  },
+  {
+   "id": 227232,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "WRK300GW"
+  },
+  {
+   "id": 227233,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "WRK300HM"
+  },
+  {
+   "id": 227234,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "WRK300MT"
+  },
+  {
+   "id": 227235,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "WRK300TN"
+  },
+  {
+   "id": 227236,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "WRK801"
+  },
+  {
+   "id": 227237,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "WRK802"
+  },
+  {
+   "id": 227238,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "WRK803"
+  },
+  {
+   "id": 227239,
+   "kind": "objective",
+   "college": "Mission College",
+   "course_code": "WRK804TN"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (226400, 226401, 226402, 226403, 226404, 226405, 226406, 226407, 226408, 226409, 226410, 226411, 226412, 226413, 226414, 226415, 226416, 226417, 226418, 226419, 226420, 226421, 226422, 226423, 226424, 226425, 226426, 226427, 226428, 226429, 226430, 226431, 226432, 226433, 226434, 226435, 226436, 226437, 226438, 226439, 226440, 226441, 226442, 226443, 226444, 226445, 226446, 226447, 226448, 226449, 226450, 226451, 226452, 226453, 226454, 226455, 226456, 226457, 226458, 226459, 226460, 226461, 226462, 226463, 226464, 226465, 226466, 226467, 226468, 226469, 226470, 226471, 226472, 226473, 226474, 226475, 226476, 226477, 226478, 226479, 226480, 226481, 226482, 226483, 226484, 226485, 226486, 226487, 226488, 226489, 226490, 226491, 226492, 226493, 226494, 226495, 226496, 226497, 226498, 226499, 226500, 226501, 226502, 226503, 226504, 226505, 226506, 226507, 226508, 226509, 226510, 226511, 226512, 226513, 226514, 226515, 226516, 226517, 226518, 226519, 226520, 226521, 226522, 226523, 226524, 226525, 226526, 226527, 226528, 226529, 226530, 226531, 226532, 226533, 226534, 226535, 226536, 226537, 226538, 226539, 226540, 226541, 226542, 226543, 226544, 226545, 226546, 226547, 226548, 226549, 226550, 226551, 226552, 226553, 226554, 226555, 226556, 226557, 226558, 226559, 226560, 226561, 226562, 226563, 226564, 226565, 226566, 226567, 226568, 226569, 226570, 226571, 226572, 226573, 226574, 226575, 226576, 226577, 226578, 226579, 226580, 226581, 226582, 226583, 226584, 226585, 226586, 226587, 226588, 226589, 226590, 226591, 226592, 226593, 226594, 226595, 226596, 226597, 226598, 226599, 226600, 226601, 226602, 226603, 226604, 226605, 226606, 226607, 226608, 226609, 226610, 226611, 226612, 226613, 226614, 226615, 226616, 226617, 226618, 226619, 226620, 226621, 226622, 226623, 226624, 226625, 226626, 226627, 226628, 226629, 226630, 226631, 226632, 226633, 226634, 226635, 226636, 226637, 226638, 226639, 226640, 226641, 226642, 226643, 226644, 226645, 226646, 226647, 226648, 226649, 226650, 226651, 226652, 226653, 226654, 226655, 226656, 226657, 226658, 226659, 226660, 226661, 226662, 226663, 226664, 226665, 226666, 226667, 226668, 226669, 226670, 226671, 226672, 226673, 226674, 226675, 226676, 226677, 226678, 226679, 226680, 226681, 226682, 226683, 226684, 226685, 226686, 226687, 226688, 226689, 226690, 226691, 226692, 226693, 226694, 226695, 226696, 226697, 226698, 226699, 226700, 226701, 226702, 226703, 226704, 226705, 226706, 226707, 226708, 226709, 226710, 226711, 226712, 226713, 226714, 226715, 226716, 226717, 226718, 226719, 226720, 226721, 226722, 226723, 226724, 226725, 226726, 226727, 226728, 226729, 226730, 226731, 226732, 226733, 226734, 226735, 226736, 226737, 226738, 226739, 226740, 226741, 226742, 226743, 226744, 226745, 226746, 226747, 226748, 226749, 226750, 226751, 226752, 226753, 226754, 226755, 226756, 226757, 226758, 226759, 226760, 226761, 226762, 226763, 226764, 226765, 226766, 226767, 226768, 226769, 226770, 226771, 226772, 226773, 226774, 226775, 226776, 226777, 226778, 226779, 226780, 226781, 226782, 226783, 226784, 226785, 226786, 226787, 226788, 226789, 226790, 226791, 226792, 226793, 226794, 226795, 226796, 226797, 226798, 226799, 226800, 226801, 226802, 226803, 226804, 226805, 226806, 226807, 226808, 226809, 226810, 226811, 226812, 226813, 226814, 226815, 226816, 226817, 226818, 226819, 226820, 226821, 226822, 226823, 226824, 226825, 226826, 226827, 226828, 226829, 226830, 226831, 226832, 226833, 226834, 226835, 226836, 226837, 226838, 226839, 226840, 226841, 226842, 226843, 226844, 226845, 226846, 226847, 226848, 226849, 226850, 226851, 226852, 226853, 226854, 226855, 226856, 226857, 226858, 226859, 226860, 226861, 226862, 226863, 226864, 226865, 226866, 226867, 226868, 226869, 226870, 226871, 226872, 226873, 226874, 226875, 226876, 226877, 226878, 226879, 226880, 226881, 226882, 226883, 226884, 226885, 226886, 226887, 226888, 226889, 226890, 226891, 226892, 226893, 226894, 226895, 226896, 226897, 226898, 226899, 226900, 226901, 226902, 226903, 226904, 226905, 226906, 226907, 226908, 226909, 226910, 226911, 226912, 226913, 226914, 226915, 226916, 226917, 226918, 226919, 226920, 226921, 226922, 226923, 226924, 226925, 226926, 226927, 226928, 226929, 226930, 226931, 226932, 226933, 226934, 226935, 226936, 226937, 226938, 226939, 226940, 226941, 226942, 226943, 226944, 226945, 226946, 226947, 226948, 226949, 226950, 226951, 226952, 226953, 226954, 226955, 226956, 226957, 226958, 226959, 226960, 226961, 226962, 226963, 226964, 226965, 226966, 226967, 226968, 226969, 226970, 226971, 226972, 226973, 226974, 226975, 226976, 226977, 226978, 226979, 226980, 226981, 226982, 226983, 226984, 226985, 226986, 226987, 226988, 226989, 226990, 226991, 226992, 226993, 226994, 226995, 226996, 226997, 226998, 226999, 227000, 227001, 227002, 227003, 227004, 227005, 227006, 227007, 227008, 227009, 227010, 227011, 227012, 227013, 227014, 227015, 227016, 227017, 227018, 227019, 227020, 227021, 227022, 227023, 227024, 227025, 227026, 227027, 227028, 227029, 227030, 227031, 227032, 227033, 227034, 227035, 227036, 227037, 227038, 227039, 227040, 227041, 227042, 227043, 227044, 227045, 227046, 227047, 227048, 227049, 227050, 227051, 227052, 227053, 227054, 227055, 227056, 227057, 227058, 227059, 227060, 227061, 227062, 227063, 227064, 227065, 227066, 227067, 227068, 227069, 227070, 227071, 227072, 227073, 227074, 227075, 227076, 227077, 227078, 227079, 227080, 227081, 227082, 227083, 227084, 227085, 227086, 227087, 227088, 227089, 227090, 227091, 227092, 227093, 227094, 227095, 227096, 227097, 227098, 227099, 227100, 227101, 227102, 227103, 227104, 227105, 227106, 227107, 227108, 227109, 227110, 227111, 227112, 227113, 227114, 227115, 227116, 227117, 227118, 227119, 227120, 227121, 227122, 227123, 227124, 227125, 227126, 227127, 227128, 227129, 227130, 227131, 227132, 227133, 227134, 227135, 227136, 227137, 227138, 227139, 227140, 227141, 227142, 227143, 227144, 227145, 227146, 227147, 227148, 227149, 227150, 227151, 227152, 227153, 227154, 227155, 227156, 227157, 227158, 227159, 227160, 227161, 227162, 227163, 227164, 227165, 227166, 227167, 227168, 227169, 227170, 227171, 227172, 227173, 227174, 227175, 227176, 227177, 227178, 227179, 227180, 227181, 227182, 227183, 227184, 227185, 227186, 227187, 227188, 227189, 227190, 227191, 227192, 227193, 227194, 227195, 227196, 227197, 227198, 227199, 227200, 227201, 227202, 227203, 227204, 227205, 227206, 227207, 227208, 227209, 227210, 227211, 227212, 227213, 227214, 227215, 227216, 227217, 227218, 227219, 227220, 227221, 227222, 227223, 227224, 227225, 227226, 227227, 227228, 227229, 227230, 227231, 227232, 227233, 227234, 227235, 227236, 227237, 227238, 227239);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_check": {
+  "at": "2026-12-31T23:14Z",
+  "by": "Sky 881, one SELECT on course_outcomes after the load",
+  "sql": "select kind, confidence, loaded_at::date, count(*), count(distinct course_code) from course_outcomes where college='Mission College' group by 1, 2, 3",
+  "result": {
+   "objective": {
+    "rows": 985,
+    "courses": 963,
+    "confidence_95": 600,
+    "confidence_90": 272,
+    "confidence_70": 42,
+    "confidence_30": 71
+   },
+   "slo": {
+    "rows": 969,
+    "courses": 969
+   },
+   "from_this_load": 840
+  },
+  "table_rows": 175293
+ }
+}

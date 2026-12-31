@@ -142,7 +142,8 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Students in program courses will enter and participate in the academic community by first understanding the impact of professional discourse, the role of rhetoric, and the function of research.",
-    "Students in program courses will demonstrate the ability to access, read, interpret, analyze, and evaluate textual materials across traditions, genres, and media, with critical attention to both diversity and complexity."
+    "Students in program courses will demonstrate the ability to access, read, interpret, analyze, and evaluate textual materials across traditions, genres, and media, with critical attention to both diversity and complexity.",
+    "Students in program courses will develop both an awareness of different audiences and the persuasive skills needed to deliver effective written arguments and verbal presentations."
    ],
    "careers": []
   },
@@ -345,5 +346,62 @@
    "ENGL 253H recorded as the honors alternative of ENGL 253."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=42",
+   "heading": "Learning Outcomes",
+   "printed_title": "English AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "33006",
+   "printed_sets": [
+    "English AA-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "d0a6a5cb-ed89-11f0-a9ac-75683daf4649",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students in program courses will enter and participate in the academic community by first understanding the impact of professional discourse, the role of rhetoric, and the function of research.",
+    "Students in program courses will demonstrate the ability to access, read, interpret, analyze, and evaluate textual materials across traditions, genres, and media, with critical attention to both diversity and complexity."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students in program courses will enter and participate in the academic community by first understanding the impact of professional discourse, the role of rhetoric, and the function of research.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students in program courses will demonstrate the ability to access, read, interpret, analyze, and evaluate textual materials across traditions, genres, and media, with critical attention to both diversity and complexity.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students in program courses will develop both an awareness of different audiences and the persuasive skills needed to deliver effective written arguments and verbal presentations.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "A third program outcome is cut off in the text ('Students in program courses will develop both an awareness of different audiences and the persuasive skills needed to deliver effective written arguments a...');": "",
+   "it was not recorded because it is incomplete.": "",
+   "Reviewer should check the full page.": ""
+  }
+ }
 }

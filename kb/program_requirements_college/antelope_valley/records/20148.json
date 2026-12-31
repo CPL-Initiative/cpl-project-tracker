@@ -126,7 +126,8 @@
    "outcomes": [
     "Understand and apply ethics to effectively operate as a business manager within the global business environment.",
     "Prepare and analyze basic financial statements, financial ratios, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
-    "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including the effective use of appropriate technologies, written reports, and formal presentations."
+    "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including the effective use of appropriate technologies, written reports, and formal presentations.",
+    "Demonstrate an understanding of the legal and social environment of business, in particular civil and criminal law, consumer protection, contracts, employment and personal property rights."
    ],
    "careers": [
     "business",
@@ -441,5 +442,69 @@
   ]
  },
  "extracted_run": "45574354887",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=19",
+   "heading": "Learning Outcomes",
+   "printed_title": "General Business Cert",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "20148",
+   "printed_sets": [
+    "General Business Cert"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "e1e2866f-ca57-11f0-8f3d-ada0f8863d97",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Understand and apply ethics to effectively operate as a business manager within the global business environment.",
+    "Prepare and analyze basic financial statements, financial ratios, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+    "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including the effective use of appropriate technologies, written reports, and formal presentations."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Understand and apply ethics to effectively operate as a business manager within the global business environment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Prepare and analyze basic financial statements, financial ratios, and tax forms to assess opportunities and risks for the purpose of formulating and implementing business strategies.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate written, verbal, and nonverbal communication skills required for the workplace, including the effective use of appropriate technologies, written reports, and formal presentations.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate an understanding of the legal and social environment of business, in particular civil and criminal law, consumer protection, contracts, employment and personal property rights.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "Program Outcomes list is cut off: outcome 4 ends mid-sentence ('Demonstrate an understanding of the legal and social') and was not recorded;": "",
+   "any further outcomes are missing from the text.": ""
+  }
+ }
 }

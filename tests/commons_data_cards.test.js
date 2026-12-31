@@ -24,7 +24,7 @@ const SESSION = fs.readFileSync("cpl_session.js", "utf8");
 const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");
 const SRC = fs.readFileSync("commons_data.js", "utf8");
-const CARDS = fs.readFileSync("commons_data_cards.js", "utf8");
+const CARDS = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("commons_data_cards.js", "utf8");
 const REAL = JSON.parse(fs.readFileSync("kb/status/commons_data.json", "utf8"));
 const STATUS = { schema: 1, written_at: "2026-11-12T06:00:00Z", rows: [] };
 
@@ -40,7 +40,7 @@ const WITH_PLOS = FILED.filter((r) => (((r.record || {}).program || {}).outcomes
 // The newest committed read of its outcomes, so a later read moves the test with the card (a catalog read of November 4, outlines since December 31).
 const OUT_READ = fs.readdirSync("kb/course_outcomes").filter((n) => /columbia/.test(n) && !/^trial_/.test(n)).flatMap((n) => fs.readdirSync("kb/course_outcomes/" + n).filter((f) => /^read_.*\.json$/.test(f))
   .map((f) => { const d = JSON.parse(fs.readFileSync("kb/course_outcomes/" + n + "/" + f, "utf8")); return { run: String(d.run), at: d.at, system: d.system, kind: d.source_kind }; })).sort((a, b) => (a.at < b.at ? 1 : -1))[0];
-const OUT_WORDS = { elumen: "eLumen", elumen_public_view: "eLumen's public view" }[OUT_READ.system] + ": " + (OUT_READ.kind === "catalog" ? "the course pages of its public catalog" : "its course outline of record (COR) reports");
+const OUT_WORDS = { elumen: "eLumen", elumen_public_view: "eLumen" }[OUT_READ.system] + ": " + (OUT_READ.kind === "catalog" ? "the course pages of its public catalog" : "its course outline of record (COR) reports");
 const OUT_DAY = new Date(OUT_READ.at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" });
 // Who read them, in the card's words: each model a record names, and one name for all the records that a rule read with no model.
 const READ_BY = Array.from(new Set(FILED.map((r) => (/^none\b/.test(r.model || "") ? "rule (no model)" : r.model)).filter(Boolean))).sort();
@@ -124,6 +124,14 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
     readBy(pr)[0] === "eLumen catalog reader, " + FILED.length + " records." && JSON.stringify((readBy(pr)[1] || "").split(" and ").sort()) === JSON.stringify(READ_BY)
     && /GitHub Actions run 42471133430/.test(val(pr, "Workflow"))
     && /Nov 8, 2026/.test(val(pr, "Last run")) && val(pr, "Cost") === "$5.46", BEHIND + txt(pr));
+  /* Every college on file, with a page that would hand our code back unchanged: only the shared words may name a source. */
+  const raw = { platformWord: (v) => v || "", fmt: String, when: String, liveOf: () => ({}) }, code = /_|\b(other|handover|srweb|cams|internal)\b/;
+  const named = Object.values(REAL.colleges).map((c) => {
+    const got = x.w.CPL_COMMONS_DATA_CARDS._lanes(REAL, c, raw).filter((l) => l.key === "slos").map((l) => l.lines[0][1])
+      .concat(x.w.CPL_COMMONS_DATA_CARDS._sources(REAL, c, raw).filter((r) => r.key === "cms").map((r) => r.system + ". " + r.read));
+    return code.test(got.join(" ")) ? (c.name || c.slug) + ": " + got.join(" | ") : "";
+  }).filter(Boolean);
+  check("how, every college on file ⭐: the outcomes reader and the curriculum system are named in words, never by our code for a source", !named.length, named.slice(0, 3).join("; "));
   const sl = lane(x, "slos");
   check("how, held ⭐: course SLOs name the course outcomes reader, the newest read's source in words, its run and day, and no model cost",
     val(sl, "Run by") === "Course outcomes reader, reading " + OUT_WORDS && !/_/.test(val(sl, "Run by"))

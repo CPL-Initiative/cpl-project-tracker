@@ -4,7 +4,7 @@
 //     credential with neither; MAP's Mode of Learning N says an exhibit came from noncredit, and a title's word never does;
 //   - the two filters, their counts, titles and addresses, on the whole state's list, at a college and in a search;
 //   - the panel: the programs beside the list with school, program and region, a college's own region first, and their place
-//     on Adult Education and Noncredit CPL Starting Points, in the bar below and never on another page;
+//     on the Adult Ed page, in the bar below under its own name and never on another page;
 //   - a certification no college gives credit for is a row of its own with Request, which opens the Credential Catalog's own
 //     form; one a college has sent is Being reviewed; one a college credits is no request, and no second row;
 //   - the column fills where the list stands, a word being typed stays, and a file that never comes leaves the list whole.
@@ -118,7 +118,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   check("(3) how many of each, and the way to ask", /3 adult ed programs and 1 noncredit program teach toward it\. No California community college gives CPL for it yet\. Request/.test(txt(panel(p)).replace(/\.(?=[A-Z])/g, ". ")), txt(panel(p)).slice(0, 260));
   const away = [...panel(p).querySelectorAll("a")].pop();
   away.click(); await p.settle();
-  same("(3) ⭐ its place on the Adult Ed page opens in the bar below", [away.getAttribute("href"), bar(p).querySelector("iframe").getAttribute("src"), txt(bar(p).querySelector("h3")), opened], ["library/adult-ed-cpl-starting-points/#credential-medical-assistant-ccma", "library/adult-ed-cpl-starting-points/#credential-medical-assistant-ccma", "Adult Education and Noncredit CPL Starting Points", 0]);
+  same("(3) ⭐ its place on the Adult Ed page opens in the bar below", [away.getAttribute("href"), bar(p).querySelector("iframe").getAttribute("src"), txt(bar(p).querySelector("h3")), opened], ["library/adult-ed-cpl-starting-points/#credential-medical-assistant-ccma", "library/adult-ed-cpl-starting-points/#credential-medical-assistant-ccma", "Adult education and noncredit: CPL starting points", 0]);
   label().click(); await p.settle();
   check("(3) the label closes it, and keeps the keyboard's place", !panel(p) && p.w.document.activeElement === label());
   const under = row(p, "Medical assistant (CCMA)").querySelector(".cplpt-under button");

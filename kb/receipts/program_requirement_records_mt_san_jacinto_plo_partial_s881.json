@@ -1,0 +1,38 @@
+{
+ "session": "S881",
+ "college": "Mt. San Jacinto College",
+ "table": "public.program_requirement_records",
+ "status": "nothing to write",
+ "verdicts": "kb/program_outcomes_partial.json",
+ "migration": "kb/migrations/2026-12-31_s881_plo_partial.sql",
+ "rollback": "kb/migrations/2026-12-31_s881_plo_partial_rollback.sql",
+ "batch": "plo_partial_mt_san_jacinto_20261231",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_partial_mt_san_jacinto_20261231'",
+ "printed_sets": [],
+ "counts": {
+  "pairs_read": 1,
+  "completed": 0,
+  "split": 0,
+  "flag_only": 0,
+  "lists_that_stand": 1,
+  "rows": 0,
+  "outcomes_before": 0,
+  "outcomes_after": 0,
+  "held_and_not_printed": 0
+ },
+ "stands": [
+  {
+   "control_number": "41764",
+   "title": "Crime Scene Investigation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "differs",
+   "why": "the certificate's page prints its own list, which the record holds whole; the printed set is the list of the Administration of Justice department",
+   "holds": 5
+  }
+ ],
+ "rows": [],
+ "undo": "Nothing to undo: the batch plo_partial_mt_san_jacinto_20261231 holds no row.",
+ "live_select": "select json_object_agg(college, json_build_object('rows', n, 'outcomes', k)) from (select college, count(*) as n, sum(jsonb_array_length(record->'program'->'outcomes')) as k from public.program_requirement_records where checks->'plo_handover'->>'batch' like 'plo\\_partial\\_%' group by college) t;",
+ "live_select_expected": null,
+ "live_select_result": null
+}

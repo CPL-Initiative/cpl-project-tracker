@@ -40,7 +40,7 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 
 ## Status
 
-**LIVE (S879, Dec 25 and 26, 2026; Sam: *"Let's call it College Collections."*): College Collections (CC), the one Commons view, at `#commons`.** Steps 0 to 8 of the PR order are merged, [#5476](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5476) to [#5507](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5507): [plan](../../plans/college_collections_plan.md) · [brief](../../plans/college_collections_brief.md) · [lessons](../../college_collections_lessons.md). The build log and the lists' look before it (S872 to S877): [`roadmap_archive_12`](../../roadmap_archive_12.md). What stands:
+**LIVE (S879, Dec 25 and 26, 2026; Sam: *"Let's call it College Collections."*): College Collections (CC), the one Commons view, at `#commons`.** Since December 31 it opens on its own blue header with a path back to COBI, each card one row (*247 Subjects*; #6039, S881). [Plan](../../plans/college_collections_plan.md) · [brief](../../plans/college_collections_brief.md) · [lessons](../../college_collections_lessons.md). The build log and the lists' look before it (S872 to S877): [`roadmap_archive_12`](../../roadmap_archive_12.md). What stands:
 
 - **The files.** `commons_canonical_lists.js` draws the lists, AI Assist and the job rounds; `commons_jobs.js` is the one job table; `commons_addresses.js` the one table of old addresses; `commons_front.js` holds the model, the Collect bar and a course's panel.
 - **Every link is held.** `tests/cc_link_map.test.js` says where each one ends; `scripts/commons_clickthrough.js` presses 66 every night; `scripts/commons_clickthrough.json` says what each key number opens. A new number or link with no rule fails.

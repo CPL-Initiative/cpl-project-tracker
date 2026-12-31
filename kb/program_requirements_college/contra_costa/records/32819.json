@@ -142,7 +142,8 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Students will demonstrate the ability to write a persuasive research paper that includes the elements of argument thesis, major claims supported with research, refutation of counterarguments, in-text citation, and end-of paper documentation of sources in Modern Language Association format.",
-    "Students will demonstrate the ability to read critically and analyze works representing the four major literary forms: novels, short stories, poetry and drama. Further, students will have gained knowledge of major writers"
+    "Students will demonstrate the ability to read critically and analyze works representing the four major literary forms: novels, short stories, poetry and drama. Further, students will have gained knowledge of major writers and their works, as well as the ability to understand and apply appropriate literary terms and elements to literary analysis.",
+    "Students will develop critical thinking by distinguishing between inductive and deductive reasoning as well as by identifying and describing logical fallacies."
    ],
    "careers": [
     "Administrative officer",
@@ -294,5 +295,61 @@
    "The Recommended Sequence section repeats courses from the requirement lists and was not recorded as separate blocks."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=56",
+   "heading": "Learning Outcomes",
+   "printed_title": "English",
+   "printed_award": "Associate of Arts (A.A.) for Transfer",
+   "printed_control_number": "32819",
+   "printed_sets": [
+    "English - A.A.-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "5199f4ef-593c-11f1-bbb6-2fef91fd9462",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will demonstrate the ability to write a persuasive research paper that includes the elements of argument thesis, major claims supported with research, refutation of counterarguments, in-text citation, and end-of paper documentation of sources in Modern Language Association format.",
+    "Students will demonstrate the ability to read critically and analyze works representing the four major literary forms: novels, short stories, poetry and drama. Further, students will have gained knowledge of major writers"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate the ability to write a persuasive research paper that includes the elements of argument thesis, major claims supported with research, refutation of counterarguments, in-text citation, and end-of paper documentation of sources in Modern Language Association format.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate the ability to read critically and analyze works representing the four major literary forms: novels, short stories, poetry and drama. Further, students will have gained knowledge of major writers and their works, as well as the ability to understand and apply appropriate literary terms and elements to literary analysis.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will develop critical thinking by distinguishing between inductive and deductive reasoning as well as by identifying and describing logical fallacies.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The second program outcome appears cut off at the end of the text ('Further, students will have gained knowledge of major writers');": "",
+   "copied as printed.": ""
+  }
+ }
 }

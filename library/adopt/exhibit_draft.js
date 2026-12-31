@@ -75,7 +75,7 @@
       return p[0] === "Competencies" ? "<details><summary>" + p[0] + " (" + d.competencies + ", optional)</summary>" + rows + "</details>" : "<h3>" + p[0] + "</h3>" + rows;
     }
     return '<section class="exd" id="ev-exhibit"><h2>MAP exhibit draft</h2><p>In MAP, open Articulations, MAP Exhibit Management, then Create a New Exhibit. <a href="' + GUIDE + '">Training guide</a></p>'
-      + (d.credited ? "<p>Search MAP first: " + (d.credited === 1 ? "a college awards" : d.credited + " colleges award") + " CPL for it already, and their exhibit can be adopted.</p>" : "")
+      + (d.credited ? "<p>Search MAP first: " + (d.credited === 1 ? "a college gives" : d.credited + " colleges give") + " CPL for it already, and their exhibit can be adopted.</p>" : "")
       + '<p><button type="button" class="word" data-exd="all">Copy all</button> <span class="exd-n" role="status"></span></p>' + d.parts.map(part).join("")
       + "<p>" + (d.about ? "CPL-AI wrote the description. " : "") + "Your college adds the hours, the TOP, SOC and CIP codes, the dates and any notes. The MAP team reviews a new exhibit in up to a week.</p></section>";
   }

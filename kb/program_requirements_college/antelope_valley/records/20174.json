@@ -122,7 +122,12 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment."
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment.",
+    "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body construction.",
+    "Evaluate, analyze and repair damaged automotive body panels/structures using body solder, fiberglass and plastic composite materials.",
+    "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+    "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coatings to industry standards.",
+    "Evaluate, analyze, color-sand and final detail a vehicle for customer delivery to industry standard."
    ],
    "careers": [
     "Automotive collision repair"
@@ -249,5 +254,82 @@
   ]
  },
  "extracted_run": "45574354887",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=12",
+   "heading": "Learning Outcomes",
+   "printed_title": "Automotive Collision Repair and Refinishing Specialist Cert",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "20174",
+   "printed_sets": [
+    "Automotive Collision Repair & Refinishing Specialist Cert"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "47469646-ca53-11f0-8f3d-839e3fa844d4",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body construction.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate, analyze and repair damaged automotive body panels/structures using body solder, fiberglass and plastic composite materials.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedures.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coatings to industry standards.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Evaluate, analyze, color-sand and final detail a vehicle for customer delivery to industry standard.",
+    "lines": [
+     9
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The Program Outcomes list is cut off mid-sentence in outcome 2 ('...to join automotive shee');": "",
+   "only the complete outcome 1 is recorded.": "",
+   "Further outcomes may exist beyond the cut.": ""
+  }
+ }
 }

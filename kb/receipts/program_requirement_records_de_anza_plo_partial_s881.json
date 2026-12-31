@@ -1,0 +1,201 @@
+{
+ "session": "S881",
+ "college": "De Anza College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "verdicts": "kb/program_outcomes_partial.json",
+ "migration": "kb/migrations/2026-12-31_s881_plo_partial.sql",
+ "rollback": "kb/migrations/2026-12-31_s881_plo_partial_rollback.sql",
+ "batch": "plo_partial_de_anza_20261231",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_partial_de_anza_20261231'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/de_anza.json"
+ ],
+ "counts": {
+  "pairs_read": 2,
+  "completed": 2,
+  "split": 0,
+  "flag_only": 0,
+  "lists_that_stand": 0,
+  "rows": 2,
+  "outcomes_before": 7,
+  "outcomes_after": 10,
+  "held_and_not_printed": 0
+ },
+ "stands": [],
+ "rows": [
+  {
+   "control_number": "31820",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "application": "own_page",
+   "rule": "own_page_own_number",
+   "printed": "political-science-for-transfer-fall-2026",
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/political-science-for-transfer-fall-2026",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Evaluate how political decisions are shaped by institutions and processes",
+    "Assess the impact of political decisions on individuals and groups"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Evaluate how political decisions are shaped by institutions and processes",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess the impact of political decisions on individuals and groups",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the capacity to critically analyze and apply political values",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the capacity to participate effectively in the political process",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Evaluate how political decisions are shaped by institutions and processes",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Assess the impact of political decisions on individuals and groups",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "46315",
+   "title": "Statistics",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "application": "own_page",
+   "rule": "own_page_own_number",
+   "printed": "statistics-fall-2026",
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/statistics-fall-2026",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Interpret and summarize univariate and multivariate data using appropriate descriptive statistics and graphical displays",
+    "Apply statistical methods such as hypothesis testing, confidence intervals, regression and ANOVA to analyze data in scientific, social and engineering contexts",
+    "Use computational tools and statistical software to perform data analysis and simulation, emphasizing reproducibility and accuracy",
+    "Design and execute a statistical investigation, including data collection, cleaning, modeling and interpretation, demonstrating awareness of ethical considerations",
+    "Evaluate critically the statistical arguments presented in academic studies, media or professional reports by identifying assumptions, limitations and potential sources of bias"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Interpret and summarize univariate and multivariate data using appropriate descriptive statistics and graphical displays",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply statistical methods such as hypothesis testing, confidence intervals, regression and ANOVA to analyze data in scientific, social and engineering contexts",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use computational tools and statistical software to perform data analysis and simulation, emphasizing reproducibility and accuracy",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Design and execute a statistical investigation, including data collection, cleaning, modeling and interpretation, demonstrating awareness of ethical considerations",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate critically the statistical arguments presented in academic studies, media or professional reports by identifying assumptions, limitations and potential sources of bias",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Communicate statistical findings clearly and effectively in written, visual and oral formats to both technical and nontechnical audiences",
+     "lines": [
+      8
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Interpret and summarize univariate and multivariate data using appropriate descriptive statistics and graphical displays",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Apply statistical methods such as hypothesis testing, confidence intervals, regression and ANOVA to analyze data in scientific, social and engineering contexts",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Use computational tools and statistical software to perform data analysis and simulation, emphasizing reproducibility and accuracy",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    },
+    {
+     "text": "Design and execute a statistical investigation, including data collection, cleaning, modeling and interpretation, demonstrating awareness of ethical considerations",
+     "is": "same",
+     "printed": [
+      4
+     ]
+    },
+    {
+     "text": "Evaluate critically the statistical arguments presented in academic studies, media or professional reports by identifying assumptions, limitations and potential sources of bias",
+     "is": "same",
+     "printed": [
+      5
+     ]
+    }
+   ],
+   "not_printed": []
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-31_s881_plo_partial_rollback.sql through kb/migrations/.apply: its De Anza College statement gives the 2 rows the lists they held before, each found by checks->'plo_handover'->>'batch' = 'plo_partial_de_anza_20261231'.",
+ "live_select": "select json_object_agg(college, json_build_object('rows', n, 'outcomes', k)) from (select college, count(*) as n, sum(jsonb_array_length(record->'program'->'outcomes')) as k from public.program_requirement_records where checks->'plo_handover'->>'batch' like 'plo\\_partial\\_%' group by college) t;",
+ "live_select_expected": {
+  "rows": 2,
+  "outcomes": 10
+ },
+ "live_select_result": null
+}

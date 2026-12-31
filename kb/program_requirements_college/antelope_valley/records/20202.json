@@ -123,7 +123,9 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
-    "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmentally appropriate practices and positive learning outcomes."
+    "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmentally appropriate practices and positive learning outcomes.",
+    "Students will develop strategies that promote respectful, reciprocal partnerships between program teachers, families, and their communities.",
+    "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession."
    ],
    "careers": [
     "Early Childhood and School-Aged Child Care",
@@ -336,5 +338,67 @@
   ]
  },
  "extracted_run": "45612549421",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=32",
+   "heading": "Learning Outcomes",
+   "printed_title": "School-Aged Child Care Cert",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "20202",
+   "printed_sets": [
+    "School-Aged Child Care Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "3d450ca1-ca5d-11f0-8f3d-6ba7e678b04c",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmentally appropriate practices and positive learning outcomes."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmentally appropriate practices and positive learning outcomes.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will develop strategies that promote respectful, reciprocal partnerships between program teachers, families, and their communities.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The Program Outcomes list is cut off: a third outcome begins with 'Stude' and is truncated, so only the first two complete outcomes are recorded.": ""
+  }
+ }
 }

@@ -736,7 +736,7 @@ def _():
     assert not re.search(r"open\([^)]*token|print\([^)]*_token", src), "the token reaches a file or a log"
 
 
-@check("a guest tenant whose catalog pages are filed is the college those pages belong to (S881, the seven)")
+@check("a guest tenant whose catalog pages are filed is the college those pages belong to (S881, the seven, then three more)")
 def _():
     seen = {}
     for t, slug in R.GUEST_TENANTS.items():
@@ -746,7 +746,7 @@ def _():
             asked = {m.group(1) for r in doc["rows"] for m in [re.search(r"[?&]tenant=([^&]+)", r.get("report") or "")] if m}
             assert asked <= {t + ".elumenapp.com"}, (path, asked)
             seen[t] = slug
-    assert {"cabrillo", "dvc", "mjc", "mission", "lmc", "ltcc", "gocolumbia"} <= set(seen), sorted(seen)
+    assert {"cabrillo", "dvc", "mjc", "mission", "lmc", "ltcc", "gocolumbia", "ccc", "siskiyous", "redwoods"} <= set(seen), sorted(seen)
 
 
 def _two_colleges():

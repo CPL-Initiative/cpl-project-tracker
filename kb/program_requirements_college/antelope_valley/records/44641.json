@@ -122,7 +122,10 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Develop computational skills relevant to solving problems in biology."
+    "Develop computational skills relevant to solving problems in biology.",
+    "Develop relevant skills in math, statistics and biology that enable success in the field of bioinformatics.",
+    "Gain research skills that allow them to apply their academic training to real-world problems.",
+    "Develop written and oral communication skills that are crucial to articulating research goals and reporting research results."
    ],
    "careers": []
   },
@@ -247,5 +250,68 @@
    "The description mentions 'careers that require the interpretation and analysis of large amounts of biological data' but names no specific career, so careers is empty."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=49",
+   "heading": "Learning Outcomes",
+   "printed_title": "Computational Biology Cert",
+   "printed_award": null,
+   "printed_control_number": "44641",
+   "printed_sets": [
+    "Computational Biology Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "8afbd0c3-feb1-11ef-80b4-13c88a91ae0c",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Develop computational skills relevant to solving problems in biology."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Develop computational skills relevant to solving problems in biology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop relevant skills in math, statistics and biology that enable success in the field of bioinformatics.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Gain research skills that allow them to apply their academic training to real-world problems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop written and oral communication skills that are crucial to articulating research goals and reporting research results.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The Program Outcomes list is cut off: outcome 2 ends mid-word ('...that enable success in th').": "",
+   "It was not recorded, to avoid completing it;": "",
+   "a reviewer should check the full text.": ""
+  }
+ }
 }

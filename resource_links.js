@@ -135,7 +135,8 @@
     if (!D) build();
     if (!D.open) from = by || document.activeElement;   // the window's own Common terms opens nothing new
     goal = part === "terms" ? "terms" : "cpl";
-    if (!frame.getAttribute("src")) frame.src = at("fact-sheet/") + "#what-is-cpl";
+    // On the Fact Sheet itself the frame's address differs by a word: a browser may leave a page out of a frame of its own.
+    if (!frame.getAttribute("src")) frame.src = at("fact-sheet/") + (location.href.split("#")[0] === at("fact-sheet/") ? "?window" : "") + "#what-is-cpl";
     if (!D.open) { if (D.showModal) D.showModal(); else D.setAttribute("open", ""); tone(); }
     seek();
     D.querySelector(goal === "terms" ? "#cpllk-terms" : "#cpllk-h").focus({ preventScroll: true });

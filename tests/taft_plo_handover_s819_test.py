@@ -220,7 +220,7 @@ check(receipt["live_select_result"] is None or isinstance(receipt["live_select_r
 # fails this file (tests/every_test_runs_test.py, "run by").
 import subprocess  # noqa: E402
 from concurrent.futures import ThreadPoolExecutor  # noqa: E402
-CHILDREN = ("program_outcomes_add_test.py", "elumen_guest_programs_test.py", "program_records_read_again_test.py",
+CHILDREN = ("program_outcomes_add_test.py", "program_outcomes_partial_test.py", "elumen_guest_programs_test.py", "program_records_read_again_test.py",
              "program_records_wrong_page_test.py", "program_records_wrong_page_2_test.py", "citrus_records_s881_test.py")
 # Each is its own program and reads only files, so they run side by side; what each printed stays together.
 with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 2)) as pool:

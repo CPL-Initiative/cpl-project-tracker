@@ -1,0 +1,108 @@
+{
+ "_about": "Shasta College: the 5 courses whose objectives the reader took from a topic of the course content, each at the address the site's own list gives it (S881). kb/_course_outcomes_read.py own_section reads them under the report's own words.",
+ "url": "https://shasta.curriqunet.com/",
+ "report_title": "outline",
+ "host": "shasta",
+ "source": [
+  "kb/course_outline_index/index_42972399224.json"
+ ],
+ "index": {
+  "ADJU 20": [
+   {
+    "course_id": 4020,
+    "title": "Principles of Investigation",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4020?entityType=Course&reportId=1"
+    ]
+   }
+  ],
+  "AGEH 38": [
+   {
+    "course_id": 4834,
+    "title": "Landscape and Turf Management",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4834?entityType=Course&reportId=1"
+    ]
+   }
+  ],
+  "FIRS 104": [
+   {
+    "course_id": 5226,
+    "title": "Fire Fighter Academy",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5226?entityType=Course&reportId=1"
+    ]
+   }
+  ],
+  "FTWO 125": [
+   {
+    "course_id": 5225,
+    "title": "Wildland Firefighting - Firing Operations CA-219",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5225?entityType=Course&reportId=1"
+    ]
+   }
+  ],
+  "FIRS 70": [
+   {
+    "course_id": 4659,
+    "title": "Fire Protection Organization",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4659?entityType=Course&reportId=1"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ADJU 20",
+   "title": "Principles of Investigation",
+   "course_id": 4020,
+   "report": "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4020?entityType=Course&reportId=1",
+   "named_by": [
+    "shasta"
+   ]
+  },
+  {
+   "code": "AGEH 38",
+   "title": "Landscape and Turf Management",
+   "course_id": 4834,
+   "report": "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4834?entityType=Course&reportId=1",
+   "named_by": [
+    "shasta"
+   ]
+  },
+  {
+   "code": "FIRS 104",
+   "title": "Fire Fighter Academy",
+   "course_id": 5226,
+   "report": "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5226?entityType=Course&reportId=1",
+   "named_by": [
+    "shasta"
+   ]
+  },
+  {
+   "code": "FIRS 70",
+   "title": "Fire Protection Organization",
+   "course_id": 4659,
+   "report": "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4659?entityType=Course&reportId=1",
+   "named_by": [
+    "shasta"
+   ]
+  },
+  {
+   "code": "FTWO 125",
+   "title": "Wildland Firefighting - Firing Operations CA-219",
+   "course_id": 5225,
+   "report": "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5225?entityType=Course&reportId=1",
+   "named_by": [
+    "shasta"
+   ]
+  }
+ ]
+}

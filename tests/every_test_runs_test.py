@@ -81,6 +81,10 @@ UNRUN = {
         "run by tests/sjcc_outline_slo_end_test.py",
     "program_outcomes_add_test.py":
         "run by tests/taft_plo_handover_s819_test.py",
+    "program_outcomes_partial_test.py":
+        "run by tests/taft_plo_handover_s819_test.py",
+    "program_outcomes_partial_sql_proof.py":
+        "needs a Postgres server (initdb, pg_ctl, psql); a session runs it before the statement is applied, and it passed on 2026-12-31",
     "elumen_guest_programs_test.py":
         "run by tests/taft_plo_handover_s819_test.py",
     "program_records_read_again_test.py":

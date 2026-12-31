@@ -1154,6 +1154,16 @@ def _():
     assert rec["held_back"] == 2 and rec["held_back_never_posted"] == 0 and never == [], (rec, never)
 
 
+def _never_of(tmp, kind):
+    """held_back_never_posted(kind) over that folder's receipts and reads."""
+    saved = (load.OUT_DIR, load.RECEIPTS, load.RECORDS)
+    load.OUT_DIR, load.RECEIPTS, load.RECORDS = (os.path.join(tmp, x) for x in ("course_outcomes", "receipts", "program_requirements_college"))
+    try:
+        return load.held_back_never_posted(kind)
+    finally:
+        load.OUT_DIR, load.RECEIPTS, load.RECORDS = saved
+
+
 def _stand_in(code, at="2026-12-31T12:00:00+00:00", flags=("statewide_template",)):
     """A live objective row that is not the college's own: the statewide outline's text for a common course."""
     return {"id": 900, "college": "Hx College", "course_code": code, "kind": "objective", "read_run": 20261231, "loaded_at": at,
@@ -1194,6 +1204,30 @@ def _():
     assert code == 0 and rec["posted"] == 0 and rec["inserted"] == 0, "the same load again adds nothing"
 
 
+@check("GUARD: kind=missing_slo posts the SLOs the college lacks and no objective: each objective it holds back is counted, "
+       "and named where the college has none on file (S881; Diablo Valley's INTD 050NC prints a form note in that place)")
+def _():
+    tmp, table = _held_case(), []
+    first = os.path.join(tmp, "course_outcomes", "hx", "read_2_p1of1.json")
+    os.rename(first, first + ".later")            # load 11 ran before read 2 was filed: ART 1's SLOs alone
+    code, _, _, _ = _held_load(tmp, "11", table)
+    os.rename(first + ".later", first)
+    assert code == 0 and [(r["course_code"], r["kind"]) for r in table] == [("ART 1", "slo")], table
+    code, rec, text, never = _held_load(tmp, "12", table, "--kind", "missing_slo")
+    assert code == 0 and [(k["course_code"], k["kind"]) for k in rec["inserted_keys"]] == [("ART 2", "slo")], rec["inserted_keys"]
+    assert rec["kind"] == "missing_slo" and rec["held_back"] == 3, "two objective rows and ART 1's SLOs on file: %s" % rec["held_back"]
+    assert [(r["course_code"], r["kind"]) for r in rec["held_back_never_posted_rows"]] == [
+        ("ART 1", "objective"), ("ART 2", "objective")], rec["held_back_never_posted_rows"]
+    assert [(x["kind"], x["courses"]) for x in rec["left_rows"]] == [("slo", ["ART 1"])], rec["left_rows"]
+    assert "to post, 1 slo, 0 objective row(s); skipped, 1 slo, 0 objective row(s)" in text, text
+    assert "never posted (the table holds no such row for the course): 2 objective row(s)" in text, text
+    assert never == [], "its SLOs are posted; the queue offers no load of them"
+    assert ("ART 2", "hx") in {(r["course_code"], r["host"]) for r in _never_of(tmp, "objective")}, "the receipt forgets the held objectives"
+    code, rec, _, _ = _held_load(tmp, "13", table, "--kind", "missing_slo")
+    assert code == 0 and rec["posted"] == 0, "the same load again adds nothing"
+    assert "objective" not in rec["rollback_by_key_if_error"] if rec.get("rollback_by_key_if_error") else True
+
+
 @check("GUARD: a statewide substitute holds no older read's objectives back, and a misfiled row is not the college's own (S881)")
 def _():
     row = {"college": "Hx College", "course_code": "ART 1", "kind": "objective", "read_run": "2", "source_url": "u",
@@ -1222,6 +1256,29 @@ def _():
         assert load.never_posted([dict(row, course_code="ACCT 001A")], "h", {load._posted_key("De Anza College", "ACCT 1A", None)}) == []
     finally:
         load.code_moves = saved
+
+
+@check("Las Positas College's 1,526 outline rows link its public outline report (S881): each takes the page, the list and the "
+       "run a load files from the read of December 31, 2026, and both SQL files name every row")
+def _():
+    stem = os.path.join(ROOT, "kb", "migrations", "2026-12-31_s881_outline_links")
+    rec = json.load(open(stem + "_receipt.json", encoding="utf-8"))
+    run, link = rec["read_run after"], rec["link"].replace("<report>", rec["report"]["after"])
+    paths = glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "laspositas", "read_%s_p*.json" % run))
+    filed = {(r["course_code"], r["kind"], r["source_url"]): r for r in load.rows_from(paths, "laspositas")[0]}
+    changed = [dict(zip(rec["columns"], x)) for x in rec["changed"]]
+    assert len(filed) == len(changed) == len({c["id"] for c in changed}) == rec["rows"] == 1526, (len(filed), len(changed))
+    for c in changed:
+        r = filed.pop((c["course_code"], c["kind"], link.replace("<page>", c["page"])))
+        assert (r["fingerprint"], r["read_run"]) == (c["md5 after"], run), c
+    assert not filed
+    new_text = {c["id"] for c in changed if c["md5 before"] != c["md5 after"]}
+    assert new_text == {w["id"] for w in rec["reworded"]} and len(new_text) == 6, new_text
+    assert all(load.fingerprint(w[side]["outcomes"]) == w[side]["md5"] for w in rec["reworded"] for side in ("before", "after"))
+    for path in (stem + ".sql", stem + "_rollback.sql"):
+        said = open(path, encoding="utf-8").read()
+        assert "-- declared-rows: public.course_outcomes 1526\n" in said, path
+        assert set(map(int, re.findall(r"^  \((\d+), '[0-9a-f]{32}', '", said, re.M))) >= {c["id"] for c in changed}, path
 
 
 # ── One outline for a family of courses (S881, 2026-12-31) ──────────────────────────────────────────────────
@@ -1321,6 +1378,75 @@ def _():
     assert load.family_split([row], {key: [{"flags": ["statewide_template"]}]}) == ([row], []), "a substitute is not its own"
     plain = dict(row, flags=[])
     assert load.family_split([plain], {key: [{"flags": []}]}) == ([plain], []), "only family rows are held here"
+
+
+@check("GUARD: a page read again gives its newest read's lists alone: Shasta's FIRS 70 loads its own objectives, never the topic an "
+       "older read filed; a list found again stays, and a read asked for another college drops nothing")
+def _():
+    page = "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4659?entityType=Course&reportId=1"
+    topic = ["Fire service history", "Station duties"]
+    own = ["Recognize the components of career preparation and goal setting.", "Complete a job application."]
+    slo = ["Identify fire department resource capabilities.", "Describe the elements of fire protection."]
+
+    def doc(run, at, objectives, outcomes=slo, slugs="shasta", status=200, collects=("slo", "objective")):
+        return {"run": run, "at": at, "slugs": slugs, "part": 1, "of": 1, "complete": True, "collects": list(collects), "rows": [
+            {"code": "FIRS 70", "title": "Fire Protection Organization", "course_id": 4659, "report": page, "named_by": ["shasta"],
+             "status": status, "shape": "list" if outcomes else "none", "heading": "Student Learning Outcomes", "lead": None,
+             "outcomes": outcomes, "maps_to": None, "fingerprint": load.fingerprint(outcomes) if outcomes else None,
+             "objectives": objectives, "objectives_heading": "Objectives" if objectives else None, "objectives_lead": None,
+             "objectives_fingerprint": load.fingerprint(objectives) if objectives else None}]}
+
+    def rows(*docs):
+        with tempfile.TemporaryDirectory() as folder:
+            paths = []
+            for d in docs:
+                paths.append(os.path.join(folder, "read_%s_p1of1.json" % d["run"]))
+                json.dump(d, open(paths[-1], "w"))
+            got, left = load.rows_from(paths, "shasta")
+        return sorted((r["kind"], r["outcomes"][0], r["read_run"]) for r in got), [(x.get("kind"), x["why"]) for x in left]
+    old = doc("43168135589", "2026-11-11T09:00:00Z", topic)
+    new = doc("53046982126", "2026-12-31T22:18:43Z", own)
+    again = [("objective", "read 53046982126 opened the page again and holds another list")]
+    want = [("objective", own[0], "53046982126"), ("slo", slo[0], "43168135589")]   # a list found twice keeps its first run
+    assert rows(old, new) == (want, again), rows(old, new)
+    assert rows(new, old)[0][0] == want[0] and rows(new, old)[1] == again, rows(new, old)   # the date decides, not the order
+    gone = rows(old, doc("53046982126", "2026-12-31T22:18:43Z", []))
+    assert gone == ([want[1]], [("objective", "read 53046982126 opened the page again and finds no list of this kind on it")]), gone
+    for newer in (doc("53046982126", "2026-12-31T22:18:43Z", own, slugs="lassen"), doc("53046982126", "2026-12-31T22:18:43Z", [], outcomes=[], status=500)):
+        assert ("objective", topic[0], "43168135589") in rows(old, newer)[0], rows(old, newer)
+    one = doc("53046982126", "2026-12-31T22:18:43Z", own, outcomes=[], collects=("objective",))
+    assert want[1] in rows(old, one)[0], ("a read of objectives alone says nothing of the SLOs", rows(old, one))
+
+
+TOPIC_ROWS = os.path.join(ROOT, "kb", "migrations", "2026-12-31_s881_own_objectives")
+
+
+@check("the 28 objective rows that held a topic of the content (S881): each takes the list a load files from the two reads of "
+       "its page, no load files the older one, and each SQL file carries the receipt's lists")
+def _():
+    rec = json.load(open(TOPIC_ROWS + "_receipt.json", encoding="utf-8"))
+    changed, gone = rec["updated"], [e["row"] for e in rec["deleted"]]
+    assert len(changed) + len(gone) == rec["rows_read"] == 28, (len(changed), len(gone))
+    filed = {}
+    for college, host in rec["folders"].items():
+        runs = {e["before"]["read_run"] for e in changed if e["college"] == college} | {
+            str(r["read_run"]) for r in gone if r["college"] == college} | {r["run"] for r in rec["reads"] if r["college"] == college}
+        paths = [p for run in sorted(runs) for p in glob.glob(os.path.join(ROOT, "kb", "course_outcomes", host, "read_%s_p*.json" % run))]
+        assert len({os.path.basename(p).split("_")[1] for p in paths}) == len(runs), (college, runs)
+        for r in load.with_marks([x for x in load.rows_from(paths, host)[0] if x["kind"] == "objective"]):
+            filed.setdefault((r["college"], r["course_code"], r["source_url"]), []).append(r)
+    for e in changed:
+        page = filed.get((e["college"], e["course_code"], e["source_url"])) or []
+        assert [{k: r.get(k) for k in e["after"]} for r in page] == [e["after"]], (e["college"], e["course_code"])
+        assert e["before"]["fingerprint"] == load.fingerprint(e["before"]["outcomes"]), e["course_code"]
+    assert not [r["course_code"] for r in gone if filed.get((r["college"], r["course_code"], r["source_url"]))]
+    for path, side, other in ((TOPIC_ROWS + ".sql", "after", "before"), (TOPIC_ROWS + "_rollback.sql", "before", "after")):
+        said = open(path, encoding="utf-8").read()
+        lists = {r["id"]: r for r in json.loads(said.split("$j$")[1])}
+        assert {i: {k: r[k] for k in e[side]} for (i, r), e in zip(sorted(lists.items()), sorted(changed, key=lambda e: e["id"]))} == {
+            e["id"]: e[side] for e in changed}, path
+        assert all("(%d, " % e["id"] in said and e[other]["fingerprint"] in said for e in changed), path
+        assert "-- declared-rows: public.course_outcomes 28\n" in said, path
 
 
 def main():

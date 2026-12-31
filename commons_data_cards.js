@@ -53,7 +53,16 @@
     var lv = H.liveOf(M, c);
     return lv && lv.programs && lv.programs.active != null ? lv.programs.active : null;
   }
-  function outlineWord(kind) { return kind === "catalog" ? "the course pages of its public catalog" : "its course outline of record (COR) reports"; }
+  function outlineWord(kind, system) {
+    return kind === "catalog" ? "the course pages of its public catalog" : system === "program_page" ? "its program pages"
+      : /^(oats_xlsx|slo_report|slo_spreadsheet_pdf)$/.test(system || "") ? "its list of SLOs" : "its course outline of record (COR) reports";
+  }
+  /* The system in the words every page uses (outcome_source_words.js), "" where our name for it tells the reader nothing.
+     A curriculum system the registry names (CurrIQunet, Coursedog) already stands in its own words. */
+  function systemWord(H, v) {
+    var N = window.CPL_OUTCOME_SOURCE, w = N ? N.word(v) : "";
+    return w || (/^[A-Z]|^eLumen$/.test(v || "") ? H.platformWord(v) : "");
+  }
 
   /* ── How it's collected: one block per lane ── */
   function lanes(M, c, H) {
@@ -84,7 +93,7 @@
     /* Course SLOs and objectives: the course outcomes reader, which opens pages and calls no model. */
     var lo = ((H.liveOf(M, c) || {}).outcomes) || {}, sloR = top.slo_reader || {};
     if (sr) L.push({ key: "slos", label: "Course SLOs and objectives", state: "Held", word: ["SLO and objective courses", { k: "slos" }],
-      lines: [["Run by", "Course outcomes reader, reading " + (H.platformWord(sr.system) || "the outline system") + ": " + outlineWord(sr.source_kind)],
+      lines: [["Run by", "Course outcomes reader, reading " + (systemWord(H, sr.system) ? systemWord(H, sr.system) + ": " : "") + outlineWord(sr.source_kind, sr.system)],
         ["Workflow", (sloR.workflow || NOT) + (sr.run ? "; GitHub Actions run " + sr.run : "")],
         ["Last run", sr.at ? H.when(sr.at) : NOT], ["Cost", String(sloR.cost || NOT).split(": ")[0]]] });
     else if (lo.slo_courses || lo.objective_courses) L.push({ key: "slos", label: "Course SLOs and objectives", state: "Held", word: ["SLO and objective courses", { k: "slos" }],
@@ -135,8 +144,8 @@
     R.push({ key: "sis", label: "Student information system (SIS)", system: "Not known", read: "Not read yet" });
     var os = (c.outline_system || [])[0];
     R.push({ key: "cms", label: "Curriculum system (course outlines)",
-      system: os ? H.platformWord(os) : g.course_outline_link ? "Not known; a public curriculum view is on record" : "Not known",
-      read: os && sr ? "Read directly: " + outlineWord(sr.source_kind) : os ? "Read directly" : "Not read yet" });
+      system: systemWord(H, os) ? systemWord(H, os) : g.course_outline_link ? "Not known; a public curriculum view is on record" : "Not known",
+      read: os && sr ? "Read directly: " + outlineWord(sr.source_kind, sr.system) : os ? "Read directly" : "Not read yet" });
     R.push({ key: "catalog", label: "Catalog platform", system: c.platform ? H.platformWord(c.platform) : "Not known",
       read: c.platform ? "Read directly: " + (c.platform === "pdf" ? "the catalog PDF" : "its public catalog pages") : "Not read yet" });
     var m = maps(M, c, H), held = (k.maps || {}).held || 0;

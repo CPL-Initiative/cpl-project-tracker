@@ -28,6 +28,11 @@ the lists they are for, in kb/program_outcomes_places/<slug>.json.
 Guard: tests/program_outcomes_add_test.py.
 """
 SETS_OF_THE_PROGRAM = {
+    # Antelope Valley, lists completed 2026-12-31. The A.S. in both trades prints the two trades' sets, and the others are
+    # the program's own under a shorter or a longer name.
+    ("02150", "Air Conditioning Specialist AS"), ("02150", "Refrigeration Specialist AS"), ("20165", "Air Conditioning Spec Cert"),
+    ("41820", "Metrology Sciences for Aerospace Manufacturing (MSAM)"), ("44647", "Case Management Work Readiness Cert"),
+    ("41924", "Advanced ESL Certificate"),
     # Antelope Valley. Air Conditioning & Refrigeration (20166) prints the sets of the two trades it joins.
     ("35323", "High Intermediate ESL Cert"), ("18019", "Math and Science - Option 1 AA"), ("36538", "Film, TV, Electronic AS-T"),
     ("45885", "Research Fundamentals Skills Certificate"), ("20166", "Air Conditioning Spec Cert"),

@@ -1,0 +1,96 @@
+{
+ "run": "53049253401",
+ "index": "kb/course_outline_index/index_riohondo_objectives_s881.json",
+ "host": "https://riohondo.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "rio_hondo",
+ "part": 1,
+ "of": 1,
+ "wanted": 1,
+ "slice": 1,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2026-12-31T22:37:15Z",
+ "complete": true,
+ "summary": {
+  "read": 1,
+  "shapes": {
+   "list": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 3
+ },
+ "rows": [
+  {
+   "code": "THTR 231",
+   "title": "Principles of Directing II",
+   "course_id": 3818,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3818?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3818?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8760,
+   "text_cut": false,
+   "html_chars": 661409,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Presented with a play rehearsal, students will appropriately utilize levels to create stage scenes with variety.",
+    "Presented with a play rehearsal, students will correctly identify director's beats.",
+    "Presented with a play rehearsal, students will appropriately utilize stage planes to create stage scenes with variety."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f4f8cdb527176fe2e3531438e9cfc0d5",
+   "objectives": [
+    "Demonstrate the ability to block scenes for proscenium, thrust and arena spaces.",
+    "Demonstrate the means for achieving emphasis on stage using stage areas, levels, contrast, isolation, focus, line, triangles, scenic reinforcement, light, color, movement and speech.",
+    "Demonstrate how to arrange a scene by director’s beats.",
+    "Identify objectives, obstacles and actions of a character in a play.",
+    "Demonstrate the use of tempo and rhythm to establish variety and mood in a scene."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "62875d1ab479f249738165bf641a7cfe",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "OBJECTIVES",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ],
+   "page_words": {
+    "objective": {
+     "content_topic": [
+      "Objectives",
+      "Develop psychological relationships between the characters in a play.",
+      "Define motivations, obstacles and actions with the actor for each character.",
+      "Budget",
+      "A budget will be presented for a full production.",
+      "Rehearsal Process",
+      "Research",
+      "Schedule",
+      "Environment",
+      "The director’s book",
+      "A book will be prepared for a scene that includes blocking, prop lists, play problems, ground plan, costume plots, character analysis, casting considerations and cues.",
+      "Lab Outline:",
+      "Students work on exercises that focus on staging and picturization in small groups and then share them with the rest of the class and the instructor. Students work on scenes and share rehearsals with each other and with the instructor."
+     ]
+    }
+   }
+  }
+ ]
+}

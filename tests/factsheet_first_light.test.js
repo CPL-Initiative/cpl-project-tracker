@@ -93,8 +93,10 @@ for (const f of ["fact-sheet/factsheet_edit.js"]) {
 
 // ── no phantom tokens ──
 const defined = new Set(code.match(/--[\w-]+(?=\s*:)/g) || []);
-const bare = [...code.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)].map((m) => m[1]).filter((t) => !defined.has(t));
-check("every bare var() it reads is defined", bare.length === 0, [...new Set(bare)].join(", "));
+// The page links the shared band, whose tokens the masthead reads; tests/factsheet_a11y.test.js (g) holds them to it.
+const band = new Set(fs.readFileSync(path.join(ROOT, "library", "public_band.css"), "utf8").match(/--[\w-]+(?=\s*:)/g) || []);
+const bare = [...code.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)].map((m) => m[1]).filter((t) => !defined.has(t) && !band.has(t));
+check("every bare var() it reads is defined, by itself or by the shared band the page links", bare.length === 0 && HTML.includes('href="../library/public_band.css"'), [...new Set(bare)].join(", "));
 check("no raw hex outside the token blocks",
   !/:[^;{}]*#[0-9a-fA-F]{3,8}\b/.test(code.replace(/:root[^{]*\{[^}]*\}/g, "")));
 

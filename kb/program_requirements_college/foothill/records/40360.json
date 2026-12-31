@@ -131,6 +131,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
+    "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+    "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+    "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
     "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
     "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
    ],
@@ -202,5 +205,74 @@
    "Units are quarter units (Foothill is on the quarter system); 16 quarter units fits the 12Q to fewer than 24Q award range."
   ]
  },
- "extracted_run": "39726637264"
+ "extracted_run": "39726637264",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_foothill_20261231",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "complete_partial_list",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement; Certificate of Proficiency [Non-Transcriptable]), and this is one of them",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Music Technology",
+   "printed_award": "AA = Associate in Arts Degree; CA = Certificate of Achievement; CP = Certificate of Proficiency [Non-Transcriptable]",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "music-technology",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+    "lines": [
+     7
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The outcomes list is printed once for the Music Technology program as a whole and is assumed shared by this certificate.": "",
+   "The text begins mid-outcome (first outcome truncated: '...g live content acquisition, microphones, ...');": "",
+   "that truncated outcome was not recorded and should be checked against the full page.": ""
+  }
+ }
 }

@@ -1,0 +1,1647 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "sjcc",
+ "load_run": "53053422592",
+ "reads": [
+  "kb/course_outcomes/sjcc/read_48526216401_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 572,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "San Jose City College",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ACCTG 020",
+    "ACCTG 021",
+    "ACCTG 030",
+    "ACCTG 050",
+    "ACCTG 062",
+    "ACCTG 063",
+    "ACCTG 097",
+    "ACCTG 098",
+    "ACCTG 101",
+    "ACCTG 138",
+    "ADS 070",
+    "ADS 071",
+    "ADS 072",
+    "ADS 073",
+    "ADS 074",
+    "ADS 075A",
+    "ADS 076",
+    "ADS 077A",
+    "ADS 077B",
+    "ADS 078",
+    "ADS 079",
+    "ADS 138",
+    "AIRC 121",
+    "AIRC 122",
+    "AIRC 131",
+    "AIRC 132",
+    "AIRC 133",
+    "AIRC 138",
+    "AIRC 141",
+    "AIRC 142",
+    "AIRC 145",
+    "AJ 010",
+    "AJ 011",
+    "AJ 013",
+    "AJ 015",
+    "AJ 016",
+    "AJ 019",
+    "AJ 112",
+    "AJ 113",
+    "AJ 115",
+    "AJ 116",
+    "AJ 125",
+    "AJ 127",
+    "AJ 128",
+    "AJ 129",
+    "AJ 131",
+    "AJ 132",
+    "AJ 133",
+    "AJ 138",
+    "AJ 139",
+    "ANTH 062",
+    "ANTH 063",
+    "ART 012",
+    "ART 013",
+    "ART 014",
+    "ART 024",
+    "ART 026",
+    "ART 027A",
+    "ART 042",
+    "ART 046A",
+    "ART 055A",
+    "ART 055B",
+    "ART 060",
+    "ART 061",
+    "ART 071",
+    "ART 072",
+    "ART 076",
+    "ART 076B",
+    "ART 089",
+    "ART 090",
+    "ART 093",
+    "ART 095",
+    "ART 095B",
+    "ART 096",
+    "ART 098",
+    "ARTH C1100",
+    "ARTH C1200",
+    "ASTRO 010",
+    "ASTRO 010L",
+    "BIOL 004B",
+    "BIOL 020",
+    "BIOL 020H",
+    "BIOL 021",
+    "BIOL 061",
+    "BIOL 062",
+    "BIOL 063",
+    "BIOL 064",
+    "BIOL 071",
+    "BIOL 072",
+    "BIOL 074",
+    "BUS 007A",
+    "BUS 008",
+    "BUS 060",
+    "BUS 068",
+    "BUS 071",
+    "BUS 082",
+    "CA 005",
+    "CA 010A",
+    "CA 011",
+    "CA 040D",
+    "CA 045D",
+    "CA 050D",
+    "CA 055D",
+    "CA 070D",
+    "CA 075D",
+    "CA 090",
+    "CA 100D",
+    "CA 150",
+    "CA 151",
+    "CA 152",
+    "CGID 001",
+    "CGID 002",
+    "CGID 003",
+    "CGID 004",
+    "CGID 005",
+    "CGID 007",
+    "CGID 011",
+    "CGID 012",
+    "CGID 013",
+    "CGID 021",
+    "CGID 022",
+    "CGID 025",
+    "CHEM 001A",
+    "CHEM 001AH",
+    "CHEM 001B",
+    "CHEM 010",
+    "CHEM 012A",
+    "CHEM 012B",
+    "CHEM 015",
+    "CHEM 015H",
+    "CHEM 061",
+    "CIS 014A",
+    "CIS 017A",
+    "CIS 018A",
+    "CIS 020",
+    "CIS 020A",
+    "CIS 024A",
+    "CIS 024B",
+    "CIS 024C",
+    "CIS 036",
+    "CIS 047",
+    "CIS 054",
+    "CIS 055",
+    "CIS 060",
+    "CIS 073",
+    "CIS 084",
+    "CIS 087",
+    "CIS 106",
+    "CIS 107",
+    "CIS 108",
+    "CIS 120",
+    "CIS 122",
+    "CIS 123",
+    "CIS 124",
+    "CIS 140",
+    "CIS 141",
+    "CIS 142",
+    "CIS 143",
+    "CIS 144",
+    "CIS 157",
+    "CIS 160",
+    "CIS 164",
+    "CNSTR 101A",
+    "CNSTR 101B",
+    "CNSTR 102A",
+    "CNSTR 102B",
+    "CNSTR 103",
+    "CNSTR 104",
+    "CNSTR 107",
+    "CNSTR 110",
+    "CNSTR 115",
+    "CNSTR 116",
+    "CNSTR 117",
+    "CNSTR 118",
+    "CNSTR 120",
+    "CNSTR 125",
+    "CNSTR 128",
+    "CNSTR 138",
+    "COMM C1000",
+    "COMM C1000H",
+    "COMS 018",
+    "COMS 035",
+    "COMS 040",
+    "COMS 045",
+    "COMS 050",
+    "COMS 098",
+    "COMS 170",
+    "COMS 190",
+    "COS 110A",
+    "COS 110B",
+    "COS 120A",
+    "COS 120B",
+    "COS 125",
+    "DANCE 002",
+    "DANCE 004",
+    "DANCE 006",
+    "DANCE 010",
+    "DANCE 010B",
+    "DANCE 011",
+    "DANCE 011B",
+    "DANCE 011C",
+    "DANCE 013A",
+    "DANCE 013B",
+    "DANCE 013C",
+    "DANCE 014A",
+    "DANCE 014B",
+    "DANCE 014C",
+    "DANCE 014D",
+    "DANCE 014E",
+    "DANCE 014F",
+    "DANCE 015",
+    "DANCE 015B",
+    "DANCE 020",
+    "DANCE 020B",
+    "DANCE 021",
+    "DANCE 021B",
+    "DANCE 023B",
+    "DANCE 023C",
+    "DANCE 030",
+    "DANCE 032",
+    "DANCE 034A",
+    "DANCE 034B",
+    "DANCE 034C",
+    "DANCE 040",
+    "DANCE 040B",
+    "DANCE 040C",
+    "DANCE 050",
+    "DANCE 050B",
+    "DANCE 051",
+    "DANCE 051B",
+    "DANCE 064",
+    "DANCE 065",
+    "DANCE 066",
+    "DANCE 067",
+    "DENT 151",
+    "DENT 152",
+    "DENT 153",
+    "DENT 154",
+    "DENT 155",
+    "DENT 156",
+    "DENT 162",
+    "DENT 163",
+    "DENT 164",
+    "DENT 165",
+    "DENT 171",
+    "DENT 172",
+    "DENT 173",
+    "ECE 016",
+    "ECE 017",
+    "ECE 018",
+    "ECE 020",
+    "ECE 101",
+    "ECE 101B",
+    "ECE 102",
+    "ECE 104",
+    "ECE 105",
+    "ECE 106",
+    "ECE 107",
+    "ECE 108",
+    "ECE 109",
+    "ECE 110",
+    "ECE 142",
+    "ECE 145",
+    "ECE 146",
+    "ECE 147",
+    "ECE 149",
+    "ECE 150",
+    "ECE 191",
+    "ECE 192",
+    "ECE 195",
+    "ECON C2001",
+    "ECON C2002",
+    "EDUC 010",
+    "ENGL 010",
+    "ENGL 033",
+    "ENGL 065",
+    "ENGL 071A",
+    "ENGL 071B",
+    "ENGL 071C",
+    "ENGL 073",
+    "ENGL 079",
+    "ENGL 080",
+    "ENGL 081",
+    "ENGL 084A",
+    "ENGL 084B",
+    "ENGL 086A",
+    "ENGL 086B",
+    "ENGL C1000",
+    "ENGL C1002",
+    "ENGR 003",
+    "ENGR 006",
+    "ENGR 008",
+    "ENGR 032",
+    "ENGR 033",
+    "ENGR 038",
+    "ENVIR 010",
+    "ESL 500",
+    "ESL 510",
+    "ESL 531",
+    "ESL 532",
+    "ESL 542",
+    "ESL 550",
+    "ETH 011",
+    "ETH 018",
+    "ETH 019",
+    "ETH 020",
+    "ETH 022",
+    "ETH 027",
+    "ETH 027H",
+    "ETH 028",
+    "ETH 029",
+    "ETH 030",
+    "ETH 031",
+    "ETH 033",
+    "ETH 035",
+    "ETH 037A",
+    "ETH 037B",
+    "ETH 041",
+    "ETH 042",
+    "ETH 049",
+    "FCS 018",
+    "FCS 019",
+    "FCS 070",
+    "FMT 100",
+    "FMT 104",
+    "FMT 105",
+    "FMT 120",
+    "FMT 122",
+    "FMT 123",
+    "FMT 130",
+    "FREN 001A",
+    "FREN 001B",
+    "FREN 002A",
+    "FREN 002B",
+    "GEOG 010",
+    "GEOG 011",
+    "GEOG 012",
+    "GEOL 010",
+    "GEOL 010L",
+    "GEOL 015",
+    "GEOL 015L",
+    "GLOBL 001",
+    "GLOBL 002",
+    "GLOBL 003",
+    "GLOBL 007",
+    "GLOBL 012",
+    "GUIDE 001",
+    "GUIDE 003",
+    "GUIDE 085",
+    "GUIDE 096",
+    "GUIDE 130",
+    "HED 010",
+    "HED 011",
+    "HED 113",
+    "HIST 001",
+    "HIST 001H",
+    "HIST 005",
+    "HIST 009",
+    "HIST 011A",
+    "HIST 011B",
+    "HIST 021",
+    "HIST 024",
+    "HIST C1001",
+    "HIST C1001H",
+    "HIST C1002",
+    "HIST C1002H",
+    "IRON 100",
+    "IRON 110",
+    "IRON 120",
+    "IRON 130",
+    "IRON 140",
+    "IRON 150",
+    "IRON 161",
+    "IRON 170",
+    "JAPAN 001A",
+    "JAPAN 001B",
+    "JAPAN 002A",
+    "JAPAN 002B",
+    "JOURN 021",
+    "JOURN 022",
+    "JOURN 023",
+    "JOURN 032A",
+    "JOURN 032B",
+    "JOURN 150",
+    "JOURN 160",
+    "KIN 005",
+    "KIN 008",
+    "KIN 010",
+    "KIN 025",
+    "KINPE 008",
+    "KINPE 008B",
+    "KINPE 009",
+    "KINPE 009B",
+    "KINPE 012B",
+    "KINPE 017",
+    "KINPE 023",
+    "KINPE 024",
+    "KINPE 038A",
+    "KINPE 039",
+    "KINPE 039B",
+    "KINPE 040",
+    "KINPE 041",
+    "KINPE 043",
+    "KINPE 044",
+    "KINPE 048",
+    "KINPE 050",
+    "KINPE 052",
+    "KINPE 053",
+    "KINPE 055",
+    "KINPE 056",
+    "KINPE 056B",
+    "KINPE 059",
+    "KINPE 070",
+    "KINPE 099A",
+    "KINPE 099B",
+    "LASER 100",
+    "LASER 101",
+    "LASER 102",
+    "LASER 103",
+    "MA 004",
+    "MA 005",
+    "MA 006",
+    "MA 007",
+    "MA 008",
+    "MA 009",
+    "MA 011",
+    "MA 012",
+    "MA 020",
+    "MA 021",
+    "MA 022",
+    "MA 023",
+    "MA 024",
+    "MA 500A",
+    "MA 500B",
+    "MA 501",
+    "MA 502",
+    "MA 503",
+    "MA 504",
+    "MA 505",
+    "MACH 098",
+    "MACH 100",
+    "MACH 101",
+    "MACH 109",
+    "MACH 110",
+    "MACH 120",
+    "MACH 123",
+    "MACH 126",
+    "MACH 129",
+    "MACH 138",
+    "MACH 151A",
+    "MACH 151B",
+    "MACH 153A",
+    "MACH 153B",
+    "MACH 154",
+    "MACH 158",
+    "MACH 159",
+    "MACH 160",
+    "MACH 165",
+    "MATH 020",
+    "MATH 021",
+    "MATH 022",
+    "MATH 025",
+    "MATH 052",
+    "MATH 054",
+    "MATH 061",
+    "MATH 062",
+    "MATH 070",
+    "MATH 071",
+    "MATH 071H",
+    "MATH 072",
+    "MATH 073",
+    "MATH 078",
+    "MATH 079",
+    "MATH 080",
+    "MATH 521",
+    "METEO 010",
+    "MUSIC 020",
+    "MUSIC 028",
+    "MUSIC 032",
+    "MUSIC 040A",
+    "MUSIC 040B",
+    "MUSIC 041A",
+    "MUSIC 041B",
+    "MUSIC 043",
+    "MUSIC 050A",
+    "MUSIC 050B",
+    "MUSIC 058A",
+    "MUSIC 058B",
+    "MUSIC 083",
+    "MUSIC 083H",
+    "MUSIC 091",
+    "MUSIC 095",
+    "MUSIC 098",
+    "MUSIC 099",
+    "OCEAN 010",
+    "PHIL 010",
+    "PHIL 012",
+    "PHIL 060",
+    "PHIL 065",
+    "PHIL 070",
+    "PHOTO 009",
+    "PHOTO 022",
+    "PHOTO 062",
+    "PHOTO 076",
+    "PHOTO 079",
+    "PHOTO 098",
+    "PHYS 002A",
+    "PHYS 002B",
+    "PHYS 004A",
+    "PHYS 004B",
+    "PHYS 004C",
+    "POLS C1000",
+    "POLS C1000H",
+    "POLSC 002",
+    "POLSC 004",
+    "POLSC 005",
+    "PSYC C1000",
+    "PSYC C1000H",
+    "PSYCH 012",
+    "PSYCH 020",
+    "PSYCH 022",
+    "PSYCH 031",
+    "PSYCH 035",
+    "PSYCH 051",
+    "PSYCH 060",
+    "PSYCH 092",
+    "PSYCH 099",
+    "PSYCH 100",
+    "REST 122",
+    "REST 123",
+    "REST 124",
+    "REST 125",
+    "REST 126",
+    "REST 127",
+    "REST 128",
+    "SL 001A",
+    "SL 001B",
+    "SL 002A",
+    "SL 002B",
+    "SL 010A",
+    "SL 010B",
+    "SL 015",
+    "SOC 010",
+    "SOC 010H",
+    "SOC 011",
+    "SOC 017",
+    "SOLAR 102",
+    "SPAN 001A",
+    "SPAN 001B",
+    "SPAN 002A",
+    "SPAN 002B",
+    "SPAN 022A",
+    "SPAN 022B",
+    "SPAN 031",
+    "SPAN 032",
+    "SPAN 091A",
+    "SPAN 091B",
+    "STAT C1000",
+    "THEAT 002",
+    "THEAT 003",
+    "THEAT 015",
+    "THEAT 020",
+    "THEAT 030",
+    "THEAT 033",
+    "THEAT 040",
+    "THEAT 050",
+    "THEAT 051",
+    "THEAT 052",
+    "THEAT 055",
+    "VIET 001A",
+    "VIET 001B",
+    "WE 088A"
+   ]
+  }
+ ],
+ "statewide_gives_way": 17,
+ "statewide_gives_way_rows": [
+  {
+   "college": "San Jose City College",
+   "course_code": "ARTH C1100",
+   "kind": "objective",
+   "live_ids": [
+    216079
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "COMM C1000",
+   "kind": "objective",
+   "live_ids": [
+    216081
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "COMM C1000H",
+   "kind": "objective",
+   "live_ids": [
+    216082
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "ECON C2001",
+   "kind": "objective",
+   "live_ids": [
+    216083
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "ECON C2002",
+   "kind": "objective",
+   "live_ids": [
+    216084
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "ENGL C1000",
+   "kind": "objective",
+   "live_ids": [
+    216085
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "ENGL C1001",
+   "kind": "objective",
+   "live_ids": [
+    216086
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "ENGL C1002",
+   "kind": "objective",
+   "live_ids": [
+    216087
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "HIST C1001",
+   "kind": "objective",
+   "live_ids": [
+    216088
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "HIST C1001H",
+   "kind": "objective",
+   "live_ids": [
+    216089
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "HIST C1002",
+   "kind": "objective",
+   "live_ids": [
+    216090
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "HIST C1002H",
+   "kind": "objective",
+   "live_ids": [
+    216091
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "POLS C1000",
+   "kind": "objective",
+   "live_ids": [
+    216092
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "POLS C1000H",
+   "kind": "objective",
+   "live_ids": [
+    216093
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "PSYC C1000",
+   "kind": "objective",
+   "live_ids": [
+    216094
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "PSYC C1000H",
+   "kind": "objective",
+   "live_ids": [
+    216095
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "STAT C1000",
+   "kind": "objective",
+   "live_ids": [
+    216096
+   ]
+  }
+ ],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "reparsed_held": 31,
+ "reparsed_held_rows": [
+  {
+   "college": "San Jose City College",
+   "course_code": "AJ 014",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3922?entityType=Course&reportId=352",
+   "fingerprint": "d186300fb2cfe58cde8d0baa67c690dd",
+   "items": 6,
+   "live_ids": [
+    128144
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "AJ 110",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3924?entityType=Course&reportId=352",
+   "fingerprint": "b5b7d1657fa8f717f807370ed1c5682f",
+   "items": 6,
+   "live_ids": [
+    128148
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "AJ 111",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3925?entityType=Course&reportId=352",
+   "fingerprint": "137c7981913d74b926f1caff0fb18b05",
+   "items": 6,
+   "live_ids": [
+    128149
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "ART 040",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3226?entityType=Course&reportId=352",
+   "fingerprint": "b6eb1e43031edffd303bd190e39f0126",
+   "items": 6,
+   "live_ids": [
+    128171
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "ART 046B",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3227?entityType=Course&reportId=352",
+   "fingerprint": "b76dd74d02c83da26b54cb68040376fc",
+   "items": 7,
+   "live_ids": [
+    128174
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "BIOL 004A",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4468?entityType=Course&reportId=352",
+   "fingerprint": "ad3367d320cbc85215247e207ab272af",
+   "items": 8,
+   "live_ids": [
+    128194
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "BUS 138",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/363?entityType=Course&reportId=352",
+   "fingerprint": "36a89d001c974389f57f41fdce237911",
+   "items": 20,
+   "live_ids": [
+    128212
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "CGID 006",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4851?entityType=Course&reportId=352",
+   "fingerprint": "2aa1b4b98f73e167656aee887378269b",
+   "items": 6,
+   "live_ids": [
+    128232
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "CGID 023",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4858?entityType=Course&reportId=352",
+   "fingerprint": "bba443351aecfbfee2ff9d0a199bdd5e",
+   "items": 6,
+   "live_ids": [
+    128239
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "CHEM 032A",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5091?entityType=Course&reportId=352",
+   "fingerprint": "c3839f0ffe4c7614fbaad21275105c1c",
+   "items": 7,
+   "live_ids": [
+    128249
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "CHEM 032B",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5092?entityType=Course&reportId=352",
+   "fingerprint": "c22d53f5ade92558377f8a1aeebd89d4",
+   "items": 8,
+   "live_ids": [
+    128250
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "CHEM 065",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2494?entityType=Course&reportId=352",
+   "fingerprint": "2ef64b0a1a61b97e2f516833e0208358",
+   "items": 7,
+   "live_ids": [
+    128252
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "CIS 017B",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3086?entityType=Course&reportId=352",
+   "fingerprint": "2834382c5d55d944f7aac55f8053b80f",
+   "items": 5,
+   "live_ids": [
+    128255
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "CIS 022",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4253?entityType=Course&reportId=352",
+   "fingerprint": "0c3d12d0bb2ada3a1d1caebb76dbcf50",
+   "items": 7,
+   "live_ids": [
+    128259
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "CIS 041",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4244?entityType=Course&reportId=352",
+   "fingerprint": "4a57ce39f9d2c1eec035fc553b7d6821",
+   "items": 10,
+   "live_ids": [
+    128264
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "CIS 059",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4245?entityType=Course&reportId=352",
+   "fingerprint": "7b99211ab4dd566812eb7f5fd10e35a4",
+   "items": 7,
+   "live_ids": [
+    128268
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "CNSTR 105",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4385?entityType=Course&reportId=352",
+   "fingerprint": "8d674d7f299380d8e3763f6bd3f7461e",
+   "items": 4,
+   "live_ids": [
+    128294
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "DENT 161",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4804?entityType=Course&reportId=352",
+   "fingerprint": "96993c6eb5e7627c35911aead3454446",
+   "items": 7,
+   "live_ids": [
+    128367
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "ENGL C1001",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4750?entityType=Course&reportId=352",
+   "fingerprint": "6ba7acd183c2d5ee1a3d207bb159c29c",
+   "items": 16,
+   "live_ids": [
+    128416
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "ETH 026",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4328?entityType=Course&reportId=352",
+   "fingerprint": "f90af04640a895024801dfd9e047c14d",
+   "items": 5,
+   "live_ids": [
+    128436
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "HIST 010A",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3720?entityType=Course&reportId=352",
+   "fingerprint": "aafe64e1a44657694c50459d0ad059f9",
+   "items": 8,
+   "live_ids": [
+    128488
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "HIST 010B",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3721?entityType=Course&reportId=352",
+   "fingerprint": "fbb00c314cd1b43078f49f7742516218",
+   "items": 7,
+   "live_ids": [
+    128489
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "HSCI 008",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4007?entityType=Course&reportId=352",
+   "fingerprint": "972fab2d933028415ca1b298edaaa7f3",
+   "items": 6,
+   "live_ids": [
+    128498
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "HSCI 138",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4008?entityType=Course&reportId=352",
+   "fingerprint": "10fad3b9932bb3a195a206f160b412e1",
+   "items": 3,
+   "live_ids": [
+    128499
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "HUMNT 001",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2623?entityType=Course&reportId=352",
+   "fingerprint": "7e08514f5eb3fa6b2688706669ca73b1",
+   "items": 6,
+   "live_ids": [
+    128500
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "HUMNT 002",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2381?entityType=Course&reportId=352",
+   "fingerprint": "f4abe8ac82812a07b6b7657b5e216da6",
+   "items": 5,
+   "live_ids": [
+    128501
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "HUMNT 003",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3445?entityType=Course&reportId=352",
+   "fingerprint": "4a6b88d61a2f1589719c94f9ab472249",
+   "items": 10,
+   "live_ids": [
+    128502
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "JOURN 138",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/227?entityType=Course&reportId=352",
+   "fingerprint": "38da05426d2dd9d8187151e0c999c294",
+   "items": 16,
+   "live_ids": [
+    128520
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "KINPE 012",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3719?entityType=Course&reportId=352",
+   "fingerprint": "b1d3f25b9049e048f17f813614b4c9f6",
+   "items": 4,
+   "live_ids": [
+    128531
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "KINPE 030",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3937?entityType=Course&reportId=352",
+   "fingerprint": "1f9e790196be6a0e70a69865b2d5b980",
+   "items": 4,
+   "live_ids": [
+    128536
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "San Jose City College",
+   "course_code": "KINPE 038",
+   "kind": "slo",
+   "read_run": "48526216401",
+   "source_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3740?entityType=Course&reportId=352",
+   "fingerprint": "4f3779945bc0b023e3ae79b01ff774d2",
+   "items": 5,
+   "live_ids": [
+    128537
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  }
+ ],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 74,
+ "inserted": 74,
+ "kept": 0,
+ "skipped": 3,
+ "skipped_rows": [
+  {
+   "course_code": "AIRC 141",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "course_id": 3557,
+   "why": "the objective list held only a topic of the course content (Objectives, Standards of comfort (American Society of Heating, Refrigeration & Air Condition ..., Types of outlets and locations, Return air, and 27 more line(s))"
+  },
+  {
+   "course_code": "ARTH C1200",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "course_id": 4980,
+   "why": "the objective list held only lines that stop before the outline's next section (elements)"
+  },
+  {
+   "course_code": "MACH 153A",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "course_id": 3861,
+   "why": "the objective list held only a topic of the course content (Objectives, Advantages, Disadvantages, Cartesian Coordinates, and 118 more line(s))"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 227240,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ADS 073"
+  },
+  {
+   "id": 227241,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ADS 074"
+  },
+  {
+   "id": 227242,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ADS 077A"
+  },
+  {
+   "id": 227243,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ADS 077B"
+  },
+  {
+   "id": 227244,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ADS 138"
+  },
+  {
+   "id": 227245,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "AIRC 121"
+  },
+  {
+   "id": 227246,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "AIRC 122"
+  },
+  {
+   "id": 227247,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "AIRC 132"
+  },
+  {
+   "id": 227248,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "AJ 016"
+  },
+  {
+   "id": 227249,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "AJ 019"
+  },
+  {
+   "id": 227250,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 227251,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "BUS 068"
+  },
+  {
+   "id": 227252,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "BUS 082"
+  },
+  {
+   "id": 227253,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "CHEM 032A"
+  },
+  {
+   "id": 227254,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "CHEM 032B"
+  },
+  {
+   "id": 227255,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "CIS 157"
+  },
+  {
+   "id": 227256,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 125"
+  },
+  {
+   "id": 227257,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 227258,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 227259,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "COMS 040"
+  },
+  {
+   "id": 227260,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "COMS 045"
+  },
+  {
+   "id": 227261,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "DANCE 006"
+  },
+  {
+   "id": 227262,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECE 020"
+  },
+  {
+   "id": 227263,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECE 101"
+  },
+  {
+   "id": 227264,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECE 101B"
+  },
+  {
+   "id": 227265,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECE 102"
+  },
+  {
+   "id": 227266,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECE 104"
+  },
+  {
+   "id": 227267,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECE 107"
+  },
+  {
+   "id": 227268,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECE 108"
+  },
+  {
+   "id": 227269,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECE 109"
+  },
+  {
+   "id": 227270,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECE 142"
+  },
+  {
+   "id": 227271,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECE 147"
+  },
+  {
+   "id": 227272,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECE 195"
+  },
+  {
+   "id": 227273,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 227274,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 227275,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 227276,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 227277,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 227278,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ETH 022"
+  },
+  {
+   "id": 227279,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "ETH 029"
+  },
+  {
+   "id": 227280,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "HED 010"
+  },
+  {
+   "id": 227281,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "HED 011"
+  },
+  {
+   "id": 227282,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "HED 113"
+  },
+  {
+   "id": 227283,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "HIST 024"
+  },
+  {
+   "id": 227284,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 227285,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 227286,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 227287,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 227288,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "JOURN 160"
+  },
+  {
+   "id": 227289,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "MACH 098"
+  },
+  {
+   "id": 227290,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "MATH 020"
+  },
+  {
+   "id": 227291,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "MATH 052"
+  },
+  {
+   "id": 227292,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "MATH 061"
+  },
+  {
+   "id": 227293,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "MATH 080"
+  },
+  {
+   "id": 227294,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "PHYS 002B"
+  },
+  {
+   "id": 227295,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 227296,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 227297,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 227298,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 227299,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "REST 122"
+  },
+  {
+   "id": 227300,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "REST 123"
+  },
+  {
+   "id": 227301,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "REST 124"
+  },
+  {
+   "id": 227302,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "REST 125"
+  },
+  {
+   "id": 227303,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "REST 126"
+  },
+  {
+   "id": 227304,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "REST 127"
+  },
+  {
+   "id": 227305,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "REST 128"
+  },
+  {
+   "id": 227306,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 227307,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "THEAT 002"
+  },
+  {
+   "id": 227308,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "THEAT 003"
+  },
+  {
+   "id": 227309,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "THEAT 015"
+  },
+  {
+   "id": 227310,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "THEAT 020"
+  },
+  {
+   "id": 227311,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "THEAT 030"
+  },
+  {
+   "id": 227312,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "THEAT 051"
+  },
+  {
+   "id": 227313,
+   "kind": "objective",
+   "college": "San Jose City College",
+   "course_code": "THEAT 052"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (227240, 227241, 227242, 227243, 227244, 227245, 227246, 227247, 227248, 227249, 227250, 227251, 227252, 227253, 227254, 227255, 227256, 227257, 227258, 227259, 227260, 227261, 227262, 227263, 227264, 227265, 227266, 227267, 227268, 227269, 227270, 227271, 227272, 227273, 227274, 227275, 227276, 227277, 227278, 227279, 227280, 227281, 227282, 227283, 227284, 227285, 227286, 227287, 227288, 227289, 227290, 227291, 227292, 227293, 227294, 227295, 227296, 227297, 227298, 227299, 227300, 227301, 227302, 227303, 227304, 227305, 227306, 227307, 227308, 227309, 227310, 227311, 227312, 227313);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_check": {
+  "at": "2026-12-31T23:14Z",
+  "by": "Sky 881, one SELECT on course_outcomes after the load",
+  "sql": "select kind, confidence, loaded_at::date, count(*), count(distinct course_code) from course_outcomes where college='San Jose City College' group by 1, 2, 3",
+  "result": {
+   "objective": {
+    "rows": 92,
+    "courses": 75,
+    "confidence_90": 35,
+    "confidence_70": 57,
+    "from_this_load": 74
+   },
+   "slo": {
+    "rows": 603,
+    "courses": 603
+   }
+  },
+  "lists_running_into_the_content_heading": 0,
+  "table_rows": 175367
+ }
+}
