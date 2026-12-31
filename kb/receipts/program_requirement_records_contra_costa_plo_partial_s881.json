@@ -20,7 +20,7 @@
   "rows": 12,
   "outcomes_before": 33,
   "outcomes_after": 62,
-  "held_and_not_printed": 5
+  "held_and_not_printed": 4
  },
  "stands": [],
  "rows": [
@@ -666,12 +666,13 @@
     },
     {
      "text": "Students who complete the program will be able to explain the cultural experiences and contributions of Latinos and Chicanos to the United States, including those of women and Les",
-     "is": "not_printed"
+     "is": "part_of",
+     "printed": [
+      3
+     ]
     }
    ],
-   "not_printed": [
-    "Students who complete the program will be able to explain the cultural experiences and contributions of Latinos and Chicanos to the United States, including those of women and Les"
-   ]
+   "not_printed": []
   },
   {
    "control_number": "41346",

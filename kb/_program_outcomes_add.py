@@ -1437,12 +1437,12 @@ def runs_together(entry: str, printed_texts: list[str]) -> list[int]:
 
 
 def beside_printed(was: list[str], printed_texts: list[str]) -> list[dict]:
-    """Every outcome the record held and what became of it: the same outcome in the printed set, a part of one, several of
-    them run together, or not printed. Nothing the record held goes unnamed."""
+    """Every outcome the record held and what became of it: the same outcome in the printed set, a part of one (its text was
+    cut, in the middle of a word too), several of them run together, or not printed. Nothing the record held goes unnamed."""
     texts, out = [same_text(t) for t in printed_texts], []
     for t in was:
         same, part = [n for n, p in enumerate(texts, 1) if p == same_text(t)], [
-            n for n, p in enumerate(texts, 1) if " %s " % same_text(t) in " %s " % p]
+            n for n, p in enumerate(texts, 1) if " %s " % same_text(t) in " %s " % p or p.startswith(same_text(t))]
         together = runs_together(t, printed_texts)
         out.append({"text": t, "is": "same" if same else "part_of" if part else "run_together" if together else "not_printed",
                     **({"printed": same or part[:1] or together} if same or part or together else {})})

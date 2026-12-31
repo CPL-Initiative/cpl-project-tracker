@@ -21,7 +21,7 @@
   "rows": 44,
   "outcomes_before": 86,
   "outcomes_after": 194,
-  "held_and_not_printed": 20
+  "held_and_not_printed": 12
  },
  "stands": [
   {
@@ -121,12 +121,13 @@
     },
     {
      "text": "Exhibit an understanding of the legal and social envi",
-     "is": "not_printed"
+     "is": "part_of",
+     "printed": [
+      4
+     ]
     }
    ],
-   "not_printed": [
-    "Exhibit an understanding of the legal and social envi"
-   ]
+   "not_printed": []
   },
   {
    "control_number": "02147",
@@ -339,12 +340,13 @@
     },
     {
      "text": "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body c",
-     "is": "not_printed"
+     "is": "part_of",
+     "printed": [
+      2
+     ]
     }
    ],
-   "not_printed": [
-    "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structural panels in a variety of joints/configurations common to automobile body c"
-   ]
+   "not_printed": []
   },
   {
    "control_number": "02182",
@@ -623,12 +625,13 @@
     },
     {
      "text": "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coating",
-     "is": "not_printed"
+     "is": "part_of",
+     "printed": [
+      3
+     ]
     }
    ],
-   "not_printed": [
-    "Evaluate, analyze, and prepare, mask and spray automotive panel(s) using current technology paint coating"
-   ]
+   "not_printed": []
   },
   {
    "control_number": "10238",
@@ -996,12 +999,13 @@
     },
     {
      "text": "Analyze, evaluate and troubleshoot various fire emergency scenarios using standard decision making principles to develop a safe and effective operat",
-     "is": "not_printed"
+     "is": "part_of",
+     "printed": [
+      2
+     ]
     }
    ],
-   "not_printed": [
-    "Analyze, evaluate and troubleshoot various fire emergency scenarios using standard decision making principles to develop a safe and effective operat"
-   ]
+   "not_printed": []
   },
   {
    "control_number": "19463",
@@ -1044,12 +1048,13 @@
    "held": [
     {
      "text": "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in th",
-     "is": "not_printed"
+     "is": "part_of",
+     "printed": [
+      1
+     ]
     }
    ],
-   "not_printed": [
-    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in th"
-   ]
+   "not_printed": []
   },
   {
    "control_number": "20148",
@@ -1390,12 +1395,13 @@
     },
     {
      "text": "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedure",
-     "is": "not_printed"
+     "is": "part_of",
+     "printed": [
+      2
+     ]
     }
    ],
-   "not_printed": [
-    "Use, read and properly interpret standard specifications for production-type spray equipment, coating materials, masking materials and color matching procedure"
-   ]
+   "not_printed": []
   },
   {
    "control_number": "20174",
@@ -1632,12 +1638,13 @@
     },
     {
      "text": "Students will demonstrate positive interaction strategies that suppo",
-     "is": "not_printed"
+     "is": "part_of",
+     "printed": [
+      3
+     ]
     }
    ],
-   "not_printed": [
-    "Students will demonstrate positive interaction strategies that suppo"
-   ]
+   "not_printed": []
   },
   {
    "control_number": "20202",
@@ -2839,12 +2846,13 @@
    "held": [
     {
      "text": "Students will be able to demonstrate competency in Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW)b",
-     "is": "not_printed"
+     "is": "part_of",
+     "printed": [
+      1
+     ]
     }
    ],
-   "not_printed": [
-    "Students will be able to demonstrate competency in Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW)b"
-   ]
+   "not_printed": []
   },
   {
    "control_number": "45923",
