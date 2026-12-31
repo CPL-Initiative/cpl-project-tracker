@@ -308,6 +308,9 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
     const e = await open(q(emt.t, emt.i, "", "Chaffey College")), eb = e.d.getElementById("ev-exhibit"), first = eb.querySelector("li");
     check("⭐ H where MAP holds one, the page leads to it, the college's own first, and drafts nothing", txt(eb.querySelector("h2")) === "Exhibit to adopt" && !eb.querySelector("[data-exd]") && /Chaffey College$/.test(txt(first))
       && emt.m.some((r) => r[1] === at && first.querySelector("a").href.includes("Exhibit=" + encodeURIComponent(r[0]))), txt(eb).slice(0, 200));
+    const said = txt(e.d.getElementById("ev-body")), sw = said.slice(said.indexOf("MAP also holds a statewide recommendation"));
+    check("⭐ H a statewide recommendation names its units as MAP gives them: a range stays a range, and none is named where MAP names none", !/NaN/.test(said)
+      && /National Registry, 6–7.units/.test(sw) && emt.sw.some((r) => r.u === "") && !/[^\d.]0.units/.test(sw), sw.slice(0, 260));
     const E = x.w.CPL_EXHIBIT_DRAFT, model = (o) => Object.assign({ cert: "X", issuer: "", college: "A", code: "", title: "", units: 0, about: "", rows: [], awards: [], card: { exhibits: [], types: [], kind: "certification", sector: "" } }, o);
     check("H credit elsewhere with no exhibit on file: the draft says to search MAP first", /Search MAP first: 2 colleges credit it already/.test(E.html(E.draft(model({ awards: [{}, {}] })))) && !/Search MAP first/.test(E.html(E.draft(model({})))));
     check("H an exhibit with no college on file still shows", /MAP<\/li>/.test(E.html(E.draft(model({ card: { exhibits: [{ id: "MAP-1", college: "" }], types: [] } })))));

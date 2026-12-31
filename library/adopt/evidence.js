@@ -39,6 +39,8 @@
   function bare(q) { return String(q || "").replace(/^\s*[“"]/, "").replace(/[”"]\s*$/, "").replace(/\s+/g, " ").trim(); }
   function units(u) { return (Math.round(Number(u || 0) * 10) / 10).toString(); }
   function unitWords(u) { return units(u) + (units(u) === "1" ? "\u00a0unit" : "\u00a0units"); }
+  // A statewide recommendation's units as MAP gives them: a number, a range ("6–7"), or nothing, and then none are named.
+  function asGiven(u) { u = String(u == null ? "" : u).trim(); return !u || Number(u) === 0 ? "" : isNaN(Number(u)) ? u + "\u00a0units" : unitWords(u); }
   function list(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + (xs.length > 2 ? "," : "") + " and " + xs[xs.length - 1]; }
 
   /* ── The model ──
@@ -160,7 +162,7 @@
       : "<p>" + (held ? "A college awards credit for a credential by this name. It may be the same one."
         : m.status === "inmap" ? "A college has it on file and has not set credit for it yet." : esc(m.college) + " would be the first on record in the Mapping Articulated Pathways (MAP) platform.") + "</p>";
     if (m.statewide.length) html += "<p>MAP also holds a statewide recommendation for it: " + m.statewide.map(function (s) {
-      var t = esc(s.t) + ", " + esc(unitWords(s.u)); return s.id ? out(MAP_PAGE + "?Exhibit=" + encodeURIComponent(s.id) + "&View=Non-Military", t) : t; }).join("; ") + ".</p>";
+      var u = asGiven(s.u), t = esc(s.t) + (u ? ", " + esc(u) : ""); return s.id ? out(MAP_PAGE + "?Exhibit=" + encodeURIComponent(s.id) + "&View=Non-Military", t) : t; }).join("; ") + ".</p>";
     return html + (here ? "<p>" + esc(m.college) + " is one of them.</p>" : "") + "</section>";
   }
   function after(m) {
