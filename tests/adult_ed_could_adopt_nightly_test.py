@@ -25,8 +25,11 @@ check("it builds them after the Exhibits review writes kb/exhibits_adoption.json
 commit = wf.find("- name: Commit the run")
 sbs = wf.find('if [ "${{ steps.sbs.outcome }}" = "success" ]', commit)
 add = wf.find("git add library/adult-ed-cpl-starting-points/caep_core.json", commit)
+details = wf.find("git add library/adult-ed-cpl-starting-points/caep_details.json", commit)
 other = wf.find("else", sbs)
 check("the run commits caep_core.json inside the Side by side success branch", commit < sbs < add < other)
+check("the run commits caep_details.json with caep_core.json, so descriptions stay in step with rows",
+      sbs < add < details < other)
 check("the builder exists", os.path.exists(os.path.join(ROOT, "kb", "_build_adult_ed_could_adopt.py")))
 nc = wf.find("python3 kb/_build_adult_ed_noncredit_exam.py")
 check("S857: the nightly run builds the page's college noncredit block (Sam, 2026-12-21)", nc > 0)

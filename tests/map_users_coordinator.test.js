@@ -55,7 +55,7 @@ function rowsOf(w) {
   });
 }
 function statOf(w, label) {
-  const box = Array.from(w.document.querySelectorAll(".mapu-stat .box")).find(function (b) {
+  const box = Array.from(w.document.querySelectorAll(".cpl-figs > *")).find(function (b) {
     return b.querySelector(".l").textContent === label;
   });
   return box ? box.querySelector(".n").textContent : null;
@@ -100,6 +100,29 @@ function statOf(w, label) {
       r.every(function (c) { return c[4] === "TBA"; }) && statOf(w, "NC CPL Leads on landing pages") === "TBA");
     check("(a) the role mix stays MAP's own roles (no CPL Coordinator chip is invented)",
       !/CPL Coordinator \d/.test(Array.from(w.document.querySelectorAll(".mapu-roles")).map(function (d) { return d.textContent; }).join(" ")));
+  }
+  // Open figures (December 31, 2026): the ones that count some of the colleges list them.
+  {
+    const w = makeWin(COORD), api = w.CPL_MAP_USERS_TAB, root = w.document.getElementById("map-users-root");
+    api._state.summary = SUMMARY;
+    await api._loadCoordinators();
+    api.render(root);
+    const fig = (l) => [...root.querySelectorAll(".cpl-figs > *")].find((f) => f.querySelector(".l").textContent === l), L = "CPL Coordinators on landing pages";
+    const names = () => rowsOf(w).map((c) => c[0]).join();
+    check("figures: totals and TBA stay text; none is in use", ["MAP users", "Colleges", "Data as of", "NC CPL Leads on landing pages"].every((l) => fig(l).tagName === "DIV")
+      && fig(L).getAttribute("aria-pressed") === "false" && rowsOf(w).length === 3);
+    fig(L).click();
+    check("figures: ⭐ it lists the colleges it counts, and says it is in use", fig(L).getAttribute("aria-pressed") === "true" && names() === "Alpha College" && w.document.activeElement === fig(L));
+    fig(L).click();
+    check("figures: ⭐ a second press lets go", fig(L).getAttribute("aria-pressed") === "false" && rowsOf(w).length === 3);
+    w.localStorage.setItem("cpl_team_pass", "p");
+    api._state.landing = { by: { "gamma college": [{ name: "Ann", map_users: [] }, { name: "Bo", map_users: [{}] }] } };
+    api.render(root); fig("Landing-page contacts not MAP users").click();
+    check("figures: people not MAP users list the colleges whose page names one", names() === "Gamma College" && /^1 of 2$/.test(statOf(w, "Landing-page contacts not MAP users")));
+    api._state.gaps = []; root.querySelector('[data-lens="gaps"]').click();
+    const elsewhere = fig(L).getAttribute("aria-pressed") + rowsOf(w).length;
+    fig(L).click();
+    check("figures: ⭐ pressed from another view, it opens the roster with its colleges", elsewhere === "false0" && api._state.lens === "all" && names() === "Alpha College" && fig(L).getAttribute("aria-pressed") === "true");
   }
   // (c) the day the landing pages carry the NC CPL Lead
   {

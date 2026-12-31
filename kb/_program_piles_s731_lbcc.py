@@ -88,6 +88,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import receipts_once as RO  # noqa: E402
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s713 as P  # noqa: E402
 import _program_piles_s714_ccsf as C  # noqa: E402
@@ -344,10 +345,9 @@ def _returned_rows(obj) -> bool:
 
 def plan_applied(tag: str) -> bool:
     applied = rolled = False
-    for path in glob.glob(os.path.join(NG.RECEIPTS, "migration_%s_prreq_*.json" % tag)):
+    for path in RO.files(NG.RECEIPTS, "migration_%s_prreq_*.json" % tag):
         try:
-            with open(path, encoding="utf-8") as fh:
-                d = json.load(fh)
+            d = RO.load(path)
             resp = json.loads(d.get("response") or "null")
         except (OSError, ValueError, TypeError, AttributeError):
             continue
@@ -396,11 +396,10 @@ def posted_runs(skip: tuple = ()) -> dict:
         return _POSTED
     out: dict = {}
     kept = []
-    for path in glob.glob(os.path.join(NG.RECEIPTS, "program_requirement_records_*.json")):
+    for path in RO.files(NG.RECEIPTS, "program_requirement_records_*.json"):
         name = os.path.basename(path)
         try:
-            with open(path, encoding="utf-8") as fh:
-                d = json.load(fh)
+            d = RO.load(path)
         except (OSError, ValueError):
             continue
         if not isinstance(d, dict):

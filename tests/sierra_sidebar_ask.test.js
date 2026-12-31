@@ -39,6 +39,17 @@ check("(3) never at the top level, and only for a parent on her own origin",
   /catch \(e\) \{ return false; \}/.test(gate));
 check("(3) the send follows the prefill, never without a question", /if \(prefillAsk\(\) && sendFromHost\(\)\) setTimeout\(submit, 0\);/.test(PAGE));
 
+// (4) The page open beside the bar goes to her apart from the question (Sam, 2026-12-31: "it added a whole sentence with
+// Murrietta that I never typed"): her panel's bubble and history hold the typed words alone.
+const apart = (PAGE.match(/function withPage\(query\) \{[\s\S]*?\n  \}/) || [""])[0];
+const told = (typed, page, host) => new Function("sendFromHost", "askFromUrl", "location", apart + "; return withPage(" + JSON.stringify(typed) + ");")(
+  () => host, () => "I have a dental assisting license", { search: "?page=" + encodeURIComponent(page) });
+check("(4) ⭐ the first question carries the page as a note that says who wrote it", /^I have a dental assisting license\n\n\(Note from the page, not typed by the visitor\. .*Murrieta.*\)$/.test(told("I have a dental assisting license", "the classes of Murrieta", true)));
+check("(4) a follow-up, a page with no host and an empty page add nothing", told("And at Chaffey?", "Murrieta", true) === "And at Chaffey?"
+  && told("I have a dental assisting license", "Murrieta", false) === "I have a dental assisting license" && told("I have a dental assisting license", "", true) === "I have a dental assisting license");
+check("(4) ⭐ only the request carries the note: the bubble and the history take the question as typed", /query: withPage\(query\)/.test(PAGE) && (PAGE.match(/withPage\(/g) || []).length === 2
+  && /convo\.push\(\{ role: 'user', content: query \}/.test(PAGE));
+
 let failed = 0;
 for (const [name, ok, why] of results) { console.log((ok ? "PASS " : "FAIL ") + name + (ok || !why ? "" : "\n     " + why)); if (!ok) failed++; }
 console.log("\n" + (results.length - failed) + "/" + results.length + " passed");

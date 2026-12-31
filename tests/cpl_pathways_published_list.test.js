@@ -73,9 +73,9 @@ async function open(file, changes, state) {
   const t = await open(Object.assign({}, LIST, { low: [[0, 70, [0]]], flags: ["Filed by hand."] })), files = [];
   const heads = () => [...t.root.querySelectorAll(".cplpwl-table thead tr:first-child th")].map((h) => h.textContent.replace(/[^A-Za-z ]/g, "").trim());
   const cell = (title) => [...t.root.querySelectorAll(".cplpwl-table tbody tr")].find((r) => r.textContent.includes(title)).lastElementChild;
-  const everywhere = heads(), chip = () => [...t.root.querySelectorAll("button")].find((n) => /^No credit yet/.test(n.textContent));
+  const everywhere = heads(), chip = () => [...t.root.querySelectorAll("button")].find((n) => /^No CPL yet/.test(n.textContent));
   // "how do i see the pathways that don't yet earn any credit?" (Sam, 2026-12-28)
-  check("(h) statewide, the programs with no credit yet are counted, and one not counted is not among them", chip() && chip().textContent === "No credit yet (1)", chip() && chip().textContent);
+  check("(h) statewide, the programs with no credit yet are counted, and one not counted is not among them", chip() && chip().textContent === "No CPL yet (1)", chip() && chip().textContent);
   D.chooseCollege(t.w, t.root, "Cerritos College"); await settle();
   const low = cell("Field Ironworkers"), plain = cell("Welding"), mark = low.querySelector(".cplpwl-low");
   check("⭐ (f) a low record shows its confidence, with what its checks found a pointer away", low.textContent === "Confidence 70 of 100" && mark && mark.title === "Filed by hand.", low.outerHTML);

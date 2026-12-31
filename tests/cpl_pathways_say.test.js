@@ -83,10 +83,13 @@ const PLAIN = ["Is this program online?", "Do I need a high school diploma?", "I
   "How many people finish?", "How do I get a student ID?", "Is English required?", "Do I need math?", "Do I have to buy tools?", "Do you accept the Cal Grant?", "Can I switch majors later?", "Do I have to do clinicals?", "Do I need to take English first?", "Is parking free?", "Is this a good program for working adults?",
   "Can I take classes at night?", "How do I pay for books?", "Where do I sign up?", "Do veterans get credit?"];
 PLAIN.forEach((q) => { r = SAY.read(q, { colleges: COLLEGES, finds: live }); check("names nothing: " + q, !r.have && !r.want && !r.college, r); });
-[["Does EMT count here?", "", "emt", ""], ["Is OSHA 30 accepted?", "", "osha 30", ""], ["Do you give credit for AP exams?", "", "ap", ""], ["Do you accept CLEP?", "", "clep", ""], ["Can I use my EMT for the paramedic program?", "", "emt", "paramedic"],
+[["Does EMT count here?", "", "emt", ""], ["What can I get for OSHA 30?", "", "osha 30", ""], ["What do I get for signing up?", "", "", ""], ["Is OSHA 30 accepted?", "", "osha 30", ""], ["Do you give credit for AP exams?", "", "ap", ""], ["Do you accept CLEP?", "", "clep", ""], ["Can I use my EMT for the paramedic program?", "", "emt", "paramedic"],
   ["I have a CNA, can I get into the nursing program?", "", "cna", "nursing"], ["Is there a welding program?", "", "", "welding"], ["What programs do you have in nursing?", "", "", "nursing"], ["Which colleges have an auto program?", "", "", "auto"],
   ["Does Cerritos offer welding?", "Cerritos College", "", "welding"], ["What counts toward nursing?", "", "", "nursing"], ["What do I need to become a nurse?", "", "", "nurse"], ["Are there any degrees in child development?", "", "", "child development"], ["nursing?", "", "", "nursing"]
 ].forEach(([q, college, have, want]) => { r = SAY.read(q, { colleges: COLLEGES, finds: live }); check("asks for it: " + q, r.college === college && r.have === have && r.want === want, r); });
+// Asked on the Credential Catalog, 2026-12-31: "live" was read as what the reader holds, since it stands last.
+r = SAY.read("I have Security+ and live near Chaffey College", { colleges: COLLEGES, finds: (w) => live(w) || (/live/.test(w) ? 6 : 0) });
+check("where a reader lives is not what they hold", r.have === "security+" && r.college === "Chaffey College" && !r.want, r);
 check("every college is found by its own full name", COLLEGES.every((c) => SAY.collegeIn("I want to go to " + c, COLLEGES) === c), COLLEGES.filter((c) => SAY.collegeIn("I want to go to " + c, COLLEGES) !== c));
 console.log("\n" + results.filter(Boolean).length + "/" + results.length + " checks passed: a sentence typed to Sierra");
 process.exitCode = results.every(Boolean) ? 0 : 1;

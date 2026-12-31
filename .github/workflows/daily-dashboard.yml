@@ -158,6 +158,7 @@ jobs:
                     unified_courses_member_desc.js \
                     unified_courses_suggestions.js \
                     unified_courses_aligned.js \
+                    kb/reference/cid_pattern_folds.json \
                     credential_reference_data.js \
                     kb/row_audit/latest.json \
                     kb/coci_retired_cards.json kb/coci_inactive_cards.json kb/coci_not_applicable.json \

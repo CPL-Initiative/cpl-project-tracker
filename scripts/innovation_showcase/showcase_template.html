@@ -9,15 +9,17 @@ main{flex:1;display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:16px 
 .eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pill-fg);font-weight:700}
 h1{font-size:clamp(1.7rem,1.1rem + 1.9vw,2.6rem);line-height:1.05;letter-spacing:-.02em;color:var(--title);margin-top:4px}
 .lede{margin-top:8px;font-size:1.02rem;max-width:70ch}
-.thanks{display:flex;gap:10px;align-items:stretch}
+.thanks{display:flex;gap:12px 26px;align-items:flex-end}
 .thanks .note{max-width:15rem;font-size:.9rem;color:var(--heading);align-self:center}
-.thanks .kpi b{font-size:1.9rem}
+/* Open figures, as on COBI's opening page: no box, the number and its label. */
+.kpi{gap:4px;padding:0;border:0;border-radius:0;background:none}.kpi b{line-height:1;font-variant-numeric:lining-nums}.kpi span{font-weight:600}
+.thanks .kpi b{font-size:clamp(1.9rem,2.6vw,2.6rem)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;min-height:0}
 .card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(8,43,97,.06)}
 .card h2{font-size:1.12rem}.card .k{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .big{font-family:var(--serif);font-size:clamp(2rem,1.3rem + 1.6vw,2.8rem);line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
 .big small{display:block;font-family:var(--sans);font-size:.82rem;color:var(--muted);margin-top:4px;line-height:1.25}
-.card p{font-size:.92rem}.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.mini .kpi b{font-size:1.15rem}.mini .kpi span{font-size:.72rem}
+.card p{font-size:.92rem}.mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:auto;padding-top:6px}.mini .kpi b{font-size:1.5rem}.mini .kpi span{font-size:.78rem}
 .ccc{display:flex;gap:6px;flex-wrap:wrap}.ccc span{background:var(--pill-bg);color:var(--heading);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
 .card.vision{background:linear-gradient(160deg,#fff 0,#EAF4FB 100%);border-color:var(--line-strong)}
 .bottom{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
@@ -34,17 +36,17 @@ h1{font-size:clamp(1.7rem,1.1rem + 1.9vw,2.6rem);line-height:1.05;letter-spacing
 .trades{margin:0;padding-left:1.1rem;font-size:.84rem;line-height:1.35}.trades b{color:var(--heading)}
 @media (max-height:800px){.trades{font-size:.78rem;line-height:1.25}}
 :focus-visible{outline:3px solid #0D5BC6;outline-offset:3px;border-radius:6px}.links a{min-height:44px}
-@media (max-width:560px){.links a{flex-basis:100%}}
+@media (max-width:560px){.links a{flex-basis:100%}.thanks .note{flex:1 0 100%;max-width:none}}
 @media (max-width:900px){.sc-head{flex-wrap:wrap}.big,.card p,.lede,.trades{overflow-wrap:anywhere}}
 </style><style>
 /* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): the top stands on the College Collections blue, its light
-   and the seal (../public_band.css), out to the page's edges and up to the logo row, with every word where it was. The two figure boxes keep their own
-   ground and colors; the small line in the brightest corner stands on a 38 percent shade of the band. On paper the light ground stays. */
+   and the seal (../public_band.css), out to the page's edges and up to the logo row, with every word where it was. The two figures
+   stand open on it in the same white; the small line in the brightest corner stands on a 38 percent shade of the band. On paper the light ground stays. */
 @media screen{
 :root{--mt:16px}
 body{overflow-x:clip}
 .top.cpl-band{margin:calc(-1*var(--mt)) calc(50% - 50vw) 0;padding-top:var(--mt);padding-inline:calc(50vw - 50%)}
-.top.cpl-band :is(h1,.eyebrow,.note){color:var(--on-band)}
+.top.cpl-band :is(h1,.eyebrow,.note,.kpi b,.kpi span){color:var(--on-band)}
 .top.cpl-band .title-accent{background:var(--band-gold)}
 }
 @media screen and (min-width:1181px){.top.cpl-band .eyebrow{--shade:color-mix(in srgb,var(--band) 38%,transparent);width:fit-content;background:var(--shade);box-shadow:0 0 6px 5px var(--shade)}}

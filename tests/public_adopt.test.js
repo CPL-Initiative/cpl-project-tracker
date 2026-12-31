@@ -123,6 +123,7 @@ function load(query, opts) {
       (opts.shardUrls || []).push(url);
       return Promise.resolve(opts.shard ? { ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(opts.shard))) } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
     }
+    if (/review_matches/.test(url)) return Promise.resolve(opts.matches ? { ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(opts.matches))) } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
     const body = /adopt_more/.test(url) ? (opts.more === undefined ? MORE : opts.more) : /adopt_align/.test(url) ? ALIGN : (opts.data || DATA);
     if (body === null) return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
     return Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(body))) });
@@ -133,6 +134,7 @@ function load(query, opts) {
     w.IntersectionObserver.prototype.observe = function (el) { this.el = el; };
     w.IntersectionObserver.prototype.disconnect = function () { this.gone = true; };
   }
+  if (opts.matches) ["exhibit_draft.js", "review.js"].forEach((x) => w.eval(fs.readFileSync("library/adopt/" + x, "utf8")));
   w.eval(JS);
   return new Promise((res) => setTimeout(() => res({ w, d: w.document, writes, posts, letGo: () => waiting.splice(0).forEach((go) => go()) }), 60));
 }
@@ -221,6 +223,10 @@ function pick(d, id, key, on) {
   d.getElementById("ad-clear").click();
   check("the tiles count the state with no filter", kpi("kpi-awarded") === "3" && kpi("kpi-colleges") === "3" && kpi("kpi-harvested") === "2"
     && d.querySelector("#kpi-awarded span").textContent === "Credentials with credit" && d.getElementById("kpi-scope").hidden);
+  // Sam, 2026-12-31: figures "clickable as filters". The one in use says so, and a second press lets go of it.
+  const inUse = () => ["kpi-awarded", "kpi-colleges", "kpi-harvested"].filter((id) => d.getElementById(id).getAttribute("aria-pressed") === "true").join(), presses = [inUse()];
+  for (const id of ["kpi-colleges", "kpi-colleges", "kpi-awarded", "kpi-awarded", "kpi-harvested", "kpi-harvested"]) { d.getElementById(id).click(); presses.push(inUse()); }
+  check("a figure in use says so, one at a time, and a second press lets go of it", presses.join("|") === "kpi-awarded|kpi-colleges|kpi-awarded||kpi-awarded|kpi-harvested|kpi-awarded", presses.join("|"));
   pick(d, "pk-sector", "11", true);
   check("the tiles follow the field, whatever the credit status", kpi("kpi-awarded") === "1" && kpi("kpi-colleges") === "2" && kpi("kpi-harvested") === "1");
   d.getElementById("kpi-harvested").click();
@@ -289,8 +295,8 @@ function pick(d, id, key, on) {
   check("the panel names the colleges and the analysis; an articulated credential carries no ask", /^Credit at \d colleges?, (median )?\d units$/.test(d.getElementById("pn-awards").textContent)
     && !d.querySelector("#pn-body .req")
     && /Analysis for faculty/.test(d.getElementById("pn-body").textContent));
-  const rvAsk = d.querySelector("#ad-review [data-review]");
-  check("a Worth a faculty review card offers the ask (Sam, 2026-11-06)", rvAsk && rvAsk.textContent === "Request review" && /^Request review of \S/.test(rvAsk.getAttribute("aria-label")));
+  const rvAsk = d.querySelector("#ad-review .chips [data-review]");
+  check("a Worth a faculty review card offers one step, the review, whose panel holds the ask (Sam, 2026-11-06 and 2026-12-31)", rvAsk && rvAsk.textContent === "Review" && /^Review \S/.test(rvAsk.getAttribute("aria-label")));
   rvAsk.click();
   await tick(40);
   check("its panel carries the request routes", /Find your college/.test(d.querySelector("#pn-body .req").textContent) && /Credit for Being You/.test(d.querySelector("#pn-body .req").textContent));
@@ -349,6 +355,28 @@ function pick(d, id, key, on) {
   check("the List says how many asked, beside the credential", Array.from(d.querySelectorAll("#ad-tbl td .askn")).some((x) => x.textContent === "3 asked"));
 
   // Without adopt_more.json the page stands on the settled credentials.
+  // Sierra (Sam, 2026-12-31: "incorporate sierra as we've done with pathways"): a question opens her and moves the list.
+  const sr = await load(), sw = sr.w, sd = sr.d, toHer = [], el = (id) => sd.getElementById(id), chipsNow = () => [].map.call(sd.querySelectorAll("#ad-sel .ch"), (c) => c.textContent.replace(/[^\w ()+]/g, "").trim()).join("|");
+  sw.eval(fs.readFileSync("cpl_pathways_say.js", "utf8")); sw.CPL_SIERRA_BAR = { ask: (q, from) => { toHer.push([q, from && from.id]); sw.CPL_SIERRA_HEARD(q); } };   // her page hands each question back once
+  const askHer = (q) => { el("ad-ask-q").value = q; el("ad-ask").dispatchEvent(new sw.Event("submit", { bubbles: true, cancelable: true })); };
+  const whole = titles(sd).join();
+  askHer("I have an EMT license and want credit at Beta College"); await tick(20);
+  check("a question goes to Sierra word for word, and the field is empty again", JSON.stringify(toHer) === '[["I have an EMT license and want credit at Beta College","ad-ask-q"]]' && el("ad-ask-q").value === "", JSON.stringify(toHer));
+  check("the list follows it: the credential and the college it names, as typed", el("ad-q").value === "EMT" && titles(sd).join() === "EMT" && /Beta/.test(chipsNow()) && /Earns credit here/.test(chipsNow()), el("ad-q").value + " " + titles(sd).join() + " " + chipsNow());
+  check("the question stands above the list with a way back", !el("ad-asked").hidden && /EMT license/.test(el("ad-asked-q").textContent));
+  sw.CPL_SIERRA_HEARD("I also passed AP Biology"); await tick(20);
+  check("a follow-up in her panel moves the list too, and is not sent to her twice", titles(sd).join() === "AP Biology" && el("ad-q").value === "AP Biology" && toHer.length === 1, titles(sd).join());
+  sw.CPL_SIERRA_HEARD("Is financial aid available?"); await tick(20);
+  check("words that name nothing here leave the list as it stands", titles(sd).join() === "AP Biology" && /AP Biology/.test(el("ad-asked-q").textContent));
+  sw.CPL_SIERRA_HEARD("I have a Certified Welder card"); await tick(20);
+  check("a credential no college credits yet leads to its faculty review", el("ad-q").value === "Welder" && titles(sd).length === 0 && /Certified Welder/.test(el("ad-review").textContent) && !/Coder/.test(el("ad-review").textContent), el("ad-q").value);
+  el("kpi-harvested").click(); await tick(20);
+  check("the question leaves once the filters move on by hand", el("ad-asked").hidden);
+  sw.CPL_SIERRA_HEARD("I have an EMT license and want credit at Beta College"); await tick(20); el("ad-asked-clear").click(); await tick(20);
+  check("Clear gives the whole list back", el("ad-asked").hidden && el("ad-q").value === "" && titles(sd).join() === whole, titles(sd).join());
+  sd.querySelector("#ad-list .cred h3 button").click(); await tick(20);
+  const askWord = sd.querySelector("#pn-body [data-ask-sierra]"); askWord.click();
+  check("a credential's panel asks her about it", toHer.length === 2 && /^How do I get credit for .+\?$/.test(toHer[1][0]) && askWord.textContent === "Ask Sierra" && askWord.getAttribute("aria-label").indexOf("Ask Sierra") === 0, JSON.stringify(toHer[1]));
   const lone = await load("", { more: null });
   check("no adopt_more.json: the page still paints and hides the harvested tile", titles(lone.d).length === 3 && lone.d.getElementById("kpi-harvested").hidden);
 
@@ -360,19 +388,71 @@ function pick(d, id, key, on) {
     && reviewTitles(d).join("|") === "Certified Welder (CW)|Certified Professional Coder (CPC)");
   check("review: its heading and count", d.getElementById("ad-review-h").textContent === "Worth a faculty review" && d.getElementById("ad-review-state").textContent === "2 credentials");
   const cw = d.querySelector("#ad-review .cred");
-  check("review: a card starts short, the title and the issuer (#3405)", cw.querySelector(".rv-more").hidden && cw.querySelector("h3 button").getAttribute("aria-expanded") === "false" && cw.querySelector(".meta"));
-  cw.querySelector("h3 button").click();
-  check("review: the title opens the details, remembered", !cw.querySelector(".rv-more").hidden && Object.keys(JSON.parse(d.defaultView.localStorage.getItem("cpl_catalog_folds")).rv).length === 1);
+  check("review: a card is short, the title, the issuer and one word (#3405)", cw.querySelector(".meta") && !cw.querySelector("dl.tags") && [].map.call(cw.querySelectorAll("button"), (b) => b.textContent).join() === "Certified Welder (CW),Review");
   d.querySelector('[data-fold="review"]').click();
   check("review: the strip folds under its heading", d.getElementById("ad-review-body").hidden);
   d.querySelector('[data-fold="review"]').click();
-  check("review: tags are a description list in order", Array.from(cw.querySelectorAll("dl.tags dt")).map((x) => x.textContent).join() === "Occupations,Field,Level");
-  check("review: the related credential is named without the acronym", /Related credential with credit: AWS D1\.1 Structural Welder Qualification/.test(cw.textContent));
-  const rl = Array.from(cw.querySelectorAll("a.chip"));
-  check("review: the issuer's page and the Registry record, each in a new tab", rl.length === 2 && rl[1].href === "https://credentialengineregistry.org/resources/ce-1" && rl.every((a) => a.target === "_blank" && /noopener/.test(a.rel)));
+  d.querySelector('[data-rvv="list"]').click();
+  const rvt = () => d.querySelector("#ad-review table.rvt");
+  check("review: List shows a table, remembered with the folds (Sam, 2026-12-31: \"viewable in listview as well as card view\")", rvt() && Array.from(rvt().querySelectorAll("thead th")).map((h) => h.textContent + h.scope).join() === "Credentialcol,Issuercol,Coursecol,Matchcol,Actioncol" && rvt().rows.length === 3
+    && JSON.parse(d.defaultView.localStorage.getItem("cpl_catalog_folds")).rvView === "list" && d.querySelector('[data-rvv="list"]').getAttribute("aria-pressed") === "true");
+  d.querySelector('[data-rvv="cards"]').click();
+  check("review: Cards brings the cards back", !rvt() && d.querySelectorAll("#ad-review .cred").length === 2 && d.querySelector('[data-rvv="cards"]').getAttribute("aria-pressed") === "true");
+  const grip = d.getElementById("ad-review-grip"), boxH = () => d.getElementById("ad-review-box").style.getPropertyValue("--review-h"), press = (k) => grip.dispatchEvent(new d.defaultView.KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+  const h0 = boxH(); press("ArrowDown"); const h1 = boxH(); press("Home");
+  check("review: its height is the reader's, by the keyboard too, and is kept (Sam, 2026-12-31: \"make the section resizable\")", h0 === "300px" && h1 === "324px" && boxH() === "112px" && grip.getAttribute("aria-valuenow") === "112" && d.defaultView.localStorage.getItem("cpl_catalog_review_h") === "112", [h0, h1, boxH()].join());
+  d.querySelector("#ad-review .cred h3 button").click();
+  const rp = d.getElementById("pn-body");
+  check("review: the title opens the whole review", rp.querySelector("h2").textContent === "Certified Welder (CW)" && !!rp.querySelector("#pn-req") && !!rp.querySelector("#pn-skills"));
+  check("review: its facts are a description list in order", Array.from(rp.querySelectorAll("dl.tags dt")).map((x) => x.textContent).join() === "Occupations,Field,Level,Related credential with credit");
+  check("review: the related credential is named without the acronym", /AWS D1\.1 Structural Welder Qualification/.test(rp.querySelector("dl.tags").textContent));
+  const rl = Array.from(rp.querySelectorAll('.lines a[target="_blank"]')).filter((a) => !/Find your college|Credit for Being You/.test(a.textContent));
+  check("review: the Registry record and the issuer's page, each in a new tab", rl.length === 2 && rl[0].href === "https://credentialengineregistry.org/resources/ce-1" && rl.every((a) => /noopener/.test(a.rel)), rl.map((a) => a.href).join());
+  d.getElementById("pn-close").click();
   pick(d, "pk-sector", "51", true);
   check("review: the field filters it", reviewTitles(d).join() === "Certified Welder (CW)" && d.getElementById("ad-review-state").textContent === "1 of 2 credentials");
   check("review: the pure filter", rv.w.CPL_ADOPT.reviewRows(DATA, { q: "", sectors: { "11": true } }).map((r) => r.k).join() === "ce-2");
+  // The course match (Sam, 2026-12-31: "the skills from the agency issuer ... aligned with the outcomes and slos of the MID courses ... with a confidence bar").
+  const MATCH = { schema: 1, colleges: ["Alpha College", "Beta College"], matches: { "ce-2": { skills: [["Medical terminology", ""], ["ICD-10-CM coding", "30%"]], courses: [
+    { id: "HIT M1001", cid: null, t: "Medical Coding", u: [3, 4], match: 60, on_file: 2, at: [[0, "HIT 10", "Coding for Clinics", 4], [1, "HIM 2", "", 3]],
+      rows: [["Explain the revenue cycle.", "Alpha College HIT 10", 1, 0, [], "The certification does not name it."], ["Assign ICD-10-CM codes.", "Beta College HIM 2", 2, 100, [1], ""], ["Define medical terms.", "Beta College HIM 2", 2, 80, [0], "Covers the terms; word roots are left out."]] },
+    { id: "HIT M1002", cid: null, t: "Medical Billing", u: [2, 2], match: 20, at: [[1, "HIM 9", "", 2]], rows: [["Prepare a claim.", "Beta College HIM 9", 1, 20, [1], "Covers the codes on the claim only."]] }] } } };
+  const mt = await load("?college=Alpha%20College", { matches: MATCH }), md = mt.d, mq = (x) => md.querySelector(x), mw = mt.w;
+  check("match: the strongest match leads, its course and its bar on the card", reviewTitles(md).join("|") === "Certified Professional Coder (CPC)|Certified Welder (CW)" && /HIT M1001 Medical Coding/.test(mq("#ad-review .cred .says").textContent) && /60$/.test(mq("#ad-review .cred .says").textContent) && mq("#ad-review .cred .conf i").style.width === "60%");
+  mq("#ad-review .cred h3 button").click(); await tick(20);
+  const boxes = () => Array.from(md.querySelectorAll("#rv-match [data-rv-met]")), says = () => Array.from(md.querySelectorAll("#rv-match .rvw-l label")).map((x) => x.textContent), tally = () => mq("#rv-sum").textContent;
+  check("match: each outcome stands with its score, highest first, and none is checked for the reader", says().join("|") === "Assign ICD-10-CM codes.|Define medical terms.|Explain the revenue cycle." && boxes().every((b) => !b.checked) && tally() === "0 of 3 outcomes met");
+  check("match: the issuer's words beside it, or that the certification does not hold it", /Certification: ICD-10-CM coding/.test(mq("#rv-match li").textContent) && /Not in the certification/.test(mq("#rv-match li:last-child").textContent) && /2 of 2 outlines ask the same/.test(mq("#rv-match li").textContent));
+  check("match: the college in the filters sees its own course and units", /Alpha College: HIT 10/.test(mq(".rvw-at").textContent) && mq("#rv-units").value === "4");
+  check("match: nothing for MAP until an outcome is checked", mq("#rv-exhibit").textContent === "");
+  mq("[data-rv-good]").click();
+  check("match: one word checks every outcome at 70 and up", tally() === "2 of 3 outcomes met" && boxes().map((b) => b.checked).join() === "true,true,false");
+  const exf = () => Array.from(md.querySelectorAll("#rv-exhibit .exd-t tr")).map((r) => r.cells[0].textContent + "=" + r.cells[1].textContent);
+  check("match: the exhibit for MAP is filled from what is checked", exf().indexOf("Exhibit Title=Certified Professional Coder") >= 0 && exf().indexOf("Course=HIT 10 Coding for Clinics") >= 0 && exf().indexOf("Units=4") >= 0 && exf().filter((x) => /^Title=/.test(x)).join() === "Title=Assign ICD-10-CM codes.,Title=Define medical terms.", exf().join("|"));
+  boxes()[1].checked = false; boxes()[1].dispatchEvent(new mw.Event("change"));
+  check("match: a check taken back leaves the count and the exhibit", tally() === "1 of 3 outcomes met" && exf().filter((x) => /^Title=/.test(x)).length === 1);
+  check("match: the request says what goes with it, and one word leads there", mq("#rv-goes").textContent === "Your review goes with it: 1 of 3 outcomes met, 4 units." && !mq("#rv-goes").hidden && (mq("[data-rv-send]").click(), md.activeElement.id) === "pn-ask-college", mq("#rv-goes").textContent);
+  const nt = mw.CPL_REVIEW.note("ce-2");
+  check("match: the request carries the review in its note, within the note's 1,000 characters: its link, the facts, every checked outcome", /^Faculty review\nLink: library\/adopt\/\?credential=Certified%20Professional%20Coder/.test(nt) && /Course: HIT 10/.test(nt) && nt.split("\nMet\n")[1].split("\n").length === Number(tally().split(" ")[0]) && nt.length <= 1000, nt);
+  // The review has an address: the browser's own while it is open, a link that opens it again with the same marks, and none once it closes.
+  {
+  const addr = mw.location.search, tail = new URLSearchParams(addr), sent = tally(), boxed = boxes().map((b) => b.checked).join();
+  check("match: the open review is in the address: credential, college, common course, marks and units", tail.get("credential") === "Certified Professional Coder (CPC)" && tail.get("college") === "Alpha College" && tail.get("review") === "HIT M1001" && tail.get("met").split(".").length === Number(sent.split(" ")[0]) && !!tail.get("units"), addr);
+  const back = await load(addr, { matches: MATCH }), bq = (x) => back.d.querySelector(x); await tick(40);
+  check("⭐ match: the link opens the same review, with the same outcomes checked and the same units", bq("#rv-sum") && bq("#rv-sum").textContent === sent && Array.from(back.d.querySelectorAll("#rv-match [data-rv-met]")).map((b) => b.checked).join() === boxed && bq("#rv-units").value === tail.get("units") && /Certified Professional Coder/.test(bq("#pn-body h2").textContent), bq("#pn-body h2") && bq("#pn-body h2").textContent);
+  const other = JSON.parse(JSON.stringify(MATCH).replace("Assign ICD-10-CM codes.", "Assign ICD-10-CM codes to charts.")), moved = await load(addr, { matches: other }); await tick(40);
+  check("match: an outcome reworded since comes back unchecked, never another in its place", moved.d.querySelectorAll("#rv-match [data-rv-met]:checked").length === Number(sent.split(" ")[0]) - (boxed.split(",")[0] === "true" ? 1 : 0), moved.d.querySelectorAll("#rv-match [data-rv-met]:checked").length);
+  back.d.getElementById("pn-close").click(); await tick(20);
+  check("match: closing the review takes it out of the address, and the college stays", back.w.location.search === "?college=Alpha%20College", back.w.location.search);
+  }
+  mq("#pn-ask-form").dispatchEvent(new mw.Event("submit", { bubbles: true, cancelable: true })); await tick(20);
+  check("match: and it is sent with the request", mt.posts.length === 1 && mt.posts[0].body.p_note === nt && mt.posts[0].body.p_credential === "Certified Professional Coder (CPC)");
+  mq("#rv-course").value = "1"; mq("#rv-course").dispatchEvent(new mw.Event("change")); await tick(20);
+  check("match: another course has its own outcomes and marks", says().join() === "Prepare a claim." && tally() === "0 of 1 outcome met" && !/Alpha College/.test(mq(".rvw-at").textContent));
+  mq("#rv-course").value = "0"; mq("#rv-course").dispatchEvent(new mw.Event("change")); await tick(20);
+  check("match: the first course keeps its marks while the page is open, and nothing is stored", tally() === "1 of 3 outcomes met" && mt.writes.every((k) => !/review_m|cpl_review/.test(k)));
+  md.getElementById("pn-close").click(); [].slice.call(md.querySelectorAll("#ad-review .cred h3 button"))[1].click(); await tick(20);
+  check("match: a credential with no match yet shows its facts and the ask alone", !mq("#rv-match") && !!mq("#pn-req") && mw.CPL_REVIEW.note("ce-1") === null);
   const nd = await load("", { data: Object.assign({}, DATA, { review: [] }) });
   check("review: no rows, no section", nd.d.getElementById("review").hidden);
 
@@ -381,9 +461,9 @@ function pick(d, id, key, on) {
   const bd = (await load("", { data: brk })).d;
   const bc = bd.querySelector("#ad-review .cred");
   bc.querySelector("h3 button").click();
-  const bl = Array.from(bc.querySelectorAll("a.chip"));
+  const bw = bd.querySelector("#pn-body .lines"), bl = Array.from(bw.querySelectorAll("a"));
   check("review: a broken issuer link is named as not found, with the date and no link",
-    /Issuer’s page not found on 2026-12-03/.test(bc.textContent)
+    /Issuer’s page not found on 2026-12-03/.test(bw.textContent)
     && bl.length === 1 && bl[0].href === "https://credentialengineregistry.org/resources/ce-1"
     && !bc.querySelector('a[href="https://aws.example/cw"]'));
 
@@ -462,13 +542,9 @@ function pick(d, id, key, on) {
       }
     }
   }
-  // #3405: the folds. The introduction starts closed; groups start open; each folds and the state is layout.
-  check("the introduction, photos and Start with start closed", d.getElementById("ad-intro").hidden && d.getElementById("ad-hero").hidden
-    && d.querySelector('[data-fold="intro"]').getAttribute("aria-expanded") === "false" && d.querySelector(".hero").classList.contains("intro-closed"));
-  d.querySelector('[data-fold="intro"]').click();
-  check("About opens the introduction and is remembered", !d.getElementById("ad-intro").hidden && !d.getElementById("ad-hero").hidden
-    && JSON.parse(d.defaultView.localStorage.getItem("cpl_catalog_folds")).intro === true);
-  d.querySelector('[data-fold="intro"]').click();
+  // Sam, 2026-12-31: "delete explainer text". No About word and no introduction; Start with and the photos stand open.
+  check("Start with and the photos stand open, and no About word or explainer is on the page", !d.querySelector('[data-fold="intro"], .lede, #ad-intro')
+    && !d.getElementById("ad-hero").hidden && !d.querySelector(".start").closest("[hidden]"));
   const gb = d.querySelector("#ad-list .grp-h .fold-h");
   check("a field group starts open", gb.getAttribute("aria-expanded") === "true" && !d.getElementById(gb.getAttribute("aria-controls")).hidden);
   gb.click();
@@ -586,7 +662,7 @@ function pick(d, id, key, on) {
   // The microcopy standard (Sam, 2026-12-29: "Stop overexplaining in COBI's UI"), over the page's own views. A button names
   // its action and object, so none runs past four words unless it carries a name from the data: a credential, an issuer, a
   // field, a college, a course, a status with its count. What a short button leaves out, its spoken name says after it.
-  const NAMED = "h2 button, h3 button, th button, .aichip .chip, #pn-back, [data-rvx], [data-grp], [data-q], [data-sector], [data-type], [data-pick], [data-std], [data-sk-src]";
+  const NAMED = "h2 button, h3 button, th button, .aichip .chip, #pn-back, .rvt .word[data-review], [data-grp], [data-q], [data-sector], [data-type], [data-pick], [data-std], [data-sk-src]";
   const bare = (el) => { const c = el.cloneNode(true); c.querySelectorAll(".sr-only, .cnt, .kpi b").forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
   const wv = await load("?college=Alpha%20College", { data: REC, ai: AIF, shard: SHARD, askFail: true }), W = wv.d, walked = [], longs = [], unspoken = [];
   const look = (view, sign) => {
@@ -601,12 +677,11 @@ function pick(d, id, key, on) {
   const go = async (sel, view, sign) => { const b = W.querySelector(sel); if (b) b.click(); await tick(40); look(view, sign); };
   await tick(60);
   look("a college", "#ad-adopt .cred");
-  await go(".fold-intro", "About", "#ad-intro:not([hidden])");
   for (const id of ["pk-college", "pk-region", "pk-sector", "pk-type", "pk-standing"]) {
     await go("#" + id + " .pick-btn", id, "#" + id + " .pp-done");
     W.querySelector("#" + id + " .pp-done").click();
   }
-  await go("#ad-review [data-rvx]", "a review card", "#ad-review [data-review]");
+  await go("#ad-review h3 [data-review]", "a review", "#pn-body #pn-req");
   await go("#ad-clear", "every college", "#ad-list .cred");
   await go("#ad-list .cred h3 button", "a credential", "#pn-body #pn-awards");
   await go("#pn-body [data-rep]", "a recommendation", "#pn-back");
@@ -628,7 +703,7 @@ function pick(d, id, key, on) {
     "Show the introduction", "Counted for the filters", "Also matching with another", "A column heading picks", "press it (?:for|to)", "Every line is quoted", "your place here stays", "nightly watch", "could not be read"];
   const back = CUT.filter((x) => new RegExp(x, "i").test(said)), missed = walked.filter((x) => !x[1]).map((x) => x[0]);
   [missed, longs, unspoken, back].filter((x) => x.length).forEach((x) => console.log(x.join(" | ")));
-  check("the words walk reached every view it names", walked.length === 18 && !missed.length);
+  check("the words walk reached every view it names", walked.length === 17 && !missed.length);
   check("no button runs past four words, a name from the data aside", !longs.length);
   check("a short button's spoken name starts with its visible words", !unspoken.length);
   check("the sentences that explained the page stay cut", !back.length);
@@ -638,7 +713,7 @@ function pick(d, id, key, on) {
   check("the Library's tokens, full width", /--heading: #082B61/.test(PAGE) && /--gold: #F4B300/.test(PAGE) && !/1320px/.test(PAGE));
   check("dark only when picked", !/prefers-color-scheme: dark/.test(PAGE));
   check("named the Credential Catalog and indexable (Sheet 148)", /<h1 id="ad-title">Credential Catalog<\/h1>/.test(PAGE) && !/noindex/.test(PAGE));
-  check("the intro says many, and the page's own words carry no bare CPL or MAP", /award credit for many of the credentials/.test(main) && !/\bCPL\b(?!-AI)/.test(main.replace(/<!--[\s\S]*?-->/g, "")) && !/\bMAP\b(?! exhibits)/.test(main.replace(/<!--[\s\S]*?-->/g, "")));
+  check("the page's own words carry no bare CPL or MAP, and none explain the page", !/award credit for many of the credentials/.test(main) && !/\bCPL\b(?!-AI)/.test(main.replace(/<!--[\s\S]*?-->/g, "")) && !/\bMAP\b(?! exhibits)/.test(main.replace(/<!--[\s\S]*?-->/g, "")));
   check("the Library links the Catalog", /href="\.\/adopt\/"[^>]*>Credential Catalog</.test(fs.readFileSync("library/index.html", "utf8")));
   check("a skip link, one h1, three tiles, five Start with words", /class="skip-link"/.test(PAGE) && (PAGE.match(/<h1/g) || []).length === 1 && (PAGE.match(/class="kpi"/g) || []).length === 5 && (PAGE.match(/data-start=/g) || []).length === 5);
   // S815 (2026-12-15): the Library's hero here too, now the My CPL Story students through the shared component.
@@ -695,7 +770,7 @@ function pick(d, id, key, on) {
   const AJS = JS;
   check("the Library's story hero cycles here too: no stock slide, the shared component loaded first, the stories read from the story view",
     !/class="hero-slide[ "]/.test(PAGE) && /<div class="hero-slides" id="ad-hero-slides" aria-hidden="true"><\/div>/.test(PAGE) && /id="ad-hero-pause"/.test(PAGE)
-    && /<script src="\.\.\/story_hero\.js"><\/script>\s*<script src="\.\/adopt\.js"><\/script>/.test(PAGE)
+    && /<script src="\.\.\/story_hero\.js"><\/script>\s*<script src="\.\/exhibit_draft\.js"><\/script>\s*<script src="\.\/review\.js"><\/script>\s*<script src="\.\/adopt\.js"><\/script>/.test(PAGE)
     && /SH\.mount\(\{\s*dir: "\.\.\/my-cpl-story\/", photo: "#ad-hero-slides"/.test(AJS) && AJS.indexOf("var FRAME") === -1);
   check("Clear all filters sits on the hero's glow, so it takes the hero's link color (3.05:1 in Dark with --link)",
     /\.sel-row #ad-clear-top \{[^}]*color: var\(--hero-link\)/.test(PAGE) && /--hero-link: var\(--title\)/.test(PAGE));

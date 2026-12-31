@@ -1,0 +1,305 @@
+{
+ "credential": "Elanco Fundamentals of Animal Science Certification",
+ "issuer": "Elanco Animal Health",
+ "k": "ce-438270d6-119d-4814-837e-7ce1103bc766",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "elanco animal health|elanco fundamentals of animal science certification", "commit": "367621fc2f82200cd0d1d9605844ac875a3aa104", "url": "https://www.credly.com/org/elanco/badge/elanco-fundamentals-of-animal-science-certification"},
+ "skills": [
+  ["Animal Digestive Systems", ""],
+  ["Animal Feeds", ""],
+  ["Animal Handling", ""],
+  ["Animal Health & Wellness", ""],
+  ["Animal Management", ""],
+  ["Animal Nutrition", ""],
+  ["Animal Nutritional Needs", ""],
+  ["Animal Science", ""],
+  ["Animal Welfare", ""],
+  ["Breeding Methods", ""],
+  ["Animal anatomy", ""],
+  ["History and practices of the livestock industry", ""],
+  ["Common terms and terminology", ""],
+  ["Livestock management practices", ""],
+  ["Genetics", ""],
+  ["Reproduction", ""],
+  ["Nutrition", ""],
+  ["Health management", ""]
+ ],
+ "courses": [
+  {
+   "id": "AG-AS 104",
+   "title": "Introduction to Animal Science",
+   "fits": "The statewide first course in animal science, with the same span of topics.",
+   "on_file": ["Allan Hancock College", "Bakersfield College", "Butte College", "Coalinga College", "College of the Redwoods", "College of the Sequoias", "Cosumnes River College", "Cuesta College", "Feather River College", "Lassen College", "Lemoore College", "Los Angeles Pierce College", "Madera College", "Merced College", "Modesto Junior College", "Mt. San Antonio College", "Reedley College", "San Joaquin Delta College", "Santa Rosa Junior College", "Shasta College", "Sierra College", "Ventura College", "Victor Valley College", "Woodland Community College", "Yuba College"],
+   "rows": [
+    {"says": "Discuss nutritional needs for various body functions.", "score": 100, "skills": ["Animal Nutrition", "Animal Nutritional Needs", "Nutrition"], "why": "Covers animal nutrition and nutritional needs.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 40", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Discuss nutritional needs for various body functions."},
+      {"college": "Allan Hancock College", "code": "AG 152", "kind": "outcome", "read": "kb/course_outcomes/hancockcollege/read_44252776105_p2of3.json", "says": "Discuss nutritional needs for various body functions."},
+      {"college": "Bakersfield College", "code": "ANSC B1", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "demonstrate nutritional needs and feeding practices of scientific livestock production."},
+      {"college": "Cosumnes River College", "code": "ANSC 300", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Identify basic nutritional needs and feeding practices of scientific livestock production"},
+      {"college": "Cuesta College", "code": "AGAS 201", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Analyze and explain aspects of animal anatomy, physiology, nutrition, genetics and epidemiology."},
+      {"college": "Feather River College", "code": "AGAS 120", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Evaluate livestock body conformation, life cycles and biotechnological principles of animal production for basic nutritional needs and feeding practices."},
+      {"college": "Los Angeles Pierce College", "code": "ANML SC 501", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "Students will be able to compare and contrast specie and breed differences in such critical areas as nutritional requirements, genetics, health, reproduction, animal welfare and general management."},
+      {"college": "San Joaquin Delta College", "code": "ASCI 10", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Analyze livestock feeds and make feeding recommendations based on species, age, and production status. Utilize available nutrients to develop a least cost method of feeding."},
+      {"college": "Santa Rosa Junior College", "code": "ANSC 20", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Discuss principles of livestock management including reproduction, nutrition, genetics, behavior, economics, and uses of technology."},
+      {"college": "Shasta College", "code": "AGAS 19", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Student should be able to use the \"Scientific Method\" to evaluate the best feed/ration for various growth stages. Given a specific species and production scenario."},
+      {"college": "Victor Valley College", "code": "AGNR 100", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Apply knowledge of animal nutrition, health and physiology to livestock production."}
+     ]},
+    {"says": "Describe economically significant breeds of animals and their unique adaptations.", "score": 25, "skills": ["Animal Science", "Breeding Methods"], "why": "Covers animal science and breeding methods; the breeds themselves are not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 40", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Describe economically significant breeds of animals and their unique adaptations."},
+      {"college": "Bakersfield College", "code": "ANSC B1", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "distinguish animal contributions to human needs including the economic significance of beef cattle, sheep, and swine in areas of production as well as differentiating cultural contributions to and ethnic influences on the animal industry including consumer and producer awareness of animal welfare, food safety, and the environment."},
+      {"college": "Cosumnes River College", "code": "ANSC 300", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Identify economically significant beef cattle, sheep, and swine breeds and areas of production"},
+      {"college": "Cuesta College", "code": "AGAS 201", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Examine various livestock species, breeds of animal, and related terminology. ."},
+      {"college": "Feather River College", "code": "AGAS 120", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Describe economically significant beef cattle, sheep, and swine breeds and identify current local, national and global animal husbandry practices."},
+      {"college": "Lassen College", "code": "AGR 10", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Recognize at least five major breeds of beef, sheep, horse, dairy and swine along with giving one identifying characteristic of that breed."},
+      {"college": "Mt. San Antonio College", "code": "ASCI 1", "kind": "outcome", "read": "kb/course_outcomes/mtsac/read_52521928043_p3of3.json", "says": "Course completers should be able to identify the common species & breeds of livestock"},
+      {"college": "Shasta College", "code": "AGAS 19", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Breeds of Livestock: Given a specific breed of livestock, the students should be able to develop a written response which includes the history, origin, physical and genetic characteristics."},
+      {"college": "Ventura College", "code": "AG V61", "kind": "outcome", "read": "kb/course_outcomes/vcccd_ventura/read_52112888985_p1of1.json", "says": "Describe economically significant breeds of animals and their unique adaptations."}
+     ]},
+    {"says": "Utilize the scientific method to collect data, calculate production parameters and make scientifically-based management decisions.", "score": 15, "skills": ["Animal Management", "Livestock management practices"], "why": "Covers management practices; the scientific method, data and calculations are not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 40", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Utilize the scientific method to collect data, calculate production parameters and make scientifically-based management decisions."},
+      {"college": "Bakersfield College", "code": "ANSC B1", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "analyze animal behavior as it relates to health and performance, and collect and evaluate data used to ensure scientifically based management decisions, including marketing strategies and classification of livestock."},
+      {"college": "Cosumnes River College", "code": "ANSC 300", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Collect and calculate data used to ensure scientifically-based management decisions"},
+      {"college": "Feather River College", "code": "AGAS 120", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Collect and evaluate data used to ensure scientifically based management decisions."},
+      {"college": "Modesto Junior College", "code": "ANSC 200", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p3of3.json", "says": "Utilize the scientific method to collect data, calculate livestock production parameters, and make scientifically based management decisions."},
+      {"college": "Santa Rosa Junior College", "code": "ANSC 20", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Utilize the scientific method to collect and analyze data to make scientific decisions relevant to animal science."},
+      {"college": "Victor Valley College", "code": "AGNR 100", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Utilize the scientific method to collect data, calculate production parameters and make scientifically-based management decisions."},
+      {"college": "Woodland Community College", "code": "AG 45L", "kind": "outcome", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Demonstrate and apply the scientific method by designing an experiment, collection and analysis of data, and drawing conclusions. Apply basic biology principles to this experiment.", "printed_code": "AG45L"},
+      {"college": "Yuba College", "code": "AG 45", "kind": "outcome", "read": "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json", "says": "Upon completion of this course, students will demonstrate their knowledge of the scientific method in the area of experimental data collection."}
+     ]},
+    {"says": "Identify and discuss current issues affecting animal agriculture.", "score": 35, "skills": ["Animal Welfare"], "why": "Covers animal welfare, one of the issues; the others are not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 40", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Identify and discuss current issues affecting animal agriculture."},
+      {"college": "Allan Hancock College", "code": "AG 152", "kind": "outcome", "read": "kb/course_outcomes/hancockcollege/read_44252776105_p2of3.json", "says": "Describe issues in animals in agriculture."},
+      {"college": "College of the Redwoods", "code": "AG 5", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "Identify and discuss current issues affecting animal agriculture."},
+      {"college": "Cosumnes River College", "code": "ANSC 300", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Discuss issues affecting consumer awareness to animal welfare, food safety and the environment"},
+      {"college": "Feather River College", "code": "AGAS 120", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Identify animal contributions to human needs and discuss issues affecting consumer and producer awareness of animal welfare, food safety and the environment."},
+      {"college": "Lemoore College", "code": "ASCI 12", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillslemoore/read_46312672023_p1of1.json", "says": "ASCI001 SLO 1: Students will be able to defend an opinion relative to the agricultural practice of raising animals for human use.", "printed_code": "ASCI012"},
+      {"college": "Madera College", "code": "AS 1", "kind": "outcome", "read": "kb/course_outcomes/madera/read_52119799261_p1of1.json", "says": "Defend an opinion relative to the agricultural practice of raising animals for human use."},
+      {"college": "Reedley College", "code": "AS 1", "kind": "outcome", "read": "kb/course_outcomes/reedley/read_47617130972_p1of2.json", "says": "Defend an opinion relative to the agricultural practice of raising animals for human use."},
+      {"college": "Santa Rosa Junior College", "code": "ANSC 20", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Identify and discuss current issues affecting animal agriculture."}
+     ]},
+    {"says": "Identify animal contributions to the development of human civilizations.", "score": 45, "skills": ["History and practices of the livestock industry"], "why": "Covers the history of the livestock industry; what animals have given human societies is not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 40", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Identify animal contributions to the development of human civilizations."},
+      {"college": "Bakersfield College", "code": "ANSC B1", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "distinguish animal contributions to human needs including the economic significance of beef cattle, sheep, and swine in areas of production as well as differentiating cultural contributions to and ethnic influences on the animal industry including consumer and producer awareness of animal welfare, food safety, and the environment."},
+      {"college": "Cosumnes River College", "code": "ANSC 300", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Evaluate animal contributions to human needs"},
+      {"college": "Cuesta College", "code": "AGAS 201", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Identify the economic, ethnic, cultural and other contributions animals have made to human society."},
+      {"college": "Feather River College", "code": "AGAS 120", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Identify animal contributions to human needs and discuss issues affecting consumer and producer awareness of animal welfare, food safety and the environment."},
+      {"college": "Lemoore College", "code": "ASCI 12", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillslemoore/read_46312672023_p1of1.json", "says": "ASCI001 CSLO3: Students will be able to convey to others a knowledge of the range of contributions that domestic farm animals make to human well-being.", "printed_code": "ASCI012"},
+      {"college": "Sierra College", "code": "AGRI 200", "kind": "outcome", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Compare and contrast animal uses, meat consumption, and animal product consumption across different cultures and world economies.", "printed_code": "AGRI 0200"},
+      {"college": "Woodland Community College", "code": "AG 45", "kind": "outcome", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Compare and contrast animal uses and animal product consumption in different cultures and world economies.", "printed_code": "AG45"}
+     ]},
+    {"says": "Identify reproductive cycles and biotechnological principles of animal reproduction.", "score": 75, "skills": ["Breeding Methods", "Reproduction"], "why": "Covers reproduction and breeding methods; biotechnology is not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 40", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Identify reproductive cycles and biotechnological principles of animal reproduction."},
+      {"college": "Allan Hancock College", "code": "AG 152", "kind": "outcome", "read": "kb/course_outcomes/hancockcollege/read_44252776105_p2of3.json", "says": "Identify reproductive cycles and biotechnological principles of animal reproduction."},
+      {"college": "Bakersfield College", "code": "ANSC B1", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "critique livestock conformation and its relationship to structure and function including life cycles and biotechnical principles of production related to nutrition, health, reproduction, and performance."},
+      {"college": "Cosumnes River College", "code": "ANSC 300", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Examine life cycles and biotechnological principles of animal production"},
+      {"college": "Feather River College", "code": "AGAS 120", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Evaluate livestock body conformation, life cycles and biotechnological principles of animal production for basic nutritional needs and feeding practices."},
+      {"college": "Lassen College", "code": "AGR 10", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Evaluate common management practices for farm animal health and reproduction."},
+      {"college": "Santa Rosa Junior College", "code": "ANSC 20", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Discuss principles of livestock management including reproduction, nutrition, genetics, behavior, economics, and uses of technology."},
+      {"college": "Shasta College", "code": "AGAS 19", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Farm Animal Reproduction: Given a reproductive tract of a farm animal species, the student should be able to identify and describe the various functions in a written response."}
+     ]},
+    {"says": "Describe animal behavior as it relates to animal domestication, health and performance.", "score": 30, "skills": ["Animal Handling", "Animal Health & Wellness"], "why": "Covers animal handling and health; animal behavior is not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 40", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Describe animal behavior as it relates to animal domestication, health and performance."},
+      {"college": "Allan Hancock College", "code": "AG 152", "kind": "outcome", "read": "kb/course_outcomes/hancockcollege/read_44252776105_p2of3.json", "says": "Describe animal behavior as it relates to animal domestication, health and performance."},
+      {"college": "Bakersfield College", "code": "ANSC B1", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "analyze animal behavior as it relates to health and performance, and collect and evaluate data used to ensure scientifically based management decisions, including marketing strategies and classification of livestock."},
+      {"college": "Cosumnes River College", "code": "ANSC 300", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Evaluate animal behavior as it relates to health and performance"},
+      {"college": "Feather River College", "code": "AGAS 120", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Explain animal behavior as it relates to the animal's health and performance."},
+      {"college": "Los Angeles Pierce College", "code": "ANML SC 501", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "Students will be able to evaluate and recommend animal enrichment and behavioral management techniques for each of the major livestock species, including poultry."},
+      {"college": "Modesto Junior College", "code": "ANSC 200", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p3of3.json", "says": "Identify and describe animal behaviors as they relate to animal domestication, health, and performance."},
+      {"college": "Santa Rosa Junior College", "code": "ANSC 20", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Discuss principles of livestock management including reproduction, nutrition, genetics, behavior, economics, and uses of technology."}
+     ]},
+    {"says": "Describe the function of the major body systems.", "score": 75, "skills": ["Animal Digestive Systems", "Animal anatomy", "Reproduction"], "why": "Covers anatomy and the digestive and reproductive systems; the other systems are not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 40", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Describe the function of the major body systems."},
+      {"college": "Cosumnes River College", "code": "ANSC 300", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Explain the basic physiology of each body systems and relate that knowledge to the overall function of the animal body."},
+      {"college": "Cuesta College", "code": "AGAS 201", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Analyze and explain aspects of animal anatomy, physiology, nutrition, genetics and epidemiology."},
+      {"college": "Sierra College", "code": "AGRI 200", "kind": "outcome", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Relate the fundamental physiology of domestic animals to the anatomy of key body systems, including (but not limited to) cardiovascular, reproductive, digestive, endocrine, exocrine, immune, and muscular systems.", "printed_code": "AGRI 0200"},
+      {"college": "Ventura College", "code": "AG V61", "kind": "outcome", "read": "kb/course_outcomes/vcccd_ventura/read_52112888985_p1of1.json", "says": "Identify and describe the function of the major body systems in common livestock species."},
+      {"college": "Woodland Community College", "code": "AG 45", "kind": "outcome", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Relate fundamental physiology of domestic animals to the anatomy of several body systems including but not limited to cardiovascular, reproductive, digestive, endocrine, exocrine, immune and muscle.", "printed_code": "AG45"}
+     ]},
+    {"says": "Explain basic strategies for disease control, prevention and management.", "score": 70, "skills": ["Animal Health & Wellness", "Health management"], "why": "Covers animal health and health management; disease control is not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 40", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Explain basic strategies for disease control, prevention and management."},
+      {"college": "Allan Hancock College", "code": "AG 152", "kind": "outcome", "read": "kb/course_outcomes/hancockcollege/read_44252776105_p2of3.json", "says": "Explain basic strategies for disease control, prevention and management."},
+      {"college": "College of the Redwoods", "code": "AG 5", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "Explain basic strategies for disease control, prevention and management."},
+      {"college": "Lassen College", "code": "AGR 10", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Evaluate common management practices for farm animal health and reproduction."},
+      {"college": "San Joaquin Delta College", "code": "ASCI 10", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Demonstrate animal health practices and prescribe proper treatment."},
+      {"college": "Victor Valley College", "code": "AGNR 100", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json", "says": "Apply knowledge of animal nutrition, health and physiology to livestock production."}
+     ]},
+    {"says": "Analyze genetic change through artificial/natural selection.", "score": 75, "skills": ["Breeding Methods", "Genetics"], "why": "Covers genetics and breeding methods; natural selection is not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 40", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Analyze genetic change through artificial/natural selection."},
+      {"college": "College of the Redwoods", "code": "AG 5", "kind": "outcome", "read": "kb/course_outcomes/redwoods/read_44252663448_p1of2.json", "says": "Analyze genetic change through artificial/natural selection."},
+      {"college": "Cuesta College", "code": "AGAS 201", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p1of2.json", "says": "Analyze and explain aspects of animal anatomy, physiology, nutrition, genetics and epidemiology."},
+      {"college": "Los Angeles Pierce College", "code": "ANML SC 501", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "Students will be able to compare and contrast specie and breed differences in such critical areas as nutritional requirements, genetics, health, reproduction, animal welfare and general management."},
+      {"college": "Santa Rosa Junior College", "code": "ANSC 20", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Discuss principles of livestock management including reproduction, nutrition, genetics, behavior, economics, and uses of technology."}
+     ]}
+   ]},
+  {
+   "id": "AG-AS 132 L",
+   "title": "Livestock Feeding and Nutrition",
+   "fits": "The statewide feeding and nutrition course; nutrition is a topic Elanco lists.",
+   "on_file": ["Bakersfield College", "Butte College", "College of the Sequoias", "Cosumnes River College", "Cuesta College", "Feather River College", "Lassen College", "Los Angeles Pierce College", "Madera College", "Modesto Junior College", "Moorpark College", "Mt. San Antonio College", "Reedley College", "San Joaquin Delta College", "Santa Rosa Junior College", "Shasta College", "Sierra College", "Ventura College", "Victor Valley College", "Woodland Community College"],
+   "rows": [
+    {"says": "Explain the fundamentals of digestion and absorption in both ruminants and non-ruminants.", "score": 85, "skills": ["Animal Digestive Systems"], "why": "Covers animal digestive systems; ruminants and non-ruminants are not named.",
+     "asked_by": [
+      {"college": "Santa Rosa Junior College", "code": "ANSC 61", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Explain the fundamentals of digestion and absorption in both ruminants and non-ruminants."},
+      {"college": "College of the Sequoias", "code": "ASCI 103", "kind": "outcome", "read": "kb/course_outcomes/cos/read_48490909051_p1of1.json", "says": "Given anatomy and physiology of a beef, sheep, swine or dairy animal, students will be able to identify and explain the structure, functions and process of ruminant and non-ruminant digestion, to 80% accuracy."},
+      {"college": "Cosumnes River College", "code": "ANSC 304", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Comprehend differences in digestive anatomy that contrast feeding practices."},
+      {"college": "Cuesta College", "code": "AGAS 210", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p2of2.json", "says": "Analyze and explain the fundamentals of digestion and absorption in both ruminants and non-ruminants."},
+      {"college": "Feather River College", "code": "AGAS 125", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Compare and contrast the animal anatomy, physiology and behavior as it relates to various types of animals, feeds and nutrition."},
+      {"college": "Modesto Junior College", "code": "ANSC 214", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p3of3.json", "says": "Identify and describe the function of each anatomical feature of the digestive systems of livestock."},
+      {"college": "Reedley College", "code": "AS 5", "kind": "outcome", "read": "kb/course_outcomes/reedley/read_47617130972_p2of2.json", "says": "Identify the anatomical parts and function of the gastrointestinal tract of livestock."},
+      {"college": "San Joaquin Delta College", "code": "ASCI 19", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Compare and contrast the major digestive systems, (monogastric, modified and ruminant) as to operation, needs, and results."}
+     ]},
+    {"says": "Balance a ration for a variety of commercial livestock species.", "score": 35, "skills": ["Animal Feeds", "Animal Nutritional Needs"], "why": "Covers feeds and nutritional needs; balancing a ration is not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 45", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Balance a ration for a variety of commercial livestock species."},
+      {"college": "Bakersfield College", "code": "ANSC B6", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "calculate and assemble concentrations & amounts of nutrients in rations and feed mixes."},
+      {"college": "Cosumnes River College", "code": "ANSC 304", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Formulate rations with economic feasibility."},
+      {"college": "Feather River College", "code": "AGAS 125", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Formulate rations with economic feasibility through collection and calculation of data applying changing nutritional requirements based upon animal physiological development and economic factors or trends in feeding."},
+      {"college": "Lassen College", "code": "AGR 13", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Balance a ration using least cost principles given an animal species (ruminant or non-ruminant)"},
+      {"college": "Los Angeles Pierce College", "code": "ANML SC 505", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Student will choose feeds and then balance rations based on specific requirements of each of the major livestock and companion animal species"},
+      {"college": "San Joaquin Delta College", "code": "ASCI 19", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Collect and calculate data used in ration formulation, then use the data to develop a feed ration for a specific given livestock scenario. Students will then identify various primary and by-product feeds, forms and processing techniques, and evaluate how these can improve the feeding budget of producers while adding to the nutritional impact of the ration."},
+      {"college": "Shasta College", "code": "AGAS 11", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_43168135589_p1of2.json", "says": "Animal Nutrition: Given specific concentrate ingredients, students will be able to develop a feed ration based on crude protein using the Pearson Square method."}
+     ]},
+    {"says": "Identify feedstuffs common to livestock rations.", "score": 100, "skills": ["Animal Feeds"], "why": "Covers animal feeds.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 45", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Identify feedstuffs common to livestock rations."},
+      {"college": "Bakersfield College", "code": "ANSC B6", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "distinguish and differentiate the characteristics of commonly used feed ingredients for diet formulation."},
+      {"college": "College of the Sequoias", "code": "ASCI 103", "kind": "outcome", "read": "kb/course_outcomes/cos/read_48490909051_p1of1.json", "says": "Given a livestock feeding scenario, students will be able to to identify appropriate feedstuffs for accomplishing necessary product outputs, to a level that is industry standard and approved."},
+      {"college": "Los Angeles Pierce College", "code": "ANML SC 505", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Student will identify 40 feedstuffs by photo and/or feed sample display."},
+      {"college": "Madera College", "code": "AS 5", "kind": "outcome", "read": "kb/course_outcomes/madera/read_52119799261_p1of1.json", "says": "Identify and classify common feedstuffs utilized for livestock"},
+      {"college": "Reedley College", "code": "AS 5", "kind": "outcome", "read": "kb/course_outcomes/reedley/read_47617130972_p2of2.json", "says": "Identify and classify common feedstuffs utilized for livestock."},
+      {"college": "San Joaquin Delta College", "code": "ASCI 19", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Identify the six basic feed nutrients, the common feeds available, and analyze their nutritive content and feeding values."}
+     ]},
+    {"says": "Apply changing nutritional requirements based upon animal physiological development.", "score": 70, "skills": ["Animal Nutritional Needs"], "why": "Covers nutritional needs; how they change as an animal grows is not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 45", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Apply changing nutritional requirements based upon animal physiological development."},
+      {"college": "Bakersfield College", "code": "ANSC B6", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "evaluate the general changes in nutrient requirements that occur throughout the life-cycle of beef cattle, dairy cattle, and swine."},
+      {"college": "Cosumnes River College", "code": "ANSC 304", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Apply changing nutritional requirements based upon animal physiological development."},
+      {"college": "Feather River College", "code": "AGAS 125", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Formulate rations with economic feasibility through collection and calculation of data applying changing nutritional requirements based upon animal physiological development and economic factors or trends in feeding."},
+      {"college": "Mt. San Antonio College", "code": "ASCI 2", "kind": "outcome", "read": "kb/course_outcomes/mtsac/read_52521928043_p1of3.json", "says": "70% Students will demonstrate an understanding of nutritional requirements of various life stages of the canine with 70% accuracy."},
+      {"college": "San Joaquin Delta College", "code": "ASCI 19", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Compare and contrast the nutritional requirements of each livestock species relative to the species stage of growth and desired production outcome. Students will further determine ways in which livestock behavior can be affected by feeding practices, and how behavior can be improved through feeding as well as how behavior can help a producer determine how feed rations should be changed, and explain specific scenarios for each."}
+     ]},
+    {"says": "Describe basic animal nutrients and their assimilation with the body.", "score": 90, "skills": ["Animal Digestive Systems", "Animal Nutrition", "Nutrition"], "why": "Covers nutrition and digestion; each nutrient is not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 45", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Describe basic animal nutrients and their assimilation with the body."},
+      {"college": "Cuesta College", "code": "AGAS 210", "kind": "outcome", "read": "kb/course_outcomes/cuesta/read_42768224688_p2of2.json", "says": "Examine the science of animal nutrition."},
+      {"college": "Los Angeles Pierce College", "code": "ANML SC 505", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Student will identify the 6 basic nutrients and describe deficiencies and/or toxicities commonly found in domestic animals."},
+      {"college": "San Joaquin Delta College", "code": "ASCI 19", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Identify the six basic feed nutrients, the common feeds available, and analyze their nutritive content and feeding values."}
+     ]},
+    {"says": "Identify various primary and by-product feeds, forms and processing techniques.", "score": 50, "skills": ["Animal Feeds"], "why": "Covers animal feeds; by-products and processing are not named.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 45", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Identify various primary and by-product feeds, forms and processing techniques."},
+      {"college": "Bakersfield College", "code": "ANSC B6", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "interpret the impact of feed processing on nutrient utilization by livestock."},
+      {"college": "Cosumnes River College", "code": "ANSC 304", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Identify various primary and by-product feeds, forms and processing techniques."},
+      {"college": "Feather River College", "code": "AGAS 125", "kind": "outcome", "read": "kb/course_outcomes/frc/read_44695075698_p1of1.json", "says": "Identify various primary and by-product feeds, forms and processing techniques."}
+     ]},
+    {"says": "Apply sound feeding practices to both ruminant and non-ruminant species of livestock.", "score": 75, "skills": ["Animal Feeds", "Animal Nutrition", "Livestock management practices"], "why": "Covers feeds, nutrition and management practices; feeding each kind of livestock is not named.",
+     "asked_by": [
+      {"college": "Madera College", "code": "AS 5", "kind": "outcome", "read": "kb/course_outcomes/madera/read_52119799261_p1of1.json", "says": "Apply sound feeding practices to both ruminant and non-ruminant species of livestock."},
+      {"college": "Reedley College", "code": "AS 5", "kind": "outcome", "read": "kb/course_outcomes/reedley/read_47617130972_p2of2.json", "says": "Apply sound feeding practices to both ruminant and non-ruminant species of livestock."},
+      {"college": "Santa Rosa Junior College", "code": "ANSC 61", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Demonstrate the use of feedstuffs to meet the nutrients needs of various classes of animals."}
+     ]},
+    {"says": "Evaluate economic factors and trends in feeding.", "score": 0, "skills": [], "why": "The economics of feeding are not among the topics Elanco lists.",
+     "asked_by": [
+      {"college": "Butte College", "code": "AGS 45", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Evaluate economic factors and trends in feeding."},
+      {"college": "Cosumnes River College", "code": "ANSC 304", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Evaluate economic factors and trends in feeding."},
+      {"college": "San Joaquin Delta College", "code": "ASCI 19", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Evaluate economic factors and trends in feeding livestock in the U.S. including methods of processing feeds and types of feeding programs, cultural inputs that have shaped the livestock nutrition industry including food labeling, organic and GMO-free inputs, biological and inorganic factors and how these trends may have both positive and negative impacts in agriculture history."}
+     ]},
+    {"says": "analyze and interpret feed tags and laboratory analyses of diet/feed ingredients.", "score": 20, "skills": ["Animal Feeds"], "why": "Covers animal feeds; feed tags and laboratory analyses are not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "ANSC B6", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "analyze and interpret feed tags and laboratory analyses of diet/feed ingredients."},
+      {"college": "Butte College", "code": "AGS 45", "kind": "outcome", "read": "kb/course_outcomes/butte/read_48490034710_p1of1.json", "says": "Use feeding tables and publications in analyzing feedstuffs."},
+      {"college": "San Joaquin Delta College", "code": "ASCI 19", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Analyze the components of a commercial feed tag, and determine how each feedstuff and its nutritional contribution will and determine how the growth and outcome of the livestock will be affected by each."}
+     ]},
+    {"says": "Recognize nutritional deficiency conditions in major farm animals and make recommendations for correcting the nutritional deficiency", "score": 45, "skills": ["Animal Health & Wellness", "Animal Nutritional Needs"], "why": "Covers animal health and nutritional needs; deficiencies and how to correct them are not named.",
+     "asked_by": [
+      {"college": "Lassen College", "code": "AGR 13", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Recognize nutritional deficiency conditions in major farm animals and make recommendations for correcting the nutritional deficiency"},
+      {"college": "Los Angeles Pierce College", "code": "ANML SC 505", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p1of9.json", "says": "Student will identify the 6 basic nutrients and describe deficiencies and/or toxicities commonly found in domestic animals."}
+     ]}
+   ]},
+  {
+   "id": "AG-AS 136 L",
+   "title": "Animal Health and Sanitation",
+   "fits": "The statewide animal health course; health is one of the topics Elanco lists.",
+   "on_file": ["Lassen College", "Modesto Junior College", "San Joaquin Delta College", "Santa Rosa Junior College", "Woodland Community College"],
+   "rows": [
+    {"says": "Explain common biosecurity procedures used in the livestock industry to prevent the spread of disease.", "score": 35, "skills": ["Livestock management practices", "Health management"], "why": "Covers health management and livestock practices; biosecurity is not named.",
+     "asked_by": [
+      {"college": "Modesto Junior College", "code": "ANSC 215", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p1of3.json", "says": "Explain common biosecurity procedures used in the livestock industry to prevent the spread of disease."},
+      {"college": "Lassen College", "code": "AGR 12", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Explain basic principles of biosecurity, including disease prevention programs."},
+      {"college": "San Joaquin Delta College", "code": "ASCI 34", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Explain the difference between pathogenic and non-pathogenic diseases and how pathogenic diseases are controlled through biosecurity measures on the farm."},
+      {"college": "Santa Rosa Junior College", "code": "ANSC 2", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Explain basic principles of biosecurity, including disease prevention programs."},
+      {"college": "Woodland Community College", "code": "AG 40", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Explain basic principles of biosecurity, including disease prevention programs.", "printed_code": "AG40"}
+     ]},
+    {"says": "Identify diseases common in livestock production and determine the best practices for treatment.", "score": 40, "skills": ["Animal Health & Wellness", "Health management"], "why": "Covers animal health and its management; the common diseases and their treatment are not named.",
+     "asked_by": [
+      {"college": "San Joaquin Delta College", "code": "ASCI 34", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Identify diseases common in livestock production and determine the best practices for treatment."},
+      {"college": "Lassen College", "code": "AGR 12", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Identify common diseases, determine treatment, and evaluate environmental factors that contributed to the spread of disease."},
+      {"college": "Santa Rosa Junior College", "code": "ANSC 2", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Hypothesize cause, system(s) affected, and treatment of common diseases that affect farm animals such as: cattle, sheep, hogs and horses."},
+      {"college": "Woodland Community College", "code": "AG 40", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Identify common livestock diseases and determine appropriate treatment regimen.", "printed_code": "AG40"}
+     ]},
+    {"says": "Create and implement a \"Health Program\" for an identified livestock species.", "score": 60, "skills": ["Livestock management practices", "Health management"], "why": "Covers health management and livestock practices; writing a program for one species is not named.",
+     "asked_by": [
+      {"college": "Modesto Junior College", "code": "ANSC 215", "kind": "outcome", "read": "kb/course_outcomes/mjc/read_38515689944_p1of3.json", "says": "Create and implement a \"Health Program\" for an identified livestock species."},
+      {"college": "Lassen College", "code": "AGR 12", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Analyze an operational scenario and formulate a preventative program."},
+      {"college": "Santa Rosa Junior College", "code": "ANSC 2", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Analyze an operational scenario and formulate a preventative program."},
+      {"college": "Woodland Community College", "code": "AG 40", "kind": "outcome", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Design an inclusive preventative program for one livestock species, incorporating aspects of prevention, treatment, and solutions for outbreaks.", "printed_code": "AG40"}
+     ]},
+    {"says": "Learn the importance of the role of prevention measures in livestock health (vaccination, sanitation, and nutrition).", "score": 75, "skills": ["Animal Health & Wellness", "Nutrition", "Health management"], "why": "Covers health, health management and nutrition; vaccination and sanitation are not named.",
+     "asked_by": [
+      {"college": "San Joaquin Delta College", "code": "ASCI 34", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Learn the importance of the role of prevention measures in livestock health (vaccination, sanitation, and nutrition)."},
+      {"college": "Lassen College", "code": "AGR 12", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Describe the importance of promoting livestock health."},
+      {"college": "Santa Rosa Junior College", "code": "ANSC 2", "kind": "outcome", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Discuss best practices of livestock health."},
+      {"college": "Woodland Community College", "code": "AG 40", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Describe the importance of promoting livestock health.", "printed_code": "AG40"}
+     ]},
+    {"says": "Differentiate between pathogenic and non-pathogenic disease.", "score": 10, "skills": ["Animal Health & Wellness"], "why": "Covers animal health in general; kinds of disease are not named.",
+     "asked_by": [
+      {"college": "Santa Rosa Junior College", "code": "ANSC 2", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Differentiate between pathogenic and non-pathogenic disease."},
+      {"college": "Lassen College", "code": "AGR 12", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Differentiate between pathogenic and non-pathogenic disease."},
+      {"college": "San Joaquin Delta College", "code": "ASCI 34", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Explain the difference between pathogenic and non-pathogenic diseases and how pathogenic diseases are controlled through biosecurity measures on the farm."},
+      {"college": "Woodland Community College", "code": "AG 40", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Differentiate between pathogenic and non-pathogenic disease.", "printed_code": "AG40"}
+     ]},
+    {"says": "Demonstrate and understand the role animal behavior plays in individual and herd health", "score": 30, "skills": ["Animal Handling", "Animal Health & Wellness"], "why": "Covers animal handling and health; animal behavior is not named.",
+     "asked_by": [
+      {"college": "Santa Rosa Junior College", "code": "ANSC 2", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Demonstrate and understand the role animal behavior plays in individual and herd health"},
+      {"college": "Lassen College", "code": "AGR 12", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Demonstrate and understand the role animal behavior plays in individual and herd health."},
+      {"college": "Woodland Community College", "code": "AG 40", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Identify the role that animal behavior plays in individual and herd health.", "printed_code": "AG40"}
+     ]},
+    {"says": "Name and demonstrate humane use of equipment for livestock handling.", "score": 75, "skills": ["Animal Handling", "Animal Welfare"], "why": "Covers animal handling and welfare; the equipment is not named.",
+     "asked_by": [
+      {"college": "Santa Rosa Junior College", "code": "ANSC 2", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Name and demonstrate humane use of equipment for livestock handling."},
+      {"college": "Lassen College", "code": "AGR 12", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Name and demonstrate proper use of equipment that humanely confines, treats or protects livestock."},
+      {"college": "Woodland Community College", "code": "AG 40", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Name and describe proper use of equipment that humanely confines, treats, or protects livestock.", "printed_code": "AG40"}
+     ]},
+    {"says": "Identify environmental factors contributing to disease.", "score": 15, "skills": ["Animal Health & Wellness"], "why": "Covers animal health in general; environmental causes of disease are not named.",
+     "asked_by": [
+      {"college": "Santa Rosa Junior College", "code": "ANSC 2", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Identify environmental factors contributing to disease."},
+      {"college": "Lassen College", "code": "AGR 12", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Identify environmental factors contributing to disease."},
+      {"college": "Woodland Community College", "code": "AG 40", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Identify environmental factors contributing to disease.", "printed_code": "AG40"}
+     ]},
+    {"says": "Appraise and identify physiological changes which alter susceptibility to various health problems.", "score": 15, "skills": ["Animal Health & Wellness", "Animal anatomy"], "why": "Covers anatomy and health in general; the changes that lead to disease are not named.",
+     "asked_by": [
+      {"college": "Santa Rosa Junior College", "code": "ANSC 2", "kind": "objective", "read": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json", "says": "Appraise and identify physiological changes which alter susceptibility to various health problems."},
+      {"college": "Lassen College", "code": "AGR 12", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Appraise and identify physiological changes which alter susceptibility to various health problems."},
+      {"college": "Woodland Community College", "code": "AG 40", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Appraise and identify physiological changes which alter susceptibility to various health problems.", "printed_code": "AG40"}
+     ]},
+    {"says": "Research and identify career requirements and potential opportunities leading to successful employment in the livestock health and sanitation segment of the livestock production industry.", "score": 0, "skills": [], "why": "Careers are not among the topics Elanco lists.",
+     "asked_by": [
+      {"college": "San Joaquin Delta College", "code": "ASCI 34", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Research and identify career requirements and potential opportunities leading to successful employment in the livestock health and sanitation segment of the livestock production industry."},
+      {"college": "Lassen College", "code": "AGR 12", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Identify career opportunities in the animal health industry."},
+      {"college": "Woodland Community College", "code": "AG 40", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Identify career opportunities in the animal health industry.", "printed_code": "AG40"}
+     ]}
+   ]}
+ ]
+}

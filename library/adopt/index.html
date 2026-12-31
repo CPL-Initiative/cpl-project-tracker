@@ -102,17 +102,17 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .hero h1 { color: var(--title); font-size: clamp(2.1rem, 1.4rem + 2.2vw, 3.2rem); line-height: 1.02; letter-spacing: -.03em; }
 .title-accent { width: 66px; height: 4px; margin: 14px 0 0; background: var(--gold); }
 .title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 28px; }
-.kpis { display: flex; flex-wrap: wrap; gap: 10px; }
-.kpi { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 11rem; max-width: 14rem; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; background: var(--surface); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
-.kpi:hover { border-color: var(--line-strong); border-left-color: var(--gold); }
-.kpi b { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; color: var(--heading); font-variant-numeric: tabular-nums; }
-.kpi span { font-size: .8rem; color: var(--muted); line-height: 1.3; }
+/* Figures straight on the blue, as on COBI's own page: the number, then its word. Each is a filter; the one in use keeps a bar under it. */
+.kpis { display: flex; flex-wrap: wrap; gap: 10px clamp(22px, 3vw, 44px); }
+.kpi { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 24px; max-width: 13rem; padding: 0 0 6px; border: 0; border-bottom: 3px solid transparent; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.kpi b { font-family: var(--serif); font-size: clamp(1.9rem, 2.6vw, 2.6rem); font-weight: 600; line-height: 1; letter-spacing: -.012em; font-variant-numeric: lining-nums; }
+.kpi span { font-size: .92rem; font-weight: 600; line-height: 1.3; }
+.kpi:hover span, .kpi:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
 .kpi-scope { margin: 0; padding: 2px 8px; border-radius: 6px; background: var(--surface); color: var(--muted); font-size: .82rem; align-self: flex-start; }
-.lede { max-width: 76ch; margin-top: 16px; font-size: 1.02rem; }
 .start { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 14px; }
 .start .lab { color: var(--heading); font-size: .82rem; font-weight: 700; }
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 14px; margin-top: 16px; }
-.field { display: grid; gap: 5px; min-width: 0; }
+.field { min-width: 0; }
 .field label, .pick > .lab { display: block; color: var(--heading); font-size: .82rem; font-weight: 700; margin-bottom: 4px; }
 .field input, .pick-btn { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--field); border-radius: 9px; background: var(--surface); color: var(--ink); font: inherit; font-size: .95rem; }
 .field input::placeholder { color: var(--muted); opacity: 1; }
@@ -136,8 +136,19 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .pp-row .cnt { margin-left: auto; color: var(--muted); font-size: .82rem; font-weight: 400; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pp-row.off { color: var(--muted); }
 .pp-head { padding: 8px 8px 2px; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+/* A question for Sierra, under the header as on CPL Pathways: she opens beside the page, and the list follows it. */
+.ask { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 10px 14px; margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--pill-bg); }
+.ask-face { width: 40px; height: 40px; border-radius: 50%; background: var(--heading); }
+.ask-face::before { content: ""; display: block; width: 100%; height: 100%; background: var(--surface); -webkit-mask: url(../../sierra/whitney-mark.svg) center / 68% no-repeat; mask: url(../../sierra/whitney-mark.svg) center / 68% no-repeat; }
+.ask label { font-weight: 700; color: var(--heading); }
+.ask input { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--field); border-radius: 9px; background: var(--surface); color: var(--ink); font: inherit; }
+.ask input::placeholder { color: var(--muted); opacity: 1; }
+.ask-go { min-height: 42px; padding: 8px 18px; border: 2px solid var(--link); border-radius: 9px; background: var(--surface); color: var(--link); font: inherit; font-weight: 700; cursor: pointer; }
+.ask-go:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.asked { margin: 10px 0 0; }
+.asked[hidden] { display: none; }
 .chips-sel { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 12px; }
-.chips-sel .ch { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 10px; border-radius: 999px; background: var(--pill-bg); color: var(--pill-fg); font-size: .85rem; }
+.chips-sel .ch { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 10px; border-radius: 9px; background: var(--pill-bg); color: var(--pill-fg); font-size: .85rem; }
 .chips-sel .ch button { background: none; border: 0; padding: 0 4px; color: var(--pill-fg); cursor: pointer; font-size: 1rem; line-height: 1; min-width: 24px; min-height: 24px; }
 /* The hero's arc shows the My CPL Story students (S815, 2026-12-15), each with the story's name, caption and quote
    under the photo; ../story_hero.js reads and cycles them. With none, the column is the hero's wash alone. */
@@ -156,6 +167,7 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .hero-pause { position: absolute; z-index: 2; right: var(--gutter-r); bottom: 16px; padding: 3px 12px; min-height: 28px; border-radius: 999px; background: var(--chip); color: var(--heading); font-size: .86rem; }
 .hero-sig { display: grid; gap: 3px; padding: 10px var(--gutter-r) 18px 8px; text-align: right; font-family: var(--serif); }
 .hero-sig p { margin: 0; }
+.hero-sig .sh-name { min-height: 24px; }
 .hero-sig .nm { font-size: clamp(1.3rem, 1rem + .9vw, 1.8rem); font-weight: 700; line-height: 1.05; color: var(--title); }
 .hero-sig .cap { font-size: .92rem; color: var(--heading); }
 .hero-sig .hd { font-size: .98rem; font-style: italic; color: var(--heading); }
@@ -197,10 +209,7 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .tbl td.rec .badge { font-size: .7rem; padding: 0 7px; }
 /* Folds (#3405, Sam 2026-11-16): the introduction starts closed, the review strip and each field group open; a review
    card shows its title and issuer until opened. The open or closed state is layout, kept in localStorage; filters never are. */
-.kpi[aria-pressed="true"] { border-color: var(--accent); border-left-color: var(--accent); box-shadow: 0 0 0 2px var(--pill-bg); }
-.fold-intro { margin-top: 6px; font-size: .9rem; color: var(--hero-link); }
-.hero.intro-closed { grid-template-columns: minmax(0, 1fr); }
-.hero.intro-closed .hero-content { padding-right: var(--gutter-r); }
+.kpi[aria-pressed="true"] { border-bottom-color: var(--gold); }
 .fold-h { display: inline-flex; align-items: baseline; gap: 8px; min-height: 24px; background: none; border: 0; padding: 0; font: inherit; color: var(--link); text-align: left; text-decoration: none; text-underline-offset: 4px; cursor: pointer; }
 .fold-h::after { content: attr(data-word); font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--link); }
 .sel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
@@ -216,10 +225,8 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .review h2 { font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem); }
 .review { padding-block: 12px 4px; }
 .hero-content { padding-block: 14px 10px; }
-.filters { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 10px; }
-.kpi { min-width: 8rem; max-width: 12rem; padding: 6px 12px; }
-.kpi b { font-size: 1.4rem; }
-.hero.intro-closed h1 { font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.6rem); }
+.filters { grid-template-columns: minmax(0, 1.7fr) repeat(5, minmax(0, 1fr)); gap: 12px 10px; margin-top: 10px; }
+.field-q { grid-column: auto; }
 .title-row { align-items: center; }
 ul.aligned { margin: 4px 0 0; padding-left: 1.1em; font-size: .86rem; }
 ul.aligned li { margin-block: 2px; }
@@ -240,7 +247,12 @@ table.dom td, table.dom th { vertical-align: top; }
 
 /* Worth a faculty review */
 .review { padding-block-end: 8px; }
-.review-box { max-height: min(112px, 18vh); overflow-y: auto; padding: 2px; border-radius: 11px; }
+/* As tall as the reader sets it (Sam, 2026-12-31: "make the section resizable"): drag the bar under it, or press the arrow keys on it. */
+.review-box { max-height: var(--review-h, 300px); overflow-y: auto; padding: 2px; border-radius: 11px; }
+.rv-grip { position: relative; height: 24px; cursor: ns-resize; touch-action: none; }
+.rv-grip::before { content: ""; position: absolute; left: 50%; top: 10px; width: 64px; height: 4px; margin-left: -32px; border-radius: 2px; background: var(--line-strong); }
+.rv-grip:hover::before, .rv-grip:focus-visible::before { background: var(--link); }
+body.review-resizing { cursor: ns-resize; user-select: none; }
 .cred dl.tags { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; margin: 2px 0 0; font-size: .86rem; }
 .cred dl.tags dt { color: var(--muted); font-weight: 600; }
 .cred dl.tags dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
@@ -382,8 +394,19 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 }
 @media (max-width: 560px) {
   .filters { grid-template-columns: 1fr 1fr; }
+  .ask { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ask label { grid-column: 2 / -1; }
+  .ask input { grid-column: 1 / 3; }
+  /* on a phone the photo stands small beside its story, as on CPL Pathways */
+  .hero-visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto; }
+  .hero-frame { min-height: 190px; }
+  .hero-slide { clip-path: none; }
+  .hero-pause { right: auto; left: 10px; bottom: 10px; }
+  .hero-sig { align-content: center; padding: 10px var(--gutter-r) 12px 14px; }
+  .hero-sig .sh-logo { max-width: 8.5rem; }
   .field-q { grid-column: 1 / -1; }
-  .kpi { min-width: 0; flex: 1 1 100%; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; width: 100%; }
+  .kpi { max-width: none; }
   .cred dl.tags { grid-template-columns: minmax(0, 1fr); } .cred dl.tags dd { margin-bottom: 4px; }
   .mx thead th, .mx thead th.ch button { height: 120px; }
   .panel { padding-left: 16px; }
@@ -419,7 +442,6 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
   .hero.cpl-band { --title: var(--on-band); --hero-link: var(--on-band); --logo-plate: var(--on-band); --chip: color-mix(in srgb, var(--band) 90%, transparent); }
   .hero.cpl-band :is(.start .lab, .start .word, .field label, .pick > .lab, .hero-pause, .hero-sig .cap, .hero-sig .hd) { color: var(--on-band); }
   .hero.cpl-band .title-accent { background: var(--band-gold); }
-  .hero.cpl-band .kpi[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--band), 0 0 0 4px var(--on-band); }
   .hero.cpl-band .pick-pop { color: var(--ink); }
   :root .hero.cpl-band .pick-pop :is(a, button, input):focus-visible { outline-color: var(--accent); }
   :root:not([data-theme="dark"]) .hero.cpl-band .sh-logo { box-shadow: 3px 0 0 3px var(--logo-plate), -3px 0 0 3px var(--logo-plate); }
@@ -538,17 +560,14 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
       <div class="title-row">
         <div><h1 id="ad-title">Credential Catalog</h1><div class="title-accent" aria-hidden="true"></div></div>
         <div class="kpis" role="group" aria-label="Key figures">
-          <button type="button" class="kpi" id="kpi-awarded"><b>…</b><span>Credentials with credit</span></button>
-          <button type="button" class="kpi" id="kpi-colleges" title="Colleges that award that credit"><b>…</b><span>Colleges</span></button>
-          <button type="button" class="kpi" id="kpi-harvested" hidden><b>…</b><span>Not yet evaluated</span></button>
+          <button type="button" class="kpi" id="kpi-awarded" aria-pressed="false"><b>…</b><span>Credentials with credit</span></button>
+          <button type="button" class="kpi" id="kpi-colleges" aria-pressed="false" title="Colleges that award that credit"><b>…</b><span>Colleges</span></button>
+          <button type="button" class="kpi" id="kpi-harvested" aria-pressed="false" hidden><b>…</b><span>Not yet evaluated</span></button>
           <button type="button" class="kpi" id="f-sw" data-rec="sw" aria-pressed="false"><b>…</b><span>Statewide recommendations</span></button>
           <button type="button" class="kpi" id="f-ai" data-rec="ai" aria-pressed="false"><b>…</b><span>CPL-AI course matches</span></button>
           <p class="kpi-scope" id="kpi-scope" hidden>Filtered figures</p>
         </div>
       </div>
-      <button type="button" class="word fold-intro" data-fold="intro" aria-expanded="false" aria-controls="ad-intro ad-hero" aria-label="About the Credential Catalog">About</button>
-      <div class="intro" id="ad-intro" hidden>
-      <p class="lede">California community colleges award credit for many of the credentials listed here. Where none does yet, request a review; each college's faculty decide. The list grows as credential names are reviewed.</p>
       <div class="start" role="group" aria-label="Start with">
         <span class="lab">Start with</span>
         <button type="button" class="word" data-start="cert">Certification or license</button>
@@ -556,7 +575,6 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
         <button type="button" class="word" data-start="military">Military service</button>
         <button type="button" class="word" data-start="job">Job experience</button>
         <button type="button" class="word" data-start="exam">AP, IB or CLEP</button>
-      </div>
       </div>
       <div class="filters" role="search" aria-label="Find credentials">
         <div class="field field-q"><label for="ad-q">Search</label><input id="ad-q" type="search" placeholder="Credential, issuer or course" autocomplete="off"></div>
@@ -568,13 +586,21 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
       </div>
       <div class="sel-row"><div class="chips-sel" id="ad-sel" aria-live="polite"></div><button type="button" class="word" id="ad-clear-top" hidden>Clear all filters</button></div>
     </div>
-    <div class="hero-visual" id="ad-hero" hidden>
+    <div class="hero-visual" id="ad-hero">
       <div class="hero-frame">
         <div class="hero-slides" id="ad-hero-slides" aria-hidden="true"></div>
         <button type="button" class="word hero-pause" id="ad-hero-pause" hidden>Pause photos</button>
       </div>
       <div class="hero-sig" id="ad-sig" hidden><p class="nm" id="ad-sig-name"></p><p class="cap" id="ad-sig-cap"></p><p class="hd" id="ad-sig-head"></p></div>
     </div>
+  </section>
+  <section id="ask" class="wrap shift" aria-label="Ask Sierra">
+    <form class="ask" id="ad-ask">
+      <span class="ask-face" aria-hidden="true"></span>
+      <label for="ad-ask-q">Ask Sierra</label>
+      <input id="ad-ask-q" type="text" maxlength="300" autocomplete="off" placeholder="I have an EMT license and want credit at Fresno City College">
+      <button type="submit" class="ask-go" aria-label="Ask Sierra">Ask</button>
+    </form>
   </section>
   <section id="adoptable" class="results wrap shift adoptable" aria-labelledby="ad-adopt-h" hidden>
     <div class="results-bar">
@@ -589,15 +615,20 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
     <div class="results-bar">
       <h2 id="ad-review-h"><button type="button" class="fold-h" data-fold="review" aria-expanded="true" aria-controls="ad-review-body">Worth a faculty review</button></h2>
       <p class="state" id="ad-review-state" role="status"></p>
+      <div class="views" id="ad-review-views" role="group" aria-label="Faculty review view"><span>View</span>
+        <button type="button" class="word" data-rvv="cards" aria-pressed="true">Cards</button>
+        <button type="button" class="word" data-rvv="list" aria-pressed="false">List</button></div>
     </div>
     <div id="ad-review-body">
     <p class="scope-note" title="These are in the most Credential Engine Registry collections">No college awards credit for these yet.<span class="sr-only"> These are in the most Credential Engine Registry collections.</span></p>
-    <div class="review-box" role="region" aria-label="Worth a faculty review, the credentials" tabindex="0"><div class="list" id="ad-review"></div></div>
+    <div class="review-box" id="ad-review-box" role="region" aria-label="Worth a faculty review, the credentials" tabindex="0"><div class="list" id="ad-review"></div></div>
+    <div class="rv-grip" id="ad-review-grip" role="separator" aria-orientation="horizontal" aria-label="Height of the faculty review list" aria-controls="ad-review-box" tabindex="0"></div>
     <p class="empty" id="ad-review-empty" hidden>None match. See the results below.</p>
     </div>
   </section>
   <section id="results" class="results wrap shift" aria-labelledby="ad-results-h">
     <h2 class="sr-only" id="ad-results-h">The credentials</h2>
+    <p class="asked" id="ad-asked" hidden>You asked: <b id="ad-asked-q"></b> <button type="button" class="word" id="ad-asked-clear">Clear</button></p>
     <div class="results-bar">
       <p class="state" id="ad-state" role="status">Loading credentials…</p>
       <div class="views" role="group" aria-label="View"><span>View</span>
@@ -651,10 +682,13 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
   </div>
 </footer>
 <script src="../story_hero.js"></script>
+<script src="./exhibit_draft.js"></script>
+<script src="./review.js"></script>
 <script src="./adopt.js"></script>
+<script src="../../cpl_pathways_say.js" defer></script>
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 30, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261230-223548Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 31, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261231-163433Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>

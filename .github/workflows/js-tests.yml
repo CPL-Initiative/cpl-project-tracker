@@ -3104,6 +3104,11 @@ jobs:
       - name: Adult Ed could adopt (kb/_build_adult_ed_could_adopt.py)
         if: matrix.shard == 5
         run: python3 tests/adult_ed_could_adopt_test.py
+      # A rebuild of the Adult Ed page keeps descriptions in step with rows (refile, PR #5914). The committed-file
+      # tests cannot see a builder that writes a file they would fail; this rebuilds into a scratch folder first.
+      - name: Adult Ed rebuild keeps descriptions in step (kb/_build_adult_ed_could_adopt.py)
+        if: matrix.shard == 5
+        run: python3 tests/adult_ed_rebuild_test.py
       # Merge-chain flattening (Session 187) — the curation overlay stores one
       # hop per row, so an identity merged into and then merged onward is both a
       # source and a target; the merge-target loop never skipped those, and 340
@@ -3500,6 +3505,11 @@ jobs:
       - name: Course outcomes read (outcomes as printed, slices, pages only)
         if: matrix.shard == 5
         run: python3 tests/course_outcomes_read_test.py
+      # RCCD and Reedley renamed-course crosswalk: every row has a source URL or
+      # an unmatched reason. The file is not a load. Pure-stdlib python.
+      - name: RCCD and Reedley renamed course codes (shape, source or reason)
+        if: matrix.shard == 5
+        run: python3 tests/renamed_course_codes_rccd_reedley_test.py
       # Feather River's, Palomar's and Mt. San Antonio's readers (S689): a table's
       # column header is never an SLO, Palomar's Specific Course Objectives are
       # objectives, a report that prints no objectives files none, and Mt. San
@@ -3664,6 +3674,10 @@ jobs:
       - name: C-ID/CCN pattern folds (kb/cid_pattern_folds.py, kb/_build_cid_pattern_folds.py)
         if: matrix.shard == 5
         run: python3 tests/cid_pattern_folds_test.py
+      # The committed fold list's groups against the committed course list, and the daily build that refreshes it.
+      - name: Fold list groups match the course list (kb/reference/cid_pattern_folds.json)
+        if: matrix.shard == 5
+        run: python3 tests/cid_pattern_folds_groups_current_test.py
       # Loaded records outrank stale notes (S761; Sam, 2026-12-01: "Load, don't hold"): the folded course key, misfiled
       # rows left out of every loaded count, the precedence rule, and COR still needed's done test. Fixtures only.
       - name: Loaded outranks notes (kb/course_key.py, kb/loaded_outranks_notes.py)

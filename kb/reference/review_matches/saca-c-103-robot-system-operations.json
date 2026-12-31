@@ -1,0 +1,14 @@
+{
+ "credential": "C-103 Certified Industry 4.0 Associate III - Robot System Operations",
+ "issuer": "Smart Automation Certification Alliance  (SACA)",
+ "k": "ce-eb82fbad-b688-46bb-9456-6a60ec3c201c",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "smart automation certification alliance saca|c 103 certified industry 4 0 associate iii robot system operations", "commit": "23aff9b6138cb29c673bfe52284092ebb9221dcc", "url": "https://credentialengineregistry.org/resources/ce-eb82fbad-b688-46bb-9456-6a60ec3c201c"},
+ "waits": "SACA's public record gives one sentence, on operating industrial robots in production. The closest course, Industrial Robots for Technicians, also asks for programming, fault finding and robot safety, which that sentence leaves open. The course can be compared once SACA's list of skills is on file.",
+ "skills": [
+  ["Operate industrial robots and other industry 4.0 technologies in a modern production environment", ""]
+ ],
+ "courses": []
+}

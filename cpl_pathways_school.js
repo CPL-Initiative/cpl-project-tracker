@@ -165,7 +165,7 @@
     })) : []);
     asks.forEach(function (r) { r.at = (teaches(r.c.t, s.school) || [])[0] || null; });
     var taught = asks.some(function (r) { return r.at; });
-    R().fill(V.asks, asks.length ? [R().heading("No credit yet")].concat(K.table("Certifications no college gives credit for yet", ["Certification", "Class"].concat(taught ? ["Taught at"] : [], ["Request"]), asks, FEW, function (r) {
+    R().fill(V.asks, asks.length ? [R().heading("No CPL yet")].concat(K.table("Certifications no college gives credit for yet", ["Certification", "Class"].concat(taught ? ["Taught at"] : [], ["Request"]), asks, FEW, function (r) {
       var b = r.c.ask ? F().word(r.c.ask.review ? "See its review" : "Request", function () { now.request(r.c, b, r.at && !r.c.ask.review ? r.at.college : ""); }) : null;
       if (b) b.setAttribute("aria-label", b.textContent + ": " + r.c.t + (r.at && !r.c.ask.review ? " at " + r.at.college : ""));
       return [K.th([F().word(r.c.t, function () { now.go({ college: "", cred: r.c.t, school: s.school }); })]), K.td(r.names[0] + (r.names.length > 1 ? " and " + w.many(r.names.length - 1, "more class", "more classes") : ""), "Class")]
@@ -227,7 +227,7 @@
     s.textContent = [
       IN + ".cplpsc-names { list-style:none; margin:0; padding:0; } " + IN + ".cplpsc-names li { margin:0 0 4px; }",
       IN + ".cplpsc-list { list-style:none; margin:0; padding:0; columns:3 240px; column-gap:28px; } " + IN + ".cplpsc-list li { break-inside:avoid; padding:6px 0; } " + IN + ".cplpsc-list small { display:block; color:var(--text-muted); }",
-      IN + ".cplpsc-find { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:14px 0; } " + IN + ".cplpsc-find[hidden] { display:none; } " + IN + ".cplpsc-find label { font-weight:600; } " + IN + ".cplpsc-find input { flex:0 1 320px; min-height:44px; padding:8px 12px; border:1px solid var(--field-edge, var(--text-muted)); border-radius:8px; background:var(--surface-opaque); color:var(--text-primary); font:inherit; } " + IN + ".cplpsc-count { color:var(--text-muted); }",
+      IN + ".cplpsc-find { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:14px 0; } " + IN + ".cplpsc-find[hidden] { display:none; } " + IN + ".cplpsc-find label { font-weight:600; } " + IN + ".cplpsc-find input { flex:0 1 320px; min-height:44px; padding:8px 12px; border:1px solid var(--field-edge, var(--text-muted)); border-radius:8px; background:var(--surface-opaque); color:var(--text-body); font:inherit; } " + IN + ".cplpsc-count { color:var(--text-muted); }",
       IN + ".cplpsc-top .cplpcr-share { padding:0; margin:12px 0; } " + IN + "section:empty { display:none; }"
     ].join("\n");
     document.head.appendChild(s);

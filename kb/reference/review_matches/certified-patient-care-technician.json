@@ -1,0 +1,331 @@
+{
+ "credential": "Certified Patient Care Technician/Assistant (CPCT/A)",
+ "issuer": "National Healthcareer Association (NHA)",
+ "k": "ce-b1253011-3d06-4980-a15a-942c3cc4595f",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "national healthcareer association nha|certified patient care technician assistant cpct a", "commit": "367621fc2f82200cd0d1d9605844ac875a3aa104", "url": "https://credentialengineregistry.org/resources/ce-0f52ed69-f9a2-41fc-9907-c475a7c39230"},
+ "skills": [
+  ["Provide basic patient care under the direction of nursing staff (e.g., bathing, bed-making, catheter care, assisting with activities of daily living [ADLs], positioning).", ""],
+  ["Provide emotional support for a patient and family while performing patient care.", ""],
+  ["Set up equipment to be used by a patient (e.g., oxygen equipment, suction equipment, monitors).", ""],
+  ["Provide care for a patient who has a feeding tube (e.g., take aspiration precautions, observe tubing for kinks or problems).", ""],
+  ["Recognize and adapt approach to care for a patient who has functional limitations (e.g., physical, sensory, cognitive, or mental impairment).", ""],
+  ["Report any changes in a patient's condition (e.g., level of consciousness, shortness of breath).", ""],
+  ["Monitor and record functions related to bodily functions (e.g., urine output, emesis, bowel movements).", ""],
+  ["Perform ostomy care, excluding irrigation.", ""],
+  ["Assist with ostomy care.", ""],
+  ["Monitor, record, and accurately measure intake and output (e.g., percentage of meal eaten, mL of fluid).", ""],
+  ["Perform passive range-of-motion (ROM) exercises for a patient.", ""],
+  ["Assist the patient with adaptive devices for ADLs (e.g., feeding and dressing devices, ambulatory assistive devices).", ""],
+  ["Perform patient rounding (e.g., check for consciousness, breathing, positioning).", ""],
+  ["Remove peripheral IVs.", ""],
+  ["Assist in sterile and aseptic dressing changes.", ""],
+  ["Assist a patient with ambulation.", ""],
+  ["Transfer a non-weight-bearing patient (e.g., stretcher to bed).", ""],
+  ["Transfer a weight-bearing patient.", ""],
+  ["Transport a patient via bed, stretcher, or wheelchair.", ""],
+  ["Apply immobility splints to a patient.", ""],
+  ["Provide skin care (e.g., repositioning, nonprescription creams, moisture barriers) and use devices (e.g., air mattresses, draw sheets) to prevent skin breakdown", ""],
+  ["Identify and report changes in skin integrity.", ""],
+  ["Apply sequential compression devices.", ""],
+  ["Apply antiembolism stockings/compression hose.", ""],
+  ["Assist a patient with turn, cough, and deep breathing (TCDB) exercises.", ""],
+  ["Assist a patient with incentive spirometry.", ""],
+  ["Administer first aid.", ""],
+  ["Perform healthcare provider CPR.", ""],
+  ["Report critical values (e.g., blood glucose levels, vital signs) to the appropriate nurse assigned to the patient.", ""],
+  ["Recognize and report edema.", ""],
+  ["Recognize and report patient pain using a pain scale.", ""],
+  ["Recognize and report signs and symptoms of a wound infection.", ""],
+  ["Follow the Five Rights of Delegation.", ""],
+  ["Prioritize patient care based on patient's needs.", ""],
+  ["Recognize visual abnormalities in patient specimens (e.g., stool, sputum, urine, emesis).", ""],
+  ["Obtain, record, monitor, and report vital signs.", ""],
+  ["Weigh a patient (e.g., standing, wheelchair-bound, using bed scales).", ""],
+  ["Provide noncurative care to a patient who is receiving hospice care", ""],
+  ["Support the coping mechanisms of a patient and family who are dealing with grief, death, and dying.", ""],
+  ["Perform postmortem care.", ""],
+  ["Define, identify, and report abuse or neglect.", ""],
+  ["Prevent workplace injuries by following Occupational Safety and Health Administration (OSHA) guidelines", ""],
+  ["Recognize and respond to emergency situations (e.g., fire, hostage, biological hazard).", ""],
+  ["Follow procedures for identifying patients.", ""],
+  ["Follow Joint Commission (JC) patient safety guidelines.", ""],
+  ["Follow safety procedures when using medical supplies and equipment (e.g., lock hospital bed, lock wheelchairs, raise stretcher side rails, apply safety belts and restraints).", ""],
+  ["Report and document work-related accidents.", ""],
+  ["Adhere to HIPAA regulations regarding protected health information (PHI).", ""],
+  ["Adhere to Patients' Bill of Rights.", ""],
+  ["Communicate with other health care professionals using electronic health records and appropriate medical terminology.", ""],
+  ["Follow the chain of command.", ""],
+  ["Adhere to operational standards (e.g., JC, Clinical and Laboratory Standards Institute [CLSI], national standards, Hospital Conksumer Assessment of Healthcare Providers [HCAHPS], medical codes of ethics).", ""],
+  ["Practice within defined scope of patient care technician practice.", ""],
+  ["Use standard and transmission-based precautions", ""],
+  ["Disinfect equipment before and after use.", ""],
+  ["Dispose of biohazardous materials (e.g., sharps containers, red bags) according to OSHA standards.", ""],
+  ["Follow exposure control plans in the event of occupational exposure.", ""],
+  ["Perform aseptic technique.", ""],
+  ["Perform sterile technique.", ""],
+  ["Perform capillary punctures.", ""],
+  ["Perform venipuncture (e.g., winged infusion set, evacuated tube system, syringe).", ""],
+  ["Collect nonblood specimens.", ""],
+  ["Perform blood culture collections.", ""],
+  ["Identify and respond to adverse reactions to collection (e.g., syncope, diaphoresis, nausea, seizure).", ""],
+  ["Handle and transport blood samples.", ""],
+  ["Transport specimens based on handling requirements (e.g., temperature, light, time).", ""],
+  ["Label specimens at the bedside.", ""],
+  ["Verify appropriate functioning of equipment (e.g., sterility, expiration date, manufacturer's defects).", ""],
+  ["Perform quality control related to Clinical Laboratory Improvement Amendments (CLIA)-waived procedures.", ""],
+  ["Explain nonblood specimen collection procedures to patient (e.g., stool, urine, semen, sputum).", ""],
+  ["Handle and transport patient-collected nonblood specimens.", ""],
+  ["Avoid preanalytical errors when collecting blood specimens (e.g., quantity not sufficient [QNS], hemolysis).", ""],
+  ["Adhere to chain of custody guidelines when required (e.g., forensic studies, blood alcohol, drug screen).", ""],
+  ["Prepare the patient (e.g., patient history, patient positioning, skin preparation, lead placement).", ""],
+  ["Apply electrodes on patient.", ""],
+  ["Identify and respond to signs and symptoms of cardiopulmonary compromise.", ""],
+  ["Identify and resolve artifacts from the tracing (e.g., wandering baseline, somatic, electrical).", ""],
+  ["Recognize and report dysrhythmias.", ""],
+  ["Respond to potentially life-threatening arrhythmias (e.g., ventricular tachycardia, ventricular fibrillation).", ""],
+  ["Verify EKG machine paper speed (e.g., 25 mm, 50 mm).", ""],
+  ["Verify EKG machine sensitivity (e.g., h, 1, 2).", ""],
+  ["Maintain EKG equipment.", ""],
+  ["Domain 1: Patient Care", ""],
+  ["Domain 2: Compliance, Safety, and Professional Responsibility", ""],
+  ["Domain 3: Infection Control", ""],
+  ["Domain 4: Phlebotomy", ""],
+  ["Domain 5: EKG", ""]
+ ],
+ "courses": [
+  {
+   "id": "NRSR M1032",
+   "title": "Certified Nursing Assistant (CNA)",
+   "fits": "The certified nursing assistant course, taught to California's requirements for the state exam.",
+   "on_file": ["Mt. San Antonio College", "Santa Barbara City College", "Solano Community College"],
+   "rows": [
+    {"says": "Provide safe, quality, humanistic, patient-centered, evidence-based nursing assistant care at the basic level in a variety of healthcare settings to diverse patient populations across the life span.", "score": 75, "skills": ["Provide basic patient care under the direction of nursing staff (e.g., bathing, bed-making, catheter care, assisting with activities of daily living [ADLs], positioning).", "Recognize and adapt approach to care for a patient who has functional limitations (e.g., physical, sensory, cognitive, or mental impairment).", "Prioritize patient care based on patient's needs."], "why": "Covers basic care fitted to each patient's needs and limits; care across the life span is not named.",
+     "asked_by": [
+      {"college": "Solano Community College", "code": "NURS 103", "kind": "outcome", "read": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json", "says": "Provide safe, quality, humanistic, patient-centered, evidence-based nursing assistant care at the basic level in a variety of healthcare settings to diverse patient populations across the life span."},
+      {"college": "Mt. San Antonio College", "code": "VOC HTH01", "kind": "objective", "read": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json", "says": "Perform patient care activities, including feeding, bathing, dressing, and toileting."},
+      {"college": "Santa Barbara City College", "code": "CNAV NC101", "kind": "objective", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Demonstrate proper procedure, medical asepsis and communication when: bathing, ambulating, feeding, toileting, and transferring residents."}
+     ]},
+    {"says": "identify resident rights, recognize signs of abuse, and apply safety procedures to maintain a secure and hazard-free environment in long-term care settings.", "score": 90, "skills": ["Define, identify, and report abuse or neglect.", "Follow safety procedures when using medical supplies and equipment (e.g., lock hospital bed, lock wheelchairs, raise stretcher side rails, apply safety belts and restraints).", "Adhere to Patients' Bill of Rights."], "why": "Covers patient rights, abuse and safety procedures; the long-term care setting is not named.",
+     "asked_by": [
+      {"college": "Mt. San Antonio College", "code": "VOC HTH01", "kind": "outcome", "read": "kb/course_outcomes/mtsac/read_52521928043_p1of3.json", "says": "identify resident rights, recognize signs of abuse, and apply safety procedures to maintain a secure and hazard-free environment in long-term care settings."},
+      {"college": "Santa Barbara City College", "code": "CNAV NC101", "kind": "objective", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "List resident rights in the long-term care facility."},
+      {"college": "Solano Community College", "code": "NURS 103", "kind": "objective", "read": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json", "says": "Describe the rights of the client and ethical behaviors expected of the Certified Nursing Assistant."}
+     ]},
+    {"says": "Demonstrate principles of infection control in the Long Term Care setting.", "score": 95, "skills": ["Use standard and transmission-based precautions", "Disinfect equipment before and after use.", "Perform aseptic technique."], "why": "Covers precautions, disinfection and aseptic technique; the long-term care setting is not named.",
+     "asked_by": [
+      {"college": "Santa Barbara City College", "code": "CNAV NC101", "kind": "outcome", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Demonstrate principles of infection control in the Long Term Care setting."},
+      {"college": "Mt. San Antonio College", "code": "VOC HTH01", "kind": "objective", "read": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json", "says": "Identify ways to prevent or control the spread of infections."},
+      {"college": "Solano Community College", "code": "NURS 103", "kind": "objective", "read": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json", "says": "Demonstrate correct application of principles of asepsis and infection control in specific health care settings."}
+     ]},
+    {"says": "Demonstrate competence in basic emergency procedures and provide a safe environment for client care.", "score": 100, "skills": ["Administer first aid.", "Perform healthcare provider CPR.", "Recognize and respond to emergency situations (e.g., fire, hostage, biological hazard).", "Follow safety procedures when using medical supplies and equipment (e.g., lock hospital bed, lock wheelchairs, raise stretcher side rails, apply safety belts and restraints)."], "why": "Covers first aid, CPR, emergencies and equipment safety.",
+     "asked_by": [
+      {"college": "Solano Community College", "code": "NURS 103", "kind": "objective", "read": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json", "says": "Demonstrate competence in basic emergency procedures and provide a safe environment for client care."},
+      {"college": "Mt. San Antonio College", "code": "VOC HTH01", "kind": "objective", "read": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json", "says": "Safe environment and emergency procedures"},
+      {"college": "Santa Barbara City College", "code": "CNAV NC101", "kind": "objective", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Maintain a current CPR card and be able to demonstrate CPR and the Heimlich maneuver."}
+     ]},
+    {"says": "Apply the principles of safe body mechanics in the care of specific client populations.", "score": 70, "skills": ["Provide basic patient care under the direction of nursing staff (e.g., bathing, bed-making, catheter care, assisting with activities of daily living [ADLs], positioning).", "Transfer a non-weight-bearing patient (e.g., stretcher to bed).", "Transfer a weight-bearing patient."], "why": "Covers positioning and transferring patients; body mechanics are not named.",
+     "asked_by": [
+      {"college": "Solano Community College", "code": "NURS 103", "kind": "objective", "read": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json", "says": "Apply the principles of safe body mechanics in the care of specific client populations."},
+      {"college": "Mt. San Antonio College", "code": "VOC HTH01", "kind": "objective", "read": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json", "says": "Body mechanics"},
+      {"college": "Santa Barbara City College", "code": "CNAV NC101", "kind": "objective", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Practice safe body mechanics according to the principles."}
+     ]},
+    {"says": "Describe approaches to meet the needs of terminally ill clients and their families.", "score": 100, "skills": ["Provide noncurative care to a patient who is receiving hospice care", "Support the coping mechanisms of a patient and family who are dealing with grief, death, and dying.", "Perform postmortem care."], "why": "Covers hospice care, support for a grieving family and care after death.",
+     "asked_by": [
+      {"college": "Solano Community College", "code": "NURS 103", "kind": "objective", "read": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json", "says": "Describe approaches to meet the needs of terminally ill clients and their families."},
+      {"college": "Mt. San Antonio College", "code": "VOC HTH01", "kind": "objective", "read": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json", "says": "Death and dying"},
+      {"college": "Santa Barbara City College", "code": "CNAV NC101", "kind": "objective", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Care for the resident through the dying process."}
+     ]},
+    {"says": "Verbalize understanding of normal and abnormal ranges of vital signs.", "score": 80, "skills": ["Report critical values (e.g., blood glucose levels, vital signs) to the appropriate nurse assigned to the patient.", "Obtain, record, monitor, and report vital signs."], "why": "Covers taking vital signs and reporting critical values; stating the normal ranges is left out.",
+     "asked_by": [
+      {"college": "Santa Barbara City College", "code": "CNAV NC101", "kind": "outcome", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Verbalize understanding of normal and abnormal ranges of vital signs."},
+      {"college": "Mt. San Antonio College", "code": "VOC HTH01", "kind": "objective", "read": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json", "says": "Taking vital signs"}
+     ]},
+    {"says": "Describe how professional, ethical, and legal guidelines apply to the performance of basic nursing Certified Nursing Assistant skills.", "score": 90, "skills": ["Adhere to HIPAA regulations regarding protected health information (PHI).", "Adhere to Patients' Bill of Rights.", "Adhere to operational standards (e.g., JC, Clinical and Laboratory Standards Institute [CLSI], national standards, Hospital Conksumer Assessment of Healthcare Providers [HCAHPS], medical codes of ethics).", "Practice within defined scope of patient care technician practice."], "why": "Covers HIPAA, patient rights, codes of ethics and scope of practice; state law is not named.",
+     "asked_by": [
+      {"college": "Solano Community College", "code": "NURS 103", "kind": "outcome", "read": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json", "says": "Describe how professional, ethical, and legal guidelines apply to the performance of basic nursing Certified Nursing Assistant skills."},
+      {"college": "Santa Barbara City College", "code": "CNAV NC101", "kind": "outcome", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Ethical - Identify the ethical and legal behavior required of the Certified Nursing Assistant."}
+     ]},
+    {"says": "Define Alzheimer's Disease and provide care for the client with Alzheimer's Disease.", "score": 40, "skills": ["Recognize and adapt approach to care for a patient who has functional limitations (e.g., physical, sensory, cognitive, or mental impairment)."], "why": "Covers adapting care to cognitive impairment; Alzheimer's disease is not named.",
+     "asked_by": [
+      {"college": "Santa Barbara City College", "code": "CNAV NC101", "kind": "objective", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Define Alzheimer's Disease and provide care for the client with Alzheimer's Disease."},
+      {"college": "Mt. San Antonio College", "code": "VOC HTH01", "kind": "objective", "read": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json", "says": "Employ psychosocial skills for long-term residents who have normal function and cognitive challenges."}
+     ]},
+    {"says": "Verbalize importance of accurate documentation of food and fluid intake.", "score": 100, "skills": ["Monitor, record, and accurately measure intake and output (e.g., percentage of meal eaten, mL of fluid)."], "why": "Covers measuring and recording food and fluid intake.",
+     "asked_by": [
+      {"college": "Santa Barbara City College", "code": "CNAV NC101", "kind": "outcome", "read": "kb/course_outcomes/sbcc/read_48525689418_p1of2.json", "says": "Verbalize importance of accurate documentation of food and fluid intake."}
+     ]}
+   ]},
+  {
+   "id": "HLTH M1033",
+   "title": "Nurse Assistant",
+   "fits": "The nurse assistant course more colleges teach than any other, for care in a long-term care facility.",
+   "on_file": ["American River College", "Bakersfield College", "Coalinga College", "College of the Canyons", "Folsom Lake College", "Lassen College", "Lemoore College", "Los Angeles City College", "Los Angeles Harbor College", "Los Angeles Mission College", "Merced College", "San Joaquin Delta College", "Shasta College", "West Los Angeles College"],
+   "rows": [
+    {"says": "Demonstrate an understanding of state laws, regulations, and responsibilities required of the certified nursing assistant.", "score": 40, "skills": ["Adhere to operational standards (e.g., JC, Clinical and Laboratory Standards Institute [CLSI], national standards, Hospital Conksumer Assessment of Healthcare Providers [HCAHPS], medical codes of ethics).", "Practice within defined scope of patient care technician practice."], "why": "Covers national standards and working within scope; California's laws for nursing assistants are not named.",
+     "asked_by": [
+      {"college": "San Joaquin Delta College", "code": "H S 70", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Demonstrate an understanding of state laws, regulations, and responsibilities required of the certified nursing assistant."},
+      {"college": "American River College", "code": "NURSE 100", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "identify and discuss Title 22 relative to the role and responsibilities of the Certified Nurse Assistant with regards to professionalism, ethics, and confidentiality."},
+      {"college": "Bakersfield College", "code": "MEDS B69NC", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "distinguish the role and responsibility of the Certified Nurse Assistant, including certification, professionalism, ethics, and confidentiality."},
+      {"college": "Coalinga College", "code": "HS 61", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "HS-061-CSLO-01: The student will discuss the responsibilities of the certified nursing assistant.", "printed_code": "HS 061"},
+      {"college": "College of the Canyons", "code": "NURSNG 50", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lecture: Identify the role and responsibilities of the nurse assistant, safety principles and infection control, basic patient care skills, and emotional, social, and spiritual needs of the patient.", "printed_code": "NURSNG 050"},
+      {"college": "Folsom Lake College", "code": "NURSE 100", "kind": "outcome", "read": "kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json", "says": "identify and discuss state and federal law relative to the role and responsibilities of the Certified Nurse Assistant with regards to professionalism, ethics and confidentiality."},
+      {"college": "Lassen College", "code": "HO 150", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Demonstrate understanding of the various components of a certified nursing assistants’ role in accordance with scope of practice."},
+      {"college": "Los Angeles City College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Describe the roles and responsibilities of nursing assistants including communication, ethics, legal responsibilities, abuse laws and California state Board regulations.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Harbor College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p9of9.json", "says": "Acquire knowledge in performing as a valued member of the health care team within the approved scope of practice allowed; ensuring the highest level of quality patient care for a Certified Nursing Assistant.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Mission College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p7of9.json", "says": "Interprets HIPAA guidelines for the protection of patient confidentiality and create appropriate actions regarding cultural, ethical, legal and professional nursing values for self and others.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Merced College", "code": "ALLH 63", "kind": "outcome", "read": "kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json", "says": "Identify the responsibilities of a nursing assistant.", "printed_code": "ALLH -63"},
+      {"college": "West Los Angeles College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Interprets HIPAA guidelines for the protection of patient confidentiality and creates appropriate actions regarding cultural, ethical, legal, and professional nursing values for self and others.", "printed_code": "NRS-HCA 399A"}
+     ]},
+    {"says": "utilize proper body mechanics in resident moving, transfers, rehabilitation, and restorative care.", "score": 80, "skills": ["Perform passive range-of-motion (ROM) exercises for a patient.", "Assist a patient with ambulation.", "Transfer a non-weight-bearing patient (e.g., stretcher to bed).", "Transfer a weight-bearing patient."], "why": "Covers transfers, walking and range-of-motion exercises; body mechanics are not named.",
+     "asked_by": [
+      {"college": "American River College", "code": "NURSE 100", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "utilize proper body mechanics in resident moving, transfers, rehabilitation, and restorative care."},
+      {"college": "Bakersfield College", "code": "MEDS B69", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "The student will be able to demonstrate proper use of body mechanics when positioning, ambulating, transporting, and providing direct resident care."},
+      {"college": "Coalinga College", "code": "HS 61", "kind": "objective", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "Demonstrate correct body mechanics and safe transfer and ambulation techniques.", "printed_code": "HS 061"},
+      {"college": "Lassen College", "code": "HO 150", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Demonstrate understanding of good body mechanics."},
+      {"college": "Lemoore College", "code": "HS 61", "kind": "objective", "read": "kb/course_outcomes/elumen_westhillslemoore/read_46312672023_p1of1.json", "says": "Position and transfer residents using a variety of methods and equipment.", "printed_code": "HS 061"},
+      {"college": "Los Angeles City College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Discuss the efficient and proper use of the body in performing tasks related to the role of the CNA, including the principles of positioning and transporting patients/residents when providing patient/resident care.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Harbor College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Apply the principles of effective communication and defense mechanisms, social, cultural factors and attitudes that prevent dialogue. Describe the principles of proper body mechanics in maintaining safety in the work area. Describe the principles of proper body mechanics used to ambulate a resident. Identify comfort and safety measures to transfer, lift, turn, move, and position residents in bed.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Mission College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Lecture 5. Describe the principles of proper body mechanics in maintaining safety in the work area. Describe the principles of proper body mechanics used to ambulate a resident. Identify comfort and safety measures to transfer, lift, turn, move, and position residents in bed. Practice Skills.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Merced College", "code": "ALLH 63", "kind": "outcome", "read": "kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json", "says": "Choose good body mechanics used by self and others.", "printed_code": "ALLH -63"},
+      {"college": "San Joaquin Delta College", "code": "H S 70", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Students will use proper body mechanics, and safety and emergency procedures when performing personal care to clients."},
+      {"college": "Shasta College", "code": "HEOC 130", "kind": "objective", "read": "kb/course_outcomes/shasta/read_49236150006_p1of1.json", "says": "Describe proper body mechanics in performing tasks related to the role of the nurse assistant, maintaining principles for safety and comfort."},
+      {"college": "West Los Angeles College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Apply the principles of effective communication and defense mechanisms, social, cultural factors and attitudes that prevent dialogue. Describe the principles of proper body mechanics in maintaining safety in the work area. Describe the principles of proper body mechanics used to ambulate a resident. Identify comfort and safety measures to transfer, lift, turn, move, and position residents in bed.", "printed_code": "NRS-HCA 399A"}
+     ]},
+    {"says": "demonstrate routine patient care skills and procedures.", "score": 100, "skills": ["Provide basic patient care under the direction of nursing staff (e.g., bathing, bed-making, catheter care, assisting with activities of daily living [ADLs], positioning).", "Monitor, record, and accurately measure intake and output (e.g., percentage of meal eaten, mL of fluid).", "Assist a patient with ambulation.", "Obtain, record, monitor, and report vital signs."], "why": "Covers bathing, positioning, daily living, intake and output, and vital signs.",
+     "asked_by": [
+      {"college": "Folsom Lake College", "code": "NURSE 100", "kind": "outcome", "read": "kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json", "says": "demonstrate routine patient care skills and procedures."},
+      {"college": "American River College", "code": "NURSE 100", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "demonstrate emergency procedures and routine resident care skills."},
+      {"college": "Bakersfield College", "code": "MEDS B69", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "Upon completion the student will be able to: Provide safe, basic bedside nursing care to adult clients/families in the long term care setting."},
+      {"college": "Coalinga College", "code": "HS 61", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "HS-061-CSLO-04: The student will provide hygiene care to geriatric residents.", "printed_code": "HS 061"},
+      {"college": "College of the Canyons", "code": "NURSNG 50", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lab: Demonstrate safe and basic patient care skills for the adult and geriatric patient in a skilled nursing facility environment.", "printed_code": "NURSNG 050"},
+      {"college": "Lemoore College", "code": "HS 61", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillslemoore/read_46312672023_p1of1.json", "says": "Students will demonstrate patient care skills in accordance with the clinical portion of the State of California Department of Health Services standards as evidenced by DHS for HS 275 A", "printed_code": "HS 061"},
+      {"college": "Los Angeles Mission College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Analyze and apply specialized job skills in long-term care, home, and hospital settings.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Merced College", "code": "ALLH 63", "kind": "outcome", "read": "kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json", "says": "Plan techniques needed to assist clients with activities of daily living.", "printed_code": "ALLH -63"},
+      {"college": "San Joaquin Delta College", "code": "H S 70", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Students will perform personal care of clients safely based on client needs."},
+      {"college": "Shasta College", "code": "HEOC 130", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_49236150006_p1of1.json", "says": "Students will perform safe problem-solving skills, and prioritize and implement care within the scope of practice of the nurse assistant."},
+      {"college": "West Los Angeles College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Analyze and apply specialized job skills in long-term care, home, and hospital settings.", "printed_code": "NRS-HCA 399A"}
+     ]},
+    {"says": "communicate effectively and interact appropriately with residents and the healthcare team.", "score": 90, "skills": ["Provide emotional support for a patient and family while performing patient care.", "Recognize and adapt approach to care for a patient who has functional limitations (e.g., physical, sensory, cognitive, or mental impairment).", "Communicate with other health care professionals using electronic health records and appropriate medical terminology."], "why": "Covers supporting patients and families and reporting to the care team; residents of long-term care are not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "MEDS B69NC", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "communicate effectively and interact appropriately with residents and the healthcare team."},
+      {"college": "American River College", "code": "NURSE 100", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "effectively interact with clients, families, and other members of the healthcare team."},
+      {"college": "Coalinga College", "code": "HS 61", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "HS-061-CSLO-02: The student will demonstrate therapeutic communication skills in the care of long-term care residents.", "printed_code": "HS 061"},
+      {"college": "Lemoore College", "code": "HS 61", "kind": "objective", "read": "kb/course_outcomes/elumen_westhillslemoore/read_46312672023_p1of1.json", "says": "Effectively utilize accurate communications to the licensed health care personnel.", "printed_code": "HS 061"},
+      {"college": "Los Angeles City College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Describe the roles and responsibilities of nursing assistants including communication, ethics, legal responsibilities, abuse laws and California state Board regulations.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Harbor College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Apply the principles of effective communication and defense mechanisms, social, cultural factors and attitudes that prevent dialogue. Describe the principles of proper body mechanics in maintaining safety in the work area. Describe the principles of proper body mechanics used to ambulate a resident. Identify comfort and safety measures to transfer, lift, turn, move, and position residents in bed.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Mission College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Lecture 3. Apply the principles of effective communication and defense mechanisms, social, cultural factors and attitudes that prevent dialogue.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Merced College", "code": "ALLH 63", "kind": "objective", "read": "kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json", "says": "Demonstrate purposeful communication with patients, family and health care team members.", "printed_code": "ALLH -63"},
+      {"college": "Shasta College", "code": "HEOC 130", "kind": "objective", "read": "kb/course_outcomes/shasta/read_49236150006_p1of1.json", "says": "Demonstrate effective communication with residents, families, and members of the healthcare team."},
+      {"college": "West Los Angeles College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Apply the principles of effective communication and defense mechanisms, social, cultural factors and attitudes that prevent dialogue. Describe the principles of proper body mechanics in maintaining safety in the work area. Describe the principles of proper body mechanics used to ambulate a resident. Identify comfort and safety measures to transfer, lift, turn, move, and position residents in bed.", "printed_code": "NRS-HCA 399A"}
+     ]},
+    {"says": "demonstrate emergency procedures and discuss the responsibilities of the Certified Nurse Assistant during unusual occurrences.", "score": 100, "skills": ["Administer first aid.", "Perform healthcare provider CPR.", "Recognize and respond to emergency situations (e.g., fire, hostage, biological hazard).", "Report and document work-related accidents."], "why": "Covers first aid, CPR, emergencies and reporting an accident.",
+     "asked_by": [
+      {"college": "Folsom Lake College", "code": "NURSE 100", "kind": "outcome", "read": "kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json", "says": "demonstrate emergency procedures and discuss the responsibilities of the Certified Nurse Assistant during unusual occurrences."},
+      {"college": "American River College", "code": "NURSE 100", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "demonstrate emergency procedures and routine resident care skills."},
+      {"college": "Coalinga College", "code": "HS 61", "kind": "objective", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "Demonstrate the prevention and management of catastrophic and unusual occurrences including fire and resident safety.", "printed_code": "HS 061"},
+      {"college": "Lassen College", "code": "HO 150", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Demonstrate understanding of prevention and management of catastrophe and unusual occurrences."},
+      {"college": "Los Angeles City College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Explain the concepts and procedures related to the patient’s/resident’s safety including environmental emergency issues and creating a safe environment for the patient/resident.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Harbor College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Understand basic anatomy and physiology of the cardiovascular and respiratory systems. Demonstrate proper measurement and recording of temperature, pulse, respiration and blood pressure. Describe and report abnormal findings. PRACTICE SKILLS 1hr List and explain the basic anatomy and physiology of the digestive system. Describe diet commonly ordered for residents on diet. Identify alternative ways to meet need for fluids and/or food intake. Describe the basic anatomy and physiology of the neuro-sensory system. Describe the immediate interventions in a medical emergency. Describe common emergency codes in long term facilities.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Mission College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Lecture 4. Recognize and demonstrate methods for providing and maintaining a safe environment. Describe the role of the CNA in emergency, disaster, and fire situations. Practice Skills.", "printed_code": "NRS-HCA 399A"},
+      {"college": "San Joaquin Delta College", "code": "H S 70", "kind": "outcome", "read": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json", "says": "Students will use proper body mechanics, and safety and emergency procedures when performing personal care to clients."},
+      {"college": "Shasta College", "code": "HEOC 130", "kind": "objective", "read": "kb/course_outcomes/shasta/read_49236150006_p1of1.json", "says": "Identify procedures related to emergency situations and fire/disaster plans within the scope of the nurse assistant."},
+      {"college": "West Los Angeles College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Understand basic anatomy and physiology of the cardiovascular and respiratory systems. Demonstrate proper measurement and recording of temperature, pulse, respiration and blood pressure. Describe and report abnormal findings. PRACTICE SKILLS 1hr List and explain the basic anatomy and physiology of the digestive system. Describe diet commonly ordered for residents on diet. Identify alternative ways to meet need for fluids and/or food intake. Describe the basic anatomy and physiology of the neuro-sensory system. Describe the immediate interventions in a medical emergency. Describe common emergency codes in long term facilities.", "printed_code": "NRS-HCA 399A"}
+     ]},
+    {"says": "Describe ways to assist a patient/resident to meet nutrition and hydration needs.", "score": 55, "skills": ["Provide care for a patient who has a feeding tube (e.g., take aspiration precautions, observe tubing for kinks or problems).", "Monitor, record, and accurately measure intake and output (e.g., percentage of meal eaten, mL of fluid).", "Assist the patient with adaptive devices for ADLs (e.g., feeding and dressing devices, ambulatory assistive devices)."], "why": "Covers feeding-tube care, feeding devices, and measuring meals and fluids; nutrition itself is not named.",
+     "asked_by": [
+      {"college": "Los Angeles City College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Describe ways to assist a patient/resident to meet nutrition and hydration needs.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Bakersfield College", "code": "MEDS B69", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "The student will be able to explain the basic food groups, nutrients, and common therapeutic diets, as well as assist the resident to meet nutrition and hydration needs."},
+      {"college": "Lassen College", "code": "HO 150", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Demonstrate understanding of nutrition."},
+      {"college": "Lemoore College", "code": "HS 61", "kind": "objective", "read": "kb/course_outcomes/elumen_westhillslemoore/read_46312672023_p1of1.json", "says": "Demonstrate knowledge of dietary needs of residents and good nutrition.", "printed_code": "HS 061"},
+      {"college": "Los Angeles Harbor College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Understand basic anatomy and physiology of the cardiovascular and respiratory systems. Demonstrate proper measurement and recording of temperature, pulse, respiration and blood pressure. Describe and report abnormal findings. PRACTICE SKILLS 1hr List and explain the basic anatomy and physiology of the digestive system. Describe diet commonly ordered for residents on diet. Identify alternative ways to meet need for fluids and/or food intake. Describe the basic anatomy and physiology of the neuro-sensory system. Describe the immediate interventions in a medical emergency. Describe common emergency codes in long term facilities.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Mission College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Lecture 11. List and explain the basic anatomy and physiology of the digestive system. Describe diet commonly ordered for residents on diet. Identify alternative ways to meet need for fluids and/or food intake.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Shasta College", "code": "HEOC 130", "kind": "objective", "read": "kb/course_outcomes/shasta/read_49236150006_p1of1.json", "says": "Identify the effect of nutrition on the body and assist residents in meeting nutritional and hydration needs as required by common therapeutic diets."},
+      {"college": "West Los Angeles College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Understand basic anatomy and physiology of the cardiovascular and respiratory systems. Demonstrate proper measurement and recording of temperature, pulse, respiration and blood pressure. Describe and report abnormal findings. PRACTICE SKILLS 1hr List and explain the basic anatomy and physiology of the digestive system. Describe diet commonly ordered for residents on diet. Identify alternative ways to meet need for fluids and/or food intake. Describe the basic anatomy and physiology of the neuro-sensory system. Describe the immediate interventions in a medical emergency. Describe common emergency codes in long term facilities.", "printed_code": "NRS-HCA 399A"}
+     ]},
+    {"says": "demonstrate medical asepsis for infection control.", "score": 100, "skills": ["Use standard and transmission-based precautions", "Disinfect equipment before and after use.", "Perform aseptic technique."], "why": "Covers precautions, disinfection and aseptic technique.",
+     "asked_by": [
+      {"college": "American River College", "code": "NURSE 100", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "demonstrate medical asepsis for infection control."},
+      {"college": "College of the Canyons", "code": "NURSNG 50", "kind": "outcome", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Lecture: Identify the role and responsibilities of the nurse assistant, safety principles and infection control, basic patient care skills, and emotional, social, and spiritual needs of the patient.", "printed_code": "NURSNG 050"},
+      {"college": "Folsom Lake College", "code": "NURSE 100", "kind": "outcome", "read": "kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json", "says": "demonstrate medical asepsis for infection control and identify ways to prevent the spread of infection."},
+      {"college": "Los Angeles City College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Demonstrate safety and infection control practices that comply with standards of practice for nursing assistants.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Mission College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p7of9.json", "says": "Assess the environment and apply safe practices to control infection for protection of patients, self, and others.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Merced College", "code": "ALLH 63", "kind": "outcome", "read": "kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json", "says": "Justify the need for good hand washing techniques.", "printed_code": "ALLH -63"},
+      {"college": "Shasta College", "code": "HEOC 130", "kind": "outcome", "read": "kb/course_outcomes/shasta/read_49236150006_p1of1.json", "says": "Students will demonstrate aseptic principles and standard precautions as established through Master Performance Criteria."},
+      {"college": "West Los Angeles College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Assess the environment and apply safe practices to control infection for the protection of patients, self, and others.", "printed_code": "NRS-HCA 399A"}
+     ]},
+    {"says": "Demonstrate proper measurement and recording of temperature, pulse, respiration and blood pressure.", "score": 100, "skills": ["Obtain, record, monitor, and report vital signs."], "why": "Covers taking, recording and reporting vital signs.",
+     "asked_by": [
+      {"college": "West Los Angeles College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Demonstrate proper measurement and recording of temperature, pulse, respiration and blood pressure.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Coalinga College", "code": "HS 61", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "HS-061-CSLO-06: The student will record vital signs following clinical site guidelines.", "printed_code": "HS 061"},
+      {"college": "College of the Canyons", "code": "NURSNG 50", "kind": "objective", "read": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json", "says": "Recognize and report to the appropriate person abnormal observations and vital signs found in patients.", "printed_code": "NURSNG 050"},
+      {"college": "Lassen College", "code": "HO 150", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Demonstrate understanding of vital signs."},
+      {"college": "Los Angeles City College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Explain how, when and why vital signs are taken and how to report and chart these procedures, including recognizing and reporting normal and abnormal findings..", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Harbor College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Understand basic anatomy and physiology of the cardiovascular and respiratory systems. Demonstrate proper measurement and recording of temperature, pulse, respiration and blood pressure. Describe and report abnormal findings. PRACTICE SKILLS 1hr List and explain the basic anatomy and physiology of the digestive system. Describe diet commonly ordered for residents on diet. Identify alternative ways to meet need for fluids and/or food intake. Describe the basic anatomy and physiology of the neuro-sensory system. Describe the immediate interventions in a medical emergency. Describe common emergency codes in long term facilities.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Los Angeles Mission College", "code": "NRS HCA 399A", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p4of9.json", "says": "Lecture 10. Understand basic anatomy and physiology of the cardiovascular and respiratory systems. Demonstrate proper measurement and recording of temperature, pulse, respiration and blood pressure. Describe and report abnormal findings. Practice Skills.", "printed_code": "NRS-HCA 399A"}
+     ]},
+    {"says": "list and discuss patient rights.", "score": 100, "skills": ["Adhere to HIPAA regulations regarding protected health information (PHI).", "Adhere to Patients' Bill of Rights."], "why": "Covers the Patients' Bill of Rights and privacy under HIPAA.",
+     "asked_by": [
+      {"college": "American River College", "code": "NURSE 100", "kind": "outcome", "read": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json", "says": "list and discuss patient rights."},
+      {"college": "Bakersfield College", "code": "MEDS B69", "kind": "objective", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json", "says": "The student will be able to explain and apply the principles of resident rights and recognize and report abuse and neglect."},
+      {"college": "Coalinga College", "code": "HS 61", "kind": "objective", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "Demonstrate knowledge of the rights of resident/patients including independence as defined in OBRA, Federal Regulation (section F442-430) and Title 22.", "printed_code": "HS 061"},
+      {"college": "Lassen College", "code": "HO 150", "kind": "objective", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Demonstrate understanding of patients rights’."},
+      {"college": "Los Angeles City College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Describe the roles and responsibilities of nursing assistants including communication, ethics, legal responsibilities, abuse laws and California state Board regulations.", "printed_code": "NRS-HCA 399A"},
+      {"college": "Shasta College", "code": "HEOC 130", "kind": "objective", "read": "kb/course_outcomes/shasta/read_49236150006_p1of1.json", "says": "Identify the role of the nurse assistant in maintaining resident rights related to cultural and religious differences that may impact care."}
+     ]},
+    {"says": "distinguish the basic structures of the body and recognize the effects of aging on body structure and function to guide resident care.", "score": 15, "skills": ["Recognize and adapt approach to care for a patient who has functional limitations (e.g., physical, sensory, cognitive, or mental impairment)."], "why": "Covers adapting care to a patient's limits; body structures and aging are not named.",
+     "asked_by": [
+      {"college": "Bakersfield College", "code": "MEDS B69NC", "kind": "outcome", "read": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json", "says": "distinguish the basic structures of the body and recognize the effects of aging on body structure and function to guide resident care."},
+      {"college": "West Los Angeles College", "code": "NRS HCA 399A", "kind": "outcome", "read": "kb/course_outcomes/laccd/read_46277024152_p6of9.json", "says": "Identify common basic human needs and interventions for geriatric residents.", "printed_code": "NRS-HCA 399A"}
+     ]}
+   ]},
+  {
+   "id": "NRSR M1011",
+   "title": "Acute Care Nursing Assistant: Vocational Nursing Foundations",
+   "fits": "The course that moves a nursing assistant from long-term care to a hospital, where patient care technicians work.",
+   "on_file": ["Chaffey College", "City College of San Francisco", "San Diego Mesa College", "Solano Community College"],
+   "rows": [
+    {"says": "Perform basic bedside nursing skills that promote safety, hygiene and comfort and are specific to the acute care clinical setting.", "score": 100, "skills": ["Provide basic patient care under the direction of nursing staff (e.g., bathing, bed-making, catheter care, assisting with activities of daily living [ADLs], positioning).", "Provide skin care (e.g., repositioning, nonprescription creams, moisture barriers) and use devices (e.g., air mattresses, draw sheets) to prevent skin breakdown", "Follow Joint Commission (JC) patient safety guidelines.", "Follow safety procedures when using medical supplies and equipment (e.g., lock hospital bed, lock wheelchairs, raise stretcher side rails, apply safety belts and restraints)."], "why": "Covers bathing, positioning, skin care, comfort and safety at the bedside.",
+     "asked_by": [
+      {"college": "Chaffey College", "code": "NURVN 414", "kind": "outcome", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Perform basic bedside nursing skills that promote safety, hygiene and comfort and are specific to the acute care clinical setting."},
+      {"college": "City College of San Francisco", "code": "VOCN 25", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p3of4.json", "says": "Apply proper techniques when performing a range of patient care skills in an acute care setting."},
+      {"college": "Solano Community College", "code": "NURS 105", "kind": "outcome", "read": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json", "says": "Provide safe, quality, humanistic, patient-centered, evidence-based nursing assistant care at the basic level in a variety of healthcare settings to diverse patient populations across the life span."}
+     ]},
+    {"says": "Describe how professional, ethical, and legal guidelines apply to the performance of basic nursing Certified Nursing Assistant skills.", "score": 90, "skills": ["Adhere to HIPAA regulations regarding protected health information (PHI).", "Adhere to Patients' Bill of Rights.", "Adhere to operational standards (e.g., JC, Clinical and Laboratory Standards Institute [CLSI], national standards, Hospital Conksumer Assessment of Healthcare Providers [HCAHPS], medical codes of ethics).", "Practice within defined scope of patient care technician practice."], "why": "Covers HIPAA, patient rights, codes of ethics and scope of practice; state law is not named.",
+     "asked_by": [
+      {"college": "Solano Community College", "code": "NURS 105", "kind": "outcome", "read": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json", "says": "Describe how professional, ethical, and legal guidelines apply to the performance of basic nursing Certified Nursing Assistant skills."},
+      {"college": "Chaffey College", "code": "NURVN 414", "kind": "outcome", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Understand the role of the vocational nurse within the healthcare system, including the ethical and legal responsibilities of the profession."}
+     ]},
+    {"says": "Explain the responsibilities of a certified nursing assistant with regards to wound care in an acute care setting.", "score": 90, "skills": ["Assist in sterile and aseptic dressing changes.", "Identify and report changes in skin integrity.", "Recognize and report signs and symptoms of a wound infection."], "why": "Covers dressing changes, skin changes and signs of infection; other wound duties are not named.",
+     "asked_by": [
+      {"college": "City College of San Francisco", "code": "VOCN 25", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p3of4.json", "says": "Explain the responsibilities of a certified nursing assistant with regards to wound care in an acute care setting."}
+     ]},
+    {"says": "Summarize the role of the certified nursing assistant in the acute care setting.", "score": 75, "skills": ["Provide basic patient care under the direction of nursing staff (e.g., bathing, bed-making, catheter care, assisting with activities of daily living [ADLs], positioning).", "Follow the Five Rights of Delegation.", "Practice within defined scope of patient care technician practice."], "why": "Covers working under nursing staff and within scope; the certified nursing assistant's own role is left out.",
+     "asked_by": [
+      {"college": "City College of San Francisco", "code": "VOCN 25", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p3of4.json", "says": "Summarize the role of the certified nursing assistant in the acute care setting."}
+     ]},
+    {"says": "Identify and use correct medical terminology as it relates to nursing and healthcare.", "score": 75, "skills": ["Communicate with other health care professionals using electronic health records and appropriate medical terminology."], "why": "Covers using medical terms with other staff and in the record; identifying terms on their own is left out.",
+     "asked_by": [
+      {"college": "Chaffey College", "code": "NURVN 414", "kind": "outcome", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Identify and use correct medical terminology as it relates to nursing and healthcare."}
+     ]},
+    {"says": "Evaluate and provide appropriate patient care for a range of patients found in an acute care setting, including patients with diabetes, cancer, postoperative patients, and patients with problems of the nervous, circulatory, or respiratory system.", "score": 45, "skills": ["Recognize and adapt approach to care for a patient who has functional limitations (e.g., physical, sensory, cognitive, or mental impairment).", "Report any changes in a patient's condition (e.g., level of consciousness, shortness of breath).", "Prioritize patient care based on patient's needs."], "why": "Covers fitting care to the patient and reporting changes; care for each illness is not named.",
+     "asked_by": [
+      {"college": "City College of San Francisco", "code": "VOCN 25", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p3of4.json", "says": "Evaluate and provide appropriate patient care for a range of patients found in an acute care setting, including patients with diabetes, cancer, postoperative patients, and patients with problems of the nervous, circulatory, or respiratory system."}
+     ]},
+    {"says": "Discuss critical thinking strategies used to make patient-centered care decisions when performing basic nursing assistant skills.", "score": 45, "skills": ["Prioritize patient care based on patient's needs."], "why": "Covers setting priorities by the patient's needs; explaining the reasoning is left out.",
+     "asked_by": [
+      {"college": "Solano Community College", "code": "NURS 105", "kind": "outcome", "read": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json", "says": "Discuss critical thinking strategies used to make patient-centered care decisions when performing basic nursing assistant skills."}
+     ]},
+    {"says": "Compare patient needs and appropriate nursing care in long-term and acute care settings.", "score": 20, "skills": ["Prioritize patient care based on patient's needs."], "why": "Covers setting care by the patient's needs; comparing the two settings is left out.",
+     "asked_by": [
+      {"college": "City College of San Francisco", "code": "VOCN 25", "kind": "outcome", "read": "kb/course_outcomes/ccsf/read_45128775065_p3of4.json", "says": "Compare patient needs and appropriate nursing care in long-term and acute care settings."}
+     ]},
+    {"says": "Correctly perform dosage calculations and IV drip rate calculations.", "score": 0, "skills": [], "why": "Dosages and drip rates are not among the tasks NHA lists.",
+     "asked_by": [
+      {"college": "Chaffey College", "code": "NURVN 414", "kind": "outcome", "read": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json", "says": "Correctly perform dosage calculations and IV drip rate calculations."}
+     ]}
+   ]}
+ ]
+}

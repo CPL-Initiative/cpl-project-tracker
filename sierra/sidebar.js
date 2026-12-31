@@ -287,11 +287,14 @@
   // in a side panel so the user doesn't get lost"). The frame reloads with the question
   // in ?ask= and ?send=1, so each test starts a fresh conversation under the newest
   // instructions; sierra.js sends only inside the bar, for a host on its own origin.
-  function ask(question, from) {
+  // `page` is the page the reader has open, in a few words. It goes to her apart from the question (?page=), so her panel
+  // shows what the reader typed and nothing else.
+  function ask(question, from, page) {
     var q = String(question || '').trim();
     if (!q) { open(from); return; }
     build();
-    var src = frameUrl() + '&ask=' + encodeURIComponent(q.slice(0, ASK_MAX)) + '&send=1';
+    var src = frameUrl() + '&ask=' + encodeURIComponent(q.slice(0, ASK_MAX)) + '&send=1' +
+      (page ? '&page=' + encodeURIComponent(String(page).slice(0, 300)) : '');
     if (frame) { loaded = false; frame.src = src; }
     else {
       frame = document.createElement('iframe');

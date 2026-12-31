@@ -77,7 +77,7 @@ function load(opts) {
   check("five cards, Credentials second (no Confirmed card, S758)", cards.length === 5 && txt(cards[1].querySelector(".cplpw-card-l")) === "Credentials",
     cards.map((c) => txt(c.querySelector(".cplpw-card-l"))).join(" | "));
   check("the Credentials card counts the credentials that earn credit somewhere, never one no college awards yet", txt(cards[1].querySelector(".cplpw-card-n")) === "8");
-  check("the CPL here card says what it counts in plain words", /Programs where credit counts/.test(txt(cards[2])), txt(cards[2]));
+  check("the CPL here card says what it counts in plain words", /Programs where CPL counts/.test(txt(cards[2])), txt(cards[2]));
   const head = [...root.querySelectorAll("#cplpw-list thead th")].map(txt);
   check("the statewide List names each program's college", head.some((h) => /^College\b/.test(h)), head.join(" | "));
   check("no My College fold without a college", !root.querySelector("#cplpw-mycollege"));

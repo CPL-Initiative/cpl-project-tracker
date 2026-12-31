@@ -15,7 +15,9 @@
 //   (J) a job has two ways on and no way to an old view (Sam, 2026-12-25): Work it here filters its list and holds the job
 //       beside it; Prompt <area> bot shows the prompt for the bot that owns it. A job whose list cannot show its items says
 //       so, and its items are in the desk; a failed read says so and never reads as no items;
-//   (B) a card that opens opens its whole row, so no card stands tall and empty; the rest of the page stays short.
+//   (B) a card that opens opens its whole row, so no card stands tall and empty; the rest of the page stays short;
+//   (F) each list is an open figure (December 31, 2026): nothing boxed at rest, a bar under the list in use, and a second
+//       press on it lets go of that list's words.
 // Run from repo root: node tests/canonical_lists_desk.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -424,6 +426,20 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(V) a job's number lands on AI Assist's heading, in sight already", v.d.activeElement.id === "ccol-desk-h" && txt(v.$("#ccol-desk-h")) === "Work it here" && moved.length === 2, [v.d.activeElement.id, moved.join()]);
   v.click("#ccol-desk-close"); await settle(); tops["ccol-desk-h"] = -400; await press("courses", "courses/job/confirm");
   check("(V) ⭐ and pressed again after its panel was closed, it opens the panel and brings it onto the screen", v.d.activeElement.id === "ccol-desk-h" && moved[2] === -416, [v.w.location.hash, v.d.activeElement.id, moved.join()]);
+
+  /* (F) Each list is an open figure, as on COBI's own page: its count, its name, how far along it is, and no box round them. */
+  const f = mount({}, REAL, LISTS_REG); await f.go("agency_issuers"); await settle();
+  const own = Array.from(f.d.querySelectorAll("style")).map((x) => x.textContent).join("\n");
+  const rulesOf = (sel) => own.split("}").map((r) => r.split("{")).filter((r) => r.length === 2 && r[0].trim() === sel).map((r) => r[1]).join(";");
+  const boxed = (sel) => /box-shadow|background(-color|-image)?:(?!none)|border:(?!0)/.test(rulesOf(sel)), PARTS = [".ccol-tabs", ".ccol-lc", ".ccol-tab"];
+  check("(F) a list at rest has no box, background or shadow", PARTS.every((sel) => rulesOf(sel).length > 40 && !boxed(sel)), PARTS.map(rulesOf).join(" | "));
+  check("(F) its count stands first and large, in the display serif, over its name", /column-reverse/.test(rulesOf(".ccol-tab")) && /'Playfair Display'[^;]*;font-size:clamp\(1\.9rem/.test(rulesOf(".ccol-pill")) && /lining-nums/.test(rulesOf(".ccol-pill")), rulesOf(".ccol-pill"));
+  check("(F) the list in use says so and carries a bar", f.$$(".ccol-tab[aria-current]").length === 1 && f.$("#ccol-tab-agency_issuers").getAttribute("aria-current") === "true" && /border-bottom:3px solid transparent/.test(rulesOf(".ccol-tab")) && /border-bottom-color:var\(--cmn-link\)/.test(rulesOf(".ccol-tab[aria-current=true]")));
+  const drawn = () => f.$$("#ccol-panel .ccol-table tbody tr").length, all = drawn(), find = f.$("#ccol-panel .ccol-find");
+  find.value = "no issuer has this name"; find.dispatchEvent(new f.w.Event("input", { bubbles: true })); await settle();
+  const few = drawn();
+  f.click("#ccol-tab-agency_issuers"); await settle();
+  check("(F) a second press on it lets go of that list's words, and it stays the list in use", all > 1 && few < all && drawn() === all && f.$("#ccol-panel .ccol-find").value === "" && f.$("#ccol-tab-agency_issuers").getAttribute("aria-current") === "true", [all, few, drawn()]);
 
   let bad = 0;
   results.forEach((q) => { console.log((q[1] ? "PASS " : "FAIL ") + q[0] + (q[1] || q[2] == null ? "" : "  [" + q[2] + "]")); if (!q[1]) bad++; });

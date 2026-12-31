@@ -521,6 +521,41 @@ function makeWin(opts) {
     /"Alpha College","","",""/.test(csv));
 })();
 
+// Open figures (December 31, 2026): one that counts some of the list filters it, says it is in use, and lets go on the second press.
+(function () {
+  const w = makeWin({ teamPass: "p" }), T = w.CPL_MAP_USERS_TAB, r = w.document.getElementById("map-users-root");
+  const g = (college, more) => Object.assign({ college: college, college_kind: "college", has_student_contact: false }, more);
+  T._state.summary = [];
+  T._state.gaps = [g("Alpha College", { proposed_source: "CPL Coordinator", proposed_name: "Pat Vega", proposed_email: "pvega@alpha.edu" }),
+    g("Hartnell College", { needs_ask: true, ask_reason: "leadership only" }),
+    g("Zeta College", { has_student_contact: true, primary_contact_email: "ada@zeta.edu", cpl_assistant_email: "asst@zeta.edu" })];
+  const fig = (l) => [...r.querySelectorAll(".cpl-figs > *")].filter((f) => f.querySelector(".l").textContent === l).pop();   // the lens's own row stands last
+  const n = (l) => Number(fig(l).querySelector(".n").textContent), inUse = () => [...r.querySelectorAll('[data-fig][aria-pressed="true"]')].map((f) => f.querySelector(".l").textContent).join();
+  const names = () => [...r.querySelectorAll(".mapu-scroll:not([hidden]) tbody tr")].map((tr) => tr.cells[0].textContent.split(" ")[0]).join();
+  T._state.lens = "gaps"; T.render(r);
+  check("figures, no student contact: open, no box, none in use, and the figure for the whole list is text", !/\.mapu-stat/.test(SRC)
+    && fig("No student contact").tagName === "DIV" && fig("Must be asked").tagName === "BUTTON" && inUse() === "" && names() === "Alpha,Hartnell");
+  fig("Must be asked").click();
+  check("figures: ⭐ Must be asked lists just those colleges, says it is in use and keeps the focus", inUse() === "Must be asked" && names() === "Hartnell"
+    && w.document.activeElement === fig("Must be asked"));
+  fig("Have a proposal").click();
+  check("figures: another takes over", inUse() === "Have a proposal" && names() === "Alpha");
+  fig("Have a proposal").click();
+  check("figures: ⭐ a second press lets go", inUse() === "" && names() === "Alpha,Hartnell");
+  fig("Must be asked").click();
+  r.querySelector('[data-lens="contacts"]').click();
+  check("figures, directory: a new view opens with none in use", inUse() === "" && names() === "Alpha,Hartnell,Zeta" && fig("Colleges").tagName === "DIV");
+  const each = ["Primary contact email", "CPL Assistant email", "Counseling inbox verified", "Proposed for MAP"].map((l) => { fig(l).click(); return n(l) + ":" + names() + ":" + (inUse() === l); });
+  check("figures, directory: ⭐ each lists the colleges it counts", each.join(" ") === "1:Zeta:true 1:Zeta:true 1:Hartnell:true 1:Hartnell:true");
+  const box = () => r.querySelector("[data-prop-only]");
+  const ticked = box().checked, said = /1 of 3 colleges/.test(r.textContent), total = n("Colleges");
+  fig("Proposed for MAP").click();
+  check("figures, directory: the tick box and the figure say the same, and the total stays", ticked && said && total === 3 && !box().checked && names() === "Alpha,Hartnell,Zeta");
+  fig("Primary contact email").click();
+  w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab: "dashboard" } })); T.render(r);
+  check("figures: the filter lasts the visit, no longer", inUse() === "" && names() === "Alpha,Hartnell,Zeta");
+})();
+
 // Disciplines are PIPE-delimited in MAP, not comma-delimited (Session 120). The
 // old comma-only split turned a 150-code value into one enormous table cell.
 (function () {

@@ -59,7 +59,7 @@ const CAREERS = "Pathways to this career", CREDS = "Credentials that earn credit
   // ── (b) and (c) as a reader sees it ──
   p = await V.open({ hash: at("ironworker") });
   check("⭐ (b) one row a pathway, the most credit first, each by its own title", p.ways(box(p, 0)).join("|") === "Field Ironworkers|Construction Technology|Ironworker Safety", p.ways(box(p, 0)));
-  check("(b) the title is the search, and its line counts the colleges in the rows", p.title() === "Ironworker" && p.lead() === "2 colleges offer it. Credit counts at both.", [p.title(), p.lead()]);
+  check("(b) the title is the search, and its line counts the colleges in the rows", p.title() === "Ironworker" && p.lead() === "2 colleges offer it. CPL counts at both.", [p.title(), p.lead()]);
   check("⭐ (b) the pathway that names it only among its careers comes second, under its own heading, with the career that says so", p.ways(p.part(CAREERS)).join() === "Welding" && /Careers: Structural Ironworker\./.test(txt(p.part(CAREERS))), p.part(CAREERS) && txt(p.part(CAREERS)));
   const first = lines(box(p, 0));
   check("⭐ (c) a row prints one program's figure", /All 24 courses earn credit/.test(first[0]) && /3 of 12 courses earn credit/.test(first[1]), first);
@@ -101,7 +101,7 @@ const CAREERS = "Pathways to this career", CREDS = "Credentials that earn credit
   const held = pick(); held.focus();
   await p.choose(held, "Norco College");
   check("⭐ (h) a college picked keeps the words, and the keyboard stays on the list of colleges", p.at() === "#cpl-pathways/college/Norco%20College/search/ironworker" && p.ways(box(p, 0)).join() === "Construction Technology" && p.w.document.activeElement === held && pick() === held, [p.at(), p.ways(box(p, 0)), p.w.document.activeElement.className]);
-  check("(h) its line counts the college's own pathways, and the row leaves the college unsaid", p.lead() === "1 pathway at Norco College. Credit counts in it." && !/Norco College\./.test(lines(box(p, 0))[0]), [p.lead(), lines(box(p, 0))]);
+  check("(h) its line counts the college's own pathways, and the row leaves the college unsaid", p.lead() === "1 pathway at Norco College. CPL counts in it." && !/Norco College\./.test(lines(box(p, 0))[0]), [p.lead(), lines(box(p, 0))]);
   await p.choose(pick(), "");
   check("(h) and Every college widens it again", p.at() === at("ironworker") && p.ways(box(p, 0)).length === 3, p.at());
   check("⭐ (h) nothing is stored, and no request holds the words typed", !Object.keys(p.local).length && !Object.keys(p.per).length && !p.asked.some((a) => /iron/i.test(decodeURIComponent(a.url + a.body)) || a.method !== "GET"), [p.local, p.per, p.asked.map((a) => a.url).filter((u) => /iron/i.test(u))]);

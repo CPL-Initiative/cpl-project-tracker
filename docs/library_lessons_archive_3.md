@@ -1098,3 +1098,29 @@ Three finished lines of `docs/reference/lanes/library.md`, as they stood on Dece
 **MERGED (#4926, S819) and DONE (S847, #5190 merged S850): the public Library hero on a wide window and beside the Ask Sierra bar:** verbatim in [`library_lessons_archive_3`](library_lessons_archive_3.md), *Moved from the lane (S850 full checkpoint)*. **VERIFIED (S858, 2026-12-21):** `npm run a11y` passes `public-library`, `public-library-sierra` and both dark variants (9 and 6 widths; axe-core 4.10.2).
 
 **S848 (2026-12-21): the public Library hero follows the photo's curve** (#5192; `library/story_hero.js`): verbatim in [`roadmap_archive_12`](roadmap_archive_12.md), *S880, ninth checkpoint*.
+
+## Moved from the lane (S881, fifth checkpoint)
+
+**RULED (Sam, 2026-12-22), done (S862):** the stuck Dec 13 change request on Module 3.1 is cleared; the piece, its draft and
+his instructions stay (`kb/receipts/2026-12-22_s862_library_module_3_1_request_cleared.json`).
+
+✅ **Finished pointer lines** (four finished lines; the page in Malone's look; who a piece is made for; new pieces and the drafter's data; #3909; Version 22; the Microsoft 365, PR 2, noncredit visual and three standing notes bullets; remediation ① to ⑰ and ⑪; and, under *Status* and *Remediation*, the S796, check-run, one-status-line, #3600, Oct 28 ask, Version 20 and Chancellor's address pointers): verbatim in [`library_lessons_archive_3`](library_lessons_archive_3.md), *Moved from the lane (S806 checkpoint)*.
+
+**How a file reached the SharePoint folder (Sheet 49, 2026-10-08) is superseded by the upload-only section above;** the section as it stood: [`library_lessons_archive_3`](library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
+
+- **Four built Next bullets (no stand-alone Remediate in Start, #4680; the long-document split, #4688; long pieces draft whole, #4523, #4543; pictures in a piece, #3095):** verbatim in [`library_lessons_archive_3`](library_lessons_archive_3.md), *Moved from the lane (S805 checkpoint)*.
+
+- **Sam's fifteen Team Library fixes (S801; #4686, #4687 merged in S802, migration applied and live-verified):** the bullet as it stood, verbatim in [`library_lessons_archive_3`](library_lessons_archive_3.md), *Moved from the lane (S802 checkpoint)*.
+
+- **The Credential Catalog (`library/adopt/`, S669, #3405 to #3407) is built;** **NEXT:** COBIx's scoring of the 185 unreviewed credentials in `kb/_build_adopt_align.py`. 603 of the 7,308 it lists as not yet evaluated say what comes first, a graduate degree, and offer no request ([#5718](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5718)). Bullet: [`library_lessons_archive_3`](library_lessons_archive_3.md), *S805 checkpoint*.
+
+- **A request carries its evidence (S881, [#5893](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5893)):** `library/adopt/evidence/` sets each skill of the certification beside the outcome that asks for it, then MAP's exhibit to adopt or MAP's own form answered ([#5902](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5902)). Scores follow ([#5897](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5897)); the work is the [CPL Pathways lane](reference/lanes/cpl-pathways.md)'s.
+
+- **After an edit to the Catalog's page itself** (`library/adopt/index.html`), run `python3 scripts/library_a11y_line.py adopt`, or `tests/library_check_footer.test.js` fails.
+
+- Five shipped records (Revise from the card, S577; the Catalog in the Share menu, #2826; ELL IET Version 5 public; Version 5 in the library look and the dated public cards; the card's quick
+  revise, #2824) moved verbatim to [`docs/library_lessons.md`](library_lessons.md), *Moved from the lane (SkyLoop)*.
+
+**FILED (S661): the College Collections Plan** at `library/college-collections-plan/`, record `college-collections-plan` (draft, seen by the team, not publicly listed): the paragraph as it stood, [`library_lessons_archive_3`](library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
+
+**The public Library's hero** (its photo's curve, a wide window, beside *Ask Sierra*) is finished: two lines, verbatim in [`library_lessons_archive_3`](library_lessons_archive_3.md), *Moved from the lane (S881, first checkpoint)*.

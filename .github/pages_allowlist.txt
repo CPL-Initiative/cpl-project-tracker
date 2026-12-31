@@ -67,6 +67,7 @@ withhold kb/reference/dash_aug8_baseline.json
 withhold kb/reference/apprenticeship_sprint_goals.json
 withhold kb/reference/outline_partial.json
 withhold kb/reference/elumen_renamed_course_pages.json
+withhold kb/reference/renamed_course_codes_rccd_reedley.json
 withhold kb/reference/outline_reads_on_branches.json
 withhold kb/reference/certification_course_words.json
 withhold kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv
@@ -86,6 +87,8 @@ withhold kb/reference/deck_bridge_example.json
 withhold kb/reference/deck_pathway_example.json
 # The slide deck's target on record (S879): kb/_build_deck_numbers.py publishes its words, and the page reads the built file.
 withhold kb/reference/deck_targets.json
+# The issuers' skills as collected (S881): kb/_build_credential_skills_panel.py builds library/adopt/credential_skills.json from them, and the page reads the built file.
+withhold kb/reference/credential_skills_*.json
 withhold kb/reference/college_collection_paths
 withhold kb/program_outcomes_leads.json
 withhold kb/program_outcomes_places
@@ -97,6 +100,8 @@ withhold kb/reference/subject_filings_owed.json
 withhold kb/reference/remint_batch1_mids.json
 withhold kb/reference/project_note_history.json
 withhold kb/reference/cid_group_followers_read.json
+# COBI's reading of each credential worth a faculty review against the courses that fit (S881): kb/_build_review_matches.py builds library/adopt/review_matches.json from it, and the page reads the built file.
+withhold kb/reference/review_matches
 withhold kb/cdc_data_dictionary.json
 withhold kb/cdc_integrations.json
 withhold kb/cert_graduate_first.json
@@ -444,6 +449,8 @@ publish cpl_pathways_front.js
 publish cpl_pathways_guide.js
 publish cpl_pathways_list.js
 publish cpl_pathways_membership_data.js
+publish cpl_pathways_partner.js
+publish cpl_pathways_partner_facts.js
 publish cpl_pathways_requests.js
 publish cpl_pathways_roep_data.js
 publish cpl_pathways_say.js
@@ -607,6 +614,9 @@ publish kb/reference/coe_occupation_demand_2024_2029.json
 publish kb/reference/college_identity_rulings.json
 publish kb/reference/commons_card_goals.json
 publish kb/reference/cor_source_rulings.json
+publish kb/reference/cpl_pathways_candidate_sources.json
+publish kb/reference/cpl_pathways_candidates.json
+publish kb/reference/cpl_pathways_candidates.md
 publish kb/reference/cre_weights.json
 publish kb/reference/credential_engine_top50.json
 publish kb/reference/credential_engine_top50_ctids.json
@@ -756,6 +766,7 @@ publish regional_cpl_opportunity_sdi.js
 publish report_generator.js
 publish reports
 publish requirements.txt
+publish resource_links.js
 publish reviewer_signin.js
 publish sierra
 publish sierra_rule_defaults.js

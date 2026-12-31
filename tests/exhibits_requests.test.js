@@ -58,6 +58,7 @@ function load(opts) {
     function ok(obj) { return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve(JSON.parse(JSON.stringify(obj))); } }); }
     function bad(status) { return Promise.resolve({ ok: false, status: status, json: function () { return Promise.resolve({}); } }); }
     if (url === "kb/exhibits_review.json") return ok(REVIEW);
+    if (url === "library/adopt/adopt_data.json") return opts.mapFail ? bad(503) : ok(opts.catalog || { colleges: [], credentials: [] });
     if (/\/rest\/v1\/credential_priority_requests/.test(url)) return opts.pqFail ? bad(503) : ok(opts.pq || rows());
     if (/\/rest\/v1\/rpc\/exhibit_title_students$/.test(url)) return ok([]);
     if (/\/rest\/v1\/kb_curation/.test(url) && (init.method || "GET") === "GET") return ok([]);
@@ -119,6 +120,26 @@ function viewBtn(d, name) { return Array.from(d.querySelectorAll(".exh-views but
   await t.M.boot(); await settle();
   check("an empty answer reads as nothing to show, behind the phrase", /No requests to show/.test(txt(t.d.querySelector(".exh-empty"))) && /team phrase/.test(txt(t.d.querySelector(".exh-empty"))));
 
+  // ── Faculty reviews (Sam, 2026-12-31): the note a request carries, read as a row, with its link and MAP's own answer ──
+  {
+    const open = async (opts) => { const x = load(opts); await x.M.boot(); await settle(); viewBtn(x.d, "Requests").click(); await settle(); await settle(); return x; };
+    const link = "library/adopt/?credential=Certified%20Welder%20(CW)&college=Alpha%20College&review=WELD%20M1050&met=a1b2&units=3";
+    const note = (l) => "Faculty review\nLink: " + l + "\nCertified Welder (CW), American Welding Society\nCourse: WELD 30 Welding, Alpha College (common course WELD M1050)\nMatch: 63\n2 of 4 outcomes met, 3 units\nMet\n- Set up a machine.\n- Weld a joint.";
+    const ask = (college, l) => ({ credential: "Certified Welder (CW)", issuer: "American Welding Society", college: college, email: "f@example.edu", note: note(l), source: "catalog", status: "new", created_at: "2026-12-31T17:00:00Z" });
+    const catalog = { colleges: [["Alpha College"], ["Beta College"]], credentials: [{ t: "Certified Welder", i: "American Welding Society", a: [[0, 3, "WELD 30"]] }] };
+    const r = await open({ signedIn: true, pq: rows().concat([ask("Alpha College", link), ask("Beta College", "javascript:alert(1)")]), catalog: catalog });
+    const sec = r.d.getElementById("exh-rv-h"), trs = sec ? Array.from(sec.parentNode.querySelectorAll("tbody tr")) : [], cells = (i) => Array.from(trs[i].children).map((c) => txt(c));
+    check("a request that carries a faculty review stands in its own list", sec && txt(sec) === "Faculty reviews (2)" && trs.length === 2);
+    check("⭐ the row opens the review by its link, and names the course, the outcomes met, the match", trs.length && trs[0].querySelector("a") && trs[0].querySelector("a").getAttribute("href") === link && /WELD 30 Welding/.test(cells(0)[2]) && cells(0)[3] === "2 of 4 outcomes met, 3 units" && cells(0)[4] === "63");
+    check("⭐ In MAP only where MAP's own report lists that college under the credential, its short form in parentheses aside", trs.length && cells(0)[6] === "In MAP" && cells(1)[6] === "Open");
+    check("a link that is not the Catalog's own never becomes one", trs.length && !trs[1].querySelector("a"));
+    check("the requester's email stays a count", sec && !/f@example\.edu/.test(txt(r.d.body)));
+    const f = await open({ signedIn: true, pq: [ask("Alpha College", link)], mapFail: true });
+    const frow = f.d.getElementById("exh-rv-h").parentNode.querySelector("tbody tr");
+    check("when MAP's file does not load the row says nothing about MAP", txt(frow.lastElementChild) === "");
+    const none = await open({ signedIn: true });
+    check("with no review sent there is no empty list", !none.d.getElementById("exh-rv-h"));
+  }
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "PASS " : "FAIL ") + r[0]); });
   console.log((results.length - failed.length) + "/" + results.length + " checks passed");

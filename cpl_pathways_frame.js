@@ -60,8 +60,18 @@
     BAND + " .cplpf-as { display:inline-flex; gap:16px; align-items:baseline; }",
     BAND + " [hidden] { display:none; }",
     /* The light in the header's corner is brightest behind these words, so they sit on a wash of the header's own blue. */
-    BAND + " .cplpf-trail, " + BAND + " .cplpf-who { padding:1px 12px; margin-left:-12px; border-radius:999px; background:color-mix(in srgb, var(--band, var(--seal-blue)) 38%, transparent); }",
-    BAND + " .cplpf-who > *, " + BAND + " .cplpf-as > * { line-height:24px; }",
+    BAND + " .cplpf-trail, " + BAND + " .cplpf-who, " + BAND + " .cplpf-more { padding:1px 12px; margin-left:-12px; border-radius:999px; background:color-mix(in srgb, var(--band, var(--seal-blue)) 38%, transparent); }",
+    BAND + " .cplpf-who > *, " + BAND + " .cplpf-as > *, " + BAND + " .cplpf-more > .cplpf-word { line-height:24px; }",
+    /* Resource Links: the list hangs from the row its word stands in, over the page (Sam, 2026-12-31: "include that on all
+       cobi headers"). It is as wide as the row lets it be, so it never leaves the screen. */
+    BAND + " .cplpf-end { display:flex; flex-wrap:wrap; gap:6px 24px; align-items:baseline; }",
+    BAND + ":has(.cplpf-list:not([hidden])) { z-index:30; }", BAND + " .cplpf-bar:has(.cplpf-list:not([hidden])) { z-index:5; }",
+    BAND + " .cplpf-list { position:absolute; top:calc(100% + 8px); right:var(--cplpf-side); box-sizing:border-box; width:min(36rem, calc(100% - 2 * var(--cplpf-side))); max-height:70vh; overflow:auto; margin:0; padding:6px 20px; list-style:none; border:1px solid var(--border-strong); border-radius:12px; background:var(--surface-opaque); color:var(--text-body); }",
+    BAND + " .cplpf-list li { padding:9px 0; }", BAND + " .cplpf-list li + li { border-top:1px solid var(--border-subtle); }",
+    BAND + " .cplpf-list li > span { display:block; color:var(--text-muted); font-size:.96rem; line-height:1.4; }",
+    BAND + " .cplpf-item { display:inline-block; min-height:24px; padding:0; border:0; background:none; font:600 1rem/1.5 " + SANS + "; color:var(--cobalt); text-align:left; text-decoration:none; cursor:pointer; }",
+    BAND + " .cplpf-item:is(:hover, :focus-visible) { text-decoration:underline; text-underline-offset:3px; }",
+    BAND + " .cplpf-item:focus-visible { outline:3px solid var(--focus-ring); outline-offset:3px; border-radius:3px; }",
     BAND + " .cplpf-word, " + BAND + " .cplpf-word[aria-pressed=true] { color:inherit; font-weight:600; }",
     /* Both sides are white here, so the one that is on carries the bar the List's own Show row puts under its open word. */
     BAND + " .cplpf-word[aria-pressed=true] { font-weight:700; box-shadow:inset 0 -2px 0 currentColor; }",
@@ -207,7 +217,9 @@
   function peak() { return el("span", "cplpf-peak", ["Sierra", ridge("cplpf-ridge")]); }
   function face() { var f = el("span", "cplpf-face", [ridge()]); f.setAttribute("aria-hidden", "true"); return f; }
 
-  var say = { view: "student", guided: true };
+  // chosen: a side was pressed, or an address named one; until then the front page asks. A partner reads the college's
+  // pages with a front page of its own, so say.view stays one of two and say.partner tells them apart (Sam, 2026-12-31).
+  var say = { view: "student", guided: true, chosen: false, partner: false };
   var F = { say: say, change: null };
   function changed(what) { if (typeof F.change === "function") F.change(what); }
 
@@ -221,35 +233,56 @@
     P.ask = word(["Ask ", peak()], function () { guided(true); });
     P.student = word("Student", function () { view("student"); });
     P.college = word("College", function () { view("college"); });
+    P.partner = word("Partner", function () { view("partner"); });
     var lab = el("span", null, "View as");
     lab.id = "cplpf-as";
-    P.as = el("span", "cplpf-as", [lab, P.student, P.college]);
+    P.as = el("span", "cplpf-as", [lab, P.student, P.college, P.partner]);
     P.as.setAttribute("role", "group"); P.as.setAttribute("aria-labelledby", "cplpf-as");
     P.who = el("div", "cplpf-who", [P.ask, P.as]);
-    P.bar = el("div", "cplpf-bar", [P.way, P.who]);
+    P.links = word("Resource Links", function () { links(P.list.hidden); });
+    P.links.setAttribute("aria-expanded", "false"); P.links.setAttribute("aria-controls", "cplpf-links");
+    P.list = el("ul", "cplpf-list"); P.list.id = "cplpf-links"; P.list.hidden = true;
+    P.more = el("div", "cplpf-more", [P.links, P.list]);
+    P.more.addEventListener("keydown", function (e) { if (e.key === "Escape" && !P.list.hidden) { e.stopPropagation(); links(false); P.links.focus(); } });
+    document.addEventListener("click", function (e) {   // a press elsewhere closes it; one in the window it opened does not
+      if (!P.list.hidden && !P.more.contains(e.target) && !(e.target.closest && e.target.closest("dialog"))) links(false);
+    });
+    P.bar = el("div", "cplpf-bar", [P.way, el("div", "cplpf-end", [P.who, P.more])]);
     P.title = el("h2", "cplpf-title"); P.title.tabIndex = -1;
     P.lead = el("p", "cplpf-lead");
-    P.tools = null;
+    P.tools = null; P.door = null;
     P.head = el("div", "cplpf-head", [P.title, P.lead]);
     P.page = el("h1", "cplpf-page"); P.page.hidden = true;
     P.band = el("div", "cplpf-band cpl-band", [P.page, P.bar, P.head]);
     P.hero = null;
     return P;
   }
+  /* What is CPL?, the common terms and the public header's list, from the one file every header reads (resource_links.js),
+     asked for when the word is first pressed. */
+  function links(on) {
+    var L = window.CPL_LINKS, T = window.CPL_TABS || {};
+    P.links.setAttribute("aria-expanded", on ? "true" : "false"); P.list.hidden = !on;
+    if (!on || P.list.querySelector(".cplpf-item")) return;
+    if (L) P.list.innerHTML = L.list("cplpf-item");
+    else if (T.loadScript && !P.list.asked) { P.list.asked = true; T.loadScript("resource_links.js", "CPL_LINKS", function () { links(!P.list.hidden); }); }
+    else P.list.textContent = "The list did not load. Reload to try again.";
+  }
   function guided(on) { say.guided = on; paint(); changed("guide"); }
   function view(v) {
-    if (say.view === v) return;
-    say.view = v;
+    var partner = v === "partner", side = partner ? "college" : v;
+    if (say.chosen && say.view === side && say.partner === partner) return;
+    say.view = side; say.partner = partner; say.chosen = true;
     paint();
     changed("view");
   }
   function paint() {
     var p = parts();
     p.ask.hidden = !(now && now.ask) || say.guided;
-    p.as.hidden = !(now && now.views);
+    p.as.hidden = !(now && now.views) || !!(now.door && !say.chosen);   // the front page's own question comes first
     p.who.hidden = p.ask.hidden && p.as.hidden;
     p.student.setAttribute("aria-pressed", say.view === "student" ? "true" : "false");
-    p.college.setAttribute("aria-pressed", say.view === "college" ? "true" : "false");
+    p.college.setAttribute("aria-pressed", say.view === "college" && !say.partner ? "true" : "false");
+    p.partner.setAttribute("aria-pressed", say.partner ? "true" : "false");
   }
   // The story stands in the header, and the title moves into it; every other header takes the title back.
   function seatHero(hero) {
@@ -285,11 +318,14 @@
     }
     // The standard's shade lies under a line of words that crosses the light on the header's floor; a story stands on the light itself.
     var tall = o.shape === "tall";
-    p.band.className = "cplpf-band cpl-band " + (tall ? "" : "cpl-band-words ") + "is-" + o.shape + (tall && o.hero === false ? " no-story" : "") + (from.length ? " has-start" : "");
+    p.band.className = "cplpf-band cpl-band " + (tall ? "" : "cpl-band-words ") + "is-" + o.shape + (tall && o.hero === false ? " no-story" : "") + (from.length ? " has-start" : "") + (o.door ? " has-door" : "");
     // COBI's header held the page's first heading. With it off the page, a reader who listens hears the view's name there.
     p.page.hidden = !from.length;
     if (from.length) p.page.textContent = o.title === "CPL Pathways" ? "Credit for Prior Learning Initiative" : "CPL Pathways";
     seatHero(o.shape === "tall" ? o.hero || null : null);
+    // A page's own prompts stand on the blue, under its title and its story.
+    if (p.door !== (o.door || null)) { if (p.door) p.band.removeChild(p.door); p.door = o.door || null; }
+    if (p.door && p.band.lastChild !== p.door) p.band.appendChild(p.door);
     p.head.hidden = !o.title;
     if (p.title.textContent !== (o.title || "")) p.title.textContent = o.title || "";
     paintLead([].concat(o.lead || []));
@@ -437,7 +473,7 @@
 
   F.seek = seek; F.wordsOf = wordsOf; F.sameWork = named;
   F.set = set; F.seat = seat; F.arriveAt = arriveAt; F.strip = strip; F.parts = parts; F.ensureCss = ensureCss;
-  F.el = el; F.clear = clear; F.slashed = slashed; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
+  F.view = view; F.el = el; F.clear = clear; F.slashed = slashed; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
   F.onScreen = function (page) { return !!(P && P.band.isConnected && page && page.parentNode === P.band.parentNode); };
   F.CSS = CSS;
   window.CPL_PATHWAYS_FRAME = F;

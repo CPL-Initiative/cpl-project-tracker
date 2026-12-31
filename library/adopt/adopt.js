@@ -67,10 +67,10 @@
   var f = { q: "", colleges: {}, regions: {}, areas: {}, sectors: {}, types: {}, rec: {}, standing: { awarded: true }, sort: "field" };
   var FOLD_KEY = "cpl_catalog_folds";
   var folds = (function () {
-    var d = { intro: false, review: true, grp: {}, rv: {} };
+    var d = { review: true, grp: {}, rvView: "cards" };
     try { var v = JSON.parse(localStorage.getItem(FOLD_KEY) || "null"); if (v && typeof v === "object") {
-      if (typeof v.intro === "boolean") d.intro = v.intro; if (typeof v.review === "boolean") d.review = v.review;
-      if (v.grp && typeof v.grp === "object") d.grp = v.grp; if (v.rv && typeof v.rv === "object") d.rv = v.rv; } } catch (e) { /* private window */ }
+      if (typeof v.review === "boolean") d.review = v.review;
+      if (v.grp && typeof v.grp === "object") d.grp = v.grp; if (v.rvView === "list") d.rvView = "list"; } } catch (e) { /* private window */ }
     return d;
   })();
   var state = { view: "list", shown: PAGE, rows: [], cols: [], groups: [], flat: [], mxRows: [], sel: null, sc: null, other: {}, asks: {}, asksRead: false, skillsOpen: {} };
@@ -129,16 +129,12 @@
     return c.a.some(function (a) { return sc[a[0]]; }) ? "here" : "open";
   }
 
+  // The words a search reads on a row; each typed word must start one of them: "aws" finds AWS, never "chainsaws".
+  function hay(c) { return (c.t + " " + (c.aka || []).join(" ") + " " + (c.i || "") + " " + (c.k || "") + " " + (c.c || []).map(function (x) { return x[1] || ""; }).join(" ")).toLowerCase(); }
+  function starts(q) { return q.toLowerCase().split(/\s+/).filter(Boolean).map(function (w) { return new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); }); }
   function match(c, f, sc, anyStanding) {
     if (!anyStanding && any(f.standing) && !f.standing[stdOf(c, sc)]) return false;  // no status picked: every status
-    if (f.q) {
-      var hay = (c.t + " " + (c.aka || []).join(" ") + " " + (c.i || "") + " " + (c.k || "") + " " + (c.c || []).map(function (x) { return x[1] || ""; }).join(" ")).toLowerCase();
-      var words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
-      for (var w = 0; w < words.length; w++) {
-        var re = new RegExp("(^|[^a-z0-9])" + words[w].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-        if (!re.test(hay)) return false;  // a word starts a word: "aws" finds AWS, never "chainsaws"
-      }
-    }
+    if (f.q) { var h = hay(c); if (!starts(f.q).every(function (re) { return re.test(h); })) return false; }
     if (any(f.sectors) && !f.sectors[groupKey(c)]) return false;
     if (any(f.types)) { if (!(c.y || []).some(function (y) { return f.types[y]; })) return false; }
     if (f.rec && any(f.rec) && !((f.rec.sw && c.sw) || (f.rec.ai && c.ai))) return false;
@@ -844,7 +840,7 @@
       + ' Students can request credit at <a href="' + PORTAL + '" target="_blank" rel="noopener">Credit for Being You</a>.</p>'
       + seeBox(c)
       + '<p class="rt"><b>Statewide.</b> Ask the Credit for Prior Learning Initiative and the Academic Senate (ASCCC) to prioritize this credential for review. Each college’s faculty decide.</p>'
-      + '<form id="pn-ask-form" class="ask-form" data-cred="' + esc(c.t) + '" data-issuer="' + esc(c.i || "") + '">'
+      + '<form id="pn-ask-form" class="ask-form" data-cred="' + esc(c.t) + '" data-issuer="' + esc(c.i || "") + '"' + (c.k ? ' data-key="' + esc(c.k) + '"' : "") + '>'
       + '<label for="pn-ask-college">Your college <span class="opt">(optional)</span></label><input id="pn-ask-college" name="college" type="text" maxlength="120" autocomplete="organization" value="' + esc(college) + '">'
       + '<label for="pn-ask-email">Email <span class="opt">(optional; for the Initiative’s records, no reply)</span></label><input id="pn-ask-email" name="email" type="email" maxlength="200" autocomplete="email">'
       + '<div class="ask-row"><button type="submit" class="word" aria-label="' + ASK + " of " + esc(c.t) + '">' + ASK + '</button></div>'
@@ -912,7 +908,8 @@
     if (btn) btn.disabled = true;
     if (msg) msg.textContent = "Sending\u2026";
     return fetch(ASK_URL, { method: "POST", headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON },
-      body: JSON.stringify({ p_credential: cred, p_issuer: form.getAttribute("data-issuer") || null, p_college: college.trim() || null, p_email: email.trim() || null, p_note: null, p_source: "catalog" }) })
+      body: JSON.stringify({ p_credential: cred, p_issuer: form.getAttribute("data-issuer") || null, p_college: college.trim() || null, p_email: email.trim() || null,
+        p_note: window.CPL_REVIEW && form.getAttribute("data-key") ? window.CPL_REVIEW.note(form.getAttribute("data-key")) : null, p_source: "catalog" }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (n) {
         n = Number(n) || (state.asks[key] || 0) + 1;
@@ -993,7 +990,7 @@
       .then(function () {
         state.skillsLoading = false;
         var act = document.activeElement, wasWait = !!(act && act.id === "pn-skills-wait");
-        if ($("ad-panel").classList.contains("open") && state.open) panelAgain(true);
+        if ($("ad-panel").classList.contains("open") && state.open) panelAgain(true); else reviewSkills();
         if (wasWait && act && document.contains(act)) act.focus();
       });
   }
@@ -1085,7 +1082,7 @@
     Array.prototype.forEach.call(p.querySelectorAll("[data-sk-more]"), function (b) {
       b.onclick = function () {
         var k = b.getAttribute("data-sk-more"); state.skillsOpen[k] = !state.skillsOpen[k];
-        if (state.open) openPanel(state.open[0], state.open[1], false, null, true);
+        if (state.open) openPanel(state.open[0], state.open[1], false, null, true); else reviewSkills();
         var again = p.querySelector("[data-sk-more]"); if (again) again.focus();
       };
     });
@@ -1094,12 +1091,17 @@
     });
   }
 
+  // One press asks her about the credential on screen, at the college in hand.
+  function askWord(title, at) {
+    var one = Object.keys(state.sc || {}), i = at != null ? at : one.length === 1 ? one[0] : null;
+    return '<button type="button" class="word" data-ask-sierra="' + esc("How do I get credit for " + title + (i == null ? "" : " at " + D.colleges[i][0]) + "?") + '" aria-label="Ask Sierra about ' + esc(title) + '">Ask Sierra</button>';
+  }
   function openPanel(ci, at, toReq, toSec, keepScroll) {
     var keepTop = keepScroll ? $("ad-panel").scrollTop : 0;
     var c = R[ci], sc = state.sc, p = $("ad-panel");
     if (state.link && state.link.on !== c) unlink();
     state.sel = at != null ? [ci, at] : null;
-    var types = (c.y || []).map(function (i) { return D.types[i]; }).join(", "), ways = [degreeRoute(c, at), issuerPage(c)].filter(Boolean);
+    var types = (c.y || []).map(function (i) { return D.types[i]; }).join(", "), ways = [degreeRoute(c, at), issuerPage(c), askWord(c.t, at)].filter(Boolean);
     var html = "<h2>" + esc(c.t) + '</h2><p class="meta">' + esc([c.i, types || c.k, groupLabel(D, groupKey(c))].filter(Boolean).join(" · ")) + "</p>"
       + '<div class="pills"><span class="pill ' + (c.std === "harvested" ? "harv" : c.std === "awarded" ? "here" : "std") + '">' + esc(STD[stdOf(c, sc)]) + "</span>" + badgeBtns(c, false) + "</div>"
       + (c.std !== "awarded" && evidence(c, true) ? '<p class="ev">' + esc(evidence(c, true)) + "</p>" : "")
@@ -1157,6 +1159,7 @@
     var p = $("ad-panel");
     p.classList.remove("open"); p.setAttribute("aria-hidden", "true"); document.body.classList.remove("panel-open");
     state.sel = null;
+    if (state.rev != null) { state.rev = null; address(); }
     unlink();
     if (state.view === "matrix") drawWindow(true);
   }
@@ -1186,6 +1189,7 @@
     var link = state.link, all, c;
     if (!link || link.on) return;
     all = R.filter(function (x) { return sameText(x.t, link.t); });
+    if (!all.length && (D.review || []).some(function (r, i) { if (sameText(r.t, link.t)) c = i; return c === i; })) { link.on = "review"; return openReview(c); }
     c = all.filter(function (x) { return sameText(x.i, link.i); })[0] || (reads > 1 && (all.length === 1 || !link.i) ? all[0] : null);
     if (!c && reads < 3) return;
     document.documentElement.classList.toggle("in-frame", framed());
@@ -1246,6 +1250,35 @@
     window.addEventListener("resize", function () { cur = setW(cur, false); });
   }
 
+  // The faculty review's height, kept by the browser as the panel's width is: layout, never a filter.
+  var REVIEW_MIN = 112, REVIEW_DEFAULT = 300;
+  function reviewHeight() {
+    var grip = $("ad-review-grip"), box = $("ad-review-box"), drag = null, cur = REVIEW_DEFAULT;
+    function max() { return Math.max(REVIEW_MIN, Math.round(window.innerHeight * 0.85)); }
+    function setH(h, keep) {
+      h = Math.max(REVIEW_MIN, Math.min(max(), Math.round(h)));
+      box.style.setProperty("--review-h", h + "px");
+      grip.setAttribute("aria-valuemin", String(REVIEW_MIN)); grip.setAttribute("aria-valuemax", String(max())); grip.setAttribute("aria-valuenow", String(h));
+      if (keep) { try { localStorage.setItem("cpl_catalog_review_h", String(h)); } catch (e) { /* private window */ } }
+      return h;
+    }
+    try { cur = Number(localStorage.getItem("cpl_catalog_review_h")) || REVIEW_DEFAULT; } catch (e) { cur = REVIEW_DEFAULT; }
+    cur = setH(cur, false);
+    grip.addEventListener("pointerdown", function (e) {
+      drag = { y: e.clientY, h: cur }; document.body.classList.add("review-resizing");
+      try { grip.setPointerCapture(e.pointerId); } catch (x) { /* fine */ }
+      e.preventDefault();
+    });
+    grip.addEventListener("pointermove", function (e) { if (drag) cur = setH(drag.h + (e.clientY - drag.y), false); });
+    function end() { if (!drag) return; drag = null; document.body.classList.remove("review-resizing"); setH(cur, true); }
+    grip.addEventListener("pointerup", end); grip.addEventListener("pointercancel", end);
+    grip.addEventListener("keydown", function (e) {
+      var step = e.shiftKey ? 96 : 24, to = { ArrowDown: cur + step, ArrowUp: cur - step, End: max(), Home: REVIEW_MIN }[e.key];
+      if (to != null) { cur = setH(to, true); e.preventDefault(); }
+    });
+    window.addEventListener("resize", function () { cur = setH(cur, false); });
+  }
+
   /* ── Worth a faculty review: the search and the field apply; a college scope does not. ─── */
   var REGISTRY = "https://credentialengineregistry.org/resources/";
 
@@ -1258,41 +1291,57 @@
     return !any(f.sectors) || !!f.sectors[r.s || NONE_KEY];
   }
   function reviewRows(data, f) { return (data.review || []).filter(function (r) { return reviewMatch(r, f); }); }
+  // The common course whose outcomes best match the issuer's skills (review_matches.json), or null until one is read.
+  function bestCourse(r) { return window.CPL_REVIEW ? window.CPL_REVIEW.best(r.k) : null; }
+  function matchOf(r) { var c = bestCourse(r); return c ? c.match : -1; }
+  function matchBar(n) { return '<span class="conf" aria-hidden="true"><i style="width:' + n + '%"></i></span>' + n; }
+  function reviewWord(r) { return '<button type="button" class="word" data-review="' + r._k + '" aria-label="Review ' + esc(r.t) + '">Review</button>' + askedWord(r); }
+  // One press on the title or on Review opens the whole review; the card itself says only what helps to choose.
   function reviewCard(r) {
-    var tags = [];
-    if (r.o) tags.push(["Occupations", r.o.join(", ") + (r.on ? ", and " + fmt(r.on) + " more" : "")]);
-    if (r.n) tags.push(["Industry", r.n.join(", ") + (r.nn ? ", and " + fmt(r.nn) + " more" : "")]);
-    if (r.f) tags.push(["Field", r.f]);
-    if (r.l) tags.push(["Level", r.l]);
-    // Short until opened (#3405): the title and the issuer; the rest waits behind the title.
-    var open = !!folds.rv[r.k], id = "ad-rv-" + r._k;
-    var html = '<article class="cred rv"><h3><button type="button" data-rvx="' + esc(r.k) + '" aria-expanded="' + open + '" aria-controls="' + id + '">' + esc(r.t) + "</button></h3>";
-    if (r.i) html += '<p class="meta">' + esc(r.i) + "</p>";
-    html += '<div class="rv-more" id="' + id + '"' + (open ? "" : " hidden") + ">";
-    if (tags.length) html += '<dl class="tags">' + tags.map(function (t) { return "<dt>" + esc(t[0]) + "</dt><dd>" + esc(t[1]) + "</dd>"; }).join("") + "</dl>";
-    if (r.r) html += '<p class="says">Related credential with credit: ' + esc(r.r) + "</p>";
-    var links = [];
-    if (r.u) links.push(r.lk === "broken" ? '<span class="chip">' + issuerPage(r) + "</span>" : issuerPage(r, "chip"));
-    links.push('<a class="chip" href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Credential Engine Registry</a>');
-    return html + '<div class="chips">' + links.join("") + "</div>"
-      + (r._k != null ? '<div class="chips"><button type="button" class="word" data-review="' + r._k + '" aria-label="' + ASK + " of " + esc(r.t) + '">' + ASK + "</button>" + askedWord(r) + "</div>" : "") + "</div></article>";
+    var c = bestCourse(r);
+    return '<article class="cred rv"><h3><button type="button" data-review="' + r._k + '">' + esc(r.t) + "</button></h3>"
+      + (r.i ? '<p class="meta">' + esc(r.i) + "</p>" : "")
+      + (c ? '<p class="says">' + esc(c.id + " " + c.t) + " " + matchBar(c.match) + "</p>" : "")
+      + '<div class="chips">' + reviewWord(r) + "</div></article>";
+  }
+  function reviewTable(rows) {
+    return '<table class="tbl rvt"><thead><tr><th scope="col">Credential</th><th scope="col">Issuer</th><th scope="col">Course</th><th scope="col">Match</th><th scope="col">Action</th></tr></thead><tbody>'
+      + rows.map(function (r) { var c = bestCourse(r);
+        return '<tr><td><button type="button" class="word" data-review="' + r._k + '">' + esc(r.t) + "</button></td><td>" + esc(r.i || "") + "</td><td>" + (c ? esc(c.id + " " + c.t) : "") + "</td><td>" + (c ? matchBar(c.match) : "") + "</td><td>" + reviewWord(r) + "</td></tr>"; }).join("") + "</tbody></table>";
   }
   /* A Worth a faculty review credential has no college articulating it, so its panel carries the request (Sam, 2026-11-06). */
+  function reviewFacts(r) {
+    var tags = [["Occupations", r.o && r.o.join(", ") + (r.on ? ", and " + fmt(r.on) + " more" : "")], ["Industry", r.n && r.n.join(", ") + (r.nn ? ", and " + fmt(r.nn) + " more" : "")],
+      ["Field", r.f], ["Level", r.l], ["Related credential with credit", r.r]].filter(function (t) { return t[1]; });
+    return tags.length ? '<h3>Details</h3><dl class="tags">' + tags.map(function (t) { return "<dt>" + esc(t[0]) + "</dt><dd>" + esc(t[1]) + "</dd>"; }).join("") + "</dl>" : "";
+  }
   function openReview(k) {
     var r = (D.review || [])[k], p = $("ad-panel");
     if (!r) return;
     unlink();
-    state.sel = null;
+    state.sel = null; state.open = null; state.rev = k;
     var html = "<h2>" + esc(r.t) + '</h2><p class="meta">' + esc([r.i, r.f].filter(Boolean).join(" · ")) + "</p>"
       + '<div class="pills"><span class="pill harv">Worth a faculty review</span></div>'
       + '<p class="lines">No college awards credit yet. <a href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Credential Engine Registry</a>'
       + (r.u ? " · " + issuerPage(r) : "") + "</p>"
-      + requestBlock({ t: r.t, i: r.i });
+      + '<div id="rv-at"></div>' + requestBlock({ t: r.t, i: r.i, k: r.k }) + skillsBlock({ t: r.t, i: r.i }) + reviewFacts(r);
     $("pn-kicker").textContent = "Credential";
     $("pn-body").innerHTML = html;
     p.classList.add("open"); p.setAttribute("aria-hidden", "false"); document.body.classList.add("panel-open");
     $("pn-close").focus();
-    var h = $("pn-req"); if (h) h.scrollIntoView();
+    p.scrollTop = 0;
+    drawMatch(); wireSkills(p); loadSkills(); address();
+  }
+  // The course match beside the credential, for the college picked in the filters when one is.
+  function drawMatch() {
+    var r = (D.review || [])[state.rev], at = $("rv-at"), picked = keys(f.colleges);
+    if (r && at && window.CPL_REVIEW) window.CPL_REVIEW.wire(at, { k: r.k, t: r.t, i: r.i, sector: D.sectors[r.s] || "" }, picked.length === 1 ? D.colleges[Number(picked[0])][0] : "");
+  }
+  // The issuer's skills once they are read, in the review's own panel.
+  function reviewSkills() {
+    var r = (D.review || [])[state.rev], was = $("pn-skills");
+    if (!r || !was || !$("rv-at")) return;
+    was.outerHTML = skillsBlock({ t: r.t, i: r.i }); wireSkills($("ad-panel"));
   }
   function drawReview() {
     var sec = $("review");
@@ -1300,19 +1349,23 @@
     var all = D.review || [];
     sec.hidden = all.length === 0;
     if (!all.length) return;
-    var list = reviewRows(D, f);
-    (D.review || []).forEach(function (r, k) { r._k = k; });
-    $("ad-review").innerHTML = list.map(reviewCard).join("");
-    $("ad-review-empty").hidden = list.length > 0;
-    $("ad-review-state").textContent = list.length === all.length ? plural(all.length, "credential", "credentials") : fmt(list.length) + " of " + plural(all.length, "credential", "credentials");
+    var asList = folds.rvView === "list", rows = reviewRows(D, f);
+    all.forEach(function (r, k) { r._k = k; });
+    rows = rows.map(function (r, i) { return [r, i]; }).sort(function (x, y) { return matchOf(y[0]) - matchOf(x[0]) || x[1] - y[1]; }).map(function (x) { return x[0]; });
+    $("ad-review").className = asList ? "" : "list";
+    $("ad-review").innerHTML = asList && rows.length ? reviewTable(rows) : rows.map(reviewCard).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-rvv]"), function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-rvv") === "list") === asList)); });
+    $("ad-review-empty").hidden = rows.length > 0;
+    $("ad-review-state").textContent = rows.length === all.length ? plural(all.length, "credential", "credentials") : fmt(rows.length) + " of " + plural(all.length, "credential", "credentials");
   }
 
   /* ── Drawing ────────────────────────────────────────────────────────────────────── */
 
   // The address follows a single college pick, and a credential it named while that one is open, so a link can be sent; nothing is stored.
   function address() {
-    var picked = keys(f.colleges), link = state.link, q = link ? [["credential", link.t], ["issuer", link.i]] : [];
-    if (picked.length === 1) q.push(["college", D.colleges[Number(picked[0])][0]]);
+    var picked = keys(f.colleges), link = state.link, rev = state.rev != null && (D.review || [])[state.rev], q = rev ? window.CPL_REVIEW && window.CPL_REVIEW.query() || [] : link ? [["credential", link.t], ["issuer", link.i]] : [];
+    if (rev && !q.length) q = [["credential", rev.t], ["issuer", rev.i]];
+    if (picked.length === 1 && !q.some(function (x) { return x[0] === "college"; })) q.push(["college", D.colleges[Number(picked[0])][0]]);
     if (link && picked.length === 1) q.push(["course", link.c]);
     q = q.filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
     try { history.replaceState(null, "", q ? "?" + q : location.pathname); } catch (e) { /* the page still works */ }
@@ -1322,6 +1375,7 @@
     syncStandingToScope();
     var sk = JSON.stringify([f.colleges, f.regions, f.areas]);
     if (state.lastScopeKey !== sk) { state.lastScopeKey = sk; buildStanding(); }
+    if (said && said !== pickedNow()) { said = ""; $("ad-asked").hidden = true; }   // the filters moved on from her question
     if (reset) state.shown = PAGE;
     compute();
     drawSel();
@@ -1408,22 +1462,16 @@
 
   /* ── Folds (#3405): layout, remembered; filters never are ───────────────────────── */
   function foldSave() {
-    try { localStorage.setItem(FOLD_KEY, JSON.stringify({ intro: folds.intro, review: folds.review, grp: folds.grp, rv: folds.rv })); } catch (e) { /* private window */ }
+    try { localStorage.setItem(FOLD_KEY, JSON.stringify({ review: folds.review, grp: folds.grp, rvView: folds.rvView })); } catch (e) { /* private window */ }
   }
   function paintFolds() {
-    var hero = document.querySelector(".hero"), ib = document.querySelector('[data-fold="intro"]');
-    if (ib) {
-      ib.setAttribute("aria-expanded", String(folds.intro));
-      $("ad-intro").hidden = !folds.intro; $("ad-hero").hidden = !folds.intro;
-      if (hero) hero.classList.toggle("intro-closed", !folds.intro);
-    }
     var rb = document.querySelector('[data-fold="review"]');
     if (rb) { rb.setAttribute("aria-expanded", String(folds.review)); rb.setAttribute("data-word", folds.review ? "Hide" : "Show"); $("ad-review-body").hidden = !folds.review; }
   }
   function wireFolds() {
     paintFolds();
     document.addEventListener("click", function (e) {
-      var b = e.target && e.target.closest ? e.target.closest("[data-fold],[data-grp],[data-rvx]") : null;
+      var b = e.target && e.target.closest ? e.target.closest("[data-fold],[data-grp],[data-rvv]") : null;
       if (!b) return;
       if (b.hasAttribute("data-fold")) { var k = b.getAttribute("data-fold"); folds[k] = !folds[k]; paintFolds(); }
       else if (b.hasAttribute("data-grp")) {
@@ -1432,10 +1480,7 @@
         b.setAttribute("aria-expanded", String(!shut)); b.setAttribute("data-word", shut ? "Show" : "Hide");
         var l = $(b.getAttribute("aria-controls")); if (l) l.hidden = shut;
       } else {
-        var rk = b.getAttribute("data-rvx"), op = !folds.rv[rk];
-        if (op) folds.rv[rk] = true; else delete folds.rv[rk];
-        b.setAttribute("aria-expanded", String(op));
-        var m = $(b.getAttribute("aria-controls")); if (m) m.hidden = !op;
+        folds.rvView = b.getAttribute("data-rvv"); drawReview();
       }
       foldSave();
     });
@@ -1477,20 +1522,84 @@
     $("kpi-harvested").hidden = !state.hasHarvested;
     $("kpi-scope").hidden = !filtered();
     $("ad-clear-top").hidden = atDefault();
+    var on = tileInUse();
+    ["kpi-awarded", "kpi-colleges", "kpi-harvested"].forEach(function (id) { $(id).setAttribute("aria-pressed", String(id === on)); });
   }
-  // A tile opens what it counts: the filters stay, the credit status becomes the tile's.
+  // The figure in use (Sam, 2026-12-31: figures "clickable as filters"): the one credit status the list is held to, or
+  // the colleges' own view of it.
+  function tileInUse() {
+    var ks = keys(f.standing), one = ks.length === 1 ? ks[0] : "";
+    if (one === (state.sc ? "here" : "awarded")) return state.view === "matrix" ? "kpi-colleges" : "kpi-awarded";
+    return one === "harvested" ? "kpi-harvested" : "";
+  }
+  // A tile opens what it counts: the filters stay, the credit status becomes the tile's. A second press lets go of it.
   function wireTiles() {
-    function go(std, view) {
-      if (std) { f.standing = {}; f.standing[std] = true; state.hadScope = !!state.sc; redrawPickers(); }
-      setView(view); $("results").scrollIntoView();
+    function wireOne(id, status, view, after) {
+      $(id).addEventListener("click", function () {
+        var off = tileInUse() === id, std = off ? after() : status();
+        f.standing = {}; if (std) f.standing[std] = true;
+        state.hadScope = !!state.sc; redrawPickers();
+        setView(off && view === "matrix" ? "list" : view);
+        if (!off) $("results").scrollIntoView();
+      });
     }
-    $("kpi-awarded").addEventListener("click", function () { go(state.sc ? "here" : "awarded", "list"); });
-    $("kpi-colleges").addEventListener("click", function () { go(state.sc ? "here" : "awarded", "matrix"); });
-    $("kpi-harvested").addEventListener("click", function () { go("harvested", "table"); });
+    var credit = function () { return state.sc ? "here" : "awarded"; };
+    wireOne("kpi-awarded", credit, "list", function () { return ""; });
+    wireOne("kpi-colleges", credit, "matrix", credit);
+    wireOne("kpi-harvested", function () { return "harvested"; }, "table", credit);
   }
+
+  /* ── Sierra (Sam, 2026-12-31: "incorporate sierra as we've done with pathways") ──
+     A question asked here opens her beside the page and the list follows it: the credential and the college it names become
+     the filters. Her panel hands each later question to CPL_SIERRA_HEARD, so a follow-up moves the list too. Words that name
+     nothing in the list leave it as it stands, and her answer goes on either way. */
+  var sent = "", said = "";
+  function plainWords(q) { return String(q || "").replace(/\s+/g, " ").trim(); }
+  function pickedNow() { return JSON.stringify([f.q, f.colleges, f.regions, f.areas, f.sectors, f.types, f.rec, f.standing]); }
+  function heard(q) {
+    var S = window.CPL_PATHWAYS_SAY;
+    if (!D || !S) return false;
+    var names = D.colleges.map(function (c) { return c[0]; });
+    function carried(words) { var res = starts(words); return R.filter(function (c) { var h = c._h || (c._h = hay(c)); return res.every(function (re) { return re.test(h); }); }); }
+    function forReview(words) { return reviewRows(D, { q: words }); }   // no college credits these yet, and faculty may be asked to
+    var r = S.read(q, { colleges: names, finds: function (words) { return carried(words).length + forReview(words).length; } }), at = r.college ? names.indexOf(r.college) : -1, words = r.have || r.want;
+    // the words as they were typed: EMT, never emt
+    var typed = words && new RegExp(words.split(" ").map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("[^A-Za-z0-9]+"), "i").exec(q);
+    if (!words && at < 0) return false;
+    var sc = null, rows = words ? carried(words) : R, best;
+    if (at >= 0) { sc = {}; sc[at] = true; }
+    best = sc ? "here" : "awarded";
+    f.q = typed ? typed[0] : words; $("ad-q").value = f.q;
+    f.colleges = sc || {}; f.regions = {}; f.areas = {}; f.sectors = {}; f.types = {}; f.rec = {}; f.standing = {};
+    if (rows.some(function (c) { return stdOf(c, sc) === best; })) f.standing[best] = true;   // else every status: what could earn credit
+    state.hadScope = !!sc;
+    redrawPickers();
+    if (state.view !== "list") setView("list");
+    redraw(true);
+    said = pickedNow(); $("ad-asked-q").textContent = "\u201C" + q + "\u201D"; $("ad-asked").hidden = false;
+    $(!rows.length && !$("review").hidden ? "review" : "results").scrollIntoView();
+    return true;
+  }
+  function askSierra(q, from) {
+    var B = window.CPL_SIERRA_BAR;
+    q = plainWords(q); if (!q) return;
+    heard(q); sent = q;
+    if (B) B.ask(q, from); else window.location.href = "../../sierra/?ask=" + encodeURIComponent(q);
+  }
+  window.CPL_SIERRA_HEARD = function (q) {
+    q = plainWords(q); if (!q) return;
+    if (sent.indexOf(q) === 0) { sent = ""; return; }   // the page's own question comes back once, and is read already
+    heard(q);
+  };
 
   function wire() {
     var t = null;
+    $("ad-ask").addEventListener("submit", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var box = $("ad-ask-q"), q = box.value; if (!plainWords(q)) { box.focus(); return; }
+      box.value = ""; askSierra(q, box);
+    });
+    $("ad-asked-clear").addEventListener("click", clearAll);
     $("ad-q").addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { redraw(true); }, 160); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (b) { b.addEventListener("click", function () { setView(b.getAttribute("data-view")); }); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-sort]"), function (b) { b.addEventListener("click", function () { setSort(b.getAttribute("data-sort")); }); });
@@ -1523,6 +1632,7 @@
       if (b.id === "ad-adopt-more") { state.adoptAll = true; drawAdoptable(); return; }
       if (b.hasAttribute("data-open")) { var at = b.getAttribute("data-at"); openPanel(Number(b.getAttribute("data-open")), at == null ? null : Number(at), b.hasAttribute("data-req"), b.getAttribute("data-sec")); }
       else if (b.hasAttribute("data-review")) openReview(Number(b.getAttribute("data-review")));
+      else if (b.hasAttribute("data-ask-sierra")) askSierra(b.getAttribute("data-ask-sierra"), b);
       else if (b.hasAttribute("data-col")) { f.colleges = {}; f.colleges[b.getAttribute("data-col")] = true; redrawPickers(); redraw(true); }
       else if (b.hasAttribute("data-pick")) { f.colleges = {}; f.colleges[b.getAttribute("data-pick")] = true; redrawPickers(); redraw(true); }
       else if (b.hasAttribute("data-q")) { $("ad-q").value = b.getAttribute("data-q"); redraw(true); }
@@ -1542,6 +1652,7 @@
     window.addEventListener("resize", function () { if (state.view === "matrix") drawWindow(true); });
     wireTiles();
     panelWidth();
+    reviewHeight();
     heroInit();
   }
 
@@ -1652,7 +1763,7 @@
     state.order = fieldOrder(D, R);
     buildPickers();
     var asked = null, named = null, by = null, course = null;
-    try { var given = new URLSearchParams(location.search); asked = given.get("college"); named = given.get("credential"); by = given.get("issuer"); course = given.get("course"); } catch (e) { asked = null; }
+    try { var given = new URLSearchParams(location.search); asked = given.get("college"); named = given.get("credential"); by = given.get("issuer"); course = given.get("course"); if (given.get("review")) state.given = { review: given.get("review"), met: given.get("met"), units: given.get("units") }; } catch (e) { asked = null; }
     if (asked) D.colleges.forEach(function (c, i) { if (c[0] === asked) f.colleges[i] = true; });
     if (named && named.trim()) state.link = { t: named.trim().slice(0, 200), i: (by || "").trim().slice(0, 160), c: (course || "").trim().slice(0, 40), on: null, top: 0 };
     if (D.written_at) $("ad-asof").textContent = "updated " + new Date(D.written_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -1668,6 +1779,15 @@
       .then(function () { if (D.counts && D.counts.cplai) loadAI(); return loadVerified(); })
       .then(function () { openLinked(both ? 3 : 1); });
     loadAsks();
+    if (window.CPL_REVIEW) {
+      window.CPL_REVIEW.changed = address;
+      window.CPL_REVIEW.load().then(function (d) {
+        var r = (D.review || [])[state.rev];
+        if (d && r && state.given) window.CPL_REVIEW.restore(r.k, state.given);
+        state.given = null;
+        if (d) { drawReview(); drawMatch(); }
+      });
+    }
   }
 
   window.CPL_ADOPT = { scope: scope, stdOf: stdOf, match: match, rows: rows, cols: cols, csvList: csvList, csvMatrix: csvMatrix, mapUrl: mapUrl,

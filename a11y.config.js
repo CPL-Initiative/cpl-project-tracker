@@ -296,6 +296,14 @@ async function closeGreeting(page) {
 /* COBI on its front (cobi_front.js): the theme, then the panel named, by the word that opens it (the words across the
    header, or the bar at the foot of a phone), or the controls by the range that are named. A page that opens on any other
    front stops the run. */
+// Presses each named word in turn, the first one a reader can see (COBI's Resource Links and its window).
+async function pressWords(page, words) {
+  for (const w of words) {
+    await page.evaluate((t) => { const b = Array.from(document.querySelectorAll("button, a")).find((x) => x.textContent.trim() === t && x.offsetParent); if (!b) throw new Error("no word: " + t); b.click(); }, w);
+    await page.waitForTimeout(900);
+  }
+}
+
 async function seedFront(page, theme, panel, look) {
   await closeGreeting(page);
   await page.waitForSelector("html.cfr-ready .cfr-range svg path", { state: "attached", timeout: 15000 }).catch(() => {});
@@ -485,6 +493,10 @@ async function seedRequests(page, theme, open) {
     await page.waitForFunction(() => /MAP|Open/.test((document.querySelector('.cplprq [data-l="Status"]') || {}).textContent || ""), null, { timeout: 60000 });
     await page.evaluate(() => document.querySelector('.cplprq [data-l="Letter"] button').click());
     await cplpwDrawn(page, ".cplprq-letter textarea");
+  } else {
+    // The sign-in form opens on the page, under the phrase.
+    await page.evaluate(() => Array.prototype.filter.call(document.querySelectorAll(".cplprq .cplpf-word"), (b) => /sign-in/.test(b.textContent))[0].click());
+    await cplpwDrawn(page, ".cplprq-sign input");
   }
   await page.waitForTimeout(400);
 }
@@ -797,6 +809,25 @@ const PATHWAYS_SEED = [["Cerritos College", "42158", "Apprenticeship: Field Iron
   ["West Los Angeles College", "08182", "Aviation Maintenance Technician", "A.S. Degree", 14, 1, 0, 16],
   ["Norco College", "50001", "Ironworking Fundamentals", "Certificate of Achievement", 3, 2, 1, 6],
   ["Foothill College", "12050", "Respiratory Therapy", "A.S. Degree", 2, 5, 0, 21]];
+/* A partner's own path, Cal-JAC's (cpl_pathways_partner.js). The Credential Catalog's file and the statewide
+   recommendations are this tree's own; Moreno Valley's fire program joins the seeded rows, so the path has its degree. */
+const CPLPW_PARTNER = "cpl-pathways/partner/cal-jac";
+async function seedPartner(page, theme) {
+  await cplpwAt(page, CPLPW_PARTNER);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForFunction(() => window.CPL_PATHWAYS_TAB && window.CPL_PATHWAYS_PARTNER && window.CPL_PATHWAYS_CREDENTIAL
+    && (window.CPL_PATHWAYS_TAB._roepTable.error || window.CPL_PATHWAYS_TAB._roepTable.index), null, { timeout: 60000 });
+  await closeGreeting(page);
+  await page.evaluate((rows) => {
+    const T = window.CPL_PATHWAYS_TAB, R = T._roepTable;
+    R.index = rows.map((r) => ({ college: r[0], control_number: r[1], program_title: r[2], award: r[3], counts: { here: r[4], adopt: r[5], consider: r[6], courses: r[7] } }));
+    R.error = null; R.reading = false; R.counted = true;
+    T._roepIndexLanded();
+  }, PATHWAYS_SEED.concat([["Moreno Valley College", "41745", "Fire Technology", "Certificate of Achievement", 0, 4, 0, 9]]));
+  await page.waitForFunction(() => document.querySelectorAll("#cpl-pathways-root .cplppt table").length === 3, null, { timeout: 30000 });
+  await page.waitForTimeout(400);
+}
+
 async function seedPathways(page, theme, what, view) {
   await cplpwAt(page, "cpl-pathways" + (what === "guide" || what === "end" ? "/guide" : ""));
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
@@ -814,7 +845,8 @@ async function seedPathways(page, theme, what, view) {
     if (!b) throw new Error("no button: " + w);
     b.click();
   }, words);
-  if (view) await press(view);
+  // The front page asks who is reading first; a view named here is that answer.
+  if (view) await page.evaluate((w) => { const b = Array.from(document.querySelectorAll("#cpl-pathways-root .cplpf-side")).find((x) => x.querySelector("b").textContent === w); if (!b) throw new Error("no side: " + w); b.click(); }, view);
   if (what === "guide" || what === "end") for (const w of ["Student or future student", "Career", "Starting fresh"].concat(what === "end" ? ["Any college"] : [])) await press(w);
   await page.waitForTimeout(400);
 }
@@ -1231,7 +1263,10 @@ async function seedExhibitsRequests(page, theme) {
     body: JSON.stringify([
       { credential: "CompTIA Security+", issuer: "CompTIA", college: "Norco College", email: "a@example.edu", note: null, source: "catalog", status: "new", created_at: "2026-11-06T17:00:00Z" },
       { credential: "CompTIA Security+", issuer: "CompTIA", college: null, email: null, note: null, source: "catalog", status: "noted", created_at: "2026-11-05T09:00:00Z" },
-      { credential: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", college: null, email: null, note: null, source: "catalog", status: "new", created_at: "2026-11-06T12:00:00Z" }]) }));
+      { credential: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", college: null, email: null, note: null, source: "catalog", status: "new", created_at: "2026-11-06T12:00:00Z" },
+      // A faculty review, sent with a request (Sam, 2026-12-31): its own list above the requests.
+      { credential: "Certified Welder (CW)", issuer: "American Welding Society", college: "Fresno City College", email: "b@example.edu", source: "catalog", status: "new", created_at: "2026-12-31T17:00:00Z",
+        note: "Faculty review\nLink: library/adopt/?credential=Certified%20Welder%20(CW)&college=Fresno%20City%20College&review=WELD%20M1015&met=a1b2.c3d4&units=3\nCertified Welder (CW), American Welding Society\nCourse: WELD 3A Advanced Shielded Metal Arc Welding, Fresno City College (common course WELD M1015)\nMatch: 33\n2 of 10 outcomes met, 3 units\nMet\n- Produce a sound weld.\n- Fit and tack a joint." }]) }));
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "exhibits/requests") location.hash = "exhibits/requests"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.waitForFunction(() => Array.prototype.some.call(document.querySelectorAll("#exhibits-root .exh-views button"),
@@ -3010,6 +3045,16 @@ async function seedMyCollegePage(page, theme) {
   await page.waitForTimeout(300);
 }
 
+/* The same tab on every college: the three totals as open figures over the list they filter, the first in use. */
+async function seedMyCollegeRollup(page, theme) {
+  await seedMyCollegePage(page, theme);
+  await page.evaluate(() => {
+    const press = (sel) => document.querySelector("#college-briefing-root " + sel).click();
+    press("[data-scope-clear]"); press('[data-scope="statewide"]'); press(".cb-roll > button");
+  });
+  await page.waitForTimeout(300);
+}
+
 /* ── The veteran map (S350: First Light, one builder, three targets) ─────────
    The pin exemption and the keyboard checks are shared by the page as a reader
    opens it, the same page dark, and the embedded layout COBI's Military
@@ -3339,6 +3384,46 @@ module.exports = {
      What COBI opens with, and what every target here that opens COBI measures its view under. These measure the front
      itself: Today with its parts open, and two views under the short band. Below 900px the words of the header give way
      to the four at the foot of the window, which open the same panels. */
+  "cobi-links": {
+    file: "index.html",
+    title: "COBI's header: Resource Links, open",
+    routes: [{ hash: "dashboard/figures", name: "links" }],
+    widths: [1024, 1440],
+    settle: 1200,
+    routeSettle: 400,
+    seed: async (page) => { await seedFront(page, "light"); await pressWords(page, ["Resource Links"]); },
+    mayHideBelow: FRONT_HIDES,
+  },
+  "cobi-what-is-cpl": {
+    file: "index.html",
+    title: "COBI's header: What is CPL? and the common terms",
+    routes: [{ hash: "dashboard/figures", name: "links" }],
+    widths: [1024, 1440],
+    settle: 1200,
+    routeSettle: 400,
+    seed: async (page) => { await seedFront(page, "light"); await pressWords(page, ["Resource Links", "What is CPL?"]); },
+    mayHideBelow: FRONT_HIDES,
+  },
+  "cobi-what-is-cpl-dark": {
+    file: "index.html",
+    title: "COBI's header: What is CPL?, dark",
+    routes: [{ hash: "dashboard/figures", name: "links" }],
+    widths: [1440],
+    settle: 1200,
+    routeSettle: 400,
+    seed: async (page) => { await seedFront(page, "dark"); await pressWords(page, ["Resource Links", "What is CPL?"]); },
+    mayHideBelow: FRONT_HIDES,
+  },
+  "cobi-what-is-cpl-phone": {
+    file: "index.html",
+    title: "COBI on a phone: What is CPL? and the common terms",
+    routes: [{ hash: "dashboard/figures", name: "links" }],
+    widths: [320, 390],
+    settle: 1200,
+    routeSettle: 400,
+    seed: async (page) => { await page.setViewportSize({ width: 390, height: 844 }); await seedFront(page, "light"); await pressWords(page, ["Views", "Resource Links", "Common terms"]); },
+    mayHideBelow: FRONT_HIDES,
+  },
   "cobi-front": {
     file: "index.html",
     title: "COBI's front: the sky, the menu and Today",
@@ -3708,6 +3793,40 @@ module.exports = {
       await page.waitForFunction(() => !document.getElementById("kpi-harvested").hidden, null, { timeout: 20000 });
       await page.evaluate(() => { document.getElementById("kpi-harvested").click(); });
       await page.waitForSelector("#ad-tbl-body .req-w", { timeout: 20000 });
+    },
+  },
+
+  /* ── Worth a faculty review (Sam, 2026-12-31) ── the list, a course's outcomes beside the issuer's words, one checked,
+     and MAP's exhibit form filled from it. */
+  "public-adopt-review": {
+    file: "library/adopt/index.html",
+    query: "?college=Fresno%20City%20College",
+    title: "Credential Catalog (public), a faculty review open from the list",
+    widths: [390, 1280],
+    seed: async (page) => {
+      await page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 });
+      await page.evaluate(() => document.querySelector('[data-rvv="list"]').click());   // a pointer press would hide every focus ring
+      await page.waitForSelector("#ad-review .conf", { timeout: 20000 });
+      await page.evaluate(() => document.querySelector("#ad-review [data-review]").click());
+      await page.waitForSelector("#rv-match [data-rv-met]", { timeout: 20000 });
+      await page.evaluate(() => document.querySelector("#rv-match [data-rv-met]").click());
+      await page.waitForSelector("#rv-exhibit .exd-t", { timeout: 20000 });
+    },
+  },
+  "public-adopt-review-dark": {
+    file: "library/adopt/index.html",
+    query: "?college=Fresno%20City%20College",
+    title: "Credential Catalog (public), a faculty review, dark",
+    widths: [390, 1280],
+    seed: async (page) => {
+      await page.waitForFunction(() => !/Loading/.test(document.getElementById("ad-state").textContent), null, { timeout: 20000 });
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+      await page.evaluate(() => document.querySelector('[data-rvv="list"]').click());   // a pointer press would hide every focus ring
+      await page.waitForSelector("#ad-review .conf", { timeout: 20000 });
+      await page.evaluate(() => document.querySelector("#ad-review [data-review]").click());
+      await page.waitForSelector("#rv-match [data-rv-met]", { timeout: 20000 });
+      await page.evaluate(() => document.querySelector("#rv-match [data-rv-met]").click());
+      await page.waitForSelector("#rv-exhibit .exd-t", { timeout: 20000 });
     },
   },
 
@@ -4439,6 +4558,22 @@ module.exports = {
     routes: [{ hash: "college-briefing", name: "college-page" }],
     widths: [320, 390, 1440],
     seed: (page) => seedMyCollegePage(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "my-college-rollup": {
+    file: "index.html",
+    title: "My College: every college, a total in use over the list it filters",
+    routes: [{ hash: "college-briefing", name: "roll-up" }],
+    widths: [320, 390, 1440],
+    seed: (page) => seedMyCollegeRollup(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "my-college-rollup-dark": {
+    file: "index.html",
+    title: "My College: every college, a total in use over the list it filters, dark",
+    routes: [{ hash: "college-briefing", name: "roll-up" }],
+    widths: [320, 390, 1440],
+    seed: (page) => seedMyCollegeRollup(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* ── CPL Pathways: a harvested catalog record (S334) ──────────────────────
@@ -5493,7 +5628,39 @@ module.exports = {
     title: "CPL Pathways: the front page",
     routes: [{ hash: "cpl-pathways", name: "front" }],
     widths: [320, 390, 768, 1024, 1440],
+    seed: (page) => seedPathways(page, "light", "front", "Student"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-links": {
+    file: "index.html",
+    title: "CPL Pathways: Resource Links, open",
+    routes: [{ hash: "cpl-pathways", name: "links" }],
+    widths: [320, 390, 768, 1024, 1440],
+    seed: async (page) => { await seedPathways(page, "light", "front", "Student"); await pressWords(page, ["Resource Links"]); },
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-links-dark": {
+    file: "index.html",
+    title: "CPL Pathways: Resource Links, open, dark",
+    routes: [{ hash: "cpl-pathways", name: "links-dark" }],
+    widths: [390, 1440],
+    seed: async (page) => { await seedPathways(page, "dark", "front", "Student"); await pressWords(page, ["Resource Links"]); },
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-front-ask": {
+    file: "index.html",
+    title: "CPL Pathways: Student, College or Partner, the first question of a visit",
+    routes: [{ hash: "cpl-pathways", name: "front-ask" }],
+    widths: [320, 390, 768, 1440],
     seed: (page) => seedPathways(page, "light", "front"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-front-partner": {
+    file: "index.html",
+    title: "CPL Pathways: the front page, viewed as a partner",
+    routes: [{ hash: "cpl-pathways", name: "front-partner" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedPathways(page, "light", "front", "Partner"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-front-dark": {
@@ -5592,6 +5759,22 @@ module.exports = {
     routes: [{ hash: CPLPW_SCHOOLS, name: "schools" }],
     widths: [320, 390, 768, 1440],
     seed: (page) => seedSchool(page, "light", CPLPW_SCHOOLS),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-partner": {
+    file: "index.html",
+    title: "CPL Pathways: Cal-JAC's path, from its academy to a bachelor's degree",
+    routes: [{ hash: CPLPW_PARTNER, name: "partner" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedPartner(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-partner-dark": {
+    file: "index.html",
+    title: "CPL Pathways: Cal-JAC's path, dark",
+    routes: [{ hash: CPLPW_PARTNER, name: "partner" }],
+    widths: [390, 1440],
+    seed: (page) => seedPartner(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-requests-closed": {

@@ -1,0 +1,282 @@
+{
+ "credential": "Certified Medical Administrative Assistant (CMAA)",
+ "issuer": "National Healthcareer Association (NHA)",
+ "k": "ce-1dfe3167-0c4f-4932-b5ea-c68f2b3190c0",
+ "read_on": "2026-12-31",
+ "read_by": "read by COBI; no person has checked it yet",
+ "ids_through": "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+ "skills_from": {"file": "library/adopt/credential_skills.json", "key": "national healthcareer association nha|certified medical administrative assistant cmaa", "commit": "367621fc2f82200cd0d1d9605844ac875a3aa104", "url": "https://credentialengineregistry.org/resources/ce-bc023fae-a69c-40c2-a5b3-c97a6ce903ae"},
+ "skills": [
+  ["Evaluate different types of patient scheduling", ""],
+  ["Determine scheduling needs of the facility, as well as new and established patients", ""],
+  ["Follow protocol for no-show, missed, cancelled, or follow-up appointments", ""],
+  ["Arrange for diagnostic testing and procedures", ""],
+  ["Confirm future appointments", ""],
+  ["Confirm demographic information with patient", ""],
+  ["Verify insurance information", ""],
+  ["Ensure forms are updated or completed", ""],
+  ["Prepare encounter form", ""],
+  ["Prepare daily charts", ""],
+  ["File medical records", ""],
+  ["Perform financial procedures", ""],
+  ["Evaluate mail deliveries", ""],
+  ["Follow HIPAA guidelines", ""],
+  ["Follow OSHA guidelines", ""],
+  ["Follow the Center for Medicare/Medicaid Services (CMS) guidelines", ""],
+  ["Explain the Patients’ Bill of Rights", ""],
+  ["Explain the patients’ insurance responsibilities", ""],
+  ["Explain pre- and post-instructions for testing and procedures", ""],
+  ["Perform office opening and closing procedures", ""],
+  ["Greet patients upon arrival", ""],
+  ["Apply telephone etiquette", ""],
+  ["Create correspondences", ""],
+  ["Demonstrate basic computer skills", ""],
+  ["Use medical terminology to communicate with patients and physicians", ""],
+  ["Recognize abbreviations and acronyms used to complete administrative duties", ""],
+  ["Use word parts (i.e., prefixes, roots, suffixes) to define medical terminology", ""],
+  ["1. Scheduling", ""],
+  ["2. Patient Intake", ""],
+  ["3. Office Logistics", ""],
+  ["4. Compliance", ""],
+  ["5. Patient Education", ""],
+  ["6. General Office Policies and Procedures", ""],
+  ["7. Basic Medical Terminology", ""]
+ ],
+ "courses": [
+  {
+   "id": "BSOT M1213",
+   "title": "Medical Office Procedures",
+   "fits": "The front office course: scheduling, telephone, records, billing and law.",
+   "on_file": ["Antelope Valley College", "Cerro Coso Community College", "Gavilan College", "Las Positas College", "Los Angeles Trade Technical College", "Moreno Valley College", "San Bernardino Valley College", "Sierra College", "Victor Valley College", "Woodland Community College", "Yuba College"],
+   "rows": [
+    {"says": "Schedule routine appointments for the physician's office.", "score": 100, "skills": ["Evaluate different types of patient scheduling", "Determine scheduling needs of the facility, as well as new and established patients", "Follow protocol for no-show, missed, cancelled, or follow-up appointments", "Confirm future appointments"], "why": "Covers kinds of scheduling, appointment rules and confirmations.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "MDA 59", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p2of4.json", "says": "Schedule routine appointments for the physician's office."},
+      {"college": "Antelope Valley College", "code": "BIP 205", "kind": "outcome", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Demonstrate a variety of administrative medical office skills including, but not limited to using communication technology, scheduling appointments, maintaining medical records, composing and preparing correspondence, and handling financial transactions.", "printed_code": "BIP205"},
+      {"college": "Gavilan College", "code": "BOT 182", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p3of4.json", "says": "Provide four guidelines for scheduling appointments."},
+      {"college": "Las Positas College", "code": "CIS 79", "kind": "objective", "read": "kb/course_outcomes/laspositas/read_43816095571_p1of3.json", "says": "Describe the process for scheduling patient appointments;"},
+      {"college": "Los Angeles Trade Technical College", "code": "CAOT 20", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p3of9.json", "says": "Discuss methods for scheduling appointments.", "printed_code": "CAOT 020"},
+      {"college": "San Bernardino Valley College", "code": "CIT 48", "kind": "outcome", "read": "kb/course_outcomes/grok_san_bernardino_valley/read_20261210185101_p1of1.json", "says": "Student will demonstrate ability in managing appointments by scheduling, rescheduling, and cancelling health care appointments", "printed_code": "CIT 048"},
+      {"college": "Sierra College", "code": "ALH 5", "kind": "objective", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Illustrate how to schedule patient appointments", "printed_code": "ALH 0005"},
+      {"college": "Woodland Community College", "code": "GNBUS 65", "kind": "outcome", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Demonstrate ability to prepare and maintain the physician's appointment and professional calendar.", "printed_code": "GNBUS65"},
+      {"college": "Yuba College", "code": "GNBUS 65", "kind": "outcome", "read": "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json", "says": "Upon completion of this course, students will demonstrate ability to prepare and maintain the physician's appointment and professional calendar."}
+     ]},
+    {"says": "Demonstrate correct maintenance and filing of patient medical records.", "score": 100, "skills": ["Ensure forms are updated or completed", "Prepare daily charts", "File medical records"], "why": "Covers preparing charts, keeping forms current and filing records.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "MDA 59", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p2of4.json", "says": "Demonstrate correct maintenance and filing of patient medical records."},
+      {"college": "Antelope Valley College", "code": "BIP 205", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Prepare, file, and maintain medical records.", "printed_code": "BIP205"},
+      {"college": "Cerro Coso Community College", "code": "HCRS C133", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Describe and apply standard systems for filing, maintaining, and accessing medical records in a medical office setting."},
+      {"college": "Gavilan College", "code": "BOT 182", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p3of4.json", "says": "Compare the different filing methods and explain the steps in the filing process; filing of charts, x-rays,and electronic files."},
+      {"college": "Las Positas College", "code": "CIS 79", "kind": "objective", "read": "kb/course_outcomes/laspositas/read_43816095571_p1of3.json", "says": "Explain basic medical records management rules including HIPPA regulations for confidentiality of medical records."},
+      {"college": "Los Angeles Trade Technical College", "code": "CAOT 20", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p3of9.json", "says": "Discuss the importance of maintaining accurate medical records and compare alphabetic, numeric, and subject filing systems.", "printed_code": "CAOT 020"},
+      {"college": "San Bernardino Valley College", "code": "CIT 48", "kind": "outcome", "read": "kb/course_outcomes/grok_san_bernardino_valley/read_20261210185101_p1of1.json", "says": "Student will demonstrate ability in computerized medical record management by entering and updating data in patient’s medical records", "printed_code": "CIT 048"},
+      {"college": "Woodland Community College", "code": "GNBUS 65", "kind": "outcome", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Demonstrate ability to manage records in a medical office environment.", "printed_code": "GNBUS65"},
+      {"college": "Yuba College", "code": "GNBUS 65", "kind": "outcome", "read": "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json", "says": "Upon completion of this course, students will manage records in a medical office environment."}
+     ]},
+    {"says": "Examine issues of medical law, ethical behavior, and patient information confidentiality found in the health care environment.", "score": 60, "skills": ["Follow HIPAA guidelines", "Explain the Patients’ Bill of Rights"], "why": "Covers HIPAA and the Patients' Bill of Rights; wider medical law and ethics are not named.",
+     "asked_by": [
+      {"college": "Antelope Valley College", "code": "BIP 205", "kind": "outcome", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Examine issues of medical law, ethical behavior, and patient information confidentiality found in the health care environment.", "printed_code": "BIP205"},
+      {"college": "Gavilan College", "code": "BOT 182", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p3of4.json", "says": "Discuss the principles of medical ethics as they apply to both physicians and medical assistants."},
+      {"college": "Las Positas College", "code": "CIS 79", "kind": "objective", "read": "kb/course_outcomes/laspositas/read_43816095571_p1of3.json", "says": "Evaluate patient interactions and formulate appropriate responses that adhere to patient privacy regulations and medical ethics;"},
+      {"college": "Los Angeles Trade Technical College", "code": "CAOT 20", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p3of9.json", "says": "Discuss medical ethics, bioethics, etiquette and the legal responsibilities of physicians.", "printed_code": "CAOT 020"},
+      {"college": "Moreno Valley College", "code": "MDA 59", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p2of4.json", "says": "Recognize ethical, legal and cultural issues impacting the medical assistant and medical office."},
+      {"college": "Sierra College", "code": "ALH 5", "kind": "outcome", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Recognize and apply legal and ethical responsibilities related to the role of the Medical Assistant to include HIPPA standards.", "printed_code": "ALH 0005"},
+      {"college": "Victor Valley College", "code": "ALDH 82", "kind": "outcome", "read": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json", "says": "Analyze and describe medical law and ethics related to care of patients in the medical office."},
+      {"college": "Woodland Community College", "code": "GNBUS 65", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Discuss law as it relates to the medical profession.", "printed_code": "GNBUS65"},
+      {"college": "Yuba College", "code": "GNBUS 65", "kind": "objective", "read": "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json", "says": "Discuss law as it relates to the medical profession."}
+     ]},
+    {"says": "Perform functions related to patient and insurance billing.", "score": 60, "skills": ["Verify insurance information", "Prepare encounter form", "Perform financial procedures", "Explain the patients’ insurance responsibilities"], "why": "Covers insurance checks, the encounter form and financial procedures; sending and following a claim is not named.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "MDA 59", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p2of4.json", "says": "Perform functions related to patient and insurance billing."},
+      {"college": "Antelope Valley College", "code": "BIP 205", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Apply fee schedules, credit, and collection procedures to patient billing.", "printed_code": "BIP205"},
+      {"college": "Gavilan College", "code": "BOT 182", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p3of4.json", "says": "Compute charges and make the appropriate entries for services rendered, charges and payments."},
+      {"college": "Las Positas College", "code": "CIS 79", "kind": "outcome", "read": "kb/course_outcomes/laspositas/read_43816095571_p1of3.json", "says": "Show a mastery of medical office principles and procedures to include the importance of medical ethics in application of professional office behavior, telecommunications, scheduling appointments, office equipment, medical documents and word processing, managing medical records, banking, payroll, expense reports, petty cash, billing, recordkeeping, postal services, health insurance, coding, and utilizing the Internet for online financial services and resources."},
+      {"college": "Los Angeles Trade Technical College", "code": "CAOT 20", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p3of9.json", "says": "Describe the different types of billing options used by medical practices for billing patients and computer charges for medical services.", "printed_code": "CAOT 020"},
+      {"college": "Sierra College", "code": "ALH 5", "kind": "outcome", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Identify and describe various types of insurance plans, specifically HMO, PPO, POS, Medicare, Medicaid, and government sponsored programs to include Workman’s Compensation and Disability.", "printed_code": "ALH 0005"},
+      {"college": "Woodland Community College", "code": "GNBUS 65", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Complete health insurance claim forms.", "printed_code": "GNBUS65"},
+      {"college": "Yuba College", "code": "GNBUS 65", "kind": "objective", "read": "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json", "says": "Complete health insurance claim forms."}
+     ]},
+    {"says": "Demonstrate correct telephone techniques.", "score": 100, "skills": ["Apply telephone etiquette"], "why": "Covers telephone etiquette.",
+     "asked_by": [
+      {"college": "Moreno Valley College", "code": "MDA 59", "kind": "outcome", "read": "kb/course_outcomes/rccd/read_43532407553_p2of4.json", "says": "Demonstrate correct telephone techniques."},
+      {"college": "Antelope Valley College", "code": "BIP 205", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Demonstrate effective telephone and receptionist communication skills.", "printed_code": "BIP205"},
+      {"college": "Gavilan College", "code": "BOT 182", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p3of4.json", "says": "Discuss the following phone skills: answering, screening, taking messages, and handling emergency calls."},
+      {"college": "Los Angeles Trade Technical College", "code": "CAOT 20", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p3of9.json", "says": "Illustrate telephone skills that a administrative medical assistant should have to properly handle incoming and outgoing calls.", "printed_code": "CAOT 020"},
+      {"college": "Sierra College", "code": "ALH 5", "kind": "objective", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Demonstrate how to triage patient phone calls.", "printed_code": "ALH 0005"},
+      {"college": "Woodland Community College", "code": "GNBUS 65", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Handle walk-in and telephone triage.", "printed_code": "GNBUS65"},
+      {"college": "Yuba College", "code": "GNBUS 65", "kind": "objective", "read": "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json", "says": "Handle walk-in and telephone triage."}
+     ]},
+    {"says": "Communicate effectively using verbal and nonverbal communication techniques appropriate for patient interactions and professional communication in the medical office.", "score": 75, "skills": ["Greet patients upon arrival", "Apply telephone etiquette", "Use medical terminology to communicate with patients and physicians"], "why": "Covers greeting patients, the telephone and medical terms; nonverbal communication is not named.",
+     "asked_by": [
+      {"college": "Cerro Coso Community College", "code": "HCRS C133", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Communicate effectively using verbal and nonverbal communication techniques appropriate for patient interactions and professional communication in the medical office."},
+      {"college": "Antelope Valley College", "code": "BIP 205", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Demonstrate effective telephone and receptionist communication skills.", "printed_code": "BIP205"},
+      {"college": "Las Positas College", "code": "CIS 79", "kind": "objective", "read": "kb/course_outcomes/laspositas/read_43816095571_p1of3.json", "says": "Describe the importance of effective interaction with patients;"},
+      {"college": "Sierra College", "code": "ALH 5", "kind": "outcome", "read": "kb/course_outcomes/sierra/read_49139636265_p2of2.json", "says": "Demonstrate communication skills that apply to individual client/patient needs.", "printed_code": "ALH 0005"},
+      {"college": "Woodland Community College", "code": "GNBUS 65", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Demonstrate desirable interpersonal skills and characteristics.", "printed_code": "GNBUS65"},
+      {"college": "Yuba College", "code": "GNBUS 65", "kind": "objective", "read": "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json", "says": "Demonstrate desirable interpersonal skills and characteristics."}
+     ]},
+    {"says": "Differentiate the roles, responsibilities, and functions of administrative (front office) and clinical (back office) medical assistants within a healthcare setting.", "score": 45, "skills": ["Perform office opening and closing procedures", "3. Office Logistics", "6. General Office Policies and Procedures"], "why": "Covers the work of the front office; the clinical side is left out.",
+     "asked_by": [
+      {"college": "Cerro Coso Community College", "code": "HCRS C133", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Differentiate the roles, responsibilities, and functions of administrative (front office) and clinical (back office) medical assistants within a healthcare setting."},
+      {"college": "Antelope Valley College", "code": "BIP 205", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Identify the roles and responsibilities of the Medical Administrative Office Assistant.", "printed_code": "BIP205"},
+      {"college": "Gavilan College", "code": "BOT 182", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p3of4.json", "says": "List tasks that are performed by an administrative medical assistant and by a clinical medical assistant."},
+      {"college": "Los Angeles Trade Technical College", "code": "CAOT 20", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p3of9.json", "says": "Explain the tasks and skills required of an administrative medical assistant.", "printed_code": "CAOT 020"},
+      {"college": "Woodland Community College", "code": "GNBUS 65", "kind": "objective", "read": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json", "says": "Differentiate between administrative and clinical medical assisting duties.", "printed_code": "GNBUS65"},
+      {"college": "Yuba College", "code": "GNBUS 65", "kind": "objective", "read": "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json", "says": "Differentiate between administrative and clinical medical assisting duties."}
+     ]},
+    {"says": "Identify and utilize common electronic technologies and software systems used in the daily operations of a medical office.", "score": 45, "skills": ["Demonstrate basic computer skills"], "why": "Covers basic computer skills; medical office software is not named.",
+     "asked_by": [
+      {"college": "Cerro Coso Community College", "code": "HCRS C133", "kind": "outcome", "read": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json", "says": "Identify and utilize common electronic technologies and software systems used in the daily operations of a medical office."},
+      {"college": "Antelope Valley College", "code": "BIP 205", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Demonstrate effective use of a medical office simulation software.", "printed_code": "BIP205"},
+      {"college": "Las Positas College", "code": "CIS 79", "kind": "objective", "read": "kb/course_outcomes/laspositas/read_43816095571_p1of3.json", "says": "Analyze tasks and determine the appropriate tool (software/hardware) to accomplish the task in the most efficient manner;"},
+      {"college": "Los Angeles Trade Technical College", "code": "CAOT 20", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p3of9.json", "says": "Demonstrate computer skills needed in a medical office setting.", "printed_code": "CAOT 020"}
+     ]},
+    {"says": "Compose written Communications, applying correct letter formatting and letter styles.", "score": 85, "skills": ["Create correspondences"], "why": "Covers creating correspondence; letter styles are not named.",
+     "asked_by": [
+      {"college": "Los Angeles Trade Technical College", "code": "CAOT 20", "kind": "objective", "read": "kb/course_outcomes/laccd/read_46277024152_p3of9.json", "says": "Compose written Communications, applying correct letter formatting and letter styles.", "printed_code": "CAOT 020"},
+      {"college": "Antelope Valley College", "code": "BIP 205", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "Compose clear, concise, and effective business correspondence to include letters, e-mails, memos, agendas, and reports.", "printed_code": "BIP205"},
+      {"college": "Gavilan College", "code": "BOT 182", "kind": "objective", "read": "kb/course_outcomes/gavilan/read_47839879771_p3of4.json", "says": "Compose written communications for a variety of reasons."},
+      {"college": "Moreno Valley College", "code": "MDA 59", "kind": "objective", "read": "kb/course_outcomes/rccd/read_43532407553_p2of4.json", "says": "Generate professional written documents as applicable to the medical office."}
+     ]},
+    {"says": "Describe scenarios in which the medical office employee must recognize emergency situations and explain an appropriate response in these situations.", "score": 0, "skills": [], "why": "Emergencies are not among the tasks NHA lists.",
+     "asked_by": [
+      {"college": "Gavilan College", "code": "BOT 182", "kind": "outcome", "read": "kb/course_outcomes/gavilan/read_47839879771_p3of4.json", "says": "Describe scenarios in which the medical office employee must recognize emergency situations and explain an appropriate response in these situations."},
+      {"college": "Antelope Valley College", "code": "BIP 205", "kind": "objective", "read": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json", "says": "React appropriately to medical emergencies presented over the telephone or in person.", "printed_code": "BIP205"}
+     ]}
+   ]},
+  {
+   "id": "BUSI M1093",
+   "title": "Medical Office Administration",
+   "fits": "The medical office administration course, whose catalog text prepares students to work as a medical administrative assistant.",
+   "on_file": ["Cerritos College", "Clovis Community College", "Glendale Community College", "Palomar College", "Rio Hondo College"],
+   "rows": [
+    {"says": "Students will be able to create a new patient’s medical record or update an existing patient’s medical record using an Electronic Medical Records (EMR) system.", "score": 50, "skills": ["Confirm demographic information with patient", "Ensure forms are updated or completed", "Prepare daily charts"], "why": "Covers patient details, forms and charts; an electronic records system is not named.",
+     "asked_by": [
+      {"college": "Rio Hondo College", "code": "NHSN 43", "kind": "outcome", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Students will be able to create a new patient’s medical record or update an existing patient’s medical record using an Electronic Medical Records (EMR) system.", "printed_code": "NHSN 043"},
+      {"college": "Cerritos College", "code": "MA 67", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Comprehend different functions of the Electronic Health Record (EHR)"},
+      {"college": "Clovis Community College", "code": "HCA 103", "kind": "objective", "read": "kb/course_outcomes/clovis/read_49963280626_p1of2.json", "says": "Understand the health record."},
+      {"college": "Glendale Community College", "code": "MOA 185", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Discuss the role of the electronic medical records documentation process."},
+      {"college": "Palomar College", "code": "BUS 88", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p1of4.json", "says": "Identify and apply specific procedures for health information management as it applies to the patient record cycle from creation to disposition;"}
+     ]},
+    {"says": "Demonstrate the ability to implement insurance billing procedures in compliance with industry standards.", "score": 45, "skills": ["Verify insurance information", "Prepare encounter form", "Perform financial procedures", "Follow the Center for Medicare/Medicaid Services (CMS) guidelines"], "why": "Covers insurance checks, the encounter form and CMS guidelines; sending the claim is not named.",
+     "asked_by": [
+      {"college": "Clovis Community College", "code": "HCA 103", "kind": "outcome", "read": "kb/course_outcomes/clovis/read_49963280626_p1of2.json", "says": "Demonstrate the ability to implement insurance billing procedures in compliance with industry standards."},
+      {"college": "Glendale Community College", "code": "MOA 185", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Describe insurance claims processing and handling."},
+      {"college": "Palomar College", "code": "BUS 88", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p1of4.json", "says": "Explain health insurance and benefits terminology and the life cycle of an insurance claim;"},
+      {"college": "Rio Hondo College", "code": "NHSN 43", "kind": "outcome", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Students will be able to demonstrate knowledge of bookkeeping, insurance, collections and managed care systems.", "printed_code": "NHSN 043"}
+     ]},
+    {"says": "Demonstrate the ability to perform key office functions using medical office technology.", "score": 55, "skills": ["Perform office opening and closing procedures", "Demonstrate basic computer skills"], "why": "Covers office procedures and basic computer skills; medical office technology is not named.",
+     "asked_by": [
+      {"college": "Clovis Community College", "code": "HCA 103", "kind": "outcome", "read": "kb/course_outcomes/clovis/read_49963280626_p1of2.json", "says": "Demonstrate the ability to perform key office functions using medical office technology."},
+      {"college": "Glendale Community College", "code": "MOA 185", "kind": "outcome", "read": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json", "says": "Explain the responsibilities of working as a receptionist in the front office."},
+      {"college": "Rio Hondo College", "code": "NHSN 43", "kind": "outcome", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Students will be able to demonstrate knowledge of general medical office functions.", "printed_code": "NHSN 043"}
+     ]},
+    {"says": "Use methods for maintaining the clinical, administrative, and accounting operations of a medical office.", "score": 60, "skills": ["Prepare daily charts", "Perform financial procedures", "Perform office opening and closing procedures"], "why": "Covers administrative and financial procedures; the clinical side is left out.",
+     "asked_by": [
+      {"college": "Clovis Community College", "code": "HCA 103", "kind": "outcome", "read": "kb/course_outcomes/clovis/read_49963280626_p1of2.json", "says": "Use methods for maintaining the clinical, administrative, and accounting operations of a medical office."},
+      {"college": "Palomar College", "code": "BUS 88", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p1of4.json", "says": "Describe and apply various financial management office procedures including bookkeeping, accounting and banking practices;"},
+      {"college": "Rio Hondo College", "code": "NHSN 43", "kind": "outcome", "read": "kb/course_outcomes/riohondo/read_44893126504_p1of2.json", "says": "Students will be able to demonstrate knowledge of bookkeeping, insurance, collections and managed care systems.", "printed_code": "NHSN 043"}
+     ]},
+    {"says": "Apply professional written communication skills when preparing business correspondence.", "score": 100, "skills": ["Create correspondences"], "why": "Covers creating correspondence.",
+     "asked_by": [
+      {"college": "Palomar College", "code": "BUS 88", "kind": "outcome", "read": "kb/course_outcomes/palomar/read_44695267546_p1of4.json", "says": "Apply professional written communication skills when preparing business correspondence."},
+      {"college": "Cerritos College", "code": "MA 67", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Demonstrate critical thinking, performance, and proficiency in language skills (oral and written),listening skills, writing and management skills to be utilized in a medical administrative environment"},
+      {"college": "Clovis Community College", "code": "HCA 103", "kind": "objective", "read": "kb/course_outcomes/clovis/read_49963280626_p1of2.json", "says": "Understand technology and demonstrate proper written communication."}
+     ]},
+    {"says": "Students demonstrate proper techniques for writing policies and procedures.", "score": 15, "skills": ["6. General Office Policies and Procedures"], "why": "Covers following office policies and procedures; writing them is left out.",
+     "asked_by": [
+      {"college": "Cerritos College", "code": "MA 67", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Students demonstrate proper techniques for writing policies and procedures."},
+      {"college": "Palomar College", "code": "BUS 88", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p1of4.json", "says": "Identify and apply human resource management techniques to the medical office including management styles; components of the employee selection process; development and maintenance of office procedure manuals; maintenance of employee records; employee discipline and termination; and, labor laws and legal issues related to human resources;"}
+     ]},
+    {"says": "Students to prepare a resume and cover sheet.", "score": 0, "skills": [], "why": "Resumes are not among the tasks NHA lists.",
+     "asked_by": [
+      {"college": "Cerritos College", "code": "MA 67", "kind": "outcome", "read": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json", "says": "Students to prepare a resume and cover sheet."},
+      {"college": "Clovis Community College", "code": "HCA 103", "kind": "outcome", "read": "kb/course_outcomes/clovis/read_49963280626_p1of2.json", "says": "Employ professional skills for continual self-improvement and career advancement."},
+      {"college": "Palomar College", "code": "BUS 88", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p1of4.json", "says": "Apply job search criteria including advertised job openings; preparation of a cover letter, resume, application form; and, practice of effective interview techniques."}
+     ]},
+    {"says": "Demonstrate professional communication skills with patients, community, and team members.", "score": 80, "skills": ["Greet patients upon arrival", "Apply telephone etiquette", "Use medical terminology to communicate with patients and physicians"], "why": "Covers patients and physicians, in person and by telephone; the community is left out.",
+     "asked_by": [
+      {"college": "Clovis Community College", "code": "HCA 103", "kind": "outcome", "read": "kb/course_outcomes/clovis/read_49963280626_p1of2.json", "says": "Demonstrate professional communication skills with patients, community, and team members."},
+      {"college": "Palomar College", "code": "BUS 88", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p1of4.json", "says": "Apply effective verbal and nonverbal communication in receiving, organizing, prioritizing, and transmitting information;"}
+     ]},
+    {"says": "Describe outline and manipulate computerized appointment systems.", "score": 70, "skills": ["Evaluate different types of patient scheduling", "Determine scheduling needs of the facility, as well as new and established patients", "Follow protocol for no-show, missed, cancelled, or follow-up appointments"], "why": "Covers kinds of scheduling and appointment rules; a computerized system is not named.",
+     "asked_by": [
+      {"college": "Palomar College", "code": "BUS 88", "kind": "outcome", "read": "kb/course_outcomes/palomar/read_44695267546_p1of4.json", "says": "Describe outline and manipulate computerized appointment systems."},
+      {"college": "Clovis Community College", "code": "HCA 103", "kind": "objective", "read": "kb/course_outcomes/clovis/read_49963280626_p1of2.json", "says": "Schedule appointments and complete patient processing."}
+     ]},
+    {"says": "Demonstrate the ability to use work safety procedures and emergency practices for the medical office.", "score": 50, "skills": ["Follow OSHA guidelines"], "why": "Covers OSHA guidelines; emergency practices are not named.",
+     "asked_by": [
+      {"college": "Clovis Community College", "code": "HCA 103", "kind": "outcome", "read": "kb/course_outcomes/clovis/read_49963280626_p1of2.json", "says": "Demonstrate the ability to use work safety procedures and emergency practices for the medical office."},
+      {"college": "Palomar College", "code": "BUS 88", "kind": "objective", "read": "kb/course_outcomes/palomar/read_44695267546_p1of4.json", "says": "Explain and apply business operations of a medical office including OSHA and MSDS requirements, and, ergonomics;"}
+     ]}
+   ]},
+  {
+   "id": "HLTH M1005",
+   "title": "Medical Assisting Administrative",
+   "fits": "The administrative medical assisting course, with insurance, coding and bookkeeping.",
+   "on_file": ["Coalinga College", "Contra Costa College", "Cosumnes River College", "Lassen College", "Lemoore College", "Mt. San Jacinto College"],
+   "rows": [
+    {"says": "The student will demonstrate professional communication skills according to healthcare industry standards including phone, social media, electronic, and mail correspondence.", "score": 80, "skills": ["Evaluate mail deliveries", "Apply telephone etiquette", "Create correspondences"], "why": "Covers the telephone, mail and correspondence; social media is not named.",
+     "asked_by": [
+      {"college": "Coalinga College", "code": "HS 82", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "The student will demonstrate professional communication skills according to healthcare industry standards including phone, social media, electronic, and mail correspondence.", "printed_code": "HS 082"},
+      {"college": "Contra Costa College", "code": "MEDIC 205", "kind": "outcome", "read": "kb/course_outcomes/ccc/read_42434894498_p1of2.json", "says": "Students will exhibit knowledge of administrative tasks such as telephone techniques and providing patient education."},
+      {"college": "Cosumnes River College", "code": "MEDA 124", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Demonstrate the correct method and/or technique when performing administrative skills such as answering phones, filing, scheduling, composing written correspondence, coding and performing various practice financial procedures."},
+      {"college": "Lassen College", "code": "HO 71", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Process mail and correspondence."},
+      {"college": "Lemoore College", "code": "HS 52", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillslemoore/read_46312672023_p1of1.json", "says": "Demonstrate (know) medical records management, appointment scheduling, communications, and telephone techniques by obtaining a 77% average or better on skills simulation.", "printed_code": "HS 052"},
+      {"college": "Mt. San Jacinto College", "code": "MA 772", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "The student will communicate effectively and respectfully in culturally diverse healthcare environments, demonstrating inclusivity and professionalism."}
+     ]},
+    {"says": "Create, organize and maintain paper and electronic health records.", "score": 75, "skills": ["Ensure forms are updated or completed", "Prepare daily charts", "File medical records"], "why": "Covers preparing charts and filing records; electronic health records are not named.",
+     "asked_by": [
+      {"college": "Lassen College", "code": "HO 71", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Create, organize and maintain paper and electronic health records."},
+      {"college": "Contra Costa College", "code": "MEDIC 205", "kind": "outcome", "read": "kb/course_outcomes/ccc/read_42434894498_p1of2.json", "says": "Students will accurately identify the sections and components of a patient medical record while maintaining HIPAA compliance."},
+      {"college": "Cosumnes River College", "code": "MEDA 124", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Discuss the importance of complete and accurate records management in a medical facility."},
+      {"college": "Lemoore College", "code": "HS 52", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillslemoore/read_46312672023_p1of1.json", "says": "Demonstrate (know) medical records management, appointment scheduling, communications, and telephone techniques by obtaining a 77% average or better on skills simulation.", "printed_code": "HS 052"},
+      {"college": "Mt. San Jacinto College", "code": "MA 772", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "The student will integrate computer technology to manage medical records, correspondence, and office operations."}
+     ]},
+    {"says": "The student will apply ethical and legal principles, including HIPAA regulations, to patient communication and documentation.", "score": 75, "skills": ["Follow HIPAA guidelines", "Follow the Center for Medicare/Medicaid Services (CMS) guidelines", "Explain the Patients’ Bill of Rights"], "why": "Covers HIPAA, CMS guidelines and the Patients' Bill of Rights; ethics is not named.",
+     "asked_by": [
+      {"college": "Mt. San Jacinto College", "code": "MA 772", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "The student will apply ethical and legal principles, including HIPAA regulations, to patient communication and documentation."},
+      {"college": "Coalinga College", "code": "HS 82", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "HS082-CSLO-05: The student will explain the principles and liability associated with HIPAA.", "printed_code": "HS 082"},
+      {"college": "Contra Costa College", "code": "MEDIC 205", "kind": "outcome", "read": "kb/course_outcomes/ccc/read_42434894498_p1of2.json", "says": "Students will accurately identify the sections and components of a patient medical record while maintaining HIPAA compliance."},
+      {"college": "Cosumnes River College", "code": "MEDA 124", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Determine the best method for transmitting health information by applying HIPAA regulations."}
+     ]},
+    {"says": "The student will demonstrate professional administrative skills in scheduling, insurance verification, and medical record documentation.", "score": 100, "skills": ["Evaluate different types of patient scheduling", "Verify insurance information", "Prepare daily charts"], "why": "Covers scheduling, insurance checks and the daily charts.",
+     "asked_by": [
+      {"college": "Mt. San Jacinto College", "code": "MA 772", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "The student will demonstrate professional administrative skills in scheduling, insurance verification, and medical record documentation."},
+      {"college": "Cosumnes River College", "code": "MEDA 124", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Demonstrate the correct method and/or technique when performing administrative skills such as answering phones, filing, scheduling, composing written correspondence, coding and performing various practice financial procedures."},
+      {"college": "Lemoore College", "code": "HS 52", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillslemoore/read_46312672023_p1of1.json", "says": "Demonstrate (know) medical records management, appointment scheduling, communications, and telephone techniques by obtaining a 77% average or better on skills simulation.", "printed_code": "HS 052"}
+     ]},
+    {"says": "The student will describe the steps to submit insurance claims.", "score": 30, "skills": ["Verify insurance information", "Prepare encounter form"], "why": "Covers checking insurance and preparing the encounter form; submitting the claim is not named.",
+     "asked_by": [
+      {"college": "Coalinga College", "code": "HS 82", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "The student will describe the steps to submit insurance claims.", "printed_code": "HS 082"},
+      {"college": "Lassen College", "code": "HO 71", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Distinguish types of insurance and insurance claims used in the medical office setting."},
+      {"college": "Mt. San Jacinto College", "code": "MA 772", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "The student will accurately process insurance claims and perform basic bookkeeping and financial reconciliation tasks."}
+     ]},
+    {"says": "The student will accurately process insurance claims and perform basic bookkeeping and financial reconciliation tasks.", "score": 35, "skills": ["Perform financial procedures"], "why": "Covers financial procedures; claims, bookkeeping and reconciliation are not named.",
+     "asked_by": [
+      {"college": "Mt. San Jacinto College", "code": "MA 772", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "The student will accurately process insurance claims and perform basic bookkeeping and financial reconciliation tasks."},
+      {"college": "Cosumnes River College", "code": "MEDA 124", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Demonstrate the correct method and/or technique when performing administrative skills such as answering phones, filing, scheduling, composing written correspondence, coding and performing various practice financial procedures."},
+      {"college": "Lassen College", "code": "HO 71", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Perform bookkeeping, accounting, and payroll operations in a medical practice or facility."}
+     ]},
+    {"says": "The student will demonstrate the ability to research and apply ICD codes associated with in-office procedures.", "score": 0, "skills": [], "why": "Coding is not among the tasks NHA lists.",
+     "asked_by": [
+      {"college": "Coalinga College", "code": "HS 82", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "The student will demonstrate the ability to research and apply ICD codes associated with in-office procedures.", "printed_code": "HS 082"},
+      {"college": "Cosumnes River College", "code": "MEDA 124", "kind": "outcome", "read": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json", "says": "Demonstrate the correct method and/or technique when performing administrative skills such as answering phones, filing, scheduling, composing written correspondence, coding and performing various practice financial procedures."}
+     ]},
+    {"says": "Demonstrate knowledge of billing practices, fee schedules and routine collection", "score": 40, "skills": ["Perform financial procedures", "Explain the patients’ insurance responsibilities"], "why": "Covers financial procedures and what the patient owes; fee schedules and collection are not named.",
+     "asked_by": [
+      {"college": "Lemoore College", "code": "HS 52", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillslemoore/read_46312672023_p1of1.json", "says": "Demonstrate knowledge of billing practices, fee schedules and routine collection", "printed_code": "HS 052"},
+      {"college": "Lassen College", "code": "HO 71", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Identify criteria for establishing professional fees and customer credit and identify the laws and regulations that affect follow-up and collection procedures."}
+     ]},
+    {"says": "Utilize practice management software.", "score": 30, "skills": ["Demonstrate basic computer skills"], "why": "Covers basic computer skills; practice management software is not named.",
+     "asked_by": [
+      {"college": "Lassen College", "code": "HO 71", "kind": "outcome", "read": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json", "says": "Utilize practice management software."},
+      {"college": "Mt. San Jacinto College", "code": "MA 772", "kind": "outcome", "read": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json", "says": "The student will integrate computer technology to manage medical records, correspondence, and office operations."}
+     ]},
+    {"says": "The student will demonstrate the principles of customer service in scenario-based problem-solving", "score": 45, "skills": ["Greet patients upon arrival", "Apply telephone etiquette"], "why": "Covers greeting patients and telephone etiquette; solving a customer's problem is not named.",
+     "asked_by": [
+      {"college": "Coalinga College", "code": "HS 82", "kind": "outcome", "read": "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json", "says": "The student will demonstrate the principles of customer service in scenario-based problem-solving", "printed_code": "HS 082"}
+     ]}
+   ]}
+ ]
+}
