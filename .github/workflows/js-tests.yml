@@ -3610,6 +3610,11 @@ jobs:
       - name: Next SLO colleges (the order, the trial gate, the verdicts)
         if: matrix.shard == 5 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/next_slo_colleges_test.py
+      # A new-only reread leaves out a page a read already opened that printed nothing (S882n, #5947): each way such
+      # a page is asked again (a parser change, a failed page, 30 days), the count line, and Orange Coast's 54 codes.
+      - name: Outline reread leaves out opened pages
+        if: matrix.shard == 5 && (needs.gate.outputs.decision == 'run')
+        run: python3 tests/outline_reread_opened_pages_test.py
       # Tail mode (Sam, 2026-12-13): a paid program read fires at 25 or more programs ready to read; the count is the
       # census's paid_read lever, and a program waiting on a reader change is not counted.
       - name: Programs ready to read (tail mode's floor)
