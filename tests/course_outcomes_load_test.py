@@ -97,6 +97,39 @@ def _():
 SD_TRIAL = os.path.join(ROOT, "kb", "course_outcomes", "trial_38350787486", "read.json")
 
 
+@check("GUARD: every row a load posts carries a flag and a confidence: 90 where the title the college lists agrees with the "
+       "state's, 70 with the reason where it differs or the state's file has none; a row's own marks stay; rows_from, "
+       "which the re-key plans and the fixes compare with live rows, adds none (S881)")
+def _():
+    d = json.load(open(TRIAL))
+    cis = [r for r in d["rows"] if r["code"] == "CIS 11"][0]
+
+    def marks(source_kind="course_outline", **over):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "read.json")
+            json.dump(dict(d, source_kind=source_kind, rows=[dict(cis, **over)]), open(path, "w"))
+            rows, _ = load.rows_from([path], "rccd")
+        assert "confidence" in over or not any("confidence" in r for r in rows), "rows_from marked a row"
+        got = [(r["confidence"], r["flags"]) for r in load.with_marks(rows) if r["college"] == "Riverside City College"]
+        assert len(got) == 2 and got[0] == got[1], got   # the SLOs and the objectives of one course are marked alike
+        return got[0]
+    assert marks() == (90, ["public_outline_read"]), marks()
+    assert marks(title="Beginning Welding") == (70, ["public_outline_read", "title_differs"])
+    assert marks(title=None) == marks(code="CIS 999") == (70, ["public_outline_read", "title_unchecked"])
+    assert marks("catalog") == (90, ["catalog_page_read"])
+    assert marks(confidence=45, flags=["one_source"]) == (45, ["one_source"]), "a read's own marks were replaced"
+    assert marks(load_flag="objectives_only_slo_link")[1] == ["public_outline_read", "objectives_only_slo_link"], "a flag the read set stays"
+    rows = load.with_marks(load.rows_from([TRIAL], "rccd")[0])
+    assert all(r["flags"] and 0 <= r["confidence"] <= 100 for r in rows)
+    assert {r["confidence"] for r in rows if load.SISTER_LISTED in r["flags"]} == {load.SISTER_CONFIDENCE}
+    assert load.confidence_line([{"confidence": 70}, {"confidence": 90}, {"confidence": 90}]) == "confidence: 90 on 2 row(s), 70 on 1 row(s)"
+    # The rows a load posts are the marked ones.
+    tmp, table = _held_case(), []
+    code, rec, text, _ = _held_load(tmp, "11", table)
+    assert code == 0 and table and all(r["flags"] == ["public_outline_read", "title_unchecked"] and r["confidence"] == 70 for r in table), table
+    assert "confidence: 70 on %d row(s)" % len(table) in text, text
+
+
 @check("an SDCCD course becomes one row per college group, each with that college's own outcomes")
 def _():
     rows, skipped = load.rows_from([SD_TRIAL], "sdccd")
@@ -1033,7 +1066,7 @@ def _held_load(tmp, run, live_rows, *argv):
     holds at the same address and text is kept, as the load function keeps it."""
     import contextlib
     import io
-    saved = (load.OUT_DIR, load.RECEIPTS, load.RECORDS, load._rpc, load._get_page, os.environ.get("SUPABASE_SERVICE_KEY"))
+    saved = (load.OUT_DIR, load.RECEIPTS, load.RECORDS, load._rpc, load._get_page, os.environ.get("SUPABASE_SERVICE_KEY"), load._probe)
     load.OUT_DIR, load.RECEIPTS, load.RECORDS = (os.path.join(tmp, x) for x in (
         "course_outcomes", "receipts", "program_requirements_college"))
     same = lambda r: (r["college"], r["course_code"], r["kind"], r["source_url"], r["fingerprint"])
@@ -1046,6 +1079,7 @@ def _held_load(tmp, run, live_rows, *argv):
                                   for i, r in enumerate(new, 1)], "kept": len(body["p_rows"]) - len(new)}
     load._rpc = rpc
     load._get_page = lambda path, key, start: list(live_rows)[start:start + load.LIVE_PAGE]
+    load._probe = lambda path, key: 200           # the table has the confidence and flags columns
     os.environ["SUPABASE_SERVICE_KEY"] = "dummy"
     out = io.StringIO()
     try:
@@ -1054,6 +1088,7 @@ def _held_load(tmp, run, live_rows, *argv):
         never = getattr(load, "held_back_never_posted", lambda kind: None)("slo")
     finally:
         load.OUT_DIR, load.RECEIPTS, load.RECORDS, load._rpc, load._get_page = saved[:5]
+        load._probe = saved[6]
         os.environ.pop("SUPABASE_SERVICE_KEY", None)
         if saved[5] is not None:
             os.environ["SUPABASE_SERVICE_KEY"] = saved[5]
@@ -1119,7 +1154,7 @@ def _():
     assert rec["statewide_gives_way_rows"] == [{"college": "Hx College", "course_code": "ART 1", "kind": "objective", "live_ids": [900]}], rec
     assert "give way to the college's own (they stay in the table beneath): 1 course(s): ART 1" in text, text
     mine = [r for r in table if r["course_code"] == "ART 1" and r["kind"] == "objective"]
-    assert len(mine) == 2 and sorted(bool(r.get("flags")) for r in mine) == [False, True], mine
+    assert len(mine) == 2 and sorted("statewide_template" in (r.get("flags") or []) for r in mine) == [False, True], mine
     assert never == [], "the rows a kind=missing load leaves are on file already; the queue offers no load of them"
     code, rec, _, _ = _held_load(tmp, "13", table, "--kind", "missing")
     assert code == 0 and rec["posted"] == 0 and rec["inserted"] == 0, "the same load again adds nothing"

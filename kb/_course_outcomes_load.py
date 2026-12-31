@@ -52,8 +52,11 @@ Usage (runner): python3 kb/_course_outcomes_load.py --host rccd
 from __future__ import annotations
 
 import argparse
+import collections
+import functools
 import glob
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -441,6 +444,46 @@ def college_of(slug: str) -> str:
         if name:
             return name
     raise SystemExit("no loaded records name the college for %s" % slug)
+
+
+# A page read on the public roads (the .run reader's outlines and catalog pages) went into the table with no flag and no
+# confidence until S881, though every loaded row carries both (docs/reference/collection_rules.md). with_marks sets them on
+# the rows a load posts, never in rows_from: the re-key plans and the outcome fixes compare its rows with live ones.
+PAGE_ROAD_FLAGS = {"course_outline": "public_outline_read", "catalog": "catalog_page_read"}
+
+
+@functools.lru_cache(maxsize=None)
+def _state_titles():
+    """(the guest road's module, for its title rule and its scale; {college: {course key: the state's title}}, the courses
+    on each college's Active programs). The state's program file alone: the load job installs no spreadsheet reader."""
+    spec = importlib.util.spec_from_file_location("_laccd_elumen_read_for_load", os.path.join(HERE, "_laccd_elumen_read.py"))
+    road = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(road)
+    ref = road.coci_reference(xlsx=None)
+    return road, {ref["info"][slug]["college"]: s["titles"] for slug, s in ref["slugs"].items()}
+
+
+def with_marks(rows: list[dict]) -> list[dict]:
+    """The rows as a load posts them, each with a flag and a 0-100 confidence. A row whose read or road set a confidence
+    keeps its own marks. Any other row takes its road's flag, and 90 where the title the college lists for the course
+    agrees with the state's, or 70 where it differs or the state's file has none to compare, flagged so: the guest road's
+    scale (kb/_laccd_elumen_read.py, CONF_CODE_TITLE and CONF_CODE)."""
+    for r in rows:
+        if r.get("confidence") is not None:
+            continue
+        road, titles = _state_titles()
+        listed, theirs = r.get("course_title"), (titles.get(r["college"]) or {}).get(road.join_key(r["course_code"]) or "")
+        agrees = bool(theirs) and road.titles_agree(listed, theirs)
+        flags = [PAGE_ROAD_FLAGS.get(r.get("source_kind"), "public_page_read")] + list(r.get("flags") or [])
+        r.update(confidence=road.CONF_CODE_TITLE if agrees else road.CONF_CODE,
+                 flags=flags if agrees else flags + ["title_differs" if theirs and listed else "title_unchecked"])
+    return rows
+
+
+def confidence_line(rows: list[dict]) -> str:
+    """How many rows stand at each confidence, highest first, for the log."""
+    n = collections.Counter(r["confidence"] for r in rows)
+    return "confidence: " + (", ".join("%d on %d row(s)" % (c, n[c]) for c in sorted(n, reverse=True)) or "no row")
 
 
 def fingerprint(outcomes: list[str]) -> str:
@@ -1374,6 +1417,7 @@ def main(argv=None) -> int:
             return 1
     every, skipped = rows_from(paths, a.host)
     rows, held_back = only_kind(every, a.kind)
+    with_marks(rows)
     held_rows = [r for r in every if a.kind in ONE_KIND and r["kind"] != a.kind]
     if a.kind != "all" and not rows:
         # A kind= line left in .load must never turn a later ordinary load into a silent no-op.
@@ -1391,6 +1435,7 @@ def main(argv=None) -> int:
     print("rows in: %d; rows filed: %d (%d items); rows skipped: %d%s"
           % (ROWS_IN["rows"], len(rows), sum(len(r["outcomes"]) for r in rows), len(skipped),
              "".join("; %s %d" % (f, n) for f, n in sorted(flag_counts(rows).items()))))
+    print(confidence_line(rows))
     if COPIED["rows"]:
         print("SLO rows copied from the outline's objectives (%s): %d"
               % (OBJECTIVES_AS_SLOS[a.host]["flag"] if a.host in OBJECTIVES_AS_SLOS else "objectives as SLOs",
