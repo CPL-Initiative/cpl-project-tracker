@@ -219,6 +219,7 @@ window.COBI_ADMIN_SURFACE = {
         "cpl_pathways_certs.js",
         "cpl_pathways_college.js",
         "cpl_pathways_course.js",
+        "cpl_pathways_credential.js",
         "cpl_pathways_data.js",
         "cpl_pathways_frame.js",
         "cpl_pathways_front.js",
@@ -226,9 +227,11 @@ window.COBI_ADMIN_SURFACE = {
         "cpl_pathways_list.js",
         "cpl_pathways_membership_data.js",
         "cpl_pathways_say.js",
+        "cpl_pathways_school.js",
         "cpl_pathways_schools.js",
         "cpl_pathways_search.js",
         "cpl_pathways_sent.js",
+        "cpl_pathways_taught.js",
         "cpl_pathways_way.js",
         "sierra/sidebar.js"
       ],
@@ -482,6 +485,8 @@ window.COBI_ADMIN_SURFACE = {
     },
     "program-requirements": {
       "modules": [
+        "commons.js",
+        "commons_data.js",
         "commons_list.js",
         "commons_page.js",
         "commons_progress.js",
