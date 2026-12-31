@@ -15,7 +15,7 @@ related:
 
 The files that shape how a session BEHAVES rather than record what it did. `CLAUDE.md` auto-loads into every session, so it is the likeliest source of a recurring mismatch between what the system does and what you expected.
 
-6 document(s).
+4 document(s).
 
 | Title | File | Created | Updated |
 |---|---|---|---|
@@ -23,5 +23,3 @@ The files that shape how a session BEHAVES rather than record what it did. `CLAU
 | [checkpoint](../../.claude/commands/checkpoint.md) | `.claude/commands/checkpoint.md` |  |  |
 | [`/coord` — announce this session and agree one writer](../../.claude/commands/coord.md) | `.claude/commands/coord.md` |  |  |
 | [CPL Project Tracker — Claude Code Project Memory](../../CLAUDE.md) | `CLAUDE.md` |  |  |
-| [KB — Knowledge Base](../../kb/README.md) | `kb/README.md` |  |  |
-| [COBI — Chancellor's Office Business Intelligence](../../README.md) | `README.md` |  |  |

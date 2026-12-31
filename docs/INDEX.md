@@ -76,13 +76,13 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 <!-- generated:corpus -->
 | Lane | Docs | Catalog |
 |---|---:|---|
-| Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
+| Doctrine (behavior-shaping) | 4 | [`catalog/doctrine.md`](catalog/doctrine.md) |
 | KB notes | 641 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 99 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 126 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 87 | [`catalog/reference.md`](catalog/reference.md) |
 | Session handoffs | 831 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1790** | |
+| **total** | **1788** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:

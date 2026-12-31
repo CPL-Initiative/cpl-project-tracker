@@ -161,15 +161,15 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
      CNA* to *CNA*. Two groups held classes of another license (vocational nursing under Psychiatric technician, dental assistants under
      X-ray technician): the nightly step moves them out ([#5914](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5914)).
    - **Retiring the Adult Ed page** is Sam's to say.
-5. **A sister college's outcomes** in the College Courses list and Program Requirements too ([#5924](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5924)): look at Madera's BA 27 in both.
-   Then `kb/sister_outcomes.json` (read December 29) follows its sources every night, as the classes do.
-6. ***Request Adopt* on a phone,** and `/sent`, which draws only once a request is saved.
-7. **Dark and the signed-in views;** then the walk's own pull request (`scripts/pathways_walk.js` on `claude/cpl-pathways-run-s880`,
-   which must open `/programs`; label `cobix-review`), once `settled()` stops waiting 45 seconds on a page with no figure cards. Safari
-   and Firefox are not checked, and one CVC chip at rest is still to be seen live.
-8. **A letter to the college,** drafted in the Commons and sent by a person, is the one way for a request to reach a college that is not
-   built; the others are *Copy link* and the course carried in the request.
-9. **The exhibit's status, read back from MAP.** The employer view comes last, with one workforce board and one occupation to start.
+5. **A sister college's outcomes** in the College Courses list and Program Requirements: live ([#5924](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5924)). `kb/sister_outcomes.json`
+   (read December 29) is still to follow its sources every night, as the classes do.
+6. **A request reaches the college, and MAP answers: live.** *Draft letter* opens a letter to every CPL coordinator on file, for a person
+   to send ([#5926](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5926), [#5934](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5934)); the evidence page says *In MAP* where the college gives the credit
+   ([#5929](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5929)); the team reads every request, its status and its letter at `#cpl-pathways/requests`, behind the team phrase
+   ([#5930](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5930)). Left: *Request Adopt* on a phone, and `/sent`, which draws only once a request is saved.
+7. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`) opens CPL Pathways' working pages every night with the live database,
+   in place of the walk script. Left: dark and the signed-in views; Safari and Firefox; one CVC chip at rest.
+8. **The employer view** comes last, with one workforce board and one occupation to start.
 
 **A stop before the fire certificate:** we hold no fire pre-apprenticeship. The statewide one Sky 881 found on the web is Cal-JAC's
 Firefighter Pre-Apprenticeship Academy, an EMT academy, and EMT has its route at Moreno Valley already. A stop needs a class we hold; Sam
