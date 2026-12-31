@@ -1,0 +1,100 @@
+{
+ "_readme": "Where Chabot College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/chabot.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Chabot College",
+ "slug": "chabot",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52748676871",
+  "52886227726"
+ ],
+ "lead_in_ends": "should be able to: ",
+ "lists": [
+  {
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6279",
+   "heading": "82",
+   "lead": "83",
+   "outcomes": "83; 84",
+   "then": "Program Map",
+   "programs": [
+    {
+     "record": "31250",
+     "title": "Early Childhood Education",
+     "award": "Associate in Science for Transfer",
+     "control_number": "31250",
+     "named": "1; 74"
+    }
+   ]
+  },
+  {
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6117",
+   "heading": "157",
+   "lead": "158",
+   "outcomes": "158; 159; 160; 161; 162",
+   "then": "Program Map",
+   "programs": [
+    {
+     "record": "32061",
+     "title": "Kinesiology",
+     "award": "Associate in Arts for Transfer",
+     "control_number": "32061",
+     "named": "1; 149"
+    }
+   ]
+  },
+  {
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6277",
+   "heading": "85",
+   "lead": "86",
+   "outcomes": "86-88; 89-90",
+   "then": "Program Map",
+   "programs": [
+    {
+     "record": "38439",
+     "title": "Infant/Toddler Specialist",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6579",
+   "heading": "81",
+   "lead": "82",
+   "outcomes": "82; 83; 84",
+   "then": "Program Map",
+   "programs": [
+    {
+     "record": "43546",
+     "title": "Pipefitting Technology",
+     "award": "Certificate of Achievement",
+     "control_number": "43546",
+     "named": "1; 73"
+    }
+   ]
+  },
+  {
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/7074",
+   "heading": "141",
+   "lead": "142",
+   "outcomes": "142; 143; 144",
+   "then": "Program Map",
+   "programs": [
+    {
+     "record": "45650",
+     "title": "Elementary Teacher Education: Integrated Programs",
+     "award": "Associate in Arts for Transfer",
+     "control_number": "45650",
+     "named": "1; 132"
+    }
+   ]
+  }
+ ],
+ "without": {},
+ "outside": {
+  "37682": "the state lists the program as approved, not active",
+  "46101": "the state lists the program as approved, not active",
+  "46104": "the state lists the program as approved, not active"
+ }
+}

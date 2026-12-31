@@ -1,0 +1,82 @@
+{
+ "_readme": "The learning outcomes West Valley College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "West Valley College",
+ "slug": "west_valley",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726"
+ ],
+ "places": "kb/program_outcomes_places/west_valley.json",
+ "counts": {
+  "programs": 1,
+  "with_outcomes": 1,
+  "with_control_number": 0,
+  "outcomes": 11
+ },
+ "programs": [
+  {
+   "key": "Liberal Arts – Associate in Arts Degree",
+   "title": "Liberal Arts",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.westvalley.edu/catalog/programs/liberal-arts-associate-in-arts-degree.html",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon successful completion of this program a student will be able to:",
+    "Analyze and demonstrate the psychological basis, social significance, and",
+    "impact of communication and media in our society. (Communications &",
+    "Media)",
+    "Demonstrate an ability to think logically and critically in solving",
+    "problems. (Science & Math)",
+    "Demonstrate an understanding of human behavior in relation to human,",
+    "social, political, and economic institutions. (Social & Behavioral",
+    "Sciences)",
+    "Develop an ability to identify art work from various periods and styles,",
+    "and recognize the way art can affect or reflect cultural, political and",
+    "humanistic issues. (Arts & Humanities)",
+    "Evaluate and critique past, present, and future issues from a historical,",
+    "cultural, psychological, and social perspective. (Social & Behavioral",
+    "Sciences)",
+    "Analyze diverse and conflicting points of view and understand the",
+    "interconnectedness of individuals in society. (Cultural & Global",
+    "Studies)",
+    "Demonstrate an understanding of western and non-western works of",
+    "philosophical, historical, literary, aesthetic and cultural importance.",
+    "(Arts & Humanities)",
+    "Explain and demonstrate ideas and concepts through verbal and nonverbal",
+    "expression through written and oral communication. (Communications &",
+    "Media)",
+    "Analyze the experience, scholarship, and accomplishments of the many",
+    "cultures in our society and in the world. (Cultural & Global",
+    "Studies)",
+    "Analyze how we function effectively and live harmoniously in a pluralistic",
+    "society. (Cultural & Global Studies)",
+    "Demonstrate an understanding of experimental methodology, testing of",
+    "hypothesis, the power of systematic questioning, and influence of the",
+    "scientific method in society. (Science & Math)"
+   ],
+   "outcomes": [
+    "Analyze and demonstrate the psychological basis, social significance, and impact of communication and media in our society. (Communications & Media)",
+    "Demonstrate an ability to think logically and critically in solving problems. (Science & Math)",
+    "Demonstrate an understanding of human behavior in relation to human, social, political, and economic institutions. (Social & Behavioral Sciences)",
+    "Develop an ability to identify art work from various periods and styles, and recognize the way art can affect or reflect cultural, political and humanistic issues. (Arts & Humanities)",
+    "Evaluate and critique past, present, and future issues from a historical, cultural, psychological, and social perspective. (Social & Behavioral Sciences)",
+    "Analyze diverse and conflicting points of view and understand the interconnectedness of individuals in society. (Cultural & Global Studies)",
+    "Demonstrate an understanding of western and non-western works of philosophical, historical, literary, aesthetic and cultural importance. (Arts & Humanities)",
+    "Explain and demonstrate ideas and concepts through verbal and nonverbal expression through written and oral communication. (Communications & Media)",
+    "Analyze the experience, scholarship, and accomplishments of the many cultures in our society and in the world. (Cultural & Global Studies)",
+    "Analyze how we function effectively and live harmoniously in a pluralistic society. (Cultural & Global Studies)",
+    "Demonstrate an understanding of experimental methodology, testing of hypothesis, the power of systematic questioning, and influence of the scientific method in society. (Science & Math)"
+   ],
+   "named": [
+    "Liberal Arts",
+    "Associate in Arts Degree"
+   ],
+   "page_sha256": "66a3cd8c448df9b90d7837d0a3a0ab9e95517ea0fe9020c3da3c2e52dbab65f1"
+  }
+ ]
+}

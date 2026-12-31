@@ -1,0 +1,67 @@
+{
+ "_readme": "The learning outcomes College of the Siskiyous prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "College of the Siskiyous",
+ "slug": "college_of_the_siskiyous",
+ "road": "catalog_page",
+ "source": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/2026-27cataloghomepage",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52748676871"
+ ],
+ "places": "kb/program_outcomes_places/college_of_the_siskiyous.json",
+ "counts": {
+  "programs": 1,
+  "with_outcomes": 1,
+  "with_control_number": 0,
+  "outcomes": 12
+ },
+ "programs": [
+  {
+   "key": "Foundations for Academic Success – None",
+   "title": "Foundations for Academic Success",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,program,foundations-for-academic-success-non-credit-coc-cdcp-fall-2026?tenant=siskiyous.elumenapp.com",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "COLL 0600",
+    "Create a personal toolbox of reference materials and critical thinking strategies to enhance academic success",
+    "Reflect on one's learning processes and challenges",
+    "Navigate college resources",
+    "COLL 0601",
+    "Develop an understanding of critical reading strategies in order to sustain the effort required for college level work.",
+    "Select and apply appropriate study skills to college coursework.",
+    "Evaluate and analyze print and online resources related to the attitudes and behaviors of successful college students.",
+    "COLL 0602",
+    "Analyze personal values and strengths to set meaningful goals for life beyond community college.",
+    "Apply planning strategies and campus resources to build a next-step plan.",
+    "Develop a toolkit that supports confidence, readiness, and success in future academic and personal goals.",
+    "COLL 0603",
+    "Develop a project that aligns with personal values, goals, and academic or career interests while addressing a campus or community need.",
+    "Implement the project using effective communication, collaboration, and problem-solving skills that support success in future academic and professional settings.",
+    "Translate project insights into professional and academic materials that articulate strengths, purpose, and planned next steps in your educational and career pathway."
+   ],
+   "outcomes": [
+    "Create a personal toolbox of reference materials and critical thinking strategies to enhance academic success",
+    "Reflect on one's learning processes and challenges",
+    "Navigate college resources",
+    "Develop an understanding of critical reading strategies in order to sustain the effort required for college level work.",
+    "Select and apply appropriate study skills to college coursework.",
+    "Evaluate and analyze print and online resources related to the attitudes and behaviors of successful college students.",
+    "Analyze personal values and strengths to set meaningful goals for life beyond community college.",
+    "Apply planning strategies and campus resources to build a next-step plan.",
+    "Develop a toolkit that supports confidence, readiness, and success in future academic and personal goals.",
+    "Develop a project that aligns with personal values, goals, and academic or career interests while addressing a campus or community need.",
+    "Implement the project using effective communication, collaboration, and problem-solving skills that support success in future academic and professional settings.",
+    "Translate project insights into professional and academic materials that articulate strengths, purpose, and planned next steps in your educational and career pathway."
+   ],
+   "named": [
+    "Foundations for Academic Success - Non-Credit COC (CDCP)",
+    "Certificate of Competency"
+   ],
+   "page_sha256": "3b34d7fc695e799fee6ef99b53c419fd6c01f9ce52b90e0bb40256f9f2c76a4a"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "_readme": "The learning outcomes San Diego Mesa College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "San Diego Mesa College",
+ "slug": "san_diego_mesa",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726"
+ ],
+ "places": "kb/program_outcomes_places/san_diego_mesa.json",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}

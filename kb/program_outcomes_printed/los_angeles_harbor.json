@@ -1,0 +1,20 @@
+{
+ "_readme": "The learning outcomes Los Angeles Harbor College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Los Angeles Harbor College",
+ "slug": "los_angeles_harbor",
+ "road": "catalog_pdf",
+ "source": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726"
+ ],
+ "places": "kb/program_outcomes_places/los_angeles_harbor.json",
+ "text_sha256": "9f9b9b3c3e37e649930c90b2b3b0eefd67baf13a1a6f9db513ff3a12a61b8fa7",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}

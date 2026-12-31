@@ -1,0 +1,150 @@
+{
+ "_readme": "The learning outcomes Pasadena City College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Pasadena City College",
+ "slug": "pasadena_city",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726"
+ ],
+ "places": "kb/program_outcomes_places/pasadena_city.json",
+ "counts": {
+  "programs": 5,
+  "with_outcomes": 5,
+  "with_control_number": 0,
+  "outcomes": 20
+ },
+ "programs": [
+  {
+   "key": "ESLN Level 1 – Certificate of Competency",
+   "title": "ESLN Level 1",
+   "award": "Certificate of Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esl-level-1-cert-competency/",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Evaluate and summarize the narration of low beginning level audio materials.",
+    "Communicate orally about topics relating to the classroom, daily life, and the workplace at a low beginning level of proficiency.",
+    "Utilize appropriate comprehension strategies to understand and describe simple reading passages containing low beginning level vocabulary.",
+    "Write simple sentences and other texts integrating low beginning level grammar, vocabulary, mechanics and sentence structures."
+   ],
+   "outcomes": [
+    "Evaluate and summarize the narration of low beginning level audio materials.",
+    "Communicate orally about topics relating to the classroom, daily life, and the workplace at a low beginning level of proficiency.",
+    "Utilize appropriate comprehension strategies to understand and describe simple reading passages containing low beginning level vocabulary.",
+    "Write simple sentences and other texts integrating low beginning level grammar, vocabulary, mechanics and sentence structures."
+   ],
+   "named": [
+    "ESLN Level 1 - Certificate of Competency"
+   ],
+   "page_sha256": "33e026c1df267d6ee3aad016d1a64987345fbf239bd472d398fc479eecbdd857"
+  },
+  {
+   "key": "ESLN Level 2 – Certificate of Competency",
+   "title": "ESLN Level 2",
+   "award": "Certificate of Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esl-level-2-cert-competency/",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Evaluate and summarize the narration of high beginning level audio materials containing authentic speech in English.",
+    "Communicate orally at a high beginning level of proficiency in speaking and pronunciation.",
+    "Assess and utilize appropriate strategies to interpret high beginning level vocabulary and reading passages.",
+    "Write academic, workplace and life skills texts integrating high beginning level grammar and sentence structures."
+   ],
+   "outcomes": [
+    "Evaluate and summarize the narration of high beginning level audio materials containing authentic speech in English.",
+    "Communicate orally at a high beginning level of proficiency in speaking and pronunciation.",
+    "Assess and utilize appropriate strategies to interpret high beginning level vocabulary and reading passages.",
+    "Write academic, workplace and life skills texts integrating high beginning level grammar and sentence structures."
+   ],
+   "named": [
+    "ESLN Level 2 - Certificate of Competency"
+   ],
+   "page_sha256": "5a7026619d4f7bd55e94dfc8c0717ddfe38e2fdecda78aeca423435659ac3dcd"
+  },
+  {
+   "key": "ESLN Level 3 – Certificate of Competency",
+   "title": "ESLN Level 3",
+   "award": "Certificate of Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esl-level-3-cert-competency/",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Evaluate and summarize the narration of low intermediate level audio materials containing authentic speech in English.",
+    "Communicate orally at a low intermediate level of proficiency in speaking and pronunciation.",
+    "Assess and utilize appropriate strategies to interpret low intermediate level vocabulary and reading passages.",
+    "Write academic, workplace and life skills texts integrating low intermediate level grammar and sentence structures."
+   ],
+   "outcomes": [
+    "Evaluate and summarize the narration of low intermediate level audio materials containing authentic speech in English.",
+    "Communicate orally at a low intermediate level of proficiency in speaking and pronunciation.",
+    "Assess and utilize appropriate strategies to interpret low intermediate level vocabulary and reading passages.",
+    "Write academic, workplace and life skills texts integrating low intermediate level grammar and sentence structures."
+   ],
+   "named": [
+    "ESLN Level 3 – Certificate of Competency"
+   ],
+   "page_sha256": "dac19f03e845ece305fe7a58ef2aa1d9a2d86bc78db80ef49a58bb20a248e996"
+  },
+  {
+   "key": "ESLN Level 4 – Certificate of Competency",
+   "title": "ESLN Level 4",
+   "award": "Certificate of Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esl-level-4-cert-competency/",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Evaluate and summarize the narration of high intermediate level audio materials containing authentic speech in English.",
+    "Communicate orally at a high intermediate level of speaking proficiency with accurate pronunciation.",
+    "Assess and utilize appropriate strategies to interpret high intermediate level vocabulary and reading passages.",
+    "Write academic and life skills texts integrating high intermediate level grammar and sentence structures."
+   ],
+   "outcomes": [
+    "Evaluate and summarize the narration of high intermediate level audio materials containing authentic speech in English.",
+    "Communicate orally at a high intermediate level of speaking proficiency with accurate pronunciation.",
+    "Assess and utilize appropriate strategies to interpret high intermediate level vocabulary and reading passages.",
+    "Write academic and life skills texts integrating high intermediate level grammar and sentence structures."
+   ],
+   "named": [
+    "ESLN Level 4 – Certificate of Competency"
+   ],
+   "page_sha256": "1d36b8cc5d92cab2f914fc93764c3fcf3558789ff04a37fa5e4ef501f180ef45"
+  },
+  {
+   "key": "ESLN Level 5 – Certificate of Competency",
+   "title": "ESLN Level 5",
+   "award": "Certificate of Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esl-level-5-cert-competency/",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Evaluate and summarize the narration of advanced level audio materials containing authentic speech in English.",
+    "Communicate orally at an advanced level of proficiency in speaking and pronunciation.",
+    "Assess and utilize appropriate strategies to interpret advanced level vocabulary and reading passages.",
+    "Write academic and life skills texts integrating advanced level grammar and sentence structures."
+   ],
+   "outcomes": [
+    "Evaluate and summarize the narration of advanced level audio materials containing authentic speech in English.",
+    "Communicate orally at an advanced level of proficiency in speaking and pronunciation.",
+    "Assess and utilize appropriate strategies to interpret advanced level vocabulary and reading passages.",
+    "Write academic and life skills texts integrating advanced level grammar and sentence structures."
+   ],
+   "named": [
+    "ESLN Level 5 – Certificate of Competency"
+   ],
+   "page_sha256": "ef275e8db37321c748b4b0d6a15c63d61436f7ceb402e7899dfc266590920345"
+  }
+ ]
+}

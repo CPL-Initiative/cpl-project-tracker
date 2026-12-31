@@ -1,0 +1,26 @@
+{
+ "_readme": "Where Taft College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/taft.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Taft College",
+ "slug": "taft",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52748676871",
+  "52886227726"
+ ],
+ "lists": [],
+ "without": {
+  "14669": "its catalog page prints no outcomes",
+  "20605": "its catalog page prints no outcomes",
+  "30009": "its catalog page prints no outcomes",
+  "30015": "its catalog page prints no outcomes",
+  "45469": "its catalog page prints no outcomes"
+ },
+ "outside": {
+  "30011": "it was looked at on 2026-12-30 and has its row in rechecks",
+  "30013": "it was looked at on 2026-12-30 and has its row in rechecks",
+  "38662": "its record holds no course list",
+  "46186": "the state lists the program as approved, not active",
+  "46515": "its record holds no course list"
+ }
+}

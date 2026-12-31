@@ -1,0 +1,24 @@
+{
+ "_readme": "Where San Diego Mesa College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/san_diego_mesa.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "San Diego Mesa College",
+ "slug": "san_diego_mesa",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726"
+ ],
+ "lists": [],
+ "without": {
+  "09414": "its catalog page prints no outcomes",
+  "09423": "its catalog page prints no outcomes",
+  "19626": "its catalog page prints no outcomes",
+  "19627": "its catalog page prints no outcomes",
+  "19629": "its catalog page prints no outcomes",
+  "05348": "its catalog page has the outcomes heading and a placeholder under it, no outcome",
+  "22311": "its catalog page has the outcomes heading and a placeholder under it, no outcome"
+ },
+ "outside": {
+  "18270": "the state lists the program as active for teach-out only, not active",
+  "31695": "its record holds no course list"
+ }
+}

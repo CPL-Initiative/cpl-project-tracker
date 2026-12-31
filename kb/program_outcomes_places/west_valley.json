@@ -1,0 +1,30 @@
+{
+ "_readme": "Where West Valley College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/west_valley.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "West Valley College",
+ "slug": "west_valley",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726"
+ ],
+ "tab": "Program Learning Outcomes",
+ "lists": [
+  {
+   "address": "https://www.westvalley.edu/catalog/programs/liberal-arts-associate-in-arts-degree.html",
+   "heading": "1709",
+   "lead": "1710",
+   "outcomes": "1711-1713; 1714-1715; 1716-1718; 1719-1721; 1722-1724; 1725-1727; 1728-1730; 1731-1733; 1734-1736; 1737-1738; 1739-1741",
+   "then": null,
+   "programs": [
+    {
+     "record": "35588",
+     "title": "Liberal Arts",
+     "award": "Associate in Arts Degree",
+     "control_number": null,
+     "named": "33-34"
+    }
+   ]
+  }
+ ],
+ "without": {}
+}

@@ -1,0 +1,34 @@
+{
+ "_readme": "Where College of the Siskiyous prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/college_of_the_siskiyous.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "College of the Siskiyous",
+ "slug": "college_of_the_siskiyous",
+ "source": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/2026-27cataloghomepage",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52748676871"
+ ],
+ "lists": [
+  {
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,program,foundations-for-academic-success-non-credit-coc-cdcp-fall-2026?tenant=siskiyous.elumenapp.com",
+   "heading": "40",
+   "outcomes": "42; 44; 46; 48; 50; 52; 54; 56; 58; 60; 62; 64",
+   "labels": "41; 47; 53; 59",
+   "then": "Apply Now Request Info",
+   "programs": [
+    {
+     "record": "43283",
+     "title": "Foundations for Academic Success",
+     "award": null,
+     "control_number": null,
+     "named": "1; 3",
+     "rule": "own_page_by_course",
+     "why": "the page prints them under the certificate's four courses, COLL 0600 to COLL 0603"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "39644": "its catalog page has the outcomes heading and no outcome under it",
+  "10949": "its catalog page prints no outcomes"
+ }
+}

@@ -961,7 +961,9 @@ def ca_rows(texts: list[str]) -> tuple[list[dict], dict]:
 # on page 36 of a PDF, where the page stands once until another is named; "; " parts two items and " + " joins the two
 # places of an item that a page's end breaks. A read that prints one section of a PDF alone (pdf_section in its plan, for a page
 # that also names staff) gives no page number: section_page in the file is the page the section starts on, and its lines are
-# counted from the section's first.
+# counted from the section's first. Two catalogs print their outcomes in a tab of the page that the page's text leaves out
+# (Mt. San Antonio, West Valley): tab in the file is its label, and the label and the tab's lines are counted on after the
+# page's last line.
 READ_SECTION = "--- the PDF's section the plan names ("
 LIGATURES = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl"})
 PLACE_MARK = re.compile(r"^(?:\d{1,2}[.)]|[•●])\s+")
@@ -1001,8 +1003,9 @@ def place_key(place: dict, program: dict) -> str:
 
 
 def place_pages(doc: dict, texts: list[str]) -> dict[tuple, list[str]]:
-    """The lines of each page the reads printed, by address and PDF page: a blank line stays, as an empty one. A letter the
-    PDF's text sets in another form is the common one, and one it breaks is as the college's file mends it (mended)."""
+    """The lines of each page the reads printed, by address and PDF page: a blank line stays, as an empty one. The tab the
+    college's file names stands after its page's lines, under its label. A letter the PDF's text sets in another form is the
+    common one, and one it breaks is as the college's file mends it (mended)."""
     out, page, mended = {}, None, dict.fromkeys(doc.get("mended") or {}, 0)
 
     def clean(x: str) -> str:
@@ -1013,7 +1016,8 @@ def place_pages(doc: dict, texts: list[str]) -> dict[tuple, list[str]]:
 
     for facts, part in read_parts(texts):
         if facts["url"] != doc["source"]:
-            out.setdefault((facts["url"], None), [clean(x) for x in captured(part)])
+            tab = tabs_of(part).get(doc.get("tab"))
+            out.setdefault((facts["url"], None), [clean(x) for x in captured(part) + ([doc["tab"]] + tab if tab else [])])
             continue
         page = None
         for line in part.split("\n"):

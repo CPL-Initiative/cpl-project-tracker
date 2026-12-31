@@ -1,0 +1,71 @@
+{
+ "_readme": "Where Orange Coast College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/orange_coast.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Orange Coast College",
+ "slug": "orange_coast",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52466599236",
+  "52469356234",
+  "52471500608",
+  "52886227726"
+ ],
+ "mended": {
+  "industries.Courses": "industries. Courses"
+ },
+ "lists": [
+  {
+   "address": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/film-television/film-television-certificate-achievement/",
+   "heading": "67",
+   "outcomes": "68",
+   "then": "© 2026-2027 CCCD All rights reserved",
+   "programs": [
+    {
+     "record": "22383",
+     "title": "Film & Television",
+     "award": "Certificate of Achievement",
+     "control_number": "22383",
+     "named": "51; 56"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/infant-toddler-specialization-coa/",
+   "heading": "72",
+   "outcomes": "73",
+   "then": "© 2026-2027 CCCD All rights reserved",
+   "programs": [
+    {
+     "record": "42109",
+     "title": "Infant and Toddler Specialization",
+     "award": "Certificate of Achievement",
+     "control_number": "42109",
+     "named": "56; 61"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/working-with-exceptional-children-specialization-coa/",
+   "heading": "72",
+   "outcomes": "73",
+   "then": "© 2026-2027 CCCD All rights reserved",
+   "programs": [
+    {
+     "record": "42118",
+     "title": "Working with Exceptional Children Specialization",
+     "award": "Certificate of Achievement",
+     "control_number": "42118",
+     "named": "56; 61"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "04040": "its catalog page prints no outcomes",
+  "32790": "it is a general education pattern, and its catalog page prints no outcomes"
+ },
+ "outside": {
+  "04035": "it was looked at on 2026-12-29 and has its row in rechecks",
+  "32235": "its record holds no course list"
+ }
+}
