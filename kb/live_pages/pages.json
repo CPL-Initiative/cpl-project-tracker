@@ -156,15 +156,15 @@
   },
   {
    "name": "A sister college's outcomes in the College Courses list: Madera BA 27",
-   "at": "#commons/lists/courses",
-   "root": "#tab-commons",
+   "at": "#coci-lookup",
+   "root": "#coci-lookup-root",
    "steps": [
     {
-     "into": "#tab-commons input[type=search]",
+     "into": "#coci-lookup-root input[type=search]",
      "type": "BA 27"
     },
     {
-     "row": "#tab-commons tbody tr",
+     "row": "#coci-lookup-root .ccl-table tbody tr",
      "with": "Madera"
     }
    ],
