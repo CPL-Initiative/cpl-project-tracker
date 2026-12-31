@@ -31,6 +31,7 @@ MIG = os.path.join(ROOT, "kb", "migrations", "2026-11-24_s721c_prreq_piles_%s.sq
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s721_porterville as W  # noqa: E402
+import _program_requirements_college as PRC  # noqa: E402
 import _program_requirements_score as S  # noqa: E402
 
 COLLEGE = "Porterville College"
@@ -114,7 +115,7 @@ images = NG._load_images({COLLEGE})
 for r in rec["records"]:
     if r["control_number"] in LATER:
         continue
-    img = images[(COLLEGE, r["control_number"])]
+    img = PRC.before_plo_handover(COLLEGE, images[(COLLEGE, r["control_number"])])   # less a hand-over's added program outcomes (S880)
     want = [] if r["moves_to"] == W.PASSES else [r["moves_to"]]
     check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s: the load posts the receipt's after-image" % r["control_number"])
     check((img["checks"].get("gaps") or []) == want, "%s: the image carries its gap or none" % r["control_number"])

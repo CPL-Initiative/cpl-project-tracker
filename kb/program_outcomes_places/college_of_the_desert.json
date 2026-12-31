@@ -1,0 +1,214 @@
+{
+ "_readme": "Where College of the Desert prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/college_of_the_desert.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "College of the Desert",
+ "slug": "college_of_the_desert",
+ "source": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+ "read_date": "2026-12-27",
+ "read_runs": [
+  "52478355153"
+ ],
+ "mended": {
+  "elds.\\": "elds."
+ },
+ "lists": [
+  {
+   "heading": "190:86",
+   "lead": "190:87",
+   "outcomes": "190:88-89; 90-92",
+   "then": "College of the Desert 2026-2027 Catalog 189",
+   "programs": [
+    {
+     "record": "24286",
+     "title": "English Proficiency Certificate of Completion: Life & Work Skills",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "190:79-80"
+    }
+   ]
+  },
+  {
+   "heading": "229:96",
+   "lead": "229:97",
+   "outcomes": "229:98; 99-100",
+   "then": "College of the Desert 2026-2027 Catalog 228",
+   "programs": [
+    {
+     "record": "31154",
+     "title": "Musical Theatre",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "229:88-89"
+    }
+   ]
+  },
+  {
+   "heading": "186:94",
+   "lead": "186:95",
+   "outcomes": "186:96-97; 98-99; 100; 103; 104-105; 106; 107; 108",
+   "aside": "186:101-102",
+   "then": "College of the Desert 2026-2027 Catalog 185",
+   "programs": [
+    {
+     "record": "35372",
+     "title": "Engineering",
+     "award": "AS Degree",
+     "control_number": null,
+     "named": "186:81",
+     "rule": "own_page_of_two_versions",
+     "why": "the catalog prints one Engineering A.S. Degree, and the state lists a newer version of it, 45014, as approved"
+    }
+   ]
+  },
+  {
+   "heading": "93:100",
+   "lead": "93:101",
+   "outcomes": "93:102-103; 104-105",
+   "then": "College of the Desert 2026-2027 Catalog 92",
+   "programs": [
+    {
+     "record": "36131",
+     "title": "Agriculture Office Professional",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "93:90-91"
+    }
+   ]
+  },
+  {
+   "heading": "145:38",
+   "lead": "145:39",
+   "outcomes": "145:40; 41-42",
+   "then": "Program Requirements",
+   "programs": [
+    {
+     "record": "36138",
+     "title": "General Business",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "145:28-29"
+    }
+   ]
+  },
+  {
+   "heading": "131:57",
+   "lead": "131:58",
+   "outcomes": "131:59-60; 61-62; 63-65; 66-68",
+   "then": "Program Requirements",
+   "programs": [
+    {
+     "record": "37209",
+     "title": "Building & Energy Systems Professionals",
+     "award": "AS Degree",
+     "control_number": null,
+     "named": "131:42-43",
+     "rule": "own_page_of_two_versions",
+     "why": "the catalog prints one Building & Energy Systems Professionals A.S. Degree, and the state lists a newer version of it, 45692, as approved"
+    }
+   ]
+  },
+  {
+   "heading": "140:81",
+   "lead": "140:82",
+   "outcomes": "140:83-84; 85-86",
+   "then": "Program Requirements",
+   "programs": [
+    {
+     "record": "38981",
+     "title": "Welding Technology SENSE Entry-Level Welder",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "140:72-74"
+    }
+   ]
+  },
+  {
+   "heading": "110:95",
+   "lead": "110:96",
+   "outcomes": "110:97; 98-99",
+   "then": "College of the Desert 2026-2027 Catalog 109",
+   "programs": [
+    {
+     "record": "39166",
+     "title": "California Building/Fire Codes",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "110:83-84"
+    }
+   ]
+  },
+  {
+   "heading": "111:89",
+   "lead": "111:90",
+   "outcomes": "111:91; 92-93",
+   "then": "College of the Desert 2026-2027 Catalog 110",
+   "programs": [
+    {
+     "record": "39170",
+     "title": "California Plumbing Codes",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "111:77-78"
+    }
+   ]
+  },
+  {
+   "heading": "167:87",
+   "lead": "167:88",
+   "outcomes": "167:89-90; 91; 92-94",
+   "then": "Program Requirements",
+   "programs": [
+    {
+     "record": "40129",
+     "title": "Culinary Catering",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "167:80-81"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "21132": "its entry in the catalog has the outcomes heading and no outcome under it",
+  "36126": "its entry in the catalog has the outcomes heading and no outcome under it"
+ },
+ "outside": {
+  "04356": "its record holds no course list",
+  "07913": "its record holds no course list",
+  "07926": "its record holds no course list",
+  "07929": "its record holds no course list",
+  "12021": "the state lists the program as active for teach-out only, not active",
+  "18689": "the state lists the program as approved, not active",
+  "31946": "the state lists the program as active for teach-out only, not active",
+  "35543": "the state lists the program as approved, not active",
+  "35778": "its record holds no course list",
+  "35780": "its record holds no course list",
+  "35794": "the state lists the program as approved, not active",
+  "35907": "its record holds no course list",
+  "35969": "its record holds no course list",
+  "36122": "its record holds no course list",
+  "36308": "its record holds no course list",
+  "36768": "its record holds no course list",
+  "36769": "its record holds no course list",
+  "36770": "the state lists the program as approved, not active",
+  "38133": "its record holds no course list",
+  "38135": "the state lists the program as approved, not active",
+  "38980": "its record holds no course list",
+  "39401": "its record holds no course list",
+  "40196": "its record holds no course list",
+  "40197": "its record holds no course list",
+  "40591": "the state lists the program as approved, not active",
+  "40606": "the state lists the program as approved, not active",
+  "41319": "the state lists the program as approved, not active",
+  "41979": "the state lists the program as approved, not active",
+  "42492": "the state lists the program as approved, not active",
+  "42850": "the state lists the program as approved, not active",
+  "44730": "the state lists the program as approved, not active",
+  "44854": "the state lists the program as approved, not active",
+  "44964": "the state lists the program as approved, not active",
+  "45014": "the state lists the program as approved, not active",
+  "45016": "the state lists the program as approved, not active",
+  "45323": "the state lists the program as approved, not active",
+  "45692": "the state lists the program as approved, not active",
+  "45708": "the state lists the program as approved, not active"
+ }
+}

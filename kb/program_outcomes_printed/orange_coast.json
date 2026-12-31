@@ -1,0 +1,86 @@
+{
+ "_readme": "The learning outcomes Orange Coast College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Orange Coast College",
+ "slug": "orange_coast",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52466599236",
+  "52469356234",
+  "52471500608",
+  "52886227726"
+ ],
+ "places": "kb/program_outcomes_places/orange_coast.json",
+ "counts": {
+  "programs": 3,
+  "with_outcomes": 3,
+  "with_control_number": 3,
+  "outcomes": 3
+ },
+ "programs": [
+  {
+   "key": "Film & Television – Certificate of Achievement",
+   "title": "Film & Television",
+   "award": "Certificate of Achievement",
+   "control_number": "22383",
+   "department": null,
+   "address": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/film-television/film-television-certificate-achievement/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "The Film & Television program offers a Certificate of Achievement that, when completed, gives the student the basic skills required for entry-level employment in the film, video, television, multi-media and entertainment industries. Courses emphasize producing, directing, camera operation, lighting, sound, editing, visual effects, and storytelling."
+   ],
+   "outcomes": [
+    "The Film & Television program offers a Certificate of Achievement that, when completed, gives the student the basic skills required for entry-level employment in the film, video, television, multi-media and entertainment industries. Courses emphasize producing, directing, camera operation, lighting, sound, editing, visual effects, and storytelling."
+   ],
+   "named": [
+    "Film & Television, Certificate of Achievement",
+    "Control Number: 22383"
+   ],
+   "page_sha256": "9553eca0632afc8cf37454b32e7bc434a5c7b3075cc6b0d8c6f0c5083f0fae25"
+  },
+  {
+   "key": "Infant and Toddler Specialization – Certificate of Achievement",
+   "title": "Infant and Toddler Specialization",
+   "award": "Certificate of Achievement",
+   "control_number": "42109",
+   "department": null,
+   "address": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/infant-toddler-specialization-coa/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Meets Title 22 minimum licensing requirements for employment as an Infant-Toddler Teacher, and satisfies the specialization unit requirement for the Child Development Permit at the Master Teacher level. If paired with Child Development Lead Teacher certificate holder can be employed as an Infant-toddler Teacher, Lead Preschool Teacher or Mentor Teacher."
+   ],
+   "outcomes": [
+    "Meets Title 22 minimum licensing requirements for employment as an Infant-Toddler Teacher, and satisfies the specialization unit requirement for the Child Development Permit at the Master Teacher level. If paired with Child Development Lead Teacher certificate holder can be employed as an Infant-toddler Teacher, Lead Preschool Teacher or Mentor Teacher."
+   ],
+   "named": [
+    "Infant and Toddler Specialization, Certificate of Achievement",
+    "Control Number: 42109"
+   ],
+   "page_sha256": "ccf2195e7d745453e611e0be7a16ce20966318d6b2656caeb18335a5262f30b3"
+  },
+  {
+   "key": "Working with Exceptional Children Specialization – Certificate of Achievement",
+   "title": "Working with Exceptional Children Specialization",
+   "award": "Certificate of Achievement",
+   "control_number": "42118",
+   "department": null,
+   "address": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/working-with-exceptional-children-specialization-coa/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Pathway for future Special Education teachers, and satisfies the specialization unit requirement for the Child Development Permit at the Master Teacher level. In conjunction with core units, the holder can be employed as a Preschool teacher, if paired with Child Development Lead Teacher certificate, holder can be employed as Lead Preschool Teacher or Mentor Teacher."
+   ],
+   "outcomes": [
+    "Pathway for future Special Education teachers, and satisfies the specialization unit requirement for the Child Development Permit at the Master Teacher level. In conjunction with core units, the holder can be employed as a Preschool teacher, if paired with Child Development Lead Teacher certificate, holder can be employed as Lead Preschool Teacher or Mentor Teacher."
+   ],
+   "named": [
+    "Working with Exceptional Children Specialization, Certificate of Achievement",
+    "Control Number: 42118"
+   ],
+   "page_sha256": "6a96f481faae27c55147f66988f559779c9cf3d283e68f32d5254f772aab91c1"
+  }
+ ]
+}

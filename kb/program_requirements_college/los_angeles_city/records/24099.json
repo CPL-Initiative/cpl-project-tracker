@@ -120,7 +120,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify time phrases demonstrating the correct use of verb tenses and be able to locate parts of speech including nouns, verbs, and adjectives.",
+    "Develop content skills related to the world of work; focused on speaking, listening, reading, and writing as practiced in the workforce.",
+    "Obtain understanding of the English language related to the citizenship test, appropriate civics objectives, and other life skills situations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -174,5 +178,55 @@
   "VOCED78CE",
   "VOCED79CE"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=237",
+   "heading": "PROGRAM STUDENT LEARNING OUTCOMES",
+   "printed_title": "Vocational English as a Second Language I",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": "24099",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_city.json",
+   "key": "p.237 Vocational English as a Second Language I – Certificate of Competency"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify time phrases demonstrating the correct use of verb tenses and be able to locate parts of speech including nouns, verbs, and adjectives.",
+    "lines": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop content skills related to the world of work; focused on speaking, listening, reading, and writing as practiced in the workforce.",
+    "lines": [
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Obtain understanding of the English language related to the citizenship test, appropriate civics objectives, and other life skills situations.",
+    "lines": [
+     10,
+     11,
+     12
+    ]
+   }
+  ]
+ }
 }

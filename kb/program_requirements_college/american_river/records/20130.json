@@ -134,7 +134,19 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "synthesize pre-arrival information and initial assessment findings to classify patient acuity.",
+    "utilize support personnel and equipment to maximize scene and patient management.",
+    "diagnose patient conditions using auditory, tactile and visual senses.",
+    "correlate signs and symptoms of common diseases to emergency patients and their primary complaint.",
+    "formulate competent treatment plans for medical or trauma patients.",
+    "report assessment findings, diagnosis, and treatment plans to appropriate health professionals.",
+    "develop and implement strategies to strengthen personal empathy and sympathy for prehospital patients.",
+    "apply ethical practices during all phases of an emergency medical response.",
+    "demonstrate advanced life support skills competency as set by the National Registry of Emergency Medical Technicians.",
+    "assess scene and personal safety before, during, and after each emergency response.",
+    "compose accurate, timely and specific patient care reports in accordance with local, regional, and state documentation standards."
+   ],
    "careers": []
   },
   "blocks": [
@@ -194,5 +206,117 @@
   "PMED121",
   "PMED131"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_american_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=836",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Paramedic",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/american_river.json",
+   "key": "p.836 Paramedic – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "synthesize pre-arrival information and initial assessment findings to classify patient acuity.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "utilize support personnel and equipment to maximize scene and patient management.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "diagnose patient conditions using auditory, tactile and visual senses.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "correlate signs and symptoms of common diseases to emergency patients and their primary complaint.",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "formulate competent treatment plans for medical or trauma patients.",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "report assessment findings, diagnosis, and treatment plans to appropriate health professionals.",
+    "lines": [
+     13,
+     14
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "develop and implement strategies to strengthen personal empathy and sympathy for prehospital patients.",
+    "lines": [
+     15,
+     16
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "apply ethical practices during all phases of an emergency medical response.",
+    "lines": [
+     17,
+     18
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "demonstrate advanced life support skills competency as set by the National Registry of Emergency Medical Technicians.",
+    "lines": [
+     19,
+     20
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "assess scene and personal safety before, during, and after each emergency response.",
+    "lines": [
+     21,
+     22
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "compose accurate, timely and specific patient care reports in accordance with local, regional, and state documentation standards.",
+    "lines": [
+     23,
+     24,
+     25
+    ]
+   }
+  ]
+ }
 }

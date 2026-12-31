@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Support a safe and healthy work environment through analysis of the environment and application of safe policies and practices.",
+    "Demonstrate the skills to follow plans and blueprints, perform relevant calculations, and effectively use the tools and techniques to install, test, and maintain plumbing/pipefitting systems in accordance with industry practice, workmanship standards, and regulations.",
+    "Describe the plumbing/pipefitting systems, planning, economics, and industry conventions relevant to the work of a pipefitter."
+   ],
    "careers": [
     "Pipefitters"
    ]
@@ -230,5 +234,49 @@
    "The description refers to the Associated Builders and Contractors San Diego (ABCSD) apprenticeship program, which is unusual for a Chabot College page; reviewer may wish to verify."
   ]
  },
- "extracted_run": "38843479215"
+ "extracted_run": "38843479215",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_chabot_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6579",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Pipefitting Technology",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "43546",
+   "filed_in": "kb/program_outcomes_printed/chabot.json",
+   "key": "Pipefitting Technology – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Support a safe and healthy work environment through analysis of the environment and application of safe policies and practices.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the skills to follow plans and blueprints, perform relevant calculations, and effectively use the tools and techniques to install, test, and maintain plumbing/pipefitting systems in accordance with industry practice, workmanship standards, and regulations.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe the plumbing/pipefitting systems, planning, economics, and industry conventions relevant to the work of a pipefitter.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -1,0 +1,18 @@
+{
+ "_readme": "Where Los Angeles Mission College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/los_angeles_mission.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Los Angeles Mission College",
+ "slug": "los_angeles_mission",
+ "source": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf",
+ "read_date": "2026-12-29",
+ "read_runs": [
+  "52553219799"
+ ],
+ "lists": [],
+ "without": {
+  "08355": "its entry in the catalog prints no outcomes"
+ },
+ "outside": {
+  "43091": "the state lists the program as active for teach-out only, not active",
+  "44849": "it was looked at on 2026-12-29 and has its row in rechecks"
+ }
+}

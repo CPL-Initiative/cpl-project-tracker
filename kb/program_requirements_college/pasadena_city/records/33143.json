@@ -120,7 +120,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Evaluate and summarize the narration of high intermediate level audio materials containing authentic speech in English.",
+    "Communicate orally at a high intermediate level of speaking proficiency with accurate pronunciation.",
+    "Assess and utilize appropriate strategies to interpret high intermediate level vocabulary and reading passages.",
+    "Write academic and life skills texts integrating high intermediate level grammar and sentence structures."
+   ],
    "careers": []
   },
   "blocks": [
@@ -160,5 +165,56 @@
    "The text is cut off at both ends (it begins with 'ss' and ends with 'ESLN 106'). The page may contain more material not provided."
   ]
  },
- "extracted_run": "39061730187"
+ "extracted_run": "39061730187",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_pasadena_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esl-level-4-cert-competency/",
+   "heading": "Program Outcomes",
+   "printed_title": "ESLN Level 4",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/pasadena_city.json",
+   "key": "ESLN Level 4 – Certificate of Competency"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Evaluate and summarize the narration of high intermediate level audio materials containing authentic speech in English.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate orally at a high intermediate level of speaking proficiency with accurate pronunciation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Assess and utilize appropriate strategies to interpret high intermediate level vocabulary and reading passages.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Write academic and life skills texts integrating high intermediate level grammar and sentence structures.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

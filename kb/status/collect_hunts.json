@@ -1594,7 +1594,7 @@
       "kind": "outline_read_fault",
       "college": "Foothill College",
       "source": "Course outlines, read run 49742113829",
-      "reason": "a new-only reread asks for 114 courses (the records name 1316 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1202); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 126 courses (the records name 1328 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1202); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-16",
       "frees": {
         "n": 167,
@@ -2609,7 +2609,7 @@
       "kind": "outline_reread",
       "college": "De Anza College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_deanza), which a catalog reread does not count, so it would ask for all 1346 record courses; the catalog's recorded verdict is held (S641, 2026-11-12); the reread is a full guest read of tenant deanza (course-outcomes-read.yml, road guest)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_deanza), which a catalog reread does not count, so it would ask for all 1493 record courses; the catalog's recorded verdict is held (S641, 2026-11-12); the reread is a full guest read of tenant deanza (course-outcomes-read.yml, road guest)",
       "found_on": "2026-12-27",
       "frees": {
         "n": 60,
@@ -6909,7 +6909,7 @@
       "from": "S803n night run, the 11:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
       "recheck_on": "2027-01-03",
-      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 37970, 38172 and 38175 hold no live row. No second paid read of the same PDF window was sent."
+      "recheck_note": "S881, 2026-12-31 (round s880y): each of the three has a record of its own section of the 2026-2027 catalog, read by hand with no paid read: 37970 at confidence 90 (PDF p.76, 10 courses), 38172 at 85 (PDF p.85, 5 courses) and 38175 at 90 (PDF pp.107-108, 22 courses), all in the batch hand_filed_20261230_missing_23. The row closes when Compton's load of that batch has its receipt."
     },
     {
       "area": "courses",

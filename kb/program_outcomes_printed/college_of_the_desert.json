@@ -1,0 +1,292 @@
+{
+ "_readme": "The learning outcomes College of the Desert prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "College of the Desert",
+ "slug": "college_of_the_desert",
+ "road": "catalog_pdf",
+ "source": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+ "read_date": "2026-12-27",
+ "read_runs": [
+  "52478355153"
+ ],
+ "places": "kb/program_outcomes_places/college_of_the_desert.json",
+ "text_sha256": "497cc9f8b10525a61030e4d537606fc4cf77747887acb23250cc493aea75b332",
+ "counts": {
+  "programs": 10,
+  "with_outcomes": 10,
+  "with_control_number": 0,
+  "outcomes": 29
+ },
+ "programs": [
+  {
+   "key": "p.110 California Building/Fire Codes – Certificate of Completion",
+   "title": "California Building/Fire Codes",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=110",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "1. Fulfill the requirements for an entry-level position in their field.",
+    "2. Apply critical thinking skills to execute daily duties in their area of",
+    "employment."
+   ],
+   "outcomes": [
+    "Fulfill the requirements for an entry-level position in their field.",
+    "Apply critical thinking skills to execute daily duties in their area of employment."
+   ],
+   "named": [
+    "California Building/Fire Codes",
+    "Certificate of Completion"
+   ]
+  },
+  {
+   "key": "p.111 California Plumbing Codes – Certificate of Completion",
+   "title": "California Plumbing Codes",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=111",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "1. Fulfill the requirements for an entry-level position in their field.",
+    "2. Apply critical thinking skills to execute daily duties in their area of",
+    "employment."
+   ],
+   "outcomes": [
+    "Fulfill the requirements for an entry-level position in their field.",
+    "Apply critical thinking skills to execute daily duties in their area of employment."
+   ],
+   "named": [
+    "California Plumbing Codes Certificate",
+    "of Completion"
+   ]
+  },
+  {
+   "key": "p.131 Building & Energy Systems Professionals – AS Degree",
+   "title": "Building & Energy Systems Professionals",
+   "award": "AS Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=131",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "1. Fulfill the requirements for an entry-level position in renewable and",
+    "sustainable energy industries related to building and construction.",
+    "2. Apply critical thinking skills to execute daily duties in industry",
+    "workplaces related to renewable and sustainable energy employment.",
+    "3. Display the skills and aptitude necessary to pass industry credential",
+    "and certification exams in the renewable and sustainable energy",
+    "fields.",
+    "4. Exhibit effective written, oral communication, and interpersonal skills",
+    "necessary to effectively interact within the many trades related to the",
+    "renewable and sustainable energy fields."
+   ],
+   "outcomes": [
+    "Fulfill the requirements for an entry-level position in renewable and sustainable energy industries related to building and construction.",
+    "Apply critical thinking skills to execute daily duties in industry workplaces related to renewable and sustainable energy employment.",
+    "Display the skills and aptitude necessary to pass industry credential and certification exams in the renewable and sustainable energy fields.",
+    "Exhibit effective written, oral communication, and interpersonal skills necessary to effectively interact within the many trades related to the renewable and sustainable energy fields."
+   ],
+   "named": [
+    "Building & Energy Systems",
+    "Professionals (BESP) AS Degree"
+   ]
+  },
+  {
+   "key": "p.140 Welding Technology SENSE Entry-Level Welder – Certificate of Achievement",
+   "title": "Welding Technology SENSE Entry-Level Welder",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=140",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "1. Student will demonstrate proper welding techniques using SMAW,",
+    "GMAW and GTAW welding equipment in all four positions.",
+    "2. Student will demonstrate fabrication techniques including measuring,",
+    "bending, cutting, and fitting."
+   ],
+   "outcomes": [
+    "Student will demonstrate proper welding techniques using SMAW, GMAW and GTAW welding equipment in all four positions.",
+    "Student will demonstrate fabrication techniques including measuring, bending, cutting, and fitting."
+   ],
+   "named": [
+    "Welding Technology SENSE",
+    "Entry-Level Welder Certificate of",
+    "Achievement"
+   ]
+  },
+  {
+   "key": "p.145 General Business – Certificate of Achievement",
+   "title": "General Business",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=145",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "1. Demonstrate a basic understanding of business in today’s society.",
+    "2. Recognize attributes necessary for personal success in today’s",
+    "business environment."
+   ],
+   "outcomes": [
+    "Demonstrate a basic understanding of business in today’s society.",
+    "Recognize attributes necessary for personal success in today’s business environment."
+   ],
+   "named": [
+    "General Business Certificate of",
+    "Achievement"
+   ]
+  },
+  {
+   "key": "p.167 Culinary Catering – Certificate of Completion",
+   "title": "Culinary Catering",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=167",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "1. Estimate costs for a volume production or catering event and prepare",
+    "a professional client summary.",
+    "2. Demonstrate safe production, service and reuse of volume foods.",
+    "3. Demonstrate the ability to prepare and plate or prepare and set",
+    "up a buffest table service to meet volume production cooking",
+    "requirements."
+   ],
+   "outcomes": [
+    "Estimate costs for a volume production or catering event and prepare a professional client summary.",
+    "Demonstrate safe production, service and reuse of volume foods.",
+    "Demonstrate the ability to prepare and plate or prepare and set up a buffest table service to meet volume production cooking requirements."
+   ],
+   "named": [
+    "Culinary Catering Certificate of",
+    "Completion"
+   ]
+  },
+  {
+   "key": "p.186 Engineering – AS Degree",
+   "title": "Engineering",
+   "award": "AS Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=186",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "1. Apply knowledge of mathematics and scientific principles to",
+    "engineering problems.",
+    "2. Apply critical thinking skills in evaluating information, solving",
+    "problems and making decisions.",
+    "3. Analyze and interpret data.",
+    "5. Collaborate with peers on diverse, multi-disciplinary teams.",
+    "6. Research and evaluate information from a variety of sources",
+    "including the Internet.",
+    "7. Demonstrate professional and ethical behavior and responsibility.",
+    "8. Communicate effectively with written, oral, and visual means.",
+    "9. Recognize the need for and an ability to engage in life-long learning."
+   ],
+   "outcomes": [
+    "Apply knowledge of mathematics and scientific principles to engineering problems.",
+    "Apply critical thinking skills in evaluating information, solving problems and making decisions.",
+    "Analyze and interpret data.",
+    "Collaborate with peers on diverse, multi-disciplinary teams.",
+    "Research and evaluate information from a variety of sources including the Internet.",
+    "Demonstrate professional and ethical behavior and responsibility.",
+    "Communicate effectively with written, oral, and visual means.",
+    "Recognize the need for and an ability to engage in life-long learning."
+   ],
+   "named": [
+    "Engineering AS Degree"
+   ]
+  },
+  {
+   "key": "p.190 English Proficiency Certificate of Completion: Life & Work Skills – Certificate of Completion",
+   "title": "English Proficiency Certificate of Completion: Life & Work Skills",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=190",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "1. English language learners will be able to orally communicate with",
+    "others in basic social, family, community, and work situations.",
+    "2. English language learners will be able to apply basic reading and",
+    "writing skills to be active members of the community and/or work",
+    "place."
+   ],
+   "outcomes": [
+    "English language learners will be able to orally communicate with others in basic social, family, community, and work situations.",
+    "English language learners will be able to apply basic reading and writing skills to be active members of the community and/or work place."
+   ],
+   "named": [
+    "English Proficiency Certificate of",
+    "Completion: Life & Work Skills"
+   ]
+  },
+  {
+   "key": "p.229 Musical Theatre – Certificate of Achievement",
+   "title": "Musical Theatre",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=229",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "1. Students will effectively interpret musical theatre scripts and songs.",
+    "2. Students will integrate interdisciplinary performance skills required",
+    "for success in the musical theatre field."
+   ],
+   "outcomes": [
+    "Students will effectively interpret musical theatre scripts and songs.",
+    "Students will integrate interdisciplinary performance skills required for success in the musical theatre field."
+   ],
+   "named": [
+    "Musical Theatre Certificate of",
+    "Achievement"
+   ]
+  },
+  {
+   "key": "p.93 Agriculture Office Professional – Certificate of Achievement",
+   "title": "Agriculture Office Professional",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=93",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "1. Be qualified for jobs as agriculture bookkeeper, marketing assistant,",
+    "and farm and ranch manager assistant.",
+    "2. Demonstrate proficiency in office and computer skills in day-today",
+    "agriculture business."
+   ],
+   "outcomes": [
+    "Be qualified for jobs as agriculture bookkeeper, marketing assistant, and farm and ranch manager assistant.",
+    "Demonstrate proficiency in office and computer skills in day-today agriculture business."
+   ],
+   "named": [
+    "Agriculture Office Professional",
+    "Certificate of Achievement"
+   ]
+  }
+ ]
+}

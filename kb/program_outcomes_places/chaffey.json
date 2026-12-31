@@ -1,0 +1,48 @@
+{
+ "_readme": "Where Chaffey College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/chaffey.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Chaffey College",
+ "slug": "chaffey",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726"
+ ],
+ "lists": [
+  {
+   "address": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19130",
+   "heading": "9",
+   "lead": "10",
+   "outcomes": "11; 12; 13",
+   "then": "Nursing: Vocational - A.S. Degree - Requirements",
+   "programs": [
+    {
+     "record": "04789",
+     "title": "Nursing: Vocational",
+     "award": "A.S. Degree",
+     "control_number": "04789",
+     "named": "1; 110"
+    }
+   ]
+  },
+  {
+   "address": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19128",
+   "heading": "9",
+   "lead": "10",
+   "outcomes": "11; 12; 13",
+   "then": "Nursing: Vocational - Certificate of Achievement - Requireme",
+   "programs": [
+    {
+     "record": "20722",
+     "title": "Nursing: Vocational",
+     "award": "Certificate of Achievement",
+     "control_number": "20722",
+     "named": "1; 108"
+    }
+   ]
+  }
+ ],
+ "without": {},
+ "outside": {
+  "04779": "its record holds no course list"
+ }
+}

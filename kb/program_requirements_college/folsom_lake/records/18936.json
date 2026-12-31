@@ -135,7 +135,9 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "evaluate how societies and social subgroups operate (Social and Behavioral Sciences)."
+   ],
    "careers": []
   },
   "blocks": [
@@ -661,5 +663,36 @@
    "COMM C1004 and SOC 300 are not in the closed list (closed list has COMM321 and SOCIC1000, likely the same courses under different codes)."
   ]
  },
- "extracted_run": "39046850071"
+ "extracted_run": "39046850071",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_folsom_lake_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=295",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+   "printed_award": "Associate in Arts (A.A.)",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/folsom_lake.json",
+   "key": "p.295 Interdisciplinary Studies: Social and Behavioral Sciences – Associate in Arts (A.A.)"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "evaluate how societies and social subgroups operate (Social and Behavioral Sciences).",
+    "lines": [
+     3,
+     4
+    ]
+   }
+  ]
+ }
 }

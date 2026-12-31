@@ -124,7 +124,17 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "demonstrate safe working practices in a field construction environment.",
+    "analyze and interpret blueprints.",
+    "interpret and apply welding codes.",
+    "demonstrate proper selection, use, care, preparation, and handling of fiber lines, steel cables, wire ropes, chains, slings, cranes, ladders, scaffolds, and helicopter rigging.",
+    "define, identify, interpret, and analyze Uniform Building Codes (UBC), classifications, plans, schedules, charts, and specifications commonly used in the ironworker trade.",
+    "describe and apply reinforcing techniques and principles to concrete structures using steel, bar supports, bar splicing, and welding.",
+    "perform proper structural steel erection on bridges, overpasses, and large buildings.",
+    "weld various ferrous metals using common welding processes and safety guidelines.",
+    "set cable tensions and pre-stress reinforcing steel to industry standards."
+   ],
    "careers": [
     "Field Ironworkers",
     "Reinforcing Ironworkers"
@@ -292,5 +302,101 @@
    "IW 131 title printed as 'Reinforcing II/Post Tensioning' vs. closed list 'Reinforcing II/Post Tension'."
   ]
  },
- "extracted_run": "39047245752"
+ "extracted_run": "39047245752",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_american_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=159",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Ironworkers Apprenticeship",
+   "printed_award": "A.A.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/american_river.json",
+   "key": "p.159 Ironworkers Apprenticeship – A.A."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "demonstrate safe working practices in a field construction environment.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "analyze and interpret blueprints.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "interpret and apply welding codes.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "demonstrate proper selection, use, care, preparation, and handling of fiber lines, steel cables, wire ropes, chains, slings, cranes, ladders, scaffolds, and helicopter rigging.",
+    "lines": [
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "define, identify, interpret, and analyze Uniform Building Codes (UBC), classifications, plans, schedules, charts, and specifications commonly used in the ironworker trade.",
+    "lines": [
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "describe and apply reinforcing techniques and principles to concrete structures using steel, bar supports, bar splicing, and welding.",
+    "lines": [
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "perform proper structural steel erection on bridges, overpasses, and large buildings.",
+    "lines": [
+     16,
+     17
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "weld various ferrous metals using common welding processes and safety guidelines.",
+    "lines": [
+     18,
+     19
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "set cable tensions and pre-stress reinforcing steel to industry standards.",
+    "lines": [
+     20,
+     21
+    ]
+   }
+  ]
+ }
 }

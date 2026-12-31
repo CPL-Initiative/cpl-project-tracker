@@ -1,0 +1,80 @@
+{
+ "_readme": "The learning outcomes West Los Angeles College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "West Los Angeles College",
+ "slug": "west_los_angeles",
+ "road": "catalog_pdf",
+ "source": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52886227726",
+  "52889235215"
+ ],
+ "places": "kb/program_outcomes_places/west_los_angeles.json",
+ "text_sha256": "2cd235af63e338c95ac75c62cd71b4ecaa056cfe540e33f154af6f291d57c4a6",
+ "counts": {
+  "programs": 1,
+  "with_outcomes": 1,
+  "with_control_number": 1,
+  "outcomes": 9
+ },
+ "programs": [
+  {
+   "key": "p.48 AVIATION MAINTENANCE TECHNOLOGY - AVIONICS – BACHELOR OF SCIENCE DEGREE",
+   "title": "AVIATION MAINTENANCE TECHNOLOGY - AVIONICS",
+   "award": "BACHELOR OF SCIENCE DEGREE",
+   "control_number": "44669",
+   "department": null,
+   "address": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=48",
+   "heading": "Avionics Program Learning Outcomes",
+   "lines": [
+    "Avionics Program Learning Outcomes",
+    "The Avionics program has the following Program Learning",
+    "Outcomes (PLOs). By the end of the program, successful",
+    "students should be able to…",
+    "1. Apply knowledge, techniques, skills and modern tools",
+    "of mathematics, applied sciences, and technology",
+    "to solve broadly-defined systems problems",
+    "appropriate to the discipline.",
+    "2. Analyze and interpret aeronautical and aircraft",
+    "technical data",
+    "3. Function effectively as a member as well as a leader",
+    "on maintenance crews, and multi-disciplinary and",
+    "diverse teams.",
+    "4. Make professional and ethical decisions.",
+    "5. Apply written, oral, and graphical communication in",
+    "broadly-defined technical and non-technical",
+    "environments; and an ability to identify and use",
+    "appropriate technical literature.",
+    "6. Conduct standard tests, measurements, and",
+    "experiments and analyze and interpret the results to",
+    "improve processes.",
+    "7. Research, adapt and display proficiency in the",
+    "techniques, skills and technology of aircraft",
+    "maintenance.",
+    "8. Apply knowledge of probability, statistics, and",
+    "economic analysis and cost control, and other",
+    "technical sciences and specialties necessary in the",
+    "field of aircraft maintenance.",
+    "9. Evaluate and organize pertinent knowledge to",
+    "identify and solve chronic issues."
+   ],
+   "outcomes": [
+    "Apply knowledge, techniques, skills and modern tools of mathematics, applied sciences, and technology to solve broadly-defined systems problems appropriate to the discipline.",
+    "Analyze and interpret aeronautical and aircraft technical data",
+    "Function effectively as a member as well as a leader on maintenance crews, and multi-disciplinary and diverse teams.",
+    "Make professional and ethical decisions.",
+    "Apply written, oral, and graphical communication in broadly-defined technical and non-technical environments; and an ability to identify and use appropriate technical literature.",
+    "Conduct standard tests, measurements, and experiments and analyze and interpret the results to improve processes.",
+    "Research, adapt and display proficiency in the techniques, skills and technology of aircraft maintenance.",
+    "Apply knowledge of probability, statistics, and economic analysis and cost control, and other technical sciences and specialties necessary in the field of aircraft maintenance.",
+    "Evaluate and organize pertinent knowledge to identify and solve chronic issues."
+   ],
+   "named": [
+    "BACHELOR OF SCIENCE DEGREE",
+    "(BS) IN AVIATION MAINTENANCE",
+    "TECHNOLOGY - AVIONICS",
+    "ACADEMIC PROGRAM CODE: W044669B"
+   ]
+  }
+ ]
+}

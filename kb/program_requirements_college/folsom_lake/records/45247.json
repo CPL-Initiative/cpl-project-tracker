@@ -127,7 +127,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "analyze the broad areas of human knowledge that contribute to purposeful and meaningful lives.",
+    "incorporate argumentative reasoning and logic involved in the process of advanced problem-solving in an academic setting.",
+    "investigate advanced methods of inquiry and analysis employed in a variety of disciplines.",
+    "justify personal accomplishments as a highly motivated, self-directed individual in an advanced academic setting.",
+    "demonstrate cultural competence in a diverse academic setting."
+   ],
    "careers": []
   },
   "blocks": [
@@ -188,5 +194,67 @@
    "No program learning outcomes or careers are printed in this section."
   ]
  },
- "extracted_run": "39046850071"
+ "extracted_run": "39046850071",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_folsom_lake_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=313",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Honors",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/folsom_lake.json",
+   "key": "p.313 Honors – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "analyze the broad areas of human knowledge that contribute to purposeful and meaningful lives.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "incorporate argumentative reasoning and logic involved in the process of advanced problem-solving in an academic setting.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "investigate advanced methods of inquiry and analysis employed in a variety of disciplines.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "justify personal accomplishments as a highly motivated, self-directed individual in an advanced academic setting.",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "demonstrate cultural competence in a diverse academic setting.",
+    "lines": [
+     11
+    ]
+   }
+  ]
+ }
 }

@@ -1,3 +1,5 @@
-{"schema":1,"college":"American River College","slug":"american_river","basis":"live","census_at":"2026-12-31 02:17Z","correction_rules":true,"programs":[
-{"cn":"04543","title":"Music","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null}
+{"schema":1,"college":"American River College","slug":"american_river","basis":"live","census_at":"2026-12-31 04:32Z","correction_rules":true,"programs":[
+{"cn":"44845","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"not_loaded","lever":"reconcile_then_load","url":"https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=701"},
+{"cn":"04543","title":"Music","award":"A.A. Degree","cause":"not_loaded","lever":"reconcile_then_load","url":"https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=773"},
+{"cn":"16714","title":"Social Sciences","award":"A.A. Degree","cause":"not_loaded","lever":"load","url":"https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=923","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]}
 ]}

@@ -1,5 +1,4 @@
-{"schema":1,"college":"Reedley College","slug":"reedley","basis":"live","census_at":"2026-12-31 02:17Z","correction_rules":false,"programs":[
-{"cn":"45755","title":"Computer Science","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"43594","title":"Leadership Development","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"43595","title":"Student Success","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]}
+{"schema":1,"college":"Reedley College","slug":"reedley","basis":"live","census_at":"2026-12-31 04:32Z","correction_rules":false,"programs":[
+{"cn":"45205","title":"California General Education Transfer Curriculum (CalGETC)","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"not_loaded","lever":"reconcile_then_load","url":"https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3515"},
+{"cn":"45755","title":"Computer Science","award":"A.S. T Degree","cause":"not_loaded","lever":"load","url":"https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3514/3696"}
 ]}

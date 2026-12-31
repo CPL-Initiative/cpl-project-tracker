@@ -1,0 +1,93 @@
+{
+ "_readme": "Where Folsom Lake College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/folsom_lake.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Folsom Lake College",
+ "slug": "folsom_lake",
+ "source": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884639652"
+ ],
+ "lists": [
+  {
+   "heading": "263:6",
+   "lead": "263:7",
+   "outcomes": "263:8-9; 10-12; 13-14; 15-18; 19-20",
+   "then": "A.A. in Interdisciplinary Studies: Arts and",
+   "programs": [
+    {
+     "record": "15382",
+     "title": "English",
+     "award": "A.A.",
+     "control_number": null,
+     "named": "262:38"
+    }
+   ]
+  },
+  {
+   "heading": "295:1",
+   "lead": "295:2",
+   "outcomes": "295:3-4",
+   "then": "Certificate",
+   "programs": [
+    {
+     "record": "18936",
+     "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+     "award": "Associate in Arts (A.A.)",
+     "control_number": null,
+     "named": "294:74-75"
+    }
+   ]
+  },
+  {
+   "heading": "324:6",
+   "lead": "324:7",
+   "outcomes": "324:8-9; 10; 11; 12",
+   "then": "Career Information",
+   "programs": [
+    {
+     "record": "37340",
+     "title": "Law, Public Policy, and Society",
+     "award": "A.A.-T",
+     "control_number": null,
+     "named": "322:41"
+    }
+   ]
+  },
+  {
+   "heading": "313:1",
+   "lead": "313:2",
+   "outcomes": "313:3-4; 5-6; 7-8; 9-10; 11",
+   "then": "Career Information",
+   "programs": [
+    {
+     "record": "45247",
+     "title": "Honors",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "312:39-41"
+    }
+   ]
+  },
+  {
+   "heading": "291:30",
+   "lead": "291:31",
+   "outcomes": "291:32; 33-34; 35-36; 37-38",
+   "then": "General Science",
+   "programs": [
+    {
+     "record": "45328",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "291:14-16",
+     "rule": "own_page_title_spelled",
+     "why": "the page says California General Education Transfer Curriculum (Cal-GETC)"
+    }
+   ]
+  }
+ ],
+ "without": {},
+ "outside": {
+  "32474": "the state lists the program as active for teach-out only, not active"
+ }
+}

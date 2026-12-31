@@ -180,6 +180,17 @@ check((set(only) & set(by)) == since and all(
 check(all(0 <= r["confidence"] <= 100 for r in rows.values()) and re.fullmatch(r"[a-z0-9_]+", M.FLAG) is not None,
       "a bare snake_case flag and a 0-100 confidence on every row")
 
+# A later round added outcomes to three other Taft records, so the college no longer says how a pin of an older file or row
+# takes a batch off: the block's own batch does.
+import _program_requirements_hand_filed as H  # noqa: E402
+filed = {cn: read(os.path.join(M.RECORDS, cn + ".json")) for cn in sorted(set(appended) | since)}
+earlier = [(cn, was) for cn, rec in filed.items() for was in (H.before_outcomes(M.SLUG, rec), C.before_plo_handover(M.COLLEGE, by[cn]))]
+check(all("plo_handover" not in was and "plo_handover" not in (was.get("checks") or {})
+          and was["record"]["program"]["outcomes"] == rows[cn]["outcomes_before"] for cn, was in earlier),
+      "an older pin sees the batch's %d files and rows as they stood before it" % len(filed))
+others = [dict(rec, plo_handover={**rec["plo_handover"], "batch": "another_batch"}) for rec in filed.values()]
+check(all(H.before_outcomes(M.SLUG, rec) is rec for rec in others), "a block of a batch no receipt names stays on its record")
+
 # The write: add-only, guarded, all or nothing; the undo covers the whole batch.
 sql = open(M.MIGRATION, encoding="utf-8").read()
 code = "\n".join(l for l in sql.split("\n") if not l.startswith("--"))

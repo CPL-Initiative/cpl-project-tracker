@@ -1,0 +1,187 @@
+{
+ "_readme": "Where Compton College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/compton.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Compton College",
+ "slug": "compton",
+ "source": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884192024"
+ ],
+ "lists": [
+  {
+   "heading": "73:40-41",
+   "outcomes": "73:42-45; 46-51; 52-55; 56-60; 61-63",
+   "then": "Program Requirements for AS-T Degree:",
+   "programs": [
+    {
+     "record": "37360",
+     "title": "Administration of Justice",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "73:90-91",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the degree or certificate program in Administration of Justice, above the department's awards; this is one of them"
+    }
+   ]
+  },
+  {
+   "heading": "75:67-68",
+   "outcomes": "75:69-70; 71-73; 74-76",
+   "then": "Program Requirements for A.S. Degree:",
+   "programs": [
+    {
+     "record": "37378",
+     "title": "Automotive Painting and Refinishing",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "76:11-12",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the degree or certificate program in Automotive Collision Repair/Painting, above the department's awards; this is one of them"
+    }
+   ]
+  },
+  {
+   "heading": "76:76-77",
+   "outcomes": "76:78-81; 82-83; 84-85",
+   "then": "Program Requirements for A.S. Degree:",
+   "programs": [
+    {
+     "record": "37367",
+     "title": "Automotive Technician I",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "77:42-43",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the degree or certificate program in Automotive Technology, above the department's awards; this is one of them"
+    },
+    {
+     "record": "37369",
+     "title": "Automotive Technician II",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "77:70-71",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the degree or certificate program in Automotive Technology, above the department's awards; this is one of them"
+    }
+   ]
+  },
+  {
+   "heading": "82:31",
+   "outcomes": "82:34-38; 39-42; 43-45",
+   "then": "Program Requirements for A.A. Degree:",
+   "programs": [
+    {
+     "record": "37322",
+     "title": "Special Education Assistant",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "83:15-16",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the degree or certificate program in Child Development, above the department's awards; this is one of them"
+    }
+   ],
+   "lead": "82:32-33"
+  },
+  {
+   "heading": "89:60-61",
+   "outcomes": "89:62; 63; 64; 65; 66-67; 68; 69-70; 71-72; 73; 74; 75; 76; 77-78; 79-80; 81-83; 84-85; 86-87; 88-89; 90-91; 92-93; 94-95; 96-97; 98; 99-100; 101-102; 103-104; 105-106; 107; 108-109; 110-112; 113-114",
+   "then": null,
+   "programs": [
+    {
+     "record": "41599",
+     "title": "ESL Level 1",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "89:44-45"
+    }
+   ]
+  },
+  {
+   "heading": "100:70-71",
+   "outcomes": "100:72-73; 74; 75-76; 77-79; 80-82; 83-86",
+   "then": "Machine Tool Technology: Machinist",
+   "programs": [
+    {
+     "record": "37321",
+     "title": "CNC Machine Operator",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "101:2",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the degree or certificate program in Machine Tool Technology, above the department's awards; this is one of them"
+    },
+    {
+     "record": "37379",
+     "title": "Machinist",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "101:18",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the degree or certificate program in Machine Tool Technology, above the department's awards; this is one of them"
+    },
+    {
+     "record": "37335",
+     "title": "Numerical Control Programmer",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "101:39-40",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the degree or certificate program in Machine Tool Technology, above the department's awards; this is one of them"
+    }
+   ]
+  },
+  {
+   "heading": "105:73-74",
+   "outcomes": "105:75-77; 78-79; 80-83; 84-86; 87-88; 89-90; 91-93",
+   "then": "Program Requirements for Nursing A.S. Degree:",
+   "programs": [
+    {
+     "record": "38548",
+     "title": "Nursing",
+     "award": "A.S. Degree",
+     "control_number": null,
+     "named": "105:94",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the degree programs in Nursing, above the department's awards; this is one of them"
+    },
+    {
+     "record": "38547",
+     "title": "Nursing Upward Mobility Option",
+     "award": "A.S. Degree",
+     "control_number": null,
+     "named": "106:2-3",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the degree programs in Nursing, above the department's awards; this is one of them"
+    }
+   ]
+  },
+  {
+   "heading": "114:18-19",
+   "outcomes": "114:20-21; 22-24; 25-28",
+   "then": "Program Requirements for A.S. Degree:",
+   "programs": [
+    {
+     "record": "37361",
+     "title": "Welding",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "114:53",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the degree or certificate program in Welding, above the department's awards; this is one of them"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "37633": "its entry in the catalog prints no outcomes",
+  "38176": "its entry in the catalog prints no outcomes",
+  "38217": "its entry in the catalog prints no outcomes",
+  "38218": "its entry in the catalog prints no outcomes",
+  "38219": "its entry in the catalog prints no outcomes",
+  "38220": "its entry in the catalog prints no outcomes",
+  "43856": "its entry in the catalog prints no outcomes",
+  "43857": "its entry in the catalog prints no outcomes",
+  "45460": "its entry in the catalog prints no outcomes",
+  "45446": "it is a general education pattern, and its entry in the catalog prints no outcomes"
+ }
+}

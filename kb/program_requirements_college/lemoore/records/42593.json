@@ -133,7 +133,11 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to describe the role of information technology professionals in an organization.",
+    "Students will be able to demonstrate competency in one of the three information technology concentrations.",
+    "Students will be able to apply knowledge of information technology to evaluate current processes and provide meaningful input in a technology-centered team setting."
+   ],
    "careers": [
     "various areas of Information Technology (IT)"
    ]
@@ -381,5 +385,49 @@
    "The Program Outcomes section is cut off mid-sentence ('PSLO 1: Students will be able to describe the role of i'); no complete outcome is printed, so outcomes are left empty. Reviewer should check the full page."
   ]
  },
- "extracted_run": "38979392604"
+ "extracted_run": "38979392604",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_lemoore_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,information-technology-aa-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "heading": "Program Outcomes",
+   "printed_title": "Information Technology",
+   "printed_award": "A.A. Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/lemoore.json",
+   "key": "Information Technology – A.A. Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to describe the role of information technology professionals in an organization.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to demonstrate competency in one of the three information technology concentrations.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to apply knowledge of information technology to evaluate current processes and provide meaningful input in a technology-centered team setting.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

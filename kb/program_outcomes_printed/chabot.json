@@ -1,0 +1,153 @@
+{
+ "_readme": "The learning outcomes Chabot College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Chabot College",
+ "slug": "chabot",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52748676871",
+  "52886227726"
+ ],
+ "places": "kb/program_outcomes_places/chabot.json",
+ "counts": {
+  "programs": 5,
+  "with_outcomes": 5,
+  "with_control_number": 4,
+  "outcomes": 15
+ },
+ "programs": [
+  {
+   "key": "Early Childhood Education – Associate in Science for Transfer",
+   "title": "Early Childhood Education",
+   "award": "Associate in Science for Transfer",
+   "control_number": "31250",
+   "department": null,
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6279",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon the successful completion of this program, students should be able to:",
+    "Apply ethical standards and professional behaviors that demonstrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+    "Design, implement, and evaluate environments and activities that support positive, developmental play, and learning outcomes for all children."
+   ],
+   "outcomes": [
+    "Apply ethical standards and professional behaviors that demonstrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+    "Design, implement, and evaluate environments and activities that support positive, developmental play, and learning outcomes for all children."
+   ],
+   "named": [
+    "Early Childhood Education - Associate in Science for Transfer",
+    "Program Control Number: 31250"
+   ],
+   "page_sha256": "29ce1b34939eb89cc2c0233eb1f0f6c4067d75ee675a97bdd52687835360f90e"
+  },
+  {
+   "key": "Elementary Teacher Education: Integrated Programs – Associate in Arts for Transfer",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "Associate in Arts for Transfer",
+   "control_number": "45650",
+   "department": null,
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/7074",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon the successful completion of this program, students should be able to:",
+    "Apply logic, reasoning, and problem solving.",
+    "Develop effective speaking and writing skills.",
+    "Develop creative and innovative abilities."
+   ],
+   "outcomes": [
+    "Apply logic, reasoning, and problem solving.",
+    "Develop effective speaking and writing skills.",
+    "Develop creative and innovative abilities."
+   ],
+   "named": [
+    "Elementary Teacher Education: Integrated Programs - Associate in Arts for Transfer",
+    "Program Control Number: 45650"
+   ],
+   "page_sha256": "f3dba5d1b64dbd5909977064dfe93bb553bfe1fe1ebf8f6e3fa5020d2afc0fdf"
+  },
+  {
+   "key": "Infant/Toddler Specialist – Certificate of Achievement",
+   "title": "Infant/Toddler Specialist",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6277",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon the successful completion of this program, students should be able to:",
+    "connect observed behaviors of children birth to 36 months to developmental concepts and theories",
+    "in all developmental domains and analyze the multiple contextual influences on infant and toddler development including diverse family",
+    "practices and environment;",
+    "analyze the multiple contextual influences on infant and toddler development including diverse family",
+    "practices and environment, including strategies to promote healthy relationships in the care and education of infants and toddlers and to create safe and healthy environments which meet licensing requirements and are responsive to the needs of individual infants and toddlers."
+   ],
+   "outcomes": [
+    "connect observed behaviors of children birth to 36 months to developmental concepts and theories in all developmental domains and analyze the multiple contextual influences on infant and toddler development including diverse family practices and environment;",
+    "analyze the multiple contextual influences on infant and toddler development including diverse family practices and environment, including strategies to promote healthy relationships in the care and education of infants and toddlers and to create safe and healthy environments which meet licensing requirements and are responsive to the needs of individual infants and toddlers."
+   ],
+   "named": [
+    "Infant/Toddler Specialist - Certificate of Achievement"
+   ],
+   "page_sha256": "26bece4c8c490749033749663e72ce16fd5e66b9b502709b941fa54a7dcc25c3"
+  },
+  {
+   "key": "Kinesiology – Associate in Arts for Transfer",
+   "title": "Kinesiology",
+   "award": "Associate in Arts for Transfer",
+   "control_number": "32061",
+   "department": null,
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6117",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon the successful completion of this program, students should be able to:",
+    "Recognize and evaluate the importance of physical activity in leading a healthy, functional lifestyle and in creating or increasing a sense of well-being",
+    "Exhibit interpersonal communication, cooperative relationships and social interaction within diverse and dynamic environments",
+    "Analyze the discipline of kinesiology to apply appropriate scientific and quantitative conclusions to physical activity",
+    "Demonstrate and improve fitness components along with alignment, body positioning, special awareness, or rhythm while performing exercise movements",
+    "Demonstrate professional and ethical decision-making and civic responsibility when applying knowledge of kinesiology"
+   ],
+   "outcomes": [
+    "Recognize and evaluate the importance of physical activity in leading a healthy, functional lifestyle and in creating or increasing a sense of well-being",
+    "Exhibit interpersonal communication, cooperative relationships and social interaction within diverse and dynamic environments",
+    "Analyze the discipline of kinesiology to apply appropriate scientific and quantitative conclusions to physical activity",
+    "Demonstrate and improve fitness components along with alignment, body positioning, special awareness, or rhythm while performing exercise movements",
+    "Demonstrate professional and ethical decision-making and civic responsibility when applying knowledge of kinesiology"
+   ],
+   "named": [
+    "Kinesiology - Associate in Arts for Transfer",
+    "Program Control Number: 32061"
+   ],
+   "page_sha256": "b24285f3de37a000a65e02c52e490310f0be529dc880e7b10e33ab130c694a54"
+  },
+  {
+   "key": "Pipefitting Technology – Certificate of Achievement",
+   "title": "Pipefitting Technology",
+   "award": "Certificate of Achievement",
+   "control_number": "43546",
+   "department": null,
+   "address": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6579",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon the successful completion of this program, students should be able to:",
+    "Support a safe and healthy work environment through analysis of the environment and application of safe policies and practices.",
+    "Demonstrate the skills to follow plans and blueprints, perform relevant calculations, and effectively use the tools and techniques to install, test, and maintain plumbing/pipefitting systems in accordance with industry practice, workmanship standards, and regulations.",
+    "Describe the plumbing/pipefitting systems, planning, economics, and industry conventions relevant to the work of a pipefitter."
+   ],
+   "outcomes": [
+    "Support a safe and healthy work environment through analysis of the environment and application of safe policies and practices.",
+    "Demonstrate the skills to follow plans and blueprints, perform relevant calculations, and effectively use the tools and techniques to install, test, and maintain plumbing/pipefitting systems in accordance with industry practice, workmanship standards, and regulations.",
+    "Describe the plumbing/pipefitting systems, planning, economics, and industry conventions relevant to the work of a pipefitter."
+   ],
+   "named": [
+    "Pipefitting Technology - Certificate of Achievement",
+    "Program Control Number: 43546"
+   ],
+   "page_sha256": "ee7692dd91f413f440f19a6637478f9f951fa9876ae4b16ed59b957d0e1ef628"
+  }
+ ]
+}

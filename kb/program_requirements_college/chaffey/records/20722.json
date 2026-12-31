@@ -103,7 +103,11 @@
    },
    "open_elective_units": null,
    "ge_pattern": null,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the knowledge and skills necessary to provide safe and effective nursing care.",
+    "Demonstrate the skills needed to pass the NCLEX State Board Examination.",
+    "Identify vital questions, problems or issues and communicate effectively with other members of the health care team."
+   ],
    "careers": []
   },
   "blocks": [
@@ -282,5 +286,49 @@
    "No program learning outcomes or careers are printed in the provided text."
   ]
  },
- "extracted_run": "38242003226"
+ "extracted_run": "38242003226",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_chaffey_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19128",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Nursing: Vocational",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "20722",
+   "filed_in": "kb/program_outcomes_printed/chaffey.json",
+   "key": "Nursing: Vocational – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the knowledge and skills necessary to provide safe and effective nursing care.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the skills needed to pass the NCLEX State Board Examination.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify vital questions, problems or issues and communicate effectively with other members of the health care team.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -137,7 +137,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate novice/entry-level understanding of Community Health Worker Core Consensus (3C) core competencies: Communication, Interpersonal and Relationship-Building, Service Coordination and Navigation, Capacity Building, Advocacy, Education and Facilitation, Individual and Community Assessment, Outreach, Professional Conduct, Evaluation and Research, Knowledge Base.",
+    "Demonstrate proficiency in essential computer and software skills appropriate for entry-level position in Social Work and Human Services."
+   ],
    "careers": [
     "Peer Health Educator",
     "Peer Health Promoter",
@@ -191,5 +194,43 @@
    "The text prints no program learning outcomes."
   ]
  },
- "extracted_run": "39891604919"
+ "extracted_run": "39891604919",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_berkeley_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40066",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Community Health Worker",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/berkeley_city.json",
+   "key": "Community Health Worker – Certificate of Completion"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate novice/entry-level understanding of Community Health Worker Core Consensus (3C) core competencies: Communication, Interpersonal and Relationship-Building, Service Coordination and Navigation, Capacity Building, Advocacy, Education and Facilitation, Individual and Community Assessment, Outreach, Professional Conduct, Evaluation and Research, Knowledge Base.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency in essential computer and software skills appropriate for entry-level position in Social Work and Human Services.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

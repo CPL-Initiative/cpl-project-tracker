@@ -1323,7 +1323,49 @@ def named_title(t: dict, fed, titles: dict) -> OrderedDict:
 
 
 # ── assemble ─────────────────────────────────────────────────────────────────────
-def build() -> dict:
+# A program with no catalog record at all (Sam, 2026-12-30, on Citrus College's Cal-GETC: "shouldn't we list the course cards
+# from coci but note that they aren't matched with the catalog yet?"). It holds no filed record and takes no row in
+# program_requirement_records, where it would count as a catalog record and hold the place of the real one.
+# kb/_build_state_list_programs.py writes these into the files CPL Pathways reads; the display receipt never holds one.
+STATE_FOLDER = "state_list"
+STATE_BAR = {"value": 40, "factors": {"state_list": 40}, "formula": "the state's list alone, before a catalog is read"}
+STATE_WORDS = "The courses are the state's list for this program. They are not matched with the college's catalog yet."
+
+
+def state_programs(filed: set) -> list[dict]:
+    """The state's Active programs that hold no filed record, in college and number order: college, control_number, title and
+    award as the state writes them. filed: (norm_college(college), control_number) of every filed record."""
+    sys.path.insert(0, os.path.join(ROOT, "chatbox"))
+    import build_program_courses as bpc
+    path = sorted(glob.glob(bpc.PROG_GLOB))[-1]
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    resolve = bpc.make_college_resolver(sorted({c["college"] for v in bpc.load_courses().values() for c in v}))
+    out = {}
+    for r in rows:
+        control, college = (r.get("CONTROL NUMBER") or "").strip(), resolve(r.get("COLLEGE", ""))
+        if (r.get("STATUS") or "").strip() != "Active" or not college or not control:
+            continue
+        if (norm_college(college), control) not in filed:
+            out.setdefault((college, control), {"college": college, "control_number": control,
+                                                "title": bpc.fix_moji((r.get("TITLE") or "").strip()),
+                                                "award": (r.get("AWARD") or "").strip() or None})
+    return [out[k] for k in sorted(out)]
+
+
+def state_work(filed: set) -> tuple[list, set]:
+    """state_programs() as the build's work items, each with no block, and the colleges they are at."""
+    items = []
+    for t in state_programs(filed):
+        record = {"program": {"measure": "units"}, "blocks": []}
+        items.append((t["college"], t["control_number"],
+                      {"college": t["college"], "control_number": t["control_number"], "record": record, "score": {}},
+                      {"program_title": t["title"], "award": t["award"], "catalog_year": None, "source_url": None,
+                       "checked": None, "record": record}))
+    return items, {i[0] for i in items}
+
+
+def build(state_only: bool = False) -> dict:
     map_read = json.load(open(MAP_READ))
     registry = json.load(open(REGISTRY_READ))
     ident = Identity()
@@ -1350,7 +1392,14 @@ def build() -> dict:
                      filed, json.load(open(os.path.join(ROOT, filed["source_file"]))),
                      loaded[(filed["college"], filed["control_number"])]))
     phase2 = college_records(set(loaded))
-    lists, by_code, coci = state_lists({w[3]["college"] for w in work} | {c[2]["college"] for c in phase2})
+    if state_only:
+        items, at = state_work({(norm_college(c), n) for c, n in loaded}
+                               | {(norm_college(f["college"]), f["control_number"]) for _, _, f, _ in phase2})
+        lists, by_code, coci = state_lists(at)
+        work, phase2 = [("%s_%s" % (norm_college(c), n), STATE_FOLDER, None, filed,
+                         {"closed_list": lists.get((norm_college(c), n), [])}, row) for c, n, filed, row in items], []
+    else:
+        lists, by_code, coci = state_lists({w[3]["college"] for w in work} | {c[2]["college"] for c in phase2})
     for key, path, filed, cap in phase2:
         work.append((key, "college", path, filed,
                      {"closed_list": lists.get((norm_college(filed["college"]), filed["control_number"]), []),
@@ -1557,7 +1606,7 @@ def build() -> dict:
         if drawn:
             display["state_blocks"] = drawn
         seconds = [s for code in courses for s in second.get((norm_college(college), ck(code)), [])]
-        display["gaps"] = gaps_for(college, reg.get("catalog_platform") or src.get("platform"), row.get("award") or "",
+        display["gaps"] = [] if folder == STATE_FOLDER else gaps_for(college, reg.get("catalog_platform") or src.get("platform"), row.get("award") or "",
                                    measure, filed, verdict, total, seconds,
                                    lambda code: coci_facts(coci, college, control, code))
         display["map"] = seq or map_status(college, reg)
@@ -1569,7 +1618,8 @@ def build() -> dict:
                              "reviewer": verdict}
         # One 0-100 bar and its public flags (Sam, 2026-11-28; r-no-hard-gates-confidence-bars-sam-2026-11-28):
         # kb/_program_confidence_bar.py names both fields; the Commons and CPL Pathways read them here.
-        display["checks"].update(B.checks_fields(bar_of_filed(path, filed, row)))
+        display["checks"].update({B.BAR: STATE_BAR, B.FLAGS: [B.flag("state_list_only", STATE_WORDS)]} if folder == STATE_FOLDER
+                                 else B.checks_fields(bar_of_filed(path, filed, row)))
         # The degree total a page prints with general education, where it prints no major total
         # (record shape 5, Sam's Open Asks Sheet 78 card 2): the page names it and adds nothing.
         deg = program.get("degree_total") or {}

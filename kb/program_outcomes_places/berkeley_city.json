@@ -1,0 +1,329 @@
+{
+ "_readme": "Where Berkeley City College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/berkeley_city.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Berkeley City College",
+ "slug": "berkeley_city",
+ "source": "https://bcc.curriqunet.com/catalog/view//iq/39711",
+ "read_date": "2026-12-31",
+ "read_runs": [
+  "52884192024",
+  "52701726448"
+ ],
+ "lists": [
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40014",
+   "heading": "73",
+   "outcomes": "74; 75; 76",
+   "then": null,
+   "programs": [
+    {
+     "record": "31138",
+     "title": "English",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40071",
+   "heading": "76",
+   "outcomes": "77; 78; 79",
+   "then": null,
+   "programs": [
+    {
+     "record": "31984",
+     "title": "Political Science",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39985",
+   "heading": "89",
+   "outcomes": "90; 91; 92",
+   "then": null,
+   "programs": [
+    {
+     "record": "33548",
+     "title": "Economics",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39976",
+   "heading": "76",
+   "outcomes": "77; 78; 79; 80",
+   "then": null,
+   "programs": [
+    {
+     "record": "37850",
+     "title": "Studio Arts",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39970",
+   "heading": "90",
+   "outcomes": "91; 92; 93",
+   "then": null,
+   "programs": [
+    {
+     "record": "37851",
+     "title": "Art History",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40073",
+   "heading": "87",
+   "outcomes": "88; 89; 90",
+   "then": null,
+   "programs": [
+    {
+     "record": "39386",
+     "title": "Sociology",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40065",
+   "heading": "95",
+   "outcomes": "96; 97; 98",
+   "then": null,
+   "programs": [
+    {
+     "record": "39856",
+     "title": "Anthropology",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40036",
+   "heading": "82",
+   "outcomes": "83; 84; 85; 86",
+   "then": null,
+   "programs": [
+    {
+     "record": "40244",
+     "title": "Spanish",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39984",
+   "heading": "71",
+   "outcomes": "72; 73; 74; 75",
+   "then": null,
+   "programs": [
+    {
+     "record": "41766",
+     "title": "Business Administration 2.0",
+     "award": "AS-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40068",
+   "heading": "113",
+   "outcomes": "114; 115; 116",
+   "then": null,
+   "programs": [
+    {
+     "record": "41794",
+     "title": "History",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40072",
+   "heading": "75",
+   "outcomes": "76; 77; 78",
+   "then": null,
+   "programs": [
+    {
+     "record": "41795",
+     "title": "Psychology",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40067",
+   "heading": "95",
+   "outcomes": "96; 97; 98",
+   "then": null,
+   "programs": [
+    {
+     "record": "41796",
+     "title": "Global Studies",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40015",
+   "heading": "76",
+   "outcomes": "77; 78; 79; 80",
+   "then": null,
+   "programs": [
+    {
+     "record": "41834",
+     "title": "Child and Adolescent Development",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40074",
+   "heading": "41",
+   "outcomes": "42; 43; 44",
+   "then": null,
+   "programs": [
+    {
+     "record": "41867",
+     "title": "Social and Human Service Work Readiness",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40066",
+   "heading": "43",
+   "outcomes": "44-45; 46",
+   "then": null,
+   "programs": [
+    {
+     "record": "41869",
+     "title": "Community Health Worker",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40061",
+   "heading": "68",
+   "outcomes": "69; 70; 71",
+   "then": null,
+   "programs": [
+    {
+     "record": "41902",
+     "title": "Biology",
+     "award": "AS-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40797",
+   "heading": "110",
+   "outcomes": "111; 112",
+   "then": null,
+   "programs": [
+    {
+     "record": "42381",
+     "title": "Social Work and Human Services",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40911",
+   "heading": "66",
+   "outcomes": "67; 68; 69",
+   "then": null,
+   "programs": [
+    {
+     "record": "42838",
+     "title": "Physics",
+     "award": "AS-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39972",
+   "heading": "90",
+   "outcomes": "91; 92; 93",
+   "then": null,
+   "programs": [
+    {
+     "record": "43006",
+     "title": "Communication Studies 2.0",
+     "award": "AA-T Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/41176",
+   "heading": "112",
+   "outcomes": "113; 114; 115",
+   "then": null,
+   "programs": [
+    {
+     "record": "43827",
+     "title": "Advanced Virtual Production",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "31835": "the only list the catalog prints for this transfer degree is another program's (Elementary Teacher Education: Integrated Programs, 46229)",
+  "35267": "the only list its catalog page prints is another program's (the A.A. degree in Multimedia Arts-Video Arts, 37936)"
+ },
+ "outside": {
+  "09073": "the state lists the program as approved, not active",
+  "18597": "the state lists the program as approved, not active",
+  "19267": "the state lists the program as approved, not active",
+  "19976": "its record holds no course list",
+  "41777": "the state lists the program as approved, not active",
+  "41778": "its record holds no course list",
+  "43097": "the state lists the program as approved, not active",
+  "43424": "the state lists the program as approved, not active",
+  "46221": "the state lists the program as approved, not active",
+  "46229": "the state lists the program as approved, not active"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "_readme": "The learning outcomes Solano Community College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Solano Community College",
+ "slug": "solano_community",
+ "road": "catalog_pdf",
+ "source": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%205.16.26.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52672750487"
+ ],
+ "places": "kb/program_outcomes_places/solano_community.json",
+ "text_sha256": "3bb5f5ba90fae416561e26bfaf9335017afefa38ed1e22892b6cd40d1bc956d4",
+ "counts": {
+  "programs": 0,
+  "with_outcomes": 0,
+  "with_control_number": 0,
+  "outcomes": 0
+ },
+ "programs": []
+}

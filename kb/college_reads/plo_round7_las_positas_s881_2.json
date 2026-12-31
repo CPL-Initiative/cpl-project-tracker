@@ -1,0 +1,26 @@
+{
+ "_readme": "S881, 2026-12-31, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 7 of the program outcomes: Las Positas College. Six active programs hold a catalog record with a course list and no outcomes. The catalog's own pages of all six print none (run 52886227726), so this plan looks once at the college's page of outcomes. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Las Positas College",
+ "questions": {
+  "outcomes": "What the page prints as the program's outcomes, under which heading, line for line."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.laspositascollege.edu/slo/index.php",
+   "why": "the college's page of student learning outcomes: whether it links a list of program outcomes for 2026-2027",
+   "links": "PSLO|program.{0,20}outcome|listing",
+   "links_cap": 40,
+   "follow": "(?:PSLO|program.{0,20}outcome).{0,60}(?:2026|26-27)|(?:2026|26-27).{0,60}(?:PSLO|program.{0,20}outcome)|^https?://(?=.*pslo)(?!.*(?:20(?:1[0-9]|2[0-5])|archive))"
+  }
+ ]
+}
