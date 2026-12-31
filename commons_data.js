@@ -978,6 +978,8 @@
   var OUT_SELECT = "course_code,course_title,kind,heading,lead,outcomes,shape,fingerprint,source_url,source_kind,source_system,read_run,loaded_at";
   var OUT_SOURCE = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
   function statewideRow(o) { return o.source_system === "ccn_template"; }   // kb/_statewide_objectives.py
+  /* The system an outcome was read from, in parentheses, or "" where it has no name to print (outcome_source_words.js). */
+  function sourceName(o) { var N = window.CPL_OUTCOME_SOURCE, name = N ? N.word(o.source_system) : ""; return name ? " (" + name + ")" : ""; }
   var OUT_KIND = { slo: "Student learning outcomes", objective: "Course objectives" };
   var OUT_PAGE = 500;
   var REST = (window.CPL_SUPABASE_URL || "https://hvuwhnbuahrtptokpqfh.supabase.co") + "/rest/v1";
@@ -1073,7 +1075,7 @@
     return el("section", { cls: "cdd-outblock", "data-kind": o.kind || "slo" }, [el("h5", { text: kw + " (" + fmt(items.length) + ")" }),
       o.heading && String(o.heading).toLowerCase() !== kw.toLowerCase() ? el("p", { cls: "cdd-of", text: "Printed under " + o.heading }) : null,
       o.lead ? el("p", { text: o.lead }) : null, list,
-      el("p", { cls: "cdd-of", text: "As printed in " + (statewideRow(o) ? "the statewide course outline" : (OUT_SOURCE[o.source_kind] || "the college's page") + (o.source_system ? " (" + o.source_system + ")" : "")) + (o.loaded_at ? ", read " + day(o.loaded_at) : "") + "." })]);
+      el("p", { cls: "cdd-of", text: "As printed in " + (statewideRow(o) ? "the statewide course outline" : (OUT_SOURCE[o.source_kind] || "the college's page") + sourceName(o)) + (o.loaded_at ? ", read " + day(o.loaded_at) : "") + "." })]);
   }
   function courseText(co) {
     return co.cur.length ? co.cur.map(outBlock) : [el("p", { cls: "cdd-of", "data-drill-empty": "course", text: "No SLO or objective text is collected for " + co.code + " yet." })];
