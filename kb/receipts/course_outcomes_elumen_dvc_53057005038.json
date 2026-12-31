@@ -1,0 +1,4227 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_dvc",
+ "load_run": "53057005038",
+ "reads": [
+  "kb/course_outcomes/elumen_dvc/read_53032948107_p1of1.json"
+ ],
+ "kind": "missing_slo",
+ "held_back": 988,
+ "held_back_never_posted": 1,
+ "held_back_never_posted_rows": [
+  {
+   "college": "Diablo Valley College",
+   "course_code": "INTD 050NC",
+   "kind": "objective",
+   "read_run": "53032948107",
+   "source_url": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/7d27b9b4-5e50-4ff0-a068-31ad6dafe5dc?tenant=dvc.elumenapp.com",
+   "items": 1
+  }
+ ],
+ "left_rows": [
+  {
+   "college": "Diablo Valley College",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ADJUS 120",
+    "ADJUS 121",
+    "ADJUS 122",
+    "ADJUS 124",
+    "ADJUS 125",
+    "ADJUS 126",
+    "ADJUS 130",
+    "ADJUS 139",
+    "ADJUS 203",
+    "ADJUS 221",
+    "ADJUS 222",
+    "ADJUS 230",
+    "ADJUS 250",
+    "ADJUS 260",
+    "ADJUS 270",
+    "ADJUS 281",
+    "ADJUS 284",
+    "ADJUS010NC",
+    "ADJUS020NC",
+    "ADJUS030NC",
+    "ADJUS040NC",
+    "ADJUS280",
+    "ADJUS298",
+    "ADS 102",
+    "ADS 152",
+    "ADS 154",
+    "ADS 170",
+    "ADS151",
+    "ADS168",
+    "ADS171",
+    "ADS172",
+    "ANTHR 115",
+    "ANTHR 120",
+    "ANTHR 125",
+    "ANTHR 130",
+    "ANTHR 140",
+    "ANTHR 141L",
+    "ARABC 121",
+    "ARCHI 120",
+    "ARCHI 121",
+    "ARCHI 126",
+    "ARCHI 130",
+    "ARCHI 131",
+    "ARCHI 135",
+    "ARCHI 136",
+    "ARCHI 151",
+    "ARCHI 156",
+    "ARCHI 157",
+    "ARCHI 158",
+    "ARCHI 160",
+    "ARCHI 207",
+    "ARCHI 220",
+    "ARCHI 221",
+    "ARCHI 226",
+    "ARCHI 244",
+    "ARCHI127",
+    "ART 101",
+    "ART 102",
+    "ART 105",
+    "ART 106",
+    "ART 107",
+    "ART 108",
+    "ART 109",
+    "ART 110",
+    "ART 111",
+    "ART 112",
+    "ART 114",
+    "ART 116",
+    "ART 120",
+    "ART 121",
+    "ART 126",
+    "ART 127",
+    "ART 128",
+    "ART 129",
+    "ART 130",
+    "ART 131",
+    "ART 135",
+    "ART 138",
+    "ART 139",
+    "ART 146",
+    "ART 147",
+    "ART 151",
+    "ART 152",
+    "ART 153",
+    "ART 154",
+    "ART 155",
+    "ART 156",
+    "ART 160",
+    "ART 161",
+    "ART 252",
+    "ART 253",
+    "ART 254",
+    "ART 255",
+    "ART 256",
+    "ART163",
+    "ART164",
+    "ART165",
+    "ART166",
+    "ART298",
+    "ART299",
+    "ARTDM 105",
+    "ARTDM 112",
+    "ARTDM 115",
+    "ARTDM 117",
+    "ARTDM 130",
+    "ARTDM 136",
+    "ARTDM 140",
+    "ARTDM 141",
+    "ARTDM 149",
+    "ARTDM 160",
+    "ARTDM 161",
+    "ARTDM 165",
+    "ARTDM 166",
+    "ARTDM 167",
+    "ARTDM 171",
+    "ARTDM 172",
+    "ARTDM 173",
+    "ARTDM 174",
+    "ARTDM 180",
+    "ARTDM 181",
+    "ARTDM 190",
+    "ARTDM 192",
+    "ARTDM 214",
+    "ARTDM 224",
+    "ARTDM 230",
+    "ARTDM 240",
+    "ARTDM 241",
+    "ARTDM 295",
+    "ARTDM137",
+    "ARTDM150",
+    "ARTDM298",
+    "ARTDM299",
+    "ARTHS 100",
+    "ARTHS 191",
+    "ARTHS 193",
+    "ARTHS 195",
+    "ARTHS 196",
+    "ARTHS 197",
+    "ARTHS 199",
+    "ASTRO 110",
+    "ASTRO 112",
+    "ASTRO 114",
+    "ASTRO 120",
+    "ASTRO 130",
+    "BIOL 116",
+    "BIOL 117",
+    "BIOL 119",
+    "BIOL 120",
+    "BIOL 126",
+    "BIOL 130",
+    "BIOL 131",
+    "BIOL 139",
+    "BIOL 140",
+    "BIOL 146",
+    "BIOL 161",
+    "BIOL 162",
+    "BIOL 170",
+    "BIOL 171",
+    "BIOL C1000",
+    "BIOL C1001",
+    "BUS 101",
+    "BUS 104",
+    "BUS 109",
+    "BUS 209",
+    "BUS 210",
+    "BUS 240",
+    "BUS 250",
+    "BUS 294",
+    "BUS 295",
+    "BUS 298",
+    "BUS161",
+    "BUSAC 181",
+    "BUSAC 182",
+    "BUSAC 185",
+    "BUSAC 186",
+    "BUSAC 187",
+    "BUSAC 188",
+    "BUSAC 190",
+    "BUSAC 282",
+    "BUSAC 283",
+    "BUSAC 284",
+    "BUSAC 285",
+    "BUSAC 286",
+    "BUSAC 292",
+    "BUSEN 192",
+    "BUSEN001NC",
+    "BUSEN002NC",
+    "BUSEN193",
+    "BUSMG 120",
+    "BUSMG 121",
+    "BUSMG 131",
+    "BUSMG 132",
+    "BUSMG 191",
+    "BUSMG 226",
+    "BUSMG168",
+    "BUSMK 256",
+    "BUSMK 259",
+    "BUSMK 260",
+    "BUSMK 261",
+    "BUSMK 262",
+    "BUSMK158",
+    "BUSMK255",
+    "BUSMK258",
+    "BUSMK263",
+    "BUSMK264",
+    "BUSMK265",
+    "BUSMK298",
+    "CARER 140",
+    "CARER110NC",
+    "CHEM 107",
+    "CHEM 108",
+    "CHEM 109",
+    "CHEM 120",
+    "CHEM 121",
+    "CHEM 226",
+    "CHEM 227",
+    "CHIN 121",
+    "CHIN 220",
+    "CHIN 221",
+    "CHIN120",
+    "CIS 108",
+    "CIS 116",
+    "CIS100",
+    "CIS101",
+    "CIS105",
+    "CIS106",
+    "CIS107",
+    "CIS115",
+    "CIS117",
+    "CIS118",
+    "CIS119",
+    "CIS120",
+    "CIS130",
+    "CIS132",
+    "CIS133",
+    "CIS160",
+    "CIS170",
+    "CIS180",
+    "CIS181",
+    "CIS185",
+    "CNT 103",
+    "CNT 104",
+    "CNT 106",
+    "CNT 114",
+    "CNT 120",
+    "CNT 140",
+    "CNT 148",
+    "CNT 149",
+    "CNT010NC",
+    "CNT020NC",
+    "CNT146",
+    "COMM 121",
+    "COMM 123",
+    "COMM 124",
+    "COMM 125",
+    "COMM 128",
+    "COMM 130",
+    "COMM 148",
+    "COMM 163",
+    "COMM 180",
+    "COMM C1000",
+    "COMM155",
+    "COMM298",
+    "COMSC 101",
+    "COMSC 110",
+    "COMSC 120",
+    "COMSC 140",
+    "COMSC 165",
+    "COMSC 200",
+    "COMSC 210",
+    "COMSC 230",
+    "COMSC 255",
+    "COMSC 256",
+    "COMSC 257",
+    "COMSC 260",
+    "COMSC010NC",
+    "COMSC020NC",
+    "COMSC156",
+    "COMSC240",
+    "CONST 110",
+    "CONST 114",
+    "CONST 116",
+    "CONST 124",
+    "CONST 144",
+    "CONST 170",
+    "CONST 181",
+    "CONST 182",
+    "CONST 183",
+    "CONST 192",
+    "CONST 244",
+    "CONST 266",
+    "CONST 267",
+    "CONST 273",
+    "CONST 276",
+    "CONST 298",
+    "CONST105",
+    "CONST135",
+    "CONST136",
+    "CONST215",
+    "CONST295",
+    "COUNS 100NC",
+    "COUNS 120",
+    "COUNS 120NC",
+    "COUNS 140",
+    "COUNS095NC",
+    "COUNS130NC",
+    "DANCE 162A",
+    "DANCE 168A",
+    "DANCE 168B",
+    "DANCE 170A",
+    "DANCE 170B",
+    "DANCE 200",
+    "DANCE 201",
+    "DANCE 205",
+    "DANCE 212",
+    "DANCE 213",
+    "DANCE 222",
+    "DANCE 223",
+    "DANCE 232",
+    "DANCE 233",
+    "DANCE 242",
+    "DANCE 243",
+    "DANCE 246",
+    "DANCE 247",
+    "DANCE 250",
+    "DENHY101",
+    "DENHY101NC",
+    "DENHY120",
+    "DENHY121A",
+    "DENHY121B",
+    "DENHY122A",
+    "DENHY122B",
+    "DENHY123",
+    "DENHY124",
+    "DENHY125",
+    "DENHY126",
+    "DENHY127",
+    "DENHY128",
+    "DENHY129",
+    "DENHY131",
+    "DENHY133",
+    "DENHY134",
+    "DENHY135",
+    "DENHY136",
+    "DENHY219",
+    "DENHY223",
+    "DENHY225",
+    "DENHY226",
+    "DENHY230A",
+    "DENHY230B",
+    "DENHY231A",
+    "DENHY231B",
+    "DENHY290",
+    "DENTL110NC",
+    "DENTL120NC",
+    "DENTL160",
+    "DENTL171",
+    "DENTL173",
+    "DENTL174",
+    "DENTL176",
+    "DENTL180",
+    "DENTL182",
+    "DENTL183",
+    "DENTL184",
+    "DRAMA 111",
+    "DRAMA 112",
+    "DRAMA 113",
+    "DRAMA 122",
+    "DRAMA 123",
+    "DRAMA 124",
+    "DRAMA 125",
+    "DRAMA 127",
+    "DRAMA 130",
+    "DRAMA 139",
+    "DRAMA 142",
+    "DRAMA 150",
+    "DRAMA 170",
+    "DRAMA 171",
+    "DRAMA 200",
+    "DRAMA 201",
+    "DRAMA 202",
+    "DRAMA 270",
+    "DRAMA 275",
+    "DRAMA 295",
+    "DRAMA 299",
+    "DRAMA126",
+    "ECE 123",
+    "ECE 124",
+    "ECE 125",
+    "ECE 126",
+    "ECE 130",
+    "ECE 144",
+    "ECE 249",
+    "ECE 250",
+    "ECE100",
+    "ECE101",
+    "ECE102",
+    "ECE103",
+    "ECE104",
+    "ECE105",
+    "ECE106",
+    "ECE110",
+    "ECE111",
+    "ECE112",
+    "ECE113",
+    "ECE114",
+    "ECE128",
+    "ECE129",
+    "ECE230",
+    "ECE231",
+    "ECE241",
+    "ECE242",
+    "ECE243",
+    "ECE244",
+    "ECE251",
+    "ECE252",
+    "ECE253",
+    "ECE254",
+    "ECE255",
+    "ECE269",
+    "ECE295",
+    "ECE298",
+    "ECON 101",
+    "ECON 200",
+    "ECON 210",
+    "ECON C2001",
+    "ECON C2002",
+    "EDUC 120",
+    "EDUSP 101",
+    "EDUSP 102",
+    "EDUSP 103",
+    "EET 100",
+    "EET 101",
+    "EET 105",
+    "EET 107",
+    "EET 116",
+    "EET 130",
+    "EET 140",
+    "EET 155",
+    "EET 210",
+    "EET 220",
+    "EET 230",
+    "EET 266",
+    "EET 267",
+    "EET 268",
+    "ENGIN 110",
+    "ENGIN 120",
+    "ENGIN 121",
+    "ENGIN 130",
+    "ENGIN 131",
+    "ENGIN 135",
+    "ENGIN 136",
+    "ENGIN 140",
+    "ENGIN 230",
+    "ENGIN 240",
+    "ENGIN 255",
+    "ENGIN 257",
+    "ENGL 122AL",
+    "ENGL 123A",
+    "ENGL 124",
+    "ENGL 126A",
+    "ENGL 151",
+    "ENGL 152",
+    "ENGL 153",
+    "ENGL 154",
+    "ENGL 163",
+    "ENGL 164",
+    "ENGL 166",
+    "ENGL 167",
+    "ENGL 168",
+    "ENGL 170",
+    "ENGL 173",
+    "ENGL 175",
+    "ENGL 176",
+    "ENGL 177",
+    "ENGL 178",
+    "ENGL 180",
+    "ENGL 190",
+    "ENGL 222",
+    "ENGL 223",
+    "ENGL 224",
+    "ENGL 225",
+    "ENGL 252",
+    "ENGL 253",
+    "ENGL 262",
+    "ENGL 263",
+    "ENGL 272",
+    "ENGL 273",
+    "ENGL C1000",
+    "ENGL C1000E",
+    "ENGL C1001",
+    "ENGL C1002",
+    "ENGTC 108",
+    "ENGTC 110",
+    "ENGTC 111",
+    "ENGTC 119",
+    "ENGTC 126",
+    "ENGTC 160",
+    "ENGTC 165",
+    "ENGTC 166",
+    "ENGTC 168",
+    "ENGTC 175",
+    "ENGTC 176",
+    "ENGTC 180",
+    "ENGTC 226",
+    "ENGTC 268",
+    "ENGTC128",
+    "ENGTC138",
+    "ENGTC162",
+    "ENSYS120",
+    "ESL030NC",
+    "ESL031NC",
+    "ESL032NC",
+    "ESL040NC",
+    "ESL041NC",
+    "ESL065NC",
+    "ESL067NC",
+    "ESL070NC",
+    "ESL075NC",
+    "ESL077NC",
+    "ESL080NC",
+    "ESL085NC",
+    "ESL087NC",
+    "ESL090NC",
+    "ESL095NC",
+    "ESL097ANC",
+    "ESL100NC",
+    "ESL110NC",
+    "ESL111NC",
+    "ESL112NC",
+    "ESL113NC",
+    "ESL115NC",
+    "ESL117ANC",
+    "ETHN 101",
+    "ETHN 108",
+    "ETHN 120",
+    "ETHN 160",
+    "FRNCH 121",
+    "FRNCH 220",
+    "FRNCH 221",
+    "FRNCH 230",
+    "FRNCH 231",
+    "FRNCH120",
+    "FTVE 120",
+    "FTVE 130",
+    "FTVE 132",
+    "FTVE 140",
+    "FTVE 141",
+    "FTVE 150",
+    "FTVE 160",
+    "FTVE 161",
+    "FTVE 165",
+    "FTVE 166",
+    "FTVE 200",
+    "FTVE 205",
+    "FTVE 210",
+    "FTVE 240",
+    "FTVE 260",
+    "FTVE 280",
+    "FTVE 281",
+    "FTVE 282",
+    "FTVE 283",
+    "FTVE 295",
+    "GEOG 120",
+    "GEOG 121",
+    "GEOG 122",
+    "GEOG 124",
+    "GEOG 125",
+    "GEOG 126",
+    "GEOG 129",
+    "GEOG 130",
+    "GEOG 135",
+    "GEOG 140",
+    "GEOG 141",
+    "GEOG 160",
+    "GEOG 162",
+    "GEOG 164",
+    "GEOG 165",
+    "GEOL 120",
+    "GEOL 121",
+    "GEOL 122",
+    "GEOL 124",
+    "GEOL 125",
+    "GEOL 130",
+    "GEOL 140",
+    "GEOL135",
+    "GRMAN 121",
+    "GRMAN 220",
+    "GRMAN 221",
+    "GRMAN 230",
+    "GRMAN 231",
+    "GRMAN120",
+    "HIST 122",
+    "HIST 124",
+    "HIST 125",
+    "HIST 126",
+    "HIST 127",
+    "HIST 128",
+    "HIST 129",
+    "HIST 135",
+    "HIST 136",
+    "HIST 140",
+    "HIST 141",
+    "HIST 142",
+    "HIST 150",
+    "HIST 151",
+    "HIST 170",
+    "HIST 171",
+    "HIST 180",
+    "HIST 181",
+    "HIST C1001",
+    "HIST C1002",
+    "HORT 110",
+    "HORT 111",
+    "HORT 112",
+    "HORT 113",
+    "HORT 114",
+    "HORT 120",
+    "HORT 121",
+    "HORT 125",
+    "HORT 148L",
+    "HORT 151",
+    "HORT 152",
+    "HORT 160",
+    "HORT 163",
+    "HORT 168",
+    "HORT 170",
+    "HORT 179",
+    "HORT 183",
+    "HORT 185",
+    "HORT 187",
+    "HORT 298",
+    "HORT171",
+    "HORT295",
+    "HOSP 100",
+    "HOSP 110",
+    "HOSP 121",
+    "HOSP 130",
+    "HOSP 161",
+    "HOSP 165",
+    "HOSP 166",
+    "HOSP 171",
+    "HOSP 181",
+    "HOSP 185",
+    "HOSP 186",
+    "HOSP 238",
+    "HOSP 239",
+    "HOSP 261",
+    "HOSP 266",
+    "HOSP 267",
+    "HOSP 281",
+    "HOSP 282",
+    "HOSP 285",
+    "HUMAN 105",
+    "HUMAN 108",
+    "HUMAN 110",
+    "HUMAN 111",
+    "HUMAN 112",
+    "HUMAN 115",
+    "HUMAN 116",
+    "HUMAN 118",
+    "HUMAN 123",
+    "HUMAN 124",
+    "IDSGN 120",
+    "IDSGN105",
+    "IDSGN107",
+    "IDSGN121",
+    "IDSGN131",
+    "IDSGN220",
+    "IDSGN221",
+    "INTD080NC",
+    "INTD081NC",
+    "ITAL 121",
+    "ITAL 220",
+    "ITAL 221",
+    "ITAL 230",
+    "ITAL 231",
+    "ITAL120",
+    "JAPAN 121",
+    "JAPAN 220",
+    "JAPAN 221",
+    "JAPAN120",
+    "JAPAN130",
+    "JAPAN131",
+    "JAPAN132",
+    "JRNAL 110",
+    "JRNAL 120",
+    "JRNAL 126",
+    "JRNAL 127",
+    "JRNAL 130",
+    "KINES 100",
+    "KINES 210",
+    "KINES 220",
+    "KINES 222",
+    "KINES 223",
+    "KINES 230",
+    "KINES 232",
+    "KINES 234",
+    "KINES 235",
+    "KINES 236",
+    "KINES 237",
+    "KINES 238",
+    "KINES 240",
+    "KINES 242",
+    "KINES 246",
+    "KINES 247",
+    "KINES 248",
+    "KINES 249",
+    "KINES 250",
+    "KINES 252",
+    "KINES 254",
+    "KINES 255",
+    "KINES110",
+    "KINES112",
+    "KINES114",
+    "KINES116",
+    "KINES118",
+    "KINES120",
+    "KNACT 100A",
+    "KNACT 100B",
+    "KNACT 102A",
+    "KNACT 102B",
+    "KNACT 110A",
+    "KNACT 110B",
+    "KNACT 110C",
+    "KNACT 120",
+    "KNACT 122A",
+    "KNACT 122B",
+    "KNACT 124A",
+    "KNACT 124B",
+    "KNACT 130A",
+    "KNACT 130B",
+    "KNACT 132",
+    "KNACT 140",
+    "KNACT 146A",
+    "KNACT 146B",
+    "KNACT 146C",
+    "KNACT 146D",
+    "KNACT 148A",
+    "KNACT 148B",
+    "KNACT 160A",
+    "KNACT 160B",
+    "KNACT 164A",
+    "KNACT 164B",
+    "KNACT 166A",
+    "KNACT 166B",
+    "KNACT 168A",
+    "KNACT 168B",
+    "KNACT 170A",
+    "KNACT 170B",
+    "KNACT 174A",
+    "KNACT 174B",
+    "KNACT 176A",
+    "KNACT 176B",
+    "KNACT 178A",
+    "KNACT 178B",
+    "KNACT 182A",
+    "KNACT 182B",
+    "KNACT 182C",
+    "KNACT 195A",
+    "KNACT 195B",
+    "KNACT 195C",
+    "KNACT 210",
+    "KNACT 220",
+    "KNACT 224",
+    "LT101",
+    "LT102",
+    "LT104",
+    "LT105",
+    "LT106",
+    "LT107",
+    "LT110",
+    "LT111",
+    "LT121",
+    "LT150",
+    "LT295",
+    "MATH 121",
+    "MATH 124",
+    "MATH 125",
+    "MATH 135",
+    "MATH 135L",
+    "MATH 181",
+    "MATH 181L",
+    "MATH 182",
+    "MATH 183",
+    "MATH 191",
+    "MATH 191L",
+    "MATH 192",
+    "MATH 193",
+    "MATH 194",
+    "MATH 195",
+    "MATH 289",
+    "MATH 292",
+    "MATH 294",
+    "MATH002NC",
+    "MATH003NC",
+    "MATH004NC",
+    "MATH092",
+    "MUSIC 100",
+    "MUSIC 103",
+    "MUSIC 110",
+    "MUSIC 112",
+    "MUSIC 117",
+    "MUSIC 118",
+    "MUSIC 119",
+    "MUSIC 121",
+    "MUSIC 122",
+    "MUSIC 123",
+    "MUSIC 127",
+    "MUSIC 128",
+    "MUSIC 129",
+    "MUSIC 135",
+    "MUSIC 136",
+    "MUSIC 137",
+    "MUSIC 140",
+    "MUSIC 150",
+    "MUSIC 151",
+    "MUSIC 152",
+    "MUSIC 160",
+    "MUSIC 162",
+    "MUSIC 166",
+    "MUSIC 168",
+    "MUSIC 170",
+    "MUSIC 171",
+    "MUSIC 176",
+    "MUSIC 179",
+    "MUSIC 180",
+    "MUSIC 188",
+    "MUSIC 221",
+    "MUSIC 222",
+    "MUSIC 223",
+    "MUSIC 240",
+    "MUSIC 250",
+    "MUSIC 251",
+    "MUSIC 252",
+    "MUSIC 256",
+    "MUSIC 290",
+    "MUSIC262",
+    "MUSX 100",
+    "MUSX 101",
+    "MUSX 110",
+    "MUSX 120",
+    "MUSX 124",
+    "MUSX 172",
+    "MUSX 173",
+    "MUSX 174",
+    "MUSX 175",
+    "MUSX 176",
+    "MUSX 177",
+    "MUSX 178",
+    "MUSX 181",
+    "MUSX 182",
+    "MUSX 183",
+    "MUSX 221",
+    "MUSX 282",
+    "MUSX 295",
+    "MUSX125",
+    "MUSX270",
+    "NUTRI 100",
+    "NUTRI 120",
+    "NUTRI 130",
+    "NUTRI 160",
+    "NUTRI 170",
+    "NUTRI115",
+    "OCEAN 101",
+    "OCEAN 102",
+    "PERSN 121",
+    "PH 100",
+    "PH 124",
+    "PH 126",
+    "PH 127",
+    "PH 128",
+    "PH 130",
+    "PH 132",
+    "PH 135",
+    "PH 137",
+    "PH 140",
+    "PH 145",
+    "PH 152",
+    "PH 170",
+    "PH 230",
+    "PH 250",
+    "PH200",
+    "PH201",
+    "PH202",
+    "PH295",
+    "PHILO 120",
+    "PHILO 122",
+    "PHILO 130",
+    "PHILO 141",
+    "PHILO 145",
+    "PHILO 160",
+    "PHILO 170",
+    "PHILO 220",
+    "PHILO 224",
+    "PHILO 225",
+    "PHYS 110",
+    "PHYS 112",
+    "PHYS 120",
+    "PHYS 121",
+    "PHYS 124",
+    "PHYS 125",
+    "PHYS 129",
+    "PHYS 130",
+    "PHYS 230",
+    "PHYS 231",
+    "PHYSC 112",
+    "PLUMB 110",
+    "PLUMB 111",
+    "PLUMB 112",
+    "PLUMB 113",
+    "PLUMB 115",
+    "PLUMB 116",
+    "PLUMB 117",
+    "PLUMB 118",
+    "PLUMB 119",
+    "PLUMB 120",
+    "PLUMB 121",
+    "PLUMB 122",
+    "PLUMB 123",
+    "PLUMB 124",
+    "PLUMB 128",
+    "PLUMB 129",
+    "POLS 120",
+    "POLS 122",
+    "POLS 123",
+    "POLS 127",
+    "POLS 151",
+    "POLS 210",
+    "POLS 220",
+    "POLS 240",
+    "POLS 250",
+    "POLS 260",
+    "POLS C1000",
+    "PSYC 122",
+    "PSYC 130",
+    "PSYC 140",
+    "PSYC 141",
+    "PSYC 145",
+    "PSYC 160",
+    "PSYC 190",
+    "PSYC 195",
+    "PSYC 200",
+    "PSYC 214",
+    "PSYC 215",
+    "PSYC 220",
+    "PSYC 225",
+    "PSYC 230",
+    "PSYC 240",
+    "PSYC C1000",
+    "RE 162",
+    "RE160",
+    "RE161",
+    "RE163",
+    "RE165",
+    "RE167",
+    "RUSS 121",
+    "RUSS 220",
+    "RUSS 221",
+    "RUSS120",
+    "SIGN 282",
+    "SIGN 283",
+    "SIGN280",
+    "SIGN281",
+    "SOCIO 121",
+    "SOCIO 122",
+    "SOCIO 123",
+    "SOCIO 124",
+    "SOCIO 125",
+    "SOCIO 131",
+    "SOCIO 135",
+    "SOCSC 101",
+    "SOCSC 111",
+    "SOCSC 120",
+    "SOCSC 123",
+    "SOCSC 130",
+    "SOCSC 220",
+    "SPAN 121",
+    "SPAN 150",
+    "SPAN 220",
+    "SPAN 221",
+    "SPAN 230",
+    "SPAN 231",
+    "SPAN120",
+    "STAT C1000",
+    "STAT C1000E",
+    "WRKX 170"
+   ]
+  }
+ ],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 531,
+ "inserted": 531,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 227314,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 100"
+  },
+  {
+   "id": 227315,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 127"
+  },
+  {
+   "id": 227316,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 150"
+  },
+  {
+   "id": 227317,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 190"
+  },
+  {
+   "id": 227318,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 192"
+  },
+  {
+   "id": 227319,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 194"
+  },
+  {
+   "id": 227320,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 206"
+  },
+  {
+   "id": 227321,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 295"
+  },
+  {
+   "id": 227322,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 296"
+  },
+  {
+   "id": 227323,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 299"
+  },
+  {
+   "id": 227324,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADS 150"
+  },
+  {
+   "id": 227325,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADS 299"
+  },
+  {
+   "id": 227326,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ANTHR 135"
+  },
+  {
+   "id": 227327,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ANTHR 155"
+  },
+  {
+   "id": 227328,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ANTHR 298"
+  },
+  {
+   "id": 227329,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ANTHR 299"
+  },
+  {
+   "id": 227330,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARABC 120"
+  },
+  {
+   "id": 227331,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARABC 150"
+  },
+  {
+   "id": 227332,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARABC 299"
+  },
+  {
+   "id": 227333,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARCHI 110"
+  },
+  {
+   "id": 227334,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARCHI 119"
+  },
+  {
+   "id": 227335,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARCHI 150"
+  },
+  {
+   "id": 227336,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARCHI 296"
+  },
+  {
+   "id": 227337,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARCHI 298"
+  },
+  {
+   "id": 227338,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARCHI 299"
+  },
+  {
+   "id": 227339,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARCLA 120"
+  },
+  {
+   "id": 227340,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARCLA 121"
+  },
+  {
+   "id": 227341,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARCLA 130"
+  },
+  {
+   "id": 227342,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ART 103"
+  },
+  {
+   "id": 227343,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ART 115"
+  },
+  {
+   "id": 227344,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ART 144"
+  },
+  {
+   "id": 227345,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ART 145"
+  },
+  {
+   "id": 227346,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ART 148"
+  },
+  {
+   "id": 227347,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ART 149"
+  },
+  {
+   "id": 227348,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ART 150"
+  },
+  {
+   "id": 227349,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ART 250"
+  },
+  {
+   "id": 227350,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARTDM 102"
+  },
+  {
+   "id": 227351,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARTDM 138"
+  },
+  {
+   "id": 227352,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARTDM 231"
+  },
+  {
+   "id": 227353,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARTDM 243"
+  },
+  {
+   "id": 227354,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARTDM 296"
+  },
+  {
+   "id": 227355,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARTDM100"
+  },
+  {
+   "id": 227356,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARTDM101"
+  },
+  {
+   "id": 227357,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARTDM170"
+  },
+  {
+   "id": 227358,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARTHS 190"
+  },
+  {
+   "id": 227359,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARTHS 299"
+  },
+  {
+   "id": 227360,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ASTRO 298"
+  },
+  {
+   "id": 227361,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ASTRO 299"
+  },
+  {
+   "id": 227362,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BIOL 150"
+  },
+  {
+   "id": 227363,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BIOL 299"
+  },
+  {
+   "id": 227364,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BIOSC 107"
+  },
+  {
+   "id": 227365,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUS 103"
+  },
+  {
+   "id": 227366,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUS 150"
+  },
+  {
+   "id": 227367,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUS 261"
+  },
+  {
+   "id": 227368,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUS 296"
+  },
+  {
+   "id": 227369,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUS 299"
+  },
+  {
+   "id": 227370,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUSAC 150"
+  },
+  {
+   "id": 227371,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUSAC 290"
+  },
+  {
+   "id": 227372,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUSAC 293"
+  },
+  {
+   "id": 227373,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUSAC 294"
+  },
+  {
+   "id": 227374,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUSAC 299"
+  },
+  {
+   "id": 227375,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUSMG 150"
+  },
+  {
+   "id": 227376,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUSMG 174"
+  },
+  {
+   "id": 227377,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUSMK 150"
+  },
+  {
+   "id": 227378,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CARER 100"
+  },
+  {
+   "id": 227379,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CARER 101"
+  },
+  {
+   "id": 227380,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CARER 110"
+  },
+  {
+   "id": 227381,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CARER 120"
+  },
+  {
+   "id": 227382,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CARER 130"
+  },
+  {
+   "id": 227383,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CARER 150"
+  },
+  {
+   "id": 227384,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CHEM 150"
+  },
+  {
+   "id": 227385,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CHEM 298"
+  },
+  {
+   "id": 227386,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CHEM 299"
+  },
+  {
+   "id": 227387,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CHIN 150"
+  },
+  {
+   "id": 227388,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CHIN 298"
+  },
+  {
+   "id": 227389,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CHIN 299"
+  },
+  {
+   "id": 227390,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CIS 140"
+  },
+  {
+   "id": 227391,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CIS 150"
+  },
+  {
+   "id": 227392,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CNT 101"
+  },
+  {
+   "id": 227393,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CNT 102"
+  },
+  {
+   "id": 227394,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CNT 150"
+  },
+  {
+   "id": 227395,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CNT 296"
+  },
+  {
+   "id": 227396,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMM 299"
+  },
+  {
+   "id": 227397,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMSC 150"
+  },
+  {
+   "id": 227398,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMSC 171"
+  },
+  {
+   "id": 227399,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMSC 172"
+  },
+  {
+   "id": 227400,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMSC 175"
+  },
+  {
+   "id": 227401,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMSC 178"
+  },
+  {
+   "id": 227402,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMSC 275"
+  },
+  {
+   "id": 227403,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMSC 276"
+  },
+  {
+   "id": 227404,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMSC 277"
+  },
+  {
+   "id": 227405,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMSC 295"
+  },
+  {
+   "id": 227406,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMSC 296"
+  },
+  {
+   "id": 227407,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CONST 101"
+  },
+  {
+   "id": 227408,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CONST 150"
+  },
+  {
+   "id": 227409,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CONST 180"
+  },
+  {
+   "id": 227410,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CONST 191"
+  },
+  {
+   "id": 227411,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CONST 245"
+  },
+  {
+   "id": 227412,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CONST 299"
+  },
+  {
+   "id": 227413,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COUNS 075"
+  },
+  {
+   "id": 227414,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COUNS 095"
+  },
+  {
+   "id": 227415,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COUNS 096"
+  },
+  {
+   "id": 227416,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COUNS 100"
+  },
+  {
+   "id": 227417,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COUNS 125"
+  },
+  {
+   "id": 227418,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COUNS 130"
+  },
+  {
+   "id": 227419,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COUNS 150"
+  },
+  {
+   "id": 227420,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COUNS 155"
+  },
+  {
+   "id": 227421,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 100"
+  },
+  {
+   "id": 227422,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 105"
+  },
+  {
+   "id": 227423,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 110"
+  },
+  {
+   "id": 227424,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 123"
+  },
+  {
+   "id": 227425,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 124"
+  },
+  {
+   "id": 227426,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 127"
+  },
+  {
+   "id": 227427,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 129"
+  },
+  {
+   "id": 227428,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 130"
+  },
+  {
+   "id": 227429,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 131"
+  },
+  {
+   "id": 227430,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 150"
+  },
+  {
+   "id": 227431,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 153"
+  },
+  {
+   "id": 227432,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 160"
+  },
+  {
+   "id": 227433,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 161"
+  },
+  {
+   "id": 227434,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 163"
+  },
+  {
+   "id": 227435,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 175"
+  },
+  {
+   "id": 227436,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 176"
+  },
+  {
+   "id": 227437,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 178"
+  },
+  {
+   "id": 227438,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 182"
+  },
+  {
+   "id": 227439,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 185"
+  },
+  {
+   "id": 227440,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 192"
+  },
+  {
+   "id": 227441,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 195"
+  },
+  {
+   "id": 227442,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 201"
+  },
+  {
+   "id": 227443,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 202"
+  },
+  {
+   "id": 227444,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 209"
+  },
+  {
+   "id": 227445,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 210"
+  },
+  {
+   "id": 227446,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 212"
+  },
+  {
+   "id": 227447,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 216"
+  },
+  {
+   "id": 227448,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 224"
+  },
+  {
+   "id": 227449,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 228"
+  },
+  {
+   "id": 227450,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 281"
+  },
+  {
+   "id": 227451,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 295"
+  },
+  {
+   "id": 227452,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 296"
+  },
+  {
+   "id": 227453,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 298"
+  },
+  {
+   "id": 227454,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN 299"
+  },
+  {
+   "id": 227455,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN157"
+  },
+  {
+   "id": 227456,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN177"
+  },
+  {
+   "id": 227457,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN230A"
+  },
+  {
+   "id": 227458,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN230B"
+  },
+  {
+   "id": 227459,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN235A"
+  },
+  {
+   "id": 227460,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN235B"
+  },
+  {
+   "id": 227461,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN240A"
+  },
+  {
+   "id": 227462,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN240B"
+  },
+  {
+   "id": 227463,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "CULN240C"
+  },
+  {
+   "id": 227464,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 100"
+  },
+  {
+   "id": 227465,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 105A"
+  },
+  {
+   "id": 227466,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 105B"
+  },
+  {
+   "id": 227467,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 110A"
+  },
+  {
+   "id": 227468,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 110B"
+  },
+  {
+   "id": 227469,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 120A"
+  },
+  {
+   "id": 227470,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 120B"
+  },
+  {
+   "id": 227471,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 130A"
+  },
+  {
+   "id": 227472,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 130B"
+  },
+  {
+   "id": 227473,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 150"
+  },
+  {
+   "id": 227474,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 160A"
+  },
+  {
+   "id": 227475,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 160B"
+  },
+  {
+   "id": 227476,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 162B"
+  },
+  {
+   "id": 227477,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 164A"
+  },
+  {
+   "id": 227478,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 164B"
+  },
+  {
+   "id": 227479,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 166"
+  },
+  {
+   "id": 227480,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 169A"
+  },
+  {
+   "id": 227481,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 214"
+  },
+  {
+   "id": 227482,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 216"
+  },
+  {
+   "id": 227483,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 224"
+  },
+  {
+   "id": 227484,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 234"
+  },
+  {
+   "id": 227485,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 244"
+  },
+  {
+   "id": 227486,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 245"
+  },
+  {
+   "id": 227487,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 248"
+  },
+  {
+   "id": 227488,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 249"
+  },
+  {
+   "id": 227489,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 256"
+  },
+  {
+   "id": 227490,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 257"
+  },
+  {
+   "id": 227491,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 298"
+  },
+  {
+   "id": 227492,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DANCE 299"
+  },
+  {
+   "id": 227493,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DENHY 150"
+  },
+  {
+   "id": 227494,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DENHY 298"
+  },
+  {
+   "id": 227495,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DENHY 299"
+  },
+  {
+   "id": 227496,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DENTL 110"
+  },
+  {
+   "id": 227497,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DENTL 120"
+  },
+  {
+   "id": 227498,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DENTL 150"
+  },
+  {
+   "id": 227499,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DENTL 298"
+  },
+  {
+   "id": 227500,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DENTL 299"
+  },
+  {
+   "id": 227501,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DRAMA 114"
+  },
+  {
+   "id": 227502,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DRAMA 128"
+  },
+  {
+   "id": 227503,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DRAMA 129"
+  },
+  {
+   "id": 227504,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DRAMA 131"
+  },
+  {
+   "id": 227505,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DRAMA 155"
+  },
+  {
+   "id": 227506,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DRAMA 157"
+  },
+  {
+   "id": 227507,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DRAMA 230"
+  },
+  {
+   "id": 227508,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DRAMA 260"
+  },
+  {
+   "id": 227509,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DRAMA 296"
+  },
+  {
+   "id": 227510,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "DRAMA 298"
+  },
+  {
+   "id": 227511,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ECE 237"
+  },
+  {
+   "id": 227512,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ECE 240"
+  },
+  {
+   "id": 227513,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ECE 296"
+  },
+  {
+   "id": 227514,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ECE 299"
+  },
+  {
+   "id": 227515,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ECON 255"
+  },
+  {
+   "id": 227516,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ECON 298"
+  },
+  {
+   "id": 227517,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ECON 299"
+  },
+  {
+   "id": 227518,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "EDUC 121"
+  },
+  {
+   "id": 227519,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "EDUSP 295"
+  },
+  {
+   "id": 227520,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "EDUSP 296"
+  },
+  {
+   "id": 227521,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "EET 297"
+  },
+  {
+   "id": 227522,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "EET 299"
+  },
+  {
+   "id": 227523,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGIN 150"
+  },
+  {
+   "id": 227524,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGIN 210"
+  },
+  {
+   "id": 227525,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGIN 298"
+  },
+  {
+   "id": 227526,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGIN 299"
+  },
+  {
+   "id": 227527,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 090"
+  },
+  {
+   "id": 227528,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 095"
+  },
+  {
+   "id": 227529,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 121"
+  },
+  {
+   "id": 227530,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 122AM"
+  },
+  {
+   "id": 227531,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 122M"
+  },
+  {
+   "id": 227532,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 122X"
+  },
+  {
+   "id": 227533,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 123"
+  },
+  {
+   "id": 227534,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 140A"
+  },
+  {
+   "id": 227535,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 140B"
+  },
+  {
+   "id": 227536,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 140C"
+  },
+  {
+   "id": 227537,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 140D"
+  },
+  {
+   "id": 227538,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 155"
+  },
+  {
+   "id": 227539,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 162"
+  },
+  {
+   "id": 227540,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 172"
+  },
+  {
+   "id": 227541,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL 298"
+  },
+  {
+   "id": 227542,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL091NC"
+  },
+  {
+   "id": 227543,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGL140"
+  },
+  {
+   "id": 227544,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGTC 123"
+  },
+  {
+   "id": 227545,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENGTC129"
+  },
+  {
+   "id": 227546,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENSYS125"
+  },
+  {
+   "id": 227547,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENSYS130"
+  },
+  {
+   "id": 227548,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENSYS150"
+  },
+  {
+   "id": 227549,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENSYS230"
+  },
+  {
+   "id": 227550,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENSYS299"
+  },
+  {
+   "id": 227551,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ENVSC 100"
+  },
+  {
+   "id": 227552,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 010NC"
+  },
+  {
+   "id": 227553,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 060"
+  },
+  {
+   "id": 227554,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 060NC"
+  },
+  {
+   "id": 227555,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 065"
+  },
+  {
+   "id": 227556,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 067"
+  },
+  {
+   "id": 227557,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 070"
+  },
+  {
+   "id": 227558,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 075"
+  },
+  {
+   "id": 227559,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 077"
+  },
+  {
+   "id": 227560,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 080"
+  },
+  {
+   "id": 227561,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 085"
+  },
+  {
+   "id": 227562,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 087"
+  },
+  {
+   "id": 227563,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 090"
+  },
+  {
+   "id": 227564,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 091"
+  },
+  {
+   "id": 227565,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 095"
+  },
+  {
+   "id": 227566,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 097A"
+  },
+  {
+   "id": 227567,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 100"
+  },
+  {
+   "id": 227568,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 110"
+  },
+  {
+   "id": 227569,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 111"
+  },
+  {
+   "id": 227570,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 112"
+  },
+  {
+   "id": 227571,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 113"
+  },
+  {
+   "id": 227572,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 115"
+  },
+  {
+   "id": 227573,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ESL 117A"
+  },
+  {
+   "id": 227574,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "FRNCH 150"
+  },
+  {
+   "id": 227575,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "FRNCH 298"
+  },
+  {
+   "id": 227576,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "FRNCH 299"
+  },
+  {
+   "id": 227577,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "FTVE 142"
+  },
+  {
+   "id": 227578,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "FTVE 296"
+  },
+  {
+   "id": 227579,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "FTVE 298"
+  },
+  {
+   "id": 227580,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "FTVE 299"
+  },
+  {
+   "id": 227581,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "GEOG 150"
+  },
+  {
+   "id": 227582,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "GEOG 295"
+  },
+  {
+   "id": 227583,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "GEOG 298"
+  },
+  {
+   "id": 227584,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "GEOG 299"
+  },
+  {
+   "id": 227585,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "GEOL 298"
+  },
+  {
+   "id": 227586,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "GEOL 299"
+  },
+  {
+   "id": 227587,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "GRMAN 150"
+  },
+  {
+   "id": 227588,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "GRMAN 299"
+  },
+  {
+   "id": 227589,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HIST 155"
+  },
+  {
+   "id": 227590,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HIST 298"
+  },
+  {
+   "id": 227591,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HIST 299"
+  },
+  {
+   "id": 227592,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HORT 150"
+  },
+  {
+   "id": 227593,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HORT 296"
+  },
+  {
+   "id": 227594,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HORT 299"
+  },
+  {
+   "id": 227595,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HOSP 135"
+  },
+  {
+   "id": 227596,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HOSP 155"
+  },
+  {
+   "id": 227597,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HOSP 295"
+  },
+  {
+   "id": 227598,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HOSP 298"
+  },
+  {
+   "id": 227599,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HOSP 299"
+  },
+  {
+   "id": 227600,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HUMAN 298"
+  },
+  {
+   "id": 227601,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HUMAN 299"
+  },
+  {
+   "id": 227602,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 110"
+  },
+  {
+   "id": 227603,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 111"
+  },
+  {
+   "id": 227604,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 112"
+  },
+  {
+   "id": 227605,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 113"
+  },
+  {
+   "id": 227606,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 114"
+  },
+  {
+   "id": 227607,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 115"
+  },
+  {
+   "id": 227608,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 116"
+  },
+  {
+   "id": 227609,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 117"
+  },
+  {
+   "id": 227610,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 118"
+  },
+  {
+   "id": 227611,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 119"
+  },
+  {
+   "id": 227612,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 120"
+  },
+  {
+   "id": 227613,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 121"
+  },
+  {
+   "id": 227614,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 122"
+  },
+  {
+   "id": 227615,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 123"
+  },
+  {
+   "id": 227616,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 124"
+  },
+  {
+   "id": 227617,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 125"
+  },
+  {
+   "id": 227618,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 126"
+  },
+  {
+   "id": 227619,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 127"
+  },
+  {
+   "id": 227620,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 128"
+  },
+  {
+   "id": 227621,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 129"
+  },
+  {
+   "id": 227622,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 210"
+  },
+  {
+   "id": 227623,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 222"
+  },
+  {
+   "id": 227624,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "HVACR 223"
+  },
+  {
+   "id": 227625,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "IDSGN 137"
+  },
+  {
+   "id": 227626,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "INTD 010NC"
+  },
+  {
+   "id": 227627,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "INTD 040"
+  },
+  {
+   "id": 227628,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "INTD 050NC"
+  },
+  {
+   "id": 227629,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "INTD 100"
+  },
+  {
+   "id": 227630,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "INTD 140"
+  },
+  {
+   "id": 227631,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ITAL 150"
+  },
+  {
+   "id": 227632,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ITAL 299"
+  },
+  {
+   "id": 227633,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "JAPAN 150"
+  },
+  {
+   "id": 227634,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "JAPAN 298"
+  },
+  {
+   "id": 227635,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "JAPAN 299"
+  },
+  {
+   "id": 227636,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "JRNAL 125"
+  },
+  {
+   "id": 227637,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "JRNAL 128"
+  },
+  {
+   "id": 227638,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "JRNAL 160"
+  },
+  {
+   "id": 227639,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "JRNAL 295"
+  },
+  {
+   "id": 227640,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "JRNAL 296"
+  },
+  {
+   "id": 227641,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "JRNAL 298"
+  },
+  {
+   "id": 227642,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 102"
+  },
+  {
+   "id": 227643,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 150"
+  },
+  {
+   "id": 227644,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 239"
+  },
+  {
+   "id": 227645,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 256"
+  },
+  {
+   "id": 227646,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 257"
+  },
+  {
+   "id": 227647,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 258"
+  },
+  {
+   "id": 227648,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 260"
+  },
+  {
+   "id": 227649,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 265"
+  },
+  {
+   "id": 227650,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 266"
+  },
+  {
+   "id": 227651,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 295"
+  },
+  {
+   "id": 227652,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 298"
+  },
+  {
+   "id": 227653,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KINES 299"
+  },
+  {
+   "id": 227654,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 125"
+  },
+  {
+   "id": 227655,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 128A"
+  },
+  {
+   "id": 227656,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 128B"
+  },
+  {
+   "id": 227657,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 144A"
+  },
+  {
+   "id": 227658,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 144B"
+  },
+  {
+   "id": 227659,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 150"
+  },
+  {
+   "id": 227660,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 162"
+  },
+  {
+   "id": 227661,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 184A"
+  },
+  {
+   "id": 227662,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 214"
+  },
+  {
+   "id": 227663,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 218A"
+  },
+  {
+   "id": 227664,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 218B"
+  },
+  {
+   "id": 227665,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 218C"
+  },
+  {
+   "id": 227666,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 226A"
+  },
+  {
+   "id": 227667,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 226B"
+  },
+  {
+   "id": 227668,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 228"
+  },
+  {
+   "id": 227669,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 298"
+  },
+  {
+   "id": 227670,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNACT 299"
+  },
+  {
+   "id": 227671,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 098"
+  },
+  {
+   "id": 227672,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 100"
+  },
+  {
+   "id": 227673,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 101"
+  },
+  {
+   "id": 227674,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 120"
+  },
+  {
+   "id": 227675,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 150"
+  },
+  {
+   "id": 227676,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 199"
+  },
+  {
+   "id": 227677,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 200"
+  },
+  {
+   "id": 227678,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 202A"
+  },
+  {
+   "id": 227679,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 202B"
+  },
+  {
+   "id": 227680,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 203A"
+  },
+  {
+   "id": 227681,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 203B"
+  },
+  {
+   "id": 227682,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 204"
+  },
+  {
+   "id": 227683,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 205"
+  },
+  {
+   "id": 227684,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 206"
+  },
+  {
+   "id": 227685,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 209"
+  },
+  {
+   "id": 227686,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 210"
+  },
+  {
+   "id": 227687,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 215"
+  },
+  {
+   "id": 227688,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 216"
+  },
+  {
+   "id": 227689,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 217"
+  },
+  {
+   "id": 227690,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 218"
+  },
+  {
+   "id": 227691,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 219"
+  },
+  {
+   "id": 227692,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 220"
+  },
+  {
+   "id": 227693,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 221"
+  },
+  {
+   "id": 227694,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 223"
+  },
+  {
+   "id": 227695,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 224"
+  },
+  {
+   "id": 227696,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "KNICA 225"
+  },
+  {
+   "id": 227697,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 296"
+  },
+  {
+   "id": 227698,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT112"
+  },
+  {
+   "id": 227699,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 001NC"
+  },
+  {
+   "id": 227700,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 002"
+  },
+  {
+   "id": 227701,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 003"
+  },
+  {
+   "id": 227702,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 081"
+  },
+  {
+   "id": 227703,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 082"
+  },
+  {
+   "id": 227704,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 091"
+  },
+  {
+   "id": 227705,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 114"
+  },
+  {
+   "id": 227706,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 120"
+  },
+  {
+   "id": 227707,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 121L"
+  },
+  {
+   "id": 227708,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 140"
+  },
+  {
+   "id": 227709,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 150"
+  },
+  {
+   "id": 227710,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 298"
+  },
+  {
+   "id": 227711,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 299"
+  },
+  {
+   "id": 227712,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH021"
+  },
+  {
+   "id": 227713,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH035"
+  },
+  {
+   "id": 227714,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH042"
+  },
+  {
+   "id": 227715,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH119"
+  },
+  {
+   "id": 227716,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH119SP"
+  },
+  {
+   "id": 227717,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH120SP"
+  },
+  {
+   "id": 227718,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH191SP"
+  },
+  {
+   "id": 227719,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 104"
+  },
+  {
+   "id": 227720,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 108"
+  },
+  {
+   "id": 227721,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 109"
+  },
+  {
+   "id": 227722,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 114"
+  },
+  {
+   "id": 227723,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 115"
+  },
+  {
+   "id": 227724,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 130"
+  },
+  {
+   "id": 227725,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 131"
+  },
+  {
+   "id": 227726,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 133"
+  },
+  {
+   "id": 227727,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 134"
+  },
+  {
+   "id": 227728,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 142"
+  },
+  {
+   "id": 227729,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 144"
+  },
+  {
+   "id": 227730,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 161"
+  },
+  {
+   "id": 227731,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 185"
+  },
+  {
+   "id": 227732,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 186"
+  },
+  {
+   "id": 227733,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 187"
+  },
+  {
+   "id": 227734,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 190"
+  },
+  {
+   "id": 227735,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 208"
+  },
+  {
+   "id": 227736,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 209"
+  },
+  {
+   "id": 227737,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 236"
+  },
+  {
+   "id": 227738,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 255"
+  },
+  {
+   "id": 227739,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 263"
+  },
+  {
+   "id": 227740,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 298"
+  },
+  {
+   "id": 227741,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 299"
+  },
+  {
+   "id": 227742,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSX 150"
+  },
+  {
+   "id": 227743,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSX 296"
+  },
+  {
+   "id": 227744,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "NUTRI 150"
+  },
+  {
+   "id": 227745,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "NUTRI 299"
+  },
+  {
+   "id": 227746,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "OCEAN 150"
+  },
+  {
+   "id": 227747,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "OCEAN 299"
+  },
+  {
+   "id": 227748,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PERSN 120"
+  },
+  {
+   "id": 227749,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PERSN 150"
+  },
+  {
+   "id": 227750,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PERSN 299"
+  },
+  {
+   "id": 227751,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PH 105"
+  },
+  {
+   "id": 227752,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PH 131"
+  },
+  {
+   "id": 227753,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PH 150"
+  },
+  {
+   "id": 227754,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PH 164"
+  },
+  {
+   "id": 227755,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PH 203"
+  },
+  {
+   "id": 227756,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PH 296"
+  },
+  {
+   "id": 227757,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PH 298"
+  },
+  {
+   "id": 227758,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PH 299"
+  },
+  {
+   "id": 227759,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PHILO 140"
+  },
+  {
+   "id": 227760,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PHILO 150"
+  },
+  {
+   "id": 227761,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PHILO 298"
+  },
+  {
+   "id": 227762,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PHILO 299"
+  },
+  {
+   "id": 227763,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PHYS 111"
+  },
+  {
+   "id": 227764,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PHYS 150"
+  },
+  {
+   "id": 227765,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PHYS 299"
+  },
+  {
+   "id": 227766,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PHYS113"
+  },
+  {
+   "id": 227767,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PHYSC 298"
+  },
+  {
+   "id": 227768,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PLUMB 114"
+  },
+  {
+   "id": 227769,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PLUMB 125"
+  },
+  {
+   "id": 227770,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PLUMB 126"
+  },
+  {
+   "id": 227771,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PLUMB 127"
+  },
+  {
+   "id": 227772,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PLUMB 130"
+  },
+  {
+   "id": 227773,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PLUMB 131"
+  },
+  {
+   "id": 227774,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PLUMB 132"
+  },
+  {
+   "id": 227775,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PLUMB 150"
+  },
+  {
+   "id": 227776,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PLUMB 298"
+  },
+  {
+   "id": 227777,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PLUMB 299"
+  },
+  {
+   "id": 227778,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "POLS 155"
+  },
+  {
+   "id": 227779,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "POLS 298"
+  },
+  {
+   "id": 227780,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "POLS 299"
+  },
+  {
+   "id": 227781,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "POLSC252"
+  },
+  {
+   "id": 227782,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PSYC 155"
+  },
+  {
+   "id": 227783,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PSYC 298"
+  },
+  {
+   "id": 227784,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PSYC 299"
+  },
+  {
+   "id": 227785,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "RE 150"
+  },
+  {
+   "id": 227786,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "RE 164"
+  },
+  {
+   "id": 227787,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "RE 166"
+  },
+  {
+   "id": 227788,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "RUSS 150"
+  },
+  {
+   "id": 227789,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "RUSS 299"
+  },
+  {
+   "id": 227790,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SIGN 299"
+  },
+  {
+   "id": 227791,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SOCIO 120"
+  },
+  {
+   "id": 227792,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SOCIO 155"
+  },
+  {
+   "id": 227793,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SOCIO 298"
+  },
+  {
+   "id": 227794,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SOCIO 299"
+  },
+  {
+   "id": 227795,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SOCSC 155"
+  },
+  {
+   "id": 227796,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SOCSC 298"
+  },
+  {
+   "id": 227797,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SOCSC 299"
+  },
+  {
+   "id": 227798,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SPAN 112"
+  },
+  {
+   "id": 227799,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SPAN 240"
+  },
+  {
+   "id": 227800,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SPAN 241"
+  },
+  {
+   "id": 227801,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SPAN 298"
+  },
+  {
+   "id": 227802,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SPAN 299"
+  },
+  {
+   "id": 227803,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 110"
+  },
+  {
+   "id": 227804,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 111"
+  },
+  {
+   "id": 227805,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 112"
+  },
+  {
+   "id": 227806,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 113"
+  },
+  {
+   "id": 227807,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 114"
+  },
+  {
+   "id": 227808,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 115"
+  },
+  {
+   "id": 227809,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 116"
+  },
+  {
+   "id": 227810,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 117"
+  },
+  {
+   "id": 227811,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 118"
+  },
+  {
+   "id": 227812,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 119"
+  },
+  {
+   "id": 227813,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 120"
+  },
+  {
+   "id": 227814,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 121"
+  },
+  {
+   "id": 227815,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 122"
+  },
+  {
+   "id": 227816,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 123"
+  },
+  {
+   "id": 227817,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 124"
+  },
+  {
+   "id": 227818,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 125"
+  },
+  {
+   "id": 227819,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 126"
+  },
+  {
+   "id": 227820,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 127"
+  },
+  {
+   "id": 227821,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 128"
+  },
+  {
+   "id": 227822,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 129"
+  },
+  {
+   "id": 227823,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 131"
+  },
+  {
+   "id": 227824,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 132"
+  },
+  {
+   "id": 227825,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 133"
+  },
+  {
+   "id": 227826,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 134"
+  },
+  {
+   "id": 227827,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 135"
+  },
+  {
+   "id": 227828,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 136"
+  },
+  {
+   "id": 227829,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 137"
+  },
+  {
+   "id": 227830,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 138"
+  },
+  {
+   "id": 227831,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 140"
+  },
+  {
+   "id": 227832,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 141"
+  },
+  {
+   "id": 227833,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 150"
+  },
+  {
+   "id": 227834,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 211"
+  },
+  {
+   "id": 227835,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 214"
+  },
+  {
+   "id": 227836,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 215"
+  },
+  {
+   "id": 227837,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 216"
+  },
+  {
+   "id": 227838,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 219"
+  },
+  {
+   "id": 227839,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 230"
+  },
+  {
+   "id": 227840,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 231"
+  },
+  {
+   "id": 227841,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 232"
+  },
+  {
+   "id": 227842,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "STMFT 299"
+  },
+  {
+   "id": 227843,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "WRKX 180"
+  },
+  {
+   "id": 227844,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "WRKX160"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (227314, 227315, 227316, 227317, 227318, 227319, 227320, 227321, 227322, 227323, 227324, 227325, 227326, 227327, 227328, 227329, 227330, 227331, 227332, 227333, 227334, 227335, 227336, 227337, 227338, 227339, 227340, 227341, 227342, 227343, 227344, 227345, 227346, 227347, 227348, 227349, 227350, 227351, 227352, 227353, 227354, 227355, 227356, 227357, 227358, 227359, 227360, 227361, 227362, 227363, 227364, 227365, 227366, 227367, 227368, 227369, 227370, 227371, 227372, 227373, 227374, 227375, 227376, 227377, 227378, 227379, 227380, 227381, 227382, 227383, 227384, 227385, 227386, 227387, 227388, 227389, 227390, 227391, 227392, 227393, 227394, 227395, 227396, 227397, 227398, 227399, 227400, 227401, 227402, 227403, 227404, 227405, 227406, 227407, 227408, 227409, 227410, 227411, 227412, 227413, 227414, 227415, 227416, 227417, 227418, 227419, 227420, 227421, 227422, 227423, 227424, 227425, 227426, 227427, 227428, 227429, 227430, 227431, 227432, 227433, 227434, 227435, 227436, 227437, 227438, 227439, 227440, 227441, 227442, 227443, 227444, 227445, 227446, 227447, 227448, 227449, 227450, 227451, 227452, 227453, 227454, 227455, 227456, 227457, 227458, 227459, 227460, 227461, 227462, 227463, 227464, 227465, 227466, 227467, 227468, 227469, 227470, 227471, 227472, 227473, 227474, 227475, 227476, 227477, 227478, 227479, 227480, 227481, 227482, 227483, 227484, 227485, 227486, 227487, 227488, 227489, 227490, 227491, 227492, 227493, 227494, 227495, 227496, 227497, 227498, 227499, 227500, 227501, 227502, 227503, 227504, 227505, 227506, 227507, 227508, 227509, 227510, 227511, 227512, 227513, 227514, 227515, 227516, 227517, 227518, 227519, 227520, 227521, 227522, 227523, 227524, 227525, 227526, 227527, 227528, 227529, 227530, 227531, 227532, 227533, 227534, 227535, 227536, 227537, 227538, 227539, 227540, 227541, 227542, 227543, 227544, 227545, 227546, 227547, 227548, 227549, 227550, 227551, 227552, 227553, 227554, 227555, 227556, 227557, 227558, 227559, 227560, 227561, 227562, 227563, 227564, 227565, 227566, 227567, 227568, 227569, 227570, 227571, 227572, 227573, 227574, 227575, 227576, 227577, 227578, 227579, 227580, 227581, 227582, 227583, 227584, 227585, 227586, 227587, 227588, 227589, 227590, 227591, 227592, 227593, 227594, 227595, 227596, 227597, 227598, 227599, 227600, 227601, 227602, 227603, 227604, 227605, 227606, 227607, 227608, 227609, 227610, 227611, 227612, 227613, 227614, 227615, 227616, 227617, 227618, 227619, 227620, 227621, 227622, 227623, 227624, 227625, 227626, 227627, 227628, 227629, 227630, 227631, 227632, 227633, 227634, 227635, 227636, 227637, 227638, 227639, 227640, 227641, 227642, 227643, 227644, 227645, 227646, 227647, 227648, 227649, 227650, 227651, 227652, 227653, 227654, 227655, 227656, 227657, 227658, 227659, 227660, 227661, 227662, 227663, 227664, 227665, 227666, 227667, 227668, 227669, 227670, 227671, 227672, 227673, 227674, 227675, 227676, 227677, 227678, 227679, 227680, 227681, 227682, 227683, 227684, 227685, 227686, 227687, 227688, 227689, 227690, 227691, 227692, 227693, 227694, 227695, 227696, 227697, 227698, 227699, 227700, 227701, 227702, 227703, 227704, 227705, 227706, 227707, 227708, 227709, 227710, 227711, 227712, 227713, 227714, 227715, 227716, 227717, 227718, 227719, 227720, 227721, 227722, 227723, 227724, 227725, 227726, 227727, 227728, 227729, 227730, 227731, 227732, 227733, 227734, 227735, 227736, 227737, 227738, 227739, 227740, 227741, 227742, 227743, 227744, 227745, 227746, 227747, 227748, 227749, 227750, 227751, 227752, 227753, 227754, 227755, 227756, 227757, 227758, 227759, 227760, 227761, 227762, 227763, 227764, 227765, 227766, 227767, 227768, 227769, 227770, 227771, 227772, 227773, 227774, 227775, 227776, 227777, 227778, 227779, 227780, 227781, 227782, 227783, 227784, 227785, 227786, 227787, 227788, 227789, 227790, 227791, 227792, 227793, 227794, 227795, 227796, 227797, 227798, 227799, 227800, 227801, 227802, 227803, 227804, 227805, 227806, 227807, 227808, 227809, 227810, 227811, 227812, 227813, 227814, 227815, 227816, 227817, 227818, 227819, 227820, 227821, 227822, 227823, 227824, 227825, 227826, 227827, 227828, 227829, 227830, 227831, 227832, 227833, 227834, 227835, 227836, 227837, 227838, 227839, 227840, 227841, 227842, 227843, 227844);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
