@@ -414,7 +414,7 @@ _part = {"from": "^Welding Certificate\\nPrint", "to": "^Contact"}
 _left = "(a line left out: it may name staff)"
 _want = "\n".join(["Welding Certificate", "Print Options", "WELD 1 Safety 3", _left, _left, _left, _left, "Total Units 3"])
 check("Physics" in _printed({"kind": "html", "text": _page}) and "Pat Doe" in _printed({"kind": "html", "text": _page}),
-      "a short page with no part prints whole, which is why a page that names staff takes one")
+      "a short page with no part prints whole, so a question that needs a few of its lines names them")
 for _kind in ({"kind": "html", "text": _page}, {"kind": "html", "text": _page, "capture_view": True},
               {"kind": "html", "text": _page, "cq_view": {"entry": {"id": 7, "text": "Welding Certificate"}, "codes": ["WELD 1"]}}):
     _out = _printed({**_kind, "part": _part})

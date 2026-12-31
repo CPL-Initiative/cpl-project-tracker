@@ -417,11 +417,11 @@ def pdf_section_lines(pages: list[str], sec: dict) -> list[str]:
     return out
 
 
-# "part" on a page of a plan (S881), or a list of them, does for every kind of page what pdf_section does for a PDF: a page
-# of HTML_FULL_CAP characters or less, a capture view and a catalog entry each print whole, with the contacts a program
-# page names. "from" and "to" are read over the lines joined by line ends, blank lines aside, so a heading can be told from
-# the menu link with the same words by the line after it. "only" keeps the lines that match; "span" keeps a PDF to those
-# pages; "break" starts a line at each match, for a vendor's JSON, which is one line; "width" cuts each line.
+# "part" on a page of a plan (S881), or a list of them, does for every kind of page what pdf_section does for a PDF: the log
+# holds the lines the question needs, and no others. "from" and "to" are read over the lines joined by line ends, blank lines
+# aside, so a heading can be told from the menu link with the same words by the line after it. "only" keeps the lines that
+# match; "span" keeps a PDF to those pages; "break" starts a line at each match, for a vendor's JSON, which is one line;
+# "width" cuts each line. A line with a contact is left out (CONTACT_LINE).
 PART_LINES = 120
 CONTACT_LINE = re.compile(STAFF_LINE.pattern + r"|\b(?:coordinator|director|professor|counselor|contact|faculty|phone|tel)s?\s*:|"
                           r"\(?\b\d{3}\)?[-./ ]\s?\d{3}[-. ]\d{4}\b", re.I)
