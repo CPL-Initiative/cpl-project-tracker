@@ -2791,7 +2791,11 @@
     return ol;
   }
   function outcomeDay(ts) { return statDay(ts); }
+  /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
+     (outline_links.js). A page that has not read that list links no report. */
+  function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
   function outcomeSource(url, words) {
+    url = sourcePage(url);
     if (!url) return words;
     var a = el("a", null, words);
     a.href = url; a.target = "_blank"; a.rel = "noopener";
