@@ -1,7 +1,7 @@
-// Adult Education and Noncredit CPL Starting Points: the list view holds every credential (Sam, 2026-12-22): "have it
+// Adult education and noncredit: CPL starting points. The list view holds every credential (Sam, 2026-12-22): "have it
 // not filter on the initial load but show all the credentials in the list view and make sure there is a button for show
 // all". The failure this guards: a credential reachable only behind a status tab, which is what the first tab did (it
-// listed the 39 credentials some college gives credit for or could adopt, and left out the 29 no college credits yet),
+// listed the 39 credentials some college awards CPL for or could adopt, and left out the 29 with no CPL yet),
 // and a filter left set with no one control that clears it. The page is run in jsdom on its own data.
 // The figures in its header stand open and filter that list (December 31, 2026): each says when it is in use, lists what
 // it counts, and lets go on a second press.
@@ -43,13 +43,13 @@ function t(name) { pass++; console.log("ok  " + name); }
   const onLoad = ids();
   assert.deepStrictEqual([...onLoad].sort(), every, "the list on load is not every credential");
   const none = core.fams.filter((f) => !f.builders.length);
-  assert.ok(none.length > 0 && none.every((f) => onLoad.includes(f.id)), "a credential no college credits yet is missing");
+  assert.ok(none.length > 0 && none.every((f) => onLoad.includes(f.id)), "a credential with no CPL yet is missing");
   const row = (id) => [...d.querySelectorAll(".qt tbody tr")].find((tr) => tr.querySelector('button[data-qfam="' + id + '"]'));
   assert.match(row(none[0].id).children[5].textContent, /No exhibit yet/, "a credential with no exhibit says Not needed");
-  t("the list opens on all " + onLoad.length + " credentials, " + none.length + " of them with no college giving credit yet");
+  t("the list opens on all " + onLoad.length + " credentials, " + none.length + " of them with no CPL yet");
 
-  // the order is said in one plain line, and the list follows it
-  assert.match(d.getElementById("panels").textContent, /The credentials the most adult schools and noncredit colleges teach come first\./);
+  // the order is said in a few plain words, and the list follows it
+  assert.match(d.querySelector("#panels .nums").textContent, /Most taught first\.$/);
   const taught = onLoad.map((id) => { const tr = row(id); return Number(tr.children[1].textContent) + Number(tr.children[2].textContent); });
   for (let i = 1; i < taught.length; i++) assert.ok(taught[i - 1] >= taught[i], "row " + i + " is out of order");
   t("the most-taught credentials lead, and the page says so");
@@ -113,7 +113,7 @@ function t(name) { pass++; console.log("ok  " + name); }
   }
   w.location.hash = "#method"; w.dispatchEvent(new w.HashChangeEvent("hashchange"));
   fact('[data-seg="nc"]').click();
-  assert.deepStrictEqual(ids().sort(), wants("nc"), "a figure pressed on a page of words opens no list");
+  assert.deepStrictEqual(ids().sort(), wants("nc"), "a figure pressed at the notes' address opens no list");
   fact('[data-seg="nc"]').click();
   t("each open figure lists what it counts, says when it is in use, and lets go on a second press");
 

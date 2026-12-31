@@ -98,11 +98,14 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 
 ## Next
 
-- **A session, first:** one look at the live Adult Ed page after December 31's run (349 pairings, 189 exhibits, 27 with no college). Then the
-  page takes the good features of CPL Pathways and the Credential Catalog (Sam, December 31;
-  `r-pathways-first-then-catalog-and-adult-ed-in-harmony-sam-2026-12-31`): open figures that filter come first, on
-  `claude/open-figures-s881`. **COBIx has the builder's fault** (#3358, 7:50 AM PT, December 31): a rebuild leaves the *Radiologic* and *X-ray*
-  descriptions out of step with their rows (8 and 2).
+- **The Adult Ed page in harmony** ([#6006](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6006), open;
+  `r-pathways-first-then-catalog-and-adult-ed-in-harmony-sam-2026-12-31`): the search level with the filters, *Ask Sierra* on a line that
+  also filters the list, *Resource Links*, *CPL* in place of a vague *credit*, and links to CPL Pathways: 65 of its 68 credentials, all 175
+  adult schools and 83 of its 106 noncredit colleges have a page there. Sources and dates stand in one closed fold.
+- **After it:** the vault's copy of the page (`04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/page.html`); COBI's blue
+  masthead with no logo (`r-public-pages-take-cobis-blue-masthead-sam-2026-12-31`); *gives CPL* where it says *awards CPL*; its new title on
+  CPL Pathways' bar and COBI's sidebar link; and one Catalog link, *Certified Medical Administrative Assistant*, that opens another issuer's
+  record. A rebuild keeps its descriptions since #5979.
 - **A session:** *Closest credit* where no college credits a certification, then a page for each school on CPL Pathways, both designed in
   [`cpl-pathways`](cpl-pathways.md), *Next*, 3 and 4. The Adult Ed page's school panel links there first; retiring the page is Sam's to
   say.

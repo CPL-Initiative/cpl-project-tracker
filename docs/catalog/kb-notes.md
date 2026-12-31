@@ -407,7 +407,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Index the doctrine to the file, because recall does not scale](../kb-notes/methodology-index-the-doctrine-to-the-file.md) | methodology | published | 2026-08-21 | 2026-08-21 |
 | [Index the text a search works out, not the column it starts from](../kb-notes/methodology-index-the-text-a-search-works-out.md) | methodology | published | 2026-12-30 | 2026-12-30 |
 | [Infer required-core coursework from embedded-certificate structure when the catalog flag is missing](../kb-notes/methodology-embedded-cert-required-core-inference.md) | methodology | published | 2026-07-16 | 2026-07-16 |
-| [Join loose institutional datasets on the coded key, not freehand text](../kb-notes/methodology-coded-key-over-freehand-text-join.md) | methodology | published | 2026-06-18 | 2026-06-18 |
+| [Join loose institutional datasets on the coded key, not freehand text](../kb-notes/methodology-coded-key-over-freehand-text-join.md) | methodology | published | 2026-06-18 | 2026-12-31 |
 | [Judge a detector by what it prints — filters are only observable in their output](../kb-notes/methodology-judge-a-detector-by-what-it-prints.md) | methodology | published | 2026-08-07 | 2026-08-07 |
 | [Key a side table by the write key, never by list position](../kb-notes/methodology-key-a-side-table-by-the-write-key-not-by-position.md) | methodology | published | 2026-09-03 | 2026-09-22 |
 | [Label a bound where it binds](../kb-notes/methodology-label-a-bound-where-it-binds.md) | methodology | published | 2026-09-23 | 2026-09-23 |

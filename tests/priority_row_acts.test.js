@@ -1,6 +1,6 @@
 // The Priority List's acted-on lines and title row (Sam, 2026-12-16): "each card should show only its own latest action.
 // Right now the Dec 3 'ruled KINE M1108 to Health' line shows on both the remint card and Disciplines to confirm, and
-// the Dec 12 Copper Mountain line shows on both Sources COBI cannot read and Colleges with no course outlines loaded.
+// the Dec 12 Copper Mountain line shows on both Sources COBI cannot read yet and Colleges with no course outlines loaded.
 // Key each action to the one card it belongs to, and drop actions older than the card's current state." And: "item 4
 // ... wraps its title below the triangle and leaves an empty first line. Keep the title on the triangle's line."
 //
@@ -58,7 +58,7 @@ const FILES = { "kb/ccr_doubt.json": DOUBT, "kb/reference/rulings_waiting.json":
   /* ── (A3) the Copper Mountain line, by its own words: a ruling on one of that college's courses is another job's act (S880) ── */
   const owners = all.filter((it) => F.rowActs(it).some((a) => /Copper Mountain College for an export/.test(a.what))).map((it) => it.key);
   check("(A3) ⭐ the Copper Mountain line belongs to the cor job alone", owners.join() === "cor", owners);
-  check("(A3) ⭐ Sources COBI cannot read and Colleges with no course outlines loaded do not carry it", !!itOf("hunts") && !!itOf("stuck") && !/Copper Mountain College for an export/.test(said("hunts") + said("stuck")), [said("hunts"), said("stuck")]);
+  check("(A3) ⭐ Sources COBI cannot read yet and Colleges with no course outlines loaded do not carry it", !!itOf("hunts") && !!itOf("stuck") && !/Copper Mountain College for an export/.test(said("hunts") + said("stuck")), [said("hunts"), said("stuck")]);
   check("(A3) the three jobs share the Colleges card, which is why the card's acts cannot key a row", ["cor", "hunts", "stuck"].every((k) => F.JOB_CARD[k] === "colleges"));
 
   /* ── (A4) each row's line is its own latest ── */
