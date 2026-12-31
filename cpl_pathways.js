@@ -1695,6 +1695,14 @@
     return loadLandingPages().then(function () { return landingPages.mail ? landingPages.mail[normCollege(college)] || {} : null; });
   }
 
+  /* The letter that goes with a request (cpl_letter.js), read when it is asked for; null where it did not load. */
+  function loadLetter() {
+    return new Promise(function (ok) {
+      function got() { ok(window.CPL_LETTER || null); }
+      if (window.CPL_LETTER || !(window.CPL_TABS || {}).loadScript) got(); else window.CPL_TABS.loadScript("cpl_letter.js", "CPL_LETTER", got);
+    });
+  }
+
   /* An exhibit in words: its credential (or title), then its CPL type in sentence case. */
   function exhibitName(e) { return String((e && (e.credential || e.title || e.exhibit)) || "An exhibit"); }
   function exhibitType(e) {
@@ -3752,7 +3760,7 @@
   var wayFigures = {};
   var PARTS = {
     tile: roepTile, equivalent: roepUnitNotes, outcomes: roepOutcomes, termMap: roepReadMap, stack: roepStack, certs: roepCerts,
-    checks: roepChecks, side: openSideBody, bar: openGetCreditBar, contacts: collegeContacts, online: cvcLookup,
+    checks: roepChecks, side: openSideBody, bar: openGetCreditBar, contacts: collegeContacts, letter: loadLetter, online: cvcLookup,
     asks: roepAsk, name: roepTitle, learn: courseOutcomes, official: officialText, coci: fillCourseDesc, elsewhere: elsewhere,
     shared: sharedIds, transfers: transfersTo, source: outcomeSource, day: outcomeDay, sourceOf: OUT_SOURCE,
     exhibit: { name: exhibitName, type: exhibitType, groups: creditGroups, of: creditSays, through: creditVersionOf, says: creditVersionWords, opens: function (e) { return EXHIBIT_CODE.test(String((e && e.exhibit) || "").trim()); }, most: EXHIBIT_MAX },
@@ -4954,6 +4962,7 @@
   }
   /* One credential's page (cpl_pathways_credential.js; Sam, 2026-12-30: "one pathway looks like the right idea"), from what
      the lists read: the Credential Catalog's file, the Adult Ed page's, and the issuers' skills. Its bars open below it. */
+  var placesAsked = false;
   function credentialCtx(ctx, name, school) {
     var D = adoptState.data, T = taught();
     // The Catalog's own full name: the list can still hold a short one while its programs are read.
@@ -4962,7 +4971,10 @@
     if (!D && !adoptState.error || !taughtState.read) Promise.all([loadAdopt(), loadTaught()]).then(land, ctx.again);
     else if (groupPage(name)) setTimeout(land, 0);
     function land() { if (!landGroup()) ctx.again(); }
-    return Object.assign(ctx, { name: name, school: school || "", collegeName: college, same: function (a, b) { return choiceKey(a) === choiceKey(b); }, region: function (c) { return T ? T.region(c) : ""; },
+    // From a school, the colleges stand by their distance from it once the classes' file is in: asked for once a visit.
+    var S = window.CPL_PATHWAYS_SCHOOL, placed = !!school && !!S && S.placed();
+    if (school && !placed && !placesAsked) { placesAsked = true; askClasses().then(ctx.again); }
+    return Object.assign(ctx, { name: name, school: school || "", far: placed ? function (c) { return S.apart(school, c); } : null, collegeName: college, same: function (a, b) { return choiceKey(a) === choiceKey(b); }, region: function (c) { return T ? T.region(c) : ""; },
       credential: function (t) {
         function named(list) { return (list || []).filter(function (c) { return c.t === t; })[0]; }
         return D && named(D.credentials) || T && named(T.asks) || ((D && taughtState.read || adoptState.error) && !groupPage(t) ? null : undefined);
@@ -4976,7 +4988,7 @@
       },
       adopt: function (c, by) { requestAdopt(pickedCollege, (credSet(pickedCollege).could || []).filter(function (x) { return x.t === c.t; })[0] || { t: c.t }, by); },
       request: function (c, by, at) { taught().request(c, { college: at || pickedCollege, bar: openGetCreditBar }, by); },
-      teaches: function (t) { return askClasses().then(function () { var S = window.CPL_PATHWAYS_SCHOOL; return S ? S.teaches(t, pickedCollege || school) : []; }); },
+      teaches: function (t) { return askClasses().then(function () { var S = window.CPL_PATHWAYS_SCHOOL; return S ? S.teaches(t, pickedCollege || school) : null; }); },
       evidence: function (c, course, by) {
         bar({ what: c.t, opener: by, heading: "Evidence", via: course + " at " + pickedCollege, frameTitle: "Evidence for " + c.t,
           url: "library/adopt/evidence/?" + [["credential", c.t], ["issuer", c.i], ["college", pickedCollege], ["course", course]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&") });

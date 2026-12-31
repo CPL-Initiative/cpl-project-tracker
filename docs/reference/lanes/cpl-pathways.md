@@ -125,11 +125,14 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
 - **The page carries the public header,** and its links rest without a line (`r-college-collections-header-is-the-public-standard-sam-2026-12-27`,
   `r-links-carry-no-underline-sam-2026-12-27`): [`reference-ui-design-system`](../../kb-notes/reference-ui-design-system.md).
 
+- **A long choice list folds on a phone** (S881): past 16 courses, a list to choose from shows its first 8, with each course that earns credit or is ticked, then *All 38 courses* (`onPhone` in `cpl_pathways_way.js`, `LONG`). A computer, a printed page and a list of required courses show it whole; Sam approved Citrus's Cal-GETC page as it stands on a computer (`r-citrus-cal-getc-page-approved-sam-2026-12-30`). 2,412 lists in about 1,900 programs run past 16.
+
 ## Next
 
-1. **One live look at each of the newest pieces:** a program's *Colleges and classes*, *Degree route* from a school's panel, a follow-up that
-   names a credential, one request with an exhibit to adopt (EMT at Chaffey) and one with a draft (CompTIA SecurityX at Allan Hancock, AJ
-   162). *EMT certification* in an address opens *Emergency Medical Technician*, seen live at 3:08 PM PT.
+1. **Looked at live, December 30:** a program's *Colleges and classes*, *Degree route* from a school's panel, a follow-up that names a
+   credential, an exhibit to adopt (EMT at Chaffey), a draft (CompTIA SecurityX at Allan Hancock, AJ 162) and *Colleges that teach it*.
+   What that found: a list that cannot load says so ([#5921](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5921)), a shortened course list says how many more ([#5922](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5922)), and from a
+   school the closest college that gives credit stands first ([#5923](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5923)).
 2. **The scores behind the evidence: live** ([#5897](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5897), [#5906](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5906)): 10,875 pairs, 89,239 rows,
    $1.13 in all, one file for each certification in `library/adopt/evidence/ratings/`; `evidence.js` reads them, and the hand-written scores
    in `ratings.json` win. **They were checked against 205 rows marked without seeing them:** 180 stand within 25 points (88%), and each
@@ -158,8 +161,8 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
      CNA* to *CNA*. Two groups held classes of another license (vocational nursing under Psychiatric technician, dental assistants under
      X-ray technician): the nightly step moves them out ([#5914](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5914)).
    - **Retiring the Adult Ed page** is Sam's to say.
-5. **A sister college's outcomes** (live on 132 courses, [#5765](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5765)) in two
-   more places: the College Courses list and Program Requirements.
+5. **A sister college's outcomes** in the College Courses list and Program Requirements too ([#5924](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5924)): look at Madera's BA 27 in both.
+   Then `kb/sister_outcomes.json` (read December 29) follows its sources every night, as the classes do.
 6. ***Request Adopt* on a phone,** and `/sent`, which draws only once a request is saved.
 7. **Dark and the signed-in views;** then the walk's own pull request (`scripts/pathways_walk.js` on `claude/cpl-pathways-run-s880`,
    which must open `/programs`; label `cobix-review`), once `settled()` stops waiting 45 seconds on a page with no figure cards. Safari

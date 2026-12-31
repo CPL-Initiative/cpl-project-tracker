@@ -1,0 +1,28 @@
+{
+ "_readme": "S881, 2026-12-30, program records that hold no course (Sam opened one on CPL Pathways that day): 18903 CSU General Education. The first try of the day (run 52847113860) got status 503 from the college's server, which is no refusal, so the same pages are asked for once more: the catalog's table of programs, PDF pages 18 to 24. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles Southwest College",
+ "questions": {
+  "index": "Every program the catalog's own list names, and whether the program is among them.",
+  "own_page": "Whether the list's page prints the program under another award or a newer version; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "index",
+    "own_page"
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+   "why": "the catalog's table of programs"
+  }
+ ],
+ "pdf_span": [
+  18,
+  24
+ ],
+ "pdf_page_cap": 20,
+ "pdf_unfolded": true
+}

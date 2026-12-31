@@ -564,6 +564,7 @@
     IN + " p.cplpy-near { margin:10px 0 0; font-weight:600; color:var(--text-strong); } " + IN + " ul.cplpy-near { list-style:none; margin:0; padding:0; } " + IN + " ul.cplpy-near li { padding:8px 0; border-bottom:1px solid var(--border); } " + IN + " .cplpy-all { margin:8px 0 4px; }",
     IN + " .cplpw-rtile { position:relative; box-sizing:border-box; min-width:0; height:auto; display:grid; grid-template-columns:minmax(0, 1fr); gap:2px; align-content:start; padding:10px 14px 12px; background:var(--surface-opaque); border:1px solid var(--border); border-radius:12px; }",
     IN + " .cplpw-rtile[hidden] { display:none; }",
+    IN + " .cplpy-every { display:none; }",
     IN + " .cplpw-rtile.open { border-color:var(--seal-blue-text); box-shadow:0 0 0 1px var(--seal-blue-text); }",
     IN + " .cplpw-rtile.yours { background:color-mix(in srgb, var(--cobalt-on-dark) 18%, var(--surface-opaque)); border-color:var(--cobalt); }",
     IN + " .cplpw-rtop { display:flex; gap:10px; align-items:baseline; min-width:0; }",
@@ -640,7 +641,9 @@
       IN + " .cplpw-rtile { grid-template-columns:minmax(0, 1fr) auto; column-gap:10px; }",
       IN + " .cplpw-rtop { grid-column:1 / -1; }",
       IN + " .cplpw-rtile .ttl, " + IN + " .cplpw-rtile.chips .ttl { grid-column:1; min-height:0; margin:0; }",
-      IN + " .cplpw-rchips { grid-column:2; justify-content:flex-end; }"
+      IN + " .cplpw-rchips { grid-column:2; justify-content:flex-end; }",
+      IN + " .cplpy-cards.long > .cplpw-rtile:nth-child(n+9):not(.here):not(.yours) { display:none; }",
+      IN + " .cplpy-every { display:block; }"
     ].join(" ") + " }",
     "@media (max-width:899px) { " + [
       IN + " .cplpy-stop.open { flex-direction:column; align-items:stretch; }",
@@ -650,7 +653,7 @@
       IN + ".adding .cplpy-adds .cplpw-cside-head { position:sticky; top:var(--cplpy-top, 92px); z-index:2; background:var(--surface-opaque); padding:6px 0 10px; }",
       IN + ".adding .cplpy-adds .cplpw-cside-body { overflow:visible; padding:14px 0 18px; font-size:1rem; }"
     ].join(" ") + " }",
-    "@media print { " + IN + " .cplpy-side, " + IN + " .cplpy-have .cplpf-word, " + IN + " .cplpy-fold, " + IN + " .cplpy-review, " + IN + " .cplpw-rcadopt { display:none !important; } " + IN + " .cplpw-rtile { break-inside:avoid; } }"
+    "@media print { " + IN + " .cplpy-cards.long > .cplpw-rtile { display:grid !important; } " + IN + " .cplpy-every, " + IN + " .cplpy-side, " + IN + " .cplpy-have .cplpf-word, " + IN + " .cplpy-fold, " + IN + " .cplpy-review, " + IN + " .cplpw-rcadopt { display:none !important; } " + IN + " .cplpw-rtile { break-inside:avoid; } }"
   ].join("\n");
   function ensureCss() {
     if (document.getElementById("cplpy-css")) return;
@@ -1021,12 +1024,12 @@
       : b.rule === "recommended" ? "Recommended, not required." : units ? upper(units) + "." : "";
   }
   // A state list can run to hundreds (Citrus's Cal-GETC, 235): its first 24 show, and one press shows the rest.
-  var STATE_FIRST = 24;
+  var STATE_FIRST = 24, LONG = 16;
   function cards(k, b) {
     var C = window.CPL_PATHWAYS_CERTS, t = C && kit(), all = b.courses || [], rest = b.kind === "state_list" ? all.slice(STATE_FIRST) : [];
     function card(c) { var li = k.P.tile(k.rec, c, b); li._row = c; if (C) C.card(t, li, c.code); return li; }
     var ul = el("ul", "cplpy-cards", all.slice(0, all.length - rest.length).map(card));
-    if (!rest.length) return ul;
+    if (!rest.length) return all.length > LONG && /^choose_/.test(b.rule || "") ? onPhone(ul, all.length, b.name) : ul;
     var more = F.word("All " + all.length + " courses", function () {
       rest.forEach(function (c) { ul.appendChild(card(c)); });
       var next = ul.children[STATE_FIRST].querySelector("button, a");
@@ -1034,6 +1037,19 @@
       if (next) next.focus({ preventScroll: true });
     });
     return el("div", null, [ul, more]);
+  }
+  // On a phone a long list to choose from shows its first 8 courses, with each one that earns credit or is ticked, and one
+  // press shows the rest (Citrus's Cal-GETC ran 28 screens). A wider page and a printed one show it whole, and so does a
+  // list whose courses are all required. The catalog's order never changes.
+  function onPhone(ul, n, name) {
+    var word = F.word("All " + n + " courses", function () {
+      var next = Array.prototype.filter.call(ul.children, function (li) { return !li.getClientRects().length; })[0];
+      ul.classList.remove("long"); ul.removeChild(last);
+      next = next && next.querySelector("button, a");
+      if (next) next.focus({ preventScroll: true });
+    }), last = el("li", "cplpy-every", [name ? named(word, "All " + n + " courses, " + tidy(name)) : word]);
+    ul.classList.add("long"); ul.appendChild(last);
+    return ul;
   }
   // The other programs at this stop, as words; the one on screen is marked.
   function siblings(k, s) {

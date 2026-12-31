@@ -277,7 +277,7 @@
     var m = /^(.+?)\s*\(([A-Z]{3,6})\)\s*(.*)$/.exec(n), w = m ? m[1].split(/\s+/) : [], i = w.length, k = m ? m[2].length : 0;
     if (!m) return "";
     for (; i > 0 && k > 0; i--) if (!LITTLE.test(w[i - 1])) { if (w[i - 1].charAt(0).toUpperCase() !== m[2].charAt(k - 1)) return ""; k--; }
-    return k ? "" : w.slice(0, i).concat(m[2], m[3] || []).join(" ").replace(/\s+(certification|certificate|credential|license)$/i, "");
+    return k ? "" : w.slice(0, i).concat(m[2], m[3] || []).join(" ").replace(/\s+,/g, ",").replace(/\s+(certification|certificate|credential|license)$/i, "");
   }
   function label(it) {
     var n = comma(it.name).replace(CODES, ""), o = /\bOSHA\s*-?(10|30)\b/i.exec(n), s = it.twin ? "" : it.short || lettered(n), first = (it.by || "").toLowerCase().split(/\s/)[0];

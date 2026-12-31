@@ -22,6 +22,7 @@
 // (f) a student may ask too, at the same addresses (Sam, 2026-12-28);
 // (g) a request that fails, or saves after its reader has left the form, moves nobody;
 // (h) the look, the words and the files.
+// (i) the letter that goes with the request: who it goes to, what it says, its link, and that nothing is sent.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_sent.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -344,6 +345,33 @@ const ITEMS = [
     await click(p, word(side(p), "Request Adopt")); await send(p, { college: "<img src=x onerror=1> College" });
     check("⭐ (c) a typed word prints as text", !page(p).querySelector("img") && !p.root.querySelector(".cplpf-lead img") && /College: <img src=x onerror=1> College$/.test(asked(p)) && !p.root.querySelector("[onerror]"), [asked(p), lead(p)]);
     check("(g) and the course sent while they were away is left out of what comes next", /^One more courseWELD 10 /.test(cards(p)[0]), cards(p));
+
+    // ── (i) the letter that goes with the request (cpl_letter.js), for its reader to send ──
+    {
+      const DRAFT = /^Draft letter to Cerritos College$/;
+      const q = await visit("", { contacts: [{ college: "Cerritos College", landing_page_url: "", cpl_counselor_email: "", cpl_coordinator_email: "cpl@example.edu" }] });
+      const asks = [];
+      q.w.CPL_TABS.loadScript = (src, name, cb) => { asks.push(src); q.w.eval(fs.readFileSync(src, "utf8")); cb(); };
+      await click(q, code(q, "WELD 30")); await click(q, word(side(q), "Request Adopt")); await send(q);
+      const go = word(page(q), DRAFT), before = q.sent.length, early = asks.filter((x) => x === "cpl_letter.js").length;
+      check("⭐ (i) the page's next step is the letter, spoken with the college's name", go && said(go) === "Draft letter" && go.className === "cplpf-go" && page(q).querySelectorAll(".cplpf-go").length === 1, go && go.outerHTML);
+      await click(q, go);
+      const box = side(q) && side(q).querySelector("textarea"), facts = side(q) ? said(side(q).querySelector("dl")) : "";
+      check("⭐ (i) it opens beside the page, to the CPL coordinator on file", !!box && /^To\s*CPL coordinator at Cerritos College, cpl@example\.edu\s*Subject\s*Credit for Certified Rigger in WELD 30$/.test(facts) && go.getAttribute("aria-expanded") === "true", facts);
+      check("⭐ (i) it names what was asked: the credential, the course, the college and who gives the credit today", !!box && /^Dear CPL Coordinator,\n\nStudents who hold the credential Certified Rigger could earn credit for WELD 30, Welding Three, at Cerritos College\. It already earns credit at /.test(box.value) && !/at Cerritos College,|Cerritos College and/.test(box.value.split("already")[1] || ""), box && box.value.slice(0, 330));
+      check("⭐ (i) its link opens the course for the college, never the page of a request already sent", !!box && /#cpl-pathways\/college\/Cerritos%20College\/record\/41001\/course\/WELD%2030\n/.test(box.value) && !/\/sent|\/public/.test(box.value), box && box.value.slice(330, 700));
+      check("(i) its head is the course panel's own: the title, Close, then the college on a line of its own", side(q).classList.contains("cplpyc-side") && /^Letter/.test(said(side(q))) && said(side(q).querySelector(".cplpyc-sub")) === "Cerritos College");
+      check("⭐ (i) and opening it sends nothing", q.sent.length === before && !q.asked.some((a) => a.method !== "GET"));
+      await click(q, word(side(q), "Close"));
+      check("(i) Close returns to the page and its control", !!page(q) && !side(q) && q.w.document.activeElement === word(page(q), DRAFT), q.w.document.activeElement && q.w.document.activeElement.outerHTML.slice(0, 120));
+      leave(q);
+      check("(i) its file is read only when a letter is asked for", early === 0 && asks.filter((x) => x === "cpl_letter.js").length === 1, [early, asks]);
+      const r = await visit("", { contacts: "down" });
+      r.w.CPL_TABS.loadScript = (src, name, cb) => cb();
+      await click(r, code(r, "WELD 30")); await click(r, word(side(r), "Request Adopt")); await send(r); await click(r, word(page(r), DRAFT));
+      check("(i) a letter that does not load says so, with the way to try again", /The letter did not load\. Close and reopen to try again\.$/.test(said(side(r))) && !side(r).querySelector("textarea"), said(side(r)));
+      leave(r);
+    }
 
     // ── (h) the look, the words and the files ──
     const own = fs.readFileSync("cpl_pathways_sent.js", "utf8"), look = p.w.document.getElementById("cplpys-css").textContent;

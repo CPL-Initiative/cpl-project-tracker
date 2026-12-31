@@ -55,6 +55,7 @@ function serve(w, opts, asked) {
     asked.push((init && init.method) || "GET", String(url));
     const name = new URL(String(url), BASE).pathname.split("/").pop();
     if (opts.no && opts.no.test(url)) return Promise.resolve({ ok: false, status: 503, json: () => Promise.reject(new Error("503")) });
+    if (/map_college_contacts_pub/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve([{ college: "Allan Hancock College", cpl_coordinator_email: " cpl@example.edu " }, { college: "Mt. San Antonio College", cpl_coordinator_email: "ask in person" }]) });
     if (/course_outcomes/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve(/Allan%20Hancock/.test(url) && /AJ%20162/.test(url) ? ROWS : []) });
     if (/\.json\.gz$/.test(name)) return Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(Buffer.from(JSON.stringify(shard(name.replace(".json.gz", ""))))) });
     const own = /\/evidence\/ratings\/([a-z0-9]+\.json)$/.exec(new URL(String(url), BASE).pathname), held = own && "library/adopt/evidence/ratings/" + own[1];
@@ -62,6 +63,7 @@ function serve(w, opts, asked) {
     return Promise.resolve(body ? { ok: true, json: () => Promise.resolve(body) } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
   };
 }
+const LETTER = read("cpl_letter.js");
 const FROM = "Object.defineProperty(document, 'currentScript', { value: { src: '" + BASE + "evidence.js' }, configurable: true });";
 const txt = (n) => (n ? n.textContent.replace(/\s+/g, " ").trim() : "");
 const q = (credential, issuer, course, college) => ({ credential, issuer, college: college || "Allan Hancock College", course: course === undefined ? "AJ 162" : course });
@@ -70,7 +72,7 @@ async function open(ask, opts) {
   const asked = [], w = new JSDOM(PAGE, { url: BASE + "evidence/" + address(ask), runScripts: "outside-only", pretendToBeVisual: true }).window;
   serve(w, opts || {}, asked);
   if (opts && opts.clip) Object.defineProperty(w.navigator, "clipboard", { value: opts.clip, configurable: true });
-  w.eval(DRAFT); w.eval(FROM + JS);
+  w.eval(DRAFT); w.eval(LETTER); w.eval(FROM + JS);
   const m = await w.CPL_EVIDENCE.start();
   return { w, d: w.document, m, asked, E: w.CPL_EVIDENCE, body: w.document.getElementById("ev-body") };
 }
@@ -175,6 +177,21 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("⭐ D two cards of one title: the link's issuer says which", said.join("|") === twin.map((c) => c.i).join("|") && said[0] !== said[1], twin[0].t + ": " + said.join(" | "));
   p = await open(q(twin[0].t, "An Issuer Neither Names", ""));
   check("⭐ D and with neither's issuer it guesses at none", !p.m && /does not hold the certification or the college this link names/.test(txt(p.body)), txt(p.body).slice(0, 120));
+
+  /* The Catalog keeps a college's first courses and ends "; and 3 more": said once here (it read "and and 3 more"). And a certification
+     whose skills stand under another issuer's name alone shows them, as its page on CPL Pathways does: the NREMT's for EMT. */
+  const cut = DATA.credentials.find((c) => (c.a || []).some((a) => /\d: [^]*; and \d+ more$/.test(a[2] || "")));
+  if (cut) {
+    p = await open(q(cut.t, cut.i, "", DATA.colleges[cut.a[0][0]][0]));
+    const row = cut.a.find((a) => /\d: [^]*; and \d+ more$/.test(a[2])), n = /; and (\d+) more$/.exec(row[2])[1], li = [...p.d.querySelectorAll(".ev-who li")].map(txt);
+    check("⭐ D a college's shortened list ends in how many more, once", li.some((t) => t.startsWith(DATA.colleges[row[0]][0] + ", ") && t.includes(" and " + n + " more, ")) && !/and and/.test(txt(p.body)), li.slice(0, 3));
+  }
+  const SK = json("library/adopt/credential_skills.json").skills, flat = (x) => String(x || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9+#]+/g, " ").trim(), under = (c) => Object.keys(SK).filter((k) => k.split("|")[1] === flat(c.t));
+  const lent = DATA.credentials.filter((c) => under(c).length === 1 && !SK[flat(c.i) + "|" + flat(c.t)]);
+  for (const c of lent.slice(0, 2)) {
+    p = await open(q(c.t, c.i, ""));
+    check("⭐ D skills filed under another issuer's name alone are shown: " + c.t, SK[under(c)[0]].s.every((x) => txt(p.body).includes(txt({ textContent: x[0] }))) && !/No skills from the issuer/.test(txt(p.body)), txt(p.body).slice(0, 300));
+  }
 
   /* E. What cannot be read */
   for (const [name, no] of [["the Catalog's join", /adopt_ai/], ["the Catalog's cards", /adopt_data/], ["the rest of the Catalog's cards", /adopt_more/], ["the comparison's own file", /shards/]]) {
@@ -304,17 +321,64 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
     const no = await open(q("CompTIA SecurityX", "CompTIA"), { clip: { writeText: () => Promise.reject(new Error("no")) } });
     no.d.querySelector('[data-exd="4"]').click(); await beat();
     check("H where the browser refuses to copy, the answer is selected on the page", String(no.w.getSelection()) === "CompTIA" && /^Agency is selected/.test(txt(no.d.querySelector(".exd-n"))), String(no.w.getSelection()));
-    const emt = DATA.credentials.find((c) => c.t === "Emergency Medical Technician"), at = DATA.colleges.findIndex((c) => c[0] === "Chaffey College");
-    const e = await open(q(emt.t, emt.i, "", "Chaffey College")), eb = e.d.getElementById("ev-exhibit"), first = eb.querySelector("li");
-    check("⭐ H where MAP holds one, the page leads to it, the college's own first, and drafts nothing", txt(eb.querySelector("h2")) === "Exhibit to adopt" && !eb.querySelector("[data-exd]") && /Chaffey College$/.test(txt(first))
-      && emt.m.some((r) => r[1] === at && first.querySelector("a").href.includes("Exhibit=" + encodeURIComponent(r[0]))), txt(eb).slice(0, 200));
+    const emt = DATA.credentials.find((c) => c.t === "Emergency Medical Technician"), at = DATA.colleges.findIndex((c, i) => !emt.a.some((r) => r[0] === i));   // any college with no credit for it
+    const e = await open(q(emt.t, emt.i, "", DATA.colleges[at][0])), eb = e.d.getElementById("ev-exhibit"), first = eb.querySelector("li");
+    check("⭐ H where MAP holds one, the page leads to it and drafts nothing", txt(eb.querySelector("h2")) === "Exhibit to adopt" && !eb.querySelector("[data-exd]")
+      && emt.m.some((r) => first.querySelector("a").href.includes("Exhibit=" + encodeURIComponent(r[0]))), txt(eb).slice(0, 200));
     const said = txt(e.d.getElementById("ev-body")), sw = said.slice(said.indexOf("MAP also holds a statewide recommendation"));
     check("⭐ H a statewide recommendation names its units as MAP gives them: a range stays a range, and none is named where MAP names none", !/NaN/.test(said)
       && /National Registry, 6–7.units/.test(sw) && emt.sw.some((r) => r.u === "") && !/[^\d.]0.units/.test(sw), sw.slice(0, 260));
     const E = x.w.CPL_EXHIBIT_DRAFT, model = (o) => Object.assign({ cert: "X", issuer: "", college: "A", code: "", title: "", units: 0, about: "", rows: [], awards: [], card: { exhibits: [], types: [], kind: "certification", sector: "" } }, o);
     check("H credit elsewhere with no exhibit on file: the draft says to search MAP first", /Search MAP first: 2 colleges credit it already/.test(E.html(E.draft(model({ awards: [{}, {}] })))) && !/Search MAP first/.test(E.html(E.draft(model({})))));
+    check("H the college's own exhibit comes first", /B$/.test(txt(new JSDOM(E.html(E.draft(model({ college: "B", card: { exhibits: [{ id: "MAP-1", college: "A" }, { id: "MAP-2", college: "B" }], types: [] } })))).window.document.querySelector("li"))));
     check("H an exhibit with no college on file still shows", /MAP<\/li>/.test(E.html(E.draft(model({ card: { exhibits: [{ id: "MAP-1", college: "" }], types: [] } })))));
     check("H the page loads it before the page's own script", PAGE.indexOf("exhibit_draft.js") > 0 && PAGE.indexOf("exhibit_draft.js") < PAGE.indexOf('src="../evidence.js"'));
+  }
+
+  // ── J. What MAP holds at this college already (Sam, 2026-12-30: "there's still no throughput to MAP where the exhibits
+  //    are built"). A page that asks for credit a college gives sends its reader on an errand already done. ──
+  {
+    const me = DATA.colleges.findIndex((c) => c[0] === "Allan Hancock College"), other = (me + 1) % DATA.colleges.length, wait = () => new Promise((r) => setTimeout(r, 30));
+    const held = (line, m) => ({ files: { "adopt_data.json": Object.assign({}, DATA, { credentials: DATA.credentials.filter((c) => c.t !== "CompTIA SecurityX").concat({ t: "CompTIA SecurityX", i: "CompTIA", y: [0], s: "11", p: 3, a: [[me, 3, line]], m: m || [["MAP-7", me]] }) }) } });
+    const at = async (line, m) => { const x = await open(q("CompTIA SecurityX", "CompTIA"), held(line, m)); await wait(); return { x, d: x.d, box: x.d.querySelector(".ev-in"), next: () => [!!x.d.getElementById("ev-exhibit"), !!x.d.querySelector(".ev-decide"), !x.d.getElementById("ev-letter").hidden].join() }; };
+    const day = new Date(DATA.written_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Los_Angeles" });
+    let y = await at("AJ 162: 3 hours in Computer Security");
+    check("⭐ J credit MAP holds in this course: said first, with the course, the units and the day of the Catalog's file", !!y.box && y.d.getElementById("ev-body").firstElementChild === y.box && txt(y.box.querySelector("h2")) === "In MAP"
+      && txt(y.box).includes("Allan Hancock College gives this credit in AJ 162, 3 units, as of " + day + "."), txt(y.box));
+    check("⭐ J and nothing is left to write, to draft or to decide", y.next() === "false,false,false", y.next());
+    check("J the comparison still stands, and the college is not told twice that it is one of them", y.x.m.rows.length > 0 && !!y.d.querySelector(".ev-tbl") && !/is one of them/.test(txt(y.d.body)));
+    check("⭐ J its exhibit opens in MAP", /Exhibit=MAP-7&View=Non-Military$/.test(y.box.querySelector("a").href), y.box.innerHTML);
+    y = await at("AJ-162", [["MAP-1", other], ["MAP-2", -1, "Another college"]]);
+    check("⭐ J the same code written another way is the same course, and of several exhibits, none its own, none is named as the college's", txt(y.box.querySelector("h2")) === "In MAP" && !y.box.querySelector("a"), txt(y.box));
+    y = await at("AJ 160: 3 hours in Computer Security");
+    check("⭐ J credit in another course says which, and the next steps stand", txt(y.box.querySelector("h2")) === "In MAP at this college" && /gives this credit in AJ 160, 3 units/.test(txt(y.box)) && y.next() === "true,true,true", txt(y.box) + y.next());
+    y.d.getElementById("ev-letter").click(); await wait();
+    const letter = (y.d.querySelector("#ev-letter-box textarea") || {}).value || "";
+    check("⭐ J the letter tells the college what it gives already, and offers MAP's own exhibit, never a new draft", /Allan Hancock College gives credit for it today in AJ 160\./.test(letter) && /links the exhibit the MAP platform already holds/.test(letter) && !/drafts the exhibit/.test(letter), letter);
+    y = await at("AJ 101: x; AJ 102: y; AJ 103: z; and 3 more");
+    check("⭐ J a shortened list neither claims this course nor denies it", txt(y.box.querySelector("h2")) === "In MAP at this college" && /AJ 101, AJ 102, AJ 103,? and 3 more/.test(txt(y.box)) && y.next() === "true,true,true", txt(y.box) + y.next());
+  }
+
+  // ── I. The letter that hands this page to the college (cpl_letter.js). A person sends it; the page does not. ──
+  {
+    const wait = () => new Promise((r) => setTimeout(r, 30)), at = (x) => x.d.getElementById("ev-letter-box"), go = (x) => x.d.getElementById("ev-letter"), contacts = (x) => x.asked.filter((u) => /map_college_contacts_pub/.test(u)).length;
+    const first = q("CompTIA SecurityX", "CompTIA"), x = await open(first);
+    check("I the control waits for the comparison, and starts closed", /id="ev-letter"[^>]* hidden>Draft letter</.test(PAGE) && !go(x).hidden && at(x).hidden && go(x).getAttribute("aria-expanded") === "false" && contacts(x) === 0, go(x).outerHTML);
+    go(x).click(); await wait();
+    const box = at(x).querySelector("textarea"), n = x.m.overall;
+    check("⭐ I it opens on the page, to the coordinator on file", !at(x).hidden && go(x).getAttribute("aria-expanded") === "true" && txt(at(x).querySelector("dl")) === "ToCPL coordinator at Allan Hancock College, cpl@example.edu" + "SubjectCredit for CompTIA SecurityX in AJ 162", txt(at(x).querySelector("dl")));
+    check("⭐ I it gives the page's own confidence and the page's own address", !!box && n > 0 && box.value.includes("with an overall confidence of " + n + " out of 100") && box.value.includes("\n" + BASE + "evidence/" + address(first) + "\n"), box && box.value);
+    check("I and says the page drafts the exhibit where it does", box.value.includes("drafts the exhibit for the MAP platform") && !!x.m.card && /MAP/.test(txt(x.body)), txt(x.body).slice(-200));
+    box.value = "Mine"; go(x).click();
+    check("I a second press closes it", at(x).hidden && go(x).getAttribute("aria-expanded") === "false");
+    go(x).click(); await wait();
+    check("⭐ I and a third brings back the words as edited, with the contacts read once", at(x).querySelector("textarea").value === "Mine" && contacts(x) === 1 && !x.asked.some((u) => /^(POST|PATCH|PUT|DELETE)$/.test(u)));
+    const y = await open(first, { no: /map_college_contacts_pub/ });
+    go(y).click(); await wait();
+    check("I contacts that do not load are said, and the letter still opens", /The contact did not load\./.test(txt(at(y))) && !!at(y).querySelector("textarea"), txt(at(y)));
+    const z = await open(q("No such certification", ""));
+    check("⭐ I a link that names nothing offers no letter", go(z).hidden && at(z).hidden);
+    check("I it stays on screen: paper leaves it out, and the Catalog's bar keeps its control", /html :is\([^)]*#ev-letter-box\) \{ display: none; \}/.test(PAGE) && /\.ev-acts > :not\(#ev-print, #ev-letter:not\(\[hidden\]\)\)/.test(PAGE));
   }
 
   let failed = 0;

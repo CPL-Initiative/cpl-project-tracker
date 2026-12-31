@@ -4,44 +4,9 @@
  "shape": "degree",
  "title": "Media Arts - Post-Production",
  "award": "A.A. Degree",
- "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=58",
+ "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=47",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 11735,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 11735,
-    "output_tokens": 790,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 790,
-  "output_tokens_details": {
-   "thinking_tokens": 212
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.06274,
- "ms": 7410,
- "seconds": 8.0,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -60,7 +25,17 @@
     "MEDIART110",
     "MEDIART120"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "CINEMA101",
+    "CINEMA105",
+    "CINEMA107",
+    "CINEMA110",
+    "CINEMA120",
+    "MEDIART100",
+    "MEDIART101",
+    "MEDIART110",
+    "MEDIART120"
+   ],
    "none_placed": true,
    "pass": false
   },
@@ -93,8 +68,8 @@
    "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_printed": false,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
@@ -103,13 +78,16 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
   "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "(Media Arts - Post-Production section not in the provided text)",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
@@ -126,76 +104,41 @@
     "max": null
    },
    "ge_units": {
-    "min": 27,
-    "max": 34
-   },
-   "electives_fill_degree": false,
-   "outcomes": [],
-   "careers": [],
-   "degree_total_minimum": true
-  },
-  "blocks": [],
-  "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "CINEMA 101",
-    "why": "Media Arts - Post-Production section not in the text; appears only in Cinema Production sections"
-   },
-   {
-    "code": "CINEMA 105",
-    "why": "Media Arts - Post-Production section not in the text; appears only in Cinema sections"
-   },
-   {
-    "code": "CINEMA 107",
-    "why": "Media Arts - Post-Production section not in the text; appears only in Cinema sections"
-   },
-   {
-    "code": "CINEMA 110",
-    "why": "Media Arts - Post-Production section not in the text; appears only in Cinema Production sections"
-   },
-   {
-    "code": "CINEMA 120",
-    "why": "Media Arts - Post-Production section not in the text; appears only in Cinema Production sections"
-   },
-   {
-    "code": "MEDIART 100",
-    "why": "Media Arts - Post-Production section not in the text; appears only in Cinema Production and ESL sections"
-   },
-   {
-    "code": "MEDIART 101",
-    "why": "Media Arts - Post-Production section not in the text; appears only in Cinema Production sections"
-   },
-   {
-    "code": "MEDIART 110",
-    "why": "Media Arts - Post-Production section not in the text; appears only in Cinema Production sections"
-   },
-   {
-    "code": "MEDIART 120",
-    "why": "Media Arts - Post-Production section not in the text; appears only in Cinema Production sections"
-   }
-  ],
-  "notes": []
- },
- "extracted_run": 41114987325,
- "reconciled": [
-  {
-   "field": "ge_units",
-   "was": {
     "min": null,
     "max": null
    },
-   "now": {
-    "min": 27,
-    "max": 34
-   },
-   "words": "Total Minimum Units: 60 (https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=32: Plan No. of GE Units No. Of Major Units: LACCD GE Plan 27 18+, Cal-GETC 34 18+. The total number of units required for an Associate Degree is 60, regardless of which GE Plan is chosen.)"
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
   },
-  {
-   "field": "degree_total_minimum",
-   "was": null,
-   "now": true,
-   "words": "Total Minimum Units: 60"
-  }
- ],
- "read_run": "39006418426"
+  "blocks": [],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The 2026-27 catalog does not print this program, so the record holds no course.",
+   "The catalog's alphabetical list of 237 educational programs prints 'Media Arts: Editing and Color Grading AA' and 'Media Arts: Sound Design AA' (PDF p.47), and no Post-Production. Those are 45257 and 45258, each with its own record. The first prints 8 of the 10 courses the state lists for this one. The state's file marks this one for teach-out only."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "52711273803",
+ "hand_filed": {
+  "batch": "reread_20261230_no_course",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=47",
+  "retrieved": "2026-12-30 00:23-00:40 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/no-course-records-s881",
+   "by": "S881, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S881, 2026-12-30"
+  },
+  "staged_sha256": "f5796b7c7a4f8c5b81e74235296211c9e059c3a762b59322d997ef854883081e",
+  "parser_notes": [],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (10 listed)"
+ }
 }

@@ -1,0 +1,2893 @@
+{
+ "what": "One verdict for each of 80 programs whose catalog record held no course or was left as closed, and a new record where the catalog gives one",
+ "batch": "reread_20261230_no_course",
+ "handoff": {
+  "branch": "claude/no-course-records-s881",
+  "by": "S881, the page reader's runs of 2026-12-28 to 2026-12-30",
+  "filed_by": "S881, 2026-12-30"
+ },
+ "public_at": 80,
+ "programs": 80,
+ "filed": 55,
+ "by_verdict": {
+  "filed": 10,
+  "no_list_printed": 15,
+  "not_in_catalog": 45,
+  "closed": 10
+ },
+ "verdicts": {
+  "filed": "the current catalog prints the program and its courses, and the new record stands in the old one's place",
+  "no_list_printed": "the current catalog prints the program and names no course for it, or asks for courses by a rule",
+  "not_in_catalog": "the current catalog prints no such program: the new record holds no course, and its round says why",
+  "closed": "the catalog is closed to the page reader, so the record stays as it is until a person looks"
+ },
+ "was": {
+  "no_course": "the live record holds no course",
+  "another_program": "the record holds another program's courses",
+  "another_page": "the record names another program's page and holds no course",
+  "no_live_record": "the program has no live record, and the read on file for it is of another program's page"
+ },
+ "under_80": 45,
+ "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before is null or names another file; the rows: the rollback in each receipt, kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json for a re-read and kb/receipts/program_requirement_records_college_<slug>_<run>.json for a load",
+ "colleges": {
+  "bakersfield": {
+   "college": "Bakersfield College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "02023",
+     "title": "Electrician Apprenticeship",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The program's own page asks for 'Apprenticeship classes for duration of apprentice period', work experience and 'Related technical subjects as recommended by JAC', each by a range of units, and names no course. The record holds the page's 16 to 67 units and its four outcomes, and stays.",
+     "pages": [
+      {
+       "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-associate-of-arts-summer-2018",
+       "sha256": "3541ce71f9079a15",
+       "run": "52847865108"
+      }
+     ]
+    },
+    {
+     "control_number": "09247",
+     "title": "Sheetmetal Apprencticeship",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The program's own page asks for apprenticeship classes over the apprentice period, four semesters of work experience and 'Related technical subjects as recommended by JAC', and names no course. The record was filed from it on December 30 and stays."
+    }
+   ]
+  },
+  "calbright_credit": {
+   "college": "Calbright College Credit",
+   "extracted_run": "52842792615",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Calbright College Credit\" -f force=52842792615",
+   "records": [
+    {
+     "control_number": "44719",
+     "title": "Medical Billing",
+     "award": "Noncredit program",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of program options. The catalog prints the word billing on none of its 87 pages. Its program options (PDF pp.15 to 17) name one program of this kind, 'Medical Coding', which is 38571, holds its own record and prints 1 of the 2 courses the state lists for this one.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+     "pages": [
+      {
+       "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+       "sha256": "449fffd42c7da7ec",
+       "run": "52842792615"
+      },
+      {
+       "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16",
+       "sha256": "449fffd42c7da7ec",
+       "run": "52842792615"
+      },
+      {
+       "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=17",
+       "sha256": "449fffd42c7da7ec",
+       "run": "52842792615"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/calbright_credit/records/44719.json",
+     "sha256": "56644a2dcabfea82d010fafcd1fca93fe933df71fe15d62a8865f405d9a7e664",
+     "before": {
+      "path": "kb/program_requirements_college/calbright_credit/records/44719.json",
+      "blob": "2c72dc503c3a75a63bc5f66cbd2dd4e0c51941ef",
+      "sha256": "1d9deb06d2315d0035f00af6e24dd4ae6d2aa95dbc52e73f2b70a0d6321763c0",
+      "filed_sha256": "3b376cfebc2530d005101525869b477218bdcf389c0fc594a801e345ef2c0b4e",
+      "extracted_run": "39006334571",
+      "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "clovis_community": {
+   "college": "Clovis Community College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "33462",
+     "title": "Business Administration: Management",
+     "award": "A.S. Degree",
+     "was": "another_program",
+     "verdict": "closed",
+     "why": "It holds the course list of Management, which is 33487. The page reader asked for the college's 2026-27 catalog on December 30 (run 52842792615), and its answer was 'robots_disallow': the site's robots.txt closes the catalog to it. The record stays as it is until a person opens the page."
+    },
+    {
+     "control_number": "33496",
+     "title": "Communication Studies",
+     "award": "A.A- T Degree",
+     "was": "no_course",
+     "verdict": "closed",
+     "why": "The page reader asked for the college's 2026-27 catalog on December 30 (run 52842792615), and its answer was 'robots_disallow': the site's robots.txt closes the catalog to it. The record stays as it is until a person opens the page."
+    },
+    {
+     "control_number": "42839",
+     "title": "Communication Studies 2.0",
+     "award": "A.A- T Degree",
+     "was": "no_course",
+     "verdict": "closed",
+     "why": "The page reader asked for the college's 2026-27 catalog on December 30 (run 52842792615), and its answer was 'robots_disallow': the site's robots.txt closes the catalog to it. The record stays as it is until a person opens the page."
+    }
+   ]
+  },
+  "coalinga": {
+   "college": "Coalinga College",
+   "extracted_run": "52842792615",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Coalinga College\" -f force=52842792615",
+   "records": [
+    {
+     "control_number": "07610",
+     "title": "Business: Bookkeeping",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of the certificate. The catalog's list of programs prints 'Business - Bookkeeping' with one award, 'Certificate of Achievement', and no associate degree. The state's number for the certificate is 20332, which has no record here yet. The nearest degree, 'Business - Management', is 01629, holds its own record and prints all 9 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+     "pages": [
+      {
+       "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
+       "sha256": "d3c4882574d15b2c",
+       "run": "52842792615"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/coalinga/records/07610.json",
+     "sha256": "e985eedab20b77a875741c3d38f0e4bb6658eacb79899ada266cc8e248bc5606",
+     "before": {
+      "path": "kb/program_requirements_college/coalinga/records/07610.json",
+      "blob": "d7ef8c371ea842f8c86574bcb2a0e7ffee9d5a13",
+      "sha256": "a4a040584d5db3ede7d73fbd8085f1cdb35bd0781714d74ae534864737cdb3c2",
+      "filed_sha256": "3b71b95f8bf77eb6ed62b7ec70fc6ab8c5afadd85feea8db0b2107011bff0bdc",
+      "extracted_run": "39032865307",
+      "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-bookkeeping-cert.php",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "coastline_community": {
+   "college": "Coastline Community College",
+   "extracted_run": "52701726448",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Coastline Community College\" -f force=52701726448",
+   "records": [
+    {
+     "control_number": "19516",
+     "title": "Emergency Management-Homeland Security",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Emergency Management department's page. The catalog's list of 176 programs prints 'Emergency Management Foundations, Certificate of Achievement' and 'Emergency Management/Homeland Security: Criminal Justice, Associate of Arts Degree', and no certificate that joins the two. The first is 46539, holds its own record and prints 5 of the 12 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/coastline/programs/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/coastline/programs/",
+       "sha256": "29df9b15cefb6524",
+       "run": "52701726448"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/coastline_community/records/19516.json",
+     "sha256": "bc04e6435a6cae5444e535bb140d4b6d952e9d9b7dd179c8d7c33c5fbf20c48c",
+     "before": {
+      "path": "kb/program_requirements_college/coastline_community/records/19516.json",
+      "blob": "b48af1619de1be7ff80c15ebeec0b3c35095fd5d",
+      "sha256": "da10a9caaaa629387190e753d8b07b9a6c5fefa66099f49ea0d3dcc6238bfe58",
+      "filed_sha256": "d6a2570cf7d3b0e0a40cf8e81aebbacb0feb0ecf1d63efc66f745f797049b7d0",
+      "extracted_run": "38445051060",
+      "source_url": "https://catalog.cccd.edu/coastline/pathways/law-safety/emergency-management/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "35740",
+     "title": "Business Information Worker",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Business Computing department's page. The catalog's list of 176 programs has no 'Business Information Worker'. The nearest certificate, 'Business, Certificate of Achievement', is 23044, holds its own record and prints 2 of the 11 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/coastline/programs/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/coastline/programs/",
+       "sha256": "29df9b15cefb6524",
+       "run": "52701726448"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/coastline_community/records/35740.json",
+     "sha256": "ec511b19a8770e69f61dd8ad7efe7cd6391e150f403c8cccadad9b7ed5c52217",
+     "before": {
+      "path": "kb/program_requirements_college/coastline_community/records/35740.json",
+      "blob": "25880e89712096763507dcc8ba0e39567c9cf9c0",
+      "sha256": "f73fc61ef94a441ab4011fff77a5701b3efe0b30411f63433f5b8689f6da006f",
+      "filed_sha256": "4d028c326fd6d98c29b0ccbd6a928056663a5b4cb8061d3b1a3439a1f67046c8",
+      "extracted_run": "38445051060",
+      "source_url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/business-computing/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "42005",
+     "title": "Cloud Computing",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of Cybersecurity Fundamentals. The catalog's list of 176 programs has no program in cloud computing. The nearest, 'Information Technology, Certificate of Achievement', is 20379, holds its own record and prints 5 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/coastline/programs/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/coastline/programs/",
+       "sha256": "29df9b15cefb6524",
+       "run": "52701726448"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/coastline_community/records/42005.json",
+     "sha256": "6205ba4e042544666a0dcf48ffc8a715a1c32a4b4990aebbae6a269151701690",
+     "before": {
+      "path": "kb/program_requirements_college/coastline_community/records/42005.json",
+      "blob": "8dd226a2314a0a8df83d1ffef36f99a82a0a5e91",
+      "sha256": "8c9720c0b5d0560e198750050b553dbaea72eab45d5f7e07c72fb02101fd8e47",
+      "filed_sha256": "0e37251e92a39cf2a012092b62fc1798c3312718506b84057b7a307f8f109bd1",
+      "extracted_run": "38445051060",
+      "source_url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-fundamentals-cos/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "42525",
+     "title": "Cisco Certified Networking Administrator (CCNA)",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Information Technology department's page. The catalog's list of 176 programs has no program named for Cisco or the CCNA. The nearest, 'Information Technology, Certificate of Achievement', is 20379, holds its own record and prints 4 of the 5 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/coastline/programs/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/coastline/programs/",
+       "sha256": "29df9b15cefb6524",
+       "run": "52701726448"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/coastline_community/records/42525.json",
+     "sha256": "89afc57dc9b7801c9e23e20f2d7de7e02cb4f0e468fd6b8a4bddd176fd91f0eb",
+     "before": {
+      "path": "kb/program_requirements_college/coastline_community/records/42525.json",
+      "blob": "e35242a497f4898295ea6c64386761de2ff3fb3c",
+      "sha256": "28ae3d86ae383f409e653b404648072bddfc28d06ee92e9eb5674ed8f899f908",
+      "filed_sha256": "15ae7efbef2ab91b6a6436b7c7ba27abbea3d188fbbaef748ae9dcc7893fa11f",
+      "extracted_run": "38412902035",
+      "source_url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "42526",
+     "title": "Offensive Security",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Cybersecurity department's course list. The catalog's list of 176 programs has no 'Offensive Security'. The nearest, 'Cybersecurity, Certificate of Achievement', is 20383, holds its own record and prints all 7 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/coastline/programs/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/coastline/programs/",
+       "sha256": "29df9b15cefb6524",
+       "run": "52701726448"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/coastline_community/records/42526.json",
+     "sha256": "af2a39229179c30c67b2e16a61b7b7c326689ad6ca6c808f77c946738b15f3e3",
+     "before": {
+      "path": "kb/program_requirements_college/coastline_community/records/42526.json",
+      "blob": "f9a7dd450acb12fcfd4fb2b5d154a3530b310e59",
+      "sha256": "5a8af0a9a4c37b13cb5e5de8b7ce9d19d6e70c3e29f19863a878679f64a79746",
+      "filed_sha256": "b8dfc00156f2f5d4e1d1d0dab81837c7d5bd5950c955da8b36ded273a3612c56",
+      "extracted_run": "38445051060",
+      "source_url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "cosumnes_river": {
+   "college": "Cosumnes River College",
+   "extracted_run": "52696876345",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Cosumnes River College\" -f force=52696876345",
+   "records": [
+    {
+     "control_number": "07302",
+     "title": "CIS: Server Administrator",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the pages of other computer information science degrees. The catalog's list of 217 degrees and certificates prints five degrees in computer information science and none in server administration (PDF p.105). The nearest, 'AS in Cybersecurity and Information Assurance', is 39585, holds its own record and prints 10 of the 22 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=105",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=105",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52696876345"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/cosumnes_river/records/07302.json",
+     "sha256": "d2f2debb0a79f0511bab3f9fbcf93bc6c57cfb8d8f0e099793fe94bd5f550560",
+     "before": {
+      "path": "kb/program_requirements_college/cosumnes_river/records/07302.json",
+      "blob": "3768ea9e56e46a16033083e325d95535538cd3f1",
+      "sha256": "cca5f55ed0b34ede4d079c249b239dbfde337d30ab8032e44890048606b74008",
+      "filed_sha256": "5c034664ad2d9df0a26466e1d847f8001ee5ac73a1c44f87a16599d4fe43bd55",
+      "extracted_run": "39047009824",
+      "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=248",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "12741",
+     "title": "Biology: Biological Sciences, Biology Concentration Option",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened a page of the Liberal Arts section. The catalog's list of 217 degrees and certificates prints three degrees in biology, 'AS in Biology', 'AS-T in Biology' and 'AS in Biology: Pre-Nursing Option' (PDF p.104), and no Biology Concentration Option. The first is 12742, holds its own record and prints 7 of the 16 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=104",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=104",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52696876345"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/cosumnes_river/records/12741.json",
+     "sha256": "5b87ebbec82618418c814be802ae3e310d546936586c20067971431d09c9cf9c",
+     "before": {
+      "path": "kb/program_requirements_college/cosumnes_river/records/12741.json",
+      "blob": "0537a7a253ecb17bda80f5a67aced699575f531c",
+      "sha256": "b52ae87e1d3c1ffd78e50581ac89643fe4cd304e87e1364527c86997b2f8e710",
+      "filed_sha256": "de04baa64be9287a4a4cfc76795ab7341a4290a63e39c7d056e9fe2c1f5fb1ec",
+      "extracted_run": "39047009824",
+      "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=469",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "20204",
+     "title": "CIS: Information Systems Security",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of the Cybersecurity and Information Assurance degree. The catalog's list of 217 degrees and certificates prints two certificates in security, 'Cyber Defense' and 'Cybersecurity' (PDF p.105), and none named Information Systems Security. The first is 41712, holds its own record and prints 4 of the 11 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=105",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=105",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52696876345"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/cosumnes_river/records/20204.json",
+     "sha256": "b978ce942bcf0a5abc7014a8274b1372c1d9563cac12f4ca0ba6ff51b6261b11",
+     "before": {
+      "path": "kb/program_requirements_college/cosumnes_river/records/20204.json",
+      "blob": "5ac7a4861c59c81ddbe4e59b3e0be28cafb0c268",
+      "sha256": "ab819e00d5a8242e0a9d5577e287884a5141fd46fd17c7332b0910077c91708d",
+      "filed_sha256": "1a1ad785c455c869e90b35f1ab1f041b92fc375f1f6974317c0f511733b234c1",
+      "extracted_run": "39047009824",
+      "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=247",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "35350",
+     "title": "Business Information Worker",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of the Office Assistant certificate. The catalog's list of 217 degrees and certificates prints 'Business Information Professional I' and 'Business, Office Assistant' (PDF p.105), and no Business Information Worker. The second is 14268, holds its own record and prints 6 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=105",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=105",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52696876345"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/cosumnes_river/records/35350.json",
+     "sha256": "ae1e2f16406f631001713966e10e26cec5ece50722d7b7f271e36ad24912d72b",
+     "before": {
+      "path": "kb/program_requirements_college/cosumnes_river/records/35350.json",
+      "blob": "b157197490fb377d11298ae4d0c80672f96573ee",
+      "sha256": "d932a049628aa237c84423431c2587499503a1315ec27e759ba7830f76d7710d",
+      "filed_sha256": "71cbba58fac249c6a0d6a2797f3abac95769c957a51ced1b23ffcce5ed618c20",
+      "extracted_run": "39047009824",
+      "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=226",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": [
+    {
+     "control_number": "04638",
+     "title": "Social Science",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The section of the 'A.A. in Social Science' (PDF p.579) names subjects and no course by its code. The record was filed from it on December 30 and stays.",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=579",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52696876345"
+      }
+     ]
+    },
+    {
+     "control_number": "11348",
+     "title": "Interdisciplinary Studies, Women's Studies",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The catalog's list of 217 degrees and certificates names 'AA in Interdisciplinary Studies, Women's Studies' (PDF p.108), and that is the one place the words stand in the catalog. No page prints its requirements.",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=108",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52696876345"
+      }
+     ]
+    },
+    {
+     "control_number": "35742",
+     "title": "Medical Assisting, Medical Insurance Billing",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The catalog's list of 217 degrees and certificates names 'Medical Assisting, Medical Insurance Billing' (PDF p.108). The Medical Assisting section (PDF pp.493 to 496) prints the requirements of its other awards and none for this certificate. The record's three careers are printed there for the Administrative certificate.",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=108",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52696876345"
+      }
+     ]
+    }
+   ]
+  },
+  "cypress": {
+   "college": "Cypress College",
+   "extracted_run": "52844530196",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Cypress College\" -f force=52844530196",
+   "records": [
+    {
+     "control_number": "03768",
+     "title": "Computer Programming",
+     "award": "A.S. Degree",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of Computer Science, which is 39923, and held no course. The Computer Information Systems page lists 'Computer Programming Certificate', which is 21106 and holds its own record, and two degrees of other names, 'Computer Information Systems Associate in Science Degree' and 'Cyber Defense Associate in Science Degree'. The certificate prints none of the 6 courses the state lists for this one. The catalog's site map lists no page of a Computer Programming degree. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/",
+     "pages": [
+      {
+       "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/",
+       "sha256": "81dc1aebe804c8b5",
+       "run": "52842792615"
+      },
+      {
+       "url": "https://catalog.nocccd.edu/sitemap.xml",
+       "sha256": "a5b5947d3826281b",
+       "run": "52844530196"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/cypress/records/03768.json",
+     "sha256": "74314662f931ca92655105599208893ba33f6c95b0404eff4902467d1c6b47cd",
+     "before": {
+      "path": "kb/program_requirements_college/cypress/records/03768.json",
+      "blob": "9705d0f38da91203a072f3d1199e6c924e88cda2",
+      "sha256": "70df2ac165de0e0d69cdec83a296aacb66ccb5a32f1dcf0a466319a30ebcae43",
+      "filed_sha256": "8a078fbf95b8ea3e96ecb49788f0565d77d61b7d400a16b2a4f8a8a0e436c7df",
+      "extracted_run": "38748866826",
+      "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-science/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "21106",
+     "title": "Computer Programming",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "filed",
+     "why": "It held three outcomes and no course: its read had opened the department's page. The department's list links the certificate's own page, whose address spells the word 'programing', and it prints 16 units. An earlier round wrote the college down as closed; its catalog opened for every page asked.",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "match_confidence": 98,
+     "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/computer-programing-certificate/",
+     "pages": [
+      {
+       "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/computer-programing-certificate/",
+       "sha256": "14eb5e49f240b1d7",
+       "run": "52843573898"
+      },
+      {
+       "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/",
+       "sha256": "81dc1aebe804c8b5",
+       "run": "52842792615"
+      }
+     ],
+     "courses": 12,
+     "outcomes": 4,
+     "careers": 0,
+     "path": "kb/program_requirements_college/cypress/records/21106.json",
+     "sha256": "655710556e531a80e075bed698b9f5167c0c2bf9796e6fffeb94d13dded6590d",
+     "before": {
+      "path": "kb/program_requirements_college/cypress/records/21106.json",
+      "blob": "828ffae17d594a68068f57b53caab0c712d3edb5",
+      "sha256": "5fe80ed79c7c0fa76a046f3ef7d0a1e8e3f5f6bc08b728890faa54a7f29bb9dc",
+      "filed_sha256": "3e5766bf865083ebf81044f0fc69ed9550cae0cf8a1ca6fe031220169a2984ec",
+      "extracted_run": "38748866826",
+      "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/computer-information-systems/",
+      "courses": 0,
+      "outcomes": [
+       "Acquire problem analysis skills to design suitable solutions",
+       "Code, debug, implement and maintain the computer programs",
+       "Enhance his/her employment opportunity in the specific area of computer programming"
+      ],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "30290",
+     "title": "Digital Cinema Arts and Industry",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Media Arts Design page. The Media Arts Design page lists three certificates in digital cinema, 'Digital Cinema Post-Production Certificate', 'Digital Cinema Production Certificate' and 'Digital Cinema Techniques and Technologies Certificate', and none named Arts and Industry. The first is 31200, holds its own record and prints 3 of the 13 courses the state lists for this one. The catalog's site map lists no other page of that name. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/media-arts-design/",
+     "pages": [
+      {
+       "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/media-arts-design/",
+       "sha256": "05338d94eddf9ec8",
+       "run": "52842792615"
+      },
+      {
+       "url": "https://catalog.nocccd.edu/sitemap.xml",
+       "sha256": "a5b5947d3826281b",
+       "run": "52844530196"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/cypress/records/30290.json",
+     "sha256": "4e338d3c249232f00023a12756e7a20427f8a31c41067920f4b497d5a32f1bbc",
+     "before": {
+      "path": "kb/program_requirements_college/cypress/records/30290.json",
+      "blob": "68828c941cf764b42cd312ec3c2ccace7f3ac065",
+      "sha256": "3af51cc1f926e34794189f25b708119baf5d66fdd1209dcba5910946ba0a778b",
+      "filed_sha256": "89ce947477008ddbe9a2964079215f21ce1591b1a6a28461b3e536ab5032fe03",
+      "extracted_run": "38748866826",
+      "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/media-arts-design/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "35421",
+     "title": "UAV/UAS Drone Photography and Video",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of Photography, which is 21111, and held no course. The Photography page lists five awards and none for drones. The Aviation and Travel Careers page lists three for unmanned aircraft, 'UAS Remote Pilot Advanced Certificate', 'UAS Remote Pilot Associate in Science Degree' and 'UAS Remote Pilot Basic Certificate', and none in photography or video. The last is 35422, holds its own record and prints 1 of the 7 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/photography/",
+     "pages": [
+      {
+       "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/photography/",
+       "sha256": "7b86b7bd0da8c469",
+       "run": "52842792615"
+      },
+      {
+       "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/aviation-travel-careers/",
+       "sha256": "86b6558f336c13e3",
+       "run": "52843573898"
+      },
+      {
+       "url": "https://catalog.nocccd.edu/sitemap.xml",
+       "sha256": "a5b5947d3826281b",
+       "run": "52844530196"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/cypress/records/35421.json",
+     "sha256": "5b5e4fb83da2389015e65e1fa6bc4ccecca74e8f8410a6f023fbc41c49581960",
+     "before": {
+      "path": "kb/program_requirements_college/cypress/records/35421.json",
+      "blob": "887176fe95c820b63f84bcfca5971a86c1c61c05",
+      "sha256": "e50c72fb9412362770ab428fc80657e56e482d6bcbf8c555bf6dd44107361dad",
+      "filed_sha256": "a81d437ac90b2319507cb85bdca1332bc0eb4a5fbde0bee42aeb8a4d738da1ec",
+      "extracted_run": "38748866826",
+      "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/photography/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "42390",
+     "title": "Automotive Collision I-CAR Gold",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Automotive Collision Repair page. The Automotive Collision Repair page lists 'Collision Repair I-CAR Gold Certificate', which is 31346, holds its own record and prints 6 of the 9 courses the state lists for this one. Its two degrees are 'Auto Collision Advanced Technician Associate in Science Degree' and 'Auto Collision Repair Fundamentals Associate in Science Degree'. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/automotive-collision-repair/",
+     "pages": [
+      {
+       "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/automotive-collision-repair/",
+       "sha256": "607930ca1ef67bb3",
+       "run": "52842792615"
+      },
+      {
+       "url": "https://catalog.nocccd.edu/sitemap.xml",
+       "sha256": "a5b5947d3826281b",
+       "run": "52844530196"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/cypress/records/42390.json",
+     "sha256": "63f89fd22acdddc1059e984abe11adece62ae910b4f66990bb618c6a5c98d5bd",
+     "before": {
+      "path": "kb/program_requirements_college/cypress/records/42390.json",
+      "blob": "f50e57f2f38e77b99e7dcf23d323f6860a54a8f0",
+      "sha256": "b2db2515fafcd6c017acb750f36241ce7e878a55f105c10efec4f1e486fb3a93",
+      "filed_sha256": "a820288f0cca066f73eab0206fce18359b6fb178ecd880b8dca82bb3917842ca",
+      "extracted_run": "38748866826",
+      "source_url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/automotive-collision-repair/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "el_camino": {
+   "college": "El Camino College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "02497",
+     "title": "Pre-Engineering",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The program's own page prints no course of the major. It sends the student to a transfer curriculum guide sheet of the Counseling Services Center: 'You may use the transfer major requirements to help you fulfill your associate degree requirements.' The record was filed from it on December 29 and stays."
+    },
+    {
+     "control_number": "08020",
+     "title": "Biology",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The program's own page prints no course of the major. It sends the student to a transfer curriculum guide sheet of the Counseling Services Center: 'You may use the transfer major requirements to help you fulfill your associate degree requirements.' The record was filed from it on December 29 and stays."
+    }
+   ]
+  },
+  "fullerton": {
+   "college": "Fullerton College",
+   "extracted_run": "52844530196",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Fullerton College\" -f force=52844530196",
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Fullerton College\" -f only=18750",
+   "records": [
+    {
+     "control_number": "17369",
+     "title": "Physical Education",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "filed",
+     "why": "It held no course: its read had opened the department's page. The department's list links the degree's own page, which prints six courses and asks for 2-3 units of activity courses. An earlier round wrote the college down as closed; its catalog opened for every page asked.",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "places_none_of_list",
+      "course_added"
+     ],
+     "match_confidence": 98,
+     "source_url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/physical-education/physical-education-associate-arts-degree/",
+     "pages": [
+      {
+       "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/physical-education/physical-education-associate-arts-degree/",
+       "sha256": "6403a4ed1299afd1",
+       "run": "52844530196"
+      }
+     ],
+     "courses": 6,
+     "outcomes": 2,
+     "careers": 0,
+     "path": "kb/program_requirements_college/fullerton/records/17369.json",
+     "sha256": "de8ca7ca77035580d07819bdfa7487fd18eaa2af9bd0f6dab1c74f22336cf6d1",
+     "before": {
+      "path": "kb/program_requirements_college/fullerton/records/17369.json",
+      "blob": "e1da64ff14060f8f89c8a4576f995ff7e76a3b52",
+      "sha256": "03974e834623d037d0ea107c6ecca242461971883e0ab9acb0a70ec837813c48",
+      "filed_sha256": "9acc3da525e88af52d833fe4dda9ee28ef41d23f7cf45900ca01667fda406fed",
+      "extracted_run": "38675136988",
+      "source_url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/physical-education/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "18750",
+     "title": "Technical Theatre",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_live_record",
+     "verdict": "filed",
+     "why": "The read on file for it was of Advanced Technical Theatre's page, which is 42491, and held no course. The department's list links the certificate's own page, which prints all 9 courses the state lists. An earlier round wrote the college down as closed; its catalog opened for every page asked.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 98,
+     "source_url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/technical-theatre-certificate/",
+     "pages": [
+      {
+       "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/technical-theatre-certificate/",
+       "sha256": "f53a0c5792a9049f",
+       "run": "52844530196"
+      }
+     ],
+     "courses": 9,
+     "outcomes": 5,
+     "careers": 0,
+     "path": "kb/program_requirements_college/fullerton/records/18750.json",
+     "sha256": "1a58542de18c5e8fdea2f4999c7e6350d70839c7df2eb97f33bebe7f8dccfe40",
+     "before": {
+      "path": "kb/program_requirements_college/fullerton/records/18750.json",
+      "blob": "fd8be6d8cb5973c014a2fa3efde51b7164f03348",
+      "sha256": "13eb3f2ab90c70c6fc5f8865a4a42b4e0718c74dee1b535df379fd7203823519",
+      "filed_sha256": "972b2feaf24e5ced780da190e4a43086f40d7969415f957f66b825fba2a599eb",
+      "extracted_run": "38675136988",
+      "source_url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/advanced-technical-theatre-certificate/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "gavilan": {
+   "college": "Gavilan College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "06111",
+     "title": "Biological Science",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The program's own page prints its outcomes and, under them, 'Biotechnology CA PROGRAM REQUIREMENTS', the list of another program. It prints no list of the degree's own. The record was filed from it on December 29 and stays."
+    }
+   ]
+  },
+  "grossmont": {
+   "college": "Grossmont College",
+   "extracted_run": "52672750487",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Grossmont College\" -f force=52672750487",
+   "records": [
+    {
+     "control_number": "18775",
+     "title": "CSU General Education Breadth",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the General Education page. The catalog's list of 151 programs has no 'CSU General Education Breadth'. It prints 'California General Education Transfer Curriculum (Cal-GETC) Certificate of Achievement', which is 45052 and has its own record here. The General Education page offers two plans, 'Plan A: General Education Requirements (AA/AS)' and 'Plan B: California General Education Transfer Curriculum (Cal-GETC)'. The state's file marks this one for teach-out only.",
+     "confidence": 0,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "pages": [
+      {
+       "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+       "sha256": "2797f85441cd996e",
+       "run": "52672750487"
+      },
+      {
+       "url": "https://catalog.gcccd.edu/grossmont/general-education-transfer/",
+       "sha256": "0ce221ef45e90678",
+       "run": "52672750487"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/grossmont/records/18775.json",
+     "sha256": "89f25320320cd2caf22a43f68e169ac9bdd559002e21470a50c4149cae04d5bb",
+     "before": {
+      "path": "kb/program_requirements_college/grossmont/records/18775.json",
+      "blob": "cadd68f264e0981ad4ab99f9d9a9a477505012b4",
+      "sha256": "63d0a3058b1f3c4507be9bb5b00da1388e60e64254c18baf5b258f7ceeffcf38",
+      "filed_sha256": "fb41a94544a4bc57e70a02ecb97e9e4019410e642d935861d1a68e1af36ff9ce",
+      "extracted_run": "44539755045",
+      "source_url": "https://catalog.gcccd.edu/grossmont/general-education-transfer/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "lassen": {
+   "college": "Lassen College",
+   "extracted_run": "52705453688",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Lassen College\" -f force=52705453688",
+   "records": [
+    {
+     "control_number": "17742",
+     "title": "Fire Technology",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "filed",
+     "why": "It held the degree's outcome and no course: its read had opened the page after the degree's own, which prints the certificate. The college's addendum of October 2026 reprints the degree, with 66 of the 67 courses the state lists.",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "match_confidence": 98,
+     "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/10/2026-2027-Catalog-Addendum.pdf#page=8",
+     "pages": [
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/10/2026-2027-Catalog-Addendum.pdf#page=8",
+       "sha256": "4ffd9888fc001eeb",
+       "run": "52705453688"
+      },
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/10/2026-2027-Catalog-Addendum.pdf#page=9",
+       "sha256": "4ffd9888fc001eeb",
+       "run": "52705453688"
+      },
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=67",
+       "sha256": "e8ce0a428e5e6316",
+       "run": "52701726448"
+      },
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=68",
+       "sha256": "e8ce0a428e5e6316",
+       "run": "52701726448"
+      },
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=69",
+       "sha256": "e8ce0a428e5e6316",
+       "run": "52701726448"
+      },
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=133",
+       "sha256": "e8ce0a428e5e6316",
+       "run": "52701726448"
+      }
+     ],
+     "courses": 66,
+     "outcomes": 1,
+     "careers": 5,
+     "path": "kb/program_requirements_college/lassen/records/17742.json",
+     "sha256": "24453f8ec2ab393368d4cae25fcc2936bec836b6e32f57c29422991826874d71",
+     "before": {
+      "path": "kb/program_requirements_college/lassen/records/17742.json",
+      "blob": "eb2a7409b019bdcd4fefe0b83e67466988b203bb",
+      "sha256": "111efdaf7acb4badc9b0d15afab89c7f9600d55fd89bdb24f2dbb86f727b6a9b",
+      "filed_sha256": "faddb610d008ed62501d641d76f3582fbadbfb4a6bbcfaf53b7bf6fc171169bc",
+      "extracted_run": "39006337658",
+      "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=69",
+      "courses": 0,
+      "outcomes": [
+       "Safely perform basic firefighting skills as part of the Incident Command System in preparation for an entry-level position at most firefighting agencies."
+      ],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "31178",
+     "title": "Art History",
+     "award": "A.A- T Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of Studio Arts. The catalog's list of programs prints one degree for transfer in art, 'Associate in Arts Degree in Studio Art for Transfer' (PDF p.34). That is 31132, which holds its own record and prints 8 of the 10 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+     "pages": [
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+       "sha256": "e8ce0a428e5e6316",
+       "run": "52701726448"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/lassen/records/31178.json",
+     "sha256": "4f4a045d5b97873af04a1457ec5736415a6f7310264f55cc9bdef1a7a3427caf",
+     "before": {
+      "path": "kb/program_requirements_college/lassen/records/31178.json",
+      "blob": "39377f987fc406d19191faf4501dfc902deff31c",
+      "sha256": "741bd6c247a2f4516bee2a7bc761bd815e9f23ddaaf91f9e4ba3abc2ef4495bd",
+      "filed_sha256": "5f98d6a8830aed602511710990a97951eab85d766b327b34ed9aeefd6ae8a3e2",
+      "extracted_run": "39006337658",
+      "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=53",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "44495",
+     "title": "Nursing Assistant",
+     "award": "Noncredit program",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the department's course list. The Health Occupations page prints two courses, 'HO-150 – Nurse Assistant' and 'HO-151 – Nurse Assistant Clinical' (PDF p.107), and no program of theirs. Under 'Nursing' the catalog's list of programs prints a University Studies degree in allied health and the degrees and certificates of registered and vocational nursing (PDF p.35), and the college's addendum of October 2026 adds none for a nursing assistant.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=107",
+     "pages": [
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=107",
+       "sha256": "e8ce0a428e5e6316",
+       "run": "52701726448"
+      },
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=35",
+       "sha256": "e8ce0a428e5e6316",
+       "run": "52701726448"
+      },
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/10/2026-2027-Catalog-Addendum.pdf",
+       "sha256": "4ffd9888fc001eeb",
+       "run": "52705453688"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/lassen/records/44495.json",
+     "sha256": "f073bad6ab70fbb3b306a01855f57dcdddc2acf172365ad59826b184526dae5d",
+     "before": {
+      "path": "kb/program_requirements_college/lassen/records/44495.json",
+      "blob": "6d44a9256f8d8db2981242b10e1acc3c1239298e",
+      "sha256": "754fed91920c61e6d3b71d7645cb765d3187f93d16dce97463cc1c9d6beddb0d",
+      "filed_sha256": "80f940a0f5a5ba87c826892ea31fb1ee184974d91e9b90c5154bbe72295b8ae2",
+      "extracted_run": "39006337658",
+      "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=107",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": [
+    {
+     "control_number": "09316",
+     "title": "Child Development",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The catalog prints outcomes 'Upon completion of the Associate in Arts Degree or the Certificate of Achievement in Child Development' (PDF p.62) and the requirements of the certificate alone. Its list of programs names the certificate and a degree for transfer, 'Associate in Science Degree in Early Childhood Education for Transfer' (PDF p.34). The record keeps its three outcomes and nine careers.",
+     "pages": [
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+       "sha256": "e8ce0a428e5e6316",
+       "run": "52701726448"
+      },
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=62",
+       "sha256": "e8ce0a428e5e6316",
+       "run": "52701726448"
+      }
+     ]
+    }
+   ]
+  },
+  "long_beach_city": {
+   "college": "Long Beach City College",
+   "extracted_run": "52696876345",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Long Beach City College\" -f force=52696876345",
+   "records": [
+    {
+     "control_number": "02659",
+     "title": "Drafting -- Architectural (Occupational Program)",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Architectural Design department's page. The catalog's list of 395 awards has no award in drafting. The nearest, 'Architectural Design - Associate in Science', is 02617, holds its own record and prints 4 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "pages": [
+      {
+       "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+       "sha256": "329241f9d924fd51",
+       "run": "52661959053"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/long_beach_city/records/02659.json",
+     "sha256": "48b34ec7d75ae4f2140d46e50b0208be2fd43f5ff1a6fe5c25f3de4877c79811",
+     "before": {
+      "path": "kb/program_requirements_college/long_beach_city/records/02659.json",
+      "blob": "fd41e1037d02ec05c22001a42a2996e0461a471e",
+      "sha256": "a24efc1386367d21b446a3913b4a91ae20a2fe5cc7f40305858c2802ddccd3bd",
+      "filed_sha256": "6b4ee8f9c8ffcc6573192f7cfd54dd165ec5d0a2c7924f5c32ba6f4a1894738b",
+      "extracted_run": "38185403454",
+      "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "02686",
+     "title": "Fashion Design",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Fashion Design department's page. The catalog's list of 395 awards prints 'Fashion Design - Associate in Science', which is 40915, and no Associate in Arts of that name. The A.S. holds its own record and prints 18 of the 19 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "another_programs": [
+      "design related occupations within the fashion industry"
+     ],
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "pages": [
+      {
+       "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+       "sha256": "329241f9d924fd51",
+       "run": "52661959053"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/long_beach_city/records/02686.json",
+     "sha256": "e8d00f5f540b65eb2d9cfec3489b7b72395f4ef39a9ce83b79c50261d4da96ff",
+     "before": {
+      "path": "kb/program_requirements_college/long_beach_city/records/02686.json",
+      "blob": "e593cce6992e06fc1edf3b5e078c32dc21101e0e",
+      "sha256": "f34886e32ca7c882252a12dff16c175d4110c2623e0c39aa23a6590ffd604c52",
+      "filed_sha256": "176e33f1b4aa43440d6c336ffe49c5e240c10b7fd4403fa916a0ac32b7f91e04",
+      "extracted_run": "38185403454",
+      "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": [
+       "design related occupations within the fashion industry"
+      ]
+     }
+    },
+    {
+     "control_number": "08832",
+     "title": "Foreign Languages",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the World Languages department's page. The catalog's list of 395 awards has no 'Foreign Languages'. It prints a degree for each language, 'French - Associate in Arts', 'Japanese - Associate in Arts' and 'Spanish - Associate in Arts Transfer Degree' among them. The last is 33302, holds its own record and prints 14 of the 24 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "pages": [
+      {
+       "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+       "sha256": "329241f9d924fd51",
+       "run": "52661959053"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/long_beach_city/records/08832.json",
+     "sha256": "78f74b6c221cc44636d4a60393b8ca57ed0b5e5ecba5811fbcc477697629db0b",
+     "before": {
+      "path": "kb/program_requirements_college/long_beach_city/records/08832.json",
+      "blob": "3de03b4620839183512ea62a8090c56940fcf82a",
+      "sha256": "6e86d4c4b387e385485a1f4acb1b496d0c8256f6497560db15316dc02223d535",
+      "filed_sha256": "7557e161e45208e0c3fba9c8e93ff34ffbceaeb53036166560233b94d9cb5916",
+      "extracted_run": "38185403454",
+      "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "08837",
+     "title": "Fashion Merchandising",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Fashion Merchandising department's page. The catalog's list of 395 awards prints 'Fashion Merchandising - Associate in Science', which is 41028, and no Associate in Arts of that name. The A.S. holds its own record and prints 9 of the 11 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "another_programs": [
+      "fashion merchandising"
+     ],
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "pages": [
+      {
+       "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+       "sha256": "329241f9d924fd51",
+       "run": "52661959053"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/long_beach_city/records/08837.json",
+     "sha256": "e8f9a0f6db01dfba7d4c043644bc35291d37b91ee788dac6931372a46999933c",
+     "before": {
+      "path": "kb/program_requirements_college/long_beach_city/records/08837.json",
+      "blob": "2323a1b3ab4897df066824ec2b000e3a6b2eb273",
+      "sha256": "380ff9c6033b5d90631fb694d2a20b27b4a7b56b4febe9c7c70939f9350c4f7b",
+      "filed_sha256": "449fd9aefa27f9333a12328d9bf70980fc88a43fed90b9d52718b543a516279e",
+      "extracted_run": "38185403454",
+      "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": [
+       "fashion merchandising"
+      ]
+     }
+    },
+    {
+     "control_number": "14898",
+     "title": "Drafting Architectural -- Core Skills",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Industrial Design department's page. The catalog's list of 395 awards has no award in drafting. The nearest, 'Architectural Design - Certificate of Achievement', is 20752, holds its own record and prints 2 of the 9 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "pages": [
+      {
+       "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+       "sha256": "329241f9d924fd51",
+       "run": "52661959053"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/long_beach_city/records/14898.json",
+     "sha256": "2cd0472ff9039c2dee78ceeb48803bfbae727234271981ada276097e48901e26",
+     "before": {
+      "path": "kb/program_requirements_college/long_beach_city/records/14898.json",
+      "blob": "0cc57a074544e9f4541677e993dd5713c93e0441",
+      "sha256": "64c8981527b43cc3005672762bbe735513244aeadbf854ca960bd9b892724a3f",
+      "filed_sha256": "61d7397d8671ba6d703a8bbabd97c81f896c05637f0d2093c8d69140aa0513ad",
+      "extracted_run": "38185403454",
+      "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/industrial-design/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "35183",
+     "title": "Business Information Worker",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Business Information Worker department's page. The catalog's list of 395 awards prints 'Business Information Worker' as a department and no degree of that name. The department's certificates of achievement include 'Digital and Social Media - Certificate of Achievement'. The nearest degree, 'Administrative Assistant, Office Support - Associate in Science', is 43304, holds its own record and prints 10 of the 19 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "another_programs": [
+      "office positions"
+     ],
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "pages": [
+      {
+       "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+       "sha256": "329241f9d924fd51",
+       "run": "52661959053"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/long_beach_city/records/35183.json",
+     "sha256": "8b72baf2629fad77ed61f193c74140172688614a83d3360e7b126a8c309cd9a4",
+     "before": {
+      "path": "kb/program_requirements_college/long_beach_city/records/35183.json",
+      "blob": "386cbf63795dd546ce0b3ce96e74190f50f42d30",
+      "sha256": "7b3c91d303fa324c85e6ce25f402b947cc736713a1b3b75db9f62afdec651325",
+      "filed_sha256": "3aa23fd69c3f2f4e58f18901746ac86a6860e2c2779d1f34222c5913a3449777",
+      "extracted_run": "38185403454",
+      "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": [
+       "office positions"
+      ]
+     }
+    },
+    {
+     "control_number": "46290",
+     "title": "Trauma Studies",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "filed",
+     "why": "It held no course: its read had opened the Trauma Studies department's page, which links two awards and lists neither one's courses. The degree has a page of its own, with all 10 courses the state lists.",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 98,
+     "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/trauma-studies/trauma-studies-as/",
+     "pages": [
+      {
+       "url": "https://lbcc-public.courseleaf.com/degrees-certificates/trauma-studies/trauma-studies-as/",
+       "sha256": "3917b975b3744851",
+       "run": "52696876345"
+      }
+     ],
+     "courses": 10,
+     "outcomes": 2,
+     "careers": 0,
+     "path": "kb/program_requirements_college/long_beach_city/records/46290.json",
+     "sha256": "41e1dbbc9f56166d227a010e6a4a12862181c7129a53674f70c1d56488a80714",
+     "before": {
+      "path": "kb/program_requirements_college/long_beach_city/records/46290.json",
+      "blob": "254dceca915027c51825868d4d4e9f0d08af5407",
+      "sha256": "713049202a8d1cfff81b796f394ac2084cc416321783b2670f33bd79c4f06b46",
+      "filed_sha256": "7602ea13ce919cc8e0eaf9e071c7a6b3dd1c4f41bcdf7e4f3a8a01d7748790e4",
+      "extracted_run": "39891611701",
+      "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/trauma-studies/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "los_angeles_southwest": {
+   "college": "Los Angeles Southwest College",
+   "extracted_run": "52847540981",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Los Angeles Southwest College\" -f force=52847540981",
+   "records": [
+    {
+     "control_number": "18903",
+     "title": "CSU General Education",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened a page of other programs. The catalog's table of 154 programs has no CSU General Education certificate. It prints 'California General Education Transfer Curriculum (Cal-GETC) C' (PDF p.19), which is 45576 and has its own record here. The state's file marks this one for teach-out only.",
+     "confidence": 0,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=19",
+     "pages": [
+      {
+       "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=19",
+       "sha256": "ff7e12deda15517d",
+       "run": "52847540981"
+      },
+      {
+       "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=138",
+       "sha256": "ff7e12deda15517d",
+       "run": "52430618297"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/los_angeles_southwest/records/18903.json",
+     "sha256": "636e4efcbd2fa460ec42d719cf0c7854ad702787f789c46588d60b0072c62a31",
+     "before": {
+      "path": "kb/program_requirements_college/los_angeles_southwest/records/18903.json",
+      "blob": "745a2aa66c892f1523301946383f7e58aa9eb972",
+      "sha256": "30f5dc4ae47a4f3ac67f247bdeb915ecc6ee249aec1f843f69b337f4638a47ea",
+      "filed_sha256": "b2f444204d0bdf47856a5c763c0c075e8661b7730ad31005ca975bbd37c66e13",
+      "extracted_run": "39061735776",
+      "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=159",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "los_angeles_valley": {
+   "college": "Los Angeles Valley College",
+   "extracted_run": "52711273803",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Los Angeles Valley College\" -f force=52711273803",
+   "records": [
+    {
+     "control_number": "02967",
+     "title": "Spanish",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the World Languages department's page. The catalog's alphabetical list of 237 educational programs prints one degree in Spanish, 'Spanish AA-T' (PDF p.48), which is 32853, holds its own record and prints 13 of the 15 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=48",
+     "pages": [
+      {
+       "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=48",
+       "sha256": "1b9ed41193ac6e2d",
+       "run": "52711273803"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/los_angeles_valley/records/02967.json",
+     "sha256": "75726156df1244485fc178b3d9f6109d363a8005215dcab37c9906b2c3cb212f",
+     "before": {
+      "path": "kb/program_requirements_college/los_angeles_valley/records/02967.json",
+      "blob": "0603dbbc51c765cf8cc117c84c0830e8e784515d",
+      "sha256": "1f3e034cf85c3106ad31ea567e5c1c119dfecdbfd461d60b8b8701ddf68d2934",
+      "filed_sha256": "58677cd7435bd9be53ed42fda7eec6c42f297789599f91bf423dc37429fc1592",
+      "extracted_run": "41114987325",
+      "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=126",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "17625",
+     "title": "Media Arts - Post-Production",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Media Arts section and found no such program. The catalog's alphabetical list of 237 educational programs prints 'Media Arts: Editing and Color Grading AA' and 'Media Arts: Sound Design AA' (PDF p.47), and no Post-Production. Those are 45257 and 45258, each with its own record. The first prints 8 of the 10 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=47",
+     "pages": [
+      {
+       "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=47",
+       "sha256": "1b9ed41193ac6e2d",
+       "run": "52711273803"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/los_angeles_valley/records/17625.json",
+     "sha256": "9e299ad3f6cf088072d4303475c74271e94d5be31ab7726d424de4b010f008fc",
+     "before": {
+      "path": "kb/program_requirements_college/los_angeles_valley/records/17625.json",
+      "blob": "1947408bbc61628d84a2c313a5c1b64b910be71e",
+      "sha256": "f52916cb7e781e82e0fdf3ce6f7886a567f603c74dd3f150a20f93817841314c",
+      "filed_sha256": "4d7457bf332902088b42d950f8434d4853b7749f4873e1f1325f5c695193d51c",
+      "extracted_run": "41114987325",
+      "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=58",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "17959",
+     "title": "IGETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the pages headed Credit Programs, which print no such certificate. The catalog's alphabetical list of 237 educational programs has no IGETC. It prints 'California General Education Transfer Curriculum (Cal-GETC) CA' (PDF p.44), which is 45024 and has its own record here. The state's file marks this one for teach-out only.",
+     "confidence": 0,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=44",
+     "pages": [
+      {
+       "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=44",
+       "sha256": "1b9ed41193ac6e2d",
+       "run": "52711273803"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/los_angeles_valley/records/17959.json",
+     "sha256": "b00575b5f49000237d1edac29031702574cdbb9732edbd99457284c57db1b331",
+     "before": {
+      "path": "kb/program_requirements_college/los_angeles_valley/records/17959.json",
+      "blob": "f6f49a5b616eb1b940361aef292483624f36d462",
+      "sha256": "e27125c0141657c909cd4d13fb2f116bfcd554fbaf14a729cde69d383189d635",
+      "filed_sha256": "fd1f6ec4f1b8d4129c7317ab04d2a706fe811337aa236149c1e81973a9bde32b",
+      "extracted_run": "39006418426",
+      "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=49",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "21881",
+     "title": "Media Arts - Post-Production",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Media Arts section and found no such program. The catalog's alphabetical list of 237 educational programs prints 'Media Arts: Editing and Color Grading CA' and 'Media Arts: Sound Design CA' (PDF p.47), and no Post-Production. Those are 45218 and 45217, each with its own record. The first prints 8 of the 10 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=47",
+     "pages": [
+      {
+       "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=47",
+       "sha256": "1b9ed41193ac6e2d",
+       "run": "52711273803"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/los_angeles_valley/records/21881.json",
+     "sha256": "f7e669dec9e31664a40cf9f787f613e90a5ed77ebaf6647efecc5955ffc89012",
+     "before": {
+      "path": "kb/program_requirements_college/los_angeles_valley/records/21881.json",
+      "blob": "5261f265e56a1f3e75a3313ca4d7976c7a8c0d28",
+      "sha256": "0de37e62d5524d7135cacb795e2bc529d8644e487f56c445afce2c180f289f56",
+      "filed_sha256": "c2f907bed95045e842fd0a6de0b10d6ad7ce993bb3bf418b54474ca90df0a76c",
+      "extracted_run": "39006418426",
+      "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=58",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "44483",
+     "title": "UCTP Physics",
+     "award": "A.S. T Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of UCTP Chemistry. The catalog's alphabetical list of 237 educational programs prints one UCTP degree, 'UCTP Chemistry AS-T', and 'Physics 2.0 AS-T' (PDF p.48). The second is 46270, holds its own record and prints 8 of the 10 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=48",
+     "pages": [
+      {
+       "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=48",
+       "sha256": "1b9ed41193ac6e2d",
+       "run": "52711273803"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/los_angeles_valley/records/44483.json",
+     "sha256": "dc792248de671ae88b376b2666249aee4258039e4d221b572263f7861a23ef16",
+     "before": {
+      "path": "kb/program_requirements_college/los_angeles_valley/records/44483.json",
+      "blob": "ed9f7b1982c5a3b45eeeed4774ae3a80acd9280b",
+      "sha256": "9643477e0c956da3de4bf2a01ced5e9fca3849bf311aaecb2ade5f25fb387afb",
+      "filed_sha256": "c715aa9ceb80526648809f5229f2d9b1c861e2419be8b3ffd5e628d052b951e0",
+      "extracted_run": "41114987325",
+      "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=139",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "mendocino": {
+   "college": "Mendocino College",
+   "extracted_run": "52672750487",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Mendocino College\" -f force=52672750487",
+   "records": [
+    {
+     "control_number": "36788",
+     "title": "CSU GE Breadth",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the college's own general education pattern. The catalog names no CSU GE Breadth certificate on any page. It prints 'CERTIFICATE OF ACHIEVEMENT' for 'California General Education Transfer Curriculum (Cal-GETC)' (PDF p.150), which is 36789 and has its own record here, and says: 'Please visit your counselor for a current list of Cal-GETC requirements.' The state's file marks this one for teach-out only.",
+     "confidence": 0,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=150",
+     "pages": [
+      {
+       "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=150",
+       "sha256": "5b6e6fc7a815f282",
+       "run": "52672750487"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/mendocino/records/36788.json",
+     "sha256": "047ceac81f942a311cac2878ddf1ed2f0eb5ff33b97d12e5d42ff719a8e43e20",
+     "before": {
+      "path": "kb/program_requirements_college/mendocino/records/36788.json",
+      "blob": "1a1a003df9afa3404771fc0e6ebc6537b1b9035e",
+      "sha256": "19ae9c382cd3a5dffbb20520cc19b3e2e2ffcdb4a7b94a6f96209f7e451eb66c",
+      "filed_sha256": "a07ad5215b8138f3e4b8420a754ea8ef0dd6f45fded66446bb51d216bc3f27d9",
+      "extracted_run": "39006339282",
+      "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=78",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "miracosta": {
+   "college": "MiraCosta College",
+   "extracted_run": "52736720013",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"MiraCosta College\" -f force=52736720013",
+   "records": [
+    {
+     "control_number": "05130",
+     "title": "Licensed Vocational Nursing",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "filed",
+     "why": "It held no course: its read had cut the page before the Degrees tab. That tab says the degree is the certificate of achievement and general education, and the certificate prints all 8 courses the state lists.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://catalog.miracosta.edu/disciplines/nursing/",
+     "pages": [
+      {
+       "url": "https://catalog.miracosta.edu/disciplines/nursing/",
+       "sha256": "bbbaa86f313d9405",
+       "run": "52736720013"
+      }
+     ],
+     "courses": 8,
+     "outcomes": 0,
+     "careers": 2,
+     "path": "kb/program_requirements_college/miracosta/records/05130.json",
+     "sha256": "ed31e0f392b5c679cb22df0176181de97d69dcded001d5eeb952632eaf99a493",
+     "before": {
+      "path": "kb/program_requirements_college/miracosta/records/05130.json",
+      "blob": "aa2b48cf08b2616a44af4b2d3d58301a18c1ab92",
+      "sha256": "1d293d700f00016a254f9a49a9e9ae6cc1ff8dcf47d8e077e01dd18e9fd9019d",
+      "filed_sha256": "5553ee0ed0c616658a92f520acefd9e1b24491fb40c180e7bad1ff9309699516",
+      "extracted_run": "38748842603",
+      "source_url": "https://catalog.miracosta.edu/disciplines/nursing/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "mission": {
+   "college": "Mission College",
+   "extracted_run": "52699690566",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Mission College\" -f force=52699690566",
+   "records": [
+    {
+     "control_number": "18067",
+     "title": "Liberal Arts: Arts & Humanities",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "filed",
+     "why": "It held the degree's rule, 18 units from Cal-GETC Area 3, and no course. The page sends the student to the catalog's Cal-GETC page, whose Area 3 prints 55 courses. The college's three sister degrees were filed from that page on December 30.",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "places_none_of_list",
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://missioncollege.edu/office-of-instruction/academic-services/catalogs/2026-27-catalog.pdf#page=162",
+     "pages": [
+      {
+       "url": "https://missioncollege.edu/office-of-instruction/academic-services/catalogs/2026-27-catalog.pdf#page=162",
+       "sha256": "5c6cd577b31446dd",
+       "run": "52696876345"
+      },
+      {
+       "url": "https://mission.elumenapp.com/catalog/24-25/cal-getc",
+       "sha256": "87f2f4c08ce2f6d4",
+       "run": "52699690566"
+      }
+     ],
+     "courses": 63,
+     "outcomes": 2,
+     "careers": 0,
+     "path": "kb/program_requirements_college/mission/records/18067.json",
+     "sha256": "06c5775900ec84db3044f61d5b063b311a04d92785959238b30fa58af2798d53",
+     "before": {
+      "path": "kb/program_requirements_college/mission/records/18067.json",
+      "blob": "d61374a6580ebdee24cc1a050c6d8756497038ba",
+      "sha256": "a7edaf1d7c659aa4a808fd872e06a12e00a19839b33faf4c13c137a8a04e0eda",
+      "filed_sha256": "7708c7f23ddbf96a64685b2c8db47163952f8ab55af2b5325cddbed7bb708147",
+      "extracted_run": "47296654382",
+      "source_url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-arts-and-humanities-aa-2025fa",
+      "courses": 0,
+      "outcomes": [
+       "Identify artwork from various periods and styles, and recognize the way art can affect or reflect cultural, political and humanistic issues.",
+       "Describe western and/or non-western works of philosophical, historical, literary, aesthetic and their cultural importance"
+      ],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "monterey_peninsula": {
+   "college": "Monterey Peninsula College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "39294",
+     "title": "Glass",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "was": "no_live_record",
+     "verdict": "closed",
+     "why": "The page reader asked for the college's catalog on December 30 (run 52842792615), and its answer was 'skipped_listed': the college's site has answered it with a bot check, so it asks no more. The record stays as it is until a person opens the page."
+    }
+   ]
+  },
+  "mt_san_jacinto": {
+   "college": "Mt. San Jacinto College",
+   "extracted_run": "52847113860",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Mt. San Jacinto College\" -f force=52847113860",
+   "records": [
+    {
+     "control_number": "04404",
+     "title": "Music",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course and six outcomes: its read had opened the college's chart of C-ID numbers. The catalog's list of 130 degrees and certificates prints one degree in music, 'Music, A.A.-T', which is 32397, holds its own record and prints all 3 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "another_programs": [
+      "Build performance skills in instrumental music, voice, piano, and/or guitar.",
+      "Discover how musical works are composed through the study of foundational elements: melody, harmony, rhythm, form, instrumentation, and texture.",
+      "Develop an awareness of the aesthetic values in music and the roles music plays in the aesthetics of various time periods, styles, and world regions.",
+      "Explore how music has evolved throughout history, and in specific styles and world regions.",
+      "Explore various career paths in music and the expectations of each field.",
+      "Enrich the community through interaction in the Arts."
+     ],
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "pages": [
+      {
+       "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+       "sha256": "0fd2cd78b1055f5e",
+       "run": "52847113860"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/mt_san_jacinto/records/04404.json",
+     "sha256": "36ce5745b2ca9b6bb825e3949408ed90d8e68fbd5eb6286dcff7bd8034e7ca86",
+     "before": {
+      "path": "kb/program_requirements_college/mt_san_jacinto/records/04404.json",
+      "blob": "baf56287adcd18f1990790a4c9950472f034aa74",
+      "sha256": "6ae1053e4236587994d42617a235df04eec1fbb1ffb38008a66be2b6bf430d62",
+      "filed_sha256": "e638dd3734b6fb8cc12d17ab703f3dd60616df45591c1279e3cf98b0af2b427e",
+      "extracted_run": "39779328144",
+      "source_url": "https://catalog.msjc.edu/degrees-certificates-curricula/c-id/msjc-cid--chart/",
+      "courses": 0,
+      "outcomes": [
+       "Build performance skills in instrumental music, voice, piano, and/or guitar.",
+       "Discover how musical works are composed through the study of foundational elements: melody, harmony, rhythm, form, instrumentation, and texture.",
+       "Develop an awareness of the aesthetic values in music and the roles music plays in the aesthetics of various time periods, styles, and world regions.",
+       "Explore how music has evolved throughout history, and in specific styles and world regions.",
+       "Explore various career paths in music and the expectations of each field.",
+       "Enrich the community through interaction in the Arts."
+      ],
+      "careers": [],
+      "plo_handover": {
+       "session": "S880",
+       "batch": "plo_mt_san_jacinto_20261227",
+       "flag": "outcomes_set_by_the_department",
+       "confidence": 30,
+       "application": "department_set",
+       "action": "add_outcomes_to_existing_record",
+       "rule": "department_set_program_not_named",
+       "why": "the catalog's menu under Music names only the transfer degree",
+       "source": {
+        "address": "https://catalog.msjc.edu/instructional-programs/music/",
+        "heading": "Program Learning Outcomes",
+        "printed_title": "Music",
+        "printed_award": null,
+        "printed_control_number": null,
+        "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+        "key": "music"
+       },
+       "before": {
+        "outcomes": []
+       },
+       "added": [
+        {
+         "seq": 1,
+         "text": "Build performance skills in instrumental music, voice, piano, and/or guitar.",
+         "lines": [
+          2
+         ]
+        },
+        {
+         "seq": 2,
+         "text": "Discover how musical works are composed through the study of foundational elements: melody, harmony, rhythm, form, instrumentation, and texture.",
+         "lines": [
+          3
+         ]
+        },
+        {
+         "seq": 3,
+         "text": "Develop an awareness of the aesthetic values in music and the roles music plays in the aesthetics of various time periods, styles, and world regions.",
+         "lines": [
+          4
+         ]
+        },
+        {
+         "seq": 4,
+         "text": "Explore how music has evolved throughout history, and in specific styles and world regions.",
+         "lines": [
+          5
+         ]
+        },
+        {
+         "seq": 5,
+         "text": "Explore various career paths in music and the expectations of each field.",
+         "lines": [
+          6
+         ]
+        },
+        {
+         "seq": 6,
+         "text": "Enrich the community through interaction in the Arts.",
+         "lines": [
+          7
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "control_number": "04405",
+     "title": "Theater Arts",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course and three outcomes: its read had opened the Theater Arts department's page. The catalog's list of 130 degrees and certificates prints 'Theatre Arts, A.A-T' and 'Technical Theater, A.S.', and no associate in arts of the college's own. The first is 35502, holds its own record and prints 7 of the 20 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "another_programs": [
+      "The student will develop an appreciation for theatre/film through critical analysis of the art form.",
+      "The student will develop knowledge regarding the cultural, artistic and expressive contexts of theater/film.",
+      "The student will develop an awareness of the political, cultural, economic, and historical context of theatrical expression from ethnically diverse voices."
+     ],
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "pages": [
+      {
+       "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+       "sha256": "0fd2cd78b1055f5e",
+       "run": "52847113860"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/mt_san_jacinto/records/04405.json",
+     "sha256": "bd823440678b52fa879e6fc096f39ad4b177301faafeb00850800b10a478a9ad",
+     "before": {
+      "path": "kb/program_requirements_college/mt_san_jacinto/records/04405.json",
+      "blob": "8e8cdecc6f750736c247fab9e880bb815468fd89",
+      "sha256": "b9c8ffc1dbf37698594c0aed1c7cffc5fa6a3c934136b805ccbf5b56a3711fba",
+      "filed_sha256": "867e9f795b5a6ff0af4857fb1bbd11c9959982b289104a3b70b0dd0982581702",
+      "extracted_run": "38748837644",
+      "source_url": "https://catalog.msjc.edu/instructional-programs/theater-arts/",
+      "courses": 0,
+      "outcomes": [
+       "The student will develop an appreciation for theatre/film through critical analysis of the art form.",
+       "The student will develop knowledge regarding the cultural, artistic and expressive contexts of theater/film.",
+       "The student will develop an awareness of the political, cultural, economic, and historical context of theatrical expression from ethnically diverse voices."
+      ],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "napa_valley": {
+   "college": "Napa Valley College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "11495",
+     "title": "University Preparation in a Specific Major",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The program's own page asks for one major of a four-year university, chosen from ASSIST, and at least 18 units of its lower division preparation. It names no course. The record was filed from it on December 29 and stays."
+    }
+   ]
+  },
+  "north_orange_continuing_education": {
+   "college": "North Orange Continuing Education",
+   "extracted_run": "52844530196",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"North Orange Continuing Education\" -f force=52844530196",
+   "records": [
+    {
+     "control_number": "38320",
+     "title": "Business Information Worker I",
+     "award": "Noncredit program",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Business page. The Business page lists eight certificates and none named Business Information Worker. The nearest, 'Office Assistant, Introduction', is 44472, holds its own record and prints 6 of the 11 courses the state lists for this one. The catalog's site map lists no page of that name.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/business/",
+     "pages": [
+      {
+       "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/business/",
+       "sha256": "98e0dd1de5ec6545",
+       "run": "52843573898"
+      },
+      {
+       "url": "https://catalog.nocccd.edu/sitemap.xml",
+       "sha256": "a5b5947d3826281b",
+       "run": "52844530196"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/north_orange_continuing_education/records/38320.json",
+     "sha256": "30917d3e490a9e5f31bd19de08340b63482de26975af750da51b9d33f8629cdc",
+     "before": {
+      "path": "kb/program_requirements_college/north_orange_continuing_education/records/38320.json",
+      "blob": "0e47447d194230a18212a0ac2b705654a5138524",
+      "sha256": "c15cd2e62413d1cd8fd7aeb6a18f17e104c07acfe34f17813667c1b2cfd6d4ac",
+      "filed_sha256": "3d09edff0849798d27182762635d56dac405e2349dc78f43a352c8ad7f2b9793",
+      "extracted_run": "43342034608",
+      "source_url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/business/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "39325",
+     "title": "ESL Specialty Courses",
+     "award": "Noncredit program",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the department's course list. The English as a Second Language page lists 'ESL Specialty Courses, Beginning' and 'ESL Specialty Courses, Intermediate to Advanced', which are 44168 and 44169, each with its own record, and no program that joins the two. The second prints 10 of the 17 courses the state lists for this one.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/",
+     "pages": [
+      {
+       "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/",
+       "sha256": "ea7ad14bcf1d6697",
+       "run": "52843573898"
+      },
+      {
+       "url": "https://catalog.nocccd.edu/sitemap.xml",
+       "sha256": "a5b5947d3826281b",
+       "run": "52844530196"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/north_orange_continuing_education/records/39325.json",
+     "sha256": "43e60067d3b83b4273dafa0f3f2f4a70c71eb500863f3c982e86562d25dc2454",
+     "before": {
+      "path": "kb/program_requirements_college/north_orange_continuing_education/records/39325.json",
+      "blob": "cc13745852b480706ced561e5c1ad17019638327",
+      "sha256": "ac4004e8c0b7b60e00ba9911990ca4690aae72d9c12d56859d36aff1dfc154a3",
+      "filed_sha256": "f8fa282d58ce8a3bf0f7f81b3084242749b3d13f98cb8bea5350bd3a1200c14d",
+      "extracted_run": "43342034608",
+      "source_url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "39625",
+     "title": "GED/HiSET Test Preparation",
+     "award": "Noncredit program",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the Basic Skills page. The page of 'GED/HiSET Test Preparation' prints 'Program Code: 3P45936'. That is 45936, which has the same title, holds its own record and prints all 8 courses the state lists for this one. The Basic Skills page lists no second program of that name.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/basic-skills/ged-test-preparation/",
+     "pages": [
+      {
+       "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/basic-skills/ged-test-preparation/",
+       "sha256": "27eb5c990f4361d5",
+       "run": "52843573898"
+      },
+      {
+       "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/basic-skills/",
+       "sha256": "69244f2bafb99ebb",
+       "run": "52843573898"
+      },
+      {
+       "url": "https://catalog.nocccd.edu/sitemap.xml",
+       "sha256": "a5b5947d3826281b",
+       "run": "52844530196"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/north_orange_continuing_education/records/39625.json",
+     "sha256": "59ad6963b8898fe27f93f03c13ac750674657172a6ac5dbdc6d9999cc8f99f59",
+     "before": {
+      "path": "kb/program_requirements_college/north_orange_continuing_education/records/39625.json",
+      "blob": "591839bd327d26d6b0ac36df4de114de5b524b1c",
+      "sha256": "017f066e9ffdd29492f618a7d4d82a6b6149763d9f583f055ea25b23ee95b386",
+      "filed_sha256": "df51ac21934426e0527744f51075db90df9ae23881daf5fa7e06c9604f552097",
+      "extracted_run": "43342034608",
+      "source_url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/basic-skills/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "46253",
+     "title": "ESL for Personal Care Aides",
+     "award": "Noncredit program",
+     "was": "no_live_record",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of ESL for Office Assistants, which is 46252, and held no course. The English as a Second Language page lists 'ESL for Office Assistants' and no ESL for Personal Care Aides, and prints one course for it, 'ESLA 1304 ESL for I-BEST: English for Personal Care Aides'. The site map gives the program an address, which answers that the page is not found. The nearest program is 46252, which holds its own record and prints 1 of the 2 courses the state lists for this one.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/",
+     "pages": [
+      {
+       "url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/",
+       "sha256": "ea7ad14bcf1d6697",
+       "run": "52843573898"
+      },
+      {
+       "url": "https://catalog.nocccd.edu/sitemap.xml",
+       "sha256": "a5b5947d3826281b",
+       "run": "52844530196"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/north_orange_continuing_education/records/46253.json",
+     "sha256": "4ed1f82f5b482acb23e002e38724f671b24296b52d3e598db9ab5c890473881a",
+     "before": {
+      "path": "kb/program_requirements_college/north_orange_continuing_education/records/46253.json",
+      "blob": "0871026242cc8e10ec410d7332fe63390525d9e9",
+      "sha256": "d5134082125129e7d5d4190761bb19a4f8253dab338ad376233f8f6bc5f64600",
+      "filed_sha256": "069e96689e8eb432b51ce21944ac36b03afccf4c37b02e8d4beb948da92feac3",
+      "extracted_run": "43342034608",
+      "source_url": "https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/esl-for-office-assistants/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "ohlone": {
+   "college": "Ohlone College",
+   "extracted_run": "52388462599",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Ohlone College\" -f force=52388462599",
+   "records": [
+    {
+     "control_number": "22195",
+     "title": "Journalism",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened that page and found the shorter certificate. The catalog's list of programs prints Journalism once, as a page number and no award (PDF p.3). That page prints 'Certificate of Accomplishment in Journalism' (PDF p.87), a local certificate of 15 units, and no certificate of achievement. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+     "pages": [
+      {
+       "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+       "sha256": "c7c407c4631a2906",
+       "run": "52388462599"
+      },
+      {
+       "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=87",
+       "sha256": "c7c407c4631a2906",
+       "run": "52388462599"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/ohlone/records/22195.json",
+     "sha256": "c69344f2728f3e466efe451ca180bd575f6e3e73b34431ab8a6c8b9823aa965f",
+     "before": {
+      "path": "kb/program_requirements_college/ohlone/records/22195.json",
+      "blob": "e2d07c3abe2eebbccf31ee7bcac1c9e51b6ac3b1",
+      "sha256": "941c093450280af63818ad72bf8e3285b0ff9a238218895f97e9a427d154c1bd",
+      "filed_sha256": "10f88ee6e0d8dccdf116c666113ae2e826d9cef0a8406a762164e2208387fc39",
+      "extracted_run": "39061732843",
+      "source_url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=87",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "palomar": {
+   "college": "Palomar College",
+   "extracted_run": "52642965300",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Palomar College\" -f force=52642965300",
+   "records": [
+    {
+     "control_number": "10888",
+     "title": "Archaeological Surveyor and Lab Assistant",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of the Anthropology degree for transfer. The catalog's list of 217 credit programs has no 'Archaeological Surveyor and Lab Assistant'. It prints 'Archaeological Field Technician - Certificate of Achievement', which is 10887, holds its own record and prints 5 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+     "pages": [
+      {
+       "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+       "sha256": "c1de292636888259",
+       "run": "52642965300"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/palomar/records/10888.json",
+     "sha256": "893a719a2114c001409976b50df0e14345461c944b49e1cce9fdb6f9c2960ad7",
+     "before": {
+      "path": "kb/program_requirements_college/palomar/records/10888.json",
+      "blob": "aaa734d92c93f4f73850d073ca05a20ed14f1ca7",
+      "sha256": "7be1d1b2dcd5c707434df7e0080d39a45e04aa409d99372bbdd508ad8c72c72b",
+      "filed_sha256": "0c5074f2e3554ade05d56ce98f2d70e8b6412250263a2ca20c3d5c196b48258c",
+      "extracted_run": "38843467865",
+      "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Anthropology-AAT",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "san_diego_city": {
+   "college": "San Diego City College",
+   "extracted_run": "52847113860",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"San Diego City College\" -f force=52847113860",
+   "records": [
+    {
+     "control_number": "22352",
+     "title": "Honeywell Tool and Die Apprenticeship",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of Manufacturing Fundamentals. The catalog's list of 229 programs has no 'Honeywell Tool and Die Apprenticeship'. The nearest, 'Solar Turbines, Incorporated Apprenticeship - Certificate of Achievement: City', is 22358, holds its own record and prints 4 of the 6 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "pages": [
+      {
+       "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+       "sha256": "833d0f7f10f7611f",
+       "run": "52847113860"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/san_diego_city/records/22352.json",
+     "sha256": "bbafe147645c136ffbb249ae62c3ba8bd8190957c151a375aecbffc02782912f",
+     "before": {
+      "path": "kb/program_requirements_college/san_diego_city/records/22352.json",
+      "blob": "e5fca7f7ed3fd635a4e2bb7b7033808e4e8fb1ed",
+      "sha256": "cf8eca926e8ec163a803db3a2ff5665f8ef1fa5837a913a3a9dce2b99f060681",
+      "filed_sha256": "3fc4c9e7085b832ec8b81e09e4b7dec7cd0f629bdc9c9eb52501c96862b98b94",
+      "extracted_run": "38252422845",
+      "source_url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15821",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "38732",
+     "title": "Certified Public Accountant (CPA) Preparatory Program",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of the certificate of performance. The catalog's list of 229 programs prints 'Certified Public Accountant Preparatory Program - Certificate of Performance: City', a local certificate, and no certificate of achievement of that name. The nearest one, 'Accounting - Certificate of Achievement: City', is 43806, holds its own record and prints 4 of the 5 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "pages": [
+      {
+       "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+       "sha256": "833d0f7f10f7611f",
+       "run": "52847113860"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/san_diego_city/records/38732.json",
+     "sha256": "71bc78e0e5c252ff78c231900fc0b0614cccd55e1202fb2310dee2fb5e2bacaa",
+     "before": {
+      "path": "kb/program_requirements_college/san_diego_city/records/38732.json",
+      "blob": "5e520698d8bbe2736d4bb53d3843386a980f1190",
+      "sha256": "e30c88df8f6d7b11639a3fd04c9aeda2c0ac9e40285bef575d0809a45e164a93",
+      "filed_sha256": "47f5b3a5b88513b85ce731619ae3dc1139cf00d957597127c0bbf154be1b25e5",
+      "extracted_run": "38252422845",
+      "source_url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15760",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "san_diego_mesa": {
+   "college": "San Diego Mesa College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "45826",
+     "title": "Elementary Teacher Education: Integrated Programs",
+     "award": "A.A- T Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The program's own page prints a summary, the rules of every associate degree for transfer and four outcomes, and no course. The record was filed from it on December 30 and stays."
+    }
+   ]
+  },
+  "san_jose_city": {
+   "college": "San Jose City College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "46293",
+     "title": "Information Systems Security: Cybersecurity",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "closed",
+     "why": "The catalog's own list links the program's page on another host, nextcourseleaf.sjcc.edu, and that page answers 'Sign in to your account'. A sign-in is never routed around, so the record stays as it is until a person opens the page.",
+     "pages": [
+      {
+       "url": "https://nextcourseleaf.sjcc.edu/degrees-certificates/computer-information-systems/information-systems-security-cybersecurity-associate-in-science/",
+       "sha256": "b3328b5fbd04969f",
+       "run": "52843573898"
+      }
+     ]
+    },
+    {
+     "control_number": "46579",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The Mathematics department's page names the degree, and the page it links for it answers that it is not found. The department's printed copy of the catalog names only the older 'Mathematics - Associate in Science for Transfer'. No page of the 2026-27 catalog that opens prints the requirements.",
+     "pages": [
+      {
+       "url": "https://catalog.sjcc.edu/degrees-certificates/mathematics/",
+       "sha256": "3efa47a87325516c",
+       "run": "52843573898"
+      },
+      {
+       "url": "https://catalog.sjcc.edu/degrees-certificates/mathematics/mathematics.pdf",
+       "sha256": "b27b2c21669da5cf",
+       "run": "52844530196"
+      }
+     ]
+    }
+   ]
+  },
+  "santa_monica": {
+   "college": "Santa Monica College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "32283",
+     "title": "Communication Studies",
+     "award": "A.A- T Degree",
+     "was": "another_program",
+     "verdict": "closed",
+     "why": "No page of the college was asked for: a standing rule keeps every automated read off its site. The record stays as it is until a person opens the page."
+    },
+    {
+     "control_number": "45012",
+     "title": "Biotechnology",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "closed",
+     "why": "No page of the college was asked for: a standing rule keeps every automated read off its site. The record stays as it is until a person opens the page."
+    }
+   ]
+  },
+  "santiago_canyon": {
+   "college": "Santiago Canyon College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "18117",
+     "title": "CSU General Education Breadth",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The catalog prints the certificate with its number, 18117, and one sentence: 'Complete all CSU General Education Breadth Requirements (Plan B) to a minimum of 39 units.' (PDF p.102). It lists no course under it, and the pages it now heads Plan B (PDF pp.51 and 52) print the Cal-GETC pattern.",
+     "pages": [
+      {
+       "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=102",
+       "sha256": "6c6fbbeab1b1dc97",
+       "run": "52501160566"
+      },
+      {
+       "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=51",
+       "sha256": "6c6fbbeab1b1dc97",
+       "run": "52501160566"
+      },
+      {
+       "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=52",
+       "sha256": "6c6fbbeab1b1dc97",
+       "run": "52501160566"
+      }
+     ]
+    }
+   ]
+  },
+  "shasta": {
+   "college": "Shasta College",
+   "extracted_run": "52847113860",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Shasta College\" -f force=52847113860",
+   "records": [
+    {
+     "control_number": "39382",
+     "title": "Web Master",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened a page of other programs. The catalog's lists of programs by department and by area of interest print no 'Web Master' and no name with the word web (PDF pp.25 to 34). The nearest certificate or degree, 'Office and Computer Technologies AS.1498' (PDF p.26), is 18144, holds its own record and prints 8 of the 13 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=25",
+     "pages": [
+      {
+       "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=25",
+       "sha256": "ec1ee48843450187",
+       "run": "52847113860"
+      },
+      {
+       "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=26",
+       "sha256": "ec1ee48843450187",
+       "run": "52847113860"
+      },
+      {
+       "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=27",
+       "sha256": "ec1ee48843450187",
+       "run": "52847113860"
+      },
+      {
+       "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=28",
+       "sha256": "ec1ee48843450187",
+       "run": "52847113860"
+      },
+      {
+       "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=29",
+       "sha256": "ec1ee48843450187",
+       "run": "52847113860"
+      },
+      {
+       "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=30",
+       "sha256": "ec1ee48843450187",
+       "run": "52847113860"
+      },
+      {
+       "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=31",
+       "sha256": "ec1ee48843450187",
+       "run": "52847113860"
+      },
+      {
+       "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=32",
+       "sha256": "ec1ee48843450187",
+       "run": "52847113860"
+      },
+      {
+       "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=33",
+       "sha256": "ec1ee48843450187",
+       "run": "52847113860"
+      },
+      {
+       "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=34",
+       "sha256": "ec1ee48843450187",
+       "run": "52847113860"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/shasta/records/39382.json",
+     "sha256": "8b36167d4a50284aa59f06a2becb5a5568f1034785fb31be22a1d55b3547ac4d",
+     "before": {
+      "path": "kb/program_requirements_college/shasta/records/39382.json",
+      "blob": "09af774737e91d585a96dbc9e0a645dea900162e",
+      "sha256": "5bdab8526b27e3fb3f5596a511f91cf378108ff39a52339293235b5b97340161",
+      "filed_sha256": "93a3ced9e05296313bbe9578c21a6c0c1bf6021b79b8cd2d07bf454150e95281",
+      "extracted_run": "44513230805",
+      "source_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=68",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "skyline": {
+   "college": "Skyline College",
+   "extracted_run": "52842792615",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Skyline College\" -f force=52842792615",
+   "records": [
+    {
+     "control_number": "45600",
+     "title": "Early Childhood Education",
+     "award": "A.S. T Degree",
+     "was": "no_course",
+     "verdict": "filed",
+     "why": "It held no course: its read had opened the college's table of associate degrees. The catalog's list links the degree's own page, whose 24 units hold all 17 courses the state lists.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 98,
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-education-for-transfer-as-t.php",
+     "pages": [
+      {
+       "url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-education-for-transfer-as-t.php",
+       "sha256": "cdf0ce2079fbd6dc",
+       "run": "52842792615"
+      }
+     ],
+     "courses": 17,
+     "outcomes": 0,
+     "careers": 4,
+     "path": "kb/program_requirements_college/skyline/records/45600.json",
+     "sha256": "07f6e3e7131d19c9ec23b5e85f57b46fd423eaf9e1adb9ea23d99125ddea0847",
+     "before": {
+      "path": "kb/program_requirements_college/skyline/records/45600.json",
+      "blob": "ec7dda875c41edffdcc17c46cbb331d7c4634be3",
+      "sha256": "35803894060cc5af77f887bfeac78c0239adcb7386fb2581c56d162cc7ce14ab",
+      "filed_sha256": "912a94b35391fdd8f884771a8d4bf1d9a7c71b78c83df3a395b2a47d422c2867",
+      "extracted_run": "43968403561",
+      "source_url": "https://catalog.skylinecollege.edu/current/programs-overview/associatestable.php",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "45698",
+     "title": "Engineering",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "filed",
+     "why": "It held no course: its read had opened an index file of the site. The catalog's list links the degree's own page, which prints all 23 courses the state lists, and ENGR 100.",
+     "confidence": 95,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 98,
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/engineering-as.php",
+     "pages": [
+      {
+       "url": "https://catalog.skylinecollege.edu/current/programs/engineering-as.php",
+       "sha256": "4db33ce9aeaa1ee3",
+       "run": "52842792615"
+      }
+     ],
+     "courses": 24,
+     "outcomes": 5,
+     "careers": 0,
+     "path": "kb/program_requirements_college/skyline/records/45698.json",
+     "sha256": "f48093e8774b50cb7397e4605060a9c12173f192ead54343c55e216755f44fac",
+     "before": {
+      "path": "kb/program_requirements_college/skyline/records/45698.json",
+      "blob": "5000696c19b4adc4a508910e642b68a596e29fd8",
+      "sha256": "521c46ad2338bed95118d0069781098de4522ce4943434533e876e5c8a548f6f",
+      "filed_sha256": "42f1a9785fd2559a4246e48f7bcffd953db360d10946a72c6c919f64e38eb043",
+      "extracted_run": "39035209486",
+      "source_url": "https://catalog.skylinecollege.edu/current/programs/index.xml",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "45699",
+     "title": "Mechanical Engineering",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "filed",
+     "why": "It held no course: its read had opened the catalog's change log. The catalog's list links the degree's own page, which prints all 20 courses the state lists.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 98,
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/mechanical-engineering-as.php",
+     "pages": [
+      {
+       "url": "https://catalog.skylinecollege.edu/current/programs/mechanical-engineering-as.php",
+       "sha256": "811d72a6c7cc2db9",
+       "run": "52842792615"
+      }
+     ],
+     "courses": 20,
+     "outcomes": 5,
+     "careers": 0,
+     "path": "kb/program_requirements_college/skyline/records/45699.json",
+     "sha256": "51effa3c2ae6ee961598d0b0d70829c074cc807bec9c8d476ecae387ac80e8bd",
+     "before": {
+      "path": "kb/program_requirements_college/skyline/records/45699.json",
+      "blob": "b883ea3b622ea9216072d853757779117a21e110",
+      "sha256": "8c0fe232341abc605d52c1118a77f3e75590615359bca8c497fb89f092a39f84",
+      "filed_sha256": "392d650906da0d1ed4ebb5c306cf846ddbb9ac9b18de561aed359b1cbdc7ae68",
+      "extracted_run": "39035209486",
+      "source_url": "https://catalog.skylinecollege.edu/current/_compare.new.programs.php",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "solano_community": {
+   "college": "Solano Community College",
+   "extracted_run": "52672750487",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Solano Community College\" -f force=52672750487",
+   "records": [
+    {
+     "control_number": "06541",
+     "title": "Spanish",
+     "award": "A.A. Degree",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of the degree for transfer. The Modern Languages Department's page prints one degree in Spanish, 'Spanish (AA-T)' (PDF p.340), which is 33291, holds its own record and prints 5 of the 12 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=340",
+     "pages": [
+      {
+       "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=340",
+       "sha256": "149cfc755ca9e4b5",
+       "run": "52672750487"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/solano_community/records/06541.json",
+     "sha256": "7566528c0494053750f47a66de6fede5426f7565e025b7690999904f4f034b69",
+     "before": {
+      "path": "kb/program_requirements_college/solano_community/records/06541.json",
+      "blob": "5f3bc879b2693ed0c9c829953c0294b534a64c08",
+      "sha256": "917f298f0280bbfed5f9bdf613c9e28deca7c753b2d0c2e293869da7abfab3ea",
+      "filed_sha256": "4a9c0c0e36b96acc44197d8731357107aae6d1d992d99512061cffefaf49c2e6",
+      "extracted_run": "39035226783",
+      "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%205.16.26.pdf#page=350",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "20992",
+     "title": "Fire Technology",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the department's course list. The Fire Technology pages print two certificates of achievement: Fire Technology, whose 'Required Major Total Units' are 18 (PDF p.283), and Firefighter 1 & 2, whose total is 40 (PDF p.284). This one is of 30 units or more. The first is 43948, holds its own record and prints 6 of the 9 courses the state lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=283",
+     "pages": [
+      {
+       "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=283",
+       "sha256": "149cfc755ca9e4b5",
+       "run": "52672750487"
+      },
+      {
+       "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=284",
+       "sha256": "149cfc755ca9e4b5",
+       "run": "52672750487"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/solano_community/records/20992.json",
+     "sha256": "e51a74e9a576d09c6258ef4fb0387ef346f04fc47158e8b2f479b2c58966dfdd",
+     "before": {
+      "path": "kb/program_requirements_college/solano_community/records/20992.json",
+      "blob": "0bb1f413c546e0891956f563bf8dd1e654f87815",
+      "sha256": "ca4c5becb4641695bb7101b71afaafebeb5535407dac2fda97669509419a946b",
+      "filed_sha256": "a9bfe9b4a64ff574f060149cd7670bc0228d6bbabc972a5d09ede1525d9b89ee",
+      "extracted_run": "39035226783",
+      "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%205.16.26.pdf#page=285",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "southwestern": {
+   "college": "Southwestern College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "31744",
+     "title": "Travel and Tourism---Advanced",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_program",
+     "verdict": "closed",
+     "why": "The page reader asked for the college's catalog on December 30 (run 52842792615), and its answer was 'skipped_listed': the college's site has answered it with a bot check, so it asks no more. The record stays as it is until a person opens the page."
+    },
+    {
+     "control_number": "32693",
+     "title": "Administration of Justice",
+     "award": "A.S. T Degree",
+     "was": "no_course",
+     "verdict": "closed",
+     "why": "The page reader asked for the college's catalog on December 30 (run 52842792615), and its answer was 'skipped_listed': the college's site has answered it with a bot check, so it asks no more. The record stays as it is until a person opens the page."
+    },
+    {
+     "control_number": "36634",
+     "title": "Psychology",
+     "award": "A.A- T Degree",
+     "was": "no_course",
+     "verdict": "closed",
+     "why": "The page reader asked for the college's catalog on December 30 (run 52842792615), and its answer was 'skipped_listed': the college's site has answered it with a bot check, so it asks no more. The record stays as it is until a person opens the page."
+    }
+   ]
+  },
+  "taft": {
+   "college": "Taft College",
+   "extracted_run": "52844530196",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Taft College\" -f force=52844530196",
+   "records": [
+    {
+     "control_number": "46186",
+     "title": "Speech Language Pathology Aide",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "no_course",
+     "verdict": "not_in_catalog",
+     "why": "It held no course: its read had opened the page of the Master Teacher certificate. The catalog's list of 52 degrees and certificates has no 'Speech Language Pathology Aide', and neither has the page of 'Early Care, Education, and Family Studies: Associate of Science', which links that department's certificates. The nearest, 'Master Teacher: Certificate of Achievement', is 30281, holds its own record and prints 4 of the 8 courses the state lists for this one. The catalog's menu names a '2026-2027 Catalog Addendum' and gives no address for it, so the addendum was not read and a later read has to verify this.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+     "pages": [
+      {
+       "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+       "sha256": "d8f45a92ae310906",
+       "run": "52844530196"
+      },
+      {
+       "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies",
+       "sha256": "38a627e0d1b194e3",
+       "run": "52501038755"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/taft/records/46186.json",
+     "sha256": "50a45b1b1cab31d47f48a1490e7bea4ba274b5af201896ce1a7766a426c53a6a",
+     "before": {
+      "path": "kb/program_requirements_college/taft/records/46186.json",
+      "blob": "fe9e4506f2dfcc8db480d97f48e52e25095aca75",
+      "sha256": "d772a6634f4dbaf8f72a5d604c4e36c6dcc68c5f82ba6d21ad273b3a749eb7ea",
+      "filed_sha256": "b284b6291878f5f8e5484a3180c60c868759289e6e96fc5d9e2d4971e754530a",
+      "extracted_run": "39100858309",
+      "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/master-teacher-certificate-of-achievement",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "victor_valley": {
+   "college": "Victor Valley College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "04946",
+     "title": "Automotive Technology",
+     "award": "A.S. Degree",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The program's own page asks for 18 units of any Automotive Technology courses by a rule: 'Select courses numbered 50-299, except 138.' It names no course. The record holds the rule and its three outcomes, and stays.",
+     "pages": [
+      {
+       "url": "https://catalog.vvc.edu/degrees-certificates/automotive-technology/automotive-technology-as/",
+       "sha256": "9f776d1afe71683c",
+       "run": "52847865108"
+      }
+     ]
+    }
+   ]
+  },
+  "yuba": {
+   "college": "Yuba College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "40743",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "no_course",
+     "verdict": "no_list_printed",
+     "why": "The certificate's page sends the student to the pattern in the catalog's appendix, and the appendix prints it as a picture, which the page reader does not read. The Transfer Center's page links only the sheet of 2025-2026. The record was filed on December 30 with the areas and the units of the page, and stays."
+    }
+   ]
+  }
+ }
+}

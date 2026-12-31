@@ -1,0 +1,32 @@
+{
+ "_readme": "S881, 2026-12-30, program records that hold no course (Sam opened one on CPL Pathways that day): 39382 Web Master. The catalog's lists of programs, by department and by area of interest, name none with the word web (run 52466978463). Read again so that these records take a run of their own; this time the lists alone, PDF pages 25 to 34. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Shasta College",
+ "outside_hosts": {
+  "amazonaws.com": "the college's own file store, scmainweb.s3.us-west-1.amazonaws.com, where the college's site keeps its catalog PDF; every record of the college on file was read from it"
+ },
+ "questions": {
+  "index": "Every program the catalog's own list names, and whether the program is among them.",
+  "own_page": "Whether the list's page prints the program under another award or a newer version; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "pages": [
+  {
+   "answers": [
+    "index",
+    "own_page"
+   ],
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf",
+   "why": "the catalog's lists of programs"
+  }
+ ],
+ "pdf_span": [
+  25,
+  34
+ ],
+ "pdf_page_cap": 20,
+ "pdf_unfolded": true
+}

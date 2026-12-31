@@ -12,6 +12,7 @@
 // WHAT IT SAYS. The course, the exhibits and the college the request named, as they were sent. The form hands over no
 // contact detail, so none can show. A person on the CPL team reads each request. COBI sends no mail, and nothing here says
 // one was sent. The other courses are the program's own that could take a credential, less those this visit has asked for.
+// THE LETTER (2026-12-30) puts the request in words for the college's CPL coordinator. Its reader sends it, or does not.
 // WHAT IT KEEPS: that a request was sent, in this page's memory alone. In another visit its address opens the program.
 // The same for every reader: a student may ask a college to adopt a credential too (Sam, 2026-12-28).
 // Guarded by tests/cpl_pathways_sent.test.js.
@@ -27,7 +28,8 @@
     IN + " .cplpys-form .cpladp-row label { font-weight:400; }",
     IN + " .cplpys-form a { text-decoration:none; text-underline-offset:3px; }",   // map_links.js draws its line at rest
     IN + " .cplpys-form a:hover, " + IN + " .cplpys-form a:focus-visible { text-decoration:underline; }",
-    IN + " .cplpys dl { display:grid; grid-template-columns:max-content minmax(0, 1fr); gap:6px 26px; margin:10px 0 28px; }",
+    IN + " .cplpys dl { display:grid; grid-template-columns:max-content minmax(0, 1fr); gap:6px 26px; margin:10px 0 18px; }",
+    IN + " .cplpys .cplpys-next { margin:0 0 30px; }",
     IN + " .cplpys dt { color: var(--text-muted); }",
     IN + " .cplpys dd { margin:0; color: var(--text-strong); overflow-wrap:anywhere; }",
     IN + " .cplpys dd span { display:block; }",
@@ -78,7 +80,8 @@
     row("Course", [code + (title ? ", " + title : "")]);
     row(got.exhibits.length === 1 ? "Exhibit" : "Exhibits", got.exhibits.map(window.CPL_PATHWAYS_COURSE.plain));
     row("College", [got.college]);
-    return [t.el("h3", "cplpf-h2", "Your request"), t.el("dl", null, rows)];
+    var write = t.opens(t.F.next("Draft letter", function () { letter(t, code, write); }));
+    return [t.el("h3", "cplpf-h2", "Your request"), t.el("dl", null, rows), t.el("p", "cplpys-next", [t.named(write, "Draft letter to " + got.college)])];
   }
   // The other courses in one sentence, each the word that opens its own form.
   function courses(t, rest) {
@@ -98,6 +101,20 @@
     }
     say(false);
     return p;
+  }
+  /* ── The letter: the request in words, for its reader to send (cpl_letter.js) ── */
+  function letter(t, code, opener) {
+    var got = of(t.rec, code), ask = t.P.request(t.rec, code), by = {}, body = t.el("div", "cplpw-cside-body"), p = t.el("p", null, "Reading the contacts…");
+    p.setAttribute("role", "status"); body.appendChild(p);
+    (ask ? ask.m.items : []).forEach(function (it) { by[it.title] = it.colleges || []; });
+    var aside = t.P.side(t.rec, "Letter", "Resize the letter", body, opener, { sub: t.el("span", "cplpyc-sub", got.college) });
+    if (!aside) return;   // the same control again closes it
+    aside.classList.add("cplpyc-side");
+    Promise.all([t.P.letter(), t.P.contacts(got.college)]).then(function (x) {
+      if (!x[0]) { p.textContent = "The letter did not load. Close and reopen to try again."; return; }
+      body.replaceChild(x[0].node({ college: got.college, code: code, title: t.title(code), page: location.href.replace(/\/sent(\/public)?$/, ""),
+        credentials: got.exhibits.map(function (e) { return { name: window.CPL_PATHWAYS_COURSE.plain(e), at: by[e] || [] }; }) }, x[1] && { email: x[1].coordinator || "" }), p);
+    });
   }
   function page(t, code) {
     ensureCss();
