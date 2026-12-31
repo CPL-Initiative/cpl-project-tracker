@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-31T04:15:00Z",
+ "written_at": "2026-12-31T04:46:05Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 16155,
+     "n": 16171,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2965,
+     "n": 2978,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1162,
+     "n": 1133,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 16155,
-    "failing": 2965,
-    "unread": 1162,
-    "records": 20735,
+    "complete": 16171,
+    "failing": 2978,
+    "unread": 1133,
+    "records": 20764,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -745,7 +745,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-30T20:37:53Z",
+    "at": "2026-12-30T21:06:13Z",
     "every_hours": null
    },
    "facts": {
@@ -1229,7 +1229,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2965,
+    "n": 2978,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1237,7 +1237,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1162,
+    "n": 1133,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -1265,7 +1265,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2965,
+    "n": 2978,
     "was": 2640,
     "since": "2026-12-24",
     "words": "active programs whose record fails a check",
