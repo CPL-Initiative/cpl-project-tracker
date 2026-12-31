@@ -214,6 +214,17 @@ step "Run dashboard pipeline" SUPABASE_SERVICE_KEY <<'STEP'
 python excel_to_dashboard.py
 STEP
 
+# ── The C-ID/CCN pattern fold list, after the pipeline writes the course list ──
+# kb/reference/cid_pattern_folds.json names every C-ID and CCN on file (its `groups`). Pages, SkyView and
+# tests/cid_pattern_folds_test.py read that committed copy. On 2026-12-31 the pipeline gave ENGL C1000E its own
+# card and the list still named 539 groups, so main's tests stayed red until a session ran --refresh by hand
+# (#5952). --refresh needs no CSV: it brings the committed list up to today's members and course files.
+# A failure ends the run: a stale list turns main's tests red. Runs after the pipeline, before the readers
+# that apply the folds (kb/_mid_readiness.py, kb/_outline_hunt.py).
+step "Refresh the C-ID pattern fold list" <<'STEP'
+python3 kb/_build_cid_pattern_folds.py --refresh
+STEP
+
 # ── COCI C-ID claims that four signals call a mis-entry (SkyHarbor, 2026-11-06) ─
 # Moreno Valley's HES 1 Health Science claimed HIST 150, so Basic Military
 # Training read as a peer path to every world history course. Writes
