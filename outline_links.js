@@ -4,7 +4,7 @@
  * opens a report (reportId=) is linked only where the site's own list marks that report public. Every other address, a
  * catalog page or a PDF, is linked as it stands. A page that gets "" back names the source without a link.
  *
- * eLumen answers a program, never a reader, at the address an outline is read from. Its reader's page is the college's
+ * The address an eLumen outline is read from opens for a program only. A person reads the same outline on the college's
  * public view, https://<college>.elumenapp.com/public/, so that is where such a link goes.
  *
  * Written by kb/_build_outline_links.py from the lists in kb/course_outline_index. Do not edit it by hand.
@@ -15,10 +15,14 @@
     "butte.curriqunet.com": [213],
     "ccsf.curricunet.com": [28],
     "chabot.curriqunet.com": [347, 361],
+    "chaffey.curriqunet.com": [225, 1225],
     "clovis.curriqunet.com": [362, 487],
     "craftonhills.curriqunet.com": [337, 479],
     "cuesta.curriqunet.com": [441, 462],
+    "delta.curricunet.com": [248],
+    "evc.curriqunet.com": [41, 260],
     "frc.curriqunet.com": [485],
+    "fresno.curriqunet.com": [238],
     "hancockcollege.curriqunet.com": [296],
     "lan.curriqunet.com": [314, 416],
     "laspositas.curriqunet.com": [347, 512],

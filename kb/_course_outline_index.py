@@ -70,6 +70,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "course_outline_index")
 
 _spec = importlib.util.spec_from_file_location(
+    "public_outline_reports", os.path.join(HERE, "public_outline_reports.py"))
+public_reports = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(public_reports)
+
+_spec = importlib.util.spec_from_file_location(
     "program_source_census", os.path.join(HERE, "_program_source_census.py"))
 census = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(census)
@@ -135,10 +140,13 @@ STRUCTURE_JS = """() => {
 # their own readers, and their filed indexes keep their keys. For a listed college the subjects are the ones its own
 # loaded records print (two_part_subjects); an index built with them carries TWO_PART_MARK, the list itself, and a
 # read keys the records with the list its index carries (index_subjects), so a filed index asks what it asked before.
+# San Joaquin Delta (S881): CUL ART 11, Restaurant and Menu Planning, keyed as ART 11, and ART 9 held both a culinary and
+# an art course (index 53003062910); its E M and H S courses were never keyed. Its records print A-IND 77A, so a hyphen
+# may stand between the two runs; the key keeps a space there, and a list that prints A IND joins a record's A-IND.
 TWO_PART_MARK = "two_part_subjects"
-TWO_PART_COLLEGES = {"city_of_san_francisco"}
+TWO_PART_COLLEGES = {"city_of_san_francisco", "san_joaquin_delta"}
 # A separator stands between the subject and the number, so a common-numbered ARTH C1100 stays ARTH C1100.
-TWO_PART_RAW = re.compile(r"^\s*([A-Z&/]{1,4})\s+([A-Z&/]{1,4})[ \-]+(?=(?:NC|[A-Z])?\d)")
+TWO_PART_RAW = re.compile(r"^\s*([A-Z&/]{1,4})[\s\-]+([A-Z&/]{1,4})[ \-]+(?=(?:NC|[A-Z])?\d)")
 _NUMBER = r"((?:NC|[A-Z])?\d{1,4}%s(?:[A-Z]{1,3}\d{0,2})?)\b"
 _TWO_PART_RE: dict = {}
 
@@ -146,7 +154,7 @@ _TWO_PART_RE: dict = {}
 def _two_part_re(subjects: tuple, decimals: bool):
     key = (subjects, decimals)
     if key not in _TWO_PART_RE:
-        alts = "|".join(r"\s+".join(re.escape(w) for w in s.split()) for s in sorted(subjects, key=len, reverse=True))
+        alts = "|".join(r"[\s\-]+".join(re.escape(w) for w in s.split()) for s in sorted(subjects, key=len, reverse=True))
         _TWO_PART_RE[key] = re.compile(r"\b(%s)[ \-]+" % alts + _NUMBER % (r"(?:\.\d{1,2}(?!\d))?" if decimals else ""))
     return _TWO_PART_RE[key]
 
@@ -158,7 +166,7 @@ def _code_match(up: str, decimals: bool = True, subjects=()) -> tuple[str, int] 
     if subjects:
         t = _two_part_re(tuple(subjects), decimals).search(up)
         if t and (not m or t.start() <= m.start()):
-            return "%s %s" % (" ".join(t.group(1).split()), t.group(2)), t.end()
+            return "%s %s" % (" ".join(re.split(r"[\s\-]+", t.group(1))), t.group(2)), t.end()
     return ("%s %s" % (m.group(1).strip(), m.group(2)), m.end()) if m else None
 
 
@@ -533,16 +541,22 @@ def is_comparison(rep: dict) -> bool:
 REPORT_TITLE = r"outline"
 
 
-def reads(rep: dict, title: str = REPORT_TITLE, ids=None) -> bool:
-    """Whether the index reads this report: by its id where a checked record names the ids (KNOWN_SEARCH), else
-    by its title."""
+def fits(rep: dict, title: str = REPORT_TITLE, ids=None) -> bool:
+    """Whether this is the report the index looks for: by its id where a checked record names the ids (KNOWN_SEARCH),
+    else by its title."""
     if ids:
         return rep.get("Id") in ids and not is_comparison(rep)
     return bool(re.search(title, rep.get("Title") or "", re.I)) and not is_comparison(rep)
 
 
+def reads(rep: dict, title: str = REPORT_TITLE, ids=None) -> bool:
+    """Whether the index reads this report: it fits, and the host's own list marks it public (S881,
+    kb/public_outline_reports.py). A report marked otherwise is never asked for, even where its title fits."""
+    return fits(rep, title, ids) and public_reports.is_public(rep)
+
+
 def outline_reports(row: dict, base: str, form: str = LEGACY_FORM, title: str = REPORT_TITLE, ids=None) -> list[str]:
-    """The row's report addresses: each MetaReport whose title (or id) names the report to read."""
+    """The row's report addresses: each public MetaReport whose title (or id) names the report to read."""
     out = []
     for rep in row.get("MetaReports") or []:
         if reads(rep, title, ids):
@@ -551,15 +565,15 @@ def outline_reports(row: dict, base: str, form: str = LEGACY_FORM, title: str = 
 
 
 def report_titles(rows: list[dict], title: str = REPORT_TITLE, ids=None) -> list[dict]:
-    """Every MetaReport the search returned, by id and title, with how many rows carry it
+    """Every MetaReport the search returned, by id, title and the host's public mark, with how many rows carry it
     and whether the index reads it, so a run shows which report it chose and why."""
     seen = {}
     for row in rows:
         for rep in row.get("MetaReports") or []:
-            key = (rep.get("Id"), rep.get("Title"))
+            key = (rep.get("Id"), rep.get("Title"), public_reports.is_public(rep))
             if key not in seen:
                 seen[key] = {"id": rep.get("Id"), "title": rep.get("Title"), "rows": 0,
-                             "comparison": is_comparison(rep),
+                             "comparison": is_comparison(rep), "public": public_reports.is_public(rep),
                              "read": reads(rep, title, ids)}
             seen[key]["rows"] += 1
     return sorted(seen.values(), key=lambda x: -x["rows"])
@@ -576,9 +590,13 @@ def build_index(rows: list[dict], base: str, form: str = LEGACY_FORM, title: str
         code = row_code(row, subjects)
         if not code:
             continue
-        index.setdefault(code, []).append({
-            "course_id": row.get("CourseId"), "title": row.get("Title"),
-            "proposal_type": row.get("ProposalTypeTitle"), "reports": outline_reports(row, base, form, title, ids)})
+        entry = {"course_id": row.get("CourseId"), "title": row.get("Title"),
+                 "proposal_type": row.get("ProposalTypeTitle"), "reports": outline_reports(row, base, form, title, ids)}
+        held = [rep.get("Id") for rep in row.get("MetaReports") or []
+                if fits(rep, title, ids) and not public_reports.is_public(rep)]
+        if held:  # a report whose title fits and whose mark does not: named here, never addressed
+            entry["withheld"] = {public_reports.NOT_PUBLIC: held}
+        index.setdefault(code, []).append(entry)
     return index
 
 
@@ -693,6 +711,9 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
            "report_title": title, "report_ids": ids, "report_titles": report_titles(rows, title, ids),
            "sample_row": {k: (rows[0] if rows else {}).get(k) for k in
                           ("CourseId", "SubjectCode", "CourseNumber", "StatusTitle", "ProposalTypeTitle", "MetaReports")},
+           # Only the reports the host marks public are listed; a code whose outline report is not public counts in
+           # not_public, and waits on the college (S881).
+           public_reports.PUBLIC_ONLY: True, "not_public": public_reports.standing({"index": index})[public_reports.NOT_PUBLIC],
            "active_codes": len(index), "active_with_report": len(with_report),
            "wanted_union": len(union), "wanted_with_outline": len(union & with_report),
            "coverage": coverage, "missing": sorted(union - with_report),
@@ -701,7 +722,7 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
     path = os.path.join(OUT_DIR, "index_%s.json" % run)
     with open(path, "w") as f:
         json.dump(out, f, indent=1)
-    print(json.dumps({k: out[k] for k in ("active_codes", "active_with_report", "wanted_union",
+    print(json.dumps({k: out[k] for k in ("active_codes", "active_with_report", "not_public", "wanted_union",
                                           "wanted_with_outline", "coverage", "report_form", "report_titles",
                                           "status_keep", "client", "rows_seen")}, indent=1))
     print("search:", {k: v for k, v in searched.items()})

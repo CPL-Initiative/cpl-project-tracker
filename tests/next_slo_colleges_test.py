@@ -96,8 +96,8 @@ def fixture(root):
     ]})
     write(root, "course_outline_index/index_5.json", {
         "url": "https://cqs.curriqunet.com/", "coverage": {"cq_swap": {"courses": 20, "with_outline": 20}},
-        "report_titles": [{"id": 493, "title": "Course Outline Report", "comparison": False, "read": True},
-                          {"id": 4, "title": "All Fields", "comparison": False, "read": False}]})
+        "report_titles": [{"id": 493, "title": "Course Outline Report", "comparison": False, "read": True, "public": True},
+                          {"id": 4, "title": "All Fields", "comparison": False, "read": False, "public": True}]})
     write(root, "receipts/course_outcomes_cccd_9.json",
           {"host": "cccd", "inserted_keys": [{"id": 1, "college": "Loaded", "course_code": "ABC 1"}]})
     live(root, {"loaded": (5, 5, 0)})
@@ -212,7 +212,7 @@ with tempfile.TemporaryDirectory() as root:
     # The reindex resolves once the index reads the census's report.
     write(root, "course_outline_index/index_6.json", {
         "url": "https://cqs.curriqunet.com/", "coverage": {"cq_swap": {"courses": 20, "with_outline": 20}},
-        "report_titles": [{"id": 4, "title": "All Fields", "comparison": False, "read": True}]})
+        "report_titles": [{"id": 4, "title": "All Fields", "comparison": False, "read": True, "public": True}]})
     swap = {r["college"]: r for r in M.queue(root)[0]}["Cq Swap"]
     check("the newest index on the census's report moves the college to its trial",
           swap["state"] == "trial" and swap["trigger"][1][0].endswith("/course_outline_index/index_6.json")
@@ -419,8 +419,8 @@ def indexed(root, slug, name, host, held, index_at, read_at, run, outline="outli
     write(root, "course_outline_index/index_%d.json" % run, {
         "run": str(run), "at": index_at, "url": "https://%s.curriqunet.com/" % host, "report_title": "^Course Outline$",
         "status_keep": "Active", "client": client, "coverage": {slug: {"courses": n, "with_outline": n}},
-        "report_titles": [{"id": 7, "title": "Course Outline", "comparison": False, "read": True}],
-        "index": {k: [{"course_id": i, "title": k, "reports": ["https://%s.curriqunet.com/r/%d" % (host, i)]}]
+        "report_titles": [{"id": 7, "title": "Course Outline", "comparison": False, "read": True, "public": True}],
+        "index": {k: [{"course_id": i, "title": k, "reports": ["https://%s.curriqunet.com/r/%d?reportId=7" % (host, i)]}]
                   for i, k in enumerate(keys, 1)}})
     write(root, "course_outcomes/%s/read_%d_p1of1.json" % (host, run + 1), {
         "run": str(run + 1), "slugs": slug, "part": 1, "of": 1, "complete": True, "at": read_at,
@@ -687,8 +687,8 @@ with tempfile.TemporaryDirectory() as root:
     write(root, "course_outline_index/index_800.json", {
         "run": "800", "at": "2026-10-13T00:00:00Z", "url": "https://sdccd.curriqunet.com/", "report_title": "^All Fields$",
         "status_keep": "Active", "client": None, "coverage": {s: {"courses": 6, "with_outline": 6} for s in two},
-        "report_titles": [{"id": 4, "title": "All Fields", "comparison": False, "read": True}],
-        "index": {k: [{"course_id": i, "title": k, "reports": ["https://sdccd.curriqunet.com/r/%d" % i]}] for i, k in enumerate(keys, 1)}})
+        "report_titles": [{"id": 4, "title": "All Fields", "comparison": False, "read": True, "public": True}],
+        "index": {k: [{"course_id": i, "title": k, "reports": ["https://sdccd.curriqunet.com/r/%d?reportId=4" % i]}] for i, k in enumerate(keys, 1)}})
     # City's group prints SLOs on 4 of the 6 outlines and Mesa's on 1.
     group = lambda i: [{"group": t, "outcomes": ["x"]} for t, last in (("City", 4), ("Mesa", 1)) if i <= last]
     write(root, "course_outcomes/sdccd/read_801_p1of1.json", {
@@ -725,8 +725,8 @@ with tempfile.TemporaryDirectory() as root:
         write(root, "course_outline_index/index_%s.json" % run, {
             "run": run, "at": at, "url": "https://%s.curriqunet.com/" % slug, "report_title": "^Course Outline$", "status_keep": "Active",
             "client": None, "coverage": {slug: {"courses": 6, "with_outline": 6}},
-            "report_titles": [{"id": 4, "title": "Course Outline", "comparison": False, "read": True}],
-            "index": {k: [{"course_id": i, "title": k, "reports": ["https://%s.curriqunet.com/r/%d" % (slug, i)]}] for i, k in enumerate(keys, 1)}})
+            "report_titles": [{"id": 4, "title": "Course Outline", "comparison": False, "read": True, "public": True}],
+            "index": {k: [{"course_id": i, "title": k, "reports": ["https://%s.curriqunet.com/r/%d?reportId=4" % (slug, i)]}] for i, k in enumerate(keys, 1)}})
 
     def outline_read(slug, run, asked, status=200):
         """A complete read of the first `asked` outlines: SLOs on the first three, the last one answering `status`."""
@@ -734,7 +734,7 @@ with tempfile.TemporaryDirectory() as root:
             "run": run, "slugs": slug, "part": 1, "of": 1, "complete": True, "at": "2026-11-14T00:00:00Z",
             "index": "kb/course_outline_index/index_%s.json" % run, "summary": {"read": asked, "status_not_200": int(status != 200)},
             "rows": [{"code": k, "course_id": i, "status": status if i == asked else 200, "named_by": [slug],
-                      "report": "https://%s.curriqunet.com/r/%d" % (slug, i), "shape": "list" if i < 4 else "none",
+                      "report": "https://%s.curriqunet.com/r/%d?reportId=4" % (slug, i), "shape": "list" if i < 4 else "none",
                       "outcomes": ["x"] if i < 4 else []} for i, k in enumerate(keys[:asked], 1)]})
         write(root, "receipts/course_outcomes_%s_%s1.json" % (slug, run), {
             "host": slug, "load_run": run + "1", "reads": ["kb/course_outcomes/%s/read_%s_p1of1.json" % (slug, run)], "posted": 3,
