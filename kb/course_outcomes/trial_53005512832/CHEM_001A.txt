@@ -1,0 +1,249 @@
+Evergreen Valley College Course Outline of Record	
+Board Approval Date	
+Revision Date	9/11/2025
+Effective Term:	Spring, 2026
+Course Discipline and Number: CHEM 001A
+Course Title: General Chemistry
+Units: 5.00
+Lecture Units: 3.00
+Lab Units: 2.00
+Catalog Description:
+
+This is the first course in general chemistry with lab, for science and pre-professional majors. It covers basic chemical principles: nomenclature, atomic structure, quantum theory, molecular structure and bonding, periodic properties, chemical reactions, stoichiometry, thermochemistry, states of matter, gas laws, solutions, oxidation-reductions, and molecular equilibrium. The role that chemistry plays in everyday life, industry, and human welfare is emphasized.
+Instruction Methodology: Lecture/Laboratory
+Lecture Hours: 3.00
+Lab Hours: 6.00
+Total Contact Hours: 162.000
+Homework Hours: 6.00
+Total Outside of Class Hours: 108.00
+Total Student Learning Hours: 270.00
+Grading: Letter Grade Only
+Course None:
+Course Prerequisite:
+CHEM 015 and Course taught at the level of intermediate algebra or placement as determined by the college’s multiple measures assessment process
+Course Corequisite:
+Repeatability: 00
+Transfer Status: Transfer to UC, CSU
+Learning Outcomes:
+Demonstrate a comprehensive understanding of the fundamental principles of chemistry, including atomic and molecular structure, bonding, basic quantum theory, periodic properties, stoichiometry, gas laws, states of matter, and introductory concepts of solutions.
+Apply mathematical techniques to solve a variety of chemistry problems, including quantitative calculations related to stoichiometry, gas laws, and other chemical phenomena.
+Demonstrate the ability to accurately collect, analyze, and interpret experimental data, perform quantitative measurements, and use statistical methods to assess the reliability of results; identify and discuss sources of error in experiments.
+Objectives:
+Differentiate between atomic and molecular structures, bonding types, and periodic trends
+Apply stoichiometry and gas laws to solve real-world chemistry problems, reinforcing conceptual understanding through practice
+Evaluate and predict chemical behavior by interpreting data from lab experiments, applying quantum theory principles, and justifying conclusions based on scientific reasoning
+Anticipate, recognize, and respond properly to hazards in laboratory procedures and managing chemical waste
+Apply mathematics to solving chemistry problems
+Analyze experimental data
+Keep accurate and complete experimental records
+Communicate effectively through oral and written reports
+Formulate solutions to quantitative problems
+Perform accurate and complete experimental records
+Analyze data statistically, assessing the reliability of experimental results, and discussing the sources of systematic and random error in experiments
+Interpret experimental results and draw reasonable conclusions
+Perform accurate quantitative measurements
+Course Lecture Content
+
+Matter and Measurement
+Classification of matter
+Properties of matter
+Units of measurement: SI units and metric units
+Uncertainty in measurement
+Precision and accuracy
+Significant figures and scientific notation
+Dimensional analysis
+Atoms, Molecules, and Ions
+Atomic theory
+Macroscopic experiments and microscopic interpretations
+Charged tube experiment
+Millikan’s oil drop experiment
+Radioactivity
+Gold foil experiment
+Atomic structure and subatomic particles
+Atomic mass unit and atomic mass
+Ionic and covalent compounds
+Law of Constant Composition and Law of Multiple Proportions
+Nomenclature
+Stoichiometry
+Balancing equations
+Types of reactions
+Combination
+Decomposition
+Single replacement
+Redox
+Precipitation
+Neutralization
+The mole and Avogadro’s number
+Determining empirical and molecular formulas
+Calculating amounts of reactants and products
+Limiting reactants and percent yield
+Aqueous Reactions and Solution Stoichiometry
+Properties of aqueous solutions
+Concentrations of solutions
+Dilution of solutions
+Solution stoichiometry
+Acid-base titrations
+Redox reactions
+Gravimetric titrations
+Thermochemistry
+First Law of Thermodynamics
+Enthalpy of reaction
+Calorimetry
+Quantum Theory and Atomic Structure
+Classic theory vs. quantum theory
+Wave nature and energy of light
+Atomic spectra of the hydrogen atom
+Balmer’s calculation
+Bohr model
+Energy states
+Limitations
+Quantum-Mechanical Model of Atom
+Planck’s quantum theory
+Photoelectric effect
+de Broglie’s hypothesis
+Heisenberg’s uncertainty principle
+Hund’s rule
+Pauli’s exclusion principle
+Atomic orbitals
+Quantum numbers
+Energy states
+Electron configurations and orbital diagrams
+Many-electron atoms
+Anomalous electron configurations and the periodic table
+Periodic Properties of Elements
+Development of periodic table
+Classification of elements
+Quantum-mechanical model and the periodic table
+Screening effect and effective nuclear charge
+Periodic trends: sizes of atoms and ions, ionization energy, electronegativities, electron affinities
+Group trends for active metals and selected nonmetals
+Connection between atomic structure and chemical reactivity
+Chemical Bonding
+Lewis symbols and octet rule
+Ionic bonding
+Covalent bonding
+Bond polarity and electronegativity
+Drawing Lewis structures
+Resonance structures
+Formal charge and resonance structures
+Exceptions to octet rule
+Strength of covalent bonds
+Molecular Geometry and Bonding Theories
+Electron domains and repulsion
+Valence shell electron pair repulsion (VSEPR) model and molecular geometry
+Molecular shape and polarity
+Limitations
+Valence bond theory (VB) and orbital overlap
+Sigma bonds
+Pi bonds
+Hybridization: sp, sp2, sp3, sp3d, sp3d2
+Multiple bonds
+Bond polarity and molecular polarity
+Gases
+Properties: pressure, volume, and temperature
+Gas Laws and their experimental foundations
+Charles’ Law
+Boyle’s Law
+Gay-Lussac’s Law
+Combined Gas Law
+Avogadro’s Law
+Ideal Gas equation and its applications
+Partial pressure and gas mixtures
+Kinetic Molecular Theory
+Effusion and diffusion
+Gas stoichiometry
+Intermolecular Forces, Liquids, and Solids
+Molecular comparison of gases, liquids, and solids
+Intermolecular forces
+Ion-dipole
+Dipole-dipole
+London dispersion
+Hydrogen bonding
+Ion-ion
+Properties of liquids
+Viscosity
+Surface tension
+Meniscus
+Vapor pressure and boiling point
+Heat of vaporization
+Critical temperature and pressure
+Phase changes
+Phase diagrams
+Structure and properties of solids
+Amorphous and crystalline
+Types of crystalline solids
+Units cells (sc, bcc, fcc)
+Packing efficiency
+Bonding
+Properties of Solutions
+Solution process
+Solubility and types of solutions
+Factors affecting solubility
+Concentration expressions: mass percent, ppm, ppb, mole fraction, molarity, and molality
+Colligative properties
+Heat of solution
+Boiling point elevation
+Freezing point depression
+Vapor pressure lowering
+Osmotic pressure
+Colloids
+Soaps and detergents
+Chemical Equilibrium
+Concept of equilibrium
+Equilibrium constant and its application
+Le Chatelier’s Principle
+Course Lab Content
+
+Reviews
+Names and Formulas
+Molecular Equations and Types of Reactions
+Ionic Equations
+Redox Reactions
+Experiments
+Separation of a Mixture
+Graphing by Excel
+Internet Research
+Density
+Fun with Water (Purification, Properties, and Ecology of Water)
+Recovery and Recycling of Copper
+Colorful Atoms (Emission Spectra and Fireworks)
+Atomic Orbitals and Energies (Spartan Software)
+Candlelight (Physical and Chemical Changes of a Burning Candle)
+Hungry Halogens (Periodic Trends of "Electron Snatching" Properties of Halogens) 
+Recycling of Aluminum (Green Chemical Techniques to Recycle Aluminum)
+Molecular Geometry, Bonding, and Molecular Modeling (Spartan Software)
+Molar Mass (Ideal Gas Law)
+Hot and Cold (Calorimetry)
+It's Freezing (Colligative Property)
+What a Relief (Le Chatelier's Principle)
+Methods of Evaluation
+
+Exams
+Final Exam/Project
+Lab Activities
+Lab Reports
+Quizzes
+Other: Problem solving exercises
+Other: Inquiry-based lab investigations
+Other: Research-style reports
+Other: Internet research papers
+
+
+Critical thinking example(s):
+Given information regarding the triple point, critical point, sublimation curve, fusion curve, vapor pressure curve, and supercritical fluid region, construct a phase diagram.
+
+
+Textbooks
+Tro, Nivaldo. 2023. Chemistry, A Molecular Approach, 6th ed. Pearson
+Ebbing, Darrell D. and Gammon, Steven D. 2026. General Chemistry, 12th ed. Cengage
+Silberberg, Martin and Amateis, Patricia. 2025. Chemistry: The Molecular Nature of Matter and Change, 11th ed. McGraw Hill
+Flowers, Theopold, Langley, and Robinson. 2019. Chemistry 2e by OpenStax. XanEdu Publishing Inc.
+Neth, Flowers, Theopold, Langley, and Robinson. 2024. Chemistry: Atoms First 2e by OpenStax. XanEdu Publishing Inc.
+Hwang, Chui. Chemistry 001A Laboratory Experiments, EVC Reprographics
+Assignments
+Homework assignments Weekly lab reports - Many are research-style reports including abstract, introduction, procedure, data/results, discussion, conclusion, further investigation, and references. Weekly pre-lab quizzes Research papers
+
+
+Critical thinking example(s):
+Predict central-atom hybridization and atomic orbital overlap associated with bond formation within a molecule, including predicted bond angles and molecular geometry.
+Generated on: 12/31/2026 9:11:27 AM

@@ -1,0 +1,169 @@
+Evergreen Valley College Course Outline of Record	
+Board Approval Date	
+Revision Date	9/25/2025
+Effective Term:	Spring, 2026
+Course Discipline and Number: EDIT 010
+Course Title: Computers and Digital Media in Education
+Units: 3.00
+Lecture Units: 3.00
+Lab Units: 0.00
+Catalog Description:
+
+This course will guide students through implementing instructional technology, including AI-powered tools and adaptive learning systems, into educational environments. The course explores how online learning platforms, educational applications, virtual/augmented reality, and artificial intelligence can be integrated with sound pedagogy and digital media to create engaging, personalized learning experiences. Ethical considerations, data privacy, digital equity, and hands-on experience with contemporary edtech tools while developing critical evaluation skills for selecting technology solutions will also be covered.
+Instruction Methodology: Lecture and/or Discussion
+Lecture Hours: 3.00
+Lab Hours: 0.00
+Total Contact Hours: 54.000
+Homework Hours: 6.00
+Total Outside of Class Hours: 108.00
+Total Student Learning Hours: 162.00
+Grading: Letter Grade Only
+Course None:
+Course Prerequisite:
+Course Corequisite:
+Repeatability: 00
+Transfer Status: Transfer CSU
+Learning Outcomes:
+Create multimedia educational content and assess its impact on student engagement and learning outcomes using both traditional and AI-assisted assessment methods.
+Analyze ethical considerations in educational technology implementation, including data privacy, digital equity, algorithmic bias, and responsible AI use in educational settings.
+Evaluate and select appropriate instructional technologies, including adaptive learning systems and virtual/augmented reality tools, based on educational effectiveness, accessibility, and alignment with learning objectives.
+Design and implement technology-enhanced learning experiences using digital media, educational applications, and AI-powered tools that align with pedagogical principles and support diverse learner needs.
+Objectives:
+Identify and describe various instructional technologies including learning management systems, educational apps, and digital media tools
+Examine pedagogical theories and frameworks that support technology integration in educational settings
+Explore AI-powered educational tools such as adaptive learning platforms, intelligent tutoring systems, and automated assessment tools
+Investigate virtual and augmented reality applications for immersive learning experiences
+Assess educational technology tools for accessibility, usability, and alignment with learning objectives
+Examine data privacy laws, ethical guidelines, and best practices for educational technology use
+Investigate digital equity issues and strategies for ensuring equitable access to educational technology
+Analyze potential biases in AI-driven educational tools and assessment systems
+Design technology-enhanced lesson plans that integrate digital media and AI tools
+Create multimedia educational content including videos, interactive presentations, and digital resources
+Develop strategies for personalizing learning experiences using adaptive technologies
+Practice using contemporary educational technology tools through hands-on activities and projects
+Implement formative and summative assessment strategies using both traditional and AI-assisted methods
+Evaluate the effectiveness of technology integration on student learning outcomes and engagement
+Course Lecture Content
+
+
+I. Foundations and Pedagogical Frameworks
+
+A. Introduction to educational technology
+
+B. TPACK (Technology, Pedagogy, Content Knowledge) model
+
+C. SAMR (Substitution, Augmentation, Modification, Redefinition) framework
+
+D. Constructivist learning theory and digital tools
+
+E. Evaluating educational technology effectiveness
+
+II. Digital Learning Environments and Learning Management Systems
+
+A. Learning Management Systems overview
+
+1. Canvas, Google Classroom, Schoology
+
+2. Core features and functionality
+
+B. Online and hybrid learning design principles
+
+C. Virtual classroom tools and collaboration platforms
+
+D. Course organization and content delivery strategies
+
+III. Artificial Intelligence Tools and Adaptive Learning
+
+A. AI applications in education overview
+
+B. Adaptive learning platforms
+
+1. Khan Academy, DreamBox, IXL
+
+2. Personalized learning pathways
+
+C. AI tutoring systems and educational chatbots
+
+D. Automated feedback and assessment tools
+
+E. Implementing AI tools in classroom instruction
+
+IV. Digital Media Creation and Multimedia Learning
+
+A. Multimedia learning principles and cognitive theory
+
+B. Video creation and editing for education
+
+1. Screen recording tools (Screencastify, Loom)
+
+2. Video editing basics
+
+C. Interactive presentations and digital storytelling
+
+D. Graphic design tools for educators (Canva, Adobe Express)
+
+E. Audio production and educational podcasting
+
+V. Assessment, Analytics, and Data-Driven Instruction
+
+A. Digital assessment strategies and tools
+
+B. Formative assessment technologies
+
+C. Learning analytics and student data interpretation
+
+D. AI-powered assessment systems
+
+E. Using data to inform instructional decisions
+
+VI. Ethics, Digital Citizenship, and Equity
+
+A. Data privacy and student information protection
+
+B. Digital equity and addressing the digital divide
+
+C. Ethical use of AI in educational settings
+
+D. Teaching digital citizenship to students
+
+E. Accessibility and universal design for learning
+
+VII. Implementation and Evaluation Strategies
+
+A. Technology integration planning and implementation
+
+B. Professional development and change management
+
+C. Measuring technology's impact on learning outcomes
+
+D. Troubleshooting and technical support considerations
+
+E. Continuous improvement and adaptation strategies
+
+Course Lab Content
+
+Methods of Evaluation
+
+Exams
+Final Exam/Project
+Portfolios
+Quizzes
+Other: discussion forums
+
+
+Critical thinking example(s):
+Discuss technology culture gap, security and copyright issues.
+
+
+Textbooks
+Kilbane, Clare R. and Milman, Natalie B. 2025. Using Technology in a Differentiated Classroom: Strategies and Tools for Designing Engaging, Effective, Efficient & Equitable Learning. Arlington, Virginia: ASCD
+Feeney, K.A. 2024. AI in the Classroom: Embrace the Future of Education: Manage the Risks and Challenges, Develop Effective Implementation Strategies, Increase Student Engagement, Enhance the Learning Experience. Independently published
+Morrison, G. R., Lowther, D. L. 2011. Integrating Computer Technology into the Classroom. Pearson
+Publication: Embarking Digital Learning Due to COVID-19: Are Teachers Ready? Author: David Sulistiawan Aditya Source: Journal of Technology and Science Education, v11 n1 p104-116 2021 Publication Date: 2021
+Assignments
+Chapter readings and mini-projects
+
+
+Critical thinking example(s):
+How could you use and integrate differ technologies to improve student achievement in your classroom?
+Generated on: 12/31/2026 9:11:34 AM

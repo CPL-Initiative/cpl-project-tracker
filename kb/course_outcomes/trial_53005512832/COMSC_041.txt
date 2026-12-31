@@ -1,0 +1,142 @@
+Evergreen Valley College Course Outline of Record	
+Board Approval Date	10/11/2022
+Revision Date	
+Effective Term:	Fall, 2023
+Course Discipline and Number: COMSC 041
+Course Title: Programming Concepts and Methodology I
+Units: 3.00
+Lecture Units: 2.00
+Lab Units: 1.00
+Catalog Description:
+
+This course is an introduction to computer science using the C++ programming language. Students will write computer programs that include control structures, iteration, methods and argument passing, and classes. Problem solving, documentation, programming style, and program design and development are addressed throughout the course.
+Instruction Methodology: Lecture/Laboratory
+Lecture Hours: 2.00
+Lab Hours: 3.00
+Total Contact Hours: 90.000
+Homework Hours: 4.00
+Total Outside of Class Hours: 72.00
+Total Student Learning Hours:
+Grading: Letter Grade Only
+Course None:
+Course Prerequisite:
+MATH 021 andMATH 022 orMATH 025 all with C or better
+Course Corequisite:
+Repeatability: 00
+Transfer Status: Transfer CSU
+Learning Outcomes:
+Design, code, debug, test, and document programs that use the following fundamental constructs: basic computation and sequencing, simple I/O, decision and iterative structures, and the definition of functions.
+Analyze problem descriptions, apply problem-solving methods, and use design tools to develop algorithms to solve simple problems.
+Identify and describe the properties of a variable such as its associated address, type, value, scope, persistence, and size.
+Summarize the history and evolution of programming languages including paradigms in current use.
+Objectives:
+Course Lecture Content
+
+
+I. Fundamental programming constructs
+
+   1. Basic syntax and semantics of high-level languages
+
+   2. Variables, types, expressions, and assignment
+
+   3. Simple I/O
+
+   4. Conditional and iterative control structures
+
+   5. Functions (methods) and parameter passing
+
+   6. Structured decomposition
+
+II. Algorithms and problem-solving
+
+   1. Problem-solving strategies
+
+   2. The role of algorithms in the problem-solving process
+
+   3. Implementation strategies for algorithms 
+
+   4. Debugging strategies
+
+   5. The concept and properties of algorithms
+
+ III. Overview of programming languages
+
+   1. History of programming languages
+
+   2. Brief survey of programming paradigms
+
+   3. Procedural languages
+
+   4. Object-oriented languages
+
+IV. Declarations and types
+
+   1. The conception of types as a set of values together with a set of operations
+
+   2. Declaration models (binding, visibility, scope, and lifetime)
+
+   3. Overview of type-checking
+
+   4. Arrays
+
+   5. Strings
+
+V. Object-oriented programming 
+
+   1. Object-oriented design
+
+   2. Encapsulation and information hiding
+
+   3. Classes and subclasses
+
+   4. Inheritance
+
+   5. Polymorphism
+
+   6. Class hierarchies 
+
+ 
+
+ 
+
+
+ 
+Course Lab Content
+
+Practice drills with basic tools such as editors and compilers
+Apply the edit-compilation-execution cycle using an Integrated Development Environment (IDE)
+Apply sequential programming using simple I/O and arithmetic computation
+Design, code, debug, and test programs that employ conditional structures and loops
+Create, test, and use programs that perform simple text file processing
+Write programs that employ methods and parameter passing
+Design, code, and test classes with methods, and incorporate them into programs
+Design, code, and test programs that use arrays
+Experiment with programs that use the ideas of inheritance and polymorphism
+
+ 
+
+Methods of Evaluation
+
+Discussion
+Exams/Tests
+Final Exam/Project
+Lab Activities
+Projects
+Quizzes
+
+
+Critical thinking example(s):
+Design a program that fills an array with real numbers and calculates the sum, average, greatest and smallest of values.
+
+
+Textbooks
+Y. Daniel Liang. 2021. Introduction to C++ Programming and Data Structures, 5th Edition. Pearson
+Tony Gaddis. 2021. Starting Out with C++ from Control Structures to Objects, 10th Edition. Pearson
+Walter Savitch. 2022. Problem Solving with C++, 10th Edition. Pearson
+Assignments
+Reading assignments from the textbook. Programming assignments based on course text and lectures.
+
+
+Critical thinking example(s):
+Design a program that fills an array with real numbers and sorts them from largest to smallest.
+Generated on: 12/31/2026 9:11:30 AM
