@@ -1,0 +1,78 @@
+{
+ "_readme": "Where College of the Canyons prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/college_of_the_canyons.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "College of the Canyons",
+ "slug": "college_of_the_canyons",
+ "source": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf",
+ "read_date": "2026-12-28",
+ "read_runs": [
+  "52466978463"
+ ],
+ "lists": [
+  {
+   "heading": "106:95",
+   "outcomes": "106:96-99",
+   "then": "COMPUTER APPLICATIONS AND WEB TECHNOLOGIES",
+   "programs": [
+    {
+     "record": "10298",
+     "title": "Computer Applications",
+     "award": "Associate in Science Degree and Certificate of Achievement",
+     "control_number": null,
+     "named": "106:75-77"
+    }
+   ]
+  },
+  {
+   "heading": "84:17",
+   "outcomes": "84:18-20",
+   "then": "Program Requirements:",
+   "programs": [
+    {
+     "record": "16962",
+     "title": "AUTOMOTIVE TECHNOLOGY",
+     "award": "Associate in Science Degree and Certificate of Achievement",
+     "control_number": null,
+     "named": "84:3; 14-16"
+    }
+   ]
+  },
+  {
+   "heading": "339:96",
+   "outcomes": "339:97-99",
+   "then": "Continued on the next page.",
+   "programs": [
+    {
+     "record": "40224",
+     "title": "English as a Second Language (ESL) for College Preparation II",
+     "award": "Certificate of Competency",
+     "control_number": null,
+     "named": "339:93-95"
+    }
+   ]
+  },
+  {
+   "heading": "327:99",
+   "outcomes": "327:100-102",
+   "then": "Continued on the next page.",
+   "programs": [
+    {
+     "record": "43388",
+     "title": "Fundamentals of Public Communication",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "327:92-93",
+     "rule": "own_page_title_spelled",
+     "why": "the page says Fundamentals of Public Communication"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "32829": "the only list the catalog prints under this title is another program's (the A.A. degree's, 02305, on page 167); its own entry, on page 166, prints none",
+  "44273": "its entry in the catalog prints no outcomes"
+ },
+ "outside": {
+  "30837": "it was looked at on 2026-12-29 and has its row in rechecks",
+  "45284": "it was looked at on 2026-12-29 and has its row in rechecks"
+ }
+}

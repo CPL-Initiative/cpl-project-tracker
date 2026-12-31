@@ -1,0 +1,114 @@
+{
+ "_readme": "The learning outcomes College of the Canyons prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "College of the Canyons",
+ "slug": "college_of_the_canyons",
+ "road": "catalog_pdf",
+ "source": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf",
+ "read_date": "2026-12-28",
+ "read_runs": [
+  "52466978463"
+ ],
+ "places": "kb/program_outcomes_places/college_of_the_canyons.json",
+ "text_sha256": "f63787a0d20d1378344f10d828f34a4ba5b90dfaffb1f61b02f3aa93d82645eb",
+ "counts": {
+  "programs": 4,
+  "with_outcomes": 4,
+  "with_control_number": 0,
+  "outcomes": 4
+ },
+ "programs": [
+  {
+   "key": "p.106 Computer Applications – Associate in Science Degree and Certificate of Achievement",
+   "title": "Computer Applications",
+   "award": "Associate in Science Degree and Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=106",
+   "heading": "Degree and Certificate Student Learning Outcome:",
+   "lines": [
+    "Degree and Certificate Student Learning Outcome:",
+    "Students will be able to demonstrate proficiency in the",
+    "core skills and knowledge required to use popular office",
+    "applications to develop professional documents for",
+    "organizations and businesses."
+   ],
+   "outcomes": [
+    "Students will be able to demonstrate proficiency in the core skills and knowledge required to use popular office applications to develop professional documents for organizations and businesses."
+   ],
+   "named": [
+    "Associate in Science Degree and",
+    "Certificate of Achievement: Computer",
+    "Applications"
+   ]
+  },
+  {
+   "key": "p.327 Fundamentals of Public Communication – Certificate of Completion",
+   "title": "Fundamentals of Public Communication",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=327",
+   "heading": "Certificate Student Learning Outcome:",
+   "lines": [
+    "Certificate Student Learning Outcome:",
+    "Students will be able to create, write, and deliver",
+    "effective workplace presentations, Public Relations",
+    "plans, and press kit materials."
+   ],
+   "outcomes": [
+    "Students will be able to create, write, and deliver effective workplace presentations, Public Relations plans, and press kit materials."
+   ],
+   "named": [
+    "Certificate of Completion: Fundamentals of",
+    "Public Communication"
+   ]
+  },
+  {
+   "key": "p.339 English as a Second Language (ESL) for College Preparation II – Certificate of Competency",
+   "title": "English as a Second Language (ESL) for College Preparation II",
+   "award": "Certificate of Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=339",
+   "heading": "Certificate Student Learning Outcome:",
+   "lines": [
+    "Certificate Student Learning Outcome:",
+    "Students will be able to communicate in English at the",
+    "high-intermediate level in formal and informal college",
+    "situations."
+   ],
+   "outcomes": [
+    "Students will be able to communicate in English at the high-intermediate level in formal and informal college situations."
+   ],
+   "named": [
+    "Certificate of Competency: English as",
+    "a Second Language (ESL) for College",
+    "Preparation II"
+   ]
+  },
+  {
+   "key": "p.84 AUTOMOTIVE TECHNOLOGY – Associate in Science Degree and Certificate of Achievement",
+   "title": "AUTOMOTIVE TECHNOLOGY",
+   "award": "Associate in Science Degree and Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84",
+   "heading": "Degree and Certificate Student Learning Outcome:",
+   "lines": [
+    "Degree and Certificate Student Learning Outcome:",
+    "Students will be able to demonstrate proficiency in the",
+    "core skills and knowledge required for employment in the",
+    "automotive industry."
+   ],
+   "outcomes": [
+    "Students will be able to demonstrate proficiency in the core skills and knowledge required for employment in the automotive industry."
+   ],
+   "named": [
+    "AUTOMOTIVE TECHNOLOGY",
+    "Associate in Science Degree and",
+    "Certificate of Achievement: Advanced",
+    "Diagnosis and Performance"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "_readme": "Where Porterville College prints the learning outcomes of its programs, read line by line on 2026-12-31 (round 7 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/porterville.json from it and says how the places are written. without: the records that take nothing, each with its reason. outside: the records with no outcomes that the round does not read for, each with why.",
+ "college": "Porterville College",
+ "slug": "porterville",
+ "source": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52711273803"
+ ],
+ "mended": {
+  "potentialsolutions": "potential solutions"
+ },
+ "lists": [
+  {
+   "heading": "80:12",
+   "outcomes": "80:12-18",
+   "opens": [
+    "Apply the scientific",
+    "Evaluate results",
+    "Use scientific",
+    "Describe"
+   ],
+   "then": "1. Completion of 60 semester units of degree applicable",
+   "programs": [
+    {
+     "record": "38309",
+     "title": "Biology",
+     "award": "Associate in Science for Transfer",
+     "control_number": null,
+     "named": "79:93-94"
+    }
+   ]
+  },
+  {
+   "heading": "83:97",
+   "outcomes": "83:97-108",
+   "opens": [
+    "evaluate theories",
+    "develop evidence-",
+    "analyze"
+   ],
+   "aside": "83:109",
+   "then": null,
+   "programs": [
+    {
+     "record": "45313",
+     "title": "Child and Adolescent Development",
+     "award": "Associates in Arts for Transfer",
+     "control_number": null,
+     "named": "83:79-80"
+    }
+   ]
+  },
+  {
+   "heading": "85:85",
+   "outcomes": "85:85-88",
+   "opens": [
+    "Construct and",
+    "demonstrate the"
+   ],
+   "then": "Students must satisfy both of the following requirements in",
+   "programs": [
+    {
+     "record": "43487",
+     "title": "Communication Studies 2.0",
+     "award": "Associate in Arts for Transfer",
+     "control_number": null,
+     "named": "85:70-71"
+    }
+   ]
+  },
+  {
+   "heading": "89:84",
+   "outcomes": "89:84-91",
+   "opens": [
+    "Identify and describe",
+    "identify and evaluate relationships",
+    "evaluate the impacts"
+   ],
+   "then": "Students must satisfy the following requirements in order to",
+   "programs": [
+    {
+     "record": "45544",
+     "title": "Environmental Science",
+     "award": "Associate in Science for Transfer",
+     "control_number": null,
+     "named": "89:69-70",
+     "rule": "own_page_of_the_active_version",
+     "why": "the catalog prints one Environmental Science transfer degree, effective summer 2025, and the state lists an older version of it, 39770, for teach-out only"
+    }
+   ]
+  },
+  {
+   "heading": "91:4",
+   "outcomes": "91:5-8",
+   "opens": [
+    "Critically analyze",
+    "Evaluate competing",
+    "Conduct historical"
+   ],
+   "then": "Students must satisfy the following requirements in order to",
+   "programs": [
+    {
+     "record": "31127",
+     "title": "History",
+     "award": "Associate in Arts for Transfer",
+     "control_number": null,
+     "named": "90:91-92"
+    }
+   ]
+  },
+  {
+   "heading": "100:4",
+   "outcomes": "100:4-9",
+   "opens": [
+    "Identify the procedures",
+    "Identi-",
+    "Demonstrate an"
+   ],
+   "then": "The Associate of Science in Public Safety may be earned",
+   "programs": [
+    {
+     "record": "35388",
+     "title": "Public Safety",
+     "award": "Associate of Science",
+     "control_number": null,
+     "named": "99:93-94"
+    }
+   ]
+  },
+  {
+   "heading": "101:4",
+   "outcomes": "101:4-16",
+   "opens": [
+    "Provide safe",
+    "Exercise clinical",
+    "Participate in quality",
+    "Participate in teamwork",
+    "Use information",
+    "Incorporate leadership",
+    "Promote a"
+   ],
+   "then": "ENROLLMENT ELIGIBILITY",
+   "programs": [
+    {
+     "record": "30357",
+     "title": "Registered Nursing",
+     "award": "Associate in Science",
+     "control_number": null,
+     "named": "100:47-48"
+    }
+   ]
+  },
+  {
+   "heading": "121:105",
+   "outcomes": "121:105-112 + 122:4-12",
+   "opens": [
+    "Assemble a complete",
+    "execute the ability",
+    "integrate all",
+    "ef-",
+    "identify and repair",
+    "perform final"
+   ],
+   "aside": "121:113; 122:1-3",
+   "then": "Required Courses:",
+   "programs": [
+    {
+     "record": "44092",
+     "title": "Module 5: Advanced Electric Vehicle (EV) Components",
+     "award": "Certificates of Competency",
+     "control_number": null,
+     "named": "121:77; 113"
+    }
+   ]
+  }
+ ],
+ "without": {},
+ "outside": {
+  "31070": "the state lists the program as approved, not active",
+  "39770": "the state lists the program as active for teach-out only, not active",
+  "39837": "the state lists the program as active for teach-out only, not active"
+ }
+}

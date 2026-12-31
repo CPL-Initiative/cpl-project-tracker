@@ -1,0 +1,178 @@
+{
+ "_readme": "The learning outcomes Lassen College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Lassen College",
+ "slug": "lassen",
+ "road": "catalog_pdf",
+ "source": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52701726448"
+ ],
+ "places": "kb/program_outcomes_places/lassen.json",
+ "text_sha256": "c3326de6df5be5e1464a2e576c153263bf62049b27fecd57098ad62a46bfee47",
+ "counts": {
+  "programs": 5,
+  "with_outcomes": 5,
+  "with_control_number": 0,
+  "outcomes": 24
+ },
+ "programs": [
+  {
+   "key": "p.78 History for Transfer – Associate in Arts Degree",
+   "title": "History for Transfer",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=78",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "Upon completion of the Associate in Arts Degree in History for Transfer student will be able to:",
+    "1. Explain four transitions that the United States has undergone from colonization to the present. Examples may include but are not",
+    "limited to: the colonial period to the revolutionary period; launching a new government to the growth of a union; the civil war to",
+    "reconstruction; the U.S. industrial revolution to the U.S. as a world power; WWI and WWII; or WWII to the age of affluence.",
+    "2. Analyze the American political system including the reasons behind the separation of power and the constant struggle between",
+    "the executive, legislative, and judicial branches of government.",
+    "3. Given a current historical topic, demonstrate the ability to conduct research using traditional and technological skills to write an",
+    "organized, factually correct, well-documented paper.",
+    "4. Develop an appropriate and factually correct theme on a specific topic comparing and contrasting works, events or values of two",
+    "eras or cultures of Western Civilization.",
+    "5. Given an era in time, explain the differences between the ideas and cultural values of Western and non-Western societies."
+   ],
+   "outcomes": [
+    "Explain four transitions that the United States has undergone from colonization to the present. Examples may include but are not limited to: the colonial period to the revolutionary period; launching a new government to the growth of a union; the civil war to reconstruction; the U.S. industrial revolution to the U.S. as a world power; WWI and WWII; or WWII to the age of affluence.",
+    "Analyze the American political system including the reasons behind the separation of power and the constant struggle between the executive, legislative, and judicial branches of government.",
+    "Given a current historical topic, demonstrate the ability to conduct research using traditional and technological skills to write an organized, factually correct, well-documented paper.",
+    "Develop an appropriate and factually correct theme on a specific topic comparing and contrasting works, events or values of two eras or cultures of Western Civilization.",
+    "Given an era in time, explain the differences between the ideas and cultural values of Western and non-Western societies."
+   ],
+   "named": [
+    "Associate in Arts Degree in History for Transfer",
+    "Upon completion of the Associate in Arts Degree in History for Transfer student will be able to:"
+   ]
+  },
+  {
+   "key": "p.86 Registered Nursing – Associate in Science Degree",
+   "title": "Registered Nursing",
+   "award": "Associate in Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=86",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "Upon completion of the Associate in Science Degree in Registered Nursing, the student will be able to:",
+    "1. The graduate will integrate physiological and psychosocial concepts, along with clinical judgment to apply nursing process",
+    "and provide quality, safe, patient centered care.",
+    "2. The graduate will promote and maintain a safe environment by integrating current evidenced based practice, information",
+    "technology, and skill competency to deliver quality health care.",
+    "3. The graduate will therapeutically communicate and collaborate with culturally diverse patients, families, and the inter-",
+    "professional health care team to achieve quality patient centered care.",
+    "4. The graduate will demonstrate the knowledge, skills, and attitudes required of the professional nurse, embracing lifelong",
+    "learning to improve the quality of health care."
+   ],
+   "outcomes": [
+    "The graduate will integrate physiological and psychosocial concepts, along with clinical judgment to apply nursing process and provide quality, safe, patient centered care.",
+    "The graduate will promote and maintain a safe environment by integrating current evidenced based practice, information technology, and skill competency to deliver quality health care.",
+    "The graduate will therapeutically communicate and collaborate with culturally diverse patients, families, and the inter-professional health care team to achieve quality patient centered care.",
+    "The graduate will demonstrate the knowledge, skills, and attitudes required of the professional nurse, embracing lifelong learning to improve the quality of health care."
+   ],
+   "named": [
+    "Upon completion of the Associate in Science Degree in Registered Nursing, the student will be able to:"
+   ]
+  },
+  {
+   "key": "p.91 University Studies: Emphasis in Physical Education – Associate in Arts Degree",
+   "title": "University Studies: Emphasis in Physical Education",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=91",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "Upon completion of the Associate in Arts Degree University Studies: Emphasis in Physical Education, the student will be able",
+    "to:",
+    "1. Develop and apply techniques and strategies for development of personal physical fitness.",
+    "2. Think critically and apply logic to situational game play through intercollegiate athletics.",
+    "3. Cooperate with others in a collaborative environment for accomplishment of personal fitness and/or team goals.",
+    "4. Implement a healthy lifestyle/physical fitness plan to enhance physical health and fitness.",
+    "5. Analyze trends and problems in physical education through historical comparisons; draw conclusions relevant to today’s",
+    "population and society.",
+    "6. Demonstrate mastery of a variety of skills and techniques specific to sport and fitness.",
+    "7. Demonstrate an understanding of the basic methodologies of science."
+   ],
+   "outcomes": [
+    "Develop and apply techniques and strategies for development of personal physical fitness.",
+    "Think critically and apply logic to situational game play through intercollegiate athletics.",
+    "Cooperate with others in a collaborative environment for accomplishment of personal fitness and/or team goals.",
+    "Implement a healthy lifestyle/physical fitness plan to enhance physical health and fitness.",
+    "Analyze trends and problems in physical education through historical comparisons; draw conclusions relevant to today’s population and society.",
+    "Demonstrate mastery of a variety of skills and techniques specific to sport and fitness.",
+    "Demonstrate an understanding of the basic methodologies of science."
+   ],
+   "named": [
+    "Upon completion of the Associate in Arts Degree University Studies: Emphasis in Physical Education, the student will be able"
+   ]
+  },
+  {
+   "key": "p.95 Science General Studies – Associate in Arts Degree",
+   "title": "Science General Studies",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=95",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "Upon completion of the Associate in Arts Degree in Social Science University Studies, Associate in Arts Degree in Social",
+    "Science General Studies, and the Certificate of Achievement in Social Science: Emphasis in Social Sciences, the student will",
+    "be able to:",
+    "1. Demonstrate an understanding of human beings, their actions and interactions, decision-making processes, communication",
+    "strategies, and the methods of scientific inquiry.",
+    "2. Analyze patterns of social problems, which are based on ethnic and cultural differences in the United States.",
+    "3. Analyze the influence of culture, family, society, and environment on an individual’s development.",
+    "4. Examine human diversity in relation to psychological theory."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of human beings, their actions and interactions, decision-making processes, communication strategies, and the methods of scientific inquiry.",
+    "Analyze patterns of social problems, which are based on ethnic and cultural differences in the United States.",
+    "Analyze the influence of culture, family, society, and environment on an individual’s development.",
+    "Examine human diversity in relation to psychological theory."
+   ],
+   "named": [
+    "Upon completion of the Associate in Arts Degree in Social Science University Studies, Associate in Arts Degree in Social",
+    "Science General Studies, and the Certificate of Achievement in Social Science: Emphasis in Social Sciences, the student will"
+   ]
+  },
+  {
+   "key": "p.95 Social Science University Studies – Associate in Arts Degree",
+   "title": "Social Science University Studies",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=95",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "Upon completion of the Associate in Arts Degree in Social Science University Studies, Associate in Arts Degree in Social",
+    "Science General Studies, and the Certificate of Achievement in Social Science: Emphasis in Social Sciences, the student will",
+    "be able to:",
+    "1. Demonstrate an understanding of human beings, their actions and interactions, decision-making processes, communication",
+    "strategies, and the methods of scientific inquiry.",
+    "2. Analyze patterns of social problems, which are based on ethnic and cultural differences in the United States.",
+    "3. Analyze the influence of culture, family, society, and environment on an individual’s development.",
+    "4. Examine human diversity in relation to psychological theory."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of human beings, their actions and interactions, decision-making processes, communication strategies, and the methods of scientific inquiry.",
+    "Analyze patterns of social problems, which are based on ethnic and cultural differences in the United States.",
+    "Analyze the influence of culture, family, society, and environment on an individual’s development.",
+    "Examine human diversity in relation to psychological theory."
+   ],
+   "named": [
+    "Upon completion of the Associate in Arts Degree in Social Science University Studies, Associate in Arts Degree in Social"
+   ]
+  }
+ ]
+}

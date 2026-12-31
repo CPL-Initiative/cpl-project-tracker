@@ -1,0 +1,282 @@
+{
+ "_readme": "The learning outcomes Porterville College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Porterville College",
+ "slug": "porterville",
+ "road": "catalog_pdf",
+ "source": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52711273803"
+ ],
+ "places": "kb/program_outcomes_places/porterville.json",
+ "text_sha256": "87ebdae4ba85525f51a7d143caf1c0f7f2d964e1e35548571ed80d343c662901",
+ "counts": {
+  "programs": 8,
+  "with_outcomes": 8,
+  "with_control_number": 0,
+  "outcomes": 31
+ },
+ "programs": [
+  {
+   "key": "p.100 Public Safety – Associate of Science",
+   "title": "Public Safety",
+   "award": "Associate of Science",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=100",
+   "heading": "Program Learning Outcomes: By the completion of the degree, the student will be able to:",
+   "lines": [
+    "Program Learning Outcomes: By the completion of the degree, the student will be able to:",
+    "Identify the procedures",
+    "involved in the justice system from arrest to release",
+    "Identi-",
+    "fy the importance of the inter-cooperation of all three parts of",
+    "the criminal justice system.",
+    "Demonstrate an understanding",
+    "of the principles of fire development, cause, and prevention."
+   ],
+   "outcomes": [
+    "Identify the procedures involved in the justice system from arrest to release",
+    "Identify the importance of the inter-cooperation of all three parts of the criminal justice system.",
+    "Demonstrate an understanding of the principles of fire development, cause, and prevention."
+   ],
+   "named": [
+    "Public Safety",
+    "Associate of Science"
+   ]
+  },
+  {
+   "key": "p.101 Registered Nursing – Associate in Science",
+   "title": "Registered Nursing",
+   "award": "Associate in Science",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=101",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Provide safe, quality, evidence-",
+    "based, patient-centered nursing care to diverse patients across",
+    "the lifespan in a variety of healthcare settings.",
+    "Exercise clinical",
+    "judgment to make increasingly complex patient-centered care",
+    "decisions.",
+    "Participate in quality improvement processes to",
+    "improve patient care outcomes.",
+    "Participate in teamwork and",
+    "collaboration with members of the interprofessional team, the",
+    "patient, and the patient’s support persons.",
+    "Use information",
+    "management systems and patient care technology to communi-",
+    "cate, manage knowledge, mitigate error, and support decision-",
+    "making.",
+    "Incorporate leadership, management, legal, and ethical",
+    "principles to guide practice as a Registered Nurse.",
+    "Promote a",
+    "culture of caring in all healthcare environments."
+   ],
+   "outcomes": [
+    "Provide safe, quality, evidence-based, patient-centered nursing care to diverse patients across the lifespan in a variety of healthcare settings.",
+    "Exercise clinical judgment to make increasingly complex patient-centered care decisions.",
+    "Participate in quality improvement processes to improve patient care outcomes.",
+    "Participate in teamwork and collaboration with members of the interprofessional team, the patient, and the patient’s support persons.",
+    "Use information management systems and patient care technology to communicate, manage knowledge, mitigate error, and support decision-making.",
+    "Incorporate leadership, management, legal, and ethical principles to guide practice as a Registered Nurse.",
+    "Promote a culture of caring in all healthcare environments."
+   ],
+   "named": [
+    "Registered Nursing",
+    "Associate in Science"
+   ]
+  },
+  {
+   "key": "p.121 Module 5: Advanced Electric Vehicle (EV) Components – Certificates of Competency",
+   "title": "Module 5: Advanced Electric Vehicle (EV) Components",
+   "award": "Certificates of Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=121",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Assemble a complete electric",
+    "vehicle from scratch, incorporating all essential components,",
+    "including the battery, motor controller, motor, pedal, screen,",
+    "and other necessary elements",
+    "execute the ability to build a",
+    "wire harness using provided wiring diagrams, ensuring ac-",
+    "curate connections, and adhering to quality control and safety",
+    "standards",
+    "integrate all vehicle components into a final as-",
+    "sembly, perform system testing and verification, and conduct",
+    "safety checks to ensure the system’s proper operation",
+    "ef-",
+    "fectively diagnose and troubleshoot anomalies introduced by the",
+    "instructor, applying in-depth issue diagnosis and troubleshoot-",
+    "ing techniques",
+    "identify and repair or replace faulty compo-",
+    "nents to restore the system to working order, documenting the",
+    "repairs and solutions as part of the troubleshooting process",
+    "perform final system verification and testing, document the",
+    "results, and certify the completed system for functionality and",
+    "safety."
+   ],
+   "outcomes": [
+    "Assemble a complete electric vehicle from scratch, incorporating all essential components, including the battery, motor controller, motor, pedal, screen, and other necessary elements",
+    "execute the ability to build a wire harness using provided wiring diagrams, ensuring accurate connections, and adhering to quality control and safety standards",
+    "integrate all vehicle components into a final assembly, perform system testing and verification, and conduct safety checks to ensure the system’s proper operation",
+    "effectively diagnose and troubleshoot anomalies introduced by the instructor, applying in-depth issue diagnosis and troubleshooting techniques",
+    "identify and repair or replace faulty components to restore the system to working order, documenting the repairs and solutions as part of the troubleshooting process",
+    "perform final system verification and testing, document the results, and certify the completed system for functionality and safety."
+   ],
+   "named": [
+    "Module 5: Advanced Electric Vehicle (EV) Components",
+    "Certificates of Competency"
+   ]
+  },
+  {
+   "key": "p.80 Biology – Associate in Science for Transfer",
+   "title": "Biology",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=80",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Apply the scientific method by",
+    "proposing hypotheses based on observations, testing hypoth-",
+    "eses, and analysis of experimental data to develop a conclu-",
+    "sion.",
+    "Evaluate results from laboratory activities and scientific",
+    "research.",
+    "Use scientific terminology appropriately.",
+    "Describe",
+    "biological processes, levels of organization, inheritance,",
+    "evolution, and ecological relationships."
+   ],
+   "outcomes": [
+    "Apply the scientific method by proposing hypotheses based on observations, testing hypotheses, and analysis of experimental data to develop a conclusion.",
+    "Evaluate results from laboratory activities and scientific research.",
+    "Use scientific terminology appropriately.",
+    "Describe biological processes, levels of organization, inheritance, evolution, and ecological relationships."
+   ],
+   "named": [
+    "Biology",
+    "Associate in Science for Transfer AS-T"
+   ]
+  },
+  {
+   "key": "p.83 Child and Adolescent Development – Associates in Arts for Transfer",
+   "title": "Child and Adolescent Development",
+   "award": "Associates in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=83",
+   "heading": "Program Learning Outcomes: Upon completion of the program the student will be able to",
+   "lines": [
+    "Program Learning Outcomes: Upon completion of the program the student will be able to",
+    "evaluate theories, concepts,",
+    "developmental processes, and empirical approaches in the",
+    "scientific study of child and adolescent development from di-",
+    "verse perspectives across the domains of physical, cognitive,",
+    "language, emotional& social development",
+    "develop evidence-",
+    "based strategies for children and families relevant to a",
+    "culturally pluralistic and linguistically diverse society",
+    "analyze",
+    "biological, psychological and environmental influences used",
+    "to study child and adolescent development."
+   ],
+   "outcomes": [
+    "evaluate theories, concepts, developmental processes, and empirical approaches in the scientific study of child and adolescent development from diverse perspectives across the domains of physical, cognitive, language, emotional& social development",
+    "develop evidence-based strategies for children and families relevant to a culturally pluralistic and linguistically diverse society",
+    "analyze biological, psychological and environmental influences used to study child and adolescent development."
+   ],
+   "named": [
+    "Child and Adolescent Development",
+    "Associates in Arts for Transfer"
+   ]
+  },
+  {
+   "key": "p.85 Communication Studies 2.0 – Associate in Arts for Transfer",
+   "title": "Communication Studies 2.0",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=85",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Construct and deliver a pre-",
+    "sentation with communicative competence and confidence",
+    "demonstrate the dynamics of effective communication in a",
+    "variety of settings and contexts."
+   ],
+   "outcomes": [
+    "Construct and deliver a presentation with communicative competence and confidence",
+    "demonstrate the dynamics of effective communication in a variety of settings and contexts."
+   ],
+   "named": [
+    "Communication Studies 2.0",
+    "Associate in Arts for Transfer"
+   ]
+  },
+  {
+   "key": "p.89 Environmental Science – Associate in Science for Transfer",
+   "title": "Environmental Science",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=89",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Identify and describe major",
+    "local, regional and global environmental issues; using the",
+    "scientific method to analyze and interpret quantitative data",
+    "and visual representations of data to identify and evaluate",
+    "potential solutions to major environmental issues",
+    "identify and",
+    "evaluate relationships between human actions and envi-",
+    "ronmental issues",
+    "evaluate the impacts of the relationships",
+    "between environmental issues and human populations."
+   ],
+   "outcomes": [
+    "Identify and describe major local, regional and global environmental issues; using the scientific method to analyze and interpret quantitative data and visual representations of data to identify and evaluate potential solutions to major environmental issues",
+    "identify and evaluate relationships between human actions and environmental issues",
+    "evaluate the impacts of the relationships between environmental issues and human populations."
+   ],
+   "named": [
+    "Environmental Science",
+    "Associate in Science for Transfer"
+   ]
+  },
+  {
+   "key": "p.91 History – Associate in Arts for Transfer",
+   "title": "History",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=91",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Critically analyze and evaluate primary sources",
+    "Evaluate competing interpretations and multiple narratives",
+    "of the past",
+    "Conduct historical research."
+   ],
+   "outcomes": [
+    "Critically analyze and evaluate primary sources",
+    "Evaluate competing interpretations and multiple narratives of the past",
+    "Conduct historical research."
+   ],
+   "named": [
+    "History",
+    "Associate in Arts for Transfer"
+   ]
+  }
+ ]
+}
