@@ -1,0 +1,478 @@
+{
+ "college": "Woodland Community College",
+ "control_number": "19237",
+ "shape": "degree",
+ "title": "Natural Sciences",
+ "award": "A.S. Degree",
+ "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=188",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-31; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 33,
+   "codes": [
+    "AG45",
+    "AG45L",
+    "ANTHC1001",
+    "ASTRC1000",
+    "BIOL1",
+    "BIOL15",
+    "BIOL24",
+    "BIOL25",
+    "BIOL7",
+    "BIOLC1000",
+    "CHEM10",
+    "CHEM1A",
+    "CHEM1B",
+    "CHEM2A",
+    "ECOL10",
+    "ENVHR10",
+    "ENVHR15",
+    "GEOG1",
+    "GEOL10L",
+    "GEOL11L",
+    "GEOL12",
+    "GEOL20",
+    "GEOL8",
+    "GEOL8L",
+    "NUTR10",
+    "PHYS1A",
+    "PHYS1B",
+    "PHYS4A",
+    "PLSCI20L",
+    "PLSCI22L",
+    "PLSCI25",
+    "PLSCI33",
+    "PLSCI34"
+   ],
+   "flagged": [
+    "AG45",
+    "AG45L",
+    "ANTHC1001",
+    "ASTRC1000",
+    "BIOL1",
+    "BIOL15",
+    "BIOL24",
+    "BIOL25",
+    "BIOL7",
+    "BIOLC1000",
+    "CHEM10",
+    "CHEM1A",
+    "CHEM1B",
+    "CHEM2A",
+    "ECOL10",
+    "ENVHR10",
+    "ENVHR15",
+    "GEOG1",
+    "GEOL10L",
+    "GEOL11L",
+    "GEOL12",
+    "GEOL20",
+    "GEOL8",
+    "GEOL8L",
+    "NUTR10",
+    "PHYS1A",
+    "PHYS1B",
+    "PHYS4A",
+    "PLSCI20L",
+    "PLSCI22L",
+    "PLSCI25",
+    "PLSCI33",
+    "PLSCI34"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     39.0,
+     39.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     21.0,
+     21.0
+    ],
+    "why": [],
+    "minimum": true,
+    "fill": [
+     21.0,
+     21.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 3,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "NATURAL SCIENCES (A.S.)",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "WCC Graduation and General Education requirements",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 21,
+    "max": 21
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Demonstrate and understanding of ways in which science interacts with and affects human activities.",
+    "Demonstrate familiarity with methods of scientific inquiry.",
+    "Demonstrate familiarity with multiple aspects of the natural world and its life forms."
+   ],
+   "careers": [
+    "conservationists",
+    "researchers and lab technicians",
+    "educators"
+   ],
+   "degree_total_minimum": true,
+   "electives_fill_words": "additional degree-applicable coursework to reach 60 units"
+  },
+  "blocks": [
+   {
+    "name": "Select 18 units from courses that meet the WCC General Education Area 5 (Natural Sciences) requirements",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "AG45",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AG45L",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHC1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ASTRC1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLC1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL1",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL7",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL15",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL24",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL25",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM1A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM1B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM2A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECOL10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENVHR10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENVHR15",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL8",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL8L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL10L",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL11L",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL12",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NUTR10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS1A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS1B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS4A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PLSCI20L",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PLSCI22L",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PLSCI25",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PLSCI33",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PLSCI34",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The section prints no list of courses. It names an area of the college's general education requirements, and the courses here are that area as the catalog prints it on PDF page 67, dated 'Updated as of June 23, 2026'. The area names its courses by subject and number, such as 'Agriculture 45, 45L'. Each course's code and units come from its own entry in the same catalog, such as 'AG45 Principles of Animal Science 3.0 units'.",
+   "The section asks for courses of the area 'from at least 3 different disciplines', each completed with a C or better.",
+   "The section prints 42 units beside 'WCC Graduation and General Education requirements, including additional degree-applicable coursework to reach 60 units'. The college asks for 'a minimum of 21 units of general education in Areas 1–6 and health requirement' (PDF page 66)."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261231",
+ "hand_filed": {
+  "batch": "hand_filed_20261231_missing_24",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=188",
+  "retrieved": "2026-12-31 02:14 to 02:33 UTC",
+  "match_confidence": 95,
+  "match_why": "the section's own heading is the state's title and award, 'NATURAL SCIENCES (A.S.)'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-24-s881",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52884639652, 52888051231",
+   "by": "the missing-records worker (S881)",
+   "filed_by": "the missing-records worker (S881)"
+  },
+  "staged_sha256": "fb822595a3f550cab078ff079e0bb6d257a49e47ea34e30f1fc8839eaee7e73c",
+  "parser_notes": [
+   "the program's own section, PDF p.188, and the area it names on p.67; one list, 33 course rows, 3 outcomes"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

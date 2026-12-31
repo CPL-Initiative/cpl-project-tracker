@@ -1,0 +1,3860 @@
+{
+ "round": "catalog-check-s880z-2026-12-31",
+ "session": "S881",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of San Bernardino Valley College (4), Santiago Canyon College (4), Woodland Community College (4), College of the Redwoods (3), Cuyamaca College (3), Modesto Junior College (3), Monterey Peninsula College (3), Antelope Valley College (2), Cabrillo College (2), Calbright College Credit (2), Oxnard College (2), Palo Verde College (2), Barstow Community College (1), Columbia College (1), Folsom Lake College (1) and Merritt College (1) that held no catalog record on 2026-12-31, from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way, and unread names the tracked row that waits on it)."
+ },
+ "letters": {
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog); set aside.",
+  "none": "Printed under its own title, retired for Cal-GETC, not read, or named by the college's own gap file, which counts it (counted_by)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had marked it. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: one reading, by the program harvest of December 6, 2026. 85: a page of the catalog names the program, and no file on hand shows a read of its own page.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "San Bernardino Valley College's index names its Cal-GETC certificate and gives no address for it. The page stands under the transfer information, and it prints no total. Santiago Canyon College prints the state's own number under its programs. Its site did not answer the first read of December 31 and answered the second. Woodland Community College's three area degrees ask for 18 units from an area of its general education pattern, so each record holds that area's courses. College of the Redwoods' three degrees were approved in March and April of 2026, and its 2026-2027 catalog does not list them yet. Cuyamaca College prints each CADD degree on one page with the certificate of the same name, whose record is filed already (21079 and 21080). Modesto Junior College's Cal-GETC page keeps its areas closed for a reader, so the courses come from the content call the page itself makes. Monterey Peninsula College's catalog is closed to our reader. Two of its three programs, Glass and the Cal-GETC certificate, are named there and wait for a person or a later read. Antelope Valley College's two are close to programs it does print: a noncredit yoga certificate and the A.S. degree in chemistry. Cabrillo College's catalog has no list of programs on one page, so the round read every department's page. Calbright College's catalog is the edition of September 18, 2026. The check of December 11 read another file of it and found neither program there. Oxnard College's catalog prints its dental hygiene program as a bachelor's degree and names no associate degree. Palo Verde College's two have a namesake in the catalog under another number: a certificate in business management, and a faster course in vocational nursing. Barstow Community College's catalog of July 22, 2026 has four addenda, and all four were read. Columbia College prints its Cal-GETC certificate on a page of its own, with every course and its units. Folsom Lake College names three imaging fields in its overview and offers a certificate in two of them. Merritt College prints its business degree for transfer and no local A.A. degree in business administration.",
+ "colleges": {
+  "San Bernardino Valley College": {
+   "slug": "san_bernardino_valley",
+   "programs": 4,
+   "catalog": "https://catalog.valleycollege.edu/",
+   "index_read": "the 2026-2027 online catalog: its opening page, its program index of 225 entries, its general education and transfer pages, the Cal-GETC page with every course of the pattern, and the three pages on heating, ventilation, air conditioning and refrigeration"
+  },
+  "Santiago Canyon College": {
+   "slug": "santiago_canyon",
+   "programs": 4,
+   "catalog": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf",
+   "index_read": "the 2026-2027 catalog, one PDF of 373 pages. The reader printed 355 of them, every page with a program among them, and left out 18 that name staff. The college's page of catalogs answers that it has a new home, so whether an addendum exists was not seen"
+  },
+  "Woodland Community College": {
+   "slug": "woodland_community",
+   "programs": 4,
+   "catalog": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf",
+   "index_read": "the 2026-2027 catalog, one PDF of 231 pages: its program sections, its associate degree and Cal-GETC patterns, and its course entries, which hold each course's units. The college's page of catalogs names no addendum to it"
+  },
+  "College of the Redwoods": {
+   "slug": "college_of_the_redwoods",
+   "programs": 3,
+   "catalog": "https://redwoods.elumenapp.com/catalog/2026-2027/home",
+   "index_read": "the 2026-2027 online catalog: its opening page, which names no addendum, its list of 84 programs, the health occupations page, and two programs' own pages"
+  },
+  "Cuyamaca College": {
+   "slug": "cuyamaca",
+   "programs": 3,
+   "catalog": "https://catalog.gcccd.edu/cuyamaca/",
+   "index_read": "the 2026-2027 online catalog: its list of 173 programs, the CADD Technology department's page, the three programs' own pages, the page of degree and transfer requirements, and the addendum for Fall 2026, which changes none of the three"
+  },
+  "Modesto Junior College": {
+   "slug": "modesto_junior",
+   "programs": 3,
+   "catalog": "https://mjc.elumenapp.com/catalog/2026-2027/programs",
+   "index_read": "the 2026-2027 online catalog: its list of 214 programs, the pages of its three communication studies awards, its Cal-GETC and associate degree patterns, and its addendum, last updated on December 9, 2026"
+  },
+  "Monterey Peninsula College": {
+   "slug": "monterey_peninsula",
+   "programs": 3,
+   "catalog": "https://catalog.mpc.edu/",
+   "index_read": "nothing on December 31: the site's bot check stopped the reads of December 25 and 27. The verdicts rest on what is on file from the read of December 6, 2026, which opened all 314 program pages of the 2026-2027 online catalog"
+  },
+  "Antelope Valley College": {
+   "slug": "antelope_valley",
+   "programs": 2,
+   "catalog": "https://avc.elumenapp.com/catalog/2026-27/welcome",
+   "index_read": "the 2026-2027 online catalog: its menu, which names no addendum, its list of departments, the kinesiology, recreational leadership and chemistry pages with every program they name, and the two nearest programs' own pages"
+  },
+  "Cabrillo College": {
+   "slug": "cabrillo",
+   "programs": 2,
+   "catalog": "https://cabrillo.elumenapp.com/catalog/2026-2027/welcome",
+   "index_read": "the 2026-2027 online catalog: its opening page, its page of programs and courses, the pages of all 70 departments with every program and course they name, its page of career paths, two programs' own pages, and its addendum"
+  },
+  "Calbright College Credit": {
+   "slug": "calbright_credit",
+   "programs": 2,
+   "catalog": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+   "index_read": "the 2026-2027 catalog, one PDF of 87 pages dated September 18, 2026, the college's page of programs and its page of catalogs"
+  },
+  "Oxnard College": {
+   "slug": "oxnard",
+   "programs": 2,
+   "catalog": "https://catalog.vcccd.edu/oxnard/",
+   "index_read": "the 2026-2027 online catalog: its table of programs, the dental hygiene and emergency medical technology pages with their programs, its page of noncredit courses, and its addendum, which changes neither"
+  },
+  "Palo Verde College": {
+   "slug": "palo_verde",
+   "programs": 2,
+   "catalog": "https://catalog.paloverde.edu/content.php?catoid=2&navoid=95",
+   "index_read": "the 2026-2027 online catalog: its list of 93 degrees and certificates, its page of requirements, four programs' own pages, the college's page of catalogs, and the addendum for Spring 2027"
+  },
+  "Barstow Community College": {
+   "slug": "barstow_community",
+   "programs": 1,
+   "catalog": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf",
+   "index_read": "the 2026-2027 catalog of July 22, 2026, one PDF, of which the reader printed 192 of 206 pages, the college's page of catalogs, and its four addenda of July 22, August 21, November 16 and November 24, 2026"
+  },
+  "Columbia College": {
+   "slug": "columbia",
+   "programs": 1,
+   "catalog": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/degrees-certificates",
+   "index_read": "the 2026-2027 online catalog: its list of 101 degrees and certificates, the certificate's own page, its two general education patterns, and its addendum"
+  },
+  "Folsom Lake College": {
+   "slug": "folsom_lake",
+   "programs": 1,
+   "catalog": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf",
+   "index_read": "the 2026-2027 catalog, one PDF of 500 pages, all but its cover: its list of degrees and certificates, and the imaging section with its programs and courses (PDF pp.319-322). The round did not look for an addendum to it"
+  },
+  "Merritt College": {
+   "slug": "merritt",
+   "programs": 1,
+   "catalog": "https://mc.curriqunet.com/catalog/iq/48441/48770",
+   "index_read": "the college's 2026-2027 catalog with its supplement (catalog 10549): its list of 90 degrees and certificates, and the entries of its two business programs"
+  }
+ },
+ "reads": [
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/san_bernardino_valley_missing_programs_s881.json",
+   "college": "San Bernardino Valley College",
+   "url": "https://catalog.valleycollege.edu/",
+   "sha256": "1fa3fddad295746a",
+   "pages": 1,
+   "how": "the catalog's opening page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/san_bernardino_valley_missing_programs_s881.json",
+   "college": "San Bernardino Valley College",
+   "url": "https://catalog.valleycollege.edu/general-education-graduation-requirements/",
+   "sha256": "f8467d66b6822866",
+   "pages": 1,
+   "how": "the general education and graduation requirements."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/san_bernardino_valley_missing_programs_s881.json",
+   "college": "San Bernardino Valley College",
+   "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+   "sha256": "085c1538e54db37a",
+   "pages": 1,
+   "how": "the program index, 225 entries."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/san_bernardino_valley_missing_programs_s881.json",
+   "college": "San Bernardino Valley College",
+   "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/heating-ventilation-air-conditioning-refrigeration-hvacr/",
+   "sha256": "4a37567bc44f86aa",
+   "pages": 1,
+   "how": "the department's page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/san_bernardino_valley_missing_programs_s881.json",
+   "college": "San Bernardino Valley College",
+   "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/heating-ventilation-air-conditioning-refrigeration-hvacr/heating-ventilation-air-conditioning-refrigeration-as-degree/",
+   "sha256": "257393609d08a4a5",
+   "pages": 1,
+   "how": "a program beside 35564: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/san_bernardino_valley_missing_programs_s881.json",
+   "college": "San Bernardino Valley College",
+   "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/heating-ventilation-air-conditioning-refrigeration-hvacr/heating-ventilation-air-conditioning-refrigeration-certificate-achievement/",
+   "sha256": "e26c519a8fc94bd6",
+   "pages": 1,
+   "how": "a program beside 35564: its own page."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/san_bernardino_valley_missing_programs_s881b.json",
+   "college": "San Bernardino Valley College",
+   "url": "https://catalog.valleycollege.edu/general-education-graduation-requirements/transfer-information/",
+   "sha256": "2a808649839fda9a",
+   "pages": 1,
+   "how": "the transfer information."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/san_bernardino_valley_missing_programs_s881b.json",
+   "college": "San Bernardino Valley College",
+   "url": "https://catalog.valleycollege.edu/general-education-graduation-requirements/transfer-information/cal-getc/",
+   "sha256": "e5f85ccb59e5a8c6",
+   "pages": 1,
+   "how": "Cal-GETC Certificate of Achievement: its own page."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/santiago_canyon_missing_programs_s881b.json",
+   "college": "Santiago Canyon College",
+   "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf",
+   "sha256": "6c6fbbeab1b1dc97",
+   "pages": 355,
+   "how": "the whole catalog in one PDF of 373 pages, 355 of them printed, with the state's control number for 261 programs."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/santiago_canyon_missing_programs_s881b.json",
+   "college": "Santiago Canyon College",
+   "url": "https://sccollege.edu/academics/catalog/",
+   "sha256": "559b221097e6b83d",
+   "pages": 1,
+   "how": "the college's page of catalogs, which answers that it has a new home."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/woodland_community_missing_programs_s881.json",
+   "college": "Woodland Community College",
+   "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf",
+   "sha256": "cc588952c2aeda2f",
+   "pages": 231,
+   "how": "the whole catalog in one PDF of 231 pages."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/woodland_community_missing_programs_s881.json",
+   "college": "Woodland Community College",
+   "url": "https://wcc.yccd.edu/academics/catalog/",
+   "sha256": "d9068a9d78aff50f",
+   "pages": 1,
+   "how": "the college's page of catalogs."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/college_of_the_redwoods_missing_programs_s881.json",
+   "college": "College of the Redwoods",
+   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/home",
+   "sha256": "18ff124610c768d2",
+   "pages": 1,
+   "how": "the catalog's opening page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/college_of_the_redwoods_missing_programs_s881.json",
+   "college": "College of the Redwoods",
+   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/department/health-occupations",
+   "sha256": "0f842cd639c39faf",
+   "pages": 1,
+   "how": "the health occupations page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/college_of_the_redwoods_missing_programs_s881.json",
+   "college": "College of the Redwoods",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=redwoods.elumenapp.com",
+   "sha256": "0ea3f0f2e82131be",
+   "pages": 1,
+   "how": "the list of 84 programs."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/college_of_the_redwoods_missing_programs_s881.json",
+   "college": "College of the Redwoods",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,personal-or-academic-english-as-a-second-language-fall-2022?tenant=redwoods.elumenapp.com",
+   "sha256": "8bff8bb533052f0e",
+   "pages": 1,
+   "how": "a program whose record holds no outcome: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/college_of_the_redwoods_missing_programs_s881.json",
+   "college": "College of the Redwoods",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,psychiatric-technician-ca-fall-2026?tenant=redwoods.elumenapp.com",
+   "sha256": "b3a22a76957880bf",
+   "pages": 1,
+   "how": "a program whose record holds no outcome: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cuyamaca_missing_programs_s881.json",
+   "college": "Cuyamaca College",
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+   "sha256": "435c74a6b8bb18d6",
+   "pages": 1,
+   "how": "the list of 173 programs."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cuyamaca_missing_programs_s881.json",
+   "college": "Cuyamaca College",
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/",
+   "sha256": "2faebae7c329be09",
+   "pages": 1,
+   "how": "the department's page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cuyamaca_missing_programs_s881.json",
+   "college": "Cuyamaca College",
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-building-design-industry-as-coa/",
+   "sha256": "3b20d1151485def0",
+   "pages": 1,
+   "how": "CADD Technology: Building Design Industry Associate in Science and Certificate of Achievement: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cuyamaca_missing_programs_s881.json",
+   "college": "Cuyamaca College",
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-manufacturing-industry-as-coa/",
+   "sha256": "0368fa4c1548c73b",
+   "pages": 1,
+   "how": "CADD Technology: Manufacturing Industry Associate in Science and Certificate of Achievement: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cuyamaca_missing_programs_s881.json",
+   "college": "Cuyamaca College",
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/pre-academic-career-pathways/cal-getc/",
+   "sha256": "bdf190486331e53c",
+   "pages": 1,
+   "how": "California General Education Transfer Curriculum (Cal-GETC) Certificate of Achievement: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cuyamaca_missing_programs_s881.json",
+   "college": "Cuyamaca College",
+   "url": "https://catalog.gcccd.edu/cuyamaca/degree-requirements-transfer-information/",
+   "sha256": "fa10daa247cd5230",
+   "pages": 1,
+   "how": "the degree and transfer requirements, with every course of the Cal-GETC pattern."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cuyamaca_missing_programs_s881.json",
+   "college": "Cuyamaca College",
+   "url": "https://catalog.gcccd.edu/cuyamaca/addendum/",
+   "sha256": "6394ad267814fd69",
+   "pages": 1,
+   "how": "the addendum for Fall 2026."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881.json",
+   "college": "Modesto Junior College",
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/programs",
+   "sha256": "5043dc543884399b",
+   "pages": 1,
+   "how": "the list of programs."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881.json",
+   "college": "Modesto Junior College",
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026v2",
+   "sha256": "fb27172c983e63bb",
+   "pages": 1,
+   "how": "Communication Studies A.A. Degree: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881.json",
+   "college": "Modesto Junior College",
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026",
+   "sha256": "f5e39289b836bdbc",
+   "pages": 1,
+   "how": "Communication Studies Certificate of Achievement: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881.json",
+   "college": "Modesto Junior College",
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-for-transfer-degree-2-0-mjc-spring-2026",
+   "sha256": "d4c2b6714733ff8d",
+   "pages": 1,
+   "how": "the third communication studies award: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881.json",
+   "college": "Modesto Junior College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=mjc.elumenapp.com",
+   "sha256": "9359eb97bf942da1",
+   "pages": 1,
+   "how": "the list of 214 programs, as the page itself asks for it."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881.json",
+   "college": "Modesto Junior College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,bytype?tenant=mjc.elumenapp.com",
+   "sha256": "50b5fb0773d7fe0a",
+   "pages": 1,
+   "how": "the list of programs by type, which came back empty."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881.json",
+   "college": "Modesto Junior College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,communication-studies-mjc-spring-2026?tenant=mjc.elumenapp.com",
+   "sha256": "2de41d4f5febac40",
+   "pages": 1,
+   "how": "the certificate's page, as the page itself asks for it."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881.json",
+   "college": "Modesto Junior College",
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/mjc-ge",
+   "sha256": "49928ba4a1516707",
+   "pages": 1,
+   "how": "the pattern of the college's associate degree."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881.json",
+   "college": "Modesto Junior College",
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/calgetc",
+   "sha256": "4d92fabc902f7099",
+   "pages": 1,
+   "how": "Cal-GETC Pattern: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881.json",
+   "college": "Modesto Junior College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,addendum?tenant=mjc.elumenapp.com",
+   "sha256": "2ab260b69882364d",
+   "pages": 1,
+   "how": "the addendum, last updated on December 9, 2026."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881.json",
+   "college": "Modesto Junior College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,respiratory-care-mjc-fall-2026v2?tenant=mjc.elumenapp.com",
+   "sha256": "0abeba8fcbbabd86",
+   "pages": 1,
+   "how": "a program whose record holds no outcome: its own page."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881b.json",
+   "college": "Modesto Junior College",
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/calgetc",
+   "sha256": "86c4ff5706addec1",
+   "pages": 1,
+   "how": "Cal-GETC Pattern: its own page."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/modesto_junior_missing_programs_s881b.json",
+   "college": "Modesto Junior College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,calgetc?tenant=mjc.elumenapp.com",
+   "sha256": "1a847875efe43251",
+   "pages": 1,
+   "how": "the Cal-GETC page with every area open, as the page itself asks for it."
+  },
+  {
+   "run": "47643034868",
+   "plan": "kb/program_requirements_college/monterey_peninsula/capture.json",
+   "college": "Monterey Peninsula College",
+   "url": "https://catalog.mpc.edu/programs-study/ceramics/ceramics-glass-coa/",
+   "sha256": "bd3c2b2758c16060",
+   "pages": 314,
+   "how": "314 pages, read on December 6, 2026 by the program harvest: every program page of the 2026-2027 online catalog. Its files on hand name the page it found for each program and the one it did not find."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/antelope_valley_missing_programs_s881.json",
+   "college": "Antelope Valley College",
+   "url": "https://avc.elumenapp.com/catalog/2026-27/welcome",
+   "sha256": "4ce2e80bcd0c4c43",
+   "pages": 1,
+   "how": "the catalog's opening page and menu."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/antelope_valley_missing_programs_s881.json",
+   "college": "Antelope Valley College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,programs?tenant=avc.elumenapp.com",
+   "sha256": "f3a02ce6ab07cd77",
+   "pages": 1,
+   "how": "the list of departments."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/antelope_valley_missing_programs_s881.json",
+   "college": "Antelope Valley College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,department,kinesiology?tenant=avc.elumenapp.com",
+   "sha256": "2998f6c3fe62ee7e",
+   "pages": 1,
+   "how": "the department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/antelope_valley_missing_programs_s881.json",
+   "college": "Antelope Valley College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,department,recreational-leadership?tenant=avc.elumenapp.com",
+   "sha256": "59ce06a4f194909c",
+   "pages": 1,
+   "how": "the department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/antelope_valley_missing_programs_s881.json",
+   "college": "Antelope Valley College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,department,chemistry?tenant=avc.elumenapp.com",
+   "sha256": "5850a63fda5d9f66",
+   "pages": 1,
+   "how": "the department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/antelope_valley_missing_programs_s881.json",
+   "college": "Antelope Valley College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,program,yoga-instructor-certificate-noncredit-fall-2026?tenant=avc.elumenapp.com",
+   "sha256": "d6f3349d7a9e50f7",
+   "pages": 1,
+   "how": "a program beside one of the two: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/antelope_valley_missing_programs_s881.json",
+   "college": "Antelope Valley College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,program,chemistry-as-fall-2026?tenant=avc.elumenapp.com",
+   "sha256": "eacf52b69a1c10ab",
+   "pages": 1,
+   "how": "a program beside one of the two: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/welcome",
+   "sha256": "7b2aaacabdc70257",
+   "pages": 1,
+   "how": "the catalog's opening page and menu."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,addendum-and-disclaimer?tenant=cabrillo.elumenapp.com",
+   "sha256": "2827eeaac2c11f6e",
+   "pages": 1,
+   "how": "the addendum: 'No updates at this time.'"
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,computer-applications-and-business-technology?tenant=cabrillo.elumenapp.com",
+   "sha256": "72ef80589999ac6a",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,english?tenant=cabrillo.elumenapp.com",
+   "sha256": "01b285785a796251",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,english-as-a-second-language?tenant=cabrillo.elumenapp.com",
+   "sha256": "825b554a8690fd41",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,learning-skills?tenant=cabrillo.elumenapp.com",
+   "sha256": "7c66e2e7e627dfb2",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,library-science?tenant=cabrillo.elumenapp.com",
+   "sha256": "67db23f94fca52ad",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,digital-management-career-preparation?tenant=cabrillo.elumenapp.com",
+   "sha256": "26e62437d372aa19",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,computer-and-information-systems?tenant=cabrillo.elumenapp.com",
+   "sha256": "d8b39a678a238995",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,counseling-and-guidance?tenant=cabrillo.elumenapp.com",
+   "sha256": "7c03d101c706cd00",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,biology?tenant=cabrillo.elumenapp.com",
+   "sha256": "8bc1797eb1056f1e",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,chemistry?tenant=cabrillo.elumenapp.com",
+   "sha256": "f9890f14c43ce49a",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,physics?tenant=cabrillo.elumenapp.com",
+   "sha256": "5572faa2c87c4eae",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,geology?tenant=cabrillo.elumenapp.com",
+   "sha256": "9d388d4e0783a4ec",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,geography?tenant=cabrillo.elumenapp.com",
+   "sha256": "b1c6a10140669530",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,astronomy?tenant=cabrillo.elumenapp.com",
+   "sha256": "df91295c030291f5",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,oceanography?tenant=cabrillo.elumenapp.com",
+   "sha256": "85f92558d2406f4e",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,environmental-science?tenant=cabrillo.elumenapp.com",
+   "sha256": "364c8f6f0ae421a9",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,health-science?tenant=cabrillo.elumenapp.com",
+   "sha256": "cd9412fc9116401c",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,engineering?tenant=cabrillo.elumenapp.com",
+   "sha256": "1fa3c88a606d9724",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,education?tenant=cabrillo.elumenapp.com",
+   "sha256": "122d1a0b0e3f45c8",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,honors?tenant=cabrillo.elumenapp.com",
+   "sha256": "071cc8198ce5c0a1",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,digital-literacy-certificate-of-competency-fall-2025?tenant=cabrillo.elumenapp.com",
+   "sha256": "229a6ad613070cd3",
+   "pages": 1,
+   "how": "a program near one of the two, or one whose record holds no outcome: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,de-escalation-verbal-communication-and-self-defense-certificate-of-completion-fall-2022?tenant=cabrillo.elumenapp.com",
+   "sha256": "1b1f92a95e792bd4",
+   "pages": 1,
+   "how": "a program near one of the two, or one whose record holds no outcome: its own page."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs-and-courses?tenant=cabrillo.elumenapp.com",
+   "sha256": "c5f4de654d7f602c",
+   "pages": 1,
+   "how": "the page of programs and courses, which links the departments."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,career-and-academic-pathways?tenant=cabrillo.elumenapp.com",
+   "sha256": "ee811d9c729c980e",
+   "pages": 1,
+   "how": "the page of career and academic pathways."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,accounting?tenant=cabrillo.elumenapp.com",
+   "sha256": "ba92728829a1fa84",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,adaptive-physical-education?tenant=cabrillo.elumenapp.com",
+   "sha256": "f4bd21e63e28d5e1",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,allied-health?tenant=cabrillo.elumenapp.com",
+   "sha256": "2bb7b09c1dd91804",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,american-sign-language?tenant=cabrillo.elumenapp.com",
+   "sha256": "92cf8a8c74962dd8",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,anthropology?tenant=cabrillo.elumenapp.com",
+   "sha256": "46184278ebe289d6",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,art?tenant=cabrillo.elumenapp.com",
+   "sha256": "71576c2ae3ad9ee9",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,art-history?tenant=cabrillo.elumenapp.com",
+   "sha256": "7a661d12149f39da",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,art-photography?tenant=cabrillo.elumenapp.com",
+   "sha256": "cb87a8aca2af362c",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,athletics?tenant=cabrillo.elumenapp.com",
+   "sha256": "c02c26223309dac2",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,business?tenant=cabrillo.elumenapp.com",
+   "sha256": "32692bb1e235667b",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,communication-studies?tenant=cabrillo.elumenapp.com",
+   "sha256": "360d401a96605835",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,computer-science?tenant=cabrillo.elumenapp.com",
+   "sha256": "53a312dc10c07968",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,construction-and-energy-management?tenant=cabrillo.elumenapp.com",
+   "sha256": "cee7be34f170d7ad",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,criminal-justice?tenant=cabrillo.elumenapp.com",
+   "sha256": "db993a8be39ff0ae",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,culinary-arts-and-hospitality-management?tenant=cabrillo.elumenapp.com",
+   "sha256": "d1d1f5c29e9471e9",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,dance?tenant=cabrillo.elumenapp.com",
+   "sha256": "c66775a06ecea700",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,dental-hygiene?tenant=cabrillo.elumenapp.com",
+   "sha256": "bfd4ca6efb36c1e0",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,digital-media?tenant=cabrillo.elumenapp.com",
+   "sha256": "9f15af00a14bd2a3",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,early-childhood-education?tenant=cabrillo.elumenapp.com",
+   "sha256": "1b07324b0014a78f",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,economics?tenant=cabrillo.elumenapp.com",
+   "sha256": "69fc80aaff2cca31",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,engineering-technology?tenant=cabrillo.elumenapp.com",
+   "sha256": "d775508b487f94f5",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,ethnic-studies?tenant=cabrillo.elumenapp.com",
+   "sha256": "b185e85d842db61e",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,finance?tenant=cabrillo.elumenapp.com",
+   "sha256": "db25bb014155b402",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,fire-technology?tenant=cabrillo.elumenapp.com",
+   "sha256": "1439e17bc91c043c",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,french?tenant=cabrillo.elumenapp.com",
+   "sha256": "82d1f642cb9b989d",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,gender-studies?tenant=cabrillo.elumenapp.com",
+   "sha256": "9c7427ba7b2e22e2",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,german?tenant=cabrillo.elumenapp.com",
+   "sha256": "13cb36c73839b423",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,history?tenant=cabrillo.elumenapp.com",
+   "sha256": "83fd164d0e5826f1",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,horticulture?tenant=cabrillo.elumenapp.com",
+   "sha256": "bda35f99ae53bc53",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,human-services?tenant=cabrillo.elumenapp.com",
+   "sha256": "d16f5bac6b9dbd66",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,internships-and-work-experience?tenant=cabrillo.elumenapp.com",
+   "sha256": "60d2ac00b9145945",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,italian?tenant=cabrillo.elumenapp.com",
+   "sha256": "fa1fddaa47bf7993",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,japanese?tenant=cabrillo.elumenapp.com",
+   "sha256": "b073c9ce922abbdb",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,journalism?tenant=cabrillo.elumenapp.com",
+   "sha256": "cc5533642241a050",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,kinesiology?tenant=cabrillo.elumenapp.com",
+   "sha256": "ddbe226c7271bc17",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,mathematics?tenant=cabrillo.elumenapp.com",
+   "sha256": "c6f091679b94d07e",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,medical-assisting?tenant=cabrillo.elumenapp.com",
+   "sha256": "4f88b5f278473436",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,music?tenant=cabrillo.elumenapp.com",
+   "sha256": "c17901af50ad27f3",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,nursing?tenant=cabrillo.elumenapp.com",
+   "sha256": "1a743a1c3c8902ab",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,nutrition?tenant=cabrillo.elumenapp.com",
+   "sha256": "fbfe7883a3a833eb",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,philosophy?tenant=cabrillo.elumenapp.com",
+   "sha256": "0c7afe36af86859a",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,political-science?tenant=cabrillo.elumenapp.com",
+   "sha256": "e4cf49aa0a38e04a",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,psychology?tenant=cabrillo.elumenapp.com",
+   "sha256": "7cabfa5a7b65b255",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,radiologic-technology?tenant=cabrillo.elumenapp.com",
+   "sha256": "55292fbffaed213d",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,real-estate?tenant=cabrillo.elumenapp.com",
+   "sha256": "eaaf94b0bc629ca6",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,sociology?tenant=cabrillo.elumenapp.com",
+   "sha256": "8c52cd1302e107af",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,spanish?tenant=cabrillo.elumenapp.com",
+   "sha256": "7658f30bdcd8931a",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,special-education?tenant=cabrillo.elumenapp.com",
+   "sha256": "cb887f06174c3e48",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,theatre-arts?tenant=cabrillo.elumenapp.com",
+   "sha256": "f0a27cc3ec726632",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/cabrillo_missing_programs_s881b.json",
+   "college": "Cabrillo College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,welding?tenant=cabrillo.elumenapp.com",
+   "sha256": "b2242d3088c1d301",
+   "pages": 1,
+   "how": "a department's page, with its programs and courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/calbright_missing_programs_s881.json",
+   "college": "Calbright College Credit",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+   "sha256": "449fffd42c7da7ec",
+   "pages": 87,
+   "how": "the whole catalog in one PDF of 87 pages."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/calbright_missing_programs_s881.json",
+   "college": "Calbright College Credit",
+   "url": "https://www.calbright.edu/programs/",
+   "sha256": "f16a6634035f2c43",
+   "pages": 1,
+   "how": "the college's page of programs."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/calbright_missing_programs_s881.json",
+   "college": "Calbright College Credit",
+   "url": "https://www.calbright.edu/academic-catalogs/",
+   "sha256": "4765c08b9ff9bb14",
+   "pages": 1,
+   "how": "the college's page of catalogs."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/oxnard_missing_programs_s881.json",
+   "college": "Oxnard College",
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/",
+   "sha256": "5b68176c267d7d26",
+   "pages": 1,
+   "how": "the table of programs."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/oxnard_missing_programs_s881.json",
+   "college": "Oxnard College",
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/dental-hygiene/",
+   "sha256": "e4fc03a524fe6447",
+   "pages": 1,
+   "how": "a department's page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/oxnard_missing_programs_s881.json",
+   "college": "Oxnard College",
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/dental-hygiene/dental-hygiene-bs/",
+   "sha256": "55146aa2577178d0",
+   "pages": 1,
+   "how": "a program beside one of the two: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/oxnard_missing_programs_s881.json",
+   "college": "Oxnard College",
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/emergency-medical-technology/",
+   "sha256": "b5a81a51acc192da",
+   "pages": 1,
+   "how": "a department's page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/oxnard_missing_programs_s881.json",
+   "college": "Oxnard College",
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/emergency-medical-technology/emergency-medical-technician-coa/",
+   "sha256": "e6e60bb7ffd5d9fc",
+   "pages": 1,
+   "how": "a program beside one of the two: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/oxnard_missing_programs_s881.json",
+   "college": "Oxnard College",
+   "url": "https://catalog.vcccd.edu/oxnard/addendum/",
+   "sha256": "7c16cc50b53c2a3c",
+   "pages": 1,
+   "how": "the addendum."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/oxnard_missing_programs_s881.json",
+   "college": "Oxnard College",
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/chicana-o-studies/",
+   "sha256": "bbf341d5240307a7",
+   "pages": 1,
+   "how": "a department's page."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/oxnard_missing_programs_s881b.json",
+   "college": "Oxnard College",
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/noncredit-courses/",
+   "sha256": "8c5ad92dd5aefa1c",
+   "pages": 1,
+   "how": "the page of noncredit courses."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/palo_verde_missing_programs_s881.json",
+   "college": "Palo Verde College",
+   "url": "https://catalog.paloverde.edu/content.php?catoid=2&navoid=95",
+   "sha256": "87a911a07d237d1a",
+   "pages": 1,
+   "how": "the list of degrees and certificates."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/palo_verde_missing_programs_s881.json",
+   "college": "Palo Verde College",
+   "url": "https://catalog.paloverde.edu/content.php?catoid=2&navoid=87",
+   "sha256": "6c80b54d194995f7",
+   "pages": 1,
+   "how": "the requirements for certificates, degrees and transfer."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/palo_verde_missing_programs_s881.json",
+   "college": "Palo Verde College",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=134&print",
+   "sha256": "74618bad1996f5c9",
+   "pages": 1,
+   "how": "a program beside one of the two: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/palo_verde_missing_programs_s881.json",
+   "college": "Palo Verde College",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=138&print",
+   "sha256": "df22120e1e3b3f5a",
+   "pages": 1,
+   "how": "a program beside one of the two: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/palo_verde_missing_programs_s881.json",
+   "college": "Palo Verde College",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=120&print",
+   "sha256": "997b6775584da1d5",
+   "pages": 1,
+   "how": "a program whose record holds no outcome: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/palo_verde_missing_programs_s881.json",
+   "college": "Palo Verde College",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=233&print",
+   "sha256": "f16a282e212ef914",
+   "pages": 1,
+   "how": "a program whose record holds no outcome: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/palo_verde_missing_programs_s881.json",
+   "college": "Palo Verde College",
+   "url": "https://www.paloverde.edu/current-students/pdf/catalog/26-27/26-27%20PVC%20Catalog%20Addendum.pdf",
+   "sha256": "82419c86d233e4f5",
+   "pages": 2,
+   "how": "the addendum for Spring 2027."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/palo_verde_missing_programs_s881.json",
+   "college": "Palo Verde College",
+   "url": "https://www.paloverde.edu/current-students/catalog.html",
+   "sha256": "a051a117f5ae0e3e",
+   "pages": 1,
+   "how": "the college's page of catalogs."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/barstow_community_missing_programs_s881.json",
+   "college": "Barstow Community College",
+   "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf",
+   "sha256": "1c9ce7eae87763ed",
+   "pages": 192,
+   "how": "the whole catalog in one PDF of 206 pages, 192 of them printed."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/barstow_community_missing_programs_s881.json",
+   "college": "Barstow Community College",
+   "url": "https://www.barstow.edu/",
+   "sha256": "cd18becae316d270",
+   "pages": 1,
+   "how": "the college's home page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/barstow_community_missing_programs_s881.json",
+   "college": "Barstow Community College",
+   "url": "https://www.barstow.edu/academics/catalog",
+   "sha256": "55ef76d9e282cc80",
+   "pages": 1,
+   "how": "the college's page of catalogs."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/barstow_community_missing_programs_s881b.json",
+   "college": "Barstow Community College",
+   "url": "https://www.barstow.edu/academics/catalog",
+   "sha256": "ea9aaaf338cbde56",
+   "pages": 1,
+   "how": "the college's page of catalogs."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/barstow_community_missing_programs_s881b.json",
+   "college": "Barstow Community College",
+   "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/addendum-20261124.pdf",
+   "sha256": "79c24b070dcd5c4d",
+   "pages": 21,
+   "how": "the addendum of November 24, 2026."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/barstow_community_missing_programs_s881b.json",
+   "college": "Barstow Community College",
+   "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/addendum-20261116-1.pdf",
+   "sha256": "2ecdaa82bbc2884d",
+   "pages": 5,
+   "how": "the addendum of November 16, 2026."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/barstow_community_missing_programs_s881b.json",
+   "college": "Barstow Community College",
+   "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-Addendum-20260821-1.pdf",
+   "sha256": "0c0cf2d33e043c19",
+   "pages": 8,
+   "how": "the addendum of August 21, 2026."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/barstow_community_missing_programs_s881b.json",
+   "college": "Barstow Community College",
+   "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-Addendum-20260722.pdf",
+   "sha256": "e09841fdd226f8a6",
+   "pages": 3,
+   "how": "the addendum of July 22, 2026."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/columbia_missing_programs_s881.json",
+   "college": "Columbia College",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/degrees-certificates",
+   "sha256": "33e47a8f80175a76",
+   "pages": 1,
+   "how": "the list of 101 degrees and certificates."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/columbia_missing_programs_s881.json",
+   "college": "Columbia College",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/catalog-change-log/addendum",
+   "sha256": "a14ffb06f419f22f",
+   "pages": 1,
+   "how": "the addendum of July 13, 2026."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/columbia_missing_programs_s881.json",
+   "college": "Columbia College",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/ge/cal-getc",
+   "sha256": "2e87a59553d7b501",
+   "pages": 1,
+   "how": "the Cal-GETC page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/columbia_missing_programs_s881.json",
+   "college": "Columbia College",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/cal-getc-pattern-coa-cc-fall-2026",
+   "sha256": "3e24cc2c0b722ea3",
+   "pages": 1,
+   "how": "Cal-GETC Pattern COA: its own page."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/columbia_missing_programs_s881.json",
+   "college": "Columbia College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,degrees-certificates?tenant=gocolumbia.elumenapp.com",
+   "sha256": "f2bd479fbb5ddcd2",
+   "pages": 1,
+   "how": "the same list, as the page itself asks for it."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/columbia_missing_programs_s881.json",
+   "college": "Columbia College",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/ge/cc-pattern",
+   "sha256": "7aa4f9252cc2e9de",
+   "pages": 1,
+   "how": "the pattern of the college's associate degree."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/folsom_lake_missing_programs_s881.json",
+   "college": "Folsom Lake College",
+   "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf",
+   "sha256": "ee3e54b7296a3129",
+   "pages": 499,
+   "how": "the whole catalog in one PDF of 500 pages, all but its cover."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/merritt_missing_programs_s881.json",
+   "college": "Merritt College",
+   "url": "https://mc.curriqunet.com/Catalog/_getCatalogs",
+   "sha256": "a9f7f25c74468f54",
+   "pages": 1,
+   "how": "the site's list of catalogs."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/merritt_missing_programs_s881.json",
+   "college": "Merritt College",
+   "url": "https://mc.curriqunet.com/Catalog/_getNavigation?id=10549&navigationtypeId=1",
+   "sha256": "b1ac74a0df920c09",
+   "pages": 1,
+   "how": "the catalog's menu."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/merritt_missing_programs_s881.json",
+   "college": "Merritt College",
+   "url": "https://mc.curriqunet.com/Catalog/_getNavigation?id=10549&parentId=48441",
+   "sha256": "957361b611aa577e",
+   "pages": 1,
+   "how": "the catalog's menu."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/merritt_missing_programs_s881.json",
+   "college": "Merritt College",
+   "url": "https://mc.curriqunet.com/Catalog/_getNavigation?id=10549&parentId=48770",
+   "sha256": "ef17ac91e581b1b5",
+   "pages": 1,
+   "how": "the catalog's menu."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/merritt_missing_programs_s881.json",
+   "college": "Merritt College",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48794",
+   "sha256": "e2e397b8f21ccef3",
+   "pages": 1,
+   "how": "one of the two business programs: its own entry."
+  },
+  {
+   "run": "52884639652",
+   "plan": "kb/college_reads/merritt_missing_programs_s881.json",
+   "college": "Merritt College",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48795",
+   "sha256": "5f6bdf9119f51ddb",
+   "pages": 1,
+   "how": "one of the two business programs: its own entry."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/merritt_missing_programs_s881b.json",
+   "college": "Merritt College",
+   "url": "https://mc.curriqunet.com/Catalog/_getNavigation?id=10549&parentId=48771",
+   "sha256": "14f76c4e945b18ae",
+   "pages": 1,
+   "how": "the catalog's menu."
+  },
+  {
+   "run": "52888051231",
+   "plan": "kb/college_reads/merritt_missing_programs_s881b.json",
+   "college": "Merritt College",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770",
+   "sha256": "d03965acb9af8ee1",
+   "pages": 1,
+   "how": "the list of 90 degrees and certificates, the edition with its supplement."
+  }
+ ],
+ "totals": {
+  "programs": 38,
+  "answers": {
+   "a": 14,
+   "c": 22,
+   "d": 2
+  },
+  "verdicts": {
+   "EXACT": 14,
+   "NOT LISTED": 20,
+   "NOT READ": 2,
+   "RETIRED": 2
+  },
+  "letters": {
+   "D": 19,
+   "none": 19
+  },
+  "records_filed": 14,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "San Bernardino Valley College": {
+    "programs": 4,
+    "answers": {
+     "a": 1,
+     "c": 3
+    },
+    "verdicts": {
+     "EXACT": 1,
+     "NOT LISTED": 1,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 1,
+     "none": 3
+    },
+    "records_filed": 1,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Santiago Canyon College": {
+    "programs": 4,
+    "answers": {
+     "a": 2,
+     "c": 2
+    },
+    "verdicts": {
+     "EXACT": 2,
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2,
+     "none": 2
+    },
+    "records_filed": 2,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Woodland Community College": {
+    "programs": 4,
+    "answers": {
+     "a": 4
+    },
+    "verdicts": {
+     "EXACT": 4
+    },
+    "letters": {
+     "none": 4
+    },
+    "records_filed": 4,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "College of the Redwoods": {
+    "programs": 3,
+    "answers": {
+     "c": 3
+    },
+    "verdicts": {
+     "NOT LISTED": 3
+    },
+    "letters": {
+     "D": 3
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Cuyamaca College": {
+    "programs": 3,
+    "answers": {
+     "a": 3
+    },
+    "verdicts": {
+     "EXACT": 3
+    },
+    "letters": {
+     "none": 3
+    },
+    "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Modesto Junior College": {
+    "programs": 3,
+    "answers": {
+     "a": 3
+    },
+    "verdicts": {
+     "EXACT": 3
+    },
+    "letters": {
+     "none": 3
+    },
+    "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Monterey Peninsula College": {
+    "programs": 3,
+    "answers": {
+     "c": 1,
+     "d": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 1,
+     "NOT READ": 2
+    },
+    "letters": {
+     "D": 1,
+     "none": 2
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Antelope Valley College": {
+    "programs": 2,
+    "answers": {
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 1,
+     "none": 1
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Cabrillo College": {
+    "programs": 2,
+    "answers": {
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Calbright College Credit": {
+    "programs": 2,
+    "answers": {
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Oxnard College": {
+    "programs": 2,
+    "answers": {
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Palo Verde College": {
+    "programs": 2,
+    "answers": {
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Barstow Community College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Columbia College": {
+    "programs": 1,
+    "answers": {
+     "a": 1
+    },
+    "verdicts": {
+     "EXACT": 1
+    },
+    "letters": {
+     "none": 1
+    },
+    "records_filed": 1,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Folsom Lake College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Merritt College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "San Bernardino Valley College",
+   "slug": "san_bernardino_valley",
+   "cn": "35564",
+   "title": "Refrigeration Service Engineer Society (HVAC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+     "status": 200,
+     "sha256": "085c1538e54db37a"
+    },
+    {
+     "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/heating-ventilation-air-conditioning-refrigeration-hvacr/",
+     "status": 200,
+     "sha256": "4a37567bc44f86aa"
+    },
+    {
+     "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/heating-ventilation-air-conditioning-refrigeration-hvacr/heating-ventilation-air-conditioning-refrigeration-certificate-achievement/",
+     "status": 200,
+     "sha256": "e26c519a8fc94bd6"
+    },
+    {
+     "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/heating-ventilation-air-conditioning-refrigeration-hvacr/heating-ventilation-air-conditioning-refrigeration-as-degree/",
+     "status": 200,
+     "sha256": "257393609d08a4a5"
+    }
+   ],
+   "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+   "evidence": "The catalog's program index, 225 entries, has no 'Refrigeration Service Engineer Society (HVAC)'. It names one degree and one certificate in heating, ventilation, air conditioning and refrigeration, 04880 and 22768, and both hold their records. The words 'Service Engineer' print together on none of the 8 pages read. The 13 courses the state lists for it are all inactive.",
+   "state_courses": {
+    "listed": 13,
+    "active": 0
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "nearest": {
+    "cn": "22768",
+    "title": "Heating, Ventilation, Air Conditioning and Refrigeration",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/heating-ventilation-air-conditioning-refrigeration-hvacr/heating-ventilation-air-conditioning-refrigeration-certificate-achievement/"
+   }
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "slug": "san_bernardino_valley",
+   "cn": "38986",
+   "title": "CSU GE-Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+     "status": 200,
+     "sha256": "085c1538e54db37a"
+    },
+    {
+     "url": "https://catalog.valleycollege.edu/general-education-graduation-requirements/transfer-information/cal-getc/",
+     "status": 200,
+     "sha256": "e5f85ccb59e5a8c6"
+    }
+   ],
+   "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+   "evidence": "The catalog's program index, 225 entries, has no 'CSU GE-Breadth'. It names one general education certificate, 'Cal-GETC', which is 45495 and has its own record here. The catalog's Cal-GETC page says: 'The California General Education Transfer Curriculum (Cal-GETC) replaces IGETC and CSU-GE Breadth as the single lower-division general education (GE) pathway'.",
+   "state_courses": null,
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652, 52888051231"
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "slug": "san_bernardino_valley",
+   "cn": "38987",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+     "status": 200,
+     "sha256": "085c1538e54db37a"
+    },
+    {
+     "url": "https://catalog.valleycollege.edu/general-education-graduation-requirements/transfer-information/cal-getc/",
+     "status": 200,
+     "sha256": "e5f85ccb59e5a8c6"
+    }
+   ],
+   "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+   "evidence": "The catalog's program index, 225 entries, has no 'IGETC'. It names one general education certificate, 'Cal-GETC', which is 45495 and has its own record here. The catalog's Cal-GETC page says: 'The California General Education Transfer Curriculum (Cal-GETC) replaces IGETC and CSU-GE Breadth as the single lower-division general education (GE) pathway'.",
+   "state_courses": null,
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652, 52888051231"
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "slug": "san_bernardino_valley",
+   "cn": "45495",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.valleycollege.edu/degree-certificate-program-index/",
+     "status": 200,
+     "sha256": "085c1538e54db37a"
+    },
+    {
+     "url": "https://catalog.valleycollege.edu/general-education-graduation-requirements/transfer-information/cal-getc/",
+     "status": 200,
+     "sha256": "e5f85ccb59e5a8c6"
+    }
+   ],
+   "url": "https://catalog.valleycollege.edu/general-education-graduation-requirements/transfer-information/cal-getc/",
+   "evidence": "The catalog's program index, 225 entries, names 'Cal-GETC' as a state-approved certificate. The catalog's Cal-GETC page prints the 'Cal-GETC Certificate of Achievement': ten groups of courses in six areas, with no total and no outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652, 52888051231",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/san_bernardino_valley/records/45495.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Santiago Canyon College",
+   "slug": "santiago_canyon",
+   "cn": "24467",
+   "title": "Secondary Education/GED Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=263",
+     "status": 200,
+     "sha256": "6c6fbbeab1b1dc97"
+    }
+   ],
+   "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=263",
+   "evidence": "The catalog prints 'Secondary Education/GED Preparation, CC', a Certificate of Completion, with the state's own control number, 24467 (PDF p.263): 648 hours in two courses, ABE009 and HSGED031. The state's list writes the same two courses as ABE00900 and HSGED03100.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52888051231",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/santiago_canyon/records/24467.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Santiago Canyon College",
+   "slug": "santiago_canyon",
+   "cn": "36304",
+   "title": "Computer Retail Sales and Support",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=84",
+     "status": 200,
+     "sha256": "6c6fbbeab1b1dc97"
+    },
+    {
+     "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=329",
+     "status": 200,
+     "sha256": "6c6fbbeab1b1dc97"
+    }
+   ],
+   "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=84",
+   "evidence": "The catalog prints the state's own control number for 261 programs (PDF pp.84-329), and 36304 is not one of them. No page read prints 'Computer Retail Sales and Support', nor its first two words together.",
+   "state_courses": {
+    "listed": 7,
+    "active": 6
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52888051231"
+  },
+  {
+   "college": "Santiago Canyon College",
+   "slug": "santiago_canyon",
+   "cn": "36369",
+   "title": "Understanding and Supporting Employees with Disabilities",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=257",
+     "status": 200,
+     "sha256": "6c6fbbeab1b1dc97"
+    }
+   ],
+   "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=257",
+   "evidence": "The catalog prints 'Understanding and Supporting Employees with Disabilities, CC', a Certificate of Completion, with the state's own control number, 36369 (PDF p.257): 80 hours, in the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52888051231",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/santiago_canyon/records/36369.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santiago Canyon College",
+   "slug": "santiago_canyon",
+   "cn": "45985",
+   "title": "Healthcare Career Preparation, COM",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=268",
+     "status": 200,
+     "sha256": "6c6fbbeab1b1dc97"
+    },
+    {
+     "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=311",
+     "status": 200,
+     "sha256": "6c6fbbeab1b1dc97"
+    }
+   ],
+   "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=268",
+   "evidence": "The catalog prints the state's own control number for 261 programs (PDF pp.84-329), and 45985 is not one of them. No page read prints 'Healthcare Career Preparation, COM'. The state's two courses for it, WKPR502 and WKPR512, print as courses alone (PDF p.311). The state approved the program on January 28, 2026.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52888051231",
+   "nearest": {
+    "cn": "37807",
+    "title": "Healthcare Support Worker",
+    "award": "Noncredit program",
+    "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=268"
+   }
+  },
+  {
+   "college": "Woodland Community College",
+   "slug": "woodland_community",
+   "cn": "10993",
+   "title": "Arts and Humanities",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=188",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=66",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=67",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=92",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=110",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=111",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=143",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=145",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=153",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=154",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=155",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=168",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=169",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=186",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=201",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=202",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=206",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=216",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=221",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=223",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    }
+   ],
+   "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=188",
+   "evidence": "The catalog prints 'ARTS AND HUMANITIES (A.A.)' as a section of its own (PDF p.188): 18 units from the courses of general education Area 3, which the college's associate degree pattern lists (PDF pp.66-67), 41 courses in all. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/woodland_community/records/10993.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Woodland Community College",
+   "slug": "woodland_community",
+   "cn": "10997",
+   "title": "Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=189",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=66",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=67",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=92",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=101",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=109",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=131",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=143",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=145",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=146",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=149",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=168",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=169",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=176",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=212",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=214",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=215",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=218",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=219",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    }
+   ],
+   "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=189",
+   "evidence": "The catalog prints 'SOCIAL AND BEHAVIORAL SCIENCES (A.A.)' as a section of its own (PDF p.189): 18 units from the courses of general education Area 4, which the college's associate degree pattern lists (PDF pp.66-67), 43 courses in all. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/woodland_community/records/10997.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Woodland Community College",
+   "slug": "woodland_community",
+   "cn": "19237",
+   "title": "Natural Sciences",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=188",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=66",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=67",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=101",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=103",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=104",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=106",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=107",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=109",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=112",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=114",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=115",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=128",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=129",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=147",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=170",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=173",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=205",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=209",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=210",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    }
+   ],
+   "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=188",
+   "evidence": "The catalog prints 'NATURAL SCIENCES (A.S.)' as a section of its own (PDF p.188): 18 units from the courses of general education Area 5, which the college's associate degree pattern lists (PDF pp.66-67), 33 courses in all. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/woodland_community/records/19237.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Woodland Community College",
+   "slug": "woodland_community",
+   "cn": "37114",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=187",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=74",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=75",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=92",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=93",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=104",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=106",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=109",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=110",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=111",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=112",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=114",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=115",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=128",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=129",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=131",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=143",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=145",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=147",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=149",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=153",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=154",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=155",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=158",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=168",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=169",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=170",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=173",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=176",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=186",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=197",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=198",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=199",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=201",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=202",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=206",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=209",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=210",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=212",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=214",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=215",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=218",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=219",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=221",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=222",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    },
+    {
+     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=223",
+     "status": 200,
+     "sha256": "cc588952c2aeda2f"
+    }
+   ],
+   "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=187",
+   "evidence": "The catalog prints 'CAL-GETC (CERTIFICATE)', a Certificate of Achievement, as a section of its own (PDF p.187), with 34 units or more, and the pattern's courses area by area (PDF pp.74-75). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/woodland_community/records/37114.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "College of the Redwoods",
+   "slug": "college_of_the_redwoods",
+   "cn": "46099",
+   "title": "Data Science",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=redwoods.elumenapp.com",
+     "status": 200,
+     "sha256": "0ea3f0f2e82131be"
+    },
+    {
+     "url": "https://redwoods.elumenapp.com/catalog/2026-2027/home",
+     "status": 200,
+     "sha256": "18ff124610c768d2"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=redwoods.elumenapp.com",
+   "evidence": "The catalog's list of 84 programs has no 'Data Science', and no page read prints the two words together. The program harvest of December 4, 2026 read 84 program pages and found none for it either. The state approved this degree on March 3, 2026.",
+   "state_courses": {
+    "listed": 7,
+    "active": 5
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652"
+  },
+  {
+   "college": "College of the Redwoods",
+   "slug": "college_of_the_redwoods",
+   "cn": "46337",
+   "title": "Surgical Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=redwoods.elumenapp.com",
+     "status": 200,
+     "sha256": "0ea3f0f2e82131be"
+    },
+    {
+     "url": "https://redwoods.elumenapp.com/catalog/2026-2027/home",
+     "status": 200,
+     "sha256": "18ff124610c768d2"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=redwoods.elumenapp.com",
+   "evidence": "The catalog's list of 84 programs has no 'Surgical Technology', and no page read prints the word surgical. The program harvest of December 4, 2026 read 84 program pages and found none for it either. The state approved this degree on April 14, 2026.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652"
+  },
+  {
+   "college": "College of the Redwoods",
+   "slug": "college_of_the_redwoods",
+   "cn": "46338",
+   "title": "Respiratory Care",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=redwoods.elumenapp.com",
+     "status": 200,
+     "sha256": "0ea3f0f2e82131be"
+    },
+    {
+     "url": "https://redwoods.elumenapp.com/catalog/2026-2027/home",
+     "status": 200,
+     "sha256": "18ff124610c768d2"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=redwoods.elumenapp.com",
+   "evidence": "The catalog's list of 84 programs has no 'Respiratory Care', and no page read prints the word respiratory. The program harvest of December 4, 2026 read 84 program pages and found none for it either. The state approved this degree on April 14, 2026.",
+   "state_courses": {
+    "listed": 25,
+    "active": 25
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652"
+  },
+  {
+   "college": "Cuyamaca College",
+   "slug": "cuyamaca",
+   "cn": "05058",
+   "title": "CADD Technology: Building Design Industry",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "435c74a6b8bb18d6"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-building-design-industry-as-coa/",
+     "status": 200,
+     "sha256": "3b20d1151485def0"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-building-design-industry-as-coa/",
+   "evidence": "The catalog's list of 173 programs names 'CADD Technology: Building Design Industry Associate in Science and Certificate of Achievement', and its own page prints the degree: 24 units, and 12 of the 13 courses the state lists. One of them, CADD 130, prints under the number CADD-132, which the state's own course control number (CCC000341272) also carries. The page leaves out CADD 126, which is inactive.",
+   "state_courses": {
+    "listed": 13,
+    "active": 10
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/cuyamaca/records/05058.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cuyamaca College",
+   "slug": "cuyamaca",
+   "cn": "15471",
+   "title": "CADD Technology: Manufacturing Industry",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "435c74a6b8bb18d6"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-manufacturing-industry-as-coa/",
+     "status": 200,
+     "sha256": "0368fa4c1548c73b"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-manufacturing-industry-as-coa/",
+   "evidence": "The catalog's list of 173 programs names 'CADD Technology: Manufacturing Industry Associate in Science and Certificate of Achievement', and its own page prints the degree: 24 units, and 14 of the 15 courses the state lists. One of them, CADD 130, prints under the number CADD-132, which the state's own course control number (CCC000341272) also carries. The page leaves out CADD 126, which is inactive.",
+   "state_courses": {
+    "listed": 15,
+    "active": 13
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/cuyamaca/records/15471.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cuyamaca College",
+   "slug": "cuyamaca",
+   "cn": "45002",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "435c74a6b8bb18d6"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/pre-academic-career-pathways/cal-getc/",
+     "status": 200,
+     "sha256": "bdf190486331e53c"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/degree-requirements-transfer-information/",
+     "status": 200,
+     "sha256": "fa10daa247cd5230"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/pre-academic-career-pathways/cal-getc/",
+   "evidence": "The catalog's list of 173 programs names 'California General Education Transfer Curriculum (Cal-GETC) Certificate of Achievement', and its own page asks for 34 units in six areas and sends its reader to the catalog's page of the pattern, which prints the courses area by area.",
+   "state_courses": {
+    "listed": 196,
+    "active": 192
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/cuyamaca/records/45002.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Modesto Junior College",
+   "slug": "modesto_junior",
+   "cn": "06692",
+   "title": "Communication Studies",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=mjc.elumenapp.com",
+     "status": 200,
+     "sha256": "9359eb97bf942da1"
+    },
+    {
+     "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026v2",
+     "status": 200,
+     "sha256": "fb27172c983e63bb"
+    }
+   ],
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026v2",
+   "evidence": "The catalog's list of 214 programs names 'Communication Studies A.A. Degree', and its own page prints it: 21 units in three lists, 12 courses. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/modesto_junior/records/06692.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Modesto Junior College",
+   "slug": "modesto_junior",
+   "cn": "32773",
+   "title": "Communication Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=mjc.elumenapp.com",
+     "status": 200,
+     "sha256": "9359eb97bf942da1"
+    },
+    {
+     "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026",
+     "status": 200,
+     "sha256": "f5e39289b836bdbc"
+    }
+   ],
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026",
+   "evidence": "The catalog's list of 214 programs names 'Communication Studies Certificate of Achievement', and its own page prints it: 12 units in four areas, 7 courses. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/modesto_junior/records/32773.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Modesto Junior College",
+   "slug": "modesto_junior",
+   "cn": "44877",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=mjc.elumenapp.com",
+     "status": 200,
+     "sha256": "9359eb97bf942da1"
+    },
+    {
+     "url": "https://mjc.elumenapp.com/catalog/2026-2027/calgetc",
+     "status": 200,
+     "sha256": "86c4ff5706addec1"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,calgetc?tenant=mjc.elumenapp.com",
+     "status": 200,
+     "sha256": "1a847875efe43251"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,addendum?tenant=mjc.elumenapp.com",
+     "status": 200,
+     "sha256": "2ab260b69882364d"
+    }
+   ],
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/calgetc",
+   "evidence": "The catalog's list of 214 programs names 'Cal-GETC Pattern'. The addendum of December 9, 2026 calls it 'Cal-GETC Pattern/Certificate of Achievement'. The pattern's page prints eleven groups of courses in six areas, with no total and no outcomes, and 189 of the 192 courses the state lists. Eight of these print under the number they had before their common one, as MATH C2210 does under MATH 171. The page leaves out BIO 128, CHEM 112 and CHEM 113.",
+   "state_courses": {
+    "listed": 192,
+    "active": 189
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652, 52888051231",
+   "catalog_title": "Cal-GETC Pattern",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/modesto_junior/records/44877.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Monterey Peninsula College",
+   "slug": "monterey_peninsula",
+   "cn": "39294",
+   "title": "Glass",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "d",
+   "verdict": "NOT READ",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mpc.edu/programs-study/ceramics/ceramics-glass-coa/",
+     "status": 200,
+     "sha256": "bd3c2b2758c16060"
+    }
+   ],
+   "url": "https://catalog.mpc.edu/programs-study/ceramics/ceramics-glass-coa/",
+   "evidence": "One of the 314 program pages of the college's 2026-2027 online catalog, read on December 6, 2026, 'Ceramics and Glass, Certificate of Achievement' (22072), also prints the line 'Glass, Certificate of Achievement', which the record on file calls a link in the site's menu. No file on hand shows a read of that certificate's own page. The finder took this page for it, so the record holds no course and says why. The site's bot check stopped our reads of December 25 and 27, so nothing was asked of it on December 31.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-06",
+   "reader": "missing-records worker (S881)",
+   "run": "47643034868",
+   "why": "The catalog's site answers our reader with a bot check, and the read of December 6 kept no text of this program's page.",
+   "unread": "hunt-programs-wrong-page-closed-catalogs-s880"
+  },
+  {
+   "college": "Monterey Peninsula College",
+   "slug": "monterey_peninsula",
+   "cn": "40936",
+   "title": "Business - Entry Level Office Worker",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mpc.edu/programs-study/business-skills/microsoft-office-specialist-coc/",
+     "status": 200,
+     "sha256": "0d3d8b0c64ec368b"
+    }
+   ],
+   "url": "https://catalog.mpc.edu/programs-study/business-skills/microsoft-office-specialist-coc/",
+   "evidence": "The 314 program pages of the college's 2026-2027 online catalog, read on December 6, 2026, name no 'Business - Entry Level Office Worker': the closest title holds half of its words. 'Microsoft Office Specialist, Certificate of Completion', which is 45273 and has its own record here, prints all five of the courses the state lists for this one. The site's bot check stopped our reads of December 25 and 27, so nothing was asked of it on December 31.",
+   "state_courses": {
+    "listed": 5,
+    "active": 4
+   },
+   "read_on": "2026-12-06",
+   "reader": "missing-records worker (S881)",
+   "run": "47643034868",
+   "nearest": {
+    "cn": "45273",
+    "title": "Microsoft Office Specialist",
+    "award": "Noncredit program",
+    "url": "https://catalog.mpc.edu/programs-study/business-skills/microsoft-office-specialist-coc/",
+    "shared_courses": 5,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Monterey Peninsula College",
+   "slug": "monterey_peninsula",
+   "cn": "45371",
+   "title": "General Education: California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "d",
+   "verdict": "NOT READ",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mpc.edu/programs-study/general-education/general-education-calgetc-coa/",
+     "status": 200
+    }
+   ],
+   "url": "https://catalog.mpc.edu/programs-study/general-education/general-education-calgetc-coa/",
+   "evidence": "The 314 program pages of the college's 2026-2027 online catalog, read on December 6, 2026, include one titled 'General Education: California General Education Transfer Curriculum (Cal-GETC), Certificate of Achievement'. That read left the page unfiled as a general education page and kept none of its text. The site's bot check stopped our reads of December 25 and 27, so nothing was asked of it on December 31.",
+   "state_courses": null,
+   "read_on": "2026-12-06",
+   "reader": "missing-records worker (S881)",
+   "run": "47643034868",
+   "why": "The catalog's site answers our reader with a bot check, and the read of December 6 kept no text of this program's page.",
+   "unread": "hunt-programs-mpc-cal-getc-s881"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "cn": "33786",
+   "title": "Yoga Instructor",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,department,kinesiology?tenant=avc.elumenapp.com",
+     "status": 200,
+     "sha256": "2998f6c3fe62ee7e"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,department,recreational-leadership?tenant=avc.elumenapp.com",
+     "status": 200,
+     "sha256": "59ce06a4f194909c"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,program,yoga-instructor-certificate-noncredit-fall-2026?tenant=avc.elumenapp.com",
+     "status": 200,
+     "sha256": "d6f3349d7a9e50f7"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,department,kinesiology?tenant=avc.elumenapp.com",
+   "evidence": "The catalog's Kinesiology department page names one yoga program, 'Yoga Instructor Certificate (Noncredit)', which is 45780 and has its own record here. No page read prints 'Yoga Instructor' as a credit certificate or any of the four courses the state lists, KINT 240 to 243. The program harvest of December 4, 2026 read 197 program pages and found no page for it either.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "nearest": {
+    "cn": "45780",
+    "title": "Yoga Instructor",
+    "award": "Noncredit program",
+    "url": "https://avc.elumenapp.com/catalog/2026-27/program/yoga-instructor-certificate-noncredit-fall-2026"
+   }
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "cn": "35818",
+   "title": "Chemistry",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,department,chemistry?tenant=avc.elumenapp.com",
+     "status": 200,
+     "sha256": "5850a63fda5d9f66"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,program,chemistry-as-fall-2026?tenant=avc.elumenapp.com",
+     "status": 200,
+     "sha256": "eacf52b69a1c10ab"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-27,department,chemistry?tenant=avc.elumenapp.com",
+   "evidence": "The catalog's Chemistry department page names one program, 'Chemistry AS', which is 43722, prints all 8 courses the state lists for this one and has its own record here. No page read prints 'Chemistry' as a degree for transfer. The college's own gap file says the same and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 8,
+    "active": 5
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "counted_by": {
+    "file": "kb/program_requirements_college/antelope_valley/named_gaps_s721.json",
+    "reason": "not_in_catalog"
+   },
+   "nearest": {
+    "cn": "43722",
+    "title": "Chemistry",
+    "award": "A.S. Degree",
+    "url": "https://avc.elumenapp.com/catalog/2026-27/program/chemistry-as-fall-2026",
+    "shared_courses": 8,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Cabrillo College",
+   "slug": "cabrillo",
+   "cn": "09602",
+   "title": "General Science",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs-and-courses?tenant=cabrillo.elumenapp.com",
+     "status": 200,
+     "sha256": "c5f4de654d7f602c"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,addendum-and-disclaimer?tenant=cabrillo.elumenapp.com",
+     "status": 200,
+     "sha256": "2827eeaac2c11f6e"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs-and-courses?tenant=cabrillo.elumenapp.com",
+   "evidence": "The pages of all 70 departments of the catalog name every program they offer, and none is 'General Science'. The nearest is 'Liberal Arts and Sciences: Emphasis in Math and Science', which is 41429 and prints 69 of the 94 courses the state lists for this one. The program harvest of December 3, 2026 read all 291 program pages and found no page for it either. The addendum says 'No updates at this time.'",
+   "state_courses": {
+    "listed": 94,
+    "active": 92
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652, 52888051231",
+   "nearest": {
+    "cn": "41429",
+    "title": "Liberal Arts and Sciences: Emphasis in Math and Science",
+    "award": "A.A. Degree",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/liberal-arts-and-sciences-emphasis-in-math-and-science-associate-in-arts-a-a-fall-2025",
+    "shared_courses": 69,
+    "listed_courses": 94
+   }
+  },
+  {
+   "college": "Cabrillo College",
+   "slug": "cabrillo",
+   "cn": "36878",
+   "title": "Academic Writing and Research Literacy",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,computer-applications-and-business-technology?tenant=cabrillo.elumenapp.com",
+     "status": 200,
+     "sha256": "72ef80589999ac6a"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,english?tenant=cabrillo.elumenapp.com",
+     "status": 200,
+     "sha256": "01b285785a796251"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,addendum-and-disclaimer?tenant=cabrillo.elumenapp.com",
+     "status": 200,
+     "sha256": "2827eeaac2c11f6e"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,computer-applications-and-business-technology?tenant=cabrillo.elumenapp.com",
+   "evidence": "The pages of all 70 departments of the catalog name every program they offer, and none is 'Academic Writing and Research Literacy'. The state's three courses for it print as courses: CABT 400, CABT 401 and ENGL 300. The first two make up 'Digital Literacy', which is 35219. The program harvest of December 3, 2026 read all 291 program pages and found no page for it either. The addendum says 'No updates at this time.'",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "nearest": {
+    "cn": "35219",
+    "title": "Digital Literacy",
+    "award": "Noncredit program",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/digital-literacy-certificate-of-competency-fall-2025",
+    "shared_courses": 2,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Calbright College Credit",
+   "slug": "calbright_credit",
+   "cn": "41215",
+   "title": "Transition to Technology: IT Help Desk Technician",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+     "status": 200,
+     "sha256": "449fffd42c7da7ec"
+    },
+    {
+     "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16",
+     "status": 200,
+     "sha256": "449fffd42c7da7ec"
+    },
+    {
+     "url": "https://www.calbright.edu/programs/",
+     "status": 200,
+     "sha256": "f16a6634035f2c43"
+    }
+   ],
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+   "evidence": "The catalog's table of program options (PDF pp.15-16) has no 'Transition to Technology: IT Help Desk Technician'. Its one program in support is 'Information Technology Support', which is 46480. No page read prints 'Transition to Technology' or the state's two courses, IT530 and IT531. The check of December 11, 2026 read another file of the catalog, 102 pages, and found the same.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "nearest": {
+    "cn": "46480",
+    "title": "Information Technology Support Program",
+    "award": "Certificate of Achievement",
+    "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16"
+   }
+  },
+  {
+   "college": "Calbright College Credit",
+   "slug": "calbright_credit",
+   "cn": "42862",
+   "title": "Licensed Vocational Nursing (LVN) Program",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+     "status": 200,
+     "sha256": "449fffd42c7da7ec"
+    },
+    {
+     "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16",
+     "status": 200,
+     "sha256": "449fffd42c7da7ec"
+    },
+    {
+     "url": "https://www.calbright.edu/programs/",
+     "status": 200,
+     "sha256": "f16a6634035f2c43"
+    }
+   ],
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+   "evidence": "The catalog's table of program options (PDF pp.15-16) has no 'Licensed Vocational Nursing (LVN) Program', and no page read prints the words vocational nursing or LVN. The college's page of programs names none either. The check of December 11, 2026 read another file of the catalog, 102 pages, and found the same.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652"
+  },
+  {
+   "college": "Oxnard College",
+   "slug": "oxnard",
+   "cn": "07084",
+   "title": "Dental Hygiene",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/",
+     "status": 200,
+     "sha256": "5b68176c267d7d26"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/dental-hygiene/",
+     "status": 200,
+     "sha256": "e4fc03a524fe6447"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/dental-hygiene/dental-hygiene-bs/",
+     "status": 200,
+     "sha256": "55146aa2577178d0"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/",
+   "evidence": "The catalog's table of programs names 'Dental Hygiene' once, as a Bachelor of Science, which is 45433 and has its own record here. The department's page names no associate degree, and no page read prints one.",
+   "state_courses": {
+    "listed": 25,
+    "active": 25
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "nearest": {
+    "cn": "45433",
+    "title": "Dental Hygiene",
+    "award": "B.S. Degree",
+    "url": "https://catalog.vcccd.edu/oxnard/programs-courses/dental-hygiene/dental-hygiene-bs/"
+   }
+  },
+  {
+   "college": "Oxnard College",
+   "slug": "oxnard",
+   "cn": "42311",
+   "title": "Emergency Medical Technician",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/",
+     "status": 200,
+     "sha256": "5b68176c267d7d26"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/emergency-medical-technology/",
+     "status": 200,
+     "sha256": "b5a81a51acc192da"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/noncredit-courses/",
+     "status": 200,
+     "sha256": "8c5ad92dd5aefa1c"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/",
+   "evidence": "The catalog's table of programs names 'Emergency Medical Technician' once, as a Certificate of Achievement, which is 40766 and has its own record here. Neither it nor the department's page names a noncredit one, and the catalog's page of noncredit courses prints neither of the state's two courses, EMT R809 and EMT R869.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652, 52888051231",
+   "nearest": {
+    "cn": "40766",
+    "title": "Emergency Medical Technician",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.vcccd.edu/oxnard/programs-courses/emergency-medical-technology/emergency-medical-technician-coa/"
+   }
+  },
+  {
+   "college": "Palo Verde College",
+   "slug": "palo_verde",
+   "cn": "04436",
+   "title": "Business Management",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.paloverde.edu/content.php?catoid=2&navoid=95",
+     "status": 200,
+     "sha256": "87a911a07d237d1a"
+    },
+    {
+     "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=134&print",
+     "status": 200,
+     "sha256": "74618bad1996f5c9"
+    },
+    {
+     "url": "https://www.paloverde.edu/current-students/pdf/catalog/26-27/26-27%20PVC%20Catalog%20Addendum.pdf",
+     "status": 200,
+     "sha256": "82419c86d233e4f5"
+    }
+   ],
+   "url": "https://catalog.paloverde.edu/content.php?catoid=2&navoid=95",
+   "evidence": "The catalog's list of 93 degrees and certificates names 'Business Management' once, as a Certificate of Achievement, which is 22479, prints 17 of the 20 courses the state lists for this degree and has its own record here. The addendum for Spring 2027 adds four courses and names no program.",
+   "state_courses": {
+    "listed": 20,
+    "active": 20
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "nearest": {
+    "cn": "22479",
+    "title": "Business Management",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=134&print",
+    "shared_courses": 17,
+    "listed_courses": 20
+   }
+  },
+  {
+   "college": "Palo Verde College",
+   "slug": "palo_verde",
+   "cn": "09816",
+   "title": "Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.paloverde.edu/content.php?catoid=2&navoid=95",
+     "status": 200,
+     "sha256": "87a911a07d237d1a"
+    },
+    {
+     "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=138&print",
+     "status": 200,
+     "sha256": "df22120e1e3b3f5a"
+    },
+    {
+     "url": "https://www.paloverde.edu/current-students/pdf/catalog/26-27/26-27%20PVC%20Catalog%20Addendum.pdf",
+     "status": 200,
+     "sha256": "82419c86d233e4f5"
+    }
+   ],
+   "url": "https://catalog.paloverde.edu/content.php?catoid=2&navoid=95",
+   "evidence": "The catalog's list of 93 degrees and certificates has no 'Vocational Nursing' under that name. It names 'Fast Track Vocational Nursing', which is 43202, has its own record here and prints none of the 9 courses the state lists for this one, 8 of them inactive. The addendum for Spring 2027 adds four courses and names no program.",
+   "state_courses": {
+    "listed": 9,
+    "active": 1
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "nearest": {
+    "cn": "43202",
+    "title": "Fast Track Vocational Nursing",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=138&print"
+   }
+  },
+  {
+   "college": "Barstow Community College",
+   "slug": "barstow_community",
+   "cn": "39151",
+   "title": "Computer and Network Specialist (Network+)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=76",
+     "status": 200,
+     "sha256": "1c9ce7eae87763ed"
+    },
+    {
+     "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=77",
+     "status": 200,
+     "sha256": "1c9ce7eae87763ed"
+    },
+    {
+     "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/addendum-20261124.pdf#page=5",
+     "status": 200,
+     "sha256": "79c24b070dcd5c4d"
+    }
+   ],
+   "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=76",
+   "evidence": "The catalog's computer business section prints two certificates, 'Cyber Security Specialist' (PDF p.76) and 'Management Information Systems' (PDF p.77), and no 'Computer and Network Specialist (Network+)'. The words 'Network Specialist' print together on none of its pages read, nor in its four addenda of July to November 2026. The second of the two, 17763, prints 3 of the 5 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 5,
+    "active": 4
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652, 52888051231",
+   "nearest": {
+    "cn": "17763",
+    "title": "Management Information Systems",
+    "award": "Certificate of Achievement",
+    "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=76",
+    "shared_courses": 3,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Columbia College",
+   "slug": "columbia",
+   "cn": "45944",
+   "title": "Cal-GETC Pattern",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/degrees-certificates",
+     "status": 200,
+     "sha256": "33e47a8f80175a76"
+    },
+    {
+     "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/catalog-change-log/addendum",
+     "status": 200,
+     "sha256": "a14ffb06f419f22f"
+    },
+    {
+     "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/cal-getc-pattern-coa-cc-fall-2026",
+     "status": 200,
+     "sha256": "3e24cc2c0b722ea3"
+    }
+   ],
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/cal-getc-pattern-coa-cc-fall-2026",
+   "evidence": "The catalog's list of 101 degrees and certificates names 'Cal-GETC Pattern COA', and its own page prints it as a Certificate of Achievement of 34 to 40 units: eleven groups of courses in six areas, and six outcomes. The addendum of July 13, 2026 corrects one course number in it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "record": {
+    "batch": "hand_filed_20261231_missing_24",
+    "file": "kb/program_requirements_college/columbia/records/45944.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Folsom Lake College",
+   "slug": "folsom_lake",
+   "cn": "36574",
+   "title": "Vascular-Interventional Radiography",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=108",
+     "status": 200,
+     "sha256": "ee3e54b7296a3129"
+    },
+    {
+     "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=319",
+     "status": 200,
+     "sha256": "ee3e54b7296a3129"
+    }
+   ],
+   "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=108",
+   "evidence": "The catalog's list of degrees and certificates names two programs in imaging, 'Computed Tomography' and 'Magnetic Resonance Imaging' (PDF p.108), and no 'Vascular-Interventional Radiography'. The imaging overview names that field once, among the national certifications (PDF p.319), and no page prints the state's four courses, IMAGE 360, 361, 370 and 371.",
+   "state_courses": {
+    "listed": 4,
+    "active": 1
+   },
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652",
+   "nearest": {
+    "cn": "35681",
+    "title": "Magnetic Resonance Imaging",
+    "award": "Certificate of Achievement",
+    "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=320"
+   }
+  },
+  {
+   "college": "Merritt College",
+   "slug": "merritt",
+   "cn": "09043",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mc.curriqunet.com/catalog/iq/48441/48770",
+     "status": 200,
+     "sha256": "d03965acb9af8ee1"
+    },
+    {
+     "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48794",
+     "status": 200,
+     "sha256": "e2e397b8f21ccef3"
+    },
+    {
+     "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48795",
+     "status": 200,
+     "sha256": "5f6bdf9119f51ddb"
+    }
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770",
+   "evidence": "The catalog's list of 90 degrees and certificates, the edition with its supplement, has no 'Business Administration' as an A.A. degree. It names 'Business Administration 2.0' as a degree for transfer, which is 41761, and a certificate in business management, 01196. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-31",
+   "reader": "missing-records worker (S881)",
+   "run": "52884639652, 52888051231",
+   "nearest": {
+    "cn": "41761",
+    "title": "Business Administration 2.0",
+    "award": "A.S.-T",
+    "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48794"
+   }
+  }
+ ]
+}

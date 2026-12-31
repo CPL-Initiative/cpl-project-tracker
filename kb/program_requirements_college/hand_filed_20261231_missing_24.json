@@ -1,0 +1,245 @@
+{
+ "batch": "hand_filed_20261231_missing_24",
+ "extracted_run": "20261231",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-24-s881",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52884639652, 52888051231",
+  "by": "the missing-records worker (S881)",
+  "filed_by": "the missing-records worker (S881)"
+ },
+ "records": 14,
+ "public": 14,
+ "not_public": 0,
+ "refused": [],
+ "with_outcomes": 10,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261231_missing_24';",
+ "colleges": {
+  "columbia": {
+   "college": "Columbia College",
+   "records": [
+    {
+     "control_number": "45944",
+     "title": "Cal-GETC Pattern",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/cal-getc-pattern-coa-cc-fall-2026",
+     "outcomes": 6,
+     "sha256": "b9db6402467b6e142bab95bbb7d75ec3affba436d23805c233492195b56838f0"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Columbia College\" -f only=45944"
+  },
+  "cuyamaca": {
+   "college": "Cuyamaca College",
+   "records": [
+    {
+     "control_number": "05058",
+     "title": "CADD Technology: Building Design Industry",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-building-design-industry-as-coa/",
+     "outcomes": 5,
+     "sha256": "1399d5ccbf73265324e1f6c9915b5872c59201153b6ef991dbebba97e9b416d7"
+    },
+    {
+     "control_number": "15471",
+     "title": "CADD Technology: Manufacturing Industry",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/environmental-applied-technology/cadd-technology/cadd-technology-manufacturing-industry-as-coa/",
+     "outcomes": 5,
+     "sha256": "c4bc088b230baa84d126838c1dd4a8c4b8b2d0d1d9954d22831534e881bde650"
+    },
+    {
+     "control_number": "45002",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/pre-academic-career-pathways/cal-getc/",
+     "outcomes": 8,
+     "sha256": "5aa32deec39cdd5f2cb734e97367c156211d534a78e89f0c1a8ac68d8b2e0702"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Cuyamaca College\" -f only=05058,15471,45002"
+  },
+  "modesto_junior": {
+   "college": "Modesto Junior College",
+   "records": [
+    {
+     "control_number": "06692",
+     "title": "Communication Studies",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026v2",
+     "outcomes": 4,
+     "sha256": "f5f1b0c2af0a9d5b51f162b82816e23f317ee485a4db95ff90e528df2f165076"
+    },
+    {
+     "control_number": "32773",
+     "title": "Communication Studies",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026",
+     "outcomes": 3,
+     "sha256": "fa8d5c7255232268ffb3e7a520b891815108484d92639cc34d0ceef052184efe"
+    },
+    {
+     "control_number": "44877",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://mjc.elumenapp.com/catalog/2026-2027/calgetc",
+     "outcomes": 0,
+     "sha256": "84c5fc419e615f986a1b714fa557718fc99e6babbd24b2caf1e43d15aa7137d8"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Modesto Junior College\" -f only=06692,32773,44877"
+  },
+  "san_bernardino_valley": {
+   "college": "San Bernardino Valley College",
+   "records": [
+    {
+     "control_number": "45495",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://catalog.valleycollege.edu/general-education-graduation-requirements/transfer-information/cal-getc/",
+     "outcomes": 0,
+     "sha256": "8c7fae5c2bc5e32640917bf33e4fd0ee77b803fe6c9a610699b7177bf763f030"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"San Bernardino Valley College\" -f only=45495"
+  },
+  "santiago_canyon": {
+   "college": "Santiago Canyon College",
+   "records": [
+    {
+     "control_number": "24467",
+     "title": "Secondary Education/GED Preparation",
+     "award": "Noncredit program",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "places_none_of_list"
+     ],
+     "source_url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=263",
+     "outcomes": 0,
+     "sha256": "60268023f1af94f0cebdad6d971fe15e466e8fce344d08f29220d2542d0a8000"
+    },
+    {
+     "control_number": "36369",
+     "title": "Understanding and Supporting Employees with Disabilities",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf#page=257",
+     "outcomes": 0,
+     "sha256": "e6b2e7c50d5461e3ab75bdb5bead3ff44c841b5ff30db6777c88d2389a3b5278"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Santiago Canyon College\" -f only=24467,36369"
+  },
+  "woodland_community": {
+   "college": "Woodland Community College",
+   "records": [
+    {
+     "control_number": "10993",
+     "title": "Arts and Humanities",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=188",
+     "outcomes": 4,
+     "sha256": "2516c06b5307c2c182b6bc406952357b89e45bc971007ccf0e9ad33dbaafba90"
+    },
+    {
+     "control_number": "10997",
+     "title": "Social and Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=189",
+     "outcomes": 4,
+     "sha256": "07eec257700430a5bd534b4b1c7b2783834ab305be771623278114773eb2fe3f"
+    },
+    {
+     "control_number": "19237",
+     "title": "Natural Sciences",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=188",
+     "outcomes": 3,
+     "sha256": "10049ffef75eba0b705663143109b4237e9870371864a4fdcafcc1096e9cc5e7"
+    },
+    {
+     "control_number": "37114",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=187",
+     "outcomes": 8,
+     "sha256": "a9e8449d094bf9c0bc0ada84650aa45aa27536b99755636990ba95dd297364c7"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Woodland Community College\" -f only=10993,10997,19237,37114"
+  }
+ },
+ "at_or_over_public_line": 14,
+ "held_from_public_by_flag": 0
+}
