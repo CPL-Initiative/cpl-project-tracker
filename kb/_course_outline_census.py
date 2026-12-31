@@ -46,6 +46,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "course_outline_census")
 
 _spec = importlib.util.spec_from_file_location(
+    "public_outline_reports", os.path.join(HERE, "public_outline_reports.py"))
+public_reports = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(public_reports)
+_spec = importlib.util.spec_from_file_location(
     "program_source_census", os.path.join(HERE, "_program_source_census.py"))
 census = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(census)
@@ -326,9 +330,10 @@ PROBE_FOLLOW = 3
 
 def outline_links(page: dict, start_host: str) -> list[dict]:
     """Links on the start's host or a known system host that name a course, an
-    outline or a report; a link shaped like one course's page or report first."""
+    outline or a report; a link shaped like one course's page or report first.
+    A link to a report a filed index marks not public is left out: it is never opened, even where a page shows it (S881)."""
     here = (page.get("final_url") or page.get("url") or "").split("#")[0]
-    out = {}
+    out, marks = {}, {}
     for a in page.get("links") or []:
         href, text = (a.get("href") or "").split("#")[0], (a.get("text") or "").strip()
         if not href.startswith("http") or href == here:
@@ -339,6 +344,12 @@ def outline_links(page: dict, start_host: str) -> list[dict]:
         p = urllib.parse.urlparse(href)
         if SIGN_IN_URL.search(p.path + "?" + p.query):
             continue
+        report = public_reports.report_id(href)
+        if report is not None:
+            if host not in marks:
+                marks[host] = public_reports.marks_on_file(host, INDEX_DIR)
+            if marks[host].get(report) is False:
+                continue
         if OUTLINE_LINK.search(text) or OUTLINE_LINK.search(p.path + "?" + p.query):
             out.setdefault(href, {"href": href, "text": text[:80], "strong": bool(STRONG_LINK.search(href))})
     return sorted(out.values(), key=lambda x: (not x["strong"], len(x["href"])))
@@ -467,11 +478,14 @@ def index_reports(url: str, index_dir: str | None = None, limit: int = INDEX_TRI
     The widest index, the newest among equals (COBIx on #5003, 2026-12-17): a host's newest index can be a narrower
     run (Saddleback's Irvine-only index_44908824732.json), and its first course can be a test record (Crafton Hills
     course 9269, titled "eee"), so outline_of tries the next course when a report reads no outline.
+
+    Only a report the host's own list marks public is opened (kb/public_outline_reports.py, S881).
     """
     host = urllib.parse.urlparse(url).netloc.lower()
     if not host:
         return None
     best = None
+    filed = public_reports.filed_indexes(index_dir or INDEX_DIR, host)
     for name in sorted(os.listdir(index_dir or INDEX_DIR)) if os.path.isdir(index_dir or INDEX_DIR) else []:
         if not (name.startswith("index_") and name.endswith(".json")):
             continue
@@ -482,6 +496,7 @@ def index_reports(url: str, index_dir: str | None = None, limit: int = INDEX_TRI
             continue
         if not isinstance(d, dict) or urllib.parse.urlparse(str(d.get("url") or "")).netloc.lower() != host:
             continue
+        d = public_reports.public_only(d, filed)
         idx = d.get("index") if isinstance(d.get("index"), dict) else {}
         firsts = []
         for code in sorted(idx):

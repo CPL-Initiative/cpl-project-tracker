@@ -66,7 +66,9 @@ NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the ne
 OWNER = {"outline_source": "COBI (the source hunt)", "outline_source_found": "COBI (load PR)", "outline_reread": "COBI (the source hunt)",
          "outline_verdict": "COBI (the source hunt)", "outline_read_fault": "COBI (reader fix)",
          "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "COBI (reader fix)", "outline_trial_blocked": "The CPL curator's lightning round", "outline_by_hand": "The CPL curator's lightning round",
-         "outline_index": "COBI (the nightly SLO read)"}
+         "outline_index": "COBI (the nightly SLO read)",
+         # The host's own list marks no outline report of the college public, so nobody but the college can open one (S881).
+         "outline_not_public": "The college (its outline report is not public)"}
 PATHS = os.path.join("kb", "reference", "college_collection_paths.json")
 PATH_OWNER = {"route_found_not_built": "COBI (build the reader for the route found)",
               "route_known_never_run": "COBI (run the known route)",
@@ -467,6 +469,14 @@ def build(root=ROOT):
         name, why, state = r["college"], r.get("why") or "", r["state"]
         g = gains.get(r.get("slug")) or {}
         newest = (g.get("reads") or [{}])[-1]
+        if r.get("waits_on") == "college":
+            # The scheduler's own word (S881): a report the host marks not public is never asked for, so the row waits on
+            # the college, dated by the census, and stands until a public report or an export arrives.
+            out.append({"kind": "outline_not_public", "college": name, "source": "Course outlines (SLOs and objectives)",
+                        "reason": why.split("no reread to offer: ", 1)[-1], "found_on": cdates.get(name),
+                        "frees": {"n": (r.get("gap") if state == "gap" else r.get("courses")) or 0, "what": "courses"},
+                        "from": "scripts/next_slo_colleges.py over kb/course_outline_index/"})
+            continue
         if state == "trial" and "record a verdict in queue.json" in why:
             out.append({"kind": "outline_trial_quiet", "college": name, "source": "Course outlines, a 12-page trial",
                         "reason": why.replace("; record a verdict in queue.json", "") + ": the pages answer and print no SLOs; "

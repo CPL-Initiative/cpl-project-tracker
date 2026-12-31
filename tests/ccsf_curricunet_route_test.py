@@ -115,11 +115,11 @@ check("3 a form body is paged as before",
 ROWS = [{"CourseId": 15634, "SubjectCode": "AAPS", "CourseNumber": "100", "Title": "AAPS 100", "StatusTitle": "Active",
          "MetaReports": [{"Id": 28, "Title": "Course Outline", "IsPublicReport": True}]},
         {"CourseId": 11968, "SubjectCode": "ASAM", "CourseNumber": "20-H", "Title": "ASAM 20-H", "StatusTitle": "Active",
-         "MetaReports": [{"Id": 28, "Title": "Course Outline"}, {"Id": 68, "Title": "Another"}]},
+         "MetaReports": [{"Id": 28, "Title": "Course Outline", "IsPublicReport": True}, {"Id": 68, "Title": "Another", "IsPublicReport": True}]},
         {"CourseId": 6057, "SubjectCode": "INTI", "CourseNumber": "310A", "Title": "INTI 310A", "StatusTitle": "Active",
-         "MetaReports": [{"Id": 124, "Title": "Course Outline (old)"}]},
+         "MetaReports": [{"Id": 124, "Title": "Course Outline (old)", "IsPublicReport": True}]},
         {"CourseId": 100, "SubjectCode": "AAPS", "CourseNumber": "100", "Title": "AAPS 100", "StatusTitle": "Historical",
-         "MetaReports": [{"Id": 28, "Title": "Course Outline"}]}]
+         "MetaReports": [{"Id": 28, "Title": "Course Outline", "IsPublicReport": True}]}]
 
 
 class _IndexPage:
@@ -169,7 +169,7 @@ check("4 each Active course reads report 28 at the DynamicReports address; Histo
       and index["INTI 310A"][0]["reports"] == [] and len(index["AAPS 100"]) == 1, index)
 check("4 the report is chosen by its checked id, whatever its title",
       [t["id"] for t in idx.report_titles(ROWS, idx.REPORT_TITLE, rec["report_ids"]) if t["read"]] == [28]
-      and idx.reads({"Id": 97, "Title": "Course Outline"}) and not idx.reads({"Id": 97, "Title": "Course Outline"}, ids=[28]))
+      and idx.reads({"Id": 97, "Title": "Course Outline", "IsPublicReport": True}) and not idx.reads({"Id": 97, "Title": "Course Outline", "IsPublicReport": True}, ids=[28]))
 check("4 a host with no checked record keeps the page's own request and RCCD's address form",
       idx.known_search("https://rccd.curriqunet.com/") is None and idx.known_request("https://rccd.curriqunet.com/") is None)
 
