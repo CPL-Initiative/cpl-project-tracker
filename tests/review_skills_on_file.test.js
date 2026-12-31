@@ -5,9 +5,9 @@
 // kb/reference/credential_skills_round_*.json, and kb/_build_credential_skills_panel.py builds the page's file from them.
 //
 // Guards, each a way a credential can go quiet without an error:
-//   - a list filed under a spelling the page's own lookup does not make, so the page reads "None from the issuer yet";
+//   - a list filed under a spelling the page's own lookup does not make, so the page cannot find it;
 //   - a credential with no list and no reason;
-//   - a line whose document, link or reading day is missing, or a third party's word standing as the issuer's;
+//   - a line with no document behind it, or a document with no link or reading day;
 //   - a round added or edited and the page's file not rebuilt.
 // The review list changes on its own: the daily run drops a credential the day MAP gains its title. So the checks are totals,
 // and a credential listed after the last round is named here for the next round and fails nothing.
