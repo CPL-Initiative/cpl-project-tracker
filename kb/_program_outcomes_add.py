@@ -40,10 +40,18 @@ WHAT A ROUND WRITES (ROUNDS: a few colleges, one migration)
   SQL       kb/migrations/2026-12-27_s880_plo_round_<n>.sql and its _rollback.sql, neither applied by this file
   leads     rechecks in kb/program_outcomes_leads.json, from the receipts of every round
 
+A LIST A RECORD HOLDS IN PART (--partial, S881). A round leaves such a record alone. Here each one was read beside the set
+the college prints for the same program and the same award, and kb/program_outcomes_partial.json holds the verdict. The
+printed set takes the place of the shorter list, or one entry that ran several outcomes together comes apart into them,
+word for word. A department's list and another award's set never do. The receipt (..._plo_partial_s881.json) names every
+outcome the record held and the printed set lacks; the SQL writes only while each row still holds the list that was read,
+and its rollback gives that list back. To complete another list, add its row to the table and name its reason.
+
     python3 kb/_program_outcomes_add.py --round 1            # write the records, the receipts and the SQL
     python3 kb/_program_outcomes_add.py --round 1 --check    # fail when one of them no longer matches
-    python3 kb/_program_outcomes_add.py --check              # the same, for every round
-Guard: tests/program_outcomes_add_test.py.
+    python3 kb/_program_outcomes_add.py --partial            # complete the lists the table names; --check as above
+    python3 kb/_program_outcomes_add.py --check              # the same, for every round and the partial lists
+Guards: tests/program_outcomes_add_test.py, tests/program_outcomes_partial_test.py.
 """
 from __future__ import annotations
 
