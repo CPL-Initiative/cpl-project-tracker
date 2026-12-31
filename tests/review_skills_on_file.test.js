@@ -21,9 +21,9 @@ function check(name, ok, detail) { results.push([name, !!ok, detail]); }
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 
 // The page's own key, taken out of the page's code, never restated here.
-const src = (fs.readFileSync("library/adopt/adopt.js", "utf8").match(/\n {2}function skillsKey\(c\) \{\n[\s\S]*?\n {2}\}\n/) || [""])[0];
-check("the page's own skillsKey is in library/adopt/adopt.js", /return n\(c\.i\) \+ "\|" \+ n\(c\.t\);/.test(src));
-const skillsKey = src ? new Function("return (" + src.trim() + ");")() : () => "";
+const KEY = require("../credential_key.js");
+check("the page asks the one key function (credential_key.js)", /function skillsKey\(c\) \{ return window\.CPL_CREDENTIAL_KEY\.key\(c\.i, c\.t\); \}/.test(fs.readFileSync("library/adopt/adopt.js", "utf8")));
+const skillsKey = (c) => KEY.key(c.i, c.t);
 
 const review = read("library/adopt/adopt_data.json").review || [];
 const shipped = read("library/adopt/credential_skills.json").skills;

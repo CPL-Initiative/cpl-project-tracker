@@ -37,8 +37,10 @@ const sorted = (L) => L.every((x, i) => i === 0 || (courses(L[i - 1]) == null ? 
   check("(C) ⭐ a stage never sorts the list", stages.some((s, i) => i && s < stages[i - 1]), stages);
 
   /* ── (F) the conversions, over small files ── */
+  // The builder's own count: the committed kb/status/commons.json that skills.n reads is main's to rebuild, so it may be older than this tree.
+  const NO_SKILLS = JSON.parse(require("child_process").execFileSync("python3", ["-c", "import json, sys; sys.path.insert(0, 'kb'); import _build_commons_status as B; f = B.building_credentials('.')['facts']; print(json.dumps(f['credentials'] - f['with_issuer_skills']))"], { encoding: "utf8" }));
   const Z = SIZES.load(process.cwd(), {}), real = Z.of({ noSkills: true }), skills = by("skills");
-  check("(F) ⭐ the credentials with no skills are compared as courses, never as credentials", skills && skills.n > 1000 && skills.size.by === "credentials" && skills.size.items === skills.n && courses(skills) < skills.n
+  check("(F) ⭐ the credentials with no skills are compared as courses, never as credentials", skills && skills.n > 1000 && skills.size.by === "credentials" && skills.size.items === NO_SKILLS && courses(skills) < skills.n
     && real.courses === courses(skills), skills && [skills.n, skills.size]);
   check("(F) it says how many of them reach a course", skills && skills.size.matched > 0 && skills.size.matched < skills.size.items, skills && skills.size);
   const titles = [].concat(...J("kb/it_ai_credential_catalog.json").credentials.map((c) => (c.map || {}).titles || [])).filter((x) => typeof x === "string"), sized = titles.filter((x) => Z.of({ credentials: [[x]] })), t = sized[0];

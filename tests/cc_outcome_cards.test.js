@@ -33,7 +33,7 @@ function mount(saved, onFile, counted) {   /* counted: the database says how man
     return Promise.resolve({ ok: t != null, status: t == null ? 404 : 200, headers: { get: (h) => (counted && live && live.length && /content-range/i.test(h) ? "0-" + (live.length - 1) + "/" + live.length : null) }, text: () => Promise.resolve(t || ""),
       json: () => (t == null ? Promise.reject(new Error("404")) : Promise.resolve().then(() => JSON.parse(t))) });
   };
-  const s = w.document.createElement("script"); s.textContent = read("commons_canonical_lists.js"); w.document.body.appendChild(s);
+  const s = w.document.createElement("script"); s.textContent = read("credential_key.js") + "\n" + read("commons_canonical_lists.js"); w.document.body.appendChild(s);
   const $ = (q) => w.document.querySelector(q), $$ = (q) => Array.from(w.document.querySelectorAll(q)), L = w.CPL_CANONICAL_LISTS;
   const settle = async () => { for (let i = 0; i < 12; i++) await new Promise((r) => setTimeout(r, 15)); };
   const go = async (tab) => {

@@ -42,6 +42,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import _mid_outcomes_compare as compare  # noqa: E402  (members with the C-ID folds, the college names repaired)
 import alias_chain  # noqa: E402
+from credential_key import credential_key  # noqa: E402  (the key every reader of the issuers' skills file asks for)
 
 INPUTS = os.path.join("kb", "reference", "review_matches")
 SKILLS = os.path.join("library", "adopt", "credential_skills.json")
@@ -74,14 +75,6 @@ def load(root, rel):
 def plain(text):
     """A text with its spaces single, the only change ever made to a quote."""
     return re.sub(r"\s+", " ", str(text or "")).strip()
-
-
-def skills_key(issuer, title):
-    """The page's own lookup into credential_skills.json (skillsKey in library/adopt/adopt.js)."""
-    def fold(x):
-        x = re.sub("[\u00ae\u2122\u00a9]", "", str(x or "").lower().replace("&", "and"))
-        return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9+#]+", " ", x)).strip()
-    return fold(issuer) + "|" + fold(title)
 
 
 def number(units):
@@ -179,7 +172,7 @@ def build(root=ROOT):
     matches, waiting = {}, {}
     for r in review:
         doc = inputs.pop(r["k"], None)
-        filed = [[s[0], s[2]] for s in (on_file.get(skills_key(r["i"], r["t"])) or {}).get("s") or []]
+        filed = [[s[0], s[2]] for s in (on_file.get(credential_key(r["i"], r["t"])) or {}).get("s") or []]
         if not doc:
             waiting[r["k"]] = ("The issuer's skills are on file. The courses have not been read against them yet." if filed else
                                "The issuer's skills are not on file yet.")

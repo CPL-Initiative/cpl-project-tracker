@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import exhibit_ai_checked as AIC  # noqa: E402
 import who_gives_credit  # noqa: E402
 from _build_exhibits_related import reference_rows, worked_on  # noqa: E402
+from credential_key import credential_key  # noqa: E402
 
 SCHEMA = 1
 OUT = "kb/status/commons.json"
@@ -796,7 +797,7 @@ def issuer_skills(root, catalog):
         panel = {}
 
     def lists(r):
-        x = panel.get(("%s|%s" % (r.get("issuer") or "", r.get("name") or "")).lower()) or {}
+        x = panel.get(credential_key(r.get("issuer"), r.get("name"))) or {}
         return bool(r.get("skills")) or (x.get("t") in ("A", "B") and bool(x.get("s")))
 
     mine = {r.get("id"): r for r in catalog["credentials"] if lists(r)}

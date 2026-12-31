@@ -120,7 +120,7 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
   const parked = { generated_at: "2026-12-25T00:00:00Z", order_of_operations: { stages: [], gates: {}, cards: [] }, card_items: [], items: [{ id: "programs", name: "Programs to rule on", card: "programs", pillar: "Collect",
     list: "parked", metric: "3 programs", n: 3, to: "#program-requirements/list", parked: [{ k: "hold", n: 3, status: "parked", to: "#program-requirements/list" }] }] };
   const desk = load("#commons/lists/assist", { files: { "kb/status/priority_items.json": parked } });
-  desk.w.eval(fs.readFileSync("commons_canonical_lists.js", "utf8"));
+  desk.w.eval(fs.readFileSync("credential_key.js", "utf8")); desk.w.eval(fs.readFileSync("commons_canonical_lists.js", "utf8"));
   await desk.M.boot(); await settle();
   desk.d.querySelector("#ccol-ai-park-b").click(); await settle();
   desk.d.querySelector('#ccol-ai a[href="#program-requirements/list"]').dispatchEvent(new desk.w.MouseEvent("click", { bubbles: true, cancelable: true }));

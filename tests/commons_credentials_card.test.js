@@ -26,6 +26,7 @@
 // Run from repo root: `npm test` (or `node tests/commons_credentials_card.test.js`).
 const fs = require("fs");
 const B = require("../scripts/build_priority_items.js");
+const CREDENTIAL_KEY = require("../credential_key.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -126,9 +127,11 @@ async function built(files) {
   /* Two files hold skills an issuer published: the catalog, and the Credential Catalog panel's, whose A and B entries count (issuer_skills in the
      builder). */
   const PANEL = J("library/adopt/credential_skills.json").skills;
-  const panelHas = (r) => { const x = PANEL[((r.issuer || "") + "|" + (r.name || "")).toLowerCase()] || {}; return (x.t === "A" || x.t === "B") && !!(x.s && x.s.length); };
+  const panelHas = (r) => { const x = PANEL[CREDENTIAL_KEY.key(r.issuer, r.name)] || {}; return (x.t === "A" || x.t === "B") && !!(x.s && x.s.length); };
   const once = (has) => new Set(rows.filter(has).map((r) => r.id)).size, own = once((r) => r.skills), either = once((r) => r.skills || panelHas(r));
-  check("(C7) ⭐ the skills count is the rows either issuer file holds skills for, each once", either > own && real.with_issuer_skills === either && CAT._stats.with_issuer_skills === own,
+  // Asked of the builder: the committed kb/status/commons.json is main's to rebuild, so it may be older than the files this tree holds.
+  const BUILT = JSON.parse(require("child_process").execFileSync("python3", ["-c", "import json, sys; sys.path.insert(0, 'kb'); import _build_commons_status as B; print(json.dumps(B.building_credentials('.')['facts']['with_issuer_skills']))"], { encoding: "utf8" }));
+  check("(C7) ⭐ the skills count is the rows either issuer file holds skills for, each once", either > own && real.with_issuer_skills > own && BUILT === either && CAT._stats.with_issuer_skills === own,
     real.with_issuer_skills + " vs " + either);
 
   const failed = results.filter((r) => !r[1]);

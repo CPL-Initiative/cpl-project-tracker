@@ -5100,19 +5100,19 @@
       return c ? function () { goTo({ college: college, cred: c.t }); } : null;
     });
   }
-  /* The skills published for a credential, keyed on its issuer and name as the Credential Catalog keys them (adopt.js). One
+  /* The skills published for a credential, under the key every page asks for them by (credential_key.js). One
      filed under another issuer's name answers where it alone has the credential's: the NREMT exam's skills for the EMT
      certification stand under an adult school's course (2026-12-30). */
   var skillsRead = null;
   function issuerSkills(c) {
-    function plain(x) { return String(x || "").toLowerCase().replace(/&/g, "and").replace(/[\u00ae\u2122\u00a9]/g, "").replace(/[^a-z0-9+#]+/g, " ").trim(); }
     if (!skillsRead) {
-      skillsRead = window.fetch("library/adopt/credential_skills.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+      var keyed = new Promise(function (ok, no) { assistLoadFile("credential_key.js", "CPL_CREDENTIAL_KEY", function (held) { if (held) ok(); else no(new Error("credential_key.js did not load")); }); });
+      skillsRead = Promise.all([window.fetch("library/adopt/credential_skills.json", { cache: "no-cache" }), keyed]).then(function (x) { if (!x[0].ok) throw new Error("HTTP " + x[0].status); return x[0].json(); });
       skillsRead.catch(function () { skillsRead = null; });   // the next page asks again
     }
     return skillsRead.then(function (d) {
-      var all = d && d.skills || {}, own = "|" + plain(c.t), named = Object.keys(all).filter(function (k) { return k.slice(-own.length) === own; });
-      return all[plain(c.i) + own] || (named.length === 1 ? all[named[0]] : null);
+      var K = window.CPL_CREDENTIAL_KEY, all = d && d.skills || {}, own = "|" + K.fold(c.t), named = Object.keys(all).filter(function (k) { return k.slice(-own.length) === own; });
+      return all[K.key(c.i, c.t)] || (named.length === 1 ? all[named[0]] : null);
     });
   }
   // Every program once, in its pathway or alone, for a search (kb/_build_program_ladders.py); null where it could not be read.
