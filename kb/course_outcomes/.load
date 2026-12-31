@@ -1,4 +1,4 @@
-host=elumen_cabrillo
-kind=missing
-slugs=cabrillo
-run=2026-12-31T20:43Z S881 Cabrillo College: the objectives and SLOs its courses lack, from read 53005499503
+host=elumen_dvc
+kind=missing_slo
+slugs=diablo_valley
+run=2026-12-31 S881 Diablo Valley College: the SLOs its courses lack, from read 53032948107
