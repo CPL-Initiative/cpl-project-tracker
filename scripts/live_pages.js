@@ -14,13 +14,15 @@ const BASE = "https://cpl-initiative.github.io/cpl-project-tracker/", EMAIL = "[
 const clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
 const reads = (method) => /^(GET|HEAD|OPTIONS)$/.test(method);
 
-// Runs in the page: masks every address, then gives the words of the part the row names, a letter's included.
+// Runs in the page: masks every address, then gives the words of the part the row names, a letter's included. A drop-down
+// counts for what it is set to, so a college on its list is never read as a college on the page.
 function look([root, email]) {
   const R = new RegExp(email, "g"), w = document.createTreeWalker(document.body, 4), hide = (t) => t.replace(R, "[email]");
   for (let n; (n = w.nextNode());) if (n.nodeValue.search(R) >= 0) n.nodeValue = hide(n.nodeValue);
   document.querySelectorAll("textarea, input").forEach((x) => { if (x.value.search(R) >= 0) x.value = hide(x.value); });
-  const at = document.querySelector(root) || document.body;
-  return { words: [at.innerText].concat([...at.querySelectorAll("textarea")].map((x) => x.value)).join(" "), sideways: document.documentElement.scrollWidth - innerWidth };
+  const at = document.querySelector(root) || document.body; let said = at.innerText;
+  at.querySelectorAll("select").forEach((x) => { said = said.split([...x.options].map((o) => o.text).join("\n")).join(x.selectedIndex < 0 ? "" : x.options[x.selectedIndex].text); });
+  return { words: [said].concat([...at.querySelectorAll("textarea")].map((x) => x.value)).join(" "), sideways: document.documentElement.scrollWidth - innerWidth };
 }
 // The verdict on what a page said: the patterns it misses and the ones it must never hold.
 function judge(row, words) {
@@ -58,10 +60,12 @@ async function visit(browser, row, base, out, i) {
     const first = page.getByText("Begin the day"); await page.waitForTimeout(1500); if (await first.count()) await first.first().click();
     got.settled = await settle();
     for (const step of row.steps || []) { await act(page, step); got.settled = await settle(); }
+  } catch (e) { got.note = clean(e.message).slice(0, 240); }
+  try {   // a page that stopped on the way files what it showed too
     const seen = await read(), words = clean(seen.words), v = judge(row, words);
-    Object.assign(got, v, { sideways: seen.sideways, ok: !v.missing.length && !v.found.length && seen.sideways <= 1 && !errors.length, words: words.slice(0, 700), picture: String(i + 1).padStart(2, "0") + ".jpg" });
+    Object.assign(got, v, { sideways: seen.sideways, ok: !got.note && !v.missing.length && !v.found.length && seen.sideways <= 1 && !errors.length, words: words.slice(0, 1200), picture: String(i + 1).padStart(2, "0") + ".jpg" });
     await page.screenshot({ path: path.join(out, got.picture), type: "jpeg", quality: 60, fullPage: true });
-  } catch (e) { got.ok = false; got.note = clean(e.message).slice(0, 240); }
+  } catch (e) { got.ok = false; got.note = got.note || clean(e.message).slice(0, 240); }
   await ctx.close();
   return Object.assign(got, { ms: Date.now() - t0, errors, stopped: [...new Set(stopped)] });
 }

@@ -145,11 +145,13 @@
    "name": "A sister college's outcomes on a program: Madera College 39725",
    "at": "#cpl-pathways/college/Madera College/record/39725",
    "must": [
-    "BA 27",
-    "Reedley"
+    "Learning outcomes at Reedley College"
    ],
    "never": [
     "did not load"
+   ],
+   "steps": [
+    "BA 27"
    ]
   },
   {
@@ -194,7 +196,7 @@
    "at": "#cpl-pathways/credential/Phlebotomy technician (CPT1)",
    "must": [
     "Phlebotomy",
-    "\\d+ colleges",
+    "Colleges that teach it",
     "Request"
    ],
    "never": [
@@ -206,8 +208,8 @@
    "at": "library/adult-ed-cpl-starting-points/",
    "root": "body",
    "must": [
-    "adult education and noncredit training",
-    "Cerritos College"
+    "adult education and noncredit training into college credit",
+    "exhibits"
    ],
    "never": [
     "did not load"

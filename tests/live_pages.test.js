@@ -15,6 +15,11 @@ Object.defineProperty(d.window.HTMLElement.prototype, "innerText", { get() { ret
 const seen = d.window.eval("(" + L.look.toString() + ")")(["main", L.EMAIL]);
 check("⭐ no address is filed: text and letter are masked in the page itself", !/@/.test(seen.words) && (seen.words.match(/\[email\]/g) || []).length >= 3 && !/@/.test(d.window.document.querySelector("textarea").value), seen);
 
+const e = new JSDOM('<main><select><option>Citrus College</option><option selected>Every college</option></select><p>Fire Technology</p></main>', { runScripts: "outside-only" });
+Object.defineProperty(e.window.HTMLElement.prototype, "innerText", { get() { return "Citrus College\nEvery college\nFire Technology"; } });
+const drop = e.window.eval("(" + L.look.toString() + ")")(["main", L.EMAIL]).words;
+check("⭐ a college on a drop-down is never read as a college on the page", !/Citrus/.test(drop) && /Every college\s+Fire Technology/.test(drop), drop);
+
 const row = { must: ["cal-getc", "All \\d+ courses"], never: ["to reconcile"] };
 check("a page that says all it must, and nothing it must not, passes", JSON.stringify(L.judge(row, "Cal-GETC. All 37 courses")) === '{"missing":[],"found":[]}');
 check("⭐ a missing word and a forbidden one are each named", JSON.stringify(L.judge(row, "Cal-GETC, Citrus College's to reconcile")) === '{"missing":["All \\\\d+ courses"],"found":["to reconcile"]}', L.judge(row, "Cal-GETC, Citrus College's to reconcile"));
