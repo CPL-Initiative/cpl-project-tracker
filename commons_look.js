@@ -40,12 +40,42 @@
     TABS.map(function (t) { return t + " .glass"; }).join(", ") + " { background:var(--cmn-surface); -webkit-backdrop-filter:none; backdrop-filter:none; border-color:var(--cmn-line); }"
   ].join("\n");
   var FONT_HREF = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
+  /* Open figures: the one style for the row of figures at the head of a COBI view, as on COBI's own page: a large serif number straight on the
+     page, its word under it, and no box (December 31, 2026: "the unboxed simplicity of your cobi metrics", still "clickable as filters").
+     A view gives the row the class cpl-figs and draws no figure of its own. Each child is one figure: its number is a b, .n or .cpl-fig-n (what
+     follows it, "of 118", a small; a date adds .cpl-fig-date), its word .l, .cpl-fig-l or the span after a b, and a quiet line under them .s. A figure that filters or opens
+     something is a button or a link and its number takes the link color; the one in use says aria-pressed="true" and keeps a bar under it; a
+     figure with nowhere single to go stays plain. A long row adds cpl-figs-grid and stands in even columns. */
+  var FIGS = [
+    ".cpl-figs { --fig-act:var(--cobalt); --fig-ink:var(--text-strong); --fig-soft:var(--text-muted); --fig-serif:'Playfair Display', Georgia, serif; display:flex; flex-wrap:wrap; align-items:start; justify-items:start; gap:20px clamp(24px, 3vw, 46px); margin:0 0 22px; padding:0; list-style:none; }",
+    "#tab-commons .cpl-figs { --fig-act:var(--cmn-link); --fig-ink:var(--cmn-heading); --fig-soft:var(--cmn-muted); }",
+    ["#tab-commons"].concat(TABS).map(function (t) { return t + " .cpl-figs"; }).join(", ") + " { --fig-serif:var(--cmn-serif); }",
+    ".cpl-figs-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(11.5rem, 1fr)); }",
+    ".cpl-figs > * { display:flex; flex-direction:column; align-items:flex-start; gap:4px; box-sizing:border-box; min-width:24px; min-height:24px; max-width:14rem; margin:0; padding:0 0 6px; border:0; border-bottom:3px solid transparent; border-radius:0; background:none; box-shadow:none; color:var(--fig-ink); font:inherit; text-align:left; text-decoration:none; }",
+    ".cpl-figs > :is(a, button) { cursor:pointer; }",
+    ".cpl-figs > * > :is(b, .n, .cpl-fig-n) { display:block; font-family:var(--fig-serif); font-size:clamp(1.9rem, 2.6vw, 2.6rem); font-weight:600; line-height:1; letter-spacing:-.012em; font-variant-numeric:lining-nums; color:inherit; }",
+    ".cpl-figs > :is(a, button) > :is(b, .n, .cpl-fig-n) { color:var(--fig-act); }",
+    ".cpl-figs > * > :is(b, .n, .cpl-fig-n) > small { font-size:.5em; letter-spacing:0; white-space:nowrap; }",
+    ".cpl-figs > * > .cpl-fig-date { font-size:1.45rem; line-height:1.25; }",
+    ".cpl-figs > * > :is(.l, .cpl-fig-l, b + span) { display:block; font-size:.92rem; font-weight:600; line-height:1.3; }",
+    ".cpl-figs > * > .s { display:block; font-size:.86rem; line-height:1.4; color:var(--fig-soft); }",
+    ".cpl-figs > :is(a, button):is(:hover, :focus-visible) > :is(.l, .cpl-fig-l, b + span) { text-decoration:underline; text-underline-offset:3px; }",
+    ".cpl-figs :is(a, button):focus-visible { outline:2px solid var(--fig-act); outline-offset:4px; border-radius:2px; }",
+    ".cpl-figs > [aria-pressed=\"true\"] { border-bottom-color:var(--fig-act); }",
+    /* Windows' high contrast paints a clear border; only the figure in use keeps its bar there. */
+    "@media (forced-colors: active) { .cpl-figs > * { border-bottom-color:Canvas; } .cpl-figs > [aria-pressed=\"true\"] { border-bottom-color:Highlight; } }",
+    /* On a phone the figures stand in two even columns. */
+    "@media (max-width: 560px) { .cpl-figs { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:18px 20px; } .cpl-figs > * { max-width:none; } }"
+  ].join("\n");
   function install() {
     if (document.getElementById("cmn-look")) return;
-    var s = document.createElement("style");
+    var s = document.createElement("style"), f = document.createElement("style");
     s.id = "cmn-look";
     s.textContent = CSS;
     document.head.appendChild(s);
+    f.id = "cpl-figs-css";
+    f.textContent = FIGS;
+    document.head.appendChild(f);
     if (!document.getElementById("cmn-font")) {
       var l = document.createElement("link");
       l.id = "cmn-font"; l.rel = "stylesheet"; l.href = FONT_HREF;
@@ -53,5 +83,5 @@
     }
   }
   install();
-  window.CPL_COMMONS_LOOK = { TABS: TABS, CSS: CSS, LIGHT: LIGHT, DARK: DARK, REMAP: REMAP, install: install };
+  window.CPL_COMMONS_LOOK = { TABS: TABS, CSS: CSS, FIGS: FIGS, LIGHT: LIGHT, DARK: DARK, REMAP: REMAP, install: install };
 })();
