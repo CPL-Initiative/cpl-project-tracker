@@ -1,0 +1,159 @@
+Course Outline
+Catalog Information:
+Effective:
+2024 Summer Semester
+PHSCI 1 Conceptual Physical Science 3.000 Units
+This course is an introduction to the physical sciences for the student with a limited science background. Topics include physics, chemistry, meteorology, geology, and astronomy. (UC, CSU)
+Prerequisites
+Successful completion of Beginning Algebra or appropriate placement as determined by the college’s multiple measures assessment process.
+Authorized Discipline(s):
+Earth Science
+Physics/Astronomy
+Grade Options A-F or Inc.
+TOP Code (CB03)
+1901.00 - Physical Sciences, General
+CIP Code
+SAM Code (CB09)
+E - Non-Occupational
+Type	Units	In-Class Hours	Outside-of-Class Hours	Total Student learning Hours
+Lecture	3.00	54.00	108.00	162.00
+Laboratory	0.00	0.00	0.00	0.00
+Total	3.00	54.00	108.00	162.00
+TBA Lab Hrs: Min
+TBA Lab Hrs: Max
+Course Repeatability: No
+Course Content:
+Lecture Content
+Introduction
+Nature of science
+Mathematics in the sciences
+Scientific method
+Limitations of science
+Physics
+Motion and Equilibrium
+Newton's laws of motion
+Momentum and Energy
+Universal Law of Gravitation, Projectiles, and Satellites
+Fluid Mechanics
+Heat and Thermodynamics
+Electicity and Magnetism
+Waves and Sound
+Light
+Chemistry
+Atomic Structure, Elements, and the Periodic Table
+Atomic Nucleus and Radioactivity
+Physical and Chemical Properties and Chemical Compounds
+Chemical Bonds
+Mixtures
+Chemical Equations, Atomic and Molecular masses, Chemical Reactions
+Acid-Base Reactions
+Basics of Organic Chemistry
+Geology
+Rocks and Minerals
+Geologic History of the Earth in Rocks
+Plate Tectonics and Earth's Interior Structure
+The Hydrologic Cycle, Ground Water, and Surface Water
+Earth's Oceans, Atmosphere, and Climate
+Weather
+Astronomy
+The Solar System
+Stars and Galaxies
+Lab Content
+Course Objectives:
+Upon successful completion of this course, the student will be able to:
+Demonstrate an understanding of contemporary information in the field through participation in lecture discussions and/or by means of clear analytical written expression.
+Demonstrate the ability to synthesize an accurate perspective of the laws of physical science from the specific details presented in lectures and reading references.
+Solve a number of quantitative problems using simple algebraic equations that express fundamental laws in physics, chemistry, and astronomy.
+Demonstrate the ability to write elementary chemical equations and balance them through the level of Double Replacement and Acid Base neutralization.
+Demonstrate critical analysis of the methods of science:  hypothesis, experimental test, theory, experimental verifications, Law of Nature.
+Course Learning Outcomes:
+Upon successful completion of this course, the student will be able to:
+Demonstrate the ability to memorize, recollect, and use fundamental scientific terminology spanning the physical sciences.
+Demonstrate the ability to think critically to solve simple problems in the physical sciences.
+Methods of Instruction:
+Methods of instruction may include, but are not limited to, the following: (from methods of instruction data page).
+Lecture
+Methods of Evaluation:
+A student's grade will be based on a required final examination and multiple measures of performance including critical thinking. These methods may include, but are not limited to the following:
+Other Method of Evaluation
+Weekly quizzes will be given which tests a student's knowledge and understanding of the material covered during each lecture week. The quizzes will consist of vocabulary drill, simple algebraic problems in physics or astronomy, balancing of chemical equations, or conceptual-type questions in any of the subject matter covered.
+
+Assignments from the text to ensure a student is performing the necessary reading and possessing the proper understanding of the material covered.
+
+Term exams will follow the format of quizzes, but completed after a longer period of time. Testing will be carried out using multiple choice, fill-in-the-blank, true/false, or short essay type question formats.
+Textbooks:
+Textbooks:
+
+Paul Hewitt, John Suchocki, Leslie Hewitt. Conceptual Physical Science 6th or current edition. Pearson. 2017.
+
+Manuals: None
+
+Periodicals: None
+
+Sample Assignments:
+Reading:
+
+ 
+
+All required reading will be done from the text and lecture notes. Extra reading, outside of these two sources, will be required when doing research papers. Students will have a reading assignment each week taken from the text. The assignment will cover topics outlined in the curriculum. An example of such a reading topic would be Newton's laws of motion as applied to simple one dimensional motion.
+Writing:
+
+ 
+
+A student will be asked to write short compositions or answer short essay type questions on various topics in the areas of physics, chemistry, geology, and astronomy.
+Out-of-Class:
+
+Problem Solving
+
+A student will solve simple algebraic problems related to fundamental laws of physics in such areas as motion, momentum, energy, heat and temperature, etc.
+A student will balance simple chemical equations that involve oxidation, reduction, and acid-base reactions.
+A student will compare astronomical distances and sizes through use of simple ratios.
+Distance Education:
+Will any part of this class be taught online?
+Yes
+Choose ONE of the following options:
+Online and Hybrid allowed
+Online and HybridBy choosing this option, it means that this course can be offered in both fully online and hybrid formats. This option offers the greatest flexibility for scheduling courses.
+Choose which part of the course will be online:
+Note: When choosing an emergency only component you are agreeing to: DE-only instruction of class component will only be implemented if a government-declared or district-declared emergency makes in-person instruction infeasible or impossible.
+Lecture
+Online allowed
+Lab
+Not Applicable
+Accessibility
+All course materials must be accessible to students with disabilities. Title 5 requires that distance education in the California Community Colleges is subject to the requirements of the federal Americans with Disabilities Act and section 508 of the Rehabilitation Act of 1973.
+
+What steps will be taken to ensure course content and assignments are ADA compliant? (select all that apply) The choices here represent the basic actions to complete that will help make your course accessible to students with disabilities. It is recommended to choose all of them.
+All images in the course have written descriptions
+All videos are close-captioned
+All headers are consistent and can be read by electronic readers
+Alternative accessible assignments are available
+Other No
+Professor-Initiated Interaction
+Regular Substantive Interaction (RSI) between the instructor and students is mandated in Title 5 for all Distance Education courses, regardless of whether the course is fully online or delivered as a hybrid. In the case of a hybrid, regular substantive interaction - initiated by the instructor-must occur in the online portion of the class. Title 5 states that courses taught online must have a minimum of two of the following five interactions types present in the course. Please indicate which instructor-initiated interactions will be present in this course Must select a minimum of 2:
+Instructors facilitate discussions about course content or competencies
+Instructors answer questions about course content
+Instructors assess student work, providing actionable feedback to help students improve their performance in the course
+Instructors provide instruction, either through live or recorded lectures or written resources created by the instructor (for example, an instructor-created video or written summary of what students will encounter in a publisher platform or OER textbook)
+Student-to-Student Interaction
+Regular interaction among students is mandated in Title 5. This is necessary to design a collaborative, student-centered environment in which a community of learners is created. How will course outcomes and regular contact among students, either synchronously or asynchronously, be achieved in this course?
+
+Check all that apply:
+Discussions
+Student Lounges/Chat Rooms
+Group Assignments
+Other No
+Comparable Courses:
+Community College Course
+Modesto Junior College
+CONCEPTUAL PHYSICAL SCIENCE: A HANDS-ON APPROACH
+PHSCI 180
+UC
+CSU
+California State University, Long Beach
+Introduction to the Physical Sciences
+PHSC 112
+Board of Trustees Approval Date:
+12/12/2023
+Other Instructional Materials:
+MasteringPhysics Student Access kit - This is usually bought with the prescribed text as a bundle, but can be bought separately. It contains a code that allows registration for the publisher's online site, where pre-packaged exercises, weekly quizzes, and sometimes term exams are assigned and done.

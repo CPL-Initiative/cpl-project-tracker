@@ -1,0 +1,219 @@
+Course Outline
+Catalog Information:
+Effective:
+2025 Summer Semester
+HORT 1 Environmental Horticulture 4.000 Units
+This course provides an introduction to the relationship between plant growth and the environment, emphasizing the application of science, art, and technology in the production of plants. Topics cover basic principles of botany and include plant anatomy, physiology, growth, and development; botanical nomenclature and plant classification; plant genetics, reproduction, and propagation; climate, soil, and water; as well as health threats to food, fiber, ornamental, and native plants. This course is useful for any student interested in plants and is required for first-year horticulture majors. (HBCU, UC, CSU)
+Authorized Discipline(s):
+Ornamental Horticulture
+Grade Options A-F or Inc.
+TOP Code (CB03)
+0109.00 - Horticulture*
+CIP Code
+SAM Code (CB09)
+D - Possibly Occupational
+Type	Units	In-Class Hours	Outside-of-Class Hours	Total Student learning Hours
+Lecture	3.00	54.00	108.00	162.00
+Laboratory	1.00	54.00	0.00	54.00
+Total	4.00	108.00	108.00	216.00
+TBA Lab Hrs: Min
+TBA Lab Hrs: Max
+Course Repeatability: No
+Course Content:
+Lecture Content
+Plant Diversity
+Diversity and Evolution
+Classification and Botanical Nomenclature
+Plant Structure
+Life Cycles
+Roots
+Stems
+Leaves
+Flowers, Fruits, and Seeds
+Internal Organs and Functions
+Requirements of Plant Growth
+Light
+Air
+Water
+Nutrients
+Climate 
+Soils and Container Media
+Properties of soils
+Soil reactions
+Plant Propagation
+Seeds
+Cuttings
+Hormones
+Plant breeding and genetics 
+Planting and Care
+Planting 
+Transplanting 
+Pruning and maintaining 
+Irrigation and Fertilization
+Plant requirements
+Deficiency symptoms
+Methods and techniques of application
+Application rates
+Fertilizer schedules
+Integrated Pest Management
+Pest and Disease Damage Identification
+Damage Assessment
+Control Measures
+Climate Control Structures
+Greenhouses
+Propagation units
+Systems and Technology - heating, cooling, irrigation/mist, nutrients
+Plants in the Landscape
+Landscape trees
+Shrubs
+Vegetables
+Vines and Ground covers
+Annuals and Perennials
+Designing the Landscape
+Conservation and Sustainability
+Resource Conservation
+Biodiversity
+
+Laboratory Activities
+
+Tools, technology, and equipment
+Safe handling of equipment and pesticides
+Plant collection and identification 
+Water, pH, and fertilization
+Growth trials
+Propagation
+DNA extraction
+Pollinator monitoring
+Germination and pollination
+Insect collection and identification
+Lab Content
+Course Objectives:
+Upon successful completion of this course, the student will be able to:
+Understand how the environmental horticulture industry relies on the study of natural systems and resources. 
+Identify the various branches science and industry represented in the horticulture field. 
+Identify and implement common tools, technology, and equipment relative to horticulture.
+Identify the primary anatomical structures of plants and describe their functions.
+Understand how celluar division influences sexual and asexual propagation and perform both methods.
+Compare the growth effects of different soil-less media formulations using the scientific method.
+Explain how plant processes such as photosynthesis, respiration, and transpiration are maximized to support plant growth. 
+Demonstrate the ability to calculate, measure, mix, and apply fertilizers based on plant requirements.
+Recognize pest, disease, and abiotic disorders by identifying characteristics of plant health and lifecycles.
+Identify the various types of climate control systems, technologies, and structures.
+Demonstrate an understanding of plant water requirements. 
+Demonstrate an understanding of the techniques and environmental factors involved in planting and maintaining horticultural crops.
+Understand the concepts of plant classification and botanical nomenclature, and successfully indentify 5 plants. 
+Course Learning Outcomes:
+Upon successful completion of this course, the student will be able to:
+Compare and describe botanical growth characteristics of common horticultural plants using principles of plant taxonomy.
+Identify anatomy and morphology of leaves. 
+Extract DNA from a strawberry.
+Develop a watering and fertilization plan for a planting area using crop coefficient models. 
+Methods of Instruction:
+Methods of instruction may include, but are not limited to, the following: (from methods of instruction data page).
+Lab
+Lecture
+Methods of Evaluation:
+A student's grade will be based on a required final examination and multiple measures of performance including critical thinking. These methods may include, but are not limited to the following:
+Essay Examinations
+Problem-Solving Examinations
+Reports
+Essays
+Research Papers
+Projects
+Skills Demonstrations
+Equipment Usage Demonstrations
+Quizzes
+Homework Assignments
+Classroom Assignments
+Lab Assignments
+Other Method of Evaluation
+Test.
+Written assignments.
+Laboratory.
+
+Textbooks:
+Textbooks:
+
+Chris Bird. The Fundamentals of Horticulture: Theory and Practice 2nd. Cambridge University Press. 2018.
+Jodi Songer Riedel and Elizabeth Driscoll. Horticulture Today 2nd . Goodheart-Wilcox. 2023.
+Richard N. Arteca. Introduction to Horticultural Science 2nd or current. Cengage Learning. 2015.
+
+Manuals:
+
+Tina Candelo Mize. Intro to Environmental Horticulture Lab Manual. SJDC Bookstore 2022
+
+Periodicals: None
+
+Sample Assignments:
+Reading:
+
+Students will read three peer-reviewed articles in horticultural science.
+
+Writing:
+
+ Written lab reports which include an introduction, materials and methods, and results.
+
+Out-of-Class:
+Students will conduct trials comparing growth of plants propagated with and without rooting hormone.
+Students will develop a planting area using construction technology and techniques. 
+Distance Education:
+Will any part of this class be taught online?
+Yes
+Choose ONE of the following options:
+Online and Hybrid allowed
+Online and HybridBy choosing this option, it means that this course can be offered in both fully online and hybrid formats. This option offers the greatest flexibility for scheduling courses.
+Choose which part of the course will be online:
+Note: When choosing an emergency only component you are agreeing to: DE-only instruction of class component will only be implemented if a government-declared or district-declared emergency makes in-person instruction infeasible or impossible.
+Lecture
+Online allowed
+Lab
+Online only in emergencies
+Accessibility
+All course materials must be accessible to students with disabilities. Title 5 requires that distance education in the California Community Colleges is subject to the requirements of the federal Americans with Disabilities Act and section 508 of the Rehabilitation Act of 1973.
+
+What steps will be taken to ensure course content and assignments are ADA compliant? (select all that apply) The choices here represent the basic actions to complete that will help make your course accessible to students with disabilities. It is recommended to choose all of them.
+All images in the course have written descriptions
+All videos are close-captioned
+All headers are consistent and can be read by electronic readers
+Alternative accessible assignments are available
+Other No
+Professor-Initiated Interaction
+Regular Substantive Interaction (RSI) between the instructor and students is mandated in Title 5 for all Distance Education courses, regardless of whether the course is fully online or delivered as a hybrid. In the case of a hybrid, regular substantive interaction - initiated by the instructor-must occur in the online portion of the class. Title 5 states that courses taught online must have a minimum of two of the following five interactions types present in the course. Please indicate which instructor-initiated interactions will be present in this course Must select a minimum of 2:
+Instructors facilitate discussions about course content or competencies
+Instructors answer questions about course content
+Instructors assess student work, providing actionable feedback to help students improve their performance in the course
+Instructors provide instruction, either through live or recorded lectures or written resources created by the instructor (for example, an instructor-created video or written summary of what students will encounter in a publisher platform or OER textbook)
+Student-to-Student Interaction
+Regular interaction among students is mandated in Title 5. This is necessary to design a collaborative, student-centered environment in which a community of learners is created. How will course outcomes and regular contact among students, either synchronously or asynchronously, be achieved in this course?
+
+Check all that apply:
+Discussions
+Student Lounges/Chat Rooms
+Peer-Reviewed Assignments
+Group Assignments
+Other No
+Comparable Courses:
+Community College Course
+Las Positas
+Introduction to Hortculture
+HORT 50
+Community College Course
+Modesto Junior College
+Introduction to Environmental Horticulture Science
+EHS 210
+CSU
+Cal Poly San Luis Obispo
+PLSC
+120
+CSU
+Cal Poly Pomona
+Plant Science I
+PLT1120
+UC
+University of California Santa Cruz
+Introduction to Horticulture
+BIOE-16
+Board of Trustees Approval Date:
+10/01/2024
+Other Instructional Materials:
+Students may be required to provide safety glases and/or hand pruners

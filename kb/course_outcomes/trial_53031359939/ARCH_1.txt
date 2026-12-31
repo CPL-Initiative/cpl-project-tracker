@@ -1,0 +1,149 @@
+Course Outline
+Catalog Information:
+Effective:
+2026 Summer Semester
+ARCH 1 Basic Architectural Drafting 3.000 Units
+This course is an introduction to drafting for the student majoring in architecture, interior design, or construction. Course topics include techniques and skills of drafting and design, introduction to building codes and construction methods, and basic construction documents used to communicate the building process. (CSU)
+Authorized Discipline(s):
+Architecture
+Grade Options A-F or Inc.
+TOP Code (CB03)
+0201.00 - Architecture and Architectural Technology*
+CIP Code
+SAM Code (CB09)
+D - Possibly Occupational
+Type	Units	In-Class Hours	Outside-of-Class Hours	Total Student learning Hours
+Lecture	2.00	36.00	72.00	108.00
+Laboratory	1.00	54.00	0.00	54.00
+Total	3.00	90.00	72.00	162.00
+TBA Lab Hrs: Min 0.000
+TBA Lab Hrs: Max 0.000
+Course Repeatability: No
+Course Content:
+Lecture Content
+Design Philosophy and Principles
+Drafting Equipment
+Types
+Utilization
+Working Drawings
+Exterior elevations
+Drafting techniques
+Materials
+Electrical plan
+Floor plan
+Drafting techniques
+Codes
+Foundation plan
+Drafting techniques
+Types
+Materials
+Design considerations
+Cross sections
+Drafting techniques
+Materials
+Design considerations
+Floor plan design
+Design considerations
+Industry standards
+Energy requirements
+Title 24 standards
+Solar orientation
+Drafting techniques
+ Advanced Drawing and Editing Commands in Computer-Aided Drafting (CAD).
+Lab Content
+Course Objectives:
+Upon successful completion of this course, the student will be able to:
+Manipulate the various drafting tools used by professional draftpersons, consistent with industry standard.
+Construct working drawings as applied to exterior elevations, floor plans, foundation plans and details, and cross sections.
+Analyze and evaluate design problems and construct solutions.
+Mathematically calculate specific design criteria to arrive at an acceptable solution.
+Explain and apply codes and other technical reference material applicable to design problems.
+Execute software commands in Computer Aided Drafting (CAD) according to architectural industry standards.
+Course Learning Outcomes:
+Upon successful completion of this course, the student will be able to:
+Demonstrate the ability to construct simple architectural drawings for several types of views including floor plans, exterior elevations, cross sections, foundation plans, site plans and electrical plans.
+Mathematically calculate specific design criteria to arrive at an acceptable solution.
+Demonstrate an understanding of the manipulation of computer-aided drafting software and be able to execute drawings per professional architectural industry standards.
+Methods of Instruction:
+Methods of instruction may include, but are not limited to, the following: (from methods of instruction data page).
+Lab
+Lecture
+Methods of Evaluation:
+A student's grade will be based on a required final examination and multiple measures of performance including critical thinking. These methods may include, but are not limited to the following:
+Problem-Solving Examinations
+Reports
+Projects
+Classroom Participation
+Quizzes
+Homework Assignments
+Classroom Assignments
+Other Method of Evaluation
+Construction Drawings.
+Technical drawings and projects will be evaluated by the instructor based on professional presentation as expected in the workplace. 
+
+Textbooks:
+Textbooks:
+
+Francis D.K. Ching. Building Construction Illustrated 7th or Current Edition. Wiley. 2025.
+
+Manuals: None
+
+Periodicals: None
+
+Sample Assignments:
+Reading:
+
+A reading assignment may be given each week from the required textbook.  The assigned reading is generally related to the drafting assignment that is scheduled for the week to introduce and strengthen the concepts given in lecture.  In addition, the Instructor may also complement the reading with related handouts and/or internet links.  This may include technical reference material in both written and graphical (drawing) formats.
+
+Writing:
+
+A typical writing assignment may be given each week.  The assignment generally occurs within a quiz, or exam, to evaluate the students understanding of recent lecture, reading assignments, and/or handouts.  Upon completion of the grading, the Instructor will discuss all answers with the students.
+
+Out-of-Class:
+
+A typical out of class (drafting) assignment would include the construction of an architectural drawing to supplied specifications. An example may be a floor plan where students would use drafting equipment to construct the drawing to professional standards. The specifications would be introduced to the student through lecture, handouts, and visual overhead instruction.
+
+Distance Education:
+Will any part of this class be taught online?
+Yes
+Choose ONE of the following options:
+Online and Hybrid allowed
+Online and HybridBy choosing this option, it means that this course can be offered in both fully online and hybrid formats. This option offers the greatest flexibility for scheduling courses.
+Choose which part of the course will be online:
+Note: When choosing an emergency only component you are agreeing to: DE-only instruction of class component will only be implemented if a government-declared or district-declared emergency makes in-person instruction infeasible or impossible.
+Lecture
+Online allowed
+Lab
+Online only in emergencies
+Accessibility
+All course materials must be accessible to students with disabilities. Title 5 requires that distance education in the California Community Colleges is subject to the requirements of the federal Americans with Disabilities Act and section 508 of the Rehabilitation Act of 1973.
+
+What steps will be taken to ensure course content and assignments are ADA compliant? (select all that apply) The choices here represent the basic actions to complete that will help make your course accessible to students with disabilities. It is recommended to choose all of them.
+All images in the course have written descriptions
+All videos are close-captioned
+All headers are consistent and can be read by electronic readers
+Other No
+Professor-Initiated Interaction
+Regular Substantive Interaction (RSI) between the instructor and students is mandated in Title 5 for all Distance Education courses, regardless of whether the course is fully online or delivered as a hybrid. In the case of a hybrid, regular substantive interaction - initiated by the instructor-must occur in the online portion of the class. Title 5 states that courses taught online must have a minimum of two of the following five interactions types present in the course. Please indicate which instructor-initiated interactions will be present in this course Must select a minimum of 2:
+Instructors answer questions about course content
+Instructors provide instruction, either through live or recorded lectures or written resources created by the instructor (for example, an instructor-created video or written summary of what students will encounter in a publisher platform or OER textbook)
+Student-to-Student Interaction
+Regular interaction among students is mandated in Title 5. This is necessary to design a collaborative, student-centered environment in which a community of learners is created. How will course outcomes and regular contact among students, either synchronously or asynchronously, be achieved in this course?
+
+Check all that apply:
+Discussions
+Group Assignments
+Other No
+Comparable Courses:
+Community College Course
+Cuesta Community College
+Introduction to Architectural Practice
+ARCH 242
+CSU
+CSU, Chico
+Construction Graphics
+CMGT 110
+Board of Trustees Approval Date:
+11/18/2025
+Other Instructional Materials:
+AutoCAD Tutorials https://www.solidprofessor.com/

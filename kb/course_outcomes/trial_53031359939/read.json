@@ -1,0 +1,512 @@
+{
+ "run": "53031359939",
+ "index": "kb/course_outline_index/index_53007429947.json",
+ "host": "https://delta.curricunet.com/",
+ "system": "curricunet",
+ "source_kind": "course_outline",
+ "slugs": "san_joaquin_delta",
+ "part": 1,
+ "of": 1,
+ "wanted": 977,
+ "slice": 12,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": null,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2026-12-31T20:16:29Z",
+ "complete": true,
+ "summary": {
+  "read": 12,
+  "shapes": {
+   "paragraph": 2,
+   "list": 10
+  },
+  "status_not_200": 0,
+  "outcomes": 29
+ },
+ "rows": [
+  {
+   "code": "A ELE 70A",
+   "title": "Electrical Apprenticeship I",
+   "course_id": 9097,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/9097?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/9097?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6691,
+   "text_cut": false,
+   "html_chars": 660516,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Demonstrate the basic knowledge of safety procedures required on job sites."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b2322eb48eac443db46057f2927ce9fe",
+   "objectives": [
+    "Describe potential hazards associated with the electrical industry.",
+    "Define the scope of the Occupational Safety and Health Act (OSHA) for the electrical industry.",
+    "Identify and avoid unsafe conditions and unsafe acts, and observe safety laws and regulations on construction job sites.",
+    "Identify and fabricate stubs, kicks, offsets, and bend saddles using electrical metallic tubing (EMT).",
+    "Demonstrate basic wiring devices to specified standards.",
+    "Identify basic electrical materials used on construction job sites.",
+    "Identify basic motorized hand tools used on job sites."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "bd87d8274ded330eae0545b2ff51f12d"
+  },
+  {
+   "code": "ARCH 1",
+   "title": "Basic Architectural Drafting",
+   "course_id": 11485,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11485?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11485?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7688,
+   "text_cut": false,
+   "html_chars": 665608,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Demonstrate the ability to construct simple architectural drawings for several types of views including floor plans, exterior elevations, cross sections, foundation plans, site plans and electrical plans.",
+    "Mathematically calculate specific design criteria to arrive at an acceptable solution.",
+    "Demonstrate an understanding of the manipulation of computer-aided drafting software and be able to execute drawings per professional architectural industry standards."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b07877c6ee3b1e814331aecb1d0cf1ee",
+   "objectives": [
+    "Manipulate the various drafting tools used by professional draftpersons, consistent with industry standard.",
+    "Construct working drawings as applied to exterior elevations, floor plans, foundation plans and details, and cross sections.",
+    "Analyze and evaluate design problems and construct solutions.",
+    "Mathematically calculate specific design criteria to arrive at an acceptable solution.",
+    "Explain and apply codes and other technical reference material applicable to design problems.",
+    "Execute software commands in Computer Aided Drafting (CAD) according to architectural industry standards."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "15cf61d80122e8c4d4250a0247325ad9"
+  },
+  {
+   "code": "BIM 1A",
+   "title": "Beginning Keyboarding ",
+   "course_id": 12286,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/12286?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/12286?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6787,
+   "text_cut": false,
+   "html_chars": 660198,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Meet touch keyboarding target speed and accuracy goals for beginners at 25 Gross Words a Minute (GWAM)."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f07889d253aada2ed4f797e09e4a24a1",
+   "objectives": [
+    "Meet touch keyboarding target speed and accuracy goals for beginners at 25 Gross Words a Minute (GWAM) on a 3-minute typing test with a maximum of 6 or fewer errors.",
+    "Manually compute words per minute and identify number of errors in  typed documents and timed writings.",
+    "Demonstrate touch keyboarding skills on a computer to key  alphabetic, numeric, and most symbol keys using proper keyboarding techniques."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "6814f6027fee818782dc1601058aa26e"
+  },
+  {
+   "code": "COMM 11",
+   "title": "Intracultural Communication",
+   "course_id": 9250,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/9250?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/9250?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8865,
+   "text_cut": false,
+   "html_chars": 665183,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Demonstrate critical thinking skills.",
+    "Demonstrate their knowledge of social movements and ability to apply rhetorical theories."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "80eca5ce42bb2437cae66320c6248ac0",
+   "objectives": [
+    "Define \"diversity consciousness\" within the context of social movement rhetoric.",
+    "Discuss the changing \"cultural landscape\" in the United States and understand the relevance of demographic, social and cultural diversity in relation to social movements within various social and political climates.",
+    "Identify and discuss personal and social barriers to successful intracultural communication in multicultural communities."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "295ed287c1ebc29b8fa641ab0dbc8781"
+  },
+  {
+   "code": "CUL ART 1",
+   "title": "Introduction to Hospitality Industry",
+   "course_id": 11092,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11092?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11092?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7275,
+   "text_cut": false,
+   "html_chars": 663759,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Student will learn the process for resume writing, generating a cover letter.",
+    "The student will do a written critique of a local restaurant."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "530e8545e858265b624446cb19c88391",
+   "objectives": [
+    "Define hospitality and tourism with examples of current industry philosophies.",
+    "Trace the growth and development of the hospitality and tourism industry.",
+    "Describe historical and cultural development and describe various cuisines, including American cuisine.",
+    "Identify professional hospitality organizations and explain purposes and benefits to the industry and to the individual member.",
+    "Outline the organization, structure, and functional areas in various hospitality organizations.",
+    "Evaluate educational requirements to support career opportunities utilizing field trips, guest speakers and other industry resources.",
+    "Discuss/evaluate industry trends as they relate to career opportunities and to the future of the industry."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "64edaec6725432460c1c8b380fcde950"
+  },
+  {
+   "code": "ECE 21",
+   "title": "Child and Adolescent Development",
+   "course_id": 8217,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/8217?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/8217?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7871,
+   "text_cut": false,
+   "html_chars": 664771,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Students will describe cultural, economic, political, and historical contexts that impact children’s development",
+    "Students will explain children’s development from conception through adolescence in the physical, social, emotional, and cognitive domains.",
+    "Students will apply knowledge of development and major theoretical frameworks to child observations."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "3c3dd37b3f956fca0986529395fc1d72",
+   "objectives": [
+    "Summarize major theories of child development.",
+    "Describe the impact of multiple factors on development and wellbeing, including those related to biology, environment, and social interactions.",
+    "Identify the typical progression of development across all domains.",
+    "Differentiate between characteristics of typical and atypical development.",
+    "Apply objective techniques and skills when observing, interviewing, describing, and evaluating behavior in children."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "6d075cea1998792c390ac0502b5b8b54"
+  },
+  {
+   "code": "ENGR 1",
+   "title": "Introduction to Engineering and Technology",
+   "course_id": 11711,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11711?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11711?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8339,
+   "text_cut": false,
+   "html_chars": 669681,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Work in teams to solve engineering design projects using standard design procedures.",
+    "Clearly communicate the solution of basic engineering problems using Given/Find/Solution method.",
+    "Demonstrate knowledge of engineering terminology and units of measure."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9c78dd4043cd8920e7897b855c78f079",
+   "objectives": [
+    "Compare and contrast the academic course and degree requirements for engineering and engineering technology.",
+    "Identify and describe academic pathways to bachelor's degrees.",
+    "Have an understanding of the engineering and technology professions and career opportunities.",
+    "Describe the role of engineers in society and classify the different engineering branches, the functions of an engineer, and the industries in which they work.",
+    "Apply the engineering problem solving approach to a variety of problems.",
+    "Use applications software to solve engineering and technical problems.",
+    "Use engineering techniques to solve common engineering design problems.",
+    "Run computer simulations and computer models.",
+    "Compare laboratory test data to computer simulated results.",
+    "Explain engineering ethical principles and standards.",
+    "Present written and oral reports of the solution to engineering design problems and laboratory results.",
+    "Demonstrate teamwork skills in working on an engineering design team."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "86a41ca611a95b5c6c276e7497905d6d"
+  },
+  {
+   "code": "GEOG 1",
+   "title": "Physical Geography",
+   "course_id": 10993,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10993?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10993?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8721,
+   "text_cut": false,
+   "html_chars": 667208,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Plot coordinates, differentiate between scales, and identify parallels related to seasonality.",
+    "Demonstrate an understanding of how the atmosphere, hydrosphere, lithosphere, and biosphere are all interrelated and rapidly changing as a result of global warming and climate change.",
+    "Create a report about invasive species, their origins, methods of induction, forms of adaptation, and negative impacts on other ecosystems."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "39e857d35cb8e190fd77b734982f5e37",
+   "objectives": [
+    "Demonstrate an understanding of the size, shape, and movements of the Earth in space and their importance to environmental patterns and processes;",
+    "Demonstrate an understanding of the atmospheric, geomorphological, and biotic processes that shape the Earth’s surface environments;",
+    "Demonstrate an understanding of the global distribution of the world’s major climates, ecosystems, and physiographic (landform) features;",
+    "Demonstrate an understanding of basic concepts of physical geography in the analysis of real-world variations in environmental patterns; and",
+    "Demonstrate an understanding of the scientific method and practical experience using the tools and concepts of physical geography (laboratory component).",
+    "Read, identify, and plot coordinates on a world map.",
+    "Analyze and identify the types of distortion present across different map projections."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "750f70de42f38c0cfa78618777847742"
+  },
+  {
+   "code": "HORT 1",
+   "title": "Environmental Horticulture",
+   "course_id": 11116,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11116?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11116?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 9268,
+   "text_cut": false,
+   "html_chars": 675366,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Compare and describe botanical growth characteristics of common horticultural plants using principles of plant taxonomy.",
+    "Identify anatomy and morphology of leaves.",
+    "Extract DNA from a strawberry.",
+    "Develop a watering and fertilization plan for a planting area using crop coefficient models."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0e76f2bf508df116e38aebfc766681c4",
+   "objectives": [
+    "Understand how the environmental horticulture industry relies on the study of natural systems and resources.",
+    "Identify the various branches science and industry represented in the horticulture field.",
+    "Identify and implement common tools, technology, and equipment relative to horticulture.",
+    "Identify the primary anatomical structures of plants and describe their functions.",
+    "Understand how celluar division influences sexual and asexual propagation and perform both methods.",
+    "Compare the growth effects of different soil-less media formulations using the scientific method.",
+    "Explain how plant processes such as photosynthesis, respiration, and transpiration are maximized to support plant growth.",
+    "Demonstrate the ability to calculate, measure, mix, and apply fertilizers based on plant requirements.",
+    "Recognize pest, disease, and abiotic disorders by identifying characteristics of plant health and lifecycles.",
+    "Identify the various types of climate control systems, technologies, and structures.",
+    "Demonstrate an understanding of plant water requirements.",
+    "Demonstrate an understanding of the techniques and environmental factors involved in planting and maintaining horticultural crops.",
+    "Understand the concepts of plant classification and botanical nomenclature, and successfully indentify 5 plants."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "96baefcba990c9b7e417aecdecf87ad7"
+  },
+  {
+   "code": "JAPAN 1",
+   "title": "Elementary Japanese I",
+   "course_id": 11399,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11399?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11399?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8748,
+   "text_cut": false,
+   "html_chars": 669072,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Students will demonstrate an understanding of the Japanese culture, including behaviors, institutions, historical perspectives, and artistic manifestations.",
+    "Students will demonstrate clear and precise written and oral expression in the target language with appropriate grammatical accuracy and cultural awareness at the novice level."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a98cd87294aa017cfc4ef0814535d8f3",
+   "objectives": [
+    "Communicate effectively in Japanese in a culturally appropriate was and in a variety of meaningful everyday situations at the elementary level.",
+    "Comprehend basic authentic spoken interactions in Japanese at the elementary level",
+    "Compare and contrast the sound systems of Japanese with his or her own.",
+    "Analyze the structure and interpret the content of basic written texts in Japanese.",
+    "Create basic written texts in Japanese.",
+    "Apply and synthesize the concepts of syntax studied so as to compose spoken and written sentences in Japanese.",
+    "Evaluate the cultural aspects presented, making connections and comparisons between the behaviors, institutions, perspectives, and artistic manifestations of the Japanese culture and the student's own"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "82639f93c5ff651ac47438511cddfe90"
+  },
+  {
+   "code": "N R 2",
+   "title": "Environmental Science",
+   "course_id": 11622,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11622?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11622?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8558,
+   "text_cut": false,
+   "html_chars": 669550,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Demonstrate their knowledge of solutions to different natural resource problems across spatial scales from local to global.",
+    "Describe how to improve their relationship with the environment in daily life by utilizing conservation of resource methods.",
+    "Utilize the scientific method to reduce a community’s carbon footprint."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "58cd1d29bb5127e7dcd9e804dcac338c",
+   "objectives": [
+    "Identify the major natural resources in the region, nation and world.",
+    "Describe the factors that influence or contribute to the major local and global environmental concerns",
+    "Analyze the specific problems associated with sustainable supply, use, and management of natural resources.",
+    "Use evidence-based reasoning to evaluate the impact of the human population on the environment and its resources."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "88d6635cdb83f8f8df706e6888e6d3d5"
+  },
+  {
+   "code": "PHSCI 1",
+   "title": "Conceptual Physical Science",
+   "course_id": 10925,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10925?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "status": 200,
+   "final_url": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10925?entityType=Course&reportId=248",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8786,
+   "text_cut": false,
+   "html_chars": 666438,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": "Upon successful completion of this course, the student will be able to:",
+   "outcomes": [
+    "Demonstrate the ability to memorize, recollect, and use fundamental scientific terminology spanning the physical sciences.",
+    "Demonstrate the ability to think critically to solve simple problems in the physical sciences."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "61da21147ca879b6316f9c966ed9e65a",
+   "objectives": [
+    "Demonstrate an understanding of contemporary information in the field through participation in lecture discussions and/or by means of clear analytical written expression.",
+    "Demonstrate the ability to synthesize an accurate perspective of the laws of physical science from the specific details presented in lectures and reading references.",
+    "Solve a number of quantitative problems using simple algebraic equations that express fundamental laws in physics, chemistry, and astronomy.",
+    "Demonstrate the ability to write elementary chemical equations and balance them through the level of Double Replacement and Acid Base neutralization.",
+    "Demonstrate critical analysis of the methods of science:  hypothesis, experimental test, theory, experimental verifications, Law of Nature."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "7f4cdbb604e28713f8038a584e76fba3"
+  }
+ ]
+}

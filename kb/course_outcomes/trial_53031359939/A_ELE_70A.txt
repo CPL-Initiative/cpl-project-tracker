@@ -1,0 +1,132 @@
+Course Outline
+Catalog Information:
+Effective:
+2022 Summer Semester
+A-ELE 70A Electrical Apprenticeship I 4.000 Units
+This course is an introduction to electrical apprenticeship, electrical shop practices, basic electrical layout, tools of the trade, and construction materials. Topics include working with electrical related mathematics, basic electrical formulas and an introduction to conduit fabrication.
+Limitations on Enrollment
+Student is a registered State indentured apprentice. Student is a registered state indentured apprentice
+Authorized Discipline(s):
+Apprenticeship
+Electricity
+Grade Options A-F or Inc.
+TOP Code (CB03)
+0952.20 - Electrical*
+CIP Code
+SAM Code (CB09)
+A - Apprenticeship
+Type	Units	In-Class Hours	Outside-of-Class Hours	Total Student learning Hours
+Lecture	3.00	54.00	108.00	162.00
+Laboratory	1.00	54.00	0.00	54.00
+Total	4.00	108.00	108.00	216.00
+TBA Lab Hrs: Min
+TBA Lab Hrs: Max
+Course Repeatability: No
+Course Content:
+Lecture Content
+Introduction to apprenticeship, apprentice responsibilities
+History of the International Brotherhood of Electrical Workers (IBEW) and the National Electrical Contractors Association (NECA)
+Safety awareness on job sites
+Basic introduction to Occupational Safety and Health Administration (OSHA) regulations
+Sexual harassment awareness training
+Cardiopulmonary resuscitation for electrical workers
+Basic first aid for electrical workers
+Mathematics for conduit bending
+Small EMT bending fundamentals
+EMT fabrication of ninety degree bends
+EMT fabrication of kicks and offsets
+EMT fabrication of 3-bend and 4-bend saddles
+Basic device introduction
+Tying knots, scaffolds, crane hand motions and overhead hoisting
+Introduction to electricity fundamentals
+Wiring of 3-way and 4-way switches
+Introduction to series circuits
+Basic tools of the trade
+Material handling
+Motor-operated personnel lift training
+Lab Content
+Course Objectives:
+Upon successful completion of this course, the student will be able to:
+Describe potential hazards associated with the electrical industry.
+Define the scope of the Occupational Safety and Health Act (OSHA) for the electrical industry.
+
+Identify and avoid unsafe conditions and unsafe acts, and observe safety laws and regulations on construction job sites.
+Identify and fabricate stubs, kicks, offsets, and bend saddles using electrical metallic tubing (EMT).
+Demonstrate basic wiring devices to specified standards.
+Identify basic electrical materials used on construction job sites.
+Identify basic motorized hand tools used on job sites.
+Course Learning Outcomes:
+Upon successful completion of this course, the student will be able to:
+Demonstrate the basic knowledge of safety procedures required on job sites.
+Methods of Instruction:
+Methods of instruction may include, but are not limited to, the following: (from methods of instruction data page).
+Lab
+Lecture
+Methods of Evaluation:
+A student's grade will be based on a required final examination and multiple measures of performance including critical thinking. These methods may include, but are not limited to the following:
+Objective Examinations
+Problem-Solving Examinations
+Skills Demonstrations
+Quizzes
+Lab Assignments
+Other Method of Evaluation
+Quizzes.
+Examination.
+Laboratory assignments.
+Hands on demonstration.
+
+Textbooks:
+Textbooks:
+
+NJATC. Conduit Bending & Fabrication 1st. American Technical Publishers (ATP). 2007.
+National Joint Apprenticeship and Training Committee for the Electrical Industry (NJATC). DC Theory 3rd. Ed.. NJATC. 2010.
+National Joint Apprenticeship and Training Committee for the Electrical Industry (NJATC). Test Instruments & Applications 2nd. American Technical Publishers. 2019.
+National Fire Protection Agency. National Electrical Code 1st. Delmar Cengage Learning. 2020.
+
+Manuals:
+
+National Joint Apprenticeship and Training Committee for the Electrical Industry (NJATC). Electrical Industry Applications Manual. National Joint Apprenticeship and Training Committee for the Electrical Industry (NJATC) 2012
+National Joint Apprenticeship and Training Committee for the Electrical Industry (NJATC). Conduit Bending & Fabrication Lab Manual. National Joint Apprenticeship and Training Committee for the Electrical Industry (NJATC) 2007
+
+Periodicals: None
+
+Sample Assignments:
+Reading:
+
+The student will read the steps to bending a ninety degree stub up and out.
+
+Writing:
+
+The student will write a reflective essay on the benefits that unions have had on the workforce. 
+
+Out-of-Class:
+
+Student will perform  a hands on demonstration on the proper procedure to bend an offset with conduit.
+
+Distance Education:
+Will any part of this class be taught online?
+Yes
+Choose ONE of the following options:
+Choose which part of the course will be online:
+Note: When choosing an emergency only component you are agreeing to: DE-only instruction of class component will only be implemented if a government-declared or district-declared emergency makes in-person instruction infeasible or impossible.
+Lecture
+Lab
+Accessibility
+All course materials must be accessible to students with disabilities. Title 5 requires that distance education in the California Community Colleges is subject to the requirements of the federal Americans with Disabilities Act and section 508 of the Rehabilitation Act of 1973.
+
+What steps will be taken to ensure course content and assignments are ADA compliant? (select all that apply) The choices here represent the basic actions to complete that will help make your course accessible to students with disabilities. It is recommended to choose all of them.
+Other No
+Professor-Initiated Interaction
+Regular Substantive Interaction (RSI) between the instructor and students is mandated in Title 5 for all Distance Education courses, regardless of whether the course is fully online or delivered as a hybrid. In the case of a hybrid, regular substantive interaction - initiated by the instructor-must occur in the online portion of the class. Title 5 states that courses taught online must have a minimum of two of the following five interactions types present in the course. Please indicate which instructor-initiated interactions will be present in this course Must select a minimum of 2:
+Student-to-Student Interaction
+Regular interaction among students is mandated in Title 5. This is necessary to design a collaborative, student-centered environment in which a community of learners is created. How will course outcomes and regular contact among students, either synchronously or asynchronously, be achieved in this course?
+
+Check all that apply:
+Other No
+Comparable Courses:
+Community College Course
+American River College
+ELECT
+110
+Board of Trustees Approval Date:
+12/14/2021

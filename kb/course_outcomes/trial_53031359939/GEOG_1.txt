@@ -1,0 +1,178 @@
+Course Outline
+Catalog Information:
+Effective:
+2024 Summer Semester
+GEOG 1 Physical Geography 3.000 Units
+This course is a spatial study of the Earth's dynamic physical systems and processes. Topics include: Earth-sun geometry, weather, climate, water, landforms, soil, and the biosphere. Emphasis is on the interrelationships among environmental and human systems and processes and their resulting patterns and distributions. Tools of geographic inquiry are also briefly covered; they may include: maps, remote sensing, Geographic Information Systems (GIS) and Global Positioning Systems (GPS). (UC, CSU, C-ID GEOG 110)
+Advisories
+Successful completion of Beginning Algebra or appropriate placement as determined by the college’s multiple measures assessment process.
+Authorized Discipline(s):
+Geography
+Grade Options A-F or Inc.
+TOP Code (CB03)
+2206.00 - Geography
+CIP Code
+SAM Code (CB09)
+E - Non-Occupational
+Type	Units	In-Class Hours	Outside-of-Class Hours	Total Student learning Hours
+Lecture	3.00	54.00	108.00	162.00
+Laboratory	0.00	0.00	0.00	0.00
+Total	3.00	54.00	108.00	162.00
+TBA Lab Hrs: Min
+TBA Lab Hrs: Max
+Course Repeatability: No
+Course Content:
+Lecture Content
+The size, shape, and movements of the Earth in space and their importance to environmental patterns and processes;
+The atmospheric, geomorphological, and biotic processes that shape the Earth’s surface environments;
+The global distribution of the world’s major climates, ecosystems, physiographic (landform) features;
+The basic tools of geographic inquiry; and
+Basic concepts of physical geography in the analysis of real-world variations in environmental patterns.
+
+Sample course outline of topics:
+
+Introduction
+
+Meaning of geography
+Physical geography subfields
+Importance of scale
+
+Geodesy & Time
+
+Latitude, longitude, and coordinates
+Time zones
+Sun and seasonality
+GPS
+Map projections
+Politics of map-making
+
+Atmospheric processes
+
+Solar radiation
+Temperature variations
+Air pressure and winds
+Humidity, fronts, and clouds
+Thunderstorms and tornadoes
+
+Hydrological processes
+
+Water system
+Oceans and seas
+Endorheic basins
+Fluvial systems
+Tropical cyclones
+
+Earth structure
+
+The internal structure
+Plate tectonics
+Earthquakes and volcanoes
+Geomorphology
+Caves, sinkholes, and mass-movements
+
+Biogeography
+
+Terrestrial biomes and climate regions
+Species distribution and adaptation
+Coastal environments
+Global warming and climate change
+
+ 
+
+Lab Content
+Course Objectives:
+Upon successful completion of this course, the student will be able to:
+Demonstrate an understanding of the size, shape, and movements of the Earth in space and their importance to environmental patterns and processes;
+Demonstrate an understanding of the atmospheric, geomorphological, and biotic processes that shape the Earth’s surface environments;
+Demonstrate an understanding of the global distribution of the world’s major climates, ecosystems, and physiographic (landform) features;
+Demonstrate an understanding of basic concepts of physical geography in the analysis of real-world variations in environmental patterns; and
+Demonstrate an understanding of the scientific method and practical experience using the tools and concepts of physical geography (laboratory component).
+Read, identify, and plot coordinates on a world map.
+Analyze and identify the types of distortion present across different map projections.
+Course Learning Outcomes:
+Upon successful completion of this course, the student will be able to:
+Plot coordinates, differentiate between scales, and identify parallels related to seasonality.
+Demonstrate an understanding of how the atmosphere, hydrosphere, lithosphere, and biosphere are all interrelated and rapidly changing as a result of global warming and climate change.
+Create a report about invasive species, their origins, methods of induction, forms of adaptation, and negative impacts on other ecosystems.
+Methods of Instruction:
+Methods of instruction may include, but are not limited to, the following: (from methods of instruction data page).
+Lecture
+Methods of Evaluation:
+A student's grade will be based on a required final examination and multiple measures of performance including critical thinking. These methods may include, but are not limited to the following:
+Objective Examinations
+Research Papers
+Projects
+Quizzes
+Other Method of Evaluation
+Midterm and final examinations.
+Textbooks:
+Textbooks:
+
+Christopherson, R. & Birkeland, G.. Geosystems: An Introduction to Physical Geography (Classic Textbooks) 10th. Pearson. 2018.
+
+Manuals: None
+
+Periodicals: None
+
+Sample Assignments:
+Reading:
+
+Students are assigned weekly readings from the textbook from which they will be tested on in the quizzes and examinations. The textbook excerpts will focus on the main content sections of the course: geography fundamentals, geodesy/seasonality, atmosphere, hydrosphere, lithosphere, and biosphere. An example of a reading topic would be how eolian processes have shaped desert landscapes today.
+
+Writing:
+
+Students will browse an online invasive species database and select a species they would like to learn more about. The assignment will require them to research and write a report about its origins, methods of introduction, forms of adaptation, and negative impacts on other ecosystems.
+
+Out-of-Class:
+
+An optional outside assignment allows students to play Geoguessr and write a report explaining what led them to choose each biome and location within the game.
+
+Distance Education:
+Will any part of this class be taught online?
+Yes
+Choose ONE of the following options:
+Online and Hybrid allowed
+Online and HybridBy choosing this option, it means that this course can be offered in both fully online and hybrid formats. This option offers the greatest flexibility for scheduling courses.
+Choose which part of the course will be online:
+Note: When choosing an emergency only component you are agreeing to: DE-only instruction of class component will only be implemented if a government-declared or district-declared emergency makes in-person instruction infeasible or impossible.
+Lecture
+Online allowed
+Lab
+Not Applicable
+Accessibility
+All course materials must be accessible to students with disabilities. Title 5 requires that distance education in the California Community Colleges is subject to the requirements of the federal Americans with Disabilities Act and section 508 of the Rehabilitation Act of 1973.
+
+What steps will be taken to ensure course content and assignments are ADA compliant? (select all that apply) The choices here represent the basic actions to complete that will help make your course accessible to students with disabilities. It is recommended to choose all of them.
+All images in the course have written descriptions
+All videos are close-captioned
+All headers are consistent and can be read by electronic readers
+Alternative accessible assignments are available
+Other No
+Professor-Initiated Interaction
+Regular Substantive Interaction (RSI) between the instructor and students is mandated in Title 5 for all Distance Education courses, regardless of whether the course is fully online or delivered as a hybrid. In the case of a hybrid, regular substantive interaction - initiated by the instructor-must occur in the online portion of the class. Title 5 states that courses taught online must have a minimum of two of the following five interactions types present in the course. Please indicate which instructor-initiated interactions will be present in this course Must select a minimum of 2:
+Instructors facilitate discussions about course content or competencies
+Instructors answer questions about course content
+Instructors assess student work, providing actionable feedback to help students improve their performance in the course
+Instructors provide instruction, either through live or recorded lectures or written resources created by the instructor (for example, an instructor-created video or written summary of what students will encounter in a publisher platform or OER textbook)
+Student-to-Student Interaction
+Regular interaction among students is mandated in Title 5. This is necessary to design a collaborative, student-centered environment in which a community of learners is created. How will course outcomes and regular contact among students, either synchronously or asynchronously, be achieved in this course?
+
+Check all that apply:
+Discussions
+Student Lounges/Chat Rooms
+Other No
+Comparable Courses:
+Community College Course
+Sierra College
+PHYSICAL GEOGRAPHY
+GEOG 0001
+CSU
+CSU Sacramento
+Physical Geography: The Distribution of Natural Phenomena
+GEOG 1
+UC
+University of California Los Angeles
+Earth's Physical Environment
+Geography 1
+Board of Trustees Approval Date:
+12/12/2023

@@ -1,0 +1,152 @@
+Course Outline
+Catalog Information:
+Effective:
+2026 Summer Semester
+ENGR 1 Introduction to Engineering and Technology 3.000 Units
+This course is an introduction to the engineering profession and processes used by engineers and technologists. Computer applications are used to demonstrate the problem-solving techniques used by engineers and technologists. The course explores the branches of engineering, the functions of an engineer, and the industries in which engineers work. Engineering education pathways are explored and effective strategies are discussed for students to reach their full academic potential. Communication skills are developed pertinent to the engineering profession. This course is designed for the student considering career possibilities in engineering and/or engineering technology. (UC, CSU, C-ID ENGR 110)
+Prerequisites
+Successful completion of Beginning Algebra or appropriate placement as determined by the college’s multiple measures assessment process.
+Authorized Discipline(s):
+Engineering
+Grade Options A-F or Inc.
+TOP Code (CB03)
+0924.00 - Engineering Technology, General (requires Trigonometry)*
+CIP Code
+SAM Code (CB09)
+D - Possibly Occupational
+Type	Units	In-Class Hours	Outside-of-Class Hours	Total Student learning Hours
+Lecture	2.00	36.00	72.00	108.00
+Laboratory	1.00	54.00	0.00	54.00
+Total	3.00	90.00	72.00	162.00
+TBA Lab Hrs: Min 0.000
+TBA Lab Hrs: Max 0.000
+Course Repeatability: No
+Course Content:
+Lecture Content
+Introduction to Engineering Profession
+Introduction to Engineering Design
+Fundamental Dimensions and Units
+Length and Length-Related Variables in Engineering
+Time and Time-Related Variables in Engineering
+Mass and Mass-Related Variables in Engineering
+Force and Force-Related Variables in Engineering
+Temperature and Temperature-Related Variables in Engineering
+Electric Current and Related Variables in Engineering
+Engineering Drawings and Symbols
+Lab Content
+Course Objectives:
+Upon successful completion of this course, the student will be able to:
+Compare and contrast the academic course and degree requirements for engineering and engineering technology.
+Identify and describe academic pathways to bachelor's degrees.
+Have an understanding of the engineering and technology professions and career opportunities.
+Describe the role of engineers in society and classify the different engineering branches, the functions of an engineer, and the industries in which they work.
+Apply the engineering problem solving approach to a variety of problems.
+Use applications software to solve engineering and technical problems.
+Use engineering techniques to solve common engineering design problems.
+Run computer simulations and computer models.
+Compare laboratory test data to computer simulated results.
+Explain engineering ethical principles and standards.
+Present written and oral reports of the solution to engineering design problems and laboratory results.
+Demonstrate teamwork skills in working on an engineering design team.
+Course Learning Outcomes:
+Upon successful completion of this course, the student will be able to:
+Work in teams to solve engineering design projects using standard design procedures.
+Clearly communicate the solution of basic engineering problems using Given/Find/Solution method.
+Demonstrate knowledge of engineering terminology and units of measure.
+Methods of Instruction:
+Methods of instruction may include, but are not limited to, the following: (from methods of instruction data page).
+Lab
+Lecture
+Methods of Evaluation:
+A student's grade will be based on a required final examination and multiple measures of performance including critical thinking. These methods may include, but are not limited to the following:
+Essay Examinations
+Objective Examinations
+Problem-Solving Examinations
+Reports
+Projects
+Quizzes
+Homework Assignments
+Classroom Assignments
+Lab Assignments
+Oral Presentations
+Other Method of Evaluation
+Final design project;
+Written technical reports
+
+
+
+Textbooks:
+Textbooks:
+
+Saeed Moaveni. Engineering Fundamentals: An Introduction to Engineering MindTap Online Edition. Cengage Learning. 2020.
+Saeed Moevani. Engineering Fundamentals: An Introduction to Engineering 5th or current edition. Cengage Learning. 2016.
+Oakes, William C. and Leone, Les L.. Engineering Your Future: A Brief Introduction to Engineering 6th. Oxford University Press. 2016.
+Arvid Eide, Roland Jenison, Larry Northup, Steven Mickelson . Engineering Fundamentals and Problem Solving 7th. McGraw-Hill Education. 2018.
+
+Manuals: None
+
+Periodicals: None
+
+Sample Assignments:
+Reading:
+
+Students will read articles on well known engineers, design problems and design failures.
+
+Writing:
+
+Students will write a paper for a specific area in both engineering and the related engineering technology. Students will be asked to prepare a report for each design problem.
+
+Out-of-Class:
+
+Students will be asked to use Microsoft Excel to solve engineering problems. Students will be asked to design and build several small devices using a twelve-step process.
+
+Distance Education:
+Will any part of this class be taught online?
+Yes
+Choose ONE of the following options:
+Hybrid allowed
+HybridBy choosing this option, it means part of the course can be offered online and part must be offered in a face-to-face format. This option means students will be required to come to campus to complete the work for the course.
+Choose which part of the course will be online:
+Note: When choosing an emergency only component you are agreeing to: DE-only instruction of class component will only be implemented if a government-declared or district-declared emergency makes in-person instruction infeasible or impossible.
+Lecture
+Online allowed
+Lab
+Online only in emergencies
+Accessibility
+All course materials must be accessible to students with disabilities. Title 5 requires that distance education in the California Community Colleges is subject to the requirements of the federal Americans with Disabilities Act and section 508 of the Rehabilitation Act of 1973.
+
+What steps will be taken to ensure course content and assignments are ADA compliant? (select all that apply) The choices here represent the basic actions to complete that will help make your course accessible to students with disabilities. It is recommended to choose all of them.
+All images in the course have written descriptions
+All videos are close-captioned
+All headers are consistent and can be read by electronic readers
+Alternative accessible assignments are available
+Other No
+Professor-Initiated Interaction
+Regular Substantive Interaction (RSI) between the instructor and students is mandated in Title 5 for all Distance Education courses, regardless of whether the course is fully online or delivered as a hybrid. In the case of a hybrid, regular substantive interaction - initiated by the instructor-must occur in the online portion of the class. Title 5 states that courses taught online must have a minimum of two of the following five interactions types present in the course. Please indicate which instructor-initiated interactions will be present in this course Must select a minimum of 2:
+Instructors facilitate discussions about course content or competencies
+Instructors answer questions about course content
+Instructors assess student work, providing actionable feedback to help students improve their performance in the course
+Instructors provide instruction, either through live or recorded lectures or written resources created by the instructor (for example, an instructor-created video or written summary of what students will encounter in a publisher platform or OER textbook)
+Student-to-Student Interaction
+Regular interaction among students is mandated in Title 5. This is necessary to design a collaborative, student-centered environment in which a community of learners is created. How will course outcomes and regular contact among students, either synchronously or asynchronously, be achieved in this course?
+
+Check all that apply:
+Discussions
+Student Lounges/Chat Rooms
+Group Assignments
+Other No
+Comparable Courses:
+UC
+University of California, Riverside
+Introduction to Engineering
+ENGR 010
+Community College Course
+Bakersfield College
+Introduction to Engineering and Design
+ENGR B47
+CSU
+San Jose State
+Introduction to Engineering
+ENGR 10
+Board of Trustees Approval Date:
+11/18/2025

@@ -1,0 +1,124 @@
+Course Outline
+Catalog Information:
+Effective:
+2026 Summer Semester
+BIM 1A Beginning Keyboarding 1.000 Units
+This course is an introduction to touch keyboarding skills on a personal computer with standard typing keyboard for alphabetic, numeric, and symbol keys. The student learns proper touch keyboarding techniques to establish threshold speed and accuracy. Keyboarding focus is placed on speed and accuracy of 3-minute timed writing based on Gross Words A Minute (GWAM). An official typing certificate is awarded to students meeting current industry typing test certificate guidelines. (HBCU, CSU)
+Authorized Discipline(s):
+Office Technologies
+Grade Options A-F or Inc.
+TOP Code (CB03)
+0514.00 - Office Technology/Office Computer Applications*
+CIP Code
+SAM Code (CB09)
+D - Possibly Occupational
+Type	Units	In-Class Hours	Outside-of-Class Hours	Total Student learning Hours
+Lecture	0.50	9.00	18.00	27.00
+Laboratory	0.50	27.00	0.00	27.00
+Total	1.00	36.00	18.00	54.00
+TBA Lab Hrs: Min 0.000
+TBA Lab Hrs: Max 0.000
+Course Repeatability: No
+Course Content:
+Lecture Content
+Develop Touch Technique for Keyboarding
+Introduce alphabetic keys
+Introduce numeric (top row) keys
+Introduce symbol keys
+Establish speed, rhythm, and accuracy
+Refine Keyboarding Skill on Previously Learned Keys
+Key progressive, paced, diagnostic, and sustained drills
+Perform prescribed timed writings
+Use Misstroke Analysis and Prescription (MAP) feature to diagnose keystroking errors and strengthen weak key reaches
+Employ other software features to improve keyboarding speed, rhythm, and accuracy
+Lab Content
+Develop Touch Technique for Keyboarding
+Introduce alphabetic keys
+Introduce numeric (top row) keys
+Introduce symbol keys
+Establish speed, rhythm, and accuracy
+Refine Keyboarding Skill on Previously Learned Keys
+Key progressive, paced, diagnostic, and sustained drills
+Perform prescribed timed writings
+Use Misstroke Analysis and Prescription (MAP) feature to diagnose keystroking errors and strengthen weak key reaches
+Employ other software features to improve keyboarding speed, rhythm, and accuracy
+Course Objectives:
+Upon successful completion of this course, the student will be able to:
+Meet touch keyboarding target speed and accuracy goals for beginners at 25 Gross Words a Minute (GWAM) on a 3-minute typing test with a maximum of 6 or fewer errors.
+Manually compute words per minute and identify number of errors in  typed documents and timed writings. 
+Demonstrate touch keyboarding skills on a computer to key  alphabetic, numeric, and most symbol keys using proper keyboarding techniques.
+Course Learning Outcomes:
+Upon successful completion of this course, the student will be able to:
+Meet touch keyboarding target speed and accuracy goals for beginners at 25 Gross Words a Minute (GWAM). 
+Methods of Instruction:
+Methods of instruction may include, but are not limited to, the following: (from methods of instruction data page).
+Lab
+Lecture
+Methods of Evaluation:
+A student's grade will be based on a required final examination and multiple measures of performance including critical thinking. These methods may include, but are not limited to the following:
+Quizzes
+Homework Assignments
+Classroom Assignments
+Lab Assignments
+Other Method of Evaluation
+Examinations
+Homework lessons
+Speed grade on four highest three-minute timings with no more than six errors using the touch keyboarding method: A = 35 and above gross words per minute; B = 30-34 gross words per minute;C = 25-29 gross words per minute; D = 20-24 gross words per minute. 
+Class participation and special projects.
+
+At least one method of evaluation will be used which will require the student to demonstrate critical thinking as evidenced through writing and/or problem-solving.
+Textbooks:
+Textbooks:
+
+Ober, Johnson, Zimmerly et al. Gregg College Keyboarding and Document Processing (GDP) 11th or Current Edition. Irwin/McGraw Hill. 2017.
+
+Manuals: None
+
+Periodicals: None
+
+Sample Assignments:
+Reading:
+
+ 
+
+Read and study outside journal articles that address body alignment and proper keystroking technique.
+Find and review outside journal articles that not only identify the symbol characters, but also describe the proper spacing rules to apply when keying specific symbols.
+Writing:
+
+Using proper touch-key concepts, practice all of the alphabetic keys by typing a reflective essay about three things you have learned in the course.
+
+Out-of-Class:
+
+Using Microsoft Word and a timer or stop-watch, type the paragraph as noted. Stop when time expires, and then manually calculate total errors and words per minute.
+
+Distance Education:
+Will any part of this class be taught online?
+Yes
+Choose ONE of the following options:
+Choose which part of the course will be online:
+Note: When choosing an emergency only component you are agreeing to: DE-only instruction of class component will only be implemented if a government-declared or district-declared emergency makes in-person instruction infeasible or impossible.
+Lecture
+Lab
+Accessibility
+All course materials must be accessible to students with disabilities. Title 5 requires that distance education in the California Community Colleges is subject to the requirements of the federal Americans with Disabilities Act and section 508 of the Rehabilitation Act of 1973.
+
+What steps will be taken to ensure course content and assignments are ADA compliant? (select all that apply) The choices here represent the basic actions to complete that will help make your course accessible to students with disabilities. It is recommended to choose all of them.
+Other No
+Professor-Initiated Interaction
+Regular Substantive Interaction (RSI) between the instructor and students is mandated in Title 5 for all Distance Education courses, regardless of whether the course is fully online or delivered as a hybrid. In the case of a hybrid, regular substantive interaction - initiated by the instructor-must occur in the online portion of the class. Title 5 states that courses taught online must have a minimum of two of the following five interactions types present in the course. Please indicate which instructor-initiated interactions will be present in this course Must select a minimum of 2:
+Student-to-Student Interaction
+Regular interaction among students is mandated in Title 5. This is necessary to design a collaborative, student-centered environment in which a community of learners is created. How will course outcomes and regular contact among students, either synchronously or asynchronously, be achieved in this course?
+
+Check all that apply:
+Other No
+Comparable Courses:
+Community College Course
+American River College
+Keyboarding/Applications: Beginning
+BUSTEC 300.1
+CSU
+CSU, San Marcos
+Selected Topics in Computing
+CS 200
+Board of Trustees Approval Date:
+12/13/2022
