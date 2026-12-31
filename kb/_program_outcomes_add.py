@@ -1001,6 +1001,15 @@ LIVE_RESULT.update({
                                  ("santa_rosa_junior", 7, 52), ("ohlone", 7, 23), ("miracosta", 6, 6), ("sacramento_city", 4, 70),
                                  ("allan_hancock", 3, 12), ("copper_mountain", 3, 12), ("imperial_valley", 4, 6),
                                  ("san_diego_miramar", 2, 10), ("norco", 2, 7), ("mendocino", 15, 75))})
+LIVE_RESULT.update({
+    slug: {"rows": rows, "with_outcomes": rows, "outcomes": outcomes, "read_at": "2026-12-31T06:12Z", "apply_run": 52913641405}
+    for slug, rows, outcomes in (("american_river", 9, 70), ("barstow_community", 1, 3), ("berkeley_city", 20, 62), ("cerritos", 1, 6), ("chabot", 5,
+                                 15), ("chaffey", 2, 6), ("college_of_the_canyons", 4, 4), ("college_of_the_desert", 10, 29),
+                                 ("college_of_the_siskiyous", 2, 15), ("compton", 12, 83), ("folsom_lake", 5, 19), ("lassen", 5, 24), ("lemoore", 3,
+                                 11), ("long_beach_city", 1, 5), ("los_angeles_city", 2, 7), ("los_angeles_southwest", 1, 3), ("modesto_junior", 1, 4),
+                                 ("mt_san_antonio", 3, 9), ("orange_coast", 3, 3), ("palomar", 1, 2), ("pasadena_city", 5, 20), ("porterville", 8, 31),
+                                 ("san_diego_mesa", 7, 30), ("skyline", 10, 26), ("taft", 3, 5), ("west_los_angeles", 1, 9), ("west_valley", 1, 11),
+                                 ("yuba", 2, 8))})
 
 
 def paths(rnd: int) -> dict[str, str]:

@@ -1,0 +1,374 @@
+{
+ "_what": "The missing program records, rounds 1 to 24: what each round filed and what the live table holds, read in one SELECT. The rounds' own manifests hold no live count.",
+ "read_at": "2026-12-31T12:19Z",
+ "table": "public.program_requirement_records",
+ "sql": "select substring(checks::text||record::text from 'hand_filed_2026[0-9]+_missing[_0-9]*') as batch, count(*), count(distinct college), count(*) filter (where jsonb_array_length(coalesce(record->'program'->'outcomes','[]'::jsonb)) > 0) from public.program_requirement_records where extracted_run between 20261228 and 20261231 group by 1;",
+ "totals": {
+  "rounds": 24,
+  "rows": 692,
+  "with_outcomes": 606
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "batch": "hand_filed_20261228_missing",
+   "manifest": "kb/program_requirements_college/hand_filed_20261228_missing.json",
+   "filed": {
+    "records": 8,
+    "colleges": 2,
+    "with_outcomes": 8
+   },
+   "live": {
+    "rows": 8,
+    "colleges": 2,
+    "with_outcomes": 8
+   }
+  },
+  {
+   "round": 2,
+   "batch": "hand_filed_20261228_missing_2",
+   "manifest": "kb/program_requirements_college/hand_filed_20261228_missing_2.json",
+   "filed": {
+    "records": 8,
+    "colleges": 2,
+    "with_outcomes": 7
+   },
+   "live": {
+    "rows": 8,
+    "colleges": 2,
+    "with_outcomes": 7
+   }
+  },
+  {
+   "round": 3,
+   "batch": "hand_filed_20261229_missing_3",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_3.json",
+   "filed": {
+    "records": 44,
+    "colleges": 2,
+    "with_outcomes": 43
+   },
+   "live": {
+    "rows": 44,
+    "colleges": 2,
+    "with_outcomes": 43
+   }
+  },
+  {
+   "round": 4,
+   "batch": "hand_filed_20261229_missing_4",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_4.json",
+   "filed": {
+    "records": 13,
+    "colleges": 1,
+    "with_outcomes": 0
+   },
+   "live": {
+    "rows": 13,
+    "colleges": 1,
+    "with_outcomes": 0
+   }
+  },
+  {
+   "round": 5,
+   "batch": "hand_filed_20261229_missing_5",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_5.json",
+   "filed": {
+    "records": 37,
+    "colleges": 4,
+    "with_outcomes": 32
+   },
+   "live": {
+    "rows": 37,
+    "colleges": 4,
+    "with_outcomes": 32
+   }
+  },
+  {
+   "round": 6,
+   "batch": "hand_filed_20261229_missing_6",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_6.json",
+   "filed": {
+    "records": 35,
+    "colleges": 2,
+    "with_outcomes": 35
+   },
+   "live": {
+    "rows": 35,
+    "colleges": 2,
+    "with_outcomes": 35
+   }
+  },
+  {
+   "round": 7,
+   "batch": "hand_filed_20261229_missing_7",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_7.json",
+   "filed": {
+    "records": 41,
+    "colleges": 2,
+    "with_outcomes": 40
+   },
+   "live": {
+    "rows": 41,
+    "colleges": 2,
+    "with_outcomes": 40
+   }
+  },
+  {
+   "round": 8,
+   "batch": "hand_filed_20261229_missing_8",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_8.json",
+   "filed": {
+    "records": 56,
+    "colleges": 4,
+    "with_outcomes": 43
+   },
+   "live": {
+    "rows": 56,
+    "colleges": 4,
+    "with_outcomes": 43
+   }
+  },
+  {
+   "round": 9,
+   "batch": "hand_filed_20261229_missing_9",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_9.json",
+   "filed": {
+    "records": 31,
+    "colleges": 3,
+    "with_outcomes": 28
+   },
+   "live": {
+    "rows": 31,
+    "colleges": 3,
+    "with_outcomes": 28
+   }
+  },
+  {
+   "round": 10,
+   "batch": "hand_filed_20261229_missing_10",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_10.json",
+   "filed": {
+    "records": 61,
+    "colleges": 4,
+    "with_outcomes": 48
+   },
+   "live": {
+    "rows": 61,
+    "colleges": 4,
+    "with_outcomes": 48
+   }
+  },
+  {
+   "round": 11,
+   "batch": "hand_filed_20261229_missing_11",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_11.json",
+   "filed": {
+    "records": 41,
+    "colleges": 3,
+    "with_outcomes": 41
+   },
+   "live": {
+    "rows": 41,
+    "colleges": 3,
+    "with_outcomes": 41
+   }
+  },
+  {
+   "round": 12,
+   "batch": "hand_filed_20261229_missing_12",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_12.json",
+   "filed": {
+    "records": 14,
+    "colleges": 4,
+    "with_outcomes": 12
+   },
+   "live": {
+    "rows": 14,
+    "colleges": 4,
+    "with_outcomes": 12
+   }
+  },
+  {
+   "round": 13,
+   "batch": "hand_filed_20261229_missing_13",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_13.json",
+   "filed": {
+    "records": 43,
+    "colleges": 4,
+    "with_outcomes": 39
+   },
+   "live": {
+    "rows": 43,
+    "colleges": 4,
+    "with_outcomes": 39
+   }
+  },
+  {
+   "round": 14,
+   "batch": "hand_filed_20261229_missing_14",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_14.json",
+   "filed": {
+    "records": 22,
+    "colleges": 4,
+    "with_outcomes": 21
+   },
+   "live": {
+    "rows": 22,
+    "colleges": 4,
+    "with_outcomes": 21
+   }
+  },
+  {
+   "round": 15,
+   "batch": "hand_filed_20261229_missing_15",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_15.json",
+   "filed": {
+    "records": 36,
+    "colleges": 4,
+    "with_outcomes": 27
+   },
+   "live": {
+    "rows": 36,
+    "colleges": 4,
+    "with_outcomes": 27
+   }
+  },
+  {
+   "round": 16,
+   "batch": "hand_filed_20261229_missing_16",
+   "manifest": "kb/program_requirements_college/hand_filed_20261229_missing_16.json",
+   "filed": {
+    "records": 20,
+    "colleges": 3,
+    "with_outcomes": 17
+   },
+   "live": {
+    "rows": 20,
+    "colleges": 3,
+    "with_outcomes": 17
+   }
+  },
+  {
+   "round": 17,
+   "batch": "hand_filed_20261230_missing_17",
+   "manifest": "kb/program_requirements_college/hand_filed_20261230_missing_17.json",
+   "filed": {
+    "records": 37,
+    "colleges": 5,
+    "with_outcomes": 33
+   },
+   "live": {
+    "rows": 37,
+    "colleges": 5,
+    "with_outcomes": 33
+   }
+  },
+  {
+   "round": 18,
+   "batch": "hand_filed_20261230_missing_18",
+   "manifest": "kb/program_requirements_college/hand_filed_20261230_missing_18.json",
+   "filed": {
+    "records": 15,
+    "colleges": 3,
+    "with_outcomes": 15
+   },
+   "live": {
+    "rows": 15,
+    "colleges": 3,
+    "with_outcomes": 15
+   }
+  },
+  {
+   "round": 19,
+   "batch": "hand_filed_20261230_missing_19",
+   "manifest": "kb/program_requirements_college/hand_filed_20261230_missing_19.json",
+   "filed": {
+    "records": 27,
+    "colleges": 5,
+    "with_outcomes": 27
+   },
+   "live": {
+    "rows": 27,
+    "colleges": 5,
+    "with_outcomes": 27
+   }
+  },
+  {
+   "round": 20,
+   "batch": "hand_filed_20261230_missing_20",
+   "manifest": "kb/program_requirements_college/hand_filed_20261230_missing_20.json",
+   "filed": {
+    "records": 16,
+    "colleges": 5,
+    "with_outcomes": 14
+   },
+   "live": {
+    "rows": 16,
+    "colleges": 5,
+    "with_outcomes": 14
+   }
+  },
+  {
+   "round": 21,
+   "batch": "hand_filed_20261230_missing_21",
+   "manifest": "kb/program_requirements_college/hand_filed_20261230_missing_21.json",
+   "filed": {
+    "records": 21,
+    "colleges": 6,
+    "with_outcomes": 19
+   },
+   "live": {
+    "rows": 21,
+    "colleges": 6,
+    "with_outcomes": 19
+   }
+  },
+  {
+   "round": 22,
+   "batch": "hand_filed_20261230_missing_22",
+   "manifest": "kb/program_requirements_college/hand_filed_20261230_missing_22.json",
+   "filed": {
+    "records": 23,
+    "colleges": 6,
+    "with_outcomes": 21
+   },
+   "live": {
+    "rows": 23,
+    "colleges": 6,
+    "with_outcomes": 21
+   }
+  },
+  {
+   "round": 23,
+   "batch": "hand_filed_20261230_missing_23",
+   "manifest": "kb/program_requirements_college/hand_filed_20261230_missing_23.json",
+   "filed": {
+    "records": 29,
+    "colleges": 8,
+    "with_outcomes": 26
+   },
+   "live": {
+    "rows": 29,
+    "colleges": 8,
+    "with_outcomes": 26
+   }
+  },
+  {
+   "round": 24,
+   "batch": "hand_filed_20261231_missing_24",
+   "manifest": "kb/program_requirements_college/hand_filed_20261231_missing_24.json",
+   "filed": {
+    "records": 14,
+    "colleges": 6,
+    "with_outcomes": 10
+   },
+   "live": {
+    "rows": 14,
+    "colleges": 6,
+    "with_outcomes": 10
+   }
+  }
+ ],
+ "undo": "Each round's manifest names its own rollback line; this receipt writes nothing."
+}

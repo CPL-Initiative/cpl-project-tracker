@@ -2,7 +2,7 @@
  "session": "S880",
  "college": "Cerritos College",
  "table": "public.program_requirement_records",
- "status": "handed over, not applied",
+ "status": "applied",
  "round": 7,
  "migration": "kb/migrations/2026-12-27_s880_plo_round_7.sql",
  "rollback": "kb/migrations/2026-12-27_s880_plo_round_7_rollback.sql",
@@ -2287,5 +2287,11 @@
   "with_outcomes": 1,
   "outcomes": 6
  },
- "live_select_result": null
+ "live_select_result": {
+  "rows": 1,
+  "with_outcomes": 1,
+  "outcomes": 6,
+  "read_at": "2026-12-31T06:12Z",
+  "apply_run": 52913641405
+ }
 }
