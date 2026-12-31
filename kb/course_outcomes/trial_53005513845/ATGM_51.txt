@@ -1,0 +1,205 @@
+Course Outline Report
+ATGM 51 - Principles of Engine Theory and Service
+Subject ATGM
+Discipline(s):
+Automotive Technology
+Formerly:
+Cross Listed Courses:
+AUTOT 51 - Principles of Engine Theory and Service,
+Term Effective: 2025 Fall Semester
+Course Control Number (CB00): CCC000598856
+CB03: Top Code: 0948.00 - Automotive Technology*
+CB09: Sam Code: C - Clearly Occupational
+CC Approval: 10/14/2024
+Board of Trustees: 12/17/2024
+Units/Hours
+Total Units: 4.00
+Lecture Units: 1.50
+Lab Units: 2.50
+Activity Units: 0.00
+Number of Weeks 18
+Lecture Hours Per Week: 1.50
+Lab Hours Per Week: 8.00
+Activity Hours: 0.00
+Total In Class Contact Hours: 171.00
+Total Out of Class Contact Hours: 54.00
+Total Student Learning Hours: 225.00
+Number of Repeats for Credit 0
+Grading Method Letter Grade
+Open Entry/Open Exit No
+Requisites
+Prerequisite: None
+Corequisite: AUTOT 9
+Advisory: None
+Anti Requisite: None
+Course Description
+Students will be introduced to engine design and operation including diagnosis, failure analysis, and service practices. Designed to accompany work experience in the trade. (A, CSU)
+Transfer/General Education
+Requested Credit Classification: D - Credit - Degree Applicable
+Transfer Status (CB05): B - Transferable to CSU only.
+CSU Transfer Course
+CSU Transfer
+C-ID:
+Objectives
+1. Identify to industry standards whether an engine is rebuildable or whether parts have to be replaced.
+2. Compare measurements to specification(s) in automotive service information.
+3. Create a diagnostic path appropriate for a given system to industry standards as determined by the instructor.
+4. Recommend an appropriate repair strategy for a given system to industry standards as determined by the instructor.
+5. Identify to industry standards the appropriate machinery and/or equipment in the automotive laboratory.
+6. Explain the appropriate repair procedure for a given system to industry standards as determined by the instructor.
+Methods of Instruction
+Multiple Methods of Instruction that may be used to provide multiple means of representation of course content in alignment with Universal Design for Learning principles.
+Demonstration/Return Demonstration
+Lecture/Discussion
+Laboratory
+Media/Audiovisual
+Other Method
+Individual instruction
+Assignments
+Multiple representative assignments that may be used to provide multiple means of engagement and expression in alignment with Universal Design for Learning principles.
+Required Reading
+Textbook Assignments
+Service Information
+Required Writing
+Homework Assignments.
+Technical writing for correctly completing a Repair Order.
+Technical reports to define system operation, an efficient diagnostic strategy, and an effective repair procedure.
+Examples of Out of Class Reading and Writing
+Other
+Online Access
+Critical Thinking:
+1.	Students will create a diagnostic path appropriate for a given system to industry standards.
+2.	Students will recommend an appropriate repair strategy for a given system to industry standards.
+3.	Student will demonstrate the appropriate repair procedure for a given system to industry standards.
+Methods of Evaluation
+Multiple Methods of Evaluation that may be used to provide multiple means of engagement and expression in alignment with Universal Design for Learning principles.
+Written Assignments
+Substantial writing assignments are NOT required (less than 25% of grade).
+Other written Assignments
+Technical reports to define system operation, an efficient diagnostic strategy and an effective repair procedure.
+Computational
+Examples: Fastener torque, clearances, cubic inches, cubic centimeters, liters.
+Noncomputational
+Examples: Determine the proper order in sequence for disassembling an engine.
+Other Skill Demonstration
+Create a diagnostic path appropriate for a given system to industry standards. Recommend an appropriate repair strategy for a given system to industry standards. Operate to industry standards the appropriate machinery and/or equipment in the automotive laboratory. Demonstrate the appropriate repair procedure for a given system to industry standards.
+Testing and Short Answers
+Examinations and quizzes are multiple choice formatted questions similar to the National Institute for Automotive Service Excellence (ASE).
+Other Assessment
+Students are required to answer text questions and are graded on them. Students are required to keep notes, homework, and hand-outs organized in a notebook.
+
+Texts, Other Readings, and Materials:
+Textbooks:
+Automotive Technology: Principles, Diagnosis, and Service, James Halderman and Curt Ward, Pearson, 2024
+
+Course Content
+Lecture Content:
+
+
+ 
+
+Safety is handled in all Automotive Technology courses as well as in practice and theory.  A safety examination is given to the students before they are allowed to work in the laboratory!
+ 
+
+Engine, General
+History and development of the internal combustion engine for cars, trucks, vans, and suvs.
+History and development of the internal combustion engine - gasoline and diesel
+Principles of operation of the internal combustion engine - gasoline and diesel
+Engine designs and types
+Cylinder Heads, Valves, Camshafts, and Camshaft Drives
+Principles of operation
+Special tools for cylinder head and valve work
+Valve system
+Valve seat refacing machines
+Principles of operation of camshafts and camshaft drives
+Camshaft drive valve timing
+Crankshaft and Main Bearings
+Design and function of crankshaft and main bearings
+Main bearings line boring machines
+Bearing and bearing materials
+Measuring crankshaft journal wear
+Diagnosing crankshaft main bearing troubles
+Connecting Rods
+Design and function of connecting rods
+Checking and aligning machines
+Connecting rod aligning machines
+Connecting rod reconditioning machines
+Measuring rod journals wear
+Diagnosing rod bearing troubles
+Pistons, Pins, Rings, and Cylinders
+Principles of cylinder, pistons, and rings - design and function
+Measuring cylinder wear
+Cylinder bore measuring instruments
+Cylinder refinishing methods and equipment
+Types and design of piston rings
+Types and design of piston pins
+Fitting piston rings and piston pins
+Shop Practices - Laboratory Assignments
+Proper use of safety policies and procedures
+Proper selection, use, and care of hand tools
+Proper selection, use, and care of shop equipment
+Special engine tools and fixtures
+Special engine service equipment
+Advanced Propulsion Systems
+History and development of the Automobile Industry
+History and development of the advanced internal combustion engine - gasoline and diesel
+Principles of operation of the advanced internal combustion engine - gasoline and diesel
+Advanced engine designs and types
+
+ 
+
+Lab Content:
+
+
+Safety is handled in all Automotive Technology courses as well as in practice and theory.  A safety examination is given to the students before they are allowed to work in the laboratory!
+
+Engine, General
+History and development of the automotive industry
+History and development of the internal combustion engine – gasoline and diesel
+Principles of operation of the internal combustion engine – gasoline and diesel
+Engine designs and types
+Cylinder Heads, Valves, Camshafts, and Camshaft Drives
+Principles of operation
+Special tools for cylinder head and valve work
+Valve systems
+Valve seat refacing machines
+Principles of operation of camshaft and camshaft drives
+Camshaft drive valve timing
+Variable Valve Timing
+Active Fuel Management
+Crankshaft and Main Bearings
+Design and function of crankshaft and main bearings
+Main bearing line boring machines
+Bearings and bearing materials
+Measuring crankshaft journal wear
+Diagnosing crankshaft main bearing troubles
+Connecting Rods
+Design and function of connecting rods
+Checking and aligning connecting rods
+Connecting rod aligning machines
+Connecting rod reconditioning machines
+Measuring rod journal wear
+Diagnosing rod bearing troubles
+Pistons, Pins, Rings, Cylinders
+Principles of cylinder, pistons, and rings - design and functions
+Measuring cylinder wear
+Cylinder bore measuring instruments
+Cylinder refinishing methods and equipment
+Types and designs of piston rings
+Types and designs of piston pins
+Fitting piston rings and piston pins
+Shop Practices – Laboratory Assignments
+Proper use of safety policies and procedures
+Proper selection, use, and care of hand tools
+Proper selection, use, and care of shop equipment
+Special engine tools and fixtures
+Special engine service equipment
+Advanced Propulsion Systems
+History and development of the automotive industry
+History and development of the advanced internal combustion engine – gasoline and diesel
+Principles of operation of the advanced internal combustion engine – gasoline and diesel
+Advanced engine designs and type
+Student Learning Outcomes
+1. Compare measurements and procedures to the appropriate automotive service information.
+2. Create the proper diagnostic path to address a customer concern for an engine mechanical system fault.
+3. Identify to industry standards the appropriate engine mechanical machinery and/or equipment.

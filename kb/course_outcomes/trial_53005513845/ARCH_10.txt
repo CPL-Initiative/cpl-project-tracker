@@ -1,0 +1,173 @@
+Course Outline Report
+ARCH 10 - Architectural Design and Visualization I
+Subject ARCH
+Discipline(s):
+Architecture
+Formerly:
+Cross Listed Courses:
+Term Effective: 2026 Fall Semester
+Course Control Number (CB00): CCC000443987
+CB03: Top Code: 0953.10 - Architectural Drafting*
+CB09: Sam Code: C - Clearly Occupational
+CC Approval: 10/24/2022
+Board of Trustees: 12/13/2022
+Units/Hours
+Total Units: 3.00
+Lecture Units: 2.00
+Lab Units: 1.00
+Activity Units: 0.00
+Number of Weeks 18
+Lecture Hours Per Week: 2.00
+Lab Hours Per Week: 4.00
+Activity Hours: 0.00
+Total In Class Contact Hours: 108.00
+Total Out of Class Contact Hours: 72.00
+Total Student Learning Hours: 180.00
+Number of Repeats for Credit 0
+Grading Method Letter Grade
+Open Entry/Open Exit No
+Requisites
+Prerequisite: None
+Corequisite: None
+Advisory: ARCH 14
+Anti Requisite: None
+Course Description
+This course surveys the basic principles and concepts of design while concurrently addressing the skills of freehand drawing, manual drafting and visualization. It also includes the history and development of perspective drawing during the Renaissance. (A, CSU, UC)
+Transfer/General Education
+Requested Credit Classification: D - Credit - Degree Applicable
+Transfer Status (CB05): A - Transferable to both UC and CSU.
+UC Transfer Course
+UC Transfer
+CSU Transfer Course
+CSU Transfer
+Fresno City College General Education
+Area 3: Arts and Humanities
+C-ID:
+Objectives
+1. Select a proper drawing method in the communication of design ideas.
+2. Use various drawing systems to represent three-dimensional objects/space on two-dimensional surfaces.
+3. Execute the principles of orthographic, axonometric and perspective drawing to solve unfamiliar problems.
+4. Compare and contrast past and present uses of perspective.
+5. Develop three-dimensional visualization skills.
+6. Use line weights, values and depth cues.
+7. Identify and employ basic design principles.
+8. Use problem solving and visualization techniques to synthesize solutions to specific design and drawing problems.
+Methods of Instruction
+Multiple Methods of Instruction that may be used to provide multiple means of representation of course content in alignment with Universal Design for Learning principles.
+Demonstration/Return Demonstration
+Lecture/Discussion
+Laboratory
+Media/Audiovisual
+Other Method
+The class is organized as a lecture with reading assignments and demonstrations before each project.  Lab problems will be coordinated to allow students to explore and demonstrate their understanding of the concepts.
+Assignments
+Multiple representative assignments that may be used to provide multiple means of engagement and expression in alignment with Universal Design for Learning principles.
+Required Reading
+Required text and other possible readings in the area of architectural design and drawing.
+Required Writing
+Presentation boards.
+Examples of Out of Class Reading and Writing
+Other
+Architectural design and presentation.
+Critical Thinking:
+By critique and evaluation of existing works they must express, by visual and verbal means, their own subjective aesthetic criteria. This criteria is in turn used for judgment in their own projects as the student must analyze given information, identify, solve and prepare drawings that reflect their solution.
+
+Methods of Evaluation
+Multiple Methods of Evaluation that may be used to provide multiple means of engagement and expression in alignment with Universal Design for Learning principles.
+Written Assignments
+Substantial writing assignments are NOT required (less than 25% of grade).
+Other written Assignments
+Presentation boards.
+Noncomputational
+Students will be required to analyze the problem, formulate solutions, select presentation means, and develop drawings that best illustrate their solutions.
+Other Skill Demonstration
+Produce high quality drawings utilizing various drawing systems.
+Other Assessment
+Tests, quizzes and homework are other possible means of assessment.
+
+Texts, Other Readings, and Materials:
+Textbooks:
+Architecture Form, Space, and Order, Ching, Francis, John Wiley & Sons, Inc.s, 2015, Texts and/or readings are classics or the most recent edition is over five years old
+Architectural Drawing Course, Zell, M, Barron's Educational Series, 2018, Texts and/or readings are classics or the most recent edition is over five years old
+Model Making, Werner, Megan, Princeton Architectural Press, 2011, Texts and/or readings are classics or the most recent edition is over five years old
+Other:
+Benedict, William, Drawing Form, retrieved October 30, 2007, from http://www.calpoly.edu/~wbenedic/ Benedict, William, Means to Ends, retrieved October 30, 2007, from http://www.calpoly.edu/~wbenedic/ (Classic) Film: “Masters of Illusion” Other readings: Various art and architecture periodicals.
+
+Course Content
+Lecture Content:
+
+Drawing Systems
+Orthographic
+Isometric
+Axonometric
+History of Perspective
+Two Point Perspective
+One Point Perspective
+Measuring Point
+Perspective Grids
+Perspective Sketching
+Transfer
+Add
+Multiply
+Divide
+Diagonal
+Circles
+Sketch Techniques
+Visualization
+Hatch Types
+Tonal  Value Spectrum
+Positive/Negative
+Blind Contour
+Gesture
+Depth Cues
+Size
+Location
+Overlap
+Foreshortening
+Convergence
+Light
+Light
+Properties
+Direction
+Sun
+Shade
+Shadow
+Lines
+Quality
+Thickness
+Hierarchy
+Typography
+Purpose
+Size
+Placement
+Style
+Readability
+Hierarchy
+Shape Generation
+Point
+Line
+Plane
+Volume
+Visual Cues
+Aerial Perspective
+Overlapping
+Convergence
+Light Orientation
+Relative Size
+Vertical Location
+Texture Gradient
+Model Making
+Materials
+Layout/Patter
+Construction
+Lab Content:
+
+
+Drawing and design projects and assignments are completed in class during the laboratory hours.
+
+Two point perspective drawing assignment
+One point perspective drawing assignment
+Visual Cues project
+Student Learning Outcomes
+1. Use various drawing systems to represent three-dimensional objects/space on two-dimensional surfaces.
+2. Use problem solving and visualization techniques to synthesize solutions to specific design and drawing problems.

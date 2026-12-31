@@ -1,0 +1,137 @@
+Course Outline Report
+MM 370 - Machine Shop and Equipment Repair for Maintenance Mechanics
+Subject MM
+Discipline(s):
+Machine Tool Technology (Tool and die making), Welding, Vocational (short-term): Noncredit
+Formerly: MMVTC 70 and MMCTC 370
+Cross Listed Courses:
+Term Effective: 2026 Spring Semester
+Course Control Number (CB00): CCC000623914
+CB03: Top Code: 0956.30 - Machining and Machine Tools*
+CB09: Sam Code: C - Clearly Occupational
+CC Approval: 04/28/2025
+Board of Trustees: 06/03/2025
+Units/Hours
+Total Units: 0.00
+Lecture Units: 0
+Lab Units: 0
+Activity Units: 0
+Number of Weeks 18
+Lecture Hours Per Week: 5.55
+Lab Hours Per Week: 11.11
+Activity Hours: 0.00
+Total In Class Contact Hours: 299.88
+Total Out of Class Contact Hours: 0.00
+Total Student Learning Hours: 299.88
+Number of Repeats for Credit 3
+Grading Method Pass/No Pass
+Open Entry/Open Exit Yes
+Requisites
+Prerequisite: None
+Corequisite: None
+Advisory: None
+Anti Requisite: None
+Course Description
+The focus of this course will be manual machining techniques for equipment repair as needed for maintenance mechanics. Precision measurement procedures, hand tool usage, engine lathe operations, drilling, and milling procedures will also be introduced during your time in the course. This course will allow you to work in our lab using production equipment just as though you were on the job.
+Transfer/General Education
+Requested Credit Classification: N - Non Credit
+Transfer Status (CB05): C - Not transferable
+C-ID:
+Objectives
+1. Demonstrate, through objective testing methods, satisfactory knowledge of the oxyacetylene and electric Mig welding processes for surface repairs, common hand tools, common threads and fasteners, parts and operation of the engine lathe, turret milling machine and drill press.
+2. Adjust pressures and set the various types of flames used with an oxyacetylene welding outfit.
+3. Correctly set the electric Mig welding machine for completing basic machinery repair using Mig welder.
+4. Demonstrate proper shaft repair using electric Mig or additive oxyacetylene power spray welding equipment and engine lathe.
+5. Perform basic operations on the engine lathe, turret milling machine and drill press by satisfactorily completing an assigned project and surface repairs which will include the basic operations.
+Methods of Instruction
+Multiple Methods of Instruction that may be used to provide multiple means of representation of course content in alignment with Universal Design for Learning principles.
+Demonstration/Return Demonstration
+Lecture/Discussion
+Laboratory
+Media/Audiovisual
+Small group work
+Assignments
+Multiple representative assignments that may be used to provide multiple means of engagement and expression in alignment with Universal Design for Learning principles.
+Required Reading
+Reading assignments from texts and handout materials; worksheets and study guides.
+Required Writing
+Written homework
+Examples of Out of Class Reading and Writing
+Other
+Lab assignments and projects
+Critical Thinking:
+Students will interpret symbolic plans, and through critical thinking skills, make judgments derived from fundamental knowledge and concepts which will achieve the correct end product as specified in the individual competencies.
+Methods of Evaluation
+Multiple Methods of Evaluation that may be used to provide multiple means of engagement and expression in alignment with Universal Design for Learning principles.
+Written Assignments
+Substantial writing assignments are NOT required (less than 25% of grade).
+Other written Assignments
+System design and drawing schematics
+Other Problem Solving
+Students will use plans to decide on the best method of making projects where there is no one solution.
+Hands-on
+Students will demonstrate the ability to use machine tools and welding equipment to complete the assigned tasks.
+Other Assessment
+The grading system is competency based. Each outlined section constitutes an individual competency. There will be both written and instructor-observed skills tests to evaluate student’s achievement.
+
+Texts, Other Readings, and Materials:
+Textbooks:
+Machining Fundamentals, John R. Walker / Bob Dixon, G-W Publishing, 2023, Texts and/or readings are classics or the most recent edition is over five years old
+Other:
+Teacher-developed handouts
+Safety glasses, calculator, 6" steel rule.
+
+Course Content
+Lecture Content:
+
+
+ 
+
+Machining 
+Introduction
+Purposes
+Types of machines
+Measuring tools
+Schematics
+Symbols 
+Print reading
+Drill Press
+Parts identification and use
+Drill press operation
+Lathes
+Parts identification and use
+Engine lathe operation
+Milling Machine
+Parts identification and use
+Milling machine operations
+Mechanical
+Basic Tool Identification and Use
+Threads and Fasteners
+Threads
+Types
+Specifications
+Fasteners
+Types
+Specifications
+Lab Content:
+
+
+ 
+
+Machining
+Reading and using precision measuring instructions
+Reading and interpreting schematics and symbols
+Selecting proper turning speeds
+Proper cutting tools for various materials
+Drill Press
+Holding material
+Drill press operations
+Drill press exercises
+Lathes
+Lathe operations
+Lathe exercises
+Milling Machine
+Milling machine operations
+Milling machine exercises
+Student Learning Outcomes
+1. Demonstrate basic operations, in a safe manner, on the engine lathe, milling machine and drill press by satisfactorily completing an assigned project which will include the basic machine operations and shaft repair.
