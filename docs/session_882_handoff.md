@@ -74,6 +74,7 @@ Each one's lane holds the detail.
 
 ## Waiting on Sam
 Nothing below stops the queue.
+- **One line in Sierra's instructions,** asked 5:14 PM and again 5:55 PM PT, December 30: only a visitor who works at a college hears about a mismatch between its catalog and the state's list. The draft is [#5919](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5919). **Only on his yes:** mark it ready, ask COBIx, merge, then `cpl-chat-deploy.yml` with DEPLOY and its smoke.
 - **A fresh course list from MAP,** asked 3:11 AM PT, December 30 (the 12 columns of `kb/reference/coci_course_list.xlsx`).
 - **The 277 groups of courses,** asked December 28. He said *no rush*; do not press.
 - **A local fire pre-apprenticeship,** if he knows one. We hold none; the statewide one found on the web, Cal-JAC's, is an EMT academy, and EMT has its route already.
