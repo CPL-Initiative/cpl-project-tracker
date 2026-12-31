@@ -1,8 +1,8 @@
 {
- "read_at": "2026-12-31T03:22Z",
+ "read_at": "2026-12-31T03:24Z",
  "page": "https://cpl-initiative.github.io/cpl-project-tracker/",
  "places": 12,
- "failing": 3,
+ "failing": 2,
  "rows": [
   {
    "name": "The front page",
@@ -15,7 +15,7 @@
    "sideways": 0,
    "words": "View as Student College CPL Pathways California community college programs, with credit for work, service, training and exams. Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s never too late to become who you want to be.” Pause photos Start with Sierra Tell Sierra what you have and where you want to go Ask Sierra Leave out personal details. Guided choices Adult schools Or look on your own Career, program or credential College Every college Allan Hancock College American River College Antelope Valley College Bakersfield College Barstow Community College Berkeley City College Butte College Cabrillo College Calbright College Credit Cañada College Cerritos ",
    "picture": "01.jpg",
-   "ms": 5277,
+   "ms": 5272,
    "errors": [],
    "stopped": []
   },
@@ -30,7 +30,7 @@
    "sideways": 0,
    "words": "CPL Pathways Citrus College Cal-GETC View as Student College Cal-GETC Citrus College, a certificate of achievement. Ask Sierra Hide Ask Certificate of achievement 35 to 44 units 237 courses to choose from Certificate of achievement 35 to 44 units. No course here earns credit yet. Certifications Adopt POST Basic Academy Basic Correctional Officer Academy Department of Veterans Affairs Police Officer DLPT, Spanish Introduction to Chemistry Spanish for Heritage Speakers 1 See all 10 Area 1: English Communication, 1A: English Composition, choose 1 course, 3 units ENGL C1000 CVC 4 units Academic Reading and Writing Adopt ENGL C1000E CVC 5 units Academic Reading and Writing ENGL C1000H CVC 4 units",
    "picture": "02.jpg",
-   "ms": 7125,
+   "ms": 7048,
    "errors": [],
    "stopped": []
   },
@@ -45,7 +45,7 @@
    "sideways": 0,
    "words": "CPL Pathways Citrus College Cal-GETC View as Student College Cal-GETC Citrus College, a certificate of achievement. Ask Sierra Hide Ask Certificate of achievement 35 to 44 units 237 courses to choose from Certificate of achievement 35 to 44 units. No course here earns credit yet. Certifications Adopt POST Basic Academy Basic Correctional Officer Academy Department of Veterans Affairs Police Officer See all 10 Area 1: English Communication, 1A: English Composition, choose 1 course, 3 units ENGL C1000 CVC 4 units Academic Reading and Writing Adopt ENGL C1000E CVC 5 units Academic Reading and Writing ENGL C1000H CVC 4 units Academic Reading and Writing - Honors Adopt ENGL C1002 3 units Introduc",
    "picture": "03.jpg",
-   "ms": 6622,
+   "ms": 6202,
    "errors": [],
    "stopped": []
   },
@@ -60,7 +60,7 @@
    "sideways": 0,
    "words": "CPL Pathways Moreno Valley College Emergency Management and Homeland Security - Fire Technology View as Student College Emergency Management and Homeland Security - Fire Technology Moreno Valley College, from a certificate to a bachelor’s degree. Ask Sierra Hide Ask Certificate of achievement 24 to 27.5 units 12 courses Up to 24 units of credit Associate degree A.S. Emergency Management and Homeland Security - Fire Technology, 24 to 27.5 units in the major Every certificate course carries in Bachelor’s degree 77 units B.S., Emergency Management Up to 51 units of credit Associate degree in Emergency Management and Homeland Security - Fire Technology Credit for prior learning can earn up to 24",
    "picture": "04.jpg",
-   "ms": 6738,
+   "ms": 6020,
    "errors": [],
    "stopped": []
   },
@@ -75,7 +75,7 @@
    "sideways": 0,
    "words": "CPL Pathways Fullerton College Theatre Arts: Technical Theatre View as Student College Theatre Arts: Technical Theatre Fullerton College, 3 certificates that lead into an associate degree. Ask Sierra Hide Ask Certificates of achievement 3 certificates 18 to 30 units each Associate degree A.A. Theatre Arts: Technical Theatre, 22.5 to 32 units in the major Career Assistant Stage Manager and 1 more career Technical Theatre In this pathway Technical Theatre Assistant Stage Management Theme Park Technician 18 to 23 units. No course here earns credit yet. Required courses, 14 units THEA 141 F CVC 4 units Introduction to Technical Theatre THEA 143 F CVC 4 units Stagecraft Adopt THEA 160 F CVC 3 uni",
    "picture": "05.jpg",
-   "ms": 4408,
+   "ms": 5092,
    "errors": [],
    "stopped": []
   },
@@ -90,7 +90,7 @@
    "sideways": 0,
    "words": "CPL Pathways Emergency Medical Technician View as Student College Emergency Medical Technician National Registry of Emergency Medical Technicians. 37 colleges give credit for it, and 67 more could adopt it. College Every college Allan Hancock College American River College Antelope Valley College Bakersfield College Barstow Community College Berkeley City College Butte College Cabrillo College Calbright College Credit Cañada College Cerritos College Cerro Coso Community College Chabot College Chaffey College Citrus College City College of San Francisco Clovis Community College Coalinga College Coastline Community College College of Alameda College of Marin College of San Mateo College of the",
    "picture": "06.jpg",
-   "ms": 4475,
+   "ms": 4632,
    "errors": [],
    "stopped": []
   },
@@ -105,24 +105,22 @@
    "sideways": 0,
    "words": "CPL Pathways OSHA 30 Credentials OSHA 30 No program is named “OSHA 30”. 5 credentials are. Ask Sierra Hide Ask College: Choose a college Allan Hancock College American River College Antelope Valley College Bakersfield College Barstow Community College Berkeley City College Butte College Cabrillo College Calbright College Credit Cañada College Cerritos College Cerro Coso Community College Chabot College Chaffey College Citrus College City College of San Francisco Clovis Community College Coalinga College Coastline Community College College of Alameda College of Marin College of San Mateo College of the Canyons College of the Desert College of the Redwoods College of the Sequoias College of th",
    "picture": "07.jpg",
-   "ms": 4562,
+   "ms": 4684,
    "errors": [],
    "stopped": []
   },
   {
    "name": "An adult school: Chino Valley Adult School",
-   "at": "#cpl-pathways/school/Chino Valley Adult School",
+   "at": "#cpl-pathways/schools/Chino Valley Adult School",
    "width": 1440,
-   "ok": false,
+   "ok": true,
    "settled": true,
-   "missing": [
-    "Chino Valley Adult School"
-   ],
+   "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "View as Student College CPL Pathways California community college programs, with credit for work, service, training and exams. Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s never too late to become who you want to be.” Pause photos Start with Sierra Tell Sierra what you have and where you want to go Ask Sierra Leave out personal details. Guided choices Adult schools Or look on your own Career, program or credential College Every college Allan Hancock College American River College Antelope Valley College Bakersfield College Barstow Community College Berkeley City College Butte College Cabrillo College Calbright College Credit Cañada College Cerritos ",
+   "words": "CPL Pathways Schools Chino Valley Adult School Chino Valley Adult School Adult school, San Bernardino County. Its 2 classes lead to college credit. West End Corridor/Chaffey Regional AE Consortium. College Every college Allan Hancock College American River College Antelope Valley College Bakersfield College Barstow Community College Berkeley City College Butte College Cabrillo College Calbright College Credit Cañada College Cerritos College Cerro Coso Community College Chabot College Chaffey College Citrus College City College of San Francisco Clovis Community College Coalinga College Coastline Community College College of Alameda College of Marin College of San Mateo College of the Canyons ",
    "picture": "08.jpg",
-   "ms": 4579,
+   "ms": 4659,
    "errors": [],
    "stopped": []
   },
@@ -140,7 +138,7 @@
    "sideways": 0,
    "words": "View as Student College CPL Pathways California community college programs, with credit for work, service, training and exams. Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s never too late to become who you want to be.” Pause photos Start with Sierra Tell Sierra what you have and where you want to go Ask Sierra Leave out personal details. Guided choices Adult schools Or look on your own Career, program or credential College Every college Allan Hancock College American River College Antelope Valley College Bakersfield College Barstow Community College Berkeley City College Butte College Cabrillo College Calbright College Credit Cañada College Cerritos ",
    "picture": "09.jpg",
-   "ms": 4441,
+   "ms": 4375,
    "errors": [],
    "stopped": []
   },
@@ -155,7 +153,7 @@
    "sideways": 0,
    "words": "Credit for ASE A1: Engine Repair in AUTO B20, Engine Theory, Design and Diagnosis Bakersfield College, 4 units Print Copy link Credential Catalog In MAP Bakersfield College gives this credit in AUTO B21 and AUTO B20, 8 units, as of December 29, 2026. View exhibit CPL-AI found 4 of the course’s 7 skill areas in the certification. The comparison is with Automotive Service Excellence (ASE) Certification A1: Engine Repair. 27 colleges credit it already. Read both in full: the course outline and the issuer’s page. Evidence by skill area Skill area In the certification In the course outline Internal combustion engine theory and design Not found in the certification Outcome “Upon successful complet",
    "picture": "10.jpg",
-   "ms": 4095,
+   "ms": 3988,
    "errors": [],
    "stopped": []
   },
@@ -170,7 +168,9 @@
    ],
    "found": [],
    "sideways": 0,
-   "ms": 5786,
+   "words": "Credit for CompTIA PenTest+ in AJ 162, Ethical Hacking Allan Hancock College, 3 units Print Draft letter Copy link Credential Catalog To CPL coordinator at Allan Hancock College. No email on file. Subject Credit for CompTIA PenTest+ in AJ 162 Letter Copy letter Open in email CPL-AI found 7 of the course’s 9 skill areas in the certification. The outline names this certification: “This course also prepares students for the CompTIA Pentest+ certificate.” 8 colleges credit it already. Read both in full: the course outline and the issuer’s page. Overall confidence 58 of 100 0 covers none of it 50 covers half of what the course asks 100 covers all of it The average of the 9 rows below. AI rated ea",
+   "picture": "11.jpg",
+   "ms": 5979,
    "errors": [],
    "stopped": []
   },
@@ -185,7 +185,7 @@
    "sideways": 0,
    "words": "Skip to the page COBI ALPHA Credit for Prior Learning Initiative Search views and colleges Sign in Today Reference Share All views Program Requirements Program Requirements BETA DRAFT Expand all Collapse all To-dos: all answered The calls on the Progress view and the records they name How each program's courses count toward its award, read from the college's own catalog, and the reading procedure each college's agent runs by. With these records, CPL Pathways shows which courses a learner can clear through CPL and how many units that saves. Catalogs last read by the census 2026-12-27. Read live from the harvest's tables each time this tab opens. Progress Catalogs118 Sequences69 Procedures102 ",
    "picture": "12.jpg",
-   "ms": 6131,
+   "ms": 5549,
    "errors": [],
    "stopped": []
   }
