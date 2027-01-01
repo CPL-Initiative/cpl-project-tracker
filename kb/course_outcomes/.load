@@ -1,4 +1,4 @@
-host=ccsf
+host=imperial
 kind=missing
-slugs=city_of_san_francisco
-run=2027-01-01T06:23Z S881 City College of San Francisco: the SLOs of 27 courses that lack them, from read 53099072974
+slugs=imperial_valley
+run=2027-01-01T06:28Z S881 Imperial Valley College: the SLOs of 25 courses and the objectives of 27 courses that lack them, from read 53099702449
