@@ -1,0 +1,49 @@
+{
+ "_readme": "S881: descriptions of courses on the State's list that stand blank on our pages (kb/reference/local_course_descriptions.json, flag public_outline_found_not_read). Each page prints its description section and nothing else. Report 296 is the course outline the host marks public. robots.txt is obeyed, 4 seconds between loads, and the host is asked nothing more once it says no. The text is filed afterwards with kb/_local_descriptions_load.py --csv.",
+ "college": "Allan Hancock College",
+ "questions": {
+  "description": "The catalog description the college's own outline prints for each course, word for word."
+ },
+ "keywords": [
+  "description"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/595?entityType=Course&reportId=296",
+   "why": "AB 354 Selected Auto Body Paint Projects",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:indicate all major topics|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/708?entityType=Course&reportId=296",
+   "why": "BIOL 199B Topics in Biology: CA Coast",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:indicate all major topics|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/710?entityType=Course&reportId=296",
+   "why": "BIOL 199C Topics in Biology: CA (Transect)",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:indicate all major topics|course content)",
+    "lines": 14
+   }
+  }
+ ]
+}
