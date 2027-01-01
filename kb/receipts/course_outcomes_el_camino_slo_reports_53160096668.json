@@ -1,0 +1,1220 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "el_camino_slo_reports",
+ "load_run": "53160096668",
+ "reads": [
+  "kb/course_outcomes/el_camino_slo_reports/read_53148165206_p1of1.json",
+  "kb/course_outcomes/el_camino_slo_reports/read_53151679415_p1of1.json"
+ ],
+ "kind": "missing_slo",
+ "held_back": 1,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "El Camino College",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ASTR 20"
+   ]
+  }
+ ],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 1,
+  "left_out": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 86,
+ "inserted": 86,
+ "kept": 0,
+ "skipped": 87,
+ "skipped_rows": [
+  {
+   "course_code": "ACR 21",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "AHSD 523",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ANTH 8",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "ARCH 100",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "ARCH 104",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "ARCH 121",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "ARCH 125",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "ARCH 172",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "ARCH 179",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ARCH 252",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "ART 102B",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "ART 109",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ART 130",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "ART 131",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "ART 96",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ART 99",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ASL130",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ATEC 34",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ATEC 51",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ATEC 52",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ATEC 53",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "BUS 11",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "BUS 113",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "BUS 12",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "BUS 14",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "BUS 15",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "BUS 17",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "BUS 19",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "BUS 20",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "BUS 21",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "BUS 22",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "BUS 25",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "CHEM 4H",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "DANC 163",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "DART 99",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ECHT 142",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ECHT 95",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ECON 100",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ESL 41A",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ESL 41B",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ESL 41C",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "ESTU 5",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "ET 165",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "FASH 48",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "FASH 95",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "FREN 99",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "HDEV 506",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "HIST 145",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "HIST 162",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "HIST 163",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 marks its one SLO inactive"
+  },
+  {
+   "course_code": "HIST 175",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 marks its one SLO inactive"
+  },
+  {
+   "course_code": "HIST 176",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "HIST 178",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 marks its one SLO inactive"
+  },
+  {
+   "course_code": "HIST 183",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "HIST 184",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 prints it (read_53151679415_p1of1.json)"
+  },
+  {
+   "course_code": "HIST 190",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "JAPA 99",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "LAW95",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "MUSI 183",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "MUSI 284",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "MUSI 285",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "NESL 07A",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "NESL 07B",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "NESL 07C",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "NESL 52A",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "NESL 52B",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "NESL 52C",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "NESL 53C",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "NESL 8",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "NESL09A",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "NESL09B",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "NESL10",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "NURS 232",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "PE 140ABC",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "PE 219B",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "PE 2A",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "PHIL 105H",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "PSYC 22",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "RECR 207",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "an archived copy of its outline is filed (kb/course_outcomes/archived_outlines)"
+  },
+  {
+   "course_code": "SLAN 15",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "SLAN 16",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "SLAN 17A",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "SLAN 17B",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "SPAN 99",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO reports of 2013 to 2017 print no SLO for it"
+  },
+  {
+   "course_code": "HIST 163",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 marks its one SLO inactive"
+  },
+  {
+   "course_code": "HIST 175",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 marks its one SLO inactive"
+  },
+  {
+   "course_code": "HIST 178",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's SLO list of October 2019 marks its one SLO inactive"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 237185,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ANTH 12"
+  },
+  {
+   "id": 237186,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 150A"
+  },
+  {
+   "id": 237187,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 150B"
+  },
+  {
+   "id": 237188,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 158"
+  },
+  {
+   "id": 237189,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 199"
+  },
+  {
+   "id": 237190,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 102A"
+  },
+  {
+   "id": 237191,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 106"
+  },
+  {
+   "id": 237192,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 132"
+  },
+  {
+   "id": 237193,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 133"
+  },
+  {
+   "id": 237194,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 153"
+  },
+  {
+   "id": 237195,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 160"
+  },
+  {
+   "id": 237196,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 217"
+  },
+  {
+   "id": 237197,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 219"
+  },
+  {
+   "id": 237198,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 220"
+  },
+  {
+   "id": 237199,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 230"
+  },
+  {
+   "id": 237200,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 232"
+  },
+  {
+   "id": 237201,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 233"
+  },
+  {
+   "id": 237202,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ATEC 35"
+  },
+  {
+   "id": 237203,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ATEC 81"
+  },
+  {
+   "id": 237204,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BIOL 16"
+  },
+  {
+   "id": 237205,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 1A"
+  },
+  {
+   "id": 237206,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 1B"
+  },
+  {
+   "id": 237207,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 27"
+  },
+  {
+   "id": 237208,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 28"
+  },
+  {
+   "id": 237209,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 29"
+  },
+  {
+   "id": 237210,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 2A"
+  },
+  {
+   "id": 237211,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 2B"
+  },
+  {
+   "id": 237212,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 3"
+  },
+  {
+   "id": 237213,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 4"
+  },
+  {
+   "id": 237214,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 5A"
+  },
+  {
+   "id": 237215,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 60A"
+  },
+  {
+   "id": 237216,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 60B"
+  },
+  {
+   "id": 237217,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 126"
+  },
+  {
+   "id": 237218,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CHEM 21A"
+  },
+  {
+   "id": 237219,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CIS 11"
+  },
+  {
+   "id": 237220,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CIS 142"
+  },
+  {
+   "id": 237221,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 120B"
+  },
+  {
+   "id": 237222,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 130A"
+  },
+  {
+   "id": 237223,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 130B"
+  },
+  {
+   "id": 237224,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 230A"
+  },
+  {
+   "id": 237225,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 230B"
+  },
+  {
+   "id": 237226,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ECHT 130"
+  },
+  {
+   "id": 237227,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ECHT 140"
+  },
+  {
+   "id": 237228,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 24A"
+  },
+  {
+   "id": 237229,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FAID 1"
+  },
+  {
+   "id": 237230,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FASH 10"
+  },
+  {
+   "id": 237231,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FASH 15"
+  },
+  {
+   "id": 237232,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FASH 44"
+  },
+  {
+   "id": 237233,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ITAL 22"
+  },
+  {
+   "id": 237234,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JOUR 1"
+  },
+  {
+   "id": 237235,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JOUR 9ABCD"
+  },
+  {
+   "id": 237236,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "LAW 5"
+  },
+  {
+   "id": 237237,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 160"
+  },
+  {
+   "id": 237238,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 161"
+  },
+  {
+   "id": 237239,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 101"
+  },
+  {
+   "id": 237240,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 15abc"
+  },
+  {
+   "id": 237241,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 277"
+  },
+  {
+   "id": 237242,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 57ABC"
+  },
+  {
+   "id": 237243,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 58ABC"
+  },
+  {
+   "id": 237244,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 70ABC"
+  },
+  {
+   "id": 237245,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 76ABC"
+  },
+  {
+   "id": 237246,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PHYS 1A"
+  },
+  {
+   "id": 237247,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "RC 174"
+  },
+  {
+   "id": 237248,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "RC 289"
+  },
+  {
+   "id": 237249,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "RE 13"
+  },
+  {
+   "id": 237250,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "RE 19"
+  },
+  {
+   "id": 237251,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "RECR 217"
+  },
+  {
+   "id": 237252,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "RECR 307"
+  },
+  {
+   "id": 237253,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 197ABCD"
+  },
+  {
+   "id": 237254,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 11"
+  },
+  {
+   "id": 237255,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 12"
+  },
+  {
+   "id": 237256,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 14"
+  },
+  {
+   "id": 237257,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 15"
+  },
+  {
+   "id": 237258,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 17"
+  },
+  {
+   "id": 237259,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 19"
+  },
+  {
+   "id": 237260,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 20"
+  },
+  {
+   "id": 237261,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 21"
+  },
+  {
+   "id": 237262,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 22"
+  },
+  {
+   "id": 237263,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 25"
+  },
+  {
+   "id": 237264,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ESTU 5"
+  },
+  {
+   "id": 237265,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "HIST 145"
+  },
+  {
+   "id": 237266,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "HIST 162"
+  },
+  {
+   "id": 237267,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "HIST 176"
+  },
+  {
+   "id": 237268,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "HIST 183"
+  },
+  {
+   "id": 237269,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "HIST 184"
+  },
+  {
+   "id": 237270,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 219A"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (237185, 237186, 237187, 237188, 237189, 237190, 237191, 237192, 237193, 237194, 237195, 237196, 237197, 237198, 237199, 237200, 237201, 237202, 237203, 237204, 237205, 237206, 237207, 237208, 237209, 237210, 237211, 237212, 237213, 237214, 237215, 237216, 237217, 237218, 237219, 237220, 237221, 237222, 237223, 237224, 237225, 237226, 237227, 237228, 237229, 237230, 237231, 237232, 237233, 237234, 237235, 237236, 237237, 237238, 237239, 237240, 237241, 237242, 237243, 237244, 237245, 237246, 237247, 237248, 237249, 237250, 237251, 237252, 237253, 237254, 237255, 237256, 237257, 237258, 237259, 237260, 237261, 237262, 237263, 237264, 237265, 237266, 237267, 237268, 237269, 237270);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_check": {
+  "by": "Sky 881, one SELECT after the loads",
+  "at": "2027-01-01T16:06:34.725623+00:00",
+  "expected": {
+   "by_kind": {
+    "slo": {
+     "rows": 86,
+     "courses": 86,
+     "lines": 251
+    }
+   },
+   "md5": {
+    "slo": "7d87a9c1243109e19d4ee5b797a2d14b"
+   }
+  },
+  "result": {
+   "by_kind": {
+    "slo": {
+     "rows": 86,
+     "courses": 86,
+     "lines": 251
+    }
+   },
+   "md5": {
+    "slo": "7d87a9c1243109e19d4ee5b797a2d14b"
+   }
+  },
+  "md5_of": "college|course_code|kind|fingerprint, one line each, in byte order",
+  "ids": [
+   237185,
+   237270
+  ],
+  "table_rows": 185220,
+  "active": {
+   "El Camino College": {
+    "courses": 961,
+    "no_slos": 55,
+    "no_objectives": 137,
+    "neither": 47
+   }
+  },
+  "active_counted_with": "COURSE_KEY_SQL and FOLD_SQL of kb/course_key.py"
+ }
+}
