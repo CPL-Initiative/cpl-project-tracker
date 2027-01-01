@@ -21970,7 +21970,7 @@
    "last_run_date": "2026-12-10",
    "blockers": [
     "PDF dates from Oct 2024: newer common-course-number codes (ARTHC1100, BIOLC1000, CDEVC1000) are missing",
-    "official SLOs sit on valleycollege.curriqunet.com behind a dashboard search/sign-in"
+    "The college's own outline site, valleycollege.curriqunet.com, asks for a sign-in and is not read. Its outlines are read from the public list the college shares with Crafton Hills College (craftonhills.curriqunet.com)."
    ],
    "robots_status": "allowed",
    "robots_basis": "Courses: robots.txt allows the PDF (Dec 8)",
@@ -21988,13 +21988,16 @@
     "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_grok_san_bernardino_valley_48716583029.json."
    ],
    "upgrade_path": [
-    "Reach about 840 of 968 courses for one parse. Objectives need another route."
+    "Load the outlines read on January 1, 2027 (host=craftonhills, kind=missing, slugs=san_bernardino_valley): 187 courses that hold no SLOs gain them.",
+    "235 outlines print other SLOs than the list of October 2024. The list stays the one shown until a load of the outlines' SLOs is asked for."
    ],
    "evidence": [
     "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 2)",
     "hunt outline_source|San Bernardino Valley College (stale)",
     "collect_hunts.json row outline_source|San Bernardino Valley College (the census found no course outline system; found 2026-12-06; frees 1015 courses; recheck 2026-12-13)",
-    "kb/receipts/course_outcomes_grok_san_bernardino_valley_48716583029.json (inserted 827, load run 48716583029)"
+    "kb/receipts/course_outcomes_grok_san_bernardino_valley_48716583029.json (inserted 827, load run 48716583029)",
+    "kb/course_outline_index/index_53161185690.json (989 courses of the college on the shared list, each row named San Bernardino Valley College)",
+    "kb/course_outcomes/craftonhills/read_53168039907_p*.json and read_53175995400_p1of1.json"
    ],
    "notes": null,
    "from_receipts": {
@@ -22025,35 +22028,49 @@
    "district": "San Bernardino Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "SBVC accreditation page PDF: comprehensive SLO spreadsheet (two columns: course code, SLO statement)",
-   "source_url_or_location": "https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf (164 pages, created Oct 14, 2024)",
-   "method": "none",
-   "reader_path": [],
-   "load_flag": null,
-   "confidence": null,
-   "last_run_date": null,
+   "source_system": "CurricUNET / currIQunet public Course Outline report (DynamicReports/AllFieldsReportByEntity), on the public list the college shares with Crafton Hills College (craftonhills.curriqunet.com)",
+   "source_url_or_location": "https://craftonhills.curriqunet.com/ ; read files kb/course_outcomes/craftonhills/read_53168039907_p*.json and read_53175995400_p1of1.json",
+   "method": "html_reader",
+   "reader_path": [
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
+   ],
+   "load_flag": "public_outline_read, with a 0-100 confidence on each row",
+   "confidence": {
+    "score": 90,
+    "basis": "566 of 987 objective rows carry 90"
+   },
+   "last_run_date": "2027-01-01",
    "blockers": [
-    "the SLO PDF prints no objectives; valleycollege.curriqunet.com needs a sign-in"
+    "7 courses on Active programs have no outline of their own on the shared list: COMM 111, COMM 111H and HIST 100 stand there under a State common number, SOC 141H has two outlines of its title whose lists differ, and PSYTCH 084, 085 and 086 do not stand there. MUS 141X2 and MUS 241X2 print no objectives."
    ],
    "robots_status": "allowed",
-   "robots_basis": "Courses: robots.txt allows the PDF (Dec 8)",
-   "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_found",
+   "robots_basis": "inferred: the Reader asks robots.txt first and refuses a disallowed path; the read completed",
+   "fields_given": [
+    "course objectives (where the report prints them)"
+   ],
+   "automation_level": "semi",
+   "path_state": "read_not_loaded",
    "trace": "retraced",
    "missing": null,
    "needed": 968,
    "collected": 0,
    "refresh_steps": [
-    "Nothing to run for objectives: the SLO PDF prints no objectives; valleycollege.curriqunet.com needs a sign-in"
+    "Write kb/course_outline_index/.run for https://craftonhills.curriqunet.com/ with the label San Bernardino Valley College (client=), so the list names the college on each row.",
+    "Write kb/course_outcomes/.run: index=<that index> slugs=san_bernardino_valley. The reader takes only the rows the list names for the college, and stops at a refusal or a sign-in page.",
+    "Write kb/course_outcomes/.load: host=craftonhills, kind=missing, slugs=san_bernardino_valley. Each row's undo is its id on the receipt."
    ],
    "upgrade_path": [
-    "A COR source that prints objectives (hand-over or a new public link)."
+    "Load the read of January 1, 2027: 987 courses gain objectives."
    ],
    "evidence": [
-    "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 2)",
-    "hunt outline_source|San Bernardino Valley College (stale)",
-    "collect_hunts.json row outline_source|San Bernardino Valley College (the census found no course outline system; found 2026-12-06; frees 1015 courses; recheck 2026-12-13)"
+    "kb/course_outline_index/index_53161185690.json",
+    "kb/course_outcomes/craftonhills/read_53168039907_p*.json and read_53175995400_p1of1.json",
+    "hunt outline_source|San Bernardino Valley College (stale)"
    ],
    "notes": null
   },
