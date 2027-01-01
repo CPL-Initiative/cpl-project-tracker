@@ -1,55 +1,107 @@
 {
- "read_at": "2027-01-01T08:30Z",
+ "read_at": "2027-01-01T08:47Z",
  "site": "https://cpl-initiative.github.io/cpl-project-tracker/",
- "pages": 3,
+ "pages": 5,
  "failing": 0,
  "rows": [
   {
-   "name": "Barstow COUN 6",
-   "at": "#coci-lookup",
+   "name": "Funding page, computer",
+   "at": "funding-model/",
    "width": 1440,
    "ok": true,
    "settled": true,
    "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "Courses and Programs the Catalog Commons' Courses List: COCI's 142,084 local courses, banded by M-ID Progress Courses Programs 12,140 of 16,020 cards the auditor scores 0.85 or better · 61 common courses (cards) carry a discipline no seed has touched, capped at 0.79 · 4 common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology) · 3,209 common courses (cards) with a unit anomaly · 537 common courses (cards) with a blank catalog description Hide the top Common Course Reference: progress In progressLocal courses grouped into shared common courses, each named by its M-ID and mapped in SkyView. Figures read Jan 1, 12:23 AM PT. Open SkyView How it is kept: the alias chain, the re-mint playbook, TOP last in line 12,140 of 16,020 common-course cards the auditor scores 0.85 or better Recently: 78 drafted course descriptions were written again after courses moved to the card they belong on, and a draft now waits once its courses have left (PR 5725). 16,481 identities and 33,387 stand-alone courses on the canvas (the 2026-12-28 layout); 33,391 stand-alone in today's build. No decisions wait on a ruling. Needs attention 192 cards the audi",
+   "words": "Skip to the explanation Credit for Prior Learning Initiative Simple view On For more details, turn Simple view off. Resource Links PDF Collapse all 2026-2028 CPL Initiative Funding This page updates every 24 hours from MAP, except the noncredit attestation, which updates immediately. 1 2 3 4 TBA of 118 All conditions met 1 2 3 4 105 of 118 Confirmed participation 1 2 3 4 TBA of 115 CPL Coordinator on file 1 2 3 4 93 of 115 Veteran JSTs at 75%★ 1 2 3 4 50 of 111 NC Lead attested 42 of 111 Noncredit course attestation Pause photos Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s never too late to become who you want to be.” Contents Funding Dashboard Eligibility Requirements Overview Priority Outcomes & Strategies Timeline Frequently asked questions CPL Funding Guidance Memo ESS-26-75 Video: Funding Introduction MAP team office hours Find your college CPL landing page How to configure your CPL landing page video Funding Dashboard The Dashboard lists the potential funding and FTES for each institution. The Max Funds column lists the potential funding to be awarded for both credit and noncredit CPL priorities. Funds Qualified So Far shows the fund",
    "picture": "01.jpg",
-   "ms": 15304,
+   "ms": 5217,
    "errors": [],
-   "stopped": [],
+   "stopped": [
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/map_coordinator_summary",
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_optin_review",
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_nc_attestation_review"
+   ],
    "tries": 1
   },
   {
-   "name": "Barstow ETHN 10",
-   "at": "#coci-lookup",
-   "width": 1440,
+   "name": "Funding page, phone",
+   "at": "funding-model/",
+   "width": 390,
    "ok": true,
    "settled": true,
    "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "Courses and Programs the Catalog Commons' Courses List: COCI's 142,084 local courses, banded by M-ID Progress Courses Programs 12,140 of 16,020 cards the auditor scores 0.85 or better · 61 common courses (cards) carry a discipline no seed has touched, capped at 0.79 · 4 common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology) · 3,209 common courses (cards) with a unit anomaly · 537 common courses (cards) with a blank catalog description Hide the top Common Course Reference: progress In progressLocal courses grouped into shared common courses, each named by its M-ID and mapped in SkyView. Figures read Jan 1, 12:23 AM PT. Open SkyView How it is kept: the alias chain, the re-mint playbook, TOP last in line 12,140 of 16,020 common-course cards the auditor scores 0.85 or better Recently: 78 drafted course descriptions were written again after courses moved to the card they belong on, and a draft now waits once its courses have left (PR 5725). 16,481 identities and 33,387 stand-alone courses on the canvas (the 2026-12-28 layout); 33,391 stand-alone in today's build. No decisions wait on a ruling. Needs attention 192 cards the audi",
+   "words": "Skip to the explanation Credit for Prior Learning Initiative Simple view On For more details, turn Simple view off. Resource Links PDF Collapse all 2026-2028 CPL Initiative Funding This page updates every 24 hours from MAP, except the noncredit attestation, which updates immediately. 1 2 3 4 TBA of 118 All conditions met 1 2 3 4 105 of 118 Confirmed participation 1 2 3 4 TBA of 115 CPL Coordinator on file 1 2 3 4 93 of 115 Veteran JSTs at 75%★ 1 2 3 4 50 of 111 NC Lead attested 42 of 111 Noncredit course attestation Pause photos Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s never too late to become who you want to be.” Contents Funding Dashboard Eligibility Requirements Overview Priority Outcomes & Strategies Timeline Frequently asked questions CPL Funding Guidance Memo ESS-26-75 Video: Funding Introduction MAP team office hours Find your college CPL landing page How to configure your CPL landing page video Funding Dashboard The Dashboard lists the potential funding and FTES for each institution. The Max Funds column lists the potential funding to be awarded for both credit and noncredit CPL priorities. Funds Qualified So Far shows the fund",
    "picture": "02.jpg",
-   "ms": 15773,
+   "ms": 5282,
    "errors": [],
-   "stopped": [],
+   "stopped": [
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/map_coordinator_summary",
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_optin_review",
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_nc_attestation_review"
+   ],
    "tries": 1
   },
   {
-   "name": "Citrus MUS 2",
-   "at": "#coci-lookup",
+   "name": "Funding page, Resource Links open",
+   "at": "funding-model/",
    "width": 1440,
    "ok": true,
    "settled": true,
    "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "Courses and Programs the Catalog Commons' Courses List: COCI's 142,084 local courses, banded by M-ID Progress Courses Programs 12,140 of 16,020 cards the auditor scores 0.85 or better · 61 common courses (cards) carry a discipline no seed has touched, capped at 0.79 · 4 common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology) · 3,209 common courses (cards) with a unit anomaly · 537 common courses (cards) with a blank catalog description Hide the top Common Course Reference: progress In progressLocal courses grouped into shared common courses, each named by its M-ID and mapped in SkyView. Figures read Jan 1, 12:23 AM PT. Open SkyView How it is kept: the alias chain, the re-mint playbook, TOP last in line 12,140 of 16,020 common-course cards the auditor scores 0.85 or better Recently: 78 drafted course descriptions were written again after courses moved to the card they belong on, and a draft now waits once its courses have left (PR 5725). 16,481 identities and 33,387 stand-alone courses on the canvas (the 2026-12-28 layout); 33,391 stand-alone in today's build. No decisions wait on a ruling. Needs attention 192 cards the audi",
+   "words": "Skip to the explanation Credit for Prior Learning Initiative Simple view On For more details, turn Simple view off. Resource Links What is CPL? Credit for learning gained outside a college class Common terms Abbreviations and terms used on these pages CPL Fact Sheet Credit for prior learning (CPL) in California: goals, live progress and funding MAP The Mapping Articulated Pathways (MAP) platform, where colleges record the credit they award Find your college Your college's credit for prior learning page and the person to contact MAP dashboard Live statewide counts of students, units of credit and savings, by college Credit for Being You The student portal: add what you have learned and request credit PDF Collapse all 2026-2028 CPL Initiative Funding This page updates every 24 hours from MAP, except the noncredit attestation, which updates immediately. 1 2 3 4 TBA of 118 All conditions met 1 2 3 4 105 of 118 Confirmed participation 1 2 3 4 TBA of 115 CPL Coordinator on file 1 2 3 4 93 of 115 Veteran JSTs at 75%★ 1 2 3 4 50 of 111 NC Lead attested 42 of 111 Noncredit course attestation Pause photos Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s",
    "picture": "03.jpg",
-   "ms": 12800,
+   "ms": 7305,
    "errors": [],
-   "stopped": [],
+   "stopped": [
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/map_coordinator_summary",
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_optin_review",
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_nc_attestation_review"
+   ],
+   "tries": 1
+  },
+  {
+   "name": "Funding page, Simple view pressed",
+   "at": "funding-model/",
+   "width": 1440,
+   "ok": true,
+   "settled": true,
+   "missing": [],
+   "found": [],
+   "sideways": 0,
+   "words": "Skip to the explanation Credit for Prior Learning Initiative Simple view Off Resource Links PDF Collapse all 2026-2028 CPL Initiative Funding This page updates every 24 hours from MAP, except the noncredit attestation, which updates immediately. 1 2 3 4 TBA of 118 All conditions met 1 2 3 4 105 of 118 Confirmed participation 1 2 3 4 TBA of 115 CPL Coordinator on file 1 2 3 4 93 of 115 Veteran JSTs at 75%★ 1 2 3 4 50 of 111 NC Lead attested 42 of 111 Noncredit course attestation Pause photos Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s never too late to become who you want to be.” Contents Funding Dashboard Eligibility Requirements Overview Priority Outcomes & Strategies Timeline How an allocation is computed FTES as the measure Funding Model Numbers Frequently asked questions CPL Funding Guidance Memo ESS-26-75 Video: Funding Introduction MAP team office hours Find your college CPL landing page How to configure your CPL landing page video Funding Dashboard The Dashboard lists the potential funding and FTES for each institution. The Max Funds column lists the potential funding to be awarded for both credit and noncredit CPL priorities. Fund",
+   "picture": "04.jpg",
+   "ms": 8502,
+   "errors": [],
+   "stopped": [
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/map_coordinator_summary",
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_optin_review",
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_nc_attestation_review"
+   ],
+   "tries": 1
+  },
+  {
+   "name": "Funding memo",
+   "at": "funding-model/memo/",
+   "width": 1440,
+   "ok": true,
+   "settled": true,
+   "missing": [],
+   "found": [],
+   "sideways": 0,
+   "words": "Skip to the memo The funding page PDF Word As of: 12/12/2026 MEMORANDUM January 1, 2027 ESS __-__ | Via Email TO: Chief Executive Officers Chief Instructional Officers Chief Student Services Officers Chief Business Officers Academic Senate Presidents FROM: Office of the Vice Chancellor, Academic Affairs RE: CPL Initiative Implementation Funding (2026–2028) Senate Bill 135 (Chapter 79), added Article 9 to the Education Code, sections 78093 through 78093.2, effective July 13, 2026, establishes and directs the Credit for Prior Learning (CPL) Initiative to build upon the Mapping Articulated Pathways (MAP) Initiative and appropriates $35,000,000 to support implementation at the colleges and Chancellor's Office as demonstrated by the following metrics (§ 78093.2(d)(2)): 1) Increase access to credit for prior learning opportunities equitably for all eligible students; 2) Increase completion through credit for prior learning awards; 3) Advance career attainment through credit for prior learning; and 4) Support credit for prior learning opportunities through the Chancellor’s Office’s pilot projects, such as the California Mapping Articulated Pathways Initiative. This memorandum sets out how",
+   "picture": "05.jpg",
+   "ms": 4874,
+   "errors": [],
+   "stopped": [
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/map_coordinator_summary",
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_optin_review",
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_nc_attestation_review"
+   ],
    "tries": 1
   }
  ]
