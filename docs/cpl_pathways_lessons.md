@@ -1247,7 +1247,7 @@ From *Next*, 6: the first scheduled run passed December 31, 11:56 AM PT, hours a
 
 ## Moved from the CPL Pathways lane (S881, seventeenth checkpoint, January 1, 2027)
 
-As it stood on January 1, 2027, before 10:32 AM PT. Its links are written from the lane's folder, `docs/reference/lanes/`.
+As it stood on January 1, 2027, before 10:53 AM PT. Its links are written from the lane's folder, `docs/reference/lanes/`.
 
 From *Next*, 1: **The good features are live on the Catalog and on the Adult Ed page** (#6006, #6037): the [library lane](library.md)'s and the [NC / Learning Partners lane](nc-learning-partners.md)'s.
 
@@ -1258,3 +1258,5 @@ From *Next*, 5: Two *Medical Assisting* exhibits at College of the Canyons credi
 - **Going back to the general view is a fresh start** (#5994): by any road, no college, school,
   program, word or filter stays; *View as* does, and a link still opens its own page (`tests/cpl_pathways_fresh_start.test.js`).
   `r-cpl-pathways-fresh-start-and-page-note-sam-2026-12-31`
+
+From *Next*: **A local fire pre-apprenticeship** is not on file (Cal-JAC's is an EMT academy); Sam may send the name of one.

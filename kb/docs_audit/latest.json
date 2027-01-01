@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1818,
-    "bytes": 22636688,
+    "bytes": 22640796,
     "over_budget": 8,
     "handoff_max": 882,
     "always_loaded_files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 205,
-        "bytes": 8544767,
+        "bytes": 8548053,
         "over": 4
       },
       "index": {
@@ -36,7 +36,7 @@
       },
       "lessons": {
         "files": 91,
-        "bytes": 3118106,
+        "bytes": 3118232,
         "over": 1
       },
       "kb_note": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 46,
-        "bytes": 555456,
+        "bytes": 555540,
         "over": 2
       },
       "handoff": {
         "files": 831,
-        "bytes": 7231673,
+        "bytes": 7232285,
         "over": 1
       }
     },
@@ -62,7 +62,7 @@
     },
     "vault": {
       "files": 38960,
-      "bytes": 2012488299,
+      "bytes": 2012492407,
       "heavy_bytes": 1327879786,
       "heavy_share": 0.66,
       "ignore_filters": [
@@ -271,13 +271,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 359245,
+        "bytes": 362531,
         "limit": 150000,
         "lane": "other",
-        "over_by": 209245,
-        "ratio": 2.39
+        "over_by": 212531,
+        "ratio": 2.42
       },
-      "message": "359,245 B is 2.4× the other budget (150,000 B) — candidate for compaction",
+      "message": "362,531 B is 2.4× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {

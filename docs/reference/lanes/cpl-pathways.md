@@ -37,7 +37,8 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
   (`BARE` and `COBI_FRONT.begun()` in `cobi_front.js`; `cpl_pathways_frame.js`; guard `tests/cobi_front.test.js` *B2*).
 - **Student, College or Partner comes first** (#5978). A visit that reaches the front page chooses one; a shared link to a program or
   college never waits on it, and the choice lives in memory only. The header then holds one row: the question or search box, the college,
-  *Ask Sierra* and *Search*. A student and a partner see no catalog checks; a program or course page tells them its confidence in one line
+  *Ask Sierra* and *Search*. **In hand** (Sam, January 1: `r-cpl-pathways-one-bar-search-and-sierra-sam-2027-01-01`): one box there,
+  *Search or ask Sierra*, with one button, *Search* (#6180, open). **Next:** the same bar on every page. A student and a partner see no catalog checks; a program or course page tells them its confidence in one line
   and sends them to the college's catalog and a counselor.
 - ***Featured programs showing all stages, from high school to Bachelor's and Career*** follows (#6034, looked at live): four complete
   pathways, one card for each college and degree, each of the six stages a link to the page that shows it. Emergency Management (Moreno
@@ -161,7 +162,8 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
    `r-college-branded-and-statewide-cpl-sites-sam-2027-01-01`): one site with two kinds of front door, with this page's programs, search,
    request and Sierra behind both, in place of the colleges' landing pages and the student portal's own front. The plan and the mock
    (version 4) are in the vault, and a draft for the team is in the Library. Eight possible pilot colleges, named in the vault; none has
-   been told. **Nothing is built.** A click-through tour of the three together, with a sample college, is in hand.
+   been told. **Nothing is built.** A slide show of the three together is a private page until Sam says go
+   (`r-cpl-pathways-tour-with-pilot-invitation-sam-2027-01-01`).
 2. **More complete pathways to feature** (Sam, December 31): West Los Angeles (Avionics), De Anza, Rio Hondo and Fullerton each lack only
    a high school class on file, and the Priority List counts the 397 left from the same file. No workflow rebuilds the two lists: run the
    builder when the class list changes.
@@ -175,7 +177,7 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
    `kb/live_pages/.run` on a `claude/` branch. Left: dark and the signed-in views; Safari and Firefox; one CVC chip at rest.
 7. **Retiring the Adult Ed page** is Sam's to say.
 
-**A local fire pre-apprenticeship** is not on file (Cal-JAC's is an EMT academy); Sam may send the name of one. **For Sam, later:** may pay
+**For Sam, later:** may pay
 from the Centers of Excellence show beyond the ironworkers'? Its reuse terms are not confirmed.
 
 ## How it works

@@ -1127,7 +1127,7 @@ his instructions stay (`kb/receipts/2026-12-22_s862_library_module_3_1_request_c
 
 ## Moved from the lane (S881, seventeenth checkpoint)
 
-As it stood on January 1, 2027, before 10:32 AM PT. Its links are written from the lane's folder, `docs/reference/lanes/`.
+As it stood on January 1, 2027, before 10:53 AM PT. Its links are written from the lane's folder, `docs/reference/lanes/`.
 
 ✅ **Finished lines, moved verbatim** (Module 3.1's cleared request; the older pointer lines; the SharePoint section; four built Next bullets; Sam's fifteen Team Library fixes; five shipped records; the College Collections Plan; the public Library's hero; the Catalog's three bullets, now its own section): [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S881, fifth checkpoint)*.
 
