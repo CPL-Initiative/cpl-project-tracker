@@ -2312,6 +2312,21 @@ def _():
         assert lists_after([line, weld], [line, weld], SAC_URL) == ([line, weld], [line, weld], None), line
 
 
+@check("'Legacy Data', the San Diego form's mark of text moved from an older system, leaves both lists, on that host alone")
+def _():
+    # BUSN 603 of San Diego College of Continuing Education, as its outline prints it.
+    moved = ("Upon successful completion of this course, students will demonstrate through theory and practical application, problem "
+             "solving, critical thinking, written and oral communication and mathematical ability that they are able to: 1. Describe "
+             "types of internet business. 2. Describe current electronic commerce law. 3. Describe internet copyright issues.")
+    url = "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=4"
+    for label in ("Legacy Data", "Legacy data:"):
+        assert lists_after([label, moved], [label, moved], url) == ([moved], [moved], {
+            k: {"form_heading": [label]} for k in ("slo", "objective")}), label
+    assert lists_after(["Legacy Data", moved], [moved], OTHER_URL) == (["Legacy Data", moved], [moved], None)
+    stay = ["Migrate legacy data.", "Legacy data migration"]
+    assert lists_after(stay, stay, url) == (stay, stay, None)
+
+
 @check("the form-heading change, its undo and its receipt agree with the rule, and the load files the same lists from the committed reads")
 def _():
     load = module("load_form_headings", "kb", "_course_outcomes_load.py")

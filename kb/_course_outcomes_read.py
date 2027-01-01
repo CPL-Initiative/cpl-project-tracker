@@ -2272,7 +2272,10 @@ def own_section(row: dict, text: str) -> dict:
 # filed the content, reading, assignments and page footer as objectives (ACCT 100: 82 filed, 21 printed). The cut runs
 # on the parsed row, after read_one and in reparse, never inside the base parse: these parts join this host's
 # fingerprint alone, so no other host's self-recall gate moves (d-lan-parse-parts-in-lan-fingerprint-only-s703).
-OBJ_END_BY_HOST = {"catalog.citruscollege.edu": re.compile(r"^major course content$", re.I)}
+# Evergreen Valley's outline goes from its objectives on to "Course Lecture Content" and "Course Lab Content" (S881). Read
+# 53149211541 filed the content after them on each of its 24 outlines, 20 of which print no objective at all.
+OBJ_END_BY_HOST = {"catalog.citruscollege.edu": re.compile(r"^major course content$", re.I),
+                   "evc.curriqunet.com": re.compile(r"^course (?:lecture|lab) content:?$", re.I)}
 
 
 def host_objectives_end(row: dict) -> dict:
@@ -2302,6 +2305,8 @@ OBJ_END_PARTS = ("host_objectives_end",)
 # printed; PHOTO 009: 171 filed, 4 printed). Like the objectives cut, it runs on the parsed row, after read_one and in
 # reparse, never inside the base parse, and joins this host's fingerprint alone.
 SLO_END_BY_HOST = {"sjcc.curriqunet.com": re.compile(r"^course lecture content:?$", re.I),
+                   # Evergreen Valley prints its objectives between the two. Where they stood first, the content would follow.
+                   "evc.curriqunet.com": OBJ_END_BY_HOST["evc.curriqunet.com"],
                    # Fresno City's report 238 prints the outcomes last, and since 2026 a section on equity after them
                    # (trial 53005513845: ACCTG 19 6 filed, 1 printed; the other 11 pages end with the outcomes; S881).
                    "fresno.curriqunet.com": re.compile(r"^diversity,? equity,? and inclusion:?$", re.I),

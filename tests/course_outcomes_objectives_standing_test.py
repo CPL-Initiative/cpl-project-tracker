@@ -168,7 +168,8 @@ def _():
         out = ["ACCTG 022 Payroll Accounting", "Course Description", "A course in payroll."]
         for head, items in (first, second):
             out += [head] + ["%s%s" % ("%d. " % (i + 1) if number else "", x) for i, x in enumerate(items)]
-        return "\n".join(out + ["Methods of Instruction", "Lecture"])
+        return "\n".join(out + ["Course Lecture Content", "Payroll laws", "Course Lab Content", "A payroll cycle",
+                                "Methods of Instruction", "Lecture"])
 
     def read_page(text, url=report, hand=True):
         rows = [{"report": url, "status": 200, **read.parse_page("", text, "curriqunet", url)}]
@@ -179,9 +180,11 @@ def _():
         got = read_page(text)
         assert got["outcomes"] == slos and got["objectives"] == objectives, got
         assert got["heading"].lower() == "learning outcomes" and got["shape"] == "list" and "page_words" not in got, got
-    # An outline that leaves its objectives empty files its SLOs alone (253 of the 425 outlines on file).
-    alone = read_page(page(("Objectives", []), ("Learning Outcomes", slos)))
-    assert alone["outcomes"] == slos and not alone["objectives"], alone
+    # An outline that leaves its objectives empty files its SLOs alone (253 of the 425 outlines on file), and the lecture
+    # and lab content under them stays out of both lists: read 53149211541 filed it on 24 outlines of 24.
+    for order in ((("Objectives", []), ("Learning Outcomes", slos)), (("Learning Outcomes", slos), ("Objectives", []))):
+        alone = read_page(page(*order))
+        assert alone["outcomes"] == slos and not alone["objectives"] and alone["objectives_heading"] is None, alone
     # Without the rule the objectives run on into the SLOs. A full read hands the page's text over, so it never does.
     bare = read_page(page(*two), hand=False)
     assert not bare["outcomes"] and bare["objectives"] == objectives + slos, bare

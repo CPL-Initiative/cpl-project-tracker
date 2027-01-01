@@ -197,11 +197,12 @@ TERM_OF_EFFECT = re.compile(r"Effective (?:Fall|Winter|Spring|Summer) \d{4}:?")
 # "Lecture" or "Lab" alone, in an SLO list. An objective list is long and its headings part it, so they stay there.
 LECTURE_LAB = re.compile(r"(?:Lecture|Lab):?", re.I)
 # A heading of the form, by host: the name of a core competency alone on its line, with its number or letter and, where
-# the field is empty, "N/A" (Santa Ana and Santiago Canyon colleges). On another host's page one of these can be an item.
+# the field is empty, "N/A" (Santa Ana and Santiago Canyon colleges), and "Legacy Data", which the San Diego district's
+# outline prints above text it moved from an older system. On another host's page one of these can be an item.
 FORM_HEADING_BY_HOST = {"sac.curriqunet.com": re.compile(
     r"(?:(?:\d|[a-z]) ?[.:] ?)?(?:Communication Skills|Listening and Speaking|Reading and Writing|Thinking and Reasoning"
     r"|Critical Thinking|Information Management|(?:Information|Technology) Competency|Diversity|Civic Responsibility"
-    r"|Life Skills|Careers) ?:?(?: N/A)?", re.I)}
+    r"|Life Skills|Careers) ?:?(?: N/A)?", re.I), "sdccd.curriqunet.com": re.compile(r"Legacy Data:?", re.I)}
 # A scoring rubric: its name alone, right above a line of points or of what the student does, and each such line under it
 # (Shasta College's chemistry courses). With no such line the word can be a teaching course's topic, and it stays.
 RUBRIC_NAME = "Rubric"
@@ -228,7 +229,7 @@ PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's
                   HELP: "the form's help text", LEAD: "a lead-in, kept as the list's lead where it had none",
                   PART: "the number of a part of the form", BASE: "the form's mark of a base course",
                   TERM: "the term the outcomes under it took effect", HALF: "\"Lecture\" or \"Lab\" alone on a line",
-                  RUBRIC: "a scoring rubric", NAMED: "a heading of the form: a core competency's name alone",
+                  RUBRIC: "a scoring rubric", NAMED: "a heading of the form: a core competency's name alone, or \"Legacy Data\"",
                   TOPIC: "a topic of the course content, under a heading like the objectives' own",
                   SHORT: "a list that stops before the outline's next section, so a part of it is missing",
                   TWICE: "the course's objectives, filed as SLOs from an outline that prints no SLO",
