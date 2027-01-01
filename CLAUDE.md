@@ -583,8 +583,8 @@ file.
 - **Controls are blue words (Sam, 2026-12-27).** No border, fill or underline at rest; weight 600 in a sentence or on
   the blue header; underlined on hover and keyboard focus; 24px tall, a `<button>` where it acts. Each view converts at
   its next pass: [spec](docs/kb-notes/reference-ui-design-system.md). **Except the next step (Sam, 2026-12-13):** a filled button.
-- **Every public page carries the College Collections header (Sam, 2026-12-27):** class `cpl-band` from
-  `library/public_band.css`, written by `scripts/build_public_band.js`, with the CPL stories where a page has a hero (#5595).
+- **Every public page carries COBI's blue header, with no logo (Sam, 2026-12-27 and 2026-12-31:** *"simpler and less distracting"***):**
+  class `cpl-band` from `library/public_band.css`, written by `scripts/build_public_band.js` (#5595, #6016).
 - **A screen leads with the job; a tool is built to scale (Sam and Malone, 2026-11-11).** Rules and ship
   checks: [`design-principles`](docs/reference/design-principles.md).
 - **American spelling, always** — rendered UI text first. Word list and the
