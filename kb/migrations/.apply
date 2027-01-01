@@ -1,2 +1,2 @@
-file=kb/migrations/2027-01-01_s881_outcome_line_breaks.sql
-name=s881_outcome_line_breaks
+file=kb/migrations/2027-01-01_s881_subject_codes_b4_b6.sql
+name=s881_subject_codes_b4_b6
