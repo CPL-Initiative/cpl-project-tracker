@@ -44,7 +44,7 @@ function cells(text) {
   check("(1) ⭐ the word says how many rows the file holds, and it holds every row of the filter, not only the ones drawn",
     txt($("#ccol-download")) === "Download CSV (" + all.toLocaleString("en-US") + ")" && F.length === all + 1 && all > rows().length, [txt($("#ccol-download")), F.length, all, rows().length]);
   check("(1) ⭐ its rows stand in the page's order, each with its title and its status",
-    rows().slice(0, 20).every((r, i) => F[i + 1][0] === r.querySelector(".ccol-item-btn").textContent && F[i + 1].slice(-1)[0] === txt(r.lastElementChild)), [F[1], txt(rows()[0])]);
+    rows().slice(0, 20).every((r, i) => F[i + 1][0] === r.querySelector(".ccol-item-btn").textContent && F[0].indexOf("Status") > 0 && heads().indexOf("Status") > 0 && F[i + 1][F[0].indexOf("Status")] === txt(r.children[heads().indexOf("Status")])), [F[1], txt(rows()[0])]);
   check("(1) ⭐ every row has as many cells as the heads", F.every((r) => r.length === F[0].length), F.filter((r) => r.length !== F[0].length).slice(0, 2));
   check("(1) the chips under a title come along, and the heads are the page's own",
     F[1][1].indexOf("Industry cert") >= 0 && F[0][0] === "Item" && F[0].slice(2).join("|") === heads().slice(1).join("|"), [F[0], F[1], heads()]);

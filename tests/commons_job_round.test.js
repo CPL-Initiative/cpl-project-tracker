@@ -103,7 +103,7 @@ function mount(opt) {
   SRC.forEach((t) => { const e = w.document.createElement("script"); e.textContent = t; w.document.body.appendChild(e); });
   const d = w.document, $ = (q) => d.querySelector(q), key = (k) => $('#ccol-round [aria-keyshortcuts="' + k + '"]');
   const btn = (t) => Array.from(d.querySelectorAll("#ccol-round button, #ccol-round a")).filter((b) => txt(b).indexOf(t) === 0)[0];
-  return { w, d, $, sent, live, key, btn, writes: () => sent.filter((x) => x.m !== "GET"), rows: () => d.querySelectorAll(".ccol-table tbody tr").length, said: () => txt($("#ccol-round [role=status]")), item: () => txt($("#ccol-round .ccol-ai-name")),
+  return { w, d, $, sent, live, key, btn, writes: () => sent.filter((x) => x.m !== "GET"), rows: () => d.querySelectorAll(".ccol-table:not(.ccol-jobt-table) tbody tr").length, said: () => txt($("#ccol-round [role=status]")), item: () => txt($("#ccol-round .ccol-ai-name")),
     press: async (b) => { if (!b) throw new Error("no such button: " + txt($("#ccol-round"))); b.click(); await settle(); }, pick: async (q, v) => { const e = $(q); e.value = v; e.dispatchEvent(new w.Event("change", { bubbles: true })); await settle(); },
     open: async () => { await w.CPL_CANONICAL_LISTS.boot($("#commons-root"), at); await settle(); return true; }, all: () => txt($("#ccol-round")), line: () => txt($("#ccol-job-line")) };
 }
