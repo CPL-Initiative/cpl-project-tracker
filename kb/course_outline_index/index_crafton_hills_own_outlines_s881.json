@@ -1,0 +1,1657 @@
+{
+ "_about": "Crafton Hills College: the college's own outlines of 82 courses. The district's public list holds two colleges' rows, and the read of November 19, 2026 took San Bernardino Valley College's row for these 82, where both colleges have one (S881).",
+ "url": "https://craftonhills.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "craftonhills",
+ "source": [
+  "kb/course_outline_index/index_53051280762.json"
+ ],
+ "index": {
+  "ANTH 102": [
+   {
+    "course_id": 8411,
+    "title": "Cultural Anthropology",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8411?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8411?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ANTH 102H": [
+   {
+    "course_id": 8675,
+    "title": "Cultural Anthropology-Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8675?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8675?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "ANTH 125": [
+   {
+    "course_id": 8693,
+    "title": "Language and Culture",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8693?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8693?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ANTH C1001H": [
+   {
+    "course_id": 11935,
+    "title": "Introduction to Biological Anthropology-Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11935?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11935?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "ARTH C1100": [
+   {
+    "course_id": 12045,
+    "title": "Survey of Art from Prehistory to the Medieval Era",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12045?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12045?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ARTH C1200H": [
+   {
+    "course_id": 12056,
+    "title": "Survey of Art from the Renaissance to Contemporary - Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12056?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12056?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "ASTR C1001": [
+   {
+    "course_id": 11637,
+    "title": "Introduction to Astronomy",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11637?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11637?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ASTR C1001L": [
+   {
+    "course_id": 11930,
+    "title": "Introduction to Astronomy Lab",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11930?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11930?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "BUSAD 210": [
+   {
+    "course_id": 9105,
+    "title": "Business Law",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9105?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9105?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "CDEV 100": [
+   {
+    "course_id": 8783,
+    "title": "Introduction to Early Childhood Education",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8783?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8783?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "CDEV 115": [
+   {
+    "course_id": 12276,
+    "title": "Health, Safety and Nutrition",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12276?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12276?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "CDEV 133": [
+   {
+    "course_id": 8933,
+    "title": "STEM for Young Children",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8933?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8933?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "CDEV 137": [
+   {
+    "course_id": 8952,
+    "title": "Play and Materials in Early Learning",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8952?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8952?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "CDEV 186": [
+   {
+    "course_id": 6900,
+    "title": "Infant and Toddler Curriculum",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6900?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6900?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "CDEV 244": [
+   {
+    "course_id": 8857,
+    "title": "Equity and Accessibility for Children",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8857?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8857?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "CDEV 270": [
+   {
+    "course_id": 6920,
+    "title": "Mentor Teacher/Adult Supervision",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6920?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6920?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "CDEV 271": [
+   {
+    "course_id": 11651,
+    "title": "Administration I: Programs in Early Childhood Education",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11651?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11651?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "CDEV 272": [
+   {
+    "course_id": 6919,
+    "title": "Administration: Human Relations in Child Development Programs",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6919?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6919?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "CDEV C1000": [
+   {
+    "course_id": 11644,
+    "title": "Child Growth and Development",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11644?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11644?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "CHEM 151": [
+   {
+    "course_id": 8907,
+    "title": "General Chemistry II",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8907?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8907?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "COMM 140": [
+   {
+    "course_id": 8938,
+    "title": "Small Group Communication",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8938?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8938?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "COMM 174": [
+   {
+    "course_id": 8703,
+    "title": "Intercultural Communication in a Diverse World",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8703?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8703?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "COMM C1000H": [
+   {
+    "course_id": 11254,
+    "title": "Introduction to Public Speaking-Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11254?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11254?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "COMM C1004": [
+   {
+    "course_id": 11970,
+    "title": "Interpersonal Communication",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11970?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11970?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ECON C2001": [
+   {
+    "course_id": 11640,
+    "title": "Principles of Microeconomics",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11640?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11640?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ECON C2001H": [
+   {
+    "course_id": 11937,
+    "title": "Principles of Microeconomics-Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11937?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11937?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "ECON C2002H": [
+   {
+    "course_id": 11936,
+    "title": "Principles of Macroeconomics - Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11936?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11936?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "ENGL 163": [
+   {
+    "course_id": 11825,
+    "title": "Chicano/Latino Literature",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11825?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11825?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ENGL 260": [
+   {
+    "course_id": 8419,
+    "title": "Survey of American Literature I",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8419?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8419?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ENGL 261": [
+   {
+    "course_id": 8424,
+    "title": "Survey of American Literature II",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8424?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8424?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ENGL 270": [
+   {
+    "course_id": 8425,
+    "title": "Survey of British Literature I",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8425?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8425?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ENGL 271": [
+   {
+    "course_id": 8426,
+    "title": "Survey of British Literature II",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8426?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8426?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ENGL C1000": [
+   {
+    "course_id": 11169,
+    "title": "Academic Reading and Writing",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11169?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11169?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ENGL C1000H": [
+   {
+    "course_id": 11248,
+    "title": "Academic Reading and Writing - Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11248?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11248?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "ENGL C1001H": [
+   {
+    "course_id": 11252,
+    "title": "Critical Thinking and Writing - Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11252?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11252?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "ENGL C1002": [
+   {
+    "course_id": 12020,
+    "title": "Introduction to Literature",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12020?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12020?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ETHS 105": [
+   {
+    "course_id": 11656,
+    "title": "Solidarity and Community: Introduction to Asian American Studies",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11656?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11656?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ETHS 106": [
+   {
+    "course_id": 12144,
+    "title": "Introduction to Women's Studies Through an Ethnic Studies Lens",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12144?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12144?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ETHS 107": [
+   {
+    "course_id": 8804,
+    "title": "Native Peoples of North America",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8804?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8804?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ETHS 141": [
+   {
+    "course_id": 12713,
+    "title": "Race, Ethnicity and Diversity",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12713?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12713?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "ETHS 141H": [
+   {
+    "course_id": 12715,
+    "title": "Race, Ethnicity and Diversity - Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12715?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12715?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "ETHS 163": [
+   {
+    "course_id": 11826,
+    "title": "Chicano/Latino Literature",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11826?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11826?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "GEOG 102": [
+   {
+    "course_id": 8491,
+    "title": "Human Geography",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8491?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8491?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "GEOG 110": [
+   {
+    "course_id": 8963,
+    "title": "Physical Geography",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8963?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8963?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "GEOG 111": [
+   {
+    "course_id": 8218,
+    "title": "Physical Geography Laboratory",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8218?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8218?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "GEOG 111H": [
+   {
+    "course_id": 8219,
+    "title": "Physical Geography Laboratory-Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8219?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8219?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "GEOL 140": [
+   {
+    "course_id": 8926,
+    "title": "Earth Science",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8926?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8926?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "GEOL 250": [
+   {
+    "course_id": 8215,
+    "title": "Geology of California",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8215?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8215?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "GEOL 270": [
+   {
+    "course_id": 7829,
+    "title": "Geology of the Eastern Sierra Nevada",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7829?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7829?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "HIST 107": [
+   {
+    "course_id": 12710,
+    "title": "Native Peoples of North America",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12710?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12710?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "HIST 150": [
+   {
+    "course_id": 8412,
+    "title": "Survey of Latin American History",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8412?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8412?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "HIST C1001H": [
+   {
+    "course_id": 11638,
+    "title": "United States History to 1877 - Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11638?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11638?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "HIST C1002H": [
+   {
+    "course_id": 11639,
+    "title": "United States History Since 1865 - Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11639?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11639?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "MATH 102": [
+   {
+    "course_id": 10886,
+    "title": "College Algebra for STEM",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10886?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10886?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "MATH 106": [
+   {
+    "course_id": 11163,
+    "title": "Mathematical Concepts for Elementary School Teachers - Number Systems",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11163?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11163?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "MATH 115": [
+   {
+    "course_id": 10844,
+    "title": "The Ideas of Mathematics",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10844?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10844?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "MATH 141": [
+   {
+    "course_id": 10845,
+    "title": "Calculus for Business",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10845?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10845?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "MATH 265": [
+   {
+    "course_id": 8896,
+    "title": "Linear Algebra",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8896?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8896?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "OCEAN 101": [
+   {
+    "course_id": 8657,
+    "title": "Elements of Oceanography",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8657?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8657?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "PHIL 101": [
+   {
+    "course_id": 11899,
+    "title": "Introduction to Philosophy",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11899?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11899?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "PHIL 101H": [
+   {
+    "course_id": 11968,
+    "title": "Introduction to Philosophy-Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11968?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11968?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "PSYC 110": [
+   {
+    "course_id": 8946,
+    "title": "Abnormal Psychology",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8946?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8946?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "PSYC 118": [
+   {
+    "course_id": 8774,
+    "title": "Human Sexual Behavior",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8774?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8774?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "PSYC C1000": [
+   {
+    "course_id": 11210,
+    "title": "Introduction to Psychology",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11210?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11210?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "PSYC C1000H": [
+   {
+    "course_id": 11250,
+    "title": "Introduction to Psychology - Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11250?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11250?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "RELIG 100": [
+   {
+    "course_id": 11893,
+    "title": "Introduction to Religious Studies",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11893?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11893?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "RELIG 100H": [
+   {
+    "course_id": 11894,
+    "title": "Introduction to Religious Studies-Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11894?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11894?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "RELIG 101": [
+   {
+    "course_id": 11895,
+    "title": "Introduction to World Religions",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11895?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11895?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "RELIG 135": [
+   {
+    "course_id": 9016,
+    "title": "Religion in America",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9016?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9016?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "RELIG 176": [
+   {
+    "course_id": 11898,
+    "title": "Jesus and His Interpreters",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11898?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11898?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "SOCI 130": [
+   {
+    "course_id": 12302,
+    "title": "Marriage, Family and Intimate Relationships",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12302?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12302?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "SOCI 141": [
+   {
+    "course_id": 12712,
+    "title": "Race, Ethnicity and Diversity",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12712?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12712?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "SOCI 141H": [
+   {
+    "course_id": 12714,
+    "title": "Race, Ethnicity and Diversity - Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12714?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12714?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "SOCI 150": [
+   {
+    "course_id": 12395,
+    "title": "Gerontology",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12395?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12395?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "SOCI C1000": [
+   {
+    "course_id": 11164,
+    "title": "Introduction to Sociology",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11164?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11164?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "SOCI C1000H": [
+   {
+    "course_id": 11165,
+    "title": "Introduction to Sociology-Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11165?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11165?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "SPAN 102H": [
+   {
+    "course_id": 9856,
+    "title": "College Spanish II Honors ",
+    "proposal_type": "New Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9856?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9856?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "SPAN 104": [
+   {
+    "course_id": 12083,
+    "title": "College Spanish IV",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12083?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12083?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "STAT C1000": [
+   {
+    "course_id": 11198,
+    "title": "Introduction to Statistics",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11198?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11198?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "STAT C1000H": [
+   {
+    "course_id": 11251,
+    "title": "Introduction to Statistics - Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11251?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11251?entityType=Course&reportId=480"
+    ]
+   }
+  ],
+  "THART 100": [
+   {
+    "course_id": 8076,
+    "title": "Introduction to Theatre",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8076?entityType=Course&reportId=337",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8076?entityType=Course&reportId=479"
+    ]
+   }
+  ],
+  "THART 100H": [
+   {
+    "course_id": 8077,
+    "title": "Introduction to Theatre-Honors",
+    "proposal_type": "Modify Course - Honors",
+    "reports": [
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8077?entityType=Course&reportId=319",
+     "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8077?entityType=Course&reportId=480"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ANTH 102",
+   "title": "Cultural Anthropology",
+   "course_id": 8411,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8411?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ANTH 102H",
+   "title": "Cultural Anthropology-Honors",
+   "course_id": 8675,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8675?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ANTH 125",
+   "title": "Language and Culture",
+   "course_id": 8693,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8693?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ANTH C1001H",
+   "title": "Introduction to Biological Anthropology-Honors",
+   "course_id": 11935,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11935?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ARTH C1100",
+   "title": "Survey of Art from Prehistory to the Medieval Era",
+   "course_id": 12045,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12045?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ARTH C1200H",
+   "title": "Survey of Art from the Renaissance to Contemporary - Honors",
+   "course_id": 12056,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12056?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ASTR C1001",
+   "title": "Introduction to Astronomy",
+   "course_id": 11637,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11637?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ASTR C1001L",
+   "title": "Introduction to Astronomy Lab",
+   "course_id": 11930,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11930?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "BUSAD 210",
+   "title": "Business Law",
+   "course_id": 9105,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9105?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "CDEV 100",
+   "title": "Introduction to Early Childhood Education",
+   "course_id": 8783,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8783?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "CDEV 115",
+   "title": "Health, Safety and Nutrition",
+   "course_id": 12276,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12276?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "CDEV 133",
+   "title": "STEM for Young Children",
+   "course_id": 8933,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8933?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "CDEV 137",
+   "title": "Play and Materials in Early Learning",
+   "course_id": 8952,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8952?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "CDEV 186",
+   "title": "Infant and Toddler Curriculum",
+   "course_id": 6900,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6900?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "CDEV 244",
+   "title": "Equity and Accessibility for Children",
+   "course_id": 8857,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8857?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "CDEV 270",
+   "title": "Mentor Teacher/Adult Supervision",
+   "course_id": 6920,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6920?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "CDEV 271",
+   "title": "Administration I: Programs in Early Childhood Education",
+   "course_id": 11651,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11651?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "CDEV 272",
+   "title": "Administration: Human Relations in Child Development Programs",
+   "course_id": 6919,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6919?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "CDEV C1000",
+   "title": "Child Growth and Development",
+   "course_id": 11644,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11644?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "CHEM 151",
+   "title": "General Chemistry II",
+   "course_id": 8907,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8907?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "COMM 140",
+   "title": "Small Group Communication",
+   "course_id": 8938,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8938?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "COMM 174",
+   "title": "Intercultural Communication in a Diverse World",
+   "course_id": 8703,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8703?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "COMM C1000H",
+   "title": "Introduction to Public Speaking-Honors",
+   "course_id": 11254,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11254?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "COMM C1004",
+   "title": "Interpersonal Communication",
+   "course_id": 11970,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11970?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ECON C2001",
+   "title": "Principles of Microeconomics",
+   "course_id": 11640,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11640?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ECON C2001H",
+   "title": "Principles of Microeconomics-Honors",
+   "course_id": 11937,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11937?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ECON C2002H",
+   "title": "Principles of Macroeconomics - Honors",
+   "course_id": 11936,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11936?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ENGL 163",
+   "title": "Chicano/Latino Literature",
+   "course_id": 11825,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11825?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ENGL 260",
+   "title": "Survey of American Literature I",
+   "course_id": 8419,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8419?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ENGL 261",
+   "title": "Survey of American Literature II",
+   "course_id": 8424,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8424?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ENGL 270",
+   "title": "Survey of British Literature I",
+   "course_id": 8425,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8425?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ENGL 271",
+   "title": "Survey of British Literature II",
+   "course_id": 8426,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8426?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ENGL C1000",
+   "title": "Academic Reading and Writing",
+   "course_id": 11169,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11169?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ENGL C1000H",
+   "title": "Academic Reading and Writing - Honors",
+   "course_id": 11248,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11248?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ENGL C1001H",
+   "title": "Critical Thinking and Writing - Honors",
+   "course_id": 11252,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11252?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ENGL C1002",
+   "title": "Introduction to Literature",
+   "course_id": 12020,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12020?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ETHS 105",
+   "title": "Solidarity and Community: Introduction to Asian American Studies",
+   "course_id": 11656,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11656?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ETHS 106",
+   "title": "Introduction to Women's Studies Through an Ethnic Studies Lens",
+   "course_id": 12144,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12144?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ETHS 107",
+   "title": "Native Peoples of North America",
+   "course_id": 8804,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8804?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ETHS 141",
+   "title": "Race, Ethnicity and Diversity",
+   "course_id": 12713,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12713?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ETHS 141H",
+   "title": "Race, Ethnicity and Diversity - Honors",
+   "course_id": 12715,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12715?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "ETHS 163",
+   "title": "Chicano/Latino Literature",
+   "course_id": 11826,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11826?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "GEOG 102",
+   "title": "Human Geography",
+   "course_id": 8491,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8491?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "GEOG 110",
+   "title": "Physical Geography",
+   "course_id": 8963,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8963?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "GEOG 111",
+   "title": "Physical Geography Laboratory",
+   "course_id": 8218,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8218?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "GEOG 111H",
+   "title": "Physical Geography Laboratory-Honors",
+   "course_id": 8219,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8219?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "GEOL 140",
+   "title": "Earth Science",
+   "course_id": 8926,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8926?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "GEOL 250",
+   "title": "Geology of California",
+   "course_id": 8215,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8215?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "GEOL 270",
+   "title": "Geology of the Eastern Sierra Nevada",
+   "course_id": 7829,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7829?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "HIST 107",
+   "title": "Native Peoples of North America",
+   "course_id": 12710,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12710?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "HIST 150",
+   "title": "Survey of Latin American History",
+   "course_id": 8412,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8412?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "HIST C1001H",
+   "title": "United States History to 1877 - Honors",
+   "course_id": 11638,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11638?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "HIST C1002H",
+   "title": "United States History Since 1865 - Honors",
+   "course_id": 11639,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11639?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "MATH 102",
+   "title": "College Algebra for STEM",
+   "course_id": 10886,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10886?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "MATH 106",
+   "title": "Mathematical Concepts for Elementary School Teachers - Number Systems",
+   "course_id": 11163,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11163?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "MATH 115",
+   "title": "The Ideas of Mathematics",
+   "course_id": 10844,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10844?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "MATH 141",
+   "title": "Calculus for Business",
+   "course_id": 10845,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10845?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "MATH 265",
+   "title": "Linear Algebra",
+   "course_id": 8896,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8896?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "OCEAN 101",
+   "title": "Elements of Oceanography",
+   "course_id": 8657,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8657?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "PHIL 101",
+   "title": "Introduction to Philosophy",
+   "course_id": 11899,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11899?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "PHIL 101H",
+   "title": "Introduction to Philosophy-Honors",
+   "course_id": 11968,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11968?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "PSYC 110",
+   "title": "Abnormal Psychology",
+   "course_id": 8946,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8946?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "PSYC 118",
+   "title": "Human Sexual Behavior",
+   "course_id": 8774,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8774?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "PSYC C1000",
+   "title": "Introduction to Psychology",
+   "course_id": 11210,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11210?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "PSYC C1000H",
+   "title": "Introduction to Psychology - Honors",
+   "course_id": 11250,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11250?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "RELIG 100",
+   "title": "Introduction to Religious Studies",
+   "course_id": 11893,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11893?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "RELIG 100H",
+   "title": "Introduction to Religious Studies-Honors",
+   "course_id": 11894,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11894?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "RELIG 101",
+   "title": "Introduction to World Religions",
+   "course_id": 11895,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11895?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "RELIG 135",
+   "title": "Religion in America",
+   "course_id": 9016,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9016?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "RELIG 176",
+   "title": "Jesus and His Interpreters",
+   "course_id": 11898,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11898?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "SOCI 130",
+   "title": "Marriage, Family and Intimate Relationships",
+   "course_id": 12302,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12302?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "SOCI 141",
+   "title": "Race, Ethnicity and Diversity",
+   "course_id": 12712,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12712?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "SOCI 141H",
+   "title": "Race, Ethnicity and Diversity - Honors",
+   "course_id": 12714,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12714?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "SOCI 150",
+   "title": "Gerontology",
+   "course_id": 12395,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12395?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "SOCI C1000",
+   "title": "Introduction to Sociology",
+   "course_id": 11164,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11164?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "SOCI C1000H",
+   "title": "Introduction to Sociology-Honors",
+   "course_id": 11165,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11165?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "SPAN 102H",
+   "title": "College Spanish II Honors ",
+   "course_id": 9856,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9856?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "SPAN 104",
+   "title": "College Spanish IV",
+   "course_id": 12083,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12083?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "STAT C1000",
+   "title": "Introduction to Statistics",
+   "course_id": 11198,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11198?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "STAT C1000H",
+   "title": "Introduction to Statistics - Honors",
+   "course_id": 11251,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11251?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "THART 100",
+   "title": "Introduction to Theatre",
+   "course_id": 8076,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8076?entityType=Course&reportId=337",
+   "named_by": [
+    "crafton_hills"
+   ]
+  },
+  {
+   "code": "THART 100H",
+   "title": "Introduction to Theatre-Honors",
+   "course_id": 8077,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8077?entityType=Course&reportId=319",
+   "named_by": [
+    "crafton_hills"
+   ]
+  }
+ ]
+}
