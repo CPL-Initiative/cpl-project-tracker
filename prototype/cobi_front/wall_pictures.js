@@ -26,8 +26,8 @@ const SHOTS = {
   commons: { url: "index.html?front=old#commons", at: [1180, 900], from: "#tab-commons .ccol", size: [868, 511], css: "#ccol-phase{display:none!important}.ccol-frame{margin-top:-64px!important}.ccol-prog,.ccol-open{visibility:hidden!important}" },
   "cpl-pathways": { url: "index.html?front=old#cpl-pathways/college/San%20Diego%20Miramar%20College/record/05100", at: [1180, 1200], from: "#cpl-pathways-root .cplpf-band", size: [900, 706], out: 1500, quality: 0.7, press: ".cplpf-as button", css: ".cplpf-guide,.cplpw-rnote,.cplpy-have,.cplpy-path,.cplpf-big,.cplpyq .cplpf-word:not(.cplpyq-lead),#sbar-chip{display:none!important}.cplpf-lead{max-width:none!important}.cplpy-sheet{margin-top:-2px!important}" },
   "credential-catalog": { url: "library/adopt/", at: [900, 900], from: ".hero", size: [900, 530], quality: 0.62, press: "[data-sort=field-most]", css: ".kpi,.fold-intro,.sel-row,#pk-type,#pk-standing,#review,#results>.results-bar,.grp-h .cnt,.cred>:not(h3):not(.meta),#sbar-chip{display:none!important}.title-row{padding-top:10px!important}.filters{padding-bottom:20px!important}.grp-h{margin-top:9px!important}" },
-  "fact-sheet": { url: "fact-sheet/", at: [900, 900], from: "body", size: [900, 530], quality: 0.62, css: "#live-chip,#sbar-chip{display:none!important}#contents{margin-top:40px!important}h1{font-size:29.5px!important;line-height:42px!important}" },
-  "public-library": { url: "library/", at: [900, 900], from: "body", size: [900, 530], css: "#lib-hero-photo,#lib-sig,.results{display:none!important}.hero{min-height:470px!important}" },
+  "fact-sheet": { url: "fact-sheet/", at: [900, 900], from: "body", size: [900, 530], quality: 0.62, css: "#live-chip,#sbar-chip{display:none!important}#contents{margin-top:24px!important}h1{font-size:29.5px!important;line-height:42px!important}" },
+  "public-library": { url: "library/", at: [900, 900], from: "body", size: [900, 530], css: "#lib-hero-photo,#lib-sig,.results{display:none!important}.hero{min-height:547px!important}" },
   sierra: { url: "sierra/", at: [1100, 900], from: "body", size: [1100, 647], css: ".s-try{margin-top:89px!important}" }
 };
 (async () => {

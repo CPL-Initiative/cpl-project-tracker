@@ -144,26 +144,26 @@ t("an Approved COCI noncredit program is listed and its page row joins it (Mt. S
   assert.match(d.getElementById("rnote").textContent, new RegExp("of " + core.fams.length + " credentials match"));
   const fig = d.querySelector('.card button.fig[data-list="cc"]');
   assert.ok(fig && /teaching it in noncredit/.test(fig.textContent), "card has no noncredit figure");
-  // a college that already awards CPL for the credential says so on its noncredit program's own page
+  // a college that already gives CPL for the credential says so on its noncredit program's own page
   const f = core.fams.find((x) => x.status === "adopt" && x.progs.some((p) => p[15] === "nc" && (x.credit || []).some((c) => c[0] === p[0])));
-  assert.ok(f, "no noncredit program at a college that awards CPL");
+  assert.ok(f, "no noncredit program at a college that gives CPL");
   d.querySelector('.card button.fig[data-list="cc"][data-fam="' + f.id + '"]').click();
-  const row = [...d.querySelectorAll(".bbar tbody tr")].find((tr) => /Awards CPL/.test(tr.textContent));
-  assert.ok(row, "the noncredit list names no college that awards CPL");
+  const row = [...d.querySelectorAll(".bbar tbody tr")].find((tr) => /Gives CPL/.test(tr.textContent));
+  assert.ok(row, "the noncredit list names no college that gives CPL");
   row.querySelector("button.rowbtn").click();
-  assert.match(d.getElementById("side-body").textContent, /already awards CPL for/);
+  assert.match(d.getElementById("side-body").textContent, /already gives CPL for/);
   {
     const body = d.getElementById("side-body");
     const ownRow = f.credit.find((c) => c[0] === row.querySelector("button.rowbtn").textContent.trim()) ||
-      f.credit.find((c) => body.textContent.includes(c[0] + " already awards CPL"));
+      f.credit.find((c) => body.textContent.includes(c[0] + " already gives CPL"));
     assert.ok(ownRow, "no credit row for the own college");
     const ownLink = [...body.querySelectorAll("p a")].find((a) => /^Send a student to/.test(a.textContent));
     assert.ok(ownLink, "the own-college block has no Send a student link");
     assert.strictEqual(ownLink.getAttribute("href"), studentUrl(coreDom.landing[ownRow[0]], f.builders[ownRow[2]][4]));
     assert.match(ownLink.getAttribute("href"), /\?Exhibit=/);
-    // Colleges that award CPL: each college's Send a student carries the MAP ID of the exhibit its chip opens
+    // Colleges that give CPL: each college's Send a student carries the MAP ID of the exhibit its chip opens
     const items = [...body.querySelectorAll("ul.list li")].filter((li) => li.querySelector('button.chip[data-side="college"]'));
-    assert.strictEqual(items.length, f.credit.length, "Colleges that award CPL lists " + items.length + " of " + f.credit.length);
+    assert.strictEqual(items.length, f.credit.length, "Colleges that give CPL lists " + items.length + " of " + f.credit.length);
     let sharedSeen = 0, notOnFile = 0;
     for (const li of items) {
       const bi = +li.querySelector("button.chip").dataset.key, c = f.credit.find((x) => x[2] === bi && li.textContent.startsWith(x[0]));
@@ -183,19 +183,19 @@ t("an Approved COCI noncredit program is listed and its page row joins it (Mt. S
     console.log("ok  Send a student carries ?Exhibit= in both blocks (" + items.length + " colleges, " + sharedSeen + " on a shared builder; Quick Adopt untouched)");
     pass++;
   }
-  // the CPL chip (Sam, 2026-11-27, carried from CPL Pathways): opens the colleges that award CPL below, and says so
+  // the CPL chip (Sam, 2026-11-27, carried from CPL Pathways): opens the colleges that give CPL below, and says so
   const chip = d.querySelector('.card .cplchip[data-cpl="' + f.id + '"]');
   assert.ok(chip && chip.querySelector("svg path"), "the card has no CPL chip with the MAP pointer");
   assert.ok(!/rotate/.test(chip.querySelector("svg").getAttribute("style") || ""), "the pointer turns in its path, never a CSS rotate at rest");
   chip.click();
   assert.strictEqual(chip.getAttribute("aria-expanded"), "true", "the open chip does not say it is open");
-  assert.ok([...d.querySelectorAll(".bbar .bar-list")].some((x) => /Colleges that award CPL/.test(x.textContent)), "the chip opened no colleges list");
+  assert.ok([...d.querySelectorAll(".bbar .bar-list")].some((x) => /Colleges that give CPL/.test(x.textContent)), "the chip opened no colleges list");
   chip.click();
   assert.strictEqual(chip.getAttribute("aria-expanded"), "false", "a second click does not close it");
-  // a row whose region has no college that awards CPL still carries the chip, opening the statewide list
+  // a row whose region has no college that gives CPL still carries the chip, opening the statewide list
   seg.value = ""; seg.dispatchEvent(new w.Event("change"));
   w.location.hash = "#adopt"; w.dispatchEvent(new w.HashChangeEvent("hashchange"));
-  // (a credential with no CPL anywhere has no chip at all, so the check reads one that some college awards CPL for)
+  // (a credential with no CPL anywhere has no chip at all, so the check reads one that some college gives CPL for)
   const credited = new Set(core.fams.filter((x) => x.builders.length).map((x) => x.id));
   const rowNoLocal = [...d.querySelectorAll(".qt tbody tr")].find((tr) => /None yet/.test(tr.textContent) && credited.has(tr.querySelector("button[data-qfam]").dataset.qfam));
   if (rowNoLocal) {

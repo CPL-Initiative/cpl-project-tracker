@@ -131,7 +131,9 @@
    "outcomes": [
     "Demonstrate foundational knowledge of medical terminology related to body systems, anatomical structures, and medical specialties.",
     "Demonstrate a functional knowledge of basic clinical skills applicable to patient care in an ambulatory setting.",
-    "Demonstrate functional knowledge of the components of Electronic Health Records."
+    "Demonstrate functional knowledge of the components of Electronic Health Records.",
+    "Demonstrate functional knowledge of and model behaviors for professionalism in the healthcare setting.",
+    "Demonstrate functional knowledge of basic administrative skills applicable to patient care and practice management in an ambulatory setting."
    ],
    "careers": []
   },
@@ -358,5 +360,76 @@
    "Potential Careers section prints 'None'; careers empty."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=91",
+   "heading": "Learning Outcomes",
+   "printed_title": "Medical Assisting",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "07613",
+   "printed_sets": [
+    "Medical Assisting - A.S. degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "fc69123a-3cca-11f0-9f83-458d6e993182",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Demonstrate foundational knowledge of medical terminology related to body systems, anatomical structures, and medical specialties.",
+    "Demonstrate a functional knowledge of basic clinical skills applicable to patient care in an ambulatory setting.",
+    "Demonstrate functional knowledge of the components of Electronic Health Records."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Demonstrate foundational knowledge of medical terminology related to body systems, anatomical structures, and medical specialties.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate a functional knowledge of basic clinical skills applicable to patient care in an ambulatory setting.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate functional knowledge of the components of Electronic Health Records.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate functional knowledge of and model behaviors for professionalism in the healthcare setting.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate functional knowledge of basic administrative skills applicable to patient care and practice management in an ambulatory setting.",
+    "lines": [
+     6
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "Program Outcomes list is cut off: the fourth outcome ends at 'Demonstrate functional knowled' and was not recorded;": "",
+   "further outcomes may be missing.": ""
+  }
+ }
 }

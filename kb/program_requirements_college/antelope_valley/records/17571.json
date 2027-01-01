@@ -123,7 +123,9 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Analyze and evaluate critical aspects of fire suppression operations related to safe work practices, proper use of tools, power equipment, and personal protective equipment.",
-    "Analyze, evaluate and troubleshoot various fire emergency scenarios using standard decision making principles to develop a safe and effective operat"
+    "Analyze, evaluate and troubleshoot various fire emergency scenarios using standard decision making principles to develop a safe and effective operational strategy to bring an incident to a successful conclusion.",
+    "Apply proper maintenance and safety standards related to fire department ladders and power saws.",
+    "Assure that actions and decisions are based on ethical work practices and human factors directly related to the duties and responsibilities of a firefighter."
    ],
    "careers": [
     "Municipal Fire Service (Cities and Counties)",
@@ -213,5 +215,69 @@
    "'Fire Fighter' taken from the program goal 'prepare students to work in the role as a Fire Fighter'; other careers from 'Career Options'."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=62",
+   "heading": "Learning Outcomes",
+   "printed_title": "Firefighter I Academy Cert",
+   "printed_award": "Certificate requiring 18 to fewer than 30 semester units (valid only through 2018-2019)",
+   "printed_control_number": "17571",
+   "printed_sets": [
+    "Firefighter I Academy Cert"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "c2462e77-ca57-11f0-8f3d-890c219d20fc",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Analyze and evaluate critical aspects of fire suppression operations related to safe work practices, proper use of tools, power equipment, and personal protective equipment.",
+    "Analyze, evaluate and troubleshoot various fire emergency scenarios using standard decision making principles to develop a safe and effective operat"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Analyze and evaluate critical aspects of fire suppression operations related to safe work practices, proper use of tools, power equipment, and personal protective equipment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze, evaluate and troubleshoot various fire emergency scenarios using standard decision making principles to develop a safe and effective operational strategy to bring an incident to a successful conclusion.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply proper maintenance and safety standards related to fire department ladders and power saws.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assure that actions and decisions are based on ethical work practices and human factors directly related to the duties and responsibilities of a firefighter.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The second program outcome is cut off mid-word ('operat') in the source text;": "",
+   "recorded as printed without completing it.": "",
+   "The outcomes list may continue beyond the cut.": ""
+  }
+ }
 }

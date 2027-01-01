@@ -754,6 +754,14 @@ step "Build the public adoption page's data" <<'STEP'
 python3 kb/_build_adopt_page.py --quiet || echo "::warning title=Adoption page not rebuilt::kb/_build_adopt_page.py failed; library/adopt/ reads the previous file until the next run. Check the step log."
 STEP
 
+# The comparison beside each credential in *Worth a faculty review* (Sam, 2026-12-31): the scores are read by hand and
+# stay; a course's title, units and member colleges follow the common courses built above, and the credentials waiting
+# for a comparison follow the adoption page's list. library/adopt/review_matches.json. No clock is read, so the same
+# inputs write the same bytes (~11 s). Display only, so a failure warns and yesterday's file stands.
+step "Build the faculty review's comparisons" <<'STEP'
+python3 kb/_build_review_matches.py || { git checkout -- library/adopt/review_matches.json 2>/dev/null || true; echo "::warning title=Faculty review comparisons not rebuilt::kb/_build_review_matches.py failed; Worth a faculty review reads yesterday's file until the next run. Check the step log."; }
+STEP
+
 # kb/status/program_certs/<slug>.json (Sam, 2026-11-27): each program's industry certifications, the ones that earn
 # CPL on its courses at the college (the adoption file the step above wrote, with kb/exhibits_adoption.json's full
 # lines) and the ones its catalog names, for CPL Pathways' Industry certs. After the adoption page's data, which it

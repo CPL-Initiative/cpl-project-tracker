@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-31_s881_subject_decisions_dec31.sql
-name=s881_subject_decisions_dec31
+file=kb/migrations/2026-12-31_s881_plo_partial.sql
+name=s881_plo_partial

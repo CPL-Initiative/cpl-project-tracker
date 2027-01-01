@@ -122,7 +122,10 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Students will be able to demonstrate competency in Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW)b"
+    "Students will be able to demonstrate competency in Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW)by interpreting welding symbols, codes, and electrode classifications as defined by the American Welding Society.",
+    "Students will be able to successfully pass a practical Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW) qualification exam in conformance with Los Angeles Department of Building and Safety (LADBS) and American Welding Society (AWS) standards.",
+    "Read and interpret the five different kinds of joints as defined by the American Welding Society and Square, vee- groove, and fillet welds that can be placed into the joints.",
+    "Identify the provisions and requirements of the Los Angeles City Building Code as they relate to welded structures and welder qualifications."
    ],
    "careers": [
     "construction",
@@ -169,5 +172,66 @@
    "Careers are taken from the goals statement 'employment prospects in the construction, fabrication, and industrial sectors'. A reviewer should confirm that these count as career fields."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=29",
+   "heading": "Learning Outcomes",
+   "printed_title": "Structural Steel Welding Performance Certificate (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": "45779",
+   "printed_sets": [
+    "Structural Steel Welding Performance Certificate (Noncredit)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "5646a364-d70a-11f0-805a-5f4a41f7617d",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will be able to demonstrate competency in Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW)b"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will be able to demonstrate competency in Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW)by interpreting welding symbols, codes, and electrode classifications as defined by the American Welding Society.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to successfully pass a practical Flux Cored Arc Welding (FCAW) or Shielded Metal Arc Welding (SMAW) qualification exam in conformance with Los Angeles Department of Building and Safety (LADBS) and American Welding Society (AWS) standards.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Read and interpret the five different kinds of joints as defined by the American Welding Society and Square, vee- groove, and fillet welds that can be placed into the joints.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identify the provisions and requirements of the Los Angeles City Building Code as they relate to welded structures and welder qualifications.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The single program outcome ends in a stray 'b' ('(SMAW)b'), copied as printed.": ""
+  }
+ }
 }

@@ -60,6 +60,14 @@ const wait = () => new Promise((r) => setTimeout(r, 40));
   check("(c) where the page cannot be reached, the Fact Sheet stands whole and scrolls", f.style.height === "70vh", f.style.height);
   press(w, D.querySelector("[data-cpllk-close]"));
   check("(c) Close closes it", !D.open && !D.hasAttribute("open"));
+  // On the Fact Sheet itself the window frames that same page, and not every browser loads a page into a frame of its own address.
+  const framed = (url) => {
+    const own = new JSDOM('<!doctype html><html><body><button data-cpllk="cpl">What is CPL?</button></body></html>', { url, runScripts: "outside-only", pretendToBeVisual: true }).window;
+    Object.defineProperty(own.document, "currentScript", { value: { src: "https://page.test/resource_links.js" } }); own.eval(SRC); press(own, own.document.querySelector("[data-cpllk]"));
+    return own.document.querySelector("dialog.cpllk iframe").src;
+  };
+  const [there, here] = [framed("https://page.test/library/"), framed("https://page.test/fact-sheet/#contents")];
+  check("⭐ (c) on the Fact Sheet itself the frame's address is not the page's own, and still that page and section", there === "https://page.test/fact-sheet/#what-is-cpl" && here.split("#")[0] !== "https://page.test/fact-sheet/" && new URL(here).pathname === "/fact-sheet/" && new URL(here).hash === "#what-is-cpl", [there, here]);
 
   // ── (d) the terms ──
   press(w, w.document.querySelector('#p [data-cpllk="terms"]'));
@@ -117,16 +125,21 @@ const wait = () => new Promise((r) => setTimeout(r, 40));
     for (const sel of [":root", ':root\\[data-theme="dark"\\]']) for (const k in names) if (!names[k].some((t) => new RegExp("(^|[\\s;])" + t + ":\\s*#").test(root(sel)))) missing.push(sel + " " + k);
     check("⭐ (h) " + f + " colors the window itself, never the browser", !missing.length, missing);
   }
+  // The Fact Sheet keeps its colors in a stylesheet of its own, the dark ones for the screen alone.
+  const palette = fs.readFileSync("fact-sheet/factsheet.css", "utf8"), blocks = { light: /\n:root \{([\s\S]*?)\n\}/, dark: /\n {2}:root\[data-theme="dark"\] \{([\s\S]*?)\n {2}\}/ };
+  const lacks = Object.keys(blocks).flatMap((t) => { const has = (blocks[t].exec(palette) || ["", ""])[1]; return Object.keys(names).filter((k) => !names[k].some((n) => new RegExp("[\\s;]" + n + ":\\s*(#|rgba\\()").test(has))).map((k) => t + " " + k); });
+  check("⭐ (h) fact-sheet/factsheet.css colors the window itself, never the browser", !lacks.length, lacks);
   const chain = (v) => SRC.slice(SRC.indexOf(v + ' = "var(')).split('"')[1];
   check("⭐ (h) and the window asks for them in that order, the browser's color last", [["bg", "ground"], ["ink", "words"], ["strong", "titles"], ["link", "links"], ["edge", "lines"]].every(([v, k]) => { let at = -1; return names[k].every((t) => { const i = chain(v).indexOf("var(" + t + ","), ok = i > at; at = i; return ok; }) && /, [A-Z]\w+\)+$/.test(chain(v)); }), ["bg", "ink", "strong", "link", "edge"].map(chain));
 
   // ── (i) a page's word says what its list does: Resource Links exactly where the page loads this file (Sam, 2026-12-31). A
-  // Library piece whose markup says Links takes the name and the whole list at once, from library/piece_header.js ──
+  // Library piece takes the name and the whole list at once from library/piece_header.js, which Sierra's script brings, whether its
+  // markup says Links or, made from the newer header, Resource Links ──
   const under = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? under(dir + "/" + e.name) : e.name === "index.html" ? [dir + "/" + e.name] : []);
   const told = under("library").map((f) => { const h = fs.readFileSync(f, "utf8"), src = (h.match(/<script src="([^"]*resource_links\.js)" defer>/) || [])[1];
-    return { f, word: ((h.match(/<button[^>]*data-cplh-links[^>]*>([^<]*)</) || [])[1] || "").trim(), src, root: !!src && path.join(path.dirname(f), src) === "resource_links.js" }; }).filter((x) => x.word || x.src);
-  const wrong = told.filter((x) => x.src ? !x.root || x.word !== "Resource Links" : x.word !== "Links");
-  check("⭐ (i) every library page's word is Resource Links where it loads this file, and Links where it does not", told.length > 3 && !wrong.length, wrong);
+    return { f, word: ((h.match(/<button[^>]*data-cplh-links[^>]*>([^<]*)</) || [])[1] || "").trim(), src, root: !!src && path.join(path.dirname(f), src) === "resource_links.js", piece: /<script src="[^"]*sierra\/sidebar\.js"/.test(h) }; }).filter((x) => x.word || x.src);
+  const wrong = told.filter((x) => x.src ? !x.root || x.word !== "Resource Links" : x.word !== "Links" && !(x.piece && x.word === "Resource Links"));
+  check("⭐ (i) every library page's word is Resource Links where it loads this file, and Links where nothing gives it the list", told.length > 3 && !wrong.length, wrong);
   check("(i) the Catalog, its evidence page and the Library's front page load it", ["library/adopt/index.html", "library/adopt/evidence/index.html", "library/index.html"].every((f) => told.some((x) => x.f === f && x.root)));
 
   // ── (e) the look ──

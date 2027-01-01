@@ -6,7 +6,7 @@
  * link in the message a person sends; the Catalog's request form shows the same page small, before anything is sent
  * (preview); and it prints. It writes nothing and remembers nothing.
  *
- * What it reads: the Catalog's card and the colleges that award CPL for it (adopt_data.json, adopt_more.json), the card's
+ * What it reads: the Catalog's card and the colleges that give CPL for it (adopt_data.json, adopt_more.json), the card's
  * comparison (adopt_ai.json names it, since half of the cards carry a title CPL-AI does not, and kb/cpl_ai/hosted/shards/
  * holds it), the ratings (evidence/ratings.json), the college's outcomes and objectives in its own words
  * (course_outcomes, public read) and the areas the issuer publishes (credential_skills.json). Where one of the first
@@ -133,10 +133,10 @@
 
   /* ── The page a college opens ── */
   function day(ts) { var d = new Date(ts); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Los_Angeles" }); }
-  function already(m) { var n = m.awards.length; return n === 1 ? "One college awards CPL for it already" : n + " colleges award CPL for it already"; }
+  function already(m) { var n = m.awards.length; return n === 1 ? "One college gives CPL for it already" : n + " colleges give CPL for it already"; }
   function inMap(m) {
     var h = m.here, on = h && day(h.asOf);
-    return !h ? "" : '<section class="ev-in"><h2>' + (h.asked ? "In MAP" : "In MAP at this college") + "</h2><p>" + esc(m.college) + " awards CPL for it in " + esc(h.course) + ", " + esc(unitWords(h.units)) + (on ? ", as of " + esc(on) : "") + "."
+    return !h ? "" : '<section class="ev-in"><h2>' + (h.asked ? "In MAP" : "In MAP at this college") + "</h2><p>" + esc(m.college) + " gives CPL for it in " + esc(h.course) + ", " + esc(unitWords(h.units)) + (on ? ", as of " + esc(on) : "") + "."
       + (h.exhibit ? " " + out(MAP_PAGE + "?Exhibit=" + encodeURIComponent(h.exhibit) + "&View=Non-Military", "View exhibit") : "") + "</p></section>";
   }
   function lead(m) {
@@ -177,9 +177,9 @@
   // No college on the list has three meanings in the Catalog, and each keeps the Catalog's own sentence.
   function colleges(m) {
     var n = m.awards.length, held = m.status === "held";
-    var html = '<section class="ev-who" id="ev-who"><h2>' + (n ? already(m) : held ? "A college may award CPL for it already" : "No college awards CPL for it yet") + "</h2>";
+    var html = '<section class="ev-who" id="ev-who"><h2>' + (n ? already(m) : held ? "A college may give CPL for it already" : "No college gives CPL for it yet") + "</h2>";
     html += n ? "<ul>" + m.awards.map(function (a) { return "<li><b>" + esc(a.college) + "</b>, " + esc(a.course) + ", " + esc(unitWords(a.units)) + "</li>"; }).join("") + "</ul>"
-      : "<p>" + (held ? "A college awards CPL for a credential by this name. It may be the same one."
+      : "<p>" + (held ? "A college gives CPL for a credential by this name. It may be the same one."
         : m.status === "inmap" ? "A college has it on file, with no CPL for it yet." : esc(m.college) + " would be the first on record in the Mapping Articulated Pathways (MAP) platform.") + "</p>";
     if (m.statewide.length) html += "<p>MAP also holds a statewide recommendation for it: " + m.statewide.map(function (s) {
       var u = asGiven(s.u), t = esc(s.t) + (u ? ", " + esc(u) : ""); return s.id ? out(MAP_PAGE + "?Exhibit=" + encodeURIComponent(s.id) + "&View=Non-Military", t) : t; }).join("; ") + ".</p>";
@@ -190,7 +190,7 @@
     return '<div class="ev-two">' + (rest ? '<section class="ev-rest"><h2>Other outcomes and objectives</h2><p>No row above quotes them.</p>' + rest + "</section>" : "") + colleges(m) + "</div>";
   }
   function decide(m) {
-    return '<section class="ev-decide"><h2>Faculty decide</h2><p>' + esc(m.college) + "’s faculty decide whether to award CPL in " + (m.code ? esc(m.code) : "one of its courses") + ", through the college’s own review. To start one, take this page to the college’s credit for prior learning contact, listed at "
+    return '<section class="ev-decide"><h2>Faculty decide</h2><p>' + esc(m.college) + "’s faculty decide whether to give CPL in " + (m.code ? esc(m.code) : "one of its courses") + ", through the college’s own review. To start one, take this page to the college’s credit for prior learning contact, listed at "
       + out(FIND_COLLEGE, "Find your college") + ".</p>" + (m.compared ? '<p class="ev-credit">' + esc([m.credit, m.caveat].filter(Boolean).join(" ")) + "</p>" : "") + "</section>";
   }
   // The exhibit it leads to in MAP: one to adopt, or MAP's own form answered (exhibit_draft.js).

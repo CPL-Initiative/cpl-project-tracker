@@ -125,7 +125,10 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "identify major topics, developments, debates, and issues of art history; apply their knowledge of key concepts in art history to discuss, analyze, and synthesize a variety of theoretical and practical foci within the discipline; and gain a global, national, and local perspective on issues pertaining to art history preparing them for multiple pathways to future study and career opportunities."
+    "Identify major topics, developments, debates, and issues of art history.",
+    "Apply their knowledge of key concepts in art history to discuss.",
+    "Analyze, and synthesize a variety of theoretical and practical foci within the discipline.",
+    "Gain a global, national, and local perspective on issues pertaining to art history preparing them for multiple pathways to future study and career opportunities."
    ],
    "careers": []
   },
@@ -390,5 +393,71 @@
   }
  ],
  "read_run": 41012563119,
- "catalog_year": "2025-2026"
+ "catalog_year": "2025-2026",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_glendale_community_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "split_one_entry",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=193",
+   "heading": "Learning Outcomes",
+   "printed_title": "Art History (AA-T)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "33294",
+   "printed_sets": [
+    "Art History AA-T Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "68d6627e-2200-11f0-a9b8-a7f59aafc5c9",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "identify major topics, developments, debates, and issues of art history; apply their knowledge of key concepts in art history to discuss, analyze, and synthesize a variety of theoretical and practical foci within the discipline; and gain a global, national, and local perspective on issues pertaining to art history preparing them for multiple pathways to future study and career opportunities."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Identify major topics, developments, debates, and issues of art history.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply their knowledge of key concepts in art history to discuss.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze, and synthesize a variety of theoretical and practical foci within the discipline.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Gain a global, national, and local perspective on issues pertaining to art history preparing them for multiple pathways to future study and career opportunities.",
+    "lines": [
+     5
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The program learning outcomes are printed as one sentence with three semicolon-separated clauses (identify...;": "",
+   "apply...;": "",
+   "and gain...);": "",
+   "recorded as a single entry to avoid splitting the printed text.": "",
+   "The lead-in 'Upon completion of this program, students will be able to' was omitted.": "",
+   "A reviewer may wish to split it into three outcomes.": ""
+  }
+ }
 }

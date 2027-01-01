@@ -239,8 +239,12 @@ check("links in running text get a 24px pressable box without moving the line",
 // The map link left the masthead for the header (Sam, S653b, 2026-11-14), where it is a 25px box.
 check("the header's map link is a 25px box",
   /\.cplh-page > a \{ display: inline-flex; align-items: center; min-height: 25px;/.test(CSS));
-check("the Print or save menu lies flat on a phone instead of floating over the page",
-  /@media \(max-width: 560px\) \{ \.save-menu-list \{ position: static;/.test(CSS));
+// On a phone the open menu once lay flat in the header, which grew with it. On the blue masthead (Sam, 2026-12-31) the blue
+// under the header reaches up by a set height, so the menu floats at every width, a panel like the one Resource Links opens,
+// and (i5) below keeps it inside the screen.
+check("the Print or save menu floats at every width, so the masthead keeps the height its blue is drawn for",
+  d.querySelector(".save-menu-list").classList.contains("cplh-panel") && /\.cplh-panel\{[^}]*position:absolute/.test(HTML) &&
+  !/\.save-menu-list[^{}]*\{[^}]*position:/.test(CSS.replace(/\/\*[\s\S]*?\*\//g, "")));
 const GLYPH = /[\u{1F300}-\u{1FAFF}\u2190-\u21FF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF\u229E-\u22A1]/u;
 check("the toolbar's controls are words (the Curate pencil is one of the 26 Sam kept)",
   [...d.querySelectorAll(".cplh-page button, .cplh-page summary")].filter((b) => b.id !== "btn-curate")
@@ -253,9 +257,17 @@ check("the toolbar's controls are words (the Curate pencil is one of the 26 Sam 
 // --on-accent, so the drawer's Send button and Ask Sierra on hover painted the
 // body's ink on cobalt (1.35:1) behind a clean a11y sweep (one is hover-only,
 // the other sits in a shut drawer). Every bare var() the page's own CSS and
-// the CSS its scripts inject read must be one factsheet.css defines.
+// the CSS its scripts inject read must be one factsheet.css defines. The blue masthead's white, gold and
+// heights are the shared band's (library/public_band.css, which the page links): they hold inside the
+// header and the title's band alone, so only a rule for those two may read them.
 {
   const defined = new Set((CSS.match(/--[\w-]+(?=\s*:)/g) || []));
+  const BANDS = [...new Set(fs.readFileSync("library/public_band.css", "utf8").match(/--[\w-]+(?=\s*:)/g) || [])].filter((t) => !defined.has(t));
+  const inBand = /^(header\.cplh|\.cplh\.cpl-band-mast|\.masthead\.cpl-band-below)(?=$|[\s>.:#[])/, readsBand = (body) => BANDS.some((t) => body.includes("var(" + t + ")"));
+  const bandRules = [...cssNoComments.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => readsBand(m[2])).map((m) => m[1].trim());
+  check("the shared band's tokens are read in the masthead alone, where they hold" +
+    (bandRules.every((s) => s.split(/\s*,\s*/).every((x) => inBand.test(x))) ? "" : " (also: " + bandRules.filter((s) => !s.split(/\s*,\s*/).every((x) => inBand.test(x))).join(" | ") + ")"),
+    HTML.includes('<link rel="stylesheet" href="../library/public_band.css">') && bandRules.length > 0 && bandRules.every((s) => s.split(/\s*,\s*/).every((x) => inBand.test(x))));
   const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
   const srcs = { "factsheet.css": CSS, "index.html": HTML };
   fs.readdirSync("fact-sheet").filter((f) => f.endsWith(".js"))
@@ -263,7 +275,7 @@ check("the toolbar's controls are words (the Curate pencil is one of the 26 Sam 
   const bare = [];
   for (const [f, src] of Object.entries(srcs)) {
     for (const m of strip(src).matchAll(/var\(\s*(--[\w-]+)\s*\)/g)) {
-      if (!defined.has(m[1])) bare.push(f + " -> " + m[1]);
+      if (!defined.has(m[1]) && !(f === "factsheet.css" && BANDS.includes(m[1]))) bare.push(f + " -> " + m[1]);
     }
   }
   check("every bare var() the page and its scripts read is defined in factsheet.css" +
@@ -449,6 +461,9 @@ const menuCheck = (async () => {
   check("(i5) closing the menu clears the flip", !menu.classList.contains("is-end"));
   check("(i5) CSS: the flip anchors the list to the right",
     /\.save-menu\.is-end \.save-menu-list\s*\{\s*left:\s*auto;\s*right:\s*0;\s*\}/.test(CSS));
+  // Shut, the list still has a box: from the word's left edge it ran 24px past a 320px screen (npm run a11y fact-sheet).
+  check("(i5) CSS: under 600px it hangs from there before it is ever opened",
+    /@media \(max-width: 600px\) \{ \.save-menu \.save-menu-list \{ left: auto; right: 0; \} \}/.test(CSS));
   w.close();
 })();
 

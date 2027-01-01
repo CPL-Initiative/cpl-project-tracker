@@ -97,13 +97,13 @@ async function resourceLinksChecks(page) {
    under the chosen theme. Then the line under the pointer and at keyboard focus, the skip link over the words, and the list that Resource Links opens.
    A page that leaves room under its masthead ({ flat: true }) has a plain blue bar instead of the join; { noSkip: true } is a page that has never had a skip link. */
 async function mastheadChecks(page, { flat, noSkip } = {}) {
-  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) }), WORDS = ".cpl-band-mast .cplh-in :is(a,button,.cplh-theme>span):not(.cplh-panel *)";
+  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) }), WORDS = ".cpl-band-mast .cplh-in :is(a,button,summary,.cplh-theme>span,[role=status]):not(.cplh-panel *)";
   for (const width of [1440, 1024, 800, 390, 320]) {
     await page.setViewportSize({ width, height: 900 }); await page.mouse.move(width / 2, 890); await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await page.waitForTimeout(150);
     const words = await page.evaluate((q) => Array.from(document.querySelectorAll(q)).filter((e) => e.getClientRects().length).map((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(), on = e.getAttribute("aria-pressed") === "true";
       const line = c.textDecorationLine + (c.textDecorationLine === "none" ? "" : " " + c.textDecorationColor), gold = getComputedStyle(document.querySelector(".cpl-band-mast")).getPropertyValue("--band-gold").trim();
       const probe = document.createElement("i"); probe.style.color = gold; document.body.appendChild(probe); const want = on ? "underline " + getComputedStyle(probe).color : "none"; probe.remove();
-      return { says: e.textContent.trim(), ink: c.color.match(/[\d.]+/g).slice(0, 3).map(Number), x: r.left, y: r.top, w: r.width, h: r.height, plain: line === want && parseFloat(c.borderTopWidth) === 0 && parseFloat(c.borderBottomWidth) === 0 && /^rgba\(0, 0, 0, 0\)$/.test(c.backgroundColor), act: /^(A|BUTTON)$/.test(e.tagName) }; }), WORDS);
+      return { says: e.textContent.trim(), ink: c.color.match(/[\d.]+/g).slice(0, 3).map(Number), x: r.left, y: r.top, w: r.width, h: r.height, plain: line === want && parseFloat(c.borderTopWidth) === 0 && parseFloat(c.borderBottomWidth) === 0 && /^rgba\(0, 0, 0, 0\)$/.test(c.backgroundColor), act: /^(A|BUTTON|SUMMARY)$/.test(e.tagName) }; }), WORDS);
     const join = await page.evaluate(() => document.querySelector(".cpl-band-mast").getBoundingClientRect().bottom), reach = await page.evaluate(() => { const b = document.querySelector(".cpl-band-below"); return b && parseFloat(getComputedStyle(b).borderTopWidth); });
     const room = { masthead: join, "the band behind it": reach, over: Math.min(...words.map((w) => w.y)), under: join - Math.max(...words.map((w) => w.y + w.h)) };
     say(width + (flat ? "px: the masthead stands alone" : "px: the band reaches up by the masthead's whole height") + ", and there is room over and under the words", (flat ? reach === null : reach !== null && Math.abs(join - reach) < 0.5) && room.over >= 8 && room.under >= 8, room);
@@ -131,6 +131,18 @@ async function mastheadChecks(page, { flat, noSkip } = {}) {
   if (!noSkip) await page.focus('body a[href^="#"]'); const skip = noSkip ? [] : await page.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(); return [0.1, 0.5, 0.9].map((k) => { const on = document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2); return on === e ? "itself" : on && on.textContent.trim().slice(0, 30); }); });
   if (!noSkip) say("the skip link stands over the masthead's words when the keyboard reaches it", skip.length === 3 && skip.every((x) => x === "itself"), skip);
   return out.concat(await resourceLinksChecks(page));
+}
+// The Fact Sheet's own menu on the masthead, Print or save: its two words open inside the window, a keyboard reaches them, and
+// the masthead stays as tall as the blue behind it is drawn for.
+async function factsheetMenuChecks(page) {
+  const out = [], WORD = "header.cplh .save-menu > summary", tall = () => page.evaluate(() => document.querySelector("header.cplh").getBoundingClientRect().height);
+  for (const width of [1280, 600, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 }); await page.waitForTimeout(150); const shut = await tall(); await page.focus(WORD); await page.keyboard.press("Enter"); await page.waitForTimeout(150);
+    const s = await page.evaluate(() => { const m = document.querySelector("header.cplh .save-menu"), r = m.querySelector(".save-menu-list").getBoundingClientRect(); return { open: m.open, left: Math.round(r.left), right: Math.round(r.right), window: innerWidth }; });
+    await page.keyboard.press("Tab"); s["Tab reaches"] = await page.evaluate(() => document.activeElement.id); s.grew = await tall() - shut; await page.focus(WORD); await page.keyboard.press("Enter");
+    out.push({ name: width + "px: Print or save opens its words inside the window, and the masthead keeps its height", ok: s.open && s.left >= 0 && s.right <= s.window && s["Tab reaches"] === "btn-print" && s.grew === 0, detail: JSON.stringify(s) });
+  }
+  return out;
 }
 // A page whose Ask Sierra is the bar's own chip (the funding page since 2026-10-26, Sam: "Add
 // the Ask Sierra chip in the lower right corner"): open her as the chip does.
@@ -3357,6 +3369,45 @@ async function adultEdAsked(page) {
   await page.waitForSelector('#side:not([hidden]) a[href*="#cpl-pathways/"]', { timeout: 5000 });
 }
 
+// The masthead as every page's is measured, once the list the seed opened is shut.
+async function adultEdMasthead(page) {
+  await page.waitForSelector(".cpl-band.cpl-band-below", { timeout: 20000 }); await page.click("[data-cplh-links]");
+  return mastheadChecks(page);
+}
+/* The top of the Adult Ed page (Sam, 2026-12-31: COBI's blue masthead): the band stands behind the masthead's whole height in
+   whatever room a panel leaves the view, on one line of words or two; and one Ask Sierra at a time, her button waiting while the
+   question line is in sight. Her own bar is opened here, so this runs before the keyboard run puts a stand-in for it. */
+async function adultEdTopChecks(page) {
+  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) }), rest = () => page.waitForTimeout(250);
+  const top = () => page.evaluate(() => { const m = document.querySelector(".cpl-band-mast"), r = m.getBoundingClientRect(), w = [...m.querySelectorAll(".cplh-in :is(a,button):not(.cplh-panel *)")].map((e) => e.getBoundingClientRect()), tops = w.map((x) => x.top).sort((a, b) => a - b);
+    return { room: Math.round(r.width), masthead: r.height, band: parseFloat(getComputedStyle(document.querySelector(".cpl-band-below")).borderTopWidth), lines: 1 + tops.filter((y, i) => i && y - tops[i - 1] > 12).length, inside: w.every((x) => x.left >= 0 && x.right <= r.right + 0.5 && x.bottom <= r.bottom - 8 && x.top >= r.top + 8) }; });
+  const her = () => page.evaluate(() => { const c = document.getElementById("sbar-chip"), l = document.getElementById("ask-form").getBoundingClientRect(); return { button: !!c && c.getClientRects().length > 0, line: l.bottom > 0 && l.top < innerHeight }; });
+  const close = (q) => page.evaluate((s) => document.querySelector(s).click(), q);
+  await page.waitForSelector(".cpl-band.cpl-band-below", { timeout: 20000 }); await page.waitForSelector("#sbar-chip", { state: "attached", timeout: 20000 });
+  await page.setViewportSize({ width: 1280, height: 900 }); await page.evaluate(() => scrollTo(0, 0)); await rest();
+  const steps = [await her()]; await page.evaluate(() => scrollTo(0, document.getElementById("ask-form").getBoundingClientRect().bottom + scrollY + 20)); await rest(); steps.push(await her());
+  await page.evaluate(() => scrollTo(0, 0)); await rest(); steps.push(await her());
+  say("one Ask Sierra at a time: her button waits while the question line is in sight, shows past it, and waits again", steps.every((s) => s.button !== s.line) && steps.map((s) => +s.button).join("") === "010", steps);
+  const seen = {}; seen["1280"] = await top();
+  await page.evaluate(() => { location.hash = "noncredit"; }); await rest(); await page.evaluate(() => document.querySelector(".nct button[data-ncc]").click()); await rest(); seen["1280, a panel"] = await top();
+  await page.focus("#grip"); for (let i = 0; i < 14; i++) await page.keyboard.press("ArrowLeft"); await rest(); seen["1280, the panel at its widest"] = await top();
+  await close("#side-close"); await page.setViewportSize({ width: 1440, height: 900 }); await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await rest(); await page.click("#sbar-chip"); await page.waitForSelector("html.sbar-open", { timeout: 5000 });
+  await page.evaluate(() => scrollTo(0, 0)); await rest(); seen["1440, her bar"] = await top();
+  await page.evaluate(() => document.querySelector(".nct button[data-ncc]").click()); await rest(); seen["1440, her bar and a panel"] = await top();
+  await page.setViewportSize({ width: 1200, height: 900 }); await rest(); seen["1200, her bar and a panel"] = await top();
+  say("the band stands behind the masthead's whole height in the room each open panel leaves, one line of words or two", Object.values(seen).every((s) => Math.abs(s.masthead - s.band) < 0.5 && s.lines <= 2 && s.inside) && new Set(Object.values(seen).map((s) => s.lines)).size === 2, seen);
+  const size = () => page.evaluate(() => Math.round(document.getElementById("side").getBoundingClientRect().width)), was = await size(); await page.focus("#grip"); await page.keyboard.press("ArrowRight"); await rest();
+  const is = await size(); say("a panel made wider than the room her bar leaves narrows at the first press", is === was - 40, `${was}px, then ${is}px`);
+  // Her bar closed with the line in sight, then with her button in the line's place: the keyboard is never left on nothing.
+  const at = () => page.evaluate(() => { const a = document.activeElement; return a ? a.id || a.className || a.tagName : ""; });
+  await close("#side-close"); await rest(); await page.evaluate(() => scrollTo(0, 0)); await rest(); await page.focus(".sbar-close"); await page.keyboard.press("Enter"); await rest(); const high = [await at(), await her()];
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await rest(); await page.focus("#sbar-chip"); await page.keyboard.press("Enter"); await rest(); await page.focus(".sbar-close"); await page.keyboard.press("Enter"); await rest(); const low = await at();
+  await page.evaluate(() => scrollTo(0, 0)); await rest(); const held = [await at(), await her()]; await page.evaluate(() => document.activeElement.blur()); await rest(); const left = await her();
+  say("her bar, closed at the top of the page, hands the keyboard to the line's own Ask; her button keeps it until the keyboard moves on", /\bask-go\b/.test(high[0]) && high[1].line && !high[1].button && low === "sbar-chip" && held[0] === "sbar-chip" && held[1].button && left.line && !left.button, { high, low, held, left });
+  await page.setViewportSize({ width: 1024, height: 900 }); await page.evaluate(() => { location.hash = "adopt"; document.activeElement.blur(); scrollTo(0, 0); }); await rest();
+  return out;
+}
+
 /* The Adult Ed page's keyboard run (S857): what each key must do, measured on the page as it loads at 1024px. */
 async function adultEdKeyboardChecks(page) {
   const out = [];
@@ -3784,6 +3835,21 @@ module.exports = {
        carries its own label through ::before (factsheet.css, the 560px block).
        Measured S350 at 390px: 56 figures, none without its label. */
     mayHideBelow: [".sw-head"],
+    /* COBI's blue masthead since 2026-12-31, with a line of the page's own tools. */
+    keyboard: async (page) => (await mastheadChecks(page)).concat(await factsheetMenuChecks(page)),
+  },
+  /* What is CPL? pressed on the Fact Sheet: the window frames a section of the page it stands on. */
+  "fact-sheet-what-is-cpl": {
+    file: "fact-sheet/index.html",
+    title: "CPL Fact Sheet, What is CPL? and the common terms, dark",
+    widths: [390, 1280],
+    settle: 1200,
+    mayHideBelow: [".sw-head"],
+    seed: async (page) => {
+      await page.waitForSelector("#cplh-panel [data-cpllk]", { state: "attached", timeout: 20000 }); await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+      for (const word of ["[data-cplh-links]", '#cplh-panel [data-cpllk="cpl"]']) { await page.focus(word); await page.keyboard.press("Enter"); await page.waitForTimeout(400); }
+    },
+    keyboard: (page) => cplWindowChecks(page, ["Resource Links", "Resource Links", "Resource Links"]),
   },
   /* Ask Sierra open beside the Fact Sheet (Sam, Open Asks Sheet 126 card 1: the side bar in
      place of the drawer), from her chip: the page's own word left the header on 2026-10-30
@@ -3809,6 +3875,7 @@ module.exports = {
     title: "CPL Fact Sheet (public), dark",
     mayHideBelow: [".sw-head"],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")),
+    keyboard: mastheadChecks,
   },
 
   /* The public CPL Library (2026-10-20). It reads cpl_library_public() live, which a
@@ -3896,9 +3963,10 @@ module.exports = {
      2026-12-31): each view and the notes, each table a stack of cards at 390px with 44px targets, in Light and Dark, and a
      keyboard run over the tablist, an "and N more" list, the region picker's announcement, the side bar, the filters' line and
      the question line. Then its states: a college's panel, a question answered with a credential's list and a school's panel
-     open, and the header's Resource Links with What is CPL?, whose colors are this page's own. */
+     open, and the header: COBI's blue masthead, in Light and Dark, and Resource Links with What is CPL?, whose colors are this
+     page's own. */
   "library-adult-ed": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points (public Library page)",
-    widths: [320, 390, 768, 1024, 1280, 1440], routes: ADULT_ED_VIEWS, seed: (page) => seedAdultEd(page), keyboard: (page) => adultEdKeyboardChecks(page) },
+    widths: [320, 390, 768, 1024, 1280, 1440], routes: ADULT_ED_VIEWS, seed: (page) => seedAdultEd(page), keyboard: async (page) => (await adultEdTopChecks(page)).concat(await adultEdKeyboardChecks(page)) },
   "library-adult-ed-dark": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, dark", widths: [390, 1280], routes: ADULT_ED_VIEWS, seed: (page) => seedAdultEd(page, "dark") },
   "library-adult-ed-side": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, a college's noncredit programs in the side bar",
     widths: [390, 1280], routes: [{ hash: "noncredit", name: "College noncredit, side bar" }],
@@ -3913,9 +3981,9 @@ module.exports = {
     widths: [390, 1280], routes: [{ hash: "adopt", name: "A question answered" }], seed: (page) => seedAdultEd(page, "dark", adultEdAsked) },
   "library-adult-ed-links": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, Resource Links open",
     widths: [390, 1280], seed: (page) => seedAdultEd(page, "light", () => pressWords(page, ["Resource Links"])),
-    keyboard: async (page) => { await page.click("[data-cplh-links]"); return resourceLinksChecks(page); } },   // the seed left it open
+    keyboard: adultEdMasthead },
   "library-adult-ed-links-dark": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, Resource Links open, dark",
-    widths: [390, 1280], seed: (page) => seedAdultEd(page, "dark", () => pressWords(page, ["Resource Links"])) },
+    widths: [390, 1280], seed: (page) => seedAdultEd(page, "dark", () => pressWords(page, ["Resource Links"])), keyboard: adultEdMasthead },
   "library-adult-ed-what-is-cpl": { file: ADULT_ED, title: "Adult education and noncredit: CPL starting points, What is CPL? open, dark",
     widths: [390, 1280], settle: 1200, seed: (page) => seedAdultEd(page, "dark", async () => {   // by keyboard: the list shuts as the window takes the focus
       for (const word of ["[data-cplh-links]", '#cplh-panel [data-cpllk="cpl"]']) { await page.focus(word); await page.keyboard.press("Enter"); await page.waitForTimeout(400); } }),

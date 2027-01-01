@@ -141,7 +141,11 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Students will demonstrate an understanding of the fundamental principles and concepts of physics that include mechanics, electromagnetism, thermodynamics, modern physics, and quantum mechanics. (Knowledge-based PLO)"
+    "Students will demonstrate an understanding of the fundamental principles and concepts of physics that include mechanics, electromagnetism, thermodynamics, modern physics, and quantum mechanics. (Knowledge-based PLO)",
+    "Students will competently apply this knowledge and analyze physical systems by constructing mathematical models in which they identify the essential aspects of a problem, formulate a strategy for solution, make appropriate approximations, evaluate the correctness of their solution, and communicate their work clearly. (Critical and analytical thinking-PLO)",
+    "Students will use basic computational techniques for modeling physical systems, including those that don't have analytical answers. (Computational-PLO)",
+    "Students will explore physical systems by setting up experiments, collecting and analyzing data, identifying sources of uncertainty, and interpreting their results in terms of the fundamental principles and concepts of physics. (Experimental hands-on application PLO)",
+    "Students will communicate physics concepts, processes, and results effectively, both verbally and in writing. (Communication PLO)"
    ],
    "careers": []
   },
@@ -270,5 +274,71 @@
    "The text includes internal eLumen proposal content (Program Goals and Objectives, checklist, workflow agreement); the Recommended Pathway lists the same major courses plus Cal-GETC areas and ENGLC1000, which were not placed in blocks."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "complete_partial_list",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/physics-2-0-as-t-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Physics 2.0 AS-T",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "physics-2-0-as-t-fall-2026",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will demonstrate an understanding of the fundamental principles and concepts of physics that include mechanics, electromagnetism, thermodynamics, modern physics, and quantum mechanics. (Knowledge-based PLO)"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate an understanding of the fundamental principles and concepts of physics that include mechanics, electromagnetism, thermodynamics, modern physics, and quantum mechanics. (Knowledge-based PLO)",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will competently apply this knowledge and analyze physical systems by constructing mathematical models in which they identify the essential aspects of a problem, formulate a strategy for solution, make appropriate approximations, evaluate the correctness of their solution, and communicate their work clearly. (Critical and analytical thinking-PLO)",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will use basic computational techniques for modeling physical systems, including those that don't have analytical answers. (Computational-PLO)",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will explore physical systems by setting up experiments, collecting and analyzing data, identifying sources of uncertainty, and interpreting their results in terms of the fundamental principles and concepts of physics. (Experimental hands-on application PLO)",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will communicate physics concepts, processes, and results effectively, both verbally and in writing. (Communication PLO)",
+    "lines": [
+     7
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The Program Outcomes list is cut off: outcome 2 ends mid-word ('Students will competently apply this knowledge and analyz'), so only outcome 1 is recorded;": "",
+   "further outcomes may be missing.": ""
+  }
+ }
 }

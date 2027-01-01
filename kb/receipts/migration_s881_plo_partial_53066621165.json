@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-31_s881_plo_partial.sql",
+ "name": "s881_plo_partial",
+ "version": "20270101010736",
+ "sha256": "71dcb8a32d2e13f976deac1ff4f678b2b459a8aafac461d9e2b07903184db7a2",
+ "run": "53066621165",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.program_requirement_records": 105
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.program_requirement_records": "public.program_requirement_records_backup_m20270101010736"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"returned\":{\"Glendale Community College\":27,\"Contra Costa College\":12,\"Foothill College\":16,\"De Anza College\":2,\"Antelope Valley College\":44,\"City College of San Francisco\":4}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

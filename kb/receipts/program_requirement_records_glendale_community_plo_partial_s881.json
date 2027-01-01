@@ -1,0 +1,1674 @@
+{
+ "session": "S881",
+ "college": "Glendale Community College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "verdicts": "kb/program_outcomes_partial.json",
+ "migration": "kb/migrations/2026-12-31_s881_plo_partial.sql",
+ "rollback": "kb/migrations/2026-12-31_s881_plo_partial_rollback.sql",
+ "batch": "plo_partial_glendale_community_20261231",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_partial_glendale_community_20261231'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/glendale_community_public_view.json"
+ ],
+ "counts": {
+  "pairs_read": 27,
+  "completed": 10,
+  "split": 15,
+  "flag_only": 2,
+  "lists_that_stand": 2,
+  "rows": 27,
+  "outcomes_before": 50,
+  "outcomes_after": 99,
+  "held_and_not_printed": 10
+ },
+ "stands": [
+  {
+   "control_number": "19546",
+   "title": "Medical Front Office",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "keep",
+   "why": "one entry holds the printed outcomes run together, but not word for word (it says learn where the printed set says earn), so it stays as it is, flagged",
+   "holds": 1
+  },
+  {
+   "control_number": "21302",
+   "title": "Cinematography and Editing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "keep",
+   "why": "one entry holds the printed outcomes run together, but not word for word (the printed set repeats part of a word, eff effective), so it stays as it is, flagged",
+   "holds": 1
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "02549",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "application": "public_view",
+   "rule": "public_view_title_and_award",
+   "printed": "166b9b5b-5f14-11ef-b259-b7fda54aebb7",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=16",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "recognize, analyze, and assess current economic challenges facing global and domestic businesses; analyze, evaluate, and explain business problems using basic concepts and terminology of accounting and finance; and understand and apply the four P’s of marketing, business law, investments, and management."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Recognize, analyze, and assess current economic challenges facing global and domestic businesses.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, evaluate, and explain business problems using basic concepts and terminology of accounting and finance.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand and apply the four P’s of marketing, business law, investments, and management.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "recognize, analyze, and assess current economic challenges facing global and domestic businesses; analyze, evaluate, and explain business problems using basic concepts and terminology of accounting and finance; and understand and apply the four P’s of marketing, business law, investments, and management.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "02555",
+   "title": "Real Estate Broker",
+   "award": "A.S. Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "5f41afc3-3791-11ee-aace-a958ff0e3cee",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=79",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "develop a clear action plan to launch a successful real estate career after graduation; and meet the requirements necessary to take and pass the California Department of Real Estate Brokers licensing exam."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Develop a clear action plan to launch a successful real estate career after graduation",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Meet the requirements necessary to take and pass the California Department of Real Estate Brokers licensing exam",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "develop a clear action plan to launch a successful real estate career after graduation; and meet the requirements necessary to take and pass the California Department of Real Estate Brokers licensing exam.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "02557",
+   "title": "Mass Communications",
+   "award": "A.A. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "cf40f00c-323c-11ee-80b2-d1181ed514b0",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=60",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; and research and explain the historical influences of dominant communication technologies on society, culture and human behavior."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; and",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Research and explain the historical influences of dominant communication technologies on society, culture and human behavior",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; and research and explain the historical influences of dominant communication technologies on society, culture and human behavior.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; and research and explain the historical influences of dominant communication technologies on society, culture and human behavior."
+   ]
+  },
+  {
+   "control_number": "02598",
+   "title": "Administration of Justice",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "note": "the record held the three outcomes of the transfer degree (32168)",
+   "printed": "99368b3b-aa1c-11f0-bf2a-0b5ab14ddb9f",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=5",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Identify major topics, developments, debates, and issues in the field of administration of justice.",
+    "Apply their knowledge of key concepts in administration of justice to discuss, analyze, and synthesize a variety of theoretical and practical foci within the discipline.",
+    "Gain a global, national, and local perspective on issues pertaining to the administration of justice preparing them for multiple pathways for future study and career opportunities."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Understand criminal law, law enforcement procedures, crisis intervention, legal aspects of evidence and forensic science.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Cultivate aspects of community relations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Examine techniques used in investigation procedures.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explore different aspects of special crimes.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Identify major topics, developments, debates, and issues in the field of administration of justice.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Apply their knowledge of key concepts in administration of justice to discuss, analyze, and synthesize a variety of theoretical and practical foci within the discipline.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Gain a global, national, and local perspective on issues pertaining to the administration of justice preparing them for multiple pathways for future study and career opportunities.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Identify major topics, developments, debates, and issues in the field of administration of justice.",
+    "Apply their knowledge of key concepts in administration of justice to discuss, analyze, and synthesize a variety of theoretical and practical foci within the discipline.",
+    "Gain a global, national, and local perspective on issues pertaining to the administration of justice preparing them for multiple pathways for future study and career opportunities."
+   ]
+  },
+  {
+   "control_number": "02599",
+   "title": "Child Development: Teacher",
+   "award": "A.S. Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "33a1d7d3-2a62-11ee-a9c2-19dd05d18b96",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=23",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "develop an understanding of young children, and of the multiple interacting influences on children's development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+    "understand and value the importance and complex characteristics of children's families and communities",
+    "use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children's learning and development",
+    "articulate and understand the goals, benefits, and uses of observation and assessment, develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+    "plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all young children",
+    "identify as a member of the early childhood profession, understand and use ethical guidelines and other professional standards related to early childhood practice."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Develop an understanding of young children, and of the multiple interacting influences on children's development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand and value the importance and complex characteristics of children's families and communities",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children's learning and development",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Articulate and understand the goals, benefits, and uses of observation and assessment",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/ or support development and learning for all young children",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Identify as a member of the early childhood profession",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Understand and use ethical guidelines and other professional standards related to early childhood practice",
+     "lines": [
+      9
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "develop an understanding of young children, and of the multiple interacting influences on children's development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "understand and value the importance and complex characteristics of children's families and communities",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children's learning and development",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    },
+    {
+     "text": "articulate and understand the goals, benefits, and uses of observation and assessment, develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+     "is": "run_together",
+     "printed": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all young children",
+     "is": "same",
+     "printed": [
+      6
+     ]
+    },
+    {
+     "text": "identify as a member of the early childhood profession, understand and use ethical guidelines and other professional standards related to early childhood practice.",
+     "is": "run_together",
+     "printed": [
+      7,
+      8
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "10055",
+   "title": "Choreographic Studies & Dance Technique",
+   "award": "A.A. Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "dd22e3a8-15e1-11ee-9a1c-13faac3eb6a3",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=26",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "integrate technical dance skills using correct body alignment and muscle coordination and compare various dance forms in relation to historical and cultural context."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Integrate technical dance skills using correct body alignment and muscle coordination.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Compare various dance forms in relation to historical and cultural context.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "integrate technical dance skills using correct body alignment and muscle coordination and compare various dance forms in relation to historical and cultural context.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "11155",
+   "title": "Mass Communications",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "record_file": null,
+   "printed": "4d9f04b8-2869-11f1-a98b-bb404eeebdff",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=60",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; research and explain the historical influences of dominant communication technologies on society, culture and human behavior."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Research and explain the historical influences of dominant communication technologies on society, culture and human behavior.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain and apply production techniques for newspaper, radio, and/or television.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; research and explain the historical influences of dominant communication technologies on society, culture and human behavior.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "11161",
+   "title": "Computer Programmer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "5be1218b-32ee-11ee-9ad5-d5d4632761c0",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "the student will write a computer program using either C/C++, Java, or Visual Basic; and demonstrate the ability to independently create, save, modify and print a document using a word processing program and appropriate assistive technology."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze a programming task/problem; based on that analysis, design and implement an object oriented program using multiple classes in a high level language",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to independently create, save, modify and print a document using a word processing program and appropriate assistive technology",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "the student will write a computer program using either C/C++, Java, or Visual Basic; and demonstrate the ability to independently create, save, modify and print a document using a word processing program and appropriate assistive technology.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "the student will write a computer program using either C/C++, Java, or Visual Basic; and demonstrate the ability to independently create, save, modify and print a document using a word processing program and appropriate assistive technology."
+   ]
+  },
+  {
+   "control_number": "11162",
+   "title": "Computer Software Technician",
+   "award": "A.S. Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "5ebc0812-3308-11ee-80f1-a94f6bcba087",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "write a computer program using either C/C++, Java, or Visual Basic; and demonstrate the ability to independently create, save, modify and print a document using a word processing program and appropriate assistive technology."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Write a computer program using either C/C++, Java, or Visual Basic",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to independently create, save, modify and print a document using a word processing program and appropriate assistive technology",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "write a computer program using either C/C++, Java, or Visual Basic; and demonstrate the ability to independently create, save, modify and print a document using a word processing program and appropriate assistive technology.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "11175",
+   "title": "Ceramics",
+   "award": "A.S. Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "7665339a-aa1e-11f0-bf2a-313fa220127d",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=9",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "define and use core concepts used in the ceramic area; describe, analyze and provide criticism of ceramic work; produce original work that demonstrates a high level of craft; and demonstrate skill in a broad range of ceramic techniques."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Define and use core concepts used in the ceramic area.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe, analyze, and provide criticism of ceramic work.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Produce original work that demonstrates a high level of craft.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate skill in a broad range of ceramic techniques.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "define and use core concepts used in the ceramic area; describe, analyze and provide criticism of ceramic work; produce original work that demonstrates a high level of craft; and demonstrate skill in a broad range of ceramic techniques.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "11177",
+   "title": "Choreographic Studies & Dance Technique",
+   "award": "A.S. Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "7e30a237-15e3-11ee-9a1c-dd6dbb2afc0d",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=26",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "integrate technical dance skills using correct body alignment and muscle coordination and compare various dance forms in relation to historical and cultural context."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Integrate technical dance skills using correct body alignment and muscle coordination.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Compare various dance forms in relation to historical and cultural context.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "integrate technical dance skills using correct body alignment and muscle coordination and compare various dance forms in relation to historical and cultural context.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "11189",
+   "title": "Child Development: Infant/Toddler",
+   "award": "A.S. Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "9a36c75b-2a52-11ee-a055-45d663612c73",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=23",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "develop an understanding of young children, and of the multiple interacting influences on children’s development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children; understand and value the importance and complex characteristics of children’s families and communities; use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children’s learning and development; articulate and understand the goals, benefits, and uses of observation and assessment, develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals; plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all young children; and identify as a member of the early childhood profession, understand and use ethical guidelines and other professional standards related to early childhood practice."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Develop an understanding of young children, and of the multiple interacting influences on children's development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand and value the importance and complex characteristics of children's families and communities",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children's learning and development",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Articulate and understand the goals, benefits, and uses of observation and assessment",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/ or support development and learning for all young children",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Identify as a member of the early childhood profession",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Understand and use ethical guidelines and other professional standards related to early childhood practice",
+     "lines": [
+      9
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "develop an understanding of young children, and of the multiple interacting influences on children’s development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children; understand and value the importance and complex characteristics of children’s families and communities; use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children’s learning and development; articulate and understand the goals, benefits, and uses of observation and assessment, develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals; plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all young children; and identify as a member of the early childhood profession, understand and use ethical guidelines and other professional standards related to early childhood practice.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "11190",
+   "title": "Child Development: School-Age Care",
+   "award": "A.S. Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "1d3f7980-2a60-11ee-a9c2-9f4ad9a8dc10",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=23",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "develop an understanding of young children, and of the multiple interacting influences on children’s development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+    "understand and value the importance and complex characteristics of children’s families and communities",
+    "use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children’s learning and development",
+    "articulate and understand the goals, benefits, and uses of observation and assessment, develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+    "plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all young children",
+    "identify as a member of the early childhood profession, understand and use ethical guidelines and other professional standards related to early childhood practice."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Develop an understanding of young children, and of the multiple interacting influences on children's development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand and value the importance and complex characteristics of children's families and communities",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children's learning and development",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Articulate and understand the goals, benefits, and uses of observation and assessment",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/ or support development and learning for all young children",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Identify as a member of the early childhood profession",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Understand and use ethical guidelines and other professional standards related to early childhood practice",
+     "lines": [
+      9
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "develop an understanding of young children, and of the multiple interacting influences on children’s development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "understand and value the importance and complex characteristics of children’s families and communities",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children’s learning and development",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    },
+    {
+     "text": "articulate and understand the goals, benefits, and uses of observation and assessment, develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+     "is": "run_together",
+     "printed": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all young children",
+     "is": "same",
+     "printed": [
+      6
+     ]
+    },
+    {
+     "text": "identify as a member of the early childhood profession, understand and use ethical guidelines and other professional standards related to early childhood practice.",
+     "is": "run_together",
+     "printed": [
+      7,
+      8
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "11191",
+   "title": "Child Development: Master Teacher",
+   "award": "A.S. Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "b4da830e-2a55-11ee-a055-95d058fdc53b",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=23",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "develop an understanding of young children, and of the multiple interacting influences on children’s development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+    "understand and value the importance and complex characteristics of children’s families and communities",
+    "use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children’s learning and development",
+    "articulate and understand the goals, benefits, and uses of observation and assessment, develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+    "plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all young children",
+    "identify as a member of the early childhood profession, understand and use ethical guidelines and other professional standards related to early childhood practice."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Develop an understanding of young children, and of the multiple interacting influences on children's development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand and value the importance and complex characteristics of children's families and communities",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children's learning and development",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Articulate and understand the goals, benefits, and uses of observation and assessment",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/ or support development and learning for all young children",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Identify as a member of the early childhood profession",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Understand and use ethical guidelines and other professional standards related to early childhood practice",
+     "lines": [
+      9
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "develop an understanding of young children, and of the multiple interacting influences on children’s development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "understand and value the importance and complex characteristics of children’s families and communities",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children’s learning and development",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    },
+    {
+     "text": "articulate and understand the goals, benefits, and uses of observation and assessment, develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+     "is": "run_together",
+     "printed": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all young children",
+     "is": "same",
+     "printed": [
+      6
+     ]
+    },
+    {
+     "text": "identify as a member of the early childhood profession, understand and use ethical guidelines and other professional standards related to early childhood practice.",
+     "is": "run_together",
+     "printed": [
+      7,
+      8
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "17645",
+   "title": "Web Development",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "eaf33b62-aa06-11f0-bf2a-070c69c873b3",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "use industry standard tools and techniques to produce, publish and maintain Websites and Web content."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Use industry-standard tools and techniques to develop websites and web content.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use industry-standard practices to publish and maintain websites.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "use industry standard tools and techniques to produce, publish and maintain Websites and Web content.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "use industry standard tools and techniques to produce, publish and maintain Websites and Web content."
+   ]
+  },
+  {
+   "control_number": "19111",
+   "title": "Dance Teaching",
+   "award": "A.S. Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "b2070bcf-15ee-11ee-9a1c-c14b0065de40",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=26",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "teach technical dance skills using correct body alignment and muscle coordination, design dance lesson plans for children, adults, and seniors, and create dance programs for private studios, fitness centers, and community centers."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Teach technical dance skills using correct body alignment and muscle coordination.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design dance lesson plans for children, adults, and seniors.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Create dance programs for private studios, fitness centers, and community centers.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "teach technical dance skills using correct body alignment and muscle coordination, design dance lesson plans for children, adults, and seniors, and create dance programs for private studios, fitness centers, and community centers.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "19546",
+   "title": "Medical Front Office",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "keep",
+   "flag": "outcomes_in_one_entry",
+   "confidence": 75,
+   "application": "held_as_it_is",
+   "why": "one entry holds the printed outcomes run together, but not word for word (it says learn where the printed set says earn), so it stays as it is, flagged",
+   "record_file": null,
+   "outcomes_before": [
+    "the student will acquire the basic communication skills; learn the specialized medical terminologies needed to complete appropriate forms in preparing, maintaining/filing, and charting medical records including insurance claims; and use appropriate computer programs to key basic documents and to navigate the Internet (the student should achieve a minimum speed of 25 words per minute)."
+   ],
+   "outcomes_after": [
+    "the student will acquire the basic communication skills; learn the specialized medical terminologies needed to complete appropriate forms in preparing, maintaining/filing, and charting medical records including insurance claims; and use appropriate computer programs to key basic documents and to navigate the Internet (the student should achieve a minimum speed of 25 words per minute)."
+   ]
+  },
+  {
+   "control_number": "19577",
+   "title": "Child Development: Site Supervisor",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "record_file": null,
+   "printed": "a33ea5cf-2a61-11ee-a9c2-f190e3f5e339",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=23",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "develop an understanding of young children, and of the multiple interacting influences on children’s development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+    "understand and value the importance and complex characteristics of children’s families and communities",
+    "use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children’s learning and development",
+    "articulate and understand the goals, benefits, and uses of observation and assessment, develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+    "plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all young children",
+    "and identify as a member of the early childhood profession, understand and use ethical guidelines and other professional standards related to early childhood practice"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Develop an understanding of young children, and of the multiple interacting influences on children's development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand and value the importance and complex characteristics of children's families and communities",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children's learning and development",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Articulate and understand the goals, benefits, and uses of observation and assessment",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/ or support development and learning for all young children",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Identify as a member of the early childhood profession",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Understand and use ethical guidelines and other professional standards related to early childhood practice",
+     "lines": [
+      9
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "develop an understanding of young children, and of the multiple interacting influences on children’s development and learning in order to create environments that are healthy, respectful, supportive and challenging for all children",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "understand and value the importance and complex characteristics of children’s families and communities",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "use this understanding to create respectful, reciprocal relationships that support and empower families and involve families in their children’s learning and development",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    },
+    {
+     "text": "articulate and understand the goals, benefits, and uses of observation and assessment, develop competence in the use of observation, documentation and assessment techniques and tools to support teaching and learning in partnership with families and other professionals",
+     "is": "run_together",
+     "printed": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "plan and implement developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all young children",
+     "is": "same",
+     "printed": [
+      6
+     ]
+    },
+    {
+     "text": "and identify as a member of the early childhood profession, understand and use ethical guidelines and other professional standards related to early childhood practice",
+     "is": "run_together",
+     "printed": [
+      7,
+      8
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "21302",
+   "title": "Cinematography and Editing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "keep",
+   "flag": "outcomes_in_one_entry",
+   "confidence": 75,
+   "application": "held_as_it_is",
+   "why": "one entry holds the printed outcomes run together, but not word for word (the printed set repeats part of a word, eff effective), so it stays as it is, flagged",
+   "record_file": null,
+   "outcomes_before": [
+    "students will demonstrate an effective ability to work as a member of a team to achieve the challenges of technical and conceptual goals of the project from origination to the completion of the high quality final deliverable media productions; demonstrate mastery of conceptual editing techniques to support storytelling and solving story problems through the use of editing dialogue, sound design, music, and sound effects to complete the creation of the master for final deliverables; and demonstrate an understanding of composition, film language and lighting techniques to support the creative vision of the director."
+   ],
+   "outcomes_after": [
+    "students will demonstrate an effective ability to work as a member of a team to achieve the challenges of technical and conceptual goals of the project from origination to the completion of the high quality final deliverable media productions; demonstrate mastery of conceptual editing techniques to support storytelling and solving story problems through the use of editing dialogue, sound design, music, and sound effects to complete the creation of the master for final deliverables; and demonstrate an understanding of composition, film language and lighting techniques to support the creative vision of the director."
+   ]
+  },
+  {
+   "control_number": "21303",
+   "title": "Mass Communications",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "record_file": null,
+   "printed": "6494b3ca-2869-11f1-a98b-cd61ab64f3a8",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=60",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions",
+    "research and explain the historical influences of dominant communication technologies on society, culture and human behavior"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Research and explain the historical influences of dominant communication technologies on society, culture and human behavior.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain and apply production techniques for newspaper, radio, and/or television.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "research and explain the historical influences of dominant communication technologies on society, culture and human behavior",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "21305",
+   "title": "Computer Information Systems",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "1a8835ce-2868-11f1-a98b-a5c136bfcd97",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "analyze simple business or technical problems relevant to programming, and prepare solutions to them; implement a program in either C/C++ or Java, using objects; and demonstrate an understanding of the operations and processes of a computer relevant to programming."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze a computer information system's problems relevant to a business and prepare solutions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create a business proposal addressing the Information Systems recommendations and findings.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of the operations and processes that Information Technology plays in a business environment.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "analyze simple business or technical problems relevant to programming, and prepare solutions to them; implement a program in either C/C++ or Java, using objects; and demonstrate an understanding of the operations and processes of a computer relevant to programming.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "analyze simple business or technical problems relevant to programming, and prepare solutions to them; implement a program in either C/C++ or Java, using objects; and demonstrate an understanding of the operations and processes of a computer relevant to programming."
+   ]
+  },
+  {
+   "control_number": "21317",
+   "title": "Choreographic Studies & Dance Technique",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "19bfd3b7-15e5-11ee-9a1c-f521cf8535be",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=26",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "integrate technical dance skills using correct body alignment and muscle coordination and compare various dance forms in relation to historical and cultural context."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Integrate technical dance skills using correct body alignment and muscle coordination.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Compare various dance forms in relation to historical and cultural context.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "integrate technical dance skills using correct body alignment and muscle coordination and compare various dance forms in relation to historical and cultural context.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "33294",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "68d6627e-2200-11f0-a9b8-a7f59aafc5c9",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=193",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "identify major topics, developments, debates, and issues of art history; apply their knowledge of key concepts in art history to discuss, analyze, and synthesize a variety of theoretical and practical foci within the discipline; and gain a global, national, and local perspective on issues pertaining to art history preparing them for multiple pathways to future study and career opportunities."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Identify major topics, developments, debates, and issues of art history.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply their knowledge of key concepts in art history to discuss.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze, and synthesize a variety of theoretical and practical foci within the discipline.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Gain a global, national, and local perspective on issues pertaining to art history preparing them for multiple pathways to future study and career opportunities.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "identify major topics, developments, debates, and issues of art history; apply their knowledge of key concepts in art history to discuss, analyze, and synthesize a variety of theoretical and practical foci within the discipline; and gain a global, national, and local perspective on issues pertaining to art history preparing them for multiple pathways to future study and career opportunities.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "33911",
+   "title": "Medical Coding Specialist",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "663704df-aa07-11f0-bf2a-a57a25818000",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=62",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Upon completion of this program students gain competencies in the application of biomedical knowledge and legal, ethical, and medical standards, the communication and analysis of statistical data and in planning and implementation of clinical informational and data systems."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Gain competencies in the application of biomedical knowledge and legal, ethical, and medical standards, the communication and analysis of statistical data and in planning and implementation of clinical informational and data systems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Ensure that valid codes are applied to medical diagnoses and procedures per coding classification guidelines.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Facilitate reimbursement, analyze patient outcomes, and medical research.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Prepare for national AAPC (American Academy of Professional Coders) exam.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Upon completion of this program students gain competencies in the application of biomedical knowledge and legal, ethical, and medical standards, the communication and analysis of statistical data and in planning and implementation of clinical informational and data systems.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Upon completion of this program students gain competencies in the application of biomedical knowledge and legal, ethical, and medical standards, the communication and analysis of statistical data and in planning and implementation of clinical informational and data systems."
+   ]
+  },
+  {
+   "control_number": "35628",
+   "title": "Administrative Medical Assistant",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "f5b3a7af-aa07-11f0-bf2a-85139fc052aa",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=62",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "schedule appointments, perform medical office duties, handle financial matters including medical insurance collection, manage electronic health records and other ancillary medical records, and to complete the insurance and reimbursement process."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Perform administrative duties such as scheduling appointments, maintaining patient records (paper and electronic), and utilization of computer software.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communicate effectively with patients, physicians, and co-workers and serve as a liaison between the physician and others.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply HIPAA rules in regard to privacy and display ethical, responsible, and professional behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the ability to educate patients on general office policies, including insurance procedures, reimbursement processes, billing, and coding practices, while accurately identifying and applying medical terminology related to the human body systems.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "schedule appointments, perform medical office duties, handle financial matters including medical insurance collection, manage electronic health records and other ancillary medical records, and to complete the insurance and reimbursement process.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "schedule appointments, perform medical office duties, handle financial matters including medical insurance collection, manage electronic health records and other ancillary medical records, and to complete the insurance and reimbursement process."
+   ]
+  },
+  {
+   "control_number": "37960",
+   "title": "Computer Information Systems",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "03e64b42-2868-11f1-a98b-edf14647fefc",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "the student will analyze simple business or technical problems relevant to programming, and prepare solutions to them; implement a program in either C/C++ or Java, using objects; and demonstrate an understanding of the operations and processes of a computer relevant to programming."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Analyze a computer information system's problems relevant to a business and prepare solutions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create a business proposal addressing the Information Systems recommendations and findings.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of the operations and processes that Information Technology plays in a business environment.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "the student will analyze simple business or technical problems relevant to programming, and prepare solutions to them; implement a program in either C/C++ or Java, using objects; and demonstrate an understanding of the operations and processes of a computer relevant to programming.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "the student will analyze simple business or technical problems relevant to programming, and prepare solutions to them; implement a program in either C/C++ or Java, using objects; and demonstrate an understanding of the operations and processes of a computer relevant to programming."
+   ]
+  },
+  {
+   "control_number": "43038",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "verdict": "split",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "601cd800-2201-11f0-a9b8-d9268f41f66b",
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=16",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "recognize, analyze, and assess current economic challenges facing global and domestic businesses; analyze, evaluate, and explain business problems using basic concepts and terminology of accounting and finance; and understand and apply the four P’s of marketing, business law, investments, and management."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Recognize, analyze, and assess current economic challenges facing global and domestic businesses.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, evaluate, and explain business problems using basic concepts and terminology of accounting and finance.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand and apply the four P’s of marketing, business law, investments, and management.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "recognize, analyze, and assess current economic challenges facing global and domestic businesses; analyze, evaluate, and explain business problems using basic concepts and terminology of accounting and finance; and understand and apply the four P’s of marketing, business law, investments, and management.",
+     "is": "run_together",
+     "printed": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-31_s881_plo_partial_rollback.sql through kb/migrations/.apply: its Glendale Community College statement gives the 27 rows the lists they held before, each found by checks->'plo_handover'->>'batch' = 'plo_partial_glendale_community_20261231'.",
+ "live_select": "select json_object_agg(college, json_build_object('rows', n, 'outcomes', k)) from (select college, count(*) as n, sum(jsonb_array_length(record->'program'->'outcomes')) as k from public.program_requirement_records where checks->'plo_handover'->>'batch' like 'plo\\_partial\\_%' group by college) t;",
+ "live_select_expected": {
+  "rows": 27,
+  "outcomes": 99
+ },
+ "live_select_result": null
+}

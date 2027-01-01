@@ -129,7 +129,8 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; and research and explain the historical influences of dominant communication technologies on society, culture and human behavior."
+    "Students will be able to analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; and",
+    "Research and explain the historical influences of dominant communication technologies on society, culture and human behavior"
    ],
    "careers": []
   },
@@ -253,5 +254,57 @@
    "words": "college-page-read runs 41007920360, 41007934919, 41008605528, 41008701146, 41010097745, 41010558303, 41011004508, 41011433297, 41011482188 (kb/program_requirements_units/glendale_community.json) (each course description's own line in the 2025-2026 PDF, number, title, units, then the body naming the course: '101 · FINANCIAL ACCOUNTING · 5.0 Units · ACCTG 101 ...', '298 · UNDERGRADUATE RESEARCH IN MICROBIOLOGY AND MOLECULAR BIOLOGY · 4.0 Units B I O L 2 9 8 ...', '131 · ADAPTED SELF DEFENSE · 1.0 Unit · PE 131 ...')"
   }
  ],
- "catalog_year": "2025-2026"
+ "catalog_year": "2025-2026",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_glendale_community_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=60",
+   "heading": "Learning Outcomes",
+   "printed_title": "Mass Communications (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "02557",
+   "printed_sets": [
+    "Mass Communications A.A. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "cf40f00c-323c-11ee-80b2-d1181ed514b0",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; and research and explain the historical influences of dominant communication technologies on society, culture and human behavior."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will be able to analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; and",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Research and explain the historical influences of dominant communication technologies on society, culture and human behavior",
+    "lines": [
+     3
+    ]
+   }
+  ],
+  "not_printed": [
+   "analyze and differentiate the primary influences of dominant mass media on major cultural practices and social and political institutions; and research and explain the historical influences of dominant communication technologies on society, culture and human behavior."
+  ],
+  "notes_answered": {
+   "The outcomes are printed as one sentence joining two clauses with ';": "",
+   "and'.": "",
+   "They are recorded as a single entry so the sentence is not split.": "",
+   "PDF ligature artifacts ('diﬀ erentiate', 'inﬂ uences') are normalized to 'differentiate' and 'influences'.": ""
+  }
+ }
 }

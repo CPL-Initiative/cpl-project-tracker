@@ -9,6 +9,10 @@ River's Carpenter Apprenticeship and said below them that none are printed (seen
 holds outcomes. The record keeps its note as the reader wrote it; only what a page shows changes, in one place:
 kb/_build_roep_display.py ``gaps_for``.
 
+A list completed later (kb/_program_outcomes_add.py --partial) answers more: a clause that says the list is cut off, or that
+one entry holds it whole. Those clauses come in too many wordings for a pattern, so a reading names each one, and the
+record's plo_handover block carries them as ``notes_answered``: the clause, and what stays of it (nothing, or its other half).
+
 A clause leaves only when it says that the program's outcomes are absent. A clause about one outcome's wording, about
 a course's outcomes, about a careers list or about a link stays. Where the clause lists other absences too (a general
 education pattern, a degree total), outcomes leaves the list and the rest stays. tests/reader_notes_test.py holds
@@ -54,11 +58,16 @@ def says_none(clause: str) -> bool:
     return not _STAYS.search(clause) and any(p.search(clause) for p in _ABSENT)
 
 
-def beside_outcomes(note: str) -> str:
-    """The note as a page shows it beside the outcomes; empty where it said nothing else."""
+def beside_outcomes(note: str, answered: dict[str, str] | None = None) -> str:
+    """The note as a page shows it beside the outcomes; empty where it said nothing else. answered: the clauses a completed
+    list answers, each with what stays of it."""
     parts = _CLAUSE.split(note.strip())
     kept = []
     for clause in parts:
+        if answered and clause in answered:
+            if answered[clause]:
+                kept.append(answered[clause])
+            continue
         if says_none(clause):
             continue
         if not _STAYS.search(clause):

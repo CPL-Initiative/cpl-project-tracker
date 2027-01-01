@@ -122,7 +122,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment."
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment.",
+    "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structure panels in a variety of joints/configurations common to automobile body construction.",
+    "Evaluate, analyze and repair damaged automotive body panels/structures using body solder, fiberglass and plastic composite materials."
    ],
    "careers": [
     "Auto Body industry"
@@ -228,5 +230,61 @@
   ]
  },
  "extracted_run": "45574354887",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=12",
+   "heading": "Learning Outcomes",
+   "printed_title": "Automotive Collision Repair Specialist Cert",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "20171",
+   "printed_sets": [
+    "Automotive Collision Repair Specialist Cert"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "4e15e7fb-ca53-11f0-8f3d-6b8bd3becb7f",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Analyze, evaluate, and apply critical aspects of the collision repair industry related to safe work practices, standards and tolerances, standard employer practices. Proper use of tools power equipment, hazardous materials and personal protective equipment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use oxyacetylene, MIG (metal inert gas) and plasma arc welding/cutting equipment to join automotive sheet metal/structure panels in a variety of joints/configurations common to automobile body construction.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate, analyze and repair damaged automotive body panels/structures using body solder, fiberglass and plastic composite materials.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The text's Program Outcomes list is cut off partway through outcome 2 ('...in a variety of joints/configurations common to');": "",
+   "only the complete outcome 1 is recorded.": "",
+   "Further outcomes may be missing.": ""
+  }
+ }
 }

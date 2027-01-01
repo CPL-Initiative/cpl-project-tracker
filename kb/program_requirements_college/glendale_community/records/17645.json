@@ -133,7 +133,8 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "use industry standard tools and techniques to produce, publish and maintain Websites and Web content."
+    "Use industry-standard tools and techniques to develop websites and web content.",
+    "Use industry-standard practices to publish and maintain websites."
    ],
    "careers": [
     "Web development"
@@ -334,5 +335,51 @@
   }
  ],
  "read_run": "39063367252",
- "catalog_year": "2025-2026"
+ "catalog_year": "2025-2026",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_glendale_community_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Web Development (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "17645",
+   "printed_sets": [
+    "Web Development A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "eaf33b62-aa06-11f0-bf2a-070c69c873b3",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "use industry standard tools and techniques to produce, publish and maintain Websites and Web content."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Use industry-standard tools and techniques to develop websites and web content.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use industry-standard practices to publish and maintain websites.",
+    "lines": [
+     3
+    ]
+   }
+  ],
+  "not_printed": [
+   "use industry standard tools and techniques to produce, publish and maintain Websites and Web content."
+  ]
+ }
 }

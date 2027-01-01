@@ -1,0 +1,313 @@
+{
+ "session": "S881",
+ "college": "City College of San Francisco",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "verdicts": "kb/program_outcomes_partial.json",
+ "migration": "kb/migrations/2026-12-31_s881_plo_partial.sql",
+ "rollback": "kb/migrations/2026-12-31_s881_plo_partial_rollback.sql",
+ "batch": "plo_partial_city_of_san_francisco_20261231",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_partial_city_of_san_francisco_20261231'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/city_of_san_francisco.json"
+ ],
+ "counts": {
+  "pairs_read": 4,
+  "completed": 4,
+  "split": 0,
+  "flag_only": 0,
+  "lists_that_stand": 0,
+  "rows": 4,
+  "outcomes_before": 9,
+  "outcomes_after": 17,
+  "held_and_not_printed": 0
+ },
+ "stands": [],
+ "rows": [
+  {
+   "control_number": "11818",
+   "title": "Web Application Programming",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "application": "own_page",
+   "rule": "own_page",
+   "printed": "2026-27 p.351 Web Application Programming – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=351",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Write multiple table database queries in SQL.",
+    "Create, build, and publish interactive Web pages using HTML and JavaScript.",
+    "Write object-oriented server-side web site programs that interact with databases.",
+    "Operate effectively within a team, gaining work experience."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Write Unix/Linux commands including redirection and pipes, to manipulate files, directories, their contents and their permissions.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create regular expressions to perform pattern matching.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze a problem and interpret technical specifications to create and program algorithmic solutions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Write multiple table database queries in SQL.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Create, build, and publish interactive Web pages using HTML and JavaScript.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Write object-oriented server-side web site programs that interact with databases.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Operate effectively within a team, gaining work experience.",
+     "lines": [
+      9
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Write multiple table database queries in SQL.",
+     "is": "same",
+     "printed": [
+      4
+     ]
+    },
+    {
+     "text": "Create, build, and publish interactive Web pages using HTML and JavaScript.",
+     "is": "same",
+     "printed": [
+      5
+     ]
+    },
+    {
+     "text": "Write object-oriented server-side web site programs that interact with databases.",
+     "is": "same",
+     "printed": [
+      6
+     ]
+    },
+    {
+     "text": "Operate effectively within a team, gaining work experience.",
+     "is": "same",
+     "printed": [
+      7
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "36979",
+   "title": "ESL Pre-Academic",
+   "award": "Noncredit program",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "application": "own_page",
+   "rule": "own_page",
+   "printed": "2026-27 p.171 ESL Pre-Academic – Certificate of Competency",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=171",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Use analytic strategies to interpret meaning of pre-academic spoken and written texts.",
+    "Use learned language structures, vocabulary, and strategies to produce written and spoken texts on pre-"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Use analytic strategies to interpret meaning of pre-academic spoken and written texts.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use learned language structures, vocabulary, and strategies to produce written and spoken texts on pre-academic topics.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply college resources to support beginning academic work.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Use analytic strategies to interpret meaning of pre-academic spoken and written texts.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Use learned language structures, vocabulary, and strategies to produce written and spoken texts on pre-",
+     "is": "part_of",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "37731",
+   "title": "Fire Protection",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "application": "own_page",
+   "rule": "own_page",
+   "printed": "2026-27 p.249 Fire Protection – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=249",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Classify minimum professional qualifications and training at the state and national level for fire inspectors, fire investigators, and public educators."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Evaluate fire suppression and fire prevention systems that protect the public in various types of building construction.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explain the effects of topography, aspect, and environmental factors on wildland fire behavior, suppression, and prevention operations.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe fire department organizational structure and operational levels.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Classify minimum professional qualifications and training at the state and national level for fire inspectors, fire investigators, and public educators.",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Classify minimum professional qualifications and training at the state and national level for fire inspectors, fire investigators, and public educators.",
+     "is": "same",
+     "printed": [
+      4
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "42499",
+   "title": "Nurse Assistant/Home Health Aide",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "application": "own_page",
+   "rule": "own_page",
+   "printed": "2026-27 p.272 Nurse Assistant/Home Health Aide – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=272",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Use effective communication skills while delivering care to clients and families in diverse communities.",
+    "Analyze the Patient's Bill of Rights and the importance of the Privacy Rule in the Health Insurance Portability and Accountability Act."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Apply the fundamental nursing skills instructed in the State-approved nursing assistant/home health aide training program.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use effective communication skills while delivering care to clients and families in diverse communities.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the Patient's Bill of Rights and the importance of the Privacy Rule in the Health Insurance Portability and Accountability Act.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Use effective communication skills while delivering care to clients and families in diverse communities.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Analyze the Patient's Bill of Rights and the importance of the Privacy Rule in the Health Insurance Portability and Accountability Act.",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-31_s881_plo_partial_rollback.sql through kb/migrations/.apply: its City College of San Francisco statement gives the 4 rows the lists they held before, each found by checks->'plo_handover'->>'batch' = 'plo_partial_city_of_san_francisco_20261231'.",
+ "live_select": "select json_object_agg(college, json_build_object('rows', n, 'outcomes', k)) from (select college, count(*) as n, sum(jsonb_array_length(record->'program'->'outcomes')) as k from public.program_requirement_records where checks->'plo_handover'->>'batch' like 'plo\\_partial\\_%' group by college) t;",
+ "live_select_expected": {
+  "rows": 4,
+  "outcomes": 17
+ },
+ "live_select_result": null
+}

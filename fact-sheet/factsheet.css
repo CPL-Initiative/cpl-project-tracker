@@ -147,33 +147,52 @@ a:hover, a:focus-visible { text-decoration: underline; text-decoration-thickness
 
 /* ── The page's controls, in the public header ─────────────────────────
    Sam, S653b, 2026-11-14: "Can you move all the buttons and map website link and
-   update chip all into the header to clean up the title?" The header's row runs:
-   the logo; this group (map.rccd.edu, the snapshot chip, Collapse all, Print or
-   save); then Links and Theme. Its words take the header's 25px lengths and link
-   role. Ask Sierra stays the chip in the lower right (../sierra/sidebar.js). */
+   update chip all into the header to clean up the title?" On the blue masthead
+   (../library/public_band.css; Sam, 2026-12-31) the header's first line is every
+   public page's: the name, Resource Links and the theme. This group (the date the
+   numbers were read, map.rccd.edu, Collapse all, Print or save) stands on a line of
+   its own under it. On paper it follows the logo in one row. Ask Sierra stays the
+   chip in the lower right (../sierra/sidebar.js). */
 .cplh-page { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; }
 .cplh-page > a { display: inline-flex; align-items: center; min-height: 25px; font-weight: 600; text-underline-offset: 3px; }
 .cplh-page .btn { min-height: 25px; min-width: 25px; color: var(--cplh-link); }
 .cplh-page .live-chip { min-height: 25px; box-sizing: border-box; }
-/* At desktop the row holds all three parts once its measure grows by 110px (the logo then
-   sits 55px outside the title's edge); narrower, it wraps Links and Theme to a second row. */
-@media (min-width: 1060px) { header.cplh .cplh-in { max-width: calc(var(--maxw) + 110px); } }
-@media (max-width: 560px) {
-  /* Three rows at phone width: the logo; the page's controls; Links and Theme. */
-  .cplh-page { flex-basis: 100%; }
+@media screen {
+  header.cplh .cplh-paper { display: none; }
+  /* The masthead's own rules know links and buttons. The date and the menu's word are this page's, and take the same
+     white. Under 600px the date has a line to itself, so the three words after it keep one line down to 320px. */
+  header.cplh .cplh-page { flex-basis: 100%; align-items: baseline; gap: 2px clamp(10px, 3.6vw, 22px); }
+  header.cplh .live-chip { order: -1; min-width: clamp(0px, calc((37.5rem - var(--band-page))*999), 100%); min-height: 26px;
+    padding: 0; border: 0; background: none; font-size: inherit; font-weight: 400; }
+  header.cplh .live-chip .dot { display: none; }
+  header.cplh .save-menu > summary { min-height: 26px; padding: 0; color: var(--on-band); text-underline-offset: .3em; }
+  header.cplh .save-menu > summary:focus-visible { outline-color: var(--on-band); }
+  header.cplh .save-menu[open] > summary { text-decoration: underline 2px var(--band-gold); }
+  /* How tall it stands, since the blue under it reaches up by exactly that: its first line and the tools' line, one more
+     where the first line takes two (under 700px, public_band.css) and one more where the tools do. */
+  .cplh.cpl-band-mast, .masthead.cpl-band-below {
+    --fs-tools: calc(1.75rem + clamp(0rem, calc((37.5rem - var(--band-page))*999), 1.75rem));
+    --band-mast: calc(clamp(3rem, var(--band-two), 4.75rem) + var(--fs-tools));
+  }
+  /* The list opens under its own word, over the tools. */
+  header.cplh #cplh-panel { z-index: 60; top: calc(var(--band-mast) - var(--fs-tools) - .3rem); }
 }
+/* A contrast theme paints a clear border, so there the blue stays under the header. */
+@media screen and (forced-colors: active) { .masthead.cpl-band-below { --band-mast: 0px; } }
 .save-menu { position: relative; }
 .save-menu > summary { list-style: none; }
 .save-menu > summary::-webkit-details-marker { display: none; }
-.save-menu-list {
-  position: absolute; z-index: 30; top: calc(100% + 6px); left: 0;
+/* A panel like the one Resource Links opens (.cplh-panel), as wide as its two words. */
+.save-menu .save-menu-list {
+  top: calc(100% + 6px); left: 0; right: auto; width: auto; z-index: 30;
   display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
   padding: 10px 14px; white-space: nowrap;
 }
-/* factsheet.js sets .is-end when the list would pass the screen's right edge. */
+/* Under 600px the word stands near the screen's right edge, so its list hangs from there; elsewhere factsheet.js sets
+   .is-end when the list would pass that edge. */
+@media (max-width: 600px) { .save-menu .save-menu-list { left: auto; right: 0; } }
 .save-menu.is-end .save-menu-list { left: auto; right: 0; }
-@media (max-width: 560px) { .save-menu-list { position: static; border: 0; padding: 6px 0 0; } }
+/* The date on paper, a pill as it always was. On screen it is plain white words in the masthead (above). */
 .live-chip {
   display: inline-flex; align-items: center; gap: 7px;
   font-size: .82rem; font-weight: 600; color: var(--hunter);
@@ -181,15 +200,10 @@ a:hover, a:focus-visible { text-decoration: underline; text-decoration-thickness
   border-radius: 999px; padding: 4px 11px; white-space: nowrap;
 }
 .live-chip.stale { color: var(--mustard-text); background: var(--mustard-tint); border-color: var(--mustard-edge); }
-.live-chip .dot {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--hunter);
-  box-shadow: 0 0 0 0 rgba(44,96,26,.55); animation: pulse 2.4s infinite;
-}
-.live-chip.stale .dot { background: var(--mustard-text); animation: none; }
-@keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(44,96,26,.45);} 70%{box-shadow:0 0 0 7px rgba(44,96,26,0);} 100%{box-shadow:0 0 0 0 rgba(44,96,26,0);} }
+.live-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hunter); }
+.live-chip.stale .dot { background: var(--mustard-text); }
 /* Respect a user's reduced-motion preference (WCAG 2.3.3 / 2.2.2). */
 @media (prefers-reduced-motion: reduce) {
-  .live-chip .dot { animation: none !important; }
   * { scroll-behavior: auto !important; }
 }
 
@@ -260,8 +274,8 @@ a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-
 /* ── Masthead ──────────────────────────────────────────────────────────── */
 .masthead { background: var(--surface); border-bottom: 4px solid var(--mustard-fill); }
 .masthead .wrap { padding-top: 26px; padding-bottom: 24px; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
-/* The masthead is the title alone: the header above carries the CPL Initiative's logo
-   ("Picture 2: CPL logo only") and the page's controls (Sam, S653b, 2026-11-14). */
+/* The masthead is the title alone: the header above it, on the same blue, names the CPL Initiative
+   and holds the page's controls (Sam, S653b, 2026-11-14). */
 .masthead .mh-text { min-width: 240px; flex: 1; }
 .masthead h1 { margin: 4px 0 2px; font-size: 1.9rem; line-height: 1.15; color: var(--seal-blue-text); }
 /* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): on screen the masthead
@@ -640,16 +654,16 @@ button.fs-show-all[hidden] { display: none !important; }
   .masthead .wrap { padding: 6px 0 10px; }
   .masthead h1 { font-size: 18pt; }
   /* The header prints on this page alone (the shared rule hides it): its logo, the map
-     link and the snapshot chip, one source for each. Links, Theme, Collapse all, Curate and
-     Print or save stay on screen. The light lockup prints whatever the screen theme. */
+     link and the snapshot chip, one source for each. The words that stand for the logo, Resource
+     Links, Theme, Collapse all, Curate and Print or save stay on screen. The light lockup prints
+     whatever the screen theme. */
   header.cplh { display: block; background: none; border-bottom: 0; }
   header.cplh .cplh-in { max-width: none; padding: 0 0 4px; }
   header.cplh .cplh-end, header.cplh .btn, header.cplh .save-menu { display: none !important; }
-  header.cplh .cplh-logo img { height: 40px; }
-  header.cplh .cplh-logo img.cplh-light { display: block !important; }
-  header.cplh .cplh-logo img.cplh-dark { display: none !important; }
+  header.cplh .cplh-name { display: inline-flex; min-height: 25px; }
+  header.cplh .cplh-name span { display: none; }
+  header.cplh .cplh-paper { display: block; height: 40px; width: auto; max-width: 100%; }
   header.cplh .live-chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  header.cplh .live-chip .dot { animation: none; }
   /* Let long sections (KPIs, Statewide, Funding, Teams) flow across pages rather
      than getting shoved whole to the next page with a big blank gap. The atomic
      cards below keep break-inside:avoid; heading-cohesion is protected separately. */
