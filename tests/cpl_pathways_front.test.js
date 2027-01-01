@@ -340,7 +340,7 @@ const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
   p.w.close();
   p = await arriveLate("#cpl-pathways/college/Cerritos%20College/record/42158");
   check("⭐ (l) a link to a program's college side opens there", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158", "College"]), ON(p));
-  check("(l) and Sierra stands beside it, her box and nothing to read", /^Ask Sierra ?Hide ?Ask$/.test(txt(p.root.querySelector(".cplpf-guide"))), txt(p.root.querySelector(".cplpf-guide")));
+  check("(l) and the one bar stands in its header, with nothing of hers under it", p.barAlone(), txt(p.bar()));
   await p.press("CPL Pathways");
   check("(l) and the visit stays on that side", p.find("College").getAttribute("aria-pressed") === "true");
   await p.choose(p.root.querySelector(".cplpf-door select"), "Cerritos College");

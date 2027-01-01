@@ -2810,7 +2810,7 @@
   // it (2026-12-27). Every other view of the tab, and every other tab, keeps it.
   // It steps aside wherever her line or her box is on the page, and returns to a list once a reader hides her line.
   function sierraFloats() {
-    var F = frame(), on = !wayUp() && !(F && (/^(front|guide)$/.test(viewUp()) || F.say.guided));
+    var F = frame(), on = !wayUp() && !(F && (/^(front|guide)$/.test(viewUp()) || F.say.guided || F.parts().head.classList.contains("has-find")));
     if (SIERRA_TABS["cpl-pathways"] === on) return;
     SIERRA_TABS["cpl-pathways"] = on;
     showSierraChip();
@@ -5352,8 +5352,24 @@
      they hold, a college, where they are headed) moves the page too (follow); a question leaves it, and her line offers
      the page that fits, one press away. */
   function askHere(text, from) {
+    var r = readSaid(text), q = listBox();
+    if (q && r.search) { narrowHere(text); return false; }
+    if (r.bare) { saidLast = null; goTo({ college: r.college || pickedCollege, words: r.have || r.want }); return; }
+    frame().say.guided = true;   // a question brings her lines back, if they were hidden
     askSierra(text, from, hereWords().replace(/\.$/, ""));
     readHere(text);
+  }
+  /* One bar on every page (Sam, 2027-01-01: "one search/question/anything bar and sierra handles the navigation and
+     response"): where the page holds a list, what is typed in the bar narrows it, and the list's own box stands aside.
+     Words that each name something here open their page, at no question's cost. Anything else goes to her. */
+  function listBox() {
+    var root = lastRender && lastRender.root, up = viewUp(), page = root && (/^(search|college|credential|school)$/.test(up) ? viewOf(up).page() : root.querySelector(".cplpw"));
+    return page ? page.querySelector("input[type=search][id^=cplpw][id$=-find]") : null;
+  }
+  function narrowHere(text) {
+    var q = listBox();
+    if (!q || q.value === text) return;
+    q.value = text; q.dispatchEvent(new window.Event("input", { bubbles: true }));
   }
   // heard: typed in her own panel. One that names nothing there goes on with what was asked before, so the line stays.
   function readHere(text, heard) {
@@ -5548,17 +5564,22 @@
       return;
     }
     sierraBeside();
-    var at = F.say.guided ? L.root.querySelector(".cplpf-guide") : F.parts().ask;
+    var at = L.root.querySelector(".cplpf-find") || (F.say.guided ? L.root.querySelector(".cplpf-guide") : F.parts().ask);
     if (at) at.focus({ preventScroll: true });
   }
   /* Sierra beside a search, a college, a List or a pathway: her box, with a line only where it says what to do next. */
   function sierraBeside() {
     var F = frame(), up = viewUp(), box = /^(search|college|credential|school)$/.test(up) ? viewOf(up).page() : lastRender && lastRender.root.querySelector(".cplpw");
-    if (!F || !box) return;
-    var old = box.querySelector(".cplpf-guide");
-    if (viewUp() !== "front") sierraFloats();
-    if (!F.say.guided) { if (old) box.removeChild(old); return; }
-    var strip = F.strip(sierraLine(), old, { ask: askHere, offer: askedOffer() });
+    if (!F) return;
+    var q = listBox();
+    // the front page's door is its own bar, the guide asks its own questions, and the requests are the team's list
+    F.bar(/^(front|guide|requests)$/.test(up) ? null : { ask: askHere, narrow: narrowHere, hint: q ? q.placeholder + ", or a question" : "", value: q ? q.value : null });
+    if (q) q.hidden = true;
+    if (!box) return;
+    var old = box.querySelector(".cplpf-guide"), line = sierraLine(), offer = askedOffer();
+    if (up !== "front") sierraFloats();
+    if (!F.say.guided || !line && !offer) { if (old) box.removeChild(old); return; }
+    var strip = F.strip(line, old, { offer: offer });
     if (!old) box.insertBefore(strip, box.firstChild);
   }
   function sierraLine() {
@@ -6440,14 +6461,14 @@
         if (found) { settle(); paintFound(); } else if (alone) header(listTitle(L), listLead()); else header();
         paintLens();
         if (!alone) paintRecs(recsHost, college, credSet(college));
-        if (L.lens === "creds") { getBar.host = listBarHost; paintCreds(); paintCards(); return; }
+        if (L.lens === "creds") { getBar.host = listBarHost; paintCreds(); paintCards(); sierraBeside(); return; }
         if (reading) listHost.appendChild(el("p", "cplpw-nopath", readingLine));
-        if (L.lens === "colleges" && !reading && window.CPL_COMMONS_LIST) { paintColleges(); paintCards(); return; }
+        if (L.lens === "colleges" && !reading && window.CPL_COMMONS_LIST) { paintColleges(); paintCards(); sierraBeside(); return; }
         if (!idxs.length) {
           if (!reading) listHost.appendChild(el("p", "cplpw-nopath", college + " has no pathway on record yet."));
         } else if (engine) { engine.render(listHost); paintNothing(); }
         else listHost.appendChild(el("p", "cplpw-nopath", "The list did not load. Reload to try again."));
-        paintCards();
+        paintCards(); sierraBeside();   // the list is there now: the header's bar takes the place of its own box
       }
       function count(test) { return rows().filter(test).length; }
       function paintCards() {

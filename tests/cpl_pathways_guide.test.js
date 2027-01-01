@@ -104,14 +104,8 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   pick("Starting fresh"); pick(ANY);
   const said = say();
   go().click(); await p.settle();
-  const strip = () => p.root.querySelector(".cplpw .cplpf-guide");
-  check("⭐ (c) Sierra goes along to the page she opened, her box and nothing to read", strip() && /^Ask Sierra ?Hide ?Ask$/.test(txt(strip())), txt(strip()));
-  check("(c) and Ask Sierra in the header steps aside while she is there", !p.find(/^Ask Sierra$/));
-  const kept = p.rows().join();
-  await p.press("Hide");
-  check("⭐ (c) Hide takes her box away and moves nothing else", !strip() && p.rows().join() === kept && txt(p.w.document.activeElement) === "Ask Sierra", txt(p.w.document.activeElement));
-  await p.press("Ask Sierra");
-  check("⭐ (c) Ask Sierra brings her back on the same page", !!strip() && p.rows().join() === kept && p.w.document.activeElement === strip());
+  check("⭐ (c) the page she opened carries the one bar, with nothing of hers under it", p.barAlone(), txt(p.bar()));
+  check("(c) and no second way to ask her stands in the header", !p.find(/^Ask Sierra$/) && !p.find("Hide"));
   await p.back();
   check("⭐ (c) Back from the page is the suggestion as it stood", p.at() === "#cpl-pathways/guide" && q() === "Sierra suggests" && say() === said, [p.at(), body()]);
   await p.press("Start over");
@@ -121,7 +115,7 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   await p.press("Guided choices");
   check("(c) a guide opened again starts at the first question", q() === "About you");
   await p.back(); await p.look("Welding");
-  check("(c) a reader on their own is offered Sierra on the page, once", !strip() && p.buttons().filter((b) => /^Ask Sierra$/.test(txt(b))).length === 1);
+  check("(c) a reader on their own has the one bar, and no second way to ask her", p.barAlone() && !p.buttons().some((b) => /^Ask Sierra$/.test(txt(b))), txt(p.bar()));
 
   // ── (e) the college step ──
   await p.back();

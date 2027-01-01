@@ -221,7 +221,7 @@ const CAREERS = "Pathways to this career", CREDS = "Credentials that earn CPL";
   check("(l) no heading opens on How, What, Where, When, Why, Who or Which", [...p.root.querySelectorAll("h1,h2,h3,h4")].every((h) => !/^(How|What|Where|When|Why|Who|Which)\b/.test(txt(h))));
   check("⭐ (l) no two controls of a kind share a name: each says which pathway it opens", (() => { const n = p.buttons().map((b) => b.getAttribute("aria-label") || txt(b)).filter((t) => /^Open/.test(t)); return n.length > 3 && new Set(n).size === n.length; })(), p.buttons().map((b) => b.getAttribute("aria-label") || txt(b)));
   check("(l) a control's spoken name starts with the words on it", p.buttons().every((b) => !b.getAttribute("aria-label") || b.getAttribute("aria-label").startsWith(txt(b))), p.buttons().filter((b) => b.getAttribute("aria-label") && !b.getAttribute("aria-label").startsWith(txt(b))).map((b) => [txt(b), b.getAttribute("aria-label")]));
-  check("(l) Sierra stands beside it, her box and nothing to read", /^Ask Sierra ?Hide ?Ask$/.test(txt(p.root.querySelector(".cplps .cplpf-guide"))), txt(p.root.querySelector(".cplpf-guide")));
+  check("(l) the one bar stands in its header, with nothing of hers under it", p.barAlone(), txt(p.bar()));
   check("(l) the site's file list serves it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_search.js"));
   p.w.close();
 

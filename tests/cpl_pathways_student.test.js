@@ -36,7 +36,7 @@ const LISTS = [
     p.w.matchMedia = (q) => ({ matches: wide !== false && /min-width/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
     p.w.fetch = (url, x) => { const u = decodeURIComponent(String(url)); if (!/courses:display->courses/.test(u)) return was(url, x); reads.push(u); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(/courses=match\./.test(u) ? LISTS : COUNTS))) }); };
     const send = async (form, words) => { form.querySelector("input").value = words; form.dispatchEvent(new p.w.Event("submit", { bubbles: true, cancelable: true })); await p.settle(); await p.settle(); };
-    return Object.assign(p, { asks, reads, strip: () => p.root.querySelector(".cplpf-guide"), tell: (words) => send(p.root.querySelector(".cplpf-row"), words), ask: (words) => send(p.root.querySelector(".cplpf-gask"), words) });
+    return Object.assign(p, { asks, reads, strip: () => p.root.querySelector(".cplpf-guide"), tell: (words) => send(p.root.querySelector(".cplpf-row"), words), ask: (words) => send(p.bar(), words) });
   }
 
   // ── (a) one way in ──
@@ -116,21 +116,24 @@ const LISTS = [
 
   // ── (c) a question at a step ──
   p = await open({ hash: "#cpl-pathways/college/Norco%20College" });
-  check("⭐ (c) her line stands at a step with a field, before anyone asks for it", p.strip() && p.strip().querySelector("input").getAttribute("aria-label") === "Ask Sierra about this page", txt(p.root).slice(0, 200));
+  check("⭐ (c) the one bar stands at a step, before anyone asks for it", p.barAlone() && p.bar().querySelector("input").getAttribute("aria-label") === "Search or ask Sierra", txt(p.root).slice(0, 200));
   await p.ask("How many units can I bring?");
   check("⭐ (c) a plain question goes to her with what is on screen, and the page stays", p.at() === "#cpl-pathways/college/Norco%20College" && p.asks.length === 1 && p.asks[0][0] === "How many units can I bring?" && p.asks[0][2] === "the pathways at Norco College", [p.at(), p.asks.map((a) => a[0])]);
-  check("(c) no page is offered for a question that names none, and the field is empty again", p.strip().querySelector(".cplpf-goffer").hidden && p.strip().querySelector("input").value === "");
+  check("(c) no page is offered for a question that names none, and the field is empty again", !p.strip() && p.bar().querySelector("input").value === "");
   await p.ask("Does my OSHA 30 card count at Cerritos College?");
   const offer = p.strip().querySelector(".cplpf-goffer"), way = offer.querySelector("button");
   check("⭐ (c) a question that names a credential and a college stays too, and offers the page that fits", p.at() === "#cpl-pathways/college/Norco%20College" && !offer.hidden && txt(way) === "See where OSHA 30 counts at Cerritos College" && /^You said: \u201cDoes my OSHA 30 card/.test(txt(offer)), txt(offer));
   way.click(); await p.settle(); await p.settle();
   check("⭐ (c) which opens it", p.at() === "#cpl-pathways/college/Cerritos%20College/search/OSHA%2030", p.at());
-  check("(c) and the offer is spent", p.strip().querySelector(".cplpf-goffer").hidden, txt(p.strip()));
+  check("(c) and the offer is spent", !p.strip(), p.strip() && txt(p.strip()));
+  await p.ask("Does my OSHA 30 card count at Norco College?");
+  const kept = p.at(), again = !!p.strip();
   await p.press("Hide");
-  const kept = p.at();
-  check("⭐ (c) Hide takes her line away and moves nothing", !p.strip() && p.at() === kept);
+  check("⭐ (c) Hide takes her line away and moves nothing, and the keyboard lands on the bar", again && !p.strip() && p.at() === kept && p.w.document.activeElement === p.bar(), [again, p.at()]);
   await p.press("CPL Pathways"); await p.side("Student"); await p.look("Welding");
-  check("(c) for the visit, with one way to bring her back", !p.strip() && p.buttons().filter((b) => txt(b) === "Ask Sierra").length === 1, p.buttons().map(txt));
+  check("(c) for the visit, and the one bar stays (Sam, 2027-01-01)", !p.strip() && !!p.bar() && !p.buttons().some((b) => txt(b) === "Ask Sierra"), p.buttons().map(txt));
+  await p.ask("Does my OSHA 30 card count at Norco College?");
+  check("⭐ (c) a question brings her lines back", p.w.CPL_PATHWAYS_FRAME.say.guided === true);
   check("⭐ (c) nothing typed is stored", !Object.keys(p.local).length && !Object.keys(p.per).length, [p.local, p.per]);
   p.w.close();
 
@@ -175,7 +178,7 @@ const LISTS = [
   line = p.strip().querySelector(".cplpf-goffer");
   check("⭐ (g) one that earns a course of the program says which", txt(line) === "OSHA 30 can earn WELD 10 in this program. See where it counts", txt(line));
   await p.ask("Is this program online?");
-  check("(g) and a question that names no credential takes the line away", p.strip().querySelector(".cplpf-goffer").hidden, txt(p.strip()));
+  check("(g) and a question that names no credential takes the line away", !p.strip(), p.strip() && txt(p.strip()));
   p.w.close();
   // Chaffey's pages, 90 of 974 (Dec 29): the course is in the program, and its page carries the credential under an older name.
   p = await beside({ "WELD-10": { here: V.earns("OSHA 30-Hour Construction", "MAPIC-3") }, "FIR 2": {} }, "does my OSHA 30 count toward this?");
@@ -199,7 +202,7 @@ const LISTS = [
   await p.ask("Is there an ironworker program?");
   const near = txt(p.strip().querySelector(".cplpf-goffer"));
   await p.ask("Is there a welding program at Norco College?");
-  const away = txt(p.strip().querySelector(".cplpf-goffer"));
+  const away = p.strip() ? txt(p.strip().querySelector(".cplpf-goffer")) : "";
   check("⭐ (g) the way on is a few words, and names the college only when it is another one", /\u201d See \u201cironworker\u201d pathways$/.test(near) && /\u201d See \u201cwelding\u201d pathways at Norco College$/.test(away), [near, away]);
   await p.ask("Does AP Biology count?");
   check("(g) and one named in full is answered", txt(p.strip().querySelector(".cplpf-goffer")) === "AP Biology can earn GE 1 at Cerritos College. It is not in this program. See where it counts", txt(p.strip().querySelector(".cplpf-goffer")));
@@ -207,7 +210,7 @@ const LISTS = [
 
   // ── (h) a question typed in Sierra's own panel is answered on the page beside it too ──
   p = await beside({ "WELD 10": { here: V.earns("OSHA 30", "MAPIC-3") }, "FIR 2": {} }, "Is this program online?");
-  const goffer = () => { const e = p.strip().querySelector(".cplpf-goffer"); return e.hidden ? "" : txt(e); };
+  const goffer = () => { const e = p.strip() && p.strip().querySelector(".cplpf-goffer"); return !e || e.hidden ? "" : txt(e); };
   const typedInHerPanel = async (q) => { p.w.CPL_SIERRA_HEARD(q); await p.settle(); await p.settle(); };
   const sent = p.asks.length, EARNS = "OSHA 30 can earn WELD 10 in this program. See where it counts";
   await typedInHerPanel("does my OSHA 30 count toward this?");
