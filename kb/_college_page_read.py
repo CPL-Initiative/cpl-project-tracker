@@ -1056,6 +1056,8 @@ def read_file(reader, url: str, target: dict) -> dict:
                 if seen[sheet] <= SHEET_HEAD_ROWS or rx.search(" | ".join(cells)):
                     lines.append("%s!%d | %s" % (sheet, n, " | ".join(cells)[:3000]))
             lines = ["sheets: %s" % seen] + lines
+        elif kind == "slo_report_places":
+            lines = cf.report_places(data)
         elif kind == "slo_report":
             rows, none = cf.slo_reports(cf.first_column(data))
             lines = ["%d outcomes, %d course headings without one" % (len(rows), none)] + [

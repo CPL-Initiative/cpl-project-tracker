@@ -1,0 +1,45 @@
+{
+ "_readme": "S881, 2027-01-01. Where the columns of four of El Camino's SLO reports stand: the header's words with their places, the left edge of each cell, and the first column's words alone. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "questions": {
+  "slos": "Each course's outcomes, as the department's report prints them."
+ },
+ "keywords": [
+  "SLO"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/itec/2019-0123_Arch_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report_places",
+   "why": "layout"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/itec/FALL-2016_ITEC-Arch_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report_places",
+   "why": "layout"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/itec/2015-04-30_ARCH_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report_places",
+   "why": "layout"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/bssc/2017-0608_ANTH_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report_places",
+   "why": "layout"
+  }
+ ]
+}
