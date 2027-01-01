@@ -45,7 +45,7 @@ function floors(css) {
 }
 
 const SOURCES = [
-  ["public-header/header.html", "the public header (Links, Light, Dark, the logo, the links in its list)"],
+  ["public-header/header.html", "the public header (its name, the word that opens its list, the links there, Light and Dark)"],
   ["agency-visual/build.py", "the agency visual's tables (Request Adopt and every table link)"],
   ["ell-iet/make_tabs.py", "the tab script DSP imports (the tabs, band lists, contacts and glance links)"],
 ];

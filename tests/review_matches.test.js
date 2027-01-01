@@ -115,6 +115,14 @@ print(stops(lambda r: None), stops(lambda r: r["asked_by"][0].update(says=r["ask
 `], { encoding: "utf8" });
 check("a wrong word, a made-up skill, a bare low score and an unearned score each stop the build", planted.stdout.trim() !== "0 1 1 1 1 1" && (planted.stdout + planted.stderr).slice(-300));
 
+// Every night: a course's title, units and member colleges follow the common courses, and the list follows the adoption page.
+const night = fs.readFileSync("scripts/daily_build.sh", "utf8"), job = fs.readFileSync(".github/workflows/daily-dashboard.yml", "utf8");
+const list = night.indexOf("python3 kb/_build_adopt_page.py"), ours = night.indexOf("python3 kb/_build_review_matches.py");
+check("the nightly run rebuilds it after the adoption page's list", !(list > 0 && ours > list));
+check("a failed rebuild warns and keeps yesterday's file",
+  !/python3 kb\/_build_review_matches\.py \|\| \{ git checkout -- library\/adopt\/review_matches\.json [^\n]*::warning title=/.test(night));
+check("the nightly run commits it", !/^ *git add library\/adopt\/review_matches\.json 2>\/dev\/null \|\| true$/m.test(job));
+
 let bad = 0;
 results.forEach(([n, ok]) => { console.log((ok ? "PASS " : "FAIL ") + n); if (!ok) bad++; });
 console.log((results.length - bad) + "/" + results.length + " checks passed");

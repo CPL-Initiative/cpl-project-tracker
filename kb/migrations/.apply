@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-31_s881_own_objectives.sql
-name=s881_own_objectives
+file=kb/migrations/2026-12-31_s881_plo_partial.sql
+name=s881_plo_partial

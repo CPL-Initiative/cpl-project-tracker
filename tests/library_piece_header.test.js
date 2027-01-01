@@ -137,7 +137,8 @@ const TOUCHING = { header: [0, 60], head: [60, 500, 0, 1280] }, load = (w) => { 
   for (const [slug, html] of pieces) {
     // A page that loads resource_links.js from its own markup keeps that line here, as the reader's browser finds it.
     const w = await open(html.replace(/<script\b(?![^>]*resource_links\.js)[\s\S]*?<\/script>/gi, ""), false, TOUCHING), d = w.document, before = d.querySelectorAll("header.cplh .cplh-logo, header.cplh .cplh-name");
-    const waits = d.querySelector("header.cplh").classList.contains("cpl-band-mast") || !!d.querySelector("header.cplh .cplh-logo"); load(w);
+    // Until the stylesheet is in, the header stands as the piece's own markup has it: with the logo, or with the words where it was made from the newer header.
+    const first = d.querySelector("header.cplh"), waits = first.className === (/<header class="(cplh(?: [^"]*)?)"/.exec(html) || [])[1] && !!first.querySelector(".cplh-logo") === html.includes('class="cplh-logo"'); load(w);
     const header = d.querySelector("header.cplh"), name = header.querySelector(".cplh-in > a");
     check(`⭐ ${slug}: COBI's blue masthead, with the words where the logo was`, header.classList.contains("cpl-band-mast") && !header.querySelector("img,svg,picture,.cplh-logo") && name && name.className === "cplh-name" && name.textContent === NAME && before.length === 1 && name === before[0],
       header.outerHTML.slice(0, 200));
