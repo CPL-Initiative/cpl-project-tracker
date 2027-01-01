@@ -131,7 +131,7 @@ Three paragraphs of [`commons`](reference/lanes/commons.md) as they stood until 
 
 ## Moved from the Commons lane (S881, seventeenth checkpoint)
 
-As it stood on January 1, 2027, before 10:20 AM PT.
+As it stood on January 1, 2027, before 10:14 AM PT. Its links are written from the lane's folder, `docs/reference/lanes/`.
 
 - **LIVE, Dec 29: words by the microcopy standard (#5800); *Try again* on a slow list (#5818).**
 

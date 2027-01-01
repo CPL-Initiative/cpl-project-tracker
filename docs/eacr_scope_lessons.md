@@ -686,6 +686,6 @@ which is what made each step safe to ship without a trial build.
 
 ## Moved from the exhibits lane (S881, seventeenth checkpoint)
 
-As it stood on January 1, 2027, before 10:20 AM PT.
+As it stood on January 1, 2027, before 10:14 AM PT.
 
 **NEXT, its apply:** *Completed NC.MEA-108* and *NC.MEA-208* at College of the Canyons, two screenwriting courses, leave *Medical Assisting* for *Scriptwriting Fundamentals* and *Advanced Screenwriting* (#6154; Sam: *"Renewed, all three"*).
