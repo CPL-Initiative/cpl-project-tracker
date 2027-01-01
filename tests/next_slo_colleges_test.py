@@ -17,6 +17,7 @@ holds a college whose read is filed.
 
 Run from repo root: python3 tests/next_slo_colleges_test.py
 """
+import glob
 import hashlib
 import json
 import os
@@ -906,7 +907,13 @@ check("every college course_outcomes holds is done only at a zero live gap, else
 check("every queued college has a slug and course codes",
       all(r["slug"] and r["courses"] for r in rows if r["state"] in M.ACTIONS))
 # S881, on the committed files: 9 of the queue's reads named one college of an index that lists three or four.
-_gate, _bad, _seen = M._reader(), [], 0
+# A list that two colleges share and that does not say whose each outline is serves one of them a read, so that read names
+# one college: the Rancho Santiago district's list, and Santa Ana's read of it (S881).
+_gate, _bad, _seen, _apart = M._reader(), [], 0, {}
+_filed = {}
+for _path in sorted(glob.glob(os.path.join(ROOT, "kb", "course_outline_index", "index_*.json"))):
+    _doc = json.load(open(_path))
+    _filed.setdefault(M.PUBLIC.host_of(_doc), []).append(_doc)
 for r in rows:
     line = dict(x.split("=", 1) for x in (r["trigger"] or ("", []))[1])
     if not line.get("index", "").endswith(".json"):
@@ -915,10 +922,16 @@ for r in rows:
     index, named = json.load(open(os.path.join(ROOT, line["index"]))), line["slugs"]
     counted = _gate.recall_path(urllib.parse.urlparse(index["url"]).netloc.lower(), named)
     counted = (json.load(open(counted)).get("slugs") if counted and os.path.exists(counted) else None) or named
-    if not set(index["coverage"]) <= set(named.split(",")) or (set(index["coverage"]) <= set(counted.split(",")) and named != counted):
+    apart = {t for t in index["coverage"] if t != r["slug"] and M.WHOSE.why_not(index, [r["slug"], t], _filed[M.PUBLIC.host_of(index)])}
+    _apart.update({r["slug"]: sorted(apart)} if apart else {})
+    together = set(index["coverage"]) - apart
+    if not together <= set(named.split(",")) or apart & set(named.split(",")) \
+            or (together <= set(counted.split(",")) and named != counted):
         _bad.append((r["slug"], named, counted))
 check("⭐ GUARD (S881): every read and trial of a filed index names every college the index lists, as the host's recall file "
-      "counts them", _seen and not _bad, _bad[:5])
+      "counts them, but for a college whose outlines the list does not tell from its own", _seen and not _bad, _bad[:5])
+check("a college takes a read of its own only on the Rancho Santiago district's list", set(_apart) <= {"santa_ana", "santiago_canyon"}
+      and all(set(v) <= {"santa_ana", "santiago_canyon"} for v in _apart.values()), _apart)
 
 failed = [r for r in results if not r[1]]
 for name, ok, why in results:
