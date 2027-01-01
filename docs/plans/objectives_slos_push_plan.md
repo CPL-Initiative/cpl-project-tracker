@@ -350,7 +350,8 @@ course lacks. On the Active programs 34 courses gain objectives, and two of them
 | **All** | **114 of 118** | **81** | **81** | |
 
 - Evergreen Valley heads its SLOs *Learning Outcomes*, and its course content follows the objectives under *Course Lecture
-  Content*. The reader knows both now, for that host alone. An outside reader had filed the college's other outlines.
+  Content*. The reader knows both now, for that host alone. Its 24 outlines were read twice, because the first read had filed
+  the content as objectives; only the second is on file. An outside reader had filed the college's other outlines.
 - Four of Delta's outlines answered with the server's error on December 31 and again that day: ETHNS 30 and MUSIC 40B, 40C and
   40D. They wait on the college.
 - Six SLO lists of San Diego Continuing Education held the page's field names, under a line of text that was read as their
