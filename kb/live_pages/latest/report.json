@@ -1,108 +1,76 @@
 {
- "read_at": "2027-01-01T08:47Z",
+ "read_at": "2027-01-01T10:41Z",
  "site": "https://cpl-initiative.github.io/cpl-project-tracker/",
- "pages": 5,
- "failing": 0,
+ "pages": 4,
+ "failing": 2,
  "rows": [
   {
-   "name": "Funding page, computer",
-   "at": "funding-model/",
+   "name": "Butte MATH 7",
+   "at": "#cpl-pathways/college/Butte College/record/44891/course/MATH 7",
    "width": 1440,
    "ok": true,
    "settled": true,
    "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "Skip to the explanation Credit for Prior Learning Initiative Simple view On For more details, turn Simple view off. Resource Links PDF Collapse all 2026-2028 CPL Initiative Funding This page updates every 24 hours from MAP, except the noncredit attestation, which updates immediately. 1 2 3 4 TBA of 118 All conditions met 1 2 3 4 105 of 118 Confirmed participation 1 2 3 4 TBA of 115 CPL Coordinator on file 1 2 3 4 93 of 115 Veteran JSTs at 75%★ 1 2 3 4 50 of 111 NC Lead attested 42 of 111 Noncredit course attestation Pause photos Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s never too late to become who you want to be.” Contents Funding Dashboard Eligibility Requirements Overview Priority Outcomes & Strategies Timeline Frequently asked questions CPL Funding Guidance Memo ESS-26-75 Video: Funding Introduction MAP team office hours Find your college CPL landing page How to configure your CPL landing page video Funding Dashboard The Dashboard lists the potential funding and FTES for each institution. The Max Funds column lists the potential funding to be awarded for both credit and noncredit CPL priorities. Funds Qualified So Far shows the fund",
+   "words": "Skip to the page CPL Pathways COBI CPL Pathways Butte College Cal-GETC MATH 7 View as Student College Partner Resource Links Cal-GETC Butte College, a certificate of achievement. Ask Sierra Hide Ask Certificate of achievement 34 to 42 units 159 courses to choose from Up to 27 units of credit Certificate of achievement Credit for prior learning can earn up to 27 of its 34 to 42 units. Units differ. The blocks add to 35–42 units; the catalog prints 34–42 units. Certifications Adopt Introduction to Chemistry Social and Human Services Apprenticeship Biodynamic Farmer Foundation Year Introduction to Environmental Science See all 4 Area 1A English Composition, choose 1 course, 3 to 4 units ENGL C1000 CVC 4 units Academic Reading and Writing CPL Adopt ENGL C1000E CVC 4 units Academic Reading and Writing Adopt Area 1B Critical Thinking and Composition, choose 1 course, 3 units CMST 14 CVC 3 units Argumentation and Debate ENGL C1001 CVC 3 units Critical Thinking and Writing MATH 7 CVC 3 units Formal Logic and Writing PHIL 8 CVC 3 units Methods of Argument Area 1C Oral Communication, choose 1 course, 3 units CMST 4 CVC 3 units Small Group Communication Adopt COMM C1000 CVC 3 units Introducti",
    "picture": "01.jpg",
-   "ms": 5217,
+   "ms": 7565,
    "errors": [],
-   "stopped": [
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/map_coordinator_summary",
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_optin_review",
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_nc_attestation_review"
-   ],
+   "stopped": [],
    "tries": 1
   },
   {
-   "name": "Funding page, phone",
-   "at": "funding-model/",
-   "width": 390,
+   "name": "San Mateo BUS 176",
+   "at": "#cpl-pathways/college/College of San Mateo/record/42094/course/BUS. 176",
+   "width": 1440,
    "ok": true,
    "settled": true,
    "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "Skip to the explanation Credit for Prior Learning Initiative Simple view On For more details, turn Simple view off. Resource Links PDF Collapse all 2026-2028 CPL Initiative Funding This page updates every 24 hours from MAP, except the noncredit attestation, which updates immediately. 1 2 3 4 TBA of 118 All conditions met 1 2 3 4 105 of 118 Confirmed participation 1 2 3 4 TBA of 115 CPL Coordinator on file 1 2 3 4 93 of 115 Veteran JSTs at 75%★ 1 2 3 4 50 of 111 NC Lead attested 42 of 111 Noncredit course attestation Pause photos Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s never too late to become who you want to be.” Contents Funding Dashboard Eligibility Requirements Overview Priority Outcomes & Strategies Timeline Frequently asked questions CPL Funding Guidance Memo ESS-26-75 Video: Funding Introduction MAP team office hours Find your college CPL landing page How to configure your CPL landing page video Funding Dashboard The Dashboard lists the potential funding and FTES for each institution. The Max Funds column lists the potential funding to be awarded for both credit and noncredit CPL priorities. Funds Qualified So Far shows the fund",
+   "words": "Skip to the page CPL Pathways COBI CPL Pathways College of San Mateo Interdisciplinary Studies: Business and Public Service BUS. 176 View as Student College Partner Resource Links Interdisciplinary Studies: Business and Public Service College of San Mateo, a certificate that leads into an associate degree. Ask Sierra Hide Ask Certificate of achievement 30 units Entrepreneurship and Small Business Management, 26 courses to choose from Associate degree A.A. Interdisciplinary Studies: Business and Public Service, 18 units in the major 6 of 10 certificate courses count Career Managers and 3 more careers Entrepreneurship and Small Business Management 30 units. No course here has CPL yet. Certifications Adopt Intuit Certified Bookkeeping Professional CompTIA Project+ See all 2 Required core courses, 24 units BUS. 150 3 units BUS. 171 3 units The Entrepreneurial Mindset BUS. 173 3 units Sources of Financing BUS. 174 3 units BUS. 176 3 units Selling the Idea BUS. 180 CVC 3 units BUS. 201 CVC 3 units MGMT 100 CVC 3 units Introduction to Management Adopt Required Selective Courses, choose 6 units ACTG 100 CVC 3 units Accounting Procedures Adopt Intuit Certified Bookkeeping Professional ACTG ",
    "picture": "02.jpg",
-   "ms": 5282,
+   "ms": 8334,
    "errors": [],
-   "stopped": [
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/map_coordinator_summary",
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_optin_review",
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_nc_attestation_review"
-   ],
+   "stopped": [],
    "tries": 1
   },
   {
-   "name": "Funding page, Resource Links open",
-   "at": "funding-model/",
+   "name": "Sequoias ITEC 270",
+   "at": "#cpl-pathways/college/College of the Sequoias/record/42410/course/ITEC 270",
    "width": 1440,
-   "ok": true,
+   "ok": false,
    "settled": true,
-   "missing": [],
+   "missing": [
+    "ladder logic programs"
+   ],
    "found": [],
    "sideways": 0,
-   "words": "Skip to the explanation Credit for Prior Learning Initiative Simple view On For more details, turn Simple view off. Resource Links What is CPL? Credit for learning gained outside a college class Common terms Abbreviations and terms used on these pages CPL Fact Sheet Credit for prior learning (CPL) in California: goals, live progress and funding MAP The Mapping Articulated Pathways (MAP) platform, where colleges record the credit they award Find your college Your college's credit for prior learning page and the person to contact MAP dashboard Live statewide counts of students, units of credit and savings, by college Credit for Being You The student portal: add what you have learned and request credit PDF Collapse all 2026-2028 CPL Initiative Funding This page updates every 24 hours from MAP, except the noncredit attestation, which updates immediately. 1 2 3 4 TBA of 118 All conditions met 1 2 3 4 105 of 118 Confirmed participation 1 2 3 4 TBA of 115 CPL Coordinator on file 1 2 3 4 93 of 115 Veteran JSTs at 75%★ 1 2 3 4 50 of 111 NC Lead attested 42 of 111 Noncredit course attestation Pause photos Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s",
+   "words": "Skip to the page CPL Pathways COBI CPL Pathways College of the Sequoias Electrical Technology ITEC 270 View as Student College Partner Resource Links Electrical Technology College of the Sequoias, 2 certificates that carry into an associate degree. Ask Sierra Hide Ask Certificates of achievement 2 certificates 16 units each Associate degree 60 units A.S., Electrical Technology Every course of the 2 certificates carries in Career 2 careers Associate degree in Electrical Technology 60 units with general education. No course here has CPL yet. Certifications Adopt ESB SIC Solution Summit Request ESCO Group Electrical Certification EETC Electrical Technician IAEI Electrical General See all 48 Required major courses, 28 units ET 200 CVC 4 units Introduction to Electrician Training ET 201 CVC 4 units Electrician Training 1 ET 202 CVC 4 units Electrician Training 2 ET 203 CVC 4 units Electrician Training 3 ET 204 CVC 4 units Electrician Training 4 ET 205 CVC 4 units Electrician Training 5 ET 206 CVC 4 units Electrician Training 6 Restricted electives: Select one from the following courses, 2 units BUS 181 CVC 3 units Intro to Entrepreneurship Adopt ESB ET 207 CVC 4 units Substation-Electri",
    "picture": "03.jpg",
-   "ms": 7305,
+   "ms": 4947,
    "errors": [],
-   "stopped": [
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/map_coordinator_summary",
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_optin_review",
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_nc_attestation_review"
-   ],
-   "tries": 1
+   "stopped": [],
+   "tries": 2
   },
   {
-   "name": "Funding page, Simple view pressed",
-   "at": "funding-model/",
+   "name": "Sierra AAD 73",
+   "at": "#cpl-pathways/college/Sierra College/record/21533/course/AAD 73",
    "width": 1440,
-   "ok": true,
+   "ok": false,
    "settled": true,
-   "missing": [],
+   "missing": [
+    "contemporary approaches, language, aesthetics"
+   ],
    "found": [],
    "sideways": 0,
-   "words": "Skip to the explanation Credit for Prior Learning Initiative Simple view Off Resource Links PDF Collapse all 2026-2028 CPL Initiative Funding This page updates every 24 hours from MAP, except the noncredit attestation, which updates immediately. 1 2 3 4 TBA of 118 All conditions met 1 2 3 4 105 of 118 Confirmed participation 1 2 3 4 TBA of 115 CPL Coordinator on file 1 2 3 4 93 of 115 Veteran JSTs at 75%★ 1 2 3 4 50 of 111 NC Lead attested 42 of 111 Noncredit course attestation Pause photos Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s never too late to become who you want to be.” Contents Funding Dashboard Eligibility Requirements Overview Priority Outcomes & Strategies Timeline How an allocation is computed FTES as the measure Funding Model Numbers Frequently asked questions CPL Funding Guidance Memo ESS-26-75 Video: Funding Introduction MAP team office hours Find your college CPL landing page How to configure your CPL landing page video Funding Dashboard The Dashboard lists the potential funding and FTES for each institution. The Max Funds column lists the potential funding to be awarded for both credit and noncredit CPL priorities. Fund",
+   "words": "Skip to the page CPL Pathways COBI CPL Pathways Sierra College Applied Art and Design: Multimedia View as Student College Partner Resource Links Applied Art and Design: Multimedia Sierra College, a certificate that leads into associate degrees. Ask Sierra Hide Ask Certificate of achievement 33 units Applied Art and Design: Digital Media, 33 courses to choose from Associate degrees A.A. and A.S. Applied Art and Design: Multimedia, 24 units in the major 8 of 11 certificate courses count Applied Art and Design: Digital Media 33 units. No course here has CPL yet. Certifications Adopt Adobe Certified Professional, Visual Design See all 1 Select 9 units from the following AAD 0012 3 units Visual Communication, or COMM 0012, AAD 0013, AAD 0088 Adopt AAD 0044 CVC 3 units Sketching for Design, or ART 0004A AAD 0060 3 units Graphic Design I - Principles and Process AAD 0070 CVC 3 units Graphic Design II: Introduction to Digital Design Adopt Adobe Certified Professional, Visual Design Select 24 units from the following AAD 0028 CVC 1 unit Independent Study AAD 0052 CVC 3 units Publication Design I AAD 0062 CVC 3 units Digital Illustration AAD 0071 CVC 3 units Introduction to Digital Painting ",
    "picture": "04.jpg",
-   "ms": 8502,
+   "ms": 4761,
    "errors": [],
-   "stopped": [
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/map_coordinator_summary",
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_optin_review",
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_nc_attestation_review"
-   ],
-   "tries": 1
-  },
-  {
-   "name": "Funding memo",
-   "at": "funding-model/memo/",
-   "width": 1440,
-   "ok": true,
-   "settled": true,
-   "missing": [],
-   "found": [],
-   "sideways": 0,
-   "words": "Skip to the memo The funding page PDF Word As of: 12/12/2026 MEMORANDUM January 1, 2027 ESS __-__ | Via Email TO: Chief Executive Officers Chief Instructional Officers Chief Student Services Officers Chief Business Officers Academic Senate Presidents FROM: Office of the Vice Chancellor, Academic Affairs RE: CPL Initiative Implementation Funding (2026–2028) Senate Bill 135 (Chapter 79), added Article 9 to the Education Code, sections 78093 through 78093.2, effective July 13, 2026, establishes and directs the Credit for Prior Learning (CPL) Initiative to build upon the Mapping Articulated Pathways (MAP) Initiative and appropriates $35,000,000 to support implementation at the colleges and Chancellor's Office as demonstrated by the following metrics (§ 78093.2(d)(2)): 1) Increase access to credit for prior learning opportunities equitably for all eligible students; 2) Increase completion through credit for prior learning awards; 3) Advance career attainment through credit for prior learning; and 4) Support credit for prior learning opportunities through the Chancellor’s Office’s pilot projects, such as the California Mapping Articulated Pathways Initiative. This memorandum sets out how",
-   "picture": "05.jpg",
-   "ms": 4874,
-   "errors": [],
-   "stopped": [
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/map_coordinator_summary",
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_optin_review",
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/cpl_funding_nc_attestation_review"
-   ],
-   "tries": 1
+   "stopped": [],
+   "tries": 2
   }
  ]
 }
