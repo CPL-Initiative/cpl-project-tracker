@@ -1,4 +1,4 @@
-index=kb/course_outline_index/index_cuesta_unread_s881.json
-slugs=cuesta
+index=kb/course_outline_index/index_san_diego_mesa_unread_s881.json
+slugs=san_diego_mesa,san_diego_city
 parts=1
-run=2027-01-01T07:12Z S881 Cuesta College: course outlines no read had opened
+run=2027-01-01T07:16Z S881 San Diego Mesa College and San Diego City College: course outlines no read had opened
