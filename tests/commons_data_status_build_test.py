@@ -580,6 +580,19 @@ check("(15) ⭐ every outcome sidecar's subjects sum to its course counts, and e
 check("(15b) a subject printed with periods is one subject under its own letters, as the page groups its courses (S881)",
       [(B.course_key(c), B.subject_of(B.course_key(c))) for c in ("E.S.L. 006A", "MUS.100", "NC.ADMJ 199A", "AQUA 109.1", "CS/IS 101", " ")]
       == [("ESL006A", "ESL"), ("MUS100", "MUS"), ("NCADMJ199A", "NCADMJ"), ("AQUA109.1", "AQUA"), ("CS/IS101", "CS/IS"), ("", "(no subject)")])
+# (15e) One outline, one course (S881): a whole number beside its decimal counts once only where both were read from the same page with the same list.
+P1, P2 = "https://ridge.edu/AQUA109.1.pdf", "https://ridge.edu/AQUA109.pdf"
+both, one = {"AQUA109", "AQUA109.1"}, {"AQUA109.1"}
+check("(15e) ⭐ the same page and the same list under AQUA 109 and AQUA 109.1 are one course",
+      B.counted_once({"AQUA109": {(P1, "aa")}, "AQUA109.1": {(P1, "aa")}}) == one)
+check("(15e) ⭐ a whole number and its decimal with an outline each are two courses, whether or not the lists are alike",
+      B.counted_once({"AQUA109": {(P2, "bb")}, "AQUA109.1": {(P1, "aa")}}) == both and B.counted_once({"AQUA109": {(P2, "aa")}, "AQUA109.1": {(P1, "aa")}}) == both)
+check("(15e) the same page with another list under each number is two courses", B.counted_once({"AQUA109": {(P1, "bb")}, "AQUA109.1": {(P1, "aa")}}) == both)
+check("(15e) a whole number stays when one of its outlines is its own, and a row with no address or no fingerprint joins nothing",
+      B.counted_once({"AQUA109": {(P1, "aa"), (P2, "bb")}, "AQUA109.1": {(P1, "aa")}}) == both
+      and B.counted_once({"AQUA109": {(None, "aa")}, "AQUA109.1": {(None, "aa")}}) == both and B.counted_once({"AQUA109": {(P1, None)}, "AQUA109.1": {(P1, None)}}) == both)
+check("(15e) two whole numbers on one page, and two decimals of one number, each count",
+      B.counted_once({"AQUA109": {(P1, "aa")}, "AQUA110": {(P1, "aa")}, "DANC1.1": {(P2, "aa")}, "DANC1.2": {(P2, "aa")}}) == {"AQUA109", "AQUA110", "DANC1.1", "DANC1.2"})
 with tempfile.TemporaryDirectory() as tmp:
     od = os.path.join(tmp, B.OUTCOMES, "dist")
     os.makedirs(od)
@@ -608,6 +621,13 @@ with tempfile.TemporaryDirectory() as tmp:
     check("(15) objectives_printed is false only when every read is on a system that prints none and none was found",
           B.objectives_printed({"obj": set(), "systems": {"elumen"}}) is False and B.objectives_printed({"obj": {"X1"}, "systems": {"elumen"}}) is None
           and B.objectives_printed({"obj": set(), "systems": {"elumen", "curriqunet"}}) is None and B.objectives_printed(None) is None)
+    for n, code, page, slo in (("2", "AQUA 109", P1, "aa"), ("3", "AQUA 109.1", P1, "aa"), ("4", "DANC 7", P2, "aa"), ("5", "DANC 7.1", P1, "aa")):
+        json.dump({"system": "other", "at": "2026-12-0%sT00:00:00Z" % n, "rows": [{"code": code, "named_by": ["ridge"], "report": page, "outcomes": ["f"], "fingerprint": slo,
+                                                                                  "objectives": ["y"], "objectives_fingerprint": "cc"}]}, open(os.path.join(od, "read_%s_p1of1.json" % n), "w"))
+    oo = B.college_outcomes(tmp, {"ridge": {"name": "Ridge College"}})["ridge"]["courses"]
+    check("(15e) the fixture: two reads of one outline, under AQUA 109 and under AQUA 109.1, add one course; DANC 7 and DANC 7.1 have an outline each and add two",
+          [r for r in oo["by_subject"] if r["subject"] in ("AQUA", "DANC")] == [{"subject": "AQUA", "slo_courses": 1, "objective_courses": 1}, {"subject": "DANC", "slo_courses": 2, "objective_courses": 2}]
+          and (oo["slo_courses"], oo["objective_courses"]) == (5, 4), oo)
 # (16) #3310: the three college cards' facts, from committed files only
 members = B.ppm_members(ROOT)
 check("(16) the Program Pathways Mapper list is parsed from the committed SQL, every row a (college, host) pair",
