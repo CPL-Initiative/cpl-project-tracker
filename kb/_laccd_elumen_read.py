@@ -400,7 +400,7 @@ def titles_agree(a: str | None, b: str | None) -> bool:
 
 # The confidence a row carries (Sam, 2026-11-28: no hard gates, a 0-100 bar; r-slo-gates-to-bars-restart-nightly).
 CONF_CONTROL = 95        # the outline's COCI control number is an active-program course at that college
-CONF_CONTROL_COCI = 90   # the control number is an active COCI course at that college that no active program lists
+CONF_CONTROL_COCI = 90   # the control number is an active COCI course at that college that our program records do not name
 CONF_CODE_TITLE = 90     # the code is an active-program course at that college, and the title agrees with COCI's
 CONF_CODE = 70           # the code matches; the title disagrees or could not be checked
 CONF_NORM_TITLE = 60     # only norm_code matches (one word of the subject), and the title agrees
@@ -409,6 +409,13 @@ CONF_NONE = 30           # no active-program course at that college carries the 
 CONF_OTHER_COLLEGE = 30  # the code joins here, but COCI files the control number under another college
 CONF_NO_CONTROL = 70     # the code and title join, but the control number is absent or unknown to COCI: district
                          # colleges share codes, so code and title alone never reach 90 (#3979's reviewer)
+
+
+def off_programs(sref: dict, ctrl: str | None = None, key: str | None = None) -> list[str]:
+    """The flag outside_active_programs, or none. The state's program file decides, by number or by code, never our own
+    program records: those can lack a course the file lists on an Active program (S881: 137 rows at seven colleges)."""
+    on = (ctrl and ctrl in (sref.get("program_controls") or ())) or (key and key in (sref.get("program_keys") or ()))
+    return [] if on else ["outside_active_programs"]
 
 
 def confidence_of(code: str | None, title: str | None, control: str | None, slug: str, active: dict,
@@ -446,9 +453,9 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
         matched, how = act["by_norm"][n], "norm_code"
         flags.append("code_norm_only")
     else:
-        if theirs:   # an active course no active program lists: its number names it as surely as a program course's
+        if theirs:   # an active course our program records do not name: its number names it as surely as a program course's
             return {"match": "control_number_coci", "confidence": CONF_CONTROL_COCI,
-                    "flags": ["outside_active_programs"], "record_code": None, "coci_title": theirs}
+                    "flags": off_programs(sref, ctrl), "record_code": None, "coci_title": theirs}
         return {"match": "none", "confidence": CONF_NONE, "flags": flags + ["no_code_match"], "record_code": None,
                 "coci_title": None}
     coci_title = sref["titles"].get(join_key(matched) or "") or theirs
@@ -487,9 +494,10 @@ def number_set_aside(code, title, home: dict, active: dict, ref: dict) -> dict:
     CONF_NO_CONTROL."""
     mine = confidence_of(code, title, None, home["slug"], active, ref)
     mine["flags"].remove("control_number_absent")   # it prints a number: another course's (coci_control_elsewhere)
-    own = (((ref.get("slugs") or {}).get(home["slug"]) or {}).get("titles") or {}).get(join_key(code) or "")
+    sref = (ref.get("slugs") or {}).get(home["slug"]) or {}
+    own = (sref.get("titles") or {}).get(join_key(code) or "")
     if mine["record_code"] is None and titles_agree(title, own):
-        mine = {"match": "code_title", "confidence": CONF_NO_CONTROL, "flags": ["outside_active_programs"],
+        mine = {"match": "code_title", "confidence": CONF_NO_CONTROL, "flags": off_programs(sref, key=join_key(code)),
                 "record_code": None, "coci_title": own}
     return mine
 
@@ -1361,7 +1369,10 @@ def guest_main(a, run: str) -> int:
             print("%s: %s" % (t, json.dumps(summarize(rows))), flush=True)
             for p in paths:
                 print("wrote", os.path.relpath(p, os.path.dirname(HERE)))
-    write(os.path.join(OUT_DIR, "elumen_walk_%s.json" % run), {"run": run, "at": now(), "tenants": walks})
+    # The workflow runs one tenant a job under one run number, so the file names its tenant: a later job's walk no longer
+    # lands on an earlier one's (S881). A hand run of several tenants keeps them in one file.
+    only = "_" + tenants[0] if len(tenants) == 1 else ""
+    write(os.path.join(OUT_DIR, "elumen_walk_%s%s.json" % (run, only)), {"run": run, "at": now(), "tenants": walks})
     # A new-only read that walked the whole listing and found nothing left to ask has done its job; a walk that stopped
     # (sign-in, departments) or listed nothing failed, whatever its mode.
     return 0 if any(w.get("read") or (w.get("skipped") and w.get("signed_in") and not w.get("stopped")

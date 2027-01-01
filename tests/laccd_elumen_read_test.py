@@ -660,7 +660,8 @@ def _():
         R.GuestReader = lambda delay: None
         R.guest_filed_with_outcomes = lambda folder, slug="": {"p:BIOLB3A": "1"}
         R.guest_filed_controls = lambda folder: {}
-        R.write = lambda path, obj: None
+        wrote = []
+        R.write = lambda path, obj: wrote.append(os.path.basename(path))
         with tempfile.TemporaryDirectory() as tmp:
             R.OUT_DIR = tmp
             for meta, want in ((dict(signed_in=True, stopped="departments answered 500", listed=0, read=0, unread=0,
@@ -672,6 +673,10 @@ def _():
                                      skipped={R.SKIP_HELD: 2}), 0)):
                 R.guest_tenant_courses = lambda rd, t, limit=None, skip=None, per_department=None, m=meta: ([], dict(m, tenant=t))
                 assert R.guest_main(A(), "1") == want, (meta, want)
+            assert set(wrote) == {"elumen_walk_1_bakersfield.json"}, "two jobs of one run would file one walk: %s" % wrote
+            A.tenants = "bakersfield,cabrillo"
+            R.guest_main(A(), "1")
+            assert wrote[-1] == "elumen_walk_1.json", wrote[-1]
     finally:
         (R.guest_colleges, R.active_courses, R.coci_reference, R.GuestReader, R.guest_tenant_courses,
          R.guest_filed_with_outcomes, R.guest_filed_controls, R.OUT_DIR, R.write) = saved
@@ -769,6 +774,21 @@ def _():
     assert R.confidence_of("ADJ 161", "Ethics", "CCC000000077", "here", act, ref)["confidence"] == 30
     assert R.confidence_of("ADJ 160", "Product Design", "CCC000000009", "here", act, ref)["confidence"] == 30, "another college's number was lifted"
     assert R.confidence_of("ADJ 160", "Ethics in Justice", "CCC000000002", "here", act, {k: v for k, v in ref.items() if k != "courses"})["confidence"] == 30
+
+
+@check("OUTSIDE ACTIVE PROGRAMS is the state's word: a course its program file lists, by number or by code, never carries the flag")
+def _():
+    # STMFT 111 at Diablo Valley College: on an Active program in the state's file, on no program record of ours (S881).
+    info, ref, act = _two_colleges()
+    ref["slugs"]["here"]["program_controls"] = {"CCC000000001", "CCC000000002"}
+    m = R.confidence_of("ADJ 160", "Ethics in Justice", "CCC000000002", "here", act, ref)
+    assert (m["match"], m["confidence"], m["flags"], m["record_code"]) == ("control_number_coci", 90, [], None), m
+    assert R.confidence_of("WELD 30", "Pipe Welding", "CCC000000003", "here", act, ref)["flags"] == ["outside_active_programs"]
+    ref["slugs"]["here"]["titles"][R.join_key("PD 9")] = "Product Design"
+    assert R.number_set_aside("PD 9", "Product Design", info["here"], act, ref)["flags"] == ["outside_active_programs"]
+    ref["slugs"]["here"]["program_keys"] = {R.join_key("PD 9")}
+    m = R.number_set_aside("PD 9", "Product Design", info["here"], act, ref)
+    assert (m["match"], m["confidence"], m["flags"]) == ("code_title", 70, []), m
 
 
 @check("A CODE JOIN reads its title from the active list when the program file has none: 90 when they agree, 70 when they differ")
