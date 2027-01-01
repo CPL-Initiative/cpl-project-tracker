@@ -848,9 +848,13 @@ def _with_reads_a_partial_reread_superseded(host, chosen, void, ranks):
     whole read of the same colleges is read beside such a partial read, its own parts only. A whole reread still
     replaces the read before it.
 
-    So is every new-only read filed between the two: each asked only for the courses the reads before it left, so the
-    newest one holds none of theirs. El Camino College's outlines came in two of them on 2026-12-29 with no whole read
-    before (52555058458 filled 393 courses and 52564981940 asked for the 115 left), and the newest alone was read."""
+    So is every partial read filed between the two: each asked only for some of the courses, so the newest one holds
+    none of theirs. El Camino College's outlines came in two new-only reads on 2026-12-29 with no whole read before
+    (52555058458 filled 393 courses and 52564981940 asked for the 115 left), and the newest alone was read: the first
+    read on file is the whole one.
+
+    A short read is never that whole one (S881). Rio Hondo College's full read of 946 courses (44893126504) is followed by
+    a read of 1 course and a read of 36. The 36 were measured against the 1, so they stood for the college."""
     if not chosen:
         return chosen
     heads = []
@@ -861,25 +865,30 @@ def _with_reads_a_partial_reread_superseded(host, chosen, void, ranks):
     for path in chosen:
         d = json.load(open(path))
         by_set.setdefault(_slug_set(d), []).append((path, d))
+
+    def rows_of(docs):
+        return sum(len(d.get("rows") or []) for _, d in docs)
+
+    def partial(docs, whole):
+        return bool(whole) and (any(d.get("new_only") for _, d in docs) or rows_of(docs) * 2 < rows_of(whole))
+
     extra = []
     for sset, docs in by_set.items():
         top = max(ranks[str(d["run"])] for _, d in docs)
-        rows_now = sum(len(d.get("rows") or []) for _, d in docs)
         runs: dict[str, list] = {}
-        adds: dict[str, list] = {}
         for path, d in heads:
-            if _slug_set(d) != sset or ranks[str(d["run"])] >= top:
-                continue
-            (adds if d.get("new_only") else runs).setdefault(str(d["run"]), []).append((path, d))
-        prev = max(runs, key=lambda r: ranks[r]) if runs else None
-        rows_prev = sum(len(d.get("rows") or []) for _, d in runs[prev]) if prev else 0
-        partial = any(d.get("new_only") for _, d in docs) or rows_now * 2 < rows_prev
-        if not partial:
-            continue
-        for run in ([prev] if prev else []) + [r for r in adds if prev is None or ranks[r] > ranks[prev]]:
-            # the earlier read's own split: its newest part count, as the newest read's split counts above
-            docs_of = runs[run] if run == prev else adds[run]
-            extra.extend(path for path, d in docs_of if d["of"] == docs_of[0][1]["of"])
+            if _slug_set(d) == sset and ranks[str(d["run"])] < top:
+                runs.setdefault(str(d["run"]), []).append((path, d))
+        whole, beside = [], []      # the newest whole read before this one, and the partial reads filed after it
+        for run in sorted(runs, key=lambda r: ranks[r]):
+            if partial(runs[run], whole):
+                beside.append(runs[run])
+            else:
+                whole, beside = runs[run], []
+        if partial(docs, whole):
+            for of_run in [whole] + beside:
+                # the earlier read's own split: its newest part count, as the newest read's split counts above
+                extra.extend(path for path, d in of_run if d["of"] == of_run[0][1]["of"])
     return sorted(set(chosen) | set(extra))
 
 
