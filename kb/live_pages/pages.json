@@ -1,10 +1,50 @@
 {
- "about": "The funding page with the blue masthead, after #6115",
+ "about": "The third round of rereads on course pages: one course each at Butte, San Mateo, the Sequoias and Sierra (S881)",
  "pages": [
-  {"name": "Funding page, computer", "at": "funding-model/", "root": "body", "must": ["Credit for Prior Learning Initiative", "Resource Links"], "never": ["cannot reach", "could not reach", "did not load"], "steps": []},
-  {"name": "Funding page, phone", "at": "funding-model/", "root": "body", "width": 390, "must": ["Credit for Prior Learning Initiative"], "never": ["cannot reach", "could not reach", "did not load"], "steps": []},
-  {"name": "Funding page, Resource Links open", "at": "funding-model/", "root": "body", "must": ["What is CPL\\?"], "never": ["cannot reach", "could not reach"], "steps": ["Resource Links"]},
-  {"name": "Funding page, Simple view pressed", "at": "funding-model/", "root": "body", "must": ["Simple view"], "never": ["cannot reach", "could not reach"], "steps": ["Simple view"]},
-  {"name": "Funding memo", "at": "funding-model/memo/", "root": "body", "must": ["funding"], "never": ["cannot reach", "could not reach"], "steps": []}
+  {
+   "name": "Butte MATH 7",
+   "at": "#cpl-pathways/college/Butte College/record/44891/course/MATH 7",
+   "root": "body",
+   "must": [
+    "Recognize and analyze both inductive and deductive arguments"
+   ],
+   "never": [
+    "\\\\n"
+   ]
+  },
+  {
+   "name": "San Mateo BUS 176",
+   "at": "#cpl-pathways/college/College of San Mateo/record/42094/course/BUS. 176",
+   "root": "body",
+   "must": [
+    "Complete a pitch-deck"
+   ],
+   "never": [
+    "\\\\n"
+   ]
+  },
+  {
+   "name": "Sequoias ITEC 270",
+   "at": "#cpl-pathways/college/College of the Sequoias/record/42410/course/ITEC 270",
+   "root": "body",
+   "must": [
+    "I/O addressing structure",
+    "ladder logic programs"
+   ],
+   "never": [
+    "\\\\n"
+   ]
+  },
+  {
+   "name": "Sierra AAD 73",
+   "at": "#cpl-pathways/college/Sierra College/record/21533/course/AAD 73",
+   "root": "body",
+   "must": [
+    "contemporary approaches, language, aesthetics"
+   ],
+   "never": [
+    "\\\\n"
+   ]
+  }
  ]
 }
