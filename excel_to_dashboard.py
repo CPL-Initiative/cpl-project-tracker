@@ -6928,7 +6928,10 @@ def _load_credential_kb():
             continue
         best = sorted(
             records,
+            # At the same confidence a named issuer comes before a blank one: a blank sorts first on its own,
+            # and hid 64 issuers a curator had named after the blank record was filed (S881).
             key=lambda r: (-(r.get("confidence_issuer") or 0.0),
+                           not (r.get("issuing_agency") or "").strip(),
                            r.get("issuing_agency") or ""),
         )[0]
         issuer_pick[ut] = best

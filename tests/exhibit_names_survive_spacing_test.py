@@ -13,6 +13,7 @@ held none of them. Every reader now looks a title up one way: title_lookup and f
   the auditor       its titles to name are exactly the ones the build cannot name, a collision included;
   the others        the classifier, the nightly fold, the decision apply, the pair re-point and the side by side;
   the real files    no title in the newest articulations is without a name while another spacing of it has one.
+  the issuer        a named issuer is never hidden by a blank record of the same confidence.
 
 Reads the repository and writes only under a temporary folder. Imports the daily build (openpyxl).
 Run from repo root: python3 tests/exhibit_names_survive_spacing_test.py
@@ -217,6 +218,30 @@ for where, have in titles.items():
     check("real: in %s no title is without a name while another spacing of it has one" % where, not lost, lost[:5])
 print("  titles alike but for spacing: %d groups, %d of them named differently" % (sum(len(k) > 1 for k in spelled.values()), len(clashes)))
 check("real: every title in the reference finds its own entry", all(find_title(lookup, k) is e for k, e in reference.items()))
+
+# --- An issuer a person named is never hidden by a blank record of the same confidence (S881, 2026-12-31) ----------------
+# The build takes one record a title. A blank sorted before a name, so 64 titles read no issuer though a curator had named it.
+def picks(records_by_title):
+    return {t: r.get("issuing_agency") for t, r in build_kb({}, records_by_title)[0][1].items()}
+
+
+def rec(name, confidence):
+    return {"issuing_agency": name, "confidence_issuer": confidence}
+
+
+got = picks({"tie": [rec(None, 1.0), rec("AAG", 1.0)], "spaces": [rec("  ", 1.0), rec("AAG", 1.0)], "surer blank": [rec("AAG", 0.4), rec(None, 0.9)],
+             "two names": [rec("Beta", 1.0), rec("Alpha", 1.0)], "blank alone": [rec(None, 1.0)]})
+check("issuer: at the same confidence the named record is taken, not the blank one", got["tie"] == "AAG", got["tie"])
+check("issuer: a record of spaces counts as blank", got["spaces"] == "AAG", got["spaces"])
+check("issuer: a surer record still comes first, a blank one included", got["surer blank"] is None, got["surer blank"])
+check("issuer: two named records keep their order", got["two names"] == "Alpha", got["two names"])
+check("issuer: a title whose one record is blank stays blank", got["blank alone"] is None, got["blank alone"])
+records = json.load(open(os.path.join(ROOT, "kb", "credentials.json"), encoding="utf-8"))
+real = picks(records)
+hidden = sorted(t for t, rs in records.items() if rs and not (real[t] or "").strip()
+                and any((r.get("issuing_agency") or "").strip() and (r.get("confidence_issuer") or 0) == max((q.get("confidence_issuer") or 0) for q in rs)
+                        for r in rs))
+check("real: no title reads a blank issuer while a record of the same confidence names one", not hidden, hidden[:5])
 
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

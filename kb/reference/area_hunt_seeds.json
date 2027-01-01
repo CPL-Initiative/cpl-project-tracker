@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 240,
+  "rows": 238,
   "by_area": {
-   "exhibits": 28,
-   "subjects": 7,
+   "exhibits": 29,
+   "subjects": 3,
    "common_crs": 2,
    "courses": 73,
-   "programs": 107,
+   "programs": 108,
    "skyview": 4,
    "library": 4,
    "credentials": 14,
@@ -683,67 +683,6 @@
    "pillar": "Collect",
    "rank": 78,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "subjects",
-   "id": "hunt-subjects-1",
-   "kind": "subject_noncredit_category",
-   "college": "Palomar College",
-   "source": "Palomar College catalog, noncredit N CTED",
-   "reason": "Mixed: one emergency-response course and one tutoring course; COCI category reads Career and Technical Education, statewide proposal was HLSN (Medium)",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-04",
-   "owner": "Subjects (Sam rules)",
-   "examples": [
-    "COMMUNITY EMERGENCY RESPONSE TEAM",
-    "BASIC TUTORING TRAINING AND CERTIFICATION"
-   ],
-   "frees": {
-    "n": 2,
-    "what": "courses"
-   },
-   "actions": [
-    "HLSN for both",
-    "split: CERT to HLSN, tutoring to BSKL",
-    "VOCE for both"
-   ],
-   "key": "subject_noncredit_category|hunt-subjects-1",
-   "from": "/workspace/cobix/notes/hunt_rows_subjects_20261202.csv",
-   "pillar": "Curate",
-   "rank": 1,
-   "what_is_unreachable": "Which noncredit category each N CTED course belongs to",
-   "note": "A Curate ruling for Sam, not a source hunt"
-  },
-  {
-   "area": "subjects",
-   "id": "hunt-subjects-2",
-   "kind": "subject_noncredit_category",
-   "college": "MiraCosta College",
-   "source": "MiraCosta College catalog, noncredit NCART",
-   "reason": "ARTS (current) vs OLAD (proposed, Low): only 1 of 10 courses carries a category, Courses for Older Adults",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-04",
-   "owner": "Subjects (Sam rules)",
-   "examples": [
-    "Intermediate Techniques in Painting",
-    "Advanced Techniques in Painting",
-    "Acrylic Painting",
-    "Portrait and Figure Drawing and Painting"
-   ],
-   "frees": {
-    "n": 10,
-    "what": "courses"
-   },
-   "actions": [
-    "OLAD for all 10",
-    "keep ARTS",
-    "read MiraCosta noncredit catalog for older-adults flag"
-   ],
-   "key": "subject_noncredit_category|hunt-subjects-2",
-   "from": "/workspace/cobix/notes/hunt_rows_subjects_20261202.csv",
-   "pillar": "Collect",
-   "rank": 2,
-   "what_is_unreachable": "Noncredit category for 9 of 10 NCART courses (blank in COCI export)"
   },
   {
    "area": "common_crs",
@@ -2714,30 +2653,6 @@
   },
   {
    "area": "subjects",
-   "id": "hunt-subjects-marin-h-ed-generated",
-   "key": "hunt-subjects-marin-h-ed-generated",
-   "kind": "subject_reader_miss",
-   "college": "College of Marin",
-   "source": "College of Marin 2026-27 eLumen catalog (program-and-course-descriptions); the state list's H ED",
-   "reason": "The state list carries H ED (2 credit courses) beside HED; the catalog prints only HED (Health Education), so H ED reads not_in_catalog with the generated title Health Education (88). Sam's 2026-12-03 decision covers only its common code. Either H ED takes HED's printed title as a second spelling, or it stays generated (COBIx's note 3 on #4202).",
-   "found_on": "2026-12-05",
-   "recheck_on": "2026-12-12",
-   "owner": "Subjects area bot",
-   "examples": [
-    "H ED (generated: Health Education, 88)"
-   ],
-   "frees": {
-    "n": 2,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "No source"
-   ],
-   "from": "S775 (SkyQuokka), COBIx's note 3 on #4202"
-  },
-  {
-   "area": "subjects",
    "id": "hunt-subjects-trvl-tour-remint",
    "key": "hunt-subjects-trvl-tour-remint",
    "kind": "subject_code_remint",
@@ -3289,30 +3204,6 @@
    ],
    "from": "S777, COBIx's blocker on #4300 (head 898a84aa)",
    "recheck_note": "S785, 2026-12-09: A2 is complete and the daily build dropped WEXP M10HY from the inactive cards, so A3 is next. Its 50-course list (wexp_cleanup.csv, A3_no_today_mid rows) is not in this repo, GitHub or cpl_memory. A rebuild from the state list (no M-ID, coop status C or a work-experience title) does not match the ruling's counts (El Camino 26 against 24, Grossmont 42 against 2), so no course move is written from it. Waits on the list being committed under kb/reference/ by the Subjects bot, the one owner of that step (it holds the list); Sky then writes the course moves."
-  },
-  {
-   "area": "subjects",
-   "id": "hunt-subjects-hancock-weex-noncredit",
-   "key": "hunt-subjects-hancock-weex-noncredit",
-   "kind": "subject_noncredit_decision",
-   "college": "Allan Hancock College",
-   "source": "kb/subject_title_hunt/20261207_common_picks_sam_rulings_wexp.csv (held: Hancock WEEX); kb/status/local_subject_titles.json (allan_hancock WEEX: 1 state course, noncredit only, Workforce Preparation)",
-   "reason": "Sam's WEXP cleanup (Dec 7 2026, 5:52 AM PT, Subjects' chat) maps Allan Hancock WEEX, Work Experience (NC), to WEXP in section C. Its one course is noncredit, category Workforce Preparation, so the row resolves under the noncredit band: a credit or whole pick never reaches it, and kb/subject_decisions.py refuses a noncredit pick. It waits on a noncredit category decision, SUBJ:allan_hancock|WEEX|nc:workforce-preparation, and on whether that category can take a common code at all: under d-noncredit-four-categories-no-code-s701 Workforce Preparation's noncredit MQ discipline has no common code (kb/_build_noncredit_subject_titles.py MQ), so today the decision can carry a title only, and WEXP, a credit MQ discipline, cannot be its code (r-noncredit-disciplines-separate-in-mqs-sam-2026-11-21).",
-   "found_on": "2026-12-07",
-   "recheck_on": "2026-12-14",
-   "owner": "Subjects (Sky files the noncredit decision once the category's code question is settled)",
-   "examples": [
-    "Allan Hancock College WEEX, Work Experience (NC): 1 noncredit course, Workforce Preparation"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "actions": [
-    "File SUBJ:allan_hancock|WEEX|nc:workforce-preparation with a title only, the code left empty as d-noncredit-four-categories-no-code-s701 requires",
-    "If Workforce Preparation gains a common code, file that code on the decision instead"
-   ],
-   "from": "S777, COBIx's blocker on #4298 (head 5e0997d2)"
   },
   {
    "area": "courses",
@@ -7446,6 +7337,50 @@
    ]
   },
   {
+   "key": "hunt-programs-glendale-two-read-from-another-section-s881",
+   "college": "Glendale College",
+   "pillar": "Collect",
+   "found_on": "2026-12-31",
+   "recheck_note": null,
+   "area": "programs",
+   "id": "hunt-programs-glendale-two-read-from-another-section-s881",
+   "kind": "record_needs_reread",
+   "source": "#6054, Seen and left alone",
+   "reason": "Two of Glendale's program records, control numbers 11161 and 02598, were read from another program's section of the catalog, so their course lists belong to that program. The partial learning outcomes of #6054 left both alone.",
+   "recheck_on": "2027-01-07",
+   "owner": "Sky (Programs)",
+   "leaves_when": "Both records are read again from their own catalog sections and loaded by control number, or the catalog is found to print neither program.",
+   "frees": {
+    "n": 2,
+    "what": "programs whose record holds another program's page"
+   },
+   "actions": [
+    "Read both programs' own catalog sections again and load the two records by control number"
+   ]
+  },
+  {
+   "key": "hunt-exhibits-aag-old-title-s881",
+   "college": "Las Positas College",
+   "pillar": "Collect",
+   "found_on": "2026-12-31",
+   "recheck_note": null,
+   "area": "exhibits",
+   "id": "hunt-exhibits-aag-old-title-s881",
+   "kind": "old_title_left_map",
+   "source": "kb/migrations/2026-12-31_s881_aag_issuer_receipt.json, left_alone",
+   "reason": "The old title AAG Industry Recognized Training names no exhibit in MAP today, and its saved decision reads keep. COBIx relayed on December 31, 2026 (#3358, comment 8265282373) that it is to be retired. Sam's yes in session that day covers the issuer of the eight exhibits and does not name this title.",
+   "recheck_on": "2027-01-07",
+   "owner": "Sam",
+   "leaves_when": "Sam says to retire the title or to keep it, and its saved decision reads that way.",
+   "frees": {
+    "n": 1,
+    "what": "credentials"
+   },
+   "actions": [
+    "Ask Sam: retire the old title or keep it"
+   ]
+  },
+  {
    "area": "credentials",
    "kind": "credentials_review",
    "pillar": "Collect",
@@ -9172,6 +9107,66 @@
     "owner": "Sky (Courses)"
    },
    "area": "courses"
+  },
+  {
+   "id": "hunt-subjects-1",
+   "kind": "close",
+   "reason": "Decided by Sam, December 31, 2026, 2:33 PM PT: Palomar N CTED 901 reads HLSN and N CTED 905 reads BSKL. Live since 3:23 PM PT (#6044, apply run 53054812319).",
+   "on": "2026-12-31",
+   "by": "Sky 881",
+   "before": {
+    "frees": {
+     "n": 2,
+     "what": "courses"
+    },
+    "owner": "Subjects (Sam rules)"
+   },
+   "area": "subjects"
+  },
+  {
+   "id": "hunt-subjects-2",
+   "kind": "close",
+   "reason": "Decided by Sam, December 31, 2026, 2:33 PM PT: nine MiraCosta NCART courses (11, 12, 13, 15, 17, 20, 31, 32, 35) read ARTS and NCART 70 stays OLAD. Live since 3:23 PM PT (#6044).",
+   "on": "2026-12-31",
+   "by": "Sky 881",
+   "before": {
+    "frees": {
+     "n": 10,
+     "what": "courses"
+    },
+    "owner": "Subjects (Sam rules)"
+   },
+   "area": "subjects"
+  },
+  {
+   "id": "hunt-subjects-marin-h-ed-generated",
+   "kind": "close",
+   "reason": "Decided by Sam, December 31, 2026, 2:33 PM PT: College of Marin's H ED keeps the title Health Education, which already stood live, so no row was written (#6044).",
+   "on": "2026-12-31",
+   "by": "Sky 881",
+   "before": {
+    "frees": {
+     "n": 2,
+     "what": "courses"
+    },
+    "owner": "Subjects area bot"
+   },
+   "area": "subjects"
+  },
+  {
+   "id": "hunt-subjects-hancock-weex-noncredit",
+   "kind": "close",
+   "reason": "Decided by Sam, December 31, 2026, 2:33 PM PT: Allan Hancock WEEX reads Work Experience (NC). A title-only decision is live since 3:23 PM PT (#6044).",
+   "on": "2026-12-31",
+   "by": "Sky 881",
+   "before": {
+    "frees": {
+     "n": 1,
+     "what": "courses"
+    },
+    "owner": "Subjects (Sky files the noncredit decision once the category's code question is settled)"
+   },
+   "area": "subjects"
   }
  ]
 }
