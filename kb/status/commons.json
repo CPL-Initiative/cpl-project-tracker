@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2027-01-01T12:14:40Z",
+ "written_at": "2027-01-01T12:51:54Z",
  "rows": [
   {
    "key": "requirements",
@@ -220,9 +220,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 12140,
+     "n": 12163,
      "of": 16020,
-     "words": "cards the auditor scores 0.85 or better; 3,687 at needs review, 192 at needs repair, 1 not ready",
+     "words": "cards the auditor scores 0.85 or better; 3,666 at needs review, 190 at needs repair, 1 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -253,7 +253,7 @@
      "open": "#coci-lookup/list/units"
     },
     {
-     "n": 537,
+     "n": 501,
      "words": "common courses (cards) with a blank catalog description",
      "owner": "the colleges' COCI entries",
      "carry": "routine",
@@ -281,31 +281,31 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2027-01-01T09:28:48+00:00",
+    "at": "2027-01-01T12:46:48+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 16020,
-    "ready": 12140,
-    "needs_review": 3687,
-    "needs_repair": 192,
+    "ready": 12163,
+    "needs_review": 3666,
+    "needs_repair": 190,
     "not_ready": 1,
     "cap": 0.79,
-    "at_90": 6089,
+    "at_90": 6101,
     "receipt_credit": {
      "ai_checked_weight": 0.75,
      "bulk_confirm_minute": "2026-11-24T12:46",
      "with": {
-      "at_85": 12140,
-      "at_90": 6089,
-      "needs_repair": 192
+      "at_85": 12163,
+      "at_90": 6101,
+      "needs_repair": 190
      },
      "without": {
-      "at_85": 4552,
-      "at_90": 2547,
-      "needs_repair": 505
+      "at_85": 4560,
+      "at_90": 2550,
+      "needs_repair": 493
      },
-     "cards_up": 11781,
+     "cards_up": 11786,
      "cards_down": 0,
      "credited": {
       "person": 2095,
@@ -447,7 +447,7 @@
     },
     "to_confirm_error": null,
     "tags": {
-     "blank_description": 537,
+     "blank_description": 501,
      "discipline_title_mismatch": 893,
      "blank_discipline": 69,
      "seed_untouched_discipline": 61,
@@ -526,7 +526,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2027-01-01T03:06:52Z",
+    "at": "2027-01-01T03:22:53Z",
     "every_hours": null
    },
    "facts": {
@@ -735,9 +735,9 @@
    ],
    "pair": [
     {
-     "n": 150244,
+     "n": 151530,
      "of": null,
-     "words": "outcomes read from 100,920 courses at 103 colleges",
+     "words": "outcomes read from 101,307 courses at 103 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -745,8 +745,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 150244,
-    "courses": 100920,
+    "outcomes": 151530,
+    "courses": 101307,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -852,11 +852,11 @@
      "woodland_community",
      "yuba"
     ],
-    "reads": 267
+    "reads": 273
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2027-01-01T08:27:10Z",
+    "at": "2027-01-01T10:35:30Z",
     "every_hours": null
    },
    "sources": [
@@ -1034,7 +1034,7 @@
    {
     "ref": "course",
     "title": "Common Course Reference",
-    "n": 537,
+    "n": 501,
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
@@ -1063,17 +1063,6 @@
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#commons/lists/exhibits/job/nosubj",
     "recheck_on": "2026-12-09"
-   },
-   {
-    "ref": "course",
-    "title": "Common Course Reference",
-    "kind": "not_shrinking",
-    "n": 537,
-    "was": 537,
-    "since": "2026-12-25",
-    "words": "common courses (cards) with a blank catalog description",
-    "owner": "the colleges' COCI entries",
-    "open": "#coci-lookup/list/nodesc"
    }
   ]
  },

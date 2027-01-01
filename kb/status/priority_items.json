@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order: size.courses, the courses of active programs the job adds data to or connects, most first, and a job whose size is not known last. waits_on names who the work waits on and parts its shares. order_of_operations carries each gate as computed and each card's stage and edges, a label since December 31, 2026; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2027-01-01T11:20:53Z",
- "head": "b648289bcdc8155f105830e854b1c49b7d56aa67",
+ "generated_at": "2027-01-01T12:51:58Z",
+ "head": "44abfbc6cf85af7c57d1ce8535d98a09ff757f8b",
  "items": [
   {
    "id": "objectives",
@@ -6403,9 +6403,9 @@
     {
      "label": "Cards with a confidence score >85%",
      "metric": "cards_ready",
-     "n": 12140,
+     "n": 12163,
      "of": 16020,
-     "value": "12140 of 16020 cards",
+     "value": "12163 of 16020 cards",
      "met": false
     },
     {
@@ -6427,9 +6427,9 @@
     {
      "label": "Description",
      "metric": "cards_blank_description",
-     "n": 537,
+     "n": 501,
      "of": null,
-     "value": "537 cards with a blank catalog description",
+     "value": "501 cards with a blank catalog description",
      "met": false
     },
     {

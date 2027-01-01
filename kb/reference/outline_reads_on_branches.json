@@ -3,24 +3,6 @@
  "days": 14,
  "entries": [
   {
-   "path": "kb/course_outcomes/butte/read_53123186683_p1of1.json",
-   "at": "2027-01-01T10:10:35Z",
-   "wanted": 44,
-   "slice": 44,
-   "trial": false,
-   "branch": "claude/slo-rereads-third-s881",
-   "slugs": "butte"
-  },
-  {
-   "path": "kb/course_outcomes/butte/read_53123186683_p1of1.json",
-   "at": "2027-01-01T10:10:35Z",
-   "wanted": 44,
-   "slice": 44,
-   "trial": false,
-   "branch": "claude/third-round-records-s881",
-   "slugs": "butte"
-  },
-  {
    "path": "kb/course_outcomes/elumen_trial_cabrillo_53002974932/read.json",
    "at": "2026-12-31T16:52:42Z",
    "wanted": 4,
@@ -84,42 +66,6 @@
    "slugs": "cerro_coso_community"
   },
   {
-   "path": "kb/course_outcomes/san_mateo/read_53120281923_p1of1.json",
-   "at": "2027-01-01T09:52:19Z",
-   "wanted": 243,
-   "slice": 243,
-   "trial": false,
-   "branch": "claude/slo-rereads-third-s881",
-   "slugs": "college_of_san_mateo"
-  },
-  {
-   "path": "kb/course_outcomes/san_mateo/read_53120281923_p1of1.json",
-   "at": "2027-01-01T09:52:19Z",
-   "wanted": 243,
-   "slice": 243,
-   "trial": false,
-   "branch": "claude/third-round-records-s881",
-   "slugs": "college_of_san_mateo"
-  },
-  {
-   "path": "kb/course_outcomes/san_mateo/read_53125451341_p1of1.json",
-   "at": "2027-01-01T10:35:30Z",
-   "wanted": 55,
-   "slice": 55,
-   "trial": false,
-   "branch": "claude/slo-rereads-third-s881",
-   "slugs": "college_of_san_mateo"
-  },
-  {
-   "path": "kb/course_outcomes/san_mateo/read_53125451341_p1of1.json",
-   "at": "2027-01-01T10:35:30Z",
-   "wanted": 55,
-   "slice": 55,
-   "trial": false,
-   "branch": "claude/third-round-records-s881",
-   "slugs": "college_of_san_mateo"
-  },
-  {
    "path": "kb/course_outcomes/elumen_trial_redwoods_53055322535/read.json",
    "at": "2026-12-31T23:30:25Z",
    "wanted": 25,
@@ -127,24 +73,6 @@
    "trial": false,
    "branch": "claude/elumen-scan-s881",
    "slugs": "college_of_the_redwoods"
-  },
-  {
-   "path": "kb/course_outcomes/cos/read_53123260667_p1of1.json",
-   "at": "2027-01-01T10:15:28Z",
-   "wanted": 35,
-   "slice": 35,
-   "trial": false,
-   "branch": "claude/slo-rereads-third-s881",
-   "slugs": "college_of_the_sequoias"
-  },
-  {
-   "path": "kb/course_outcomes/cos/read_53123260667_p1of1.json",
-   "at": "2027-01-01T10:15:28Z",
-   "wanted": 35,
-   "slice": 35,
-   "trial": false,
-   "branch": "claude/third-round-records-s881",
-   "slugs": "college_of_the_sequoias"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_siskiyous_53056598512/read.json",
@@ -327,6 +255,15 @@
    "slugs": "fresno_city"
   },
   {
+   "path": "kb/course_outcomes/grossmont/read_53139252277_p1of1.json",
+   "at": "2027-01-01T12:45:11Z",
+   "wanted": 134,
+   "slice": 134,
+   "trial": false,
+   "branch": "claude/neither-sources-s881",
+   "slugs": "grossmont"
+  },
+  {
    "path": "kb/course_outcomes/trial_52115200890/read.json",
    "at": "2026-12-27T13:28:30Z",
    "wanted": 537,
@@ -379,6 +316,15 @@
    "trial": false,
    "branch": "claude/trial-delta2-s881",
    "slugs": "lake_tahoe_community"
+  },
+  {
+   "path": "kb/course_outcomes/lan/read_53138420749_p1of1.json",
+   "at": "2027-01-01T12:32:59Z",
+   "wanted": 31,
+   "slice": 31,
+   "trial": false,
+   "branch": "claude/neither-sources-s881",
+   "slugs": "laney,merritt,college_of_alameda,berkeley_city"
   },
   {
    "path": "kb/course_outcomes/trial_53030632867/read.json",
@@ -543,24 +489,6 @@
    "slugs": "modesto_junior"
   },
   {
-   "path": "kb/course_outcomes/napa_valley/read_53119039150_p1of1.json",
-   "at": "2027-01-01T09:29:17Z",
-   "wanted": 20,
-   "slice": 20,
-   "trial": false,
-   "branch": "claude/slo-rereads-third-s881",
-   "slugs": "napa_valley"
-  },
-  {
-   "path": "kb/course_outcomes/napa_valley/read_53119039150_p1of1.json",
-   "at": "2027-01-01T09:29:17Z",
-   "wanted": 20,
-   "slice": 20,
-   "trial": false,
-   "branch": "claude/third-round-records-s881",
-   "slugs": "napa_valley"
-  },
-  {
    "path": "kb/course_outcomes/trial_53135181408/read.json",
    "at": "2027-01-01T12:02:05Z",
    "wanted": 10,
@@ -586,24 +514,6 @@
    "trial": true,
    "branch": "claude/trial-delta2-s881",
    "slugs": "san_joaquin_delta"
-  },
-  {
-   "path": "kb/course_outcomes/sierra/read_53120409913_p1of1.json",
-   "at": "2027-01-01T10:04:04Z",
-   "wanted": 131,
-   "slice": 131,
-   "trial": false,
-   "branch": "claude/slo-rereads-third-s881",
-   "slugs": "sierra"
-  },
-  {
-   "path": "kb/course_outcomes/sierra/read_53120409913_p1of1.json",
-   "at": "2027-01-01T10:04:04Z",
-   "wanted": 131,
-   "slice": 131,
-   "trial": false,
-   "branch": "claude/third-round-records-s881",
-   "slugs": "sierra"
   }
  ],
  "skipped": []

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2027-01-01T12:12:26Z",
+  "written_at": "2027-01-01T12:49:40Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -5841,11 +5841,11 @@
           "platform": "curriqunet"
         },
         "slo_read": {
-          "run": "48490034710",
-          "at": "2026-12-10T07:37:00Z",
+          "run": "53123186683",
+          "at": "2027-01-01T10:10:35Z",
           "system": "curriqunet",
           "source_kind": "course_outline",
-          "file": "kb/course_outcomes/butte/read_48490034710_p1of1.json"
+          "file": "kb/course_outcomes/butte/read_53123186683_p1of1.json"
         },
         "plo_programs": 187,
         "ppm_member": null,
@@ -7391,11 +7391,11 @@
           "platform": "custom_html"
         },
         "slo_read": {
-          "run": "49139639721",
-          "at": "2026-12-13T17:52:39Z",
+          "run": "53125451341",
+          "at": "2027-01-01T10:35:30Z",
           "system": "other",
           "source_kind": "course_outline",
-          "file": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json"
+          "file": "kb/course_outcomes/san_mateo/read_53125451341_p1of1.json"
         },
         "plo_programs": 96,
         "ppm_member": {
@@ -7806,11 +7806,11 @@
           "platform": "courseleaf"
         },
         "slo_read": {
-          "run": "48490909051",
-          "at": "2026-12-10T07:35:42Z",
+          "run": "53123260667",
+          "at": "2027-01-01T10:15:28Z",
           "system": "other",
           "source_kind": "course_outline",
-          "file": "kb/course_outcomes/cos/read_48490909051_p1of1.json"
+          "file": "kb/course_outcomes/cos/read_53123260667_p1of1.json"
         },
         "plo_programs": 133,
         "ppm_member": null,
@@ -13341,11 +13341,11 @@
           "platform": "courseleaf"
         },
         "slo_read": {
-          "run": "50456744835",
-          "at": "2026-12-19T07:21:27Z",
+          "run": "53119039150",
+          "at": "2027-01-01T09:29:17Z",
           "system": "other",
           "source_kind": "course_outline",
-          "file": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json"
+          "file": "kb/course_outcomes/napa_valley/read_53119039150_p1of1.json"
         },
         "plo_programs": 110,
         "ppm_member": null,
@@ -16238,11 +16238,11 @@
           "platform": "courseleaf"
         },
         "slo_read": {
-          "run": "49139636265",
-          "at": "2026-12-13T18:19:51Z",
+          "run": "53120409913",
+          "at": "2027-01-01T10:04:04Z",
           "system": "other",
           "source_kind": "course_outline",
-          "file": "kb/course_outcomes/sierra/read_49139636265_p2of2.json"
+          "file": "kb/course_outcomes/sierra/read_53120409913_p1of1.json"
         },
         "plo_programs": 170,
         "ppm_member": {

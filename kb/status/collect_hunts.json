@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 332,
-    "frees": 22138,
+    "frees": 22006,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 22138,
+      "courses": 22006,
       "credentials": 852,
       "other": 4724,
       "programs": 2767
@@ -102,13 +102,13 @@
         "rows": 1,
         "frees": 167
       },
-      "read_not_run": {
-        "rows": 3,
-        "frees": 319
-      },
       "rechecks_not_run": {
         "rows": 2,
         "frees": 167
+      },
+      "read_not_run": {
+        "rows": 3,
+        "frees": 187
       },
       "reader_build_item": {
         "rows": 2,
@@ -1711,36 +1711,6 @@
       "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): 133 of 230 rows carried a date of Dec 22 or earlier at the start. The firing worked six on evidence (three closed: College of San Mateo's two and the Library contents id; three rechecked with a recorded outcome: the rotation, the credential links, American River); 127 of 227 remain past their date, not rechecked: outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): 142 of 224 rows carried a date of Dec 24 or earlier at the start. The firing worked sixteen on evidence (three closed: Sierra's retention jobs, Sierra's scrub of existing rows, the lock left held on Dec 8; thirteen rechecked with a recorded outcome, eleven outline rows from the live count, G1346's subject and the capture waves). 125 of 221 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-rule-w-wrong-accept (Dec 5), then the programs rows dated Dec 8 and 9. S872n, 2026-12-24 (the 13:12Z firing): 115 of 221 at the start. Thirteen worked on evidence: five closed (the Program Course File sample and four Sierra hardening rows the lane recorded as done on Dec 10), one replaced by a new row with its verdict (Monterey Peninsula's two Chemistry records are read from each other's page), seven rechecked with a recorded outcome. 102 of 217 remain past their date, not rechecked: outcome not recorded. S878n, 2026-12-25 (the 09:12Z firing): 95 of 216 rows carried a date of Dec 25 or earlier at the start. Five worked on evidence, each with a recorded outcome (the renumbered-codes count, San Jose City's 45, Butte's eight, the Sequoias's 19, and Diablo Valley's 39, which was not yet due); none closed. 90 of 216 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-acalog-parser (Dec 9), then the courses rows dated Dec 12. S880n, 2026-12-27 (five firings, 09:12Z to 12:12Z): 152 of 220 rows carried a date of Dec 27 or earlier at the 09:12Z start. The firings worked 18, 42, 23 and 14 rows on live reads and closed four. 54 of 219 remain past their date after the 12:12Z firing, not rechecked: outcome not recorded. Oldest first next: the two Subjects rows dated Dec 4, the sign-in template row (Dec 7), then the rows dated Dec 9. S880n, 2026-12-28 (the 06:12Z firing): 77 of 219 rows carried a date of Dec 28 or earlier at the start (23 of them dated Dec 28). The firing worked four on evidence (Crafton Hills's ten outlines, the two leadership changes, and Monterey Peninsula's two rows) and closed none. 72 of 219 remain past their date or due today, not rechecked: outcome not recorded. Oldest first next: the two rows dated Dec 4, then the row dated Dec 7."
     },
     {
-      "area": "courses",
-      "id": "hunt-courses-blank-desc-public-outlines-s811",
-      "key": "hunt-courses-blank-desc-public-outlines-s811",
-      "kind": "read_not_run",
-      "college": "Statewide",
-      "source": "kb/reference/local_course_descriptions.json rows flagged public_outline_found_not_read (164 of them outside Peralta); the Courses bot's blank-descriptions list, cobix/handoff-20261214 fae1860",
-      "reason": "164 local courses with no COCI description have a public outline or catalog we found and have not read: 119 indexed currIQunet outline reports (SDCCE 70, Feather River 18, College of Alameda 10, City College of San Francisco 6, Merritt 5, San Diego City 4, Allan Hancock 3, Crafton Hills 3), 11 Grossmont outline files and the SDCCE 2011-12 catalog PDF (34 courses). The S811 session could not reach the hosts (its network denies them), so the reads need a runner that can: a course-outline read on a claude/* branch, as kb/_course_outcomes_read.py runs. Each read replaces its row in kb/reference/local_course_descriptions.json through kb/_local_descriptions_load.py (confidence 80, or 60 when the title differs; Grossmont 75; SDCCE 65). It leaves when the 164 rows are read.",
-      "examples": [
-        "Allan Hancock College AB 354 Selected Auto Body Paint Projects (hancockcollege.curriqunet.com report 595)",
-        "Grossmont College CD 136 Adult Supervision: Master Teacher's Role (136-cd-2011-05-17.doc)",
-        "San Diego College of Continuing Education AUTO 509 Fleet Service Technician (ce-cat-1112.pdf)"
-      ],
-      "found_on": "2026-12-15",
-      "recheck_on": "2027-01-10",
-      "owner": "Courses area bot",
-      "frees": {
-        "n": 164,
-        "what": "courses"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S811 blank descriptions (SkyPlover worker)",
-      "recheck_note": "S881, 2027-01-01: none of the 164 descriptions is in the repository. They stand at 96 addresses, on reports each host marks public: San Diego's district 39 pages, Feather River 18, Allan Hancock 3, Crafton Hills 3, and the 2011-12 noncredit catalog (17 courses, listed twice). City College of San Francisco's public report prints no description (6 courses). College of Alameda and Merritt (15) wait on a 6-page sample of report 314, since 416 printed none on the pages tried. Grossmont's 11 are Word files, which no reader here opens. 26 of the 164 are on an Active program."
-    },
-    {
       "area": "programs",
       "id": "hunt-collect-rechecks-due-dec-9-not-run",
       "key": "hunt-collect-rechecks-due-dec-9-not-run",
@@ -3328,6 +3298,36 @@
         "No source"
       ],
       "key": "outline_reread|Las Positas College"
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-blank-desc-public-outlines-s811",
+      "key": "hunt-courses-blank-desc-public-outlines-s811",
+      "kind": "read_not_run",
+      "college": "Statewide",
+      "source": "kb/reference/local_course_descriptions.json rows flagged public_outline_found_not_read (164 of them outside Peralta); the Courses bot's blank-descriptions list, cobix/handoff-20261214 fae1860",
+      "reason": "32 local courses with no COCI description have a public address we found and no description from it: College of Alameda 10 and Merritt 5 (Peralta's report 314; a sample of 6 pages waits), City College of San Francisco 6 (its public report prints no description) and 11 Grossmont outlines (Word files no reader here opens). 132 of the row's 164 were read on January 1, 2027 (S881): 124 took the college's own description (San Diego's district, Feather River, Allan Hancock, Crafton Hills), and 8 stand in the 2011-12 San Diego Continuing Education catalog with a title alone. Each read replaces its row in kb/reference/local_course_descriptions.json through kb/_local_descriptions_load.py (confidence 80, or 60 when the title is weak).",
+      "examples": [
+        "Allan Hancock College AB 354 Selected Auto Body Paint Projects (hancockcollege.curriqunet.com report 595)",
+        "Grossmont College CD 136 Adult Supervision: Master Teacher's Role (136-cd-2011-05-17.doc)",
+        "San Diego College of Continuing Education AUTO 509 Fleet Service Technician (ce-cat-1112.pdf)"
+      ],
+      "found_on": "2026-12-15",
+      "recheck_on": "2027-01-10",
+      "owner": "Courses area bot",
+      "frees": {
+        "n": 32,
+        "what": "courses"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S811 blank descriptions (SkyPlover worker)",
+      "recheck_note": "S881, 2027-01-01: the five reads ran (runs 53133795761, 53133800007, 53133804502, 53133810506, 53133816284) and 124 descriptions are filed. Left: Peralta's report 314 (15 courses, a 6-page sample first), City College of San Francisco (6, its public report prints no description) and Grossmont's 11 Word files."
     },
     {
       "area": "programs",
