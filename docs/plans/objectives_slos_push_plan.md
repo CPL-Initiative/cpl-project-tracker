@@ -223,7 +223,7 @@ sent and the rows on the Collect list, and COBI holds 7,378. A reread reaches fe
 | The outline was opened and prints none for the college | 676 at 12: San Diego City 283, San Diego Continuing Education 267, San Diego Mesa 47, San Diego Miramar 42, Saddleback 21, seven more with 16 | The college writes them |
 | eLumen's public view lists no outline | 521: Compton 491, Calbright 30 | The college publishes its outlines |
 | The college takes no automated reads | 1,343 at Santa Monica | The college's own list |
-| No reread is left to ask | 4,099 at 89: Grossmont 296, Mt. San Antonio 293, Mt. San Jacinto 285, San Mateo 259, Palomar 172, Foothill 167, Santa Ana 156 and 82 more | Another public source, or the college |
+| No reread is left to ask | 4,099 at 89: Grossmont 296, Mt. San Antonio 293, Mt. San Jacinto 285, San Mateo 259, Palomar 172, Foothill 167, Santa Ana 156 and 82 more | Another public source, or the college. Six of the 89 were searched course by course on January 1, below |
 
 **Five rereads ran on December 31,** each on the outlines the host marks public, for courses on Active programs alone. Every
 outline answered at the address asked. Each load added only what a course lacked:
@@ -347,6 +347,49 @@ its curriculum committee's page.
 
 **MiraCosta waits on the college.** Its curriculum system sends visitors to a sign-in. The lead closed that hunt on December 9,
 2026, after he had sent the college a request.
+
+## Six colleges where most courses hold neither list (January 1, 2027)
+
+At 3:00 AM PT, 850 courses on Active programs at six colleges held neither SLOs nor objectives. COBI looked at each one for a
+public source. 255 of them had a public outline that COBI had not read, and those are read now. Two colleges' own lists of SLOs
+cover 169 more:
+
+| College | Neither list | Read now | The college's own SLO list | Left | Why they are left |
+|---|---|---|---|---|---|
+| Grossmont | 257 | 132, both lists | | 125 | 72 have no outline on the curriculum committee's page (CSIS 20, OTA 11, PHIL 7). Links to 46 answer "not found" (BOT 40, GEOL 6). 7 links open another course's outline: BUS 258, ES 4, PHIL 155, PHYC 202, PSY 125, THTR 112B and THTR 112D |
+| Santa Ana | 158 | 23: 22 both lists, 1 SLOs alone | | 135 | 128 are not on the college's public list of 1,902 outlines (ART 27, OTA 11, KNPR 8). 7 outlines print neither list: ART 150, ART 154, HSRDG 93, HSS 90, HSS 92, PSC 117 and PSC 118 |
+| El Camino | 143 | | 91, in reports of 2013 to 2017 | 52 | Links to 22 answer "not found" (NESL 11, ATEC 4). 5 outlines print neither list: ACR 21, CHEM 4H, ECHT 142, LAW 95 and PE 2A. The rest are on no list (HIST 6, SLAN 4, ESL 3) |
+| Laney | 109 | 31, both lists | 78, in the sheet of fall 2025 | 0 | |
+| Cuesta | 92 | | | 92 | None is on the college's public list of 1,041 outlines (WKFP 22, CNET 8, LIBT 7, PLGL 7) |
+| Foothill | 91 | 69, both lists | | 22 | None has an outline page (DANC 9, APSM 7, KINS 2, four more subjects with 1). robots.txt closes the archived catalogs |
+
+Earlier reads had covered all six, and these courses stood outside them:
+
+- **Grossmont** links its outlines as Word files. An outside read of December 10 opened 740 of them, and COBI's own reader could
+  open none before #6146.
+- **Foothill** prints some subjects with a space in them (C S, D A, R T). The tool that builds the list of outlines does not
+  join them, so 69 outlines never reached a read. 17 of its Dental Assisting lists keep the outline's group headings among
+  their objectives ("Ethical and Legal Principles").
+- **Santa Ana** shares its outline system with Santiago Canyon. 22 high school courses had been filed for Santiago Canyon
+  alone, and no read had asked for CTZN 20. Four objective lists open with the form's words "Students learn how to".
+- **Laney** has 31 outlines that no read had asked for. Of the other 78, 38 have only a retired outline on the district's list,
+  CIS 25 has only Berkeley City's, and 39 folk dance courses have none. The college's SLO sheet for fall 2025 prints SLOs for
+  all 78. For the 25 courses that have both, the sheet and the outline give the same SLOs, word for word.
+
+The loads, each of what a course lacks alone:
+
+| Load | SLO rows | Objective rows | Undo |
+|---|---|---|---|
+| `host=foothill`, `slugs=foothill`, `kind=missing` | 69 | 69 | the ids on its receipt |
+| `host=lan`, `slugs=laney`, `kind=missing` | 31 | 31 | the ids on its receipt |
+| `host=sac`, `slugs=santa_ana`, `kind=missing` | 23 | 22 | the ids on its receipt |
+| `host=laney_slo_sheet`, `slugs=laney`, `kind=missing_slo` | 78 | | `select public.course_outcomes_delete_by_flag('slo_sheet_2025', false);` |
+
+The sheet's rows stand at confidence 60, as the SLO lists of Southwestern and San Bernardino Valley do. It prints no course
+title, so each row says so.
+
+The courses in the column "Left" wait on their college. A search of its catalog, department and assessment pages found no second
+public source for them, with one exception: Grossmont's mathematics department prints the SLOs of MATH 125 on its own page.
 
 ## What waits on a college
 
