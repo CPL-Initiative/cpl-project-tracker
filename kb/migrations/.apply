@@ -1,2 +1,2 @@
-file=kb/migrations/2027-01-01_s881_san_mateo_outline_lists.sql
-name=s881_san_mateo_outline_lists
+file=kb/migrations/2027-01-01_s881_statewide_title_dashes.sql
+name=s881_statewide_title_dashes
