@@ -1,0 +1,4761 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "canada_slo_reports",
+ "load_run": "53143124465",
+ "reads": [
+  "kb/course_outcomes/canada_slo_reports/read_53134658857_p1of1.json"
+ ],
+ "kind": "missing_slo",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 23,
+  "left_out": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 307,
+ "inserted": 307,
+ "kept": 0,
+ "skipped": 411,
+ "skipped_rows": [
+  {
+   "course_code": "ANTH 200",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "AQUA 127.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "AQUA 127.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "AQUA 127.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "AQUA 127.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "AQUA 133.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "AQUA 133.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "AQUA 133.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "AQUA 135.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ART 306",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ARTH 105",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ARTH 113",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ARTH 114",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ARTH 116",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ARTH 118",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ARTH 128",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ARTH 131",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ARTH 250",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BIOL 133",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS 101",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS 103",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS 113",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS 150",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS 161",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS 180",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS 193",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS 201",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS 230",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS 233",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS 401",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CBOT 432",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CBOT 448",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CBOT 470",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CBOT 475",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CBOT 476",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CHEM 120",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CIS 122",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CRER 110",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CRER 127",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CRER 137",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CRER 300",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CRER 401",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CRER 430",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 115.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 115.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 115.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 115.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1151",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1152",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1153",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1154",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 117.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 117.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 117.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 117.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 121.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 121.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 121.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 121.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 125.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 125.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 125.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 125.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1251",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1252",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1253",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1254",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 140.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 140.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 140.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 140.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1401",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1402",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1403",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1404",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 150.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 150.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 150.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 150.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 151.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 151.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 151.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 151.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 157.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 157.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 157.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 157.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 161.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 161.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 161.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 161.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 1611",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 350.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 350.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 350.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 350.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 400.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 400.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 400.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 400.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 672",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DRAM 150",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DRAM 151",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DRAM 200",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DRAM 201",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DRAM 233",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DRAM 300.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DRAM 305",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ECE 213",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ECE 255",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ECE 271",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ECE 273",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ECE 280",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ECE 364",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "EDUC 200",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "EDUC 249",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "EDUC 265",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "EDUC 300",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ENGL 162",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ENGL 163",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ENGL C1000E",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ENGR 215",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ENVS 101",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ENVS 115",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ENVS 120",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ENVS 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ETHN 103",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ETHN 105",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ETHN 107",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ETHN 108",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ETHN 109",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ETHN 130",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ETHN 265",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ETHN 288",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FASH 114",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FASH 169",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FASH 200",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FASH 672",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 122",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 128.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 128.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 128.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 152",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 154",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 227.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 227.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 227.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 227.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 235",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 301.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 301.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 301.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 308.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 332.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 332.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 335.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 335.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 335.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 335.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "GEOG 101",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "GEOG 150",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "HMSV 100",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "HMSV 121",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "HMSV 122",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "HSCI 100",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "IDST 150",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 121.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 121.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 121.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 121.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 160.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 160.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 160.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 160.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 251.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 251.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 251.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 251.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 256.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 256.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 256.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INDV 256.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INTD 272",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INTD 300",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INTD 301",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INTD 361",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INTD 367",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INTD 672",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "KINE 119",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 241",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 249",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 250",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 251",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 252",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 254",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 260",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 261",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 263",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 264",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 267",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 269",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 272",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 276",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 672",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT 151",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT 200",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT 231",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT 232",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT 252",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT 266",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT 371",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT 372",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT 373",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT 441",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT 442",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 364",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 366",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 371",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 385",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 394",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 416",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 424",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 425",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 441",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 442",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 443",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 445",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 446",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 447",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 450",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 451",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 452",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 455",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MATH 145",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MATH 225",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MATH 268",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "METE 100",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MGMT 100",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MUS 215",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MUS 275",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MUS 372",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MUS 373",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MUS 374",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PALT 401",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PALT 402",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PALT 403",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PALT 404",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PALT 405",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PALT 406",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PALT 407",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PALT 408",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PALT 409",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PHIL 175",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PHIL 312",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PHYS 405",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "POLS 103",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "POLS 130",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "POLS 150",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "POLS 170",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "POLS 310",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "POLS C1000",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 400",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 408",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 410",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 415",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 418",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 420",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 428",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 430",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 435",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 438",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 440",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 441",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 442",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 448",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 450",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 458",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 468",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 474",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "SPAN 130",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "SPAN 220",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "SPAN 230",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "STAT C1000",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 105",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 148.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 148.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 148.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 148.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 171.1",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 171.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 171.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 171.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 183",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 184",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 185",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 186",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "TEAM 187",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CHEM 114",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CIS 295",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CIS 296",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CIS 297",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CIS 298",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "GEOL 121",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PHYS 114",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ART 213",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ART 231",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ART 232",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ART 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ASTR 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BIOL 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "BUS. 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CBOT 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CHEM 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CIS 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "COMM 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "CRER 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 100",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DANC 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DRAM 300.2",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DRAM 300.3",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DRAM 300.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DRAM 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "DSKL 822",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ECE. 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "EDUC 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ENGL 164",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ENGL 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ENGL 847",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 800",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 808",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 836",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 837",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 911",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 912",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 913",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 914",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 921",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 922",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 923",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "ESL 924",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FASH 201",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FASH 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FITN 128.4",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 200",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 210",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 212",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 215",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 220",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 225",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 230",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 235",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 250",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 260",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 265",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 270",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "FSE. 280",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "GBST 650",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "GEOG 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "GEOL 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "HIST 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "HMSV 123",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "HMSV 672",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "HMSV 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "HUM. 650",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INTD 357",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "INTD 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "KINE 105",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "KINE 109",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "KINE 137",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "KINE 138",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LCTR 698",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LEGL 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "LIT. 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 100",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 110",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 200",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 210",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 374",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 392",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 393",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 433",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MART 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MATH 243",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MATH 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MATH 825",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MATH 841",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MATH 851",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MEDA 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "MUS. 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "P.E. 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PHIL 210",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PHIL 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "PSYC 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 470",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 471",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "RADT 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "SOCI 325",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "SOCI 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "SOSC 650",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "SPAN 695",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "STAT 800",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "VARS 104",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "VARS 114",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "VARS 140",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "VARS 160",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "VARS 170",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "VARS 300",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "VARS 340",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "VARS 350",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "VARS 400",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  },
+  {
+   "course_code": "WORK 670",
+   "status": null,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college's reports of December 2018 print no outcome for it"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 235873,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ACTG 100"
+  },
+  {
+   "id": 235874,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ACTG 121"
+  },
+  {
+   "id": 235875,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ACTG 131"
+  },
+  {
+   "id": 235876,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ACTG 180"
+  },
+  {
+   "id": 235877,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ACTG 200"
+  },
+  {
+   "id": 235878,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ANTH 110"
+  },
+  {
+   "id": 235879,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ANTH 351"
+  },
+  {
+   "id": 235880,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ARCH 110"
+  },
+  {
+   "id": 235881,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ART 204"
+  },
+  {
+   "id": 235882,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ART 205"
+  },
+  {
+   "id": 235883,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ART 206"
+  },
+  {
+   "id": 235884,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ART 207"
+  },
+  {
+   "id": 235885,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ART 214"
+  },
+  {
+   "id": 235886,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ART 221"
+  },
+  {
+   "id": 235887,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ART 222"
+  },
+  {
+   "id": 235888,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ART 229"
+  },
+  {
+   "id": 235889,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ART 301"
+  },
+  {
+   "id": 235890,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BIOL 100"
+  },
+  {
+   "id": 235891,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BIOL 130"
+  },
+  {
+   "id": 235892,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BIOL 132"
+  },
+  {
+   "id": 235893,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BIOL 225"
+  },
+  {
+   "id": 235894,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BIOL 230"
+  },
+  {
+   "id": 235895,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BIOL 240"
+  },
+  {
+   "id": 235896,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BIOL 250"
+  },
+  {
+   "id": 235897,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BIOL 260"
+  },
+  {
+   "id": 235898,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BIOL 310"
+  },
+  {
+   "id": 235899,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BUS 100"
+  },
+  {
+   "id": 235900,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BUS 125"
+  },
+  {
+   "id": 235901,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CBOT 415"
+  },
+  {
+   "id": 235902,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CBOT 417"
+  },
+  {
+   "id": 235903,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CBOT 435"
+  },
+  {
+   "id": 235904,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CBOT 457"
+  },
+  {
+   "id": 235905,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CBOT 472"
+  },
+  {
+   "id": 235906,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CBOT 474"
+  },
+  {
+   "id": 235907,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CHEM 192"
+  },
+  {
+   "id": 235908,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CHEM 210"
+  },
+  {
+   "id": 235909,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CHEM 220"
+  },
+  {
+   "id": 235910,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CHEM 231"
+  },
+  {
+   "id": 235911,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CHEM 232"
+  },
+  {
+   "id": 235912,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CHEM 410"
+  },
+  {
+   "id": 235913,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CIS 118"
+  },
+  {
+   "id": 235914,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CIS 242"
+  },
+  {
+   "id": 235915,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CIS 250"
+  },
+  {
+   "id": 235916,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CIS 252"
+  },
+  {
+   "id": 235917,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CIS 262"
+  },
+  {
+   "id": 235918,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CIS 284"
+  },
+  {
+   "id": 235919,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CIS 286"
+  },
+  {
+   "id": 235920,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CIS 294"
+  },
+  {
+   "id": 235921,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CIS 321"
+  },
+  {
+   "id": 235922,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "COMM 127"
+  },
+  {
+   "id": 235923,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "COMM 140"
+  },
+  {
+   "id": 235924,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "COMM 150"
+  },
+  {
+   "id": 235925,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "COMM 180"
+  },
+  {
+   "id": 235926,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "DANC 130.1"
+  },
+  {
+   "id": 235927,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "DANC 130.2"
+  },
+  {
+   "id": 235928,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "DANC 130.3"
+  },
+  {
+   "id": 235929,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "DANC 130.4"
+  },
+  {
+   "id": 235930,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "DRAM 101"
+  },
+  {
+   "id": 235931,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "DRAM 140"
+  },
+  {
+   "id": 235932,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE 210"
+  },
+  {
+   "id": 235933,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE 211"
+  },
+  {
+   "id": 235934,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE 212"
+  },
+  {
+   "id": 235935,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE 254"
+  },
+  {
+   "id": 235936,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE 260"
+  },
+  {
+   "id": 235937,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE 263"
+  },
+  {
+   "id": 235938,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE 313"
+  },
+  {
+   "id": 235939,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE 333"
+  },
+  {
+   "id": 235940,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE 362"
+  },
+  {
+   "id": 235941,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE 366"
+  },
+  {
+   "id": 235942,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECON 230"
+  },
+  {
+   "id": 235943,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGL 161"
+  },
+  {
+   "id": 235944,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGL 200"
+  },
+  {
+   "id": 235945,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGR 100"
+  },
+  {
+   "id": 235946,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGR 210"
+  },
+  {
+   "id": 235947,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGR 230"
+  },
+  {
+   "id": 235948,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGR 240"
+  },
+  {
+   "id": 235949,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGR 260"
+  },
+  {
+   "id": 235950,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGR 261"
+  },
+  {
+   "id": 235951,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGR 270"
+  },
+  {
+   "id": 235952,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ESL 400"
+  },
+  {
+   "id": 235953,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 100"
+  },
+  {
+   "id": 235954,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 110"
+  },
+  {
+   "id": 235955,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 111"
+  },
+  {
+   "id": 235956,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 113"
+  },
+  {
+   "id": 235957,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 115"
+  },
+  {
+   "id": 235958,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 116"
+  },
+  {
+   "id": 235959,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 118"
+  },
+  {
+   "id": 235960,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 122"
+  },
+  {
+   "id": 235961,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 123"
+  },
+  {
+   "id": 235962,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 132"
+  },
+  {
+   "id": 235963,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 133"
+  },
+  {
+   "id": 235964,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 140"
+  },
+  {
+   "id": 235965,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 146"
+  },
+  {
+   "id": 235966,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 150"
+  },
+  {
+   "id": 235967,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 151"
+  },
+  {
+   "id": 235968,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 162"
+  },
+  {
+   "id": 235969,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 163"
+  },
+  {
+   "id": 235970,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 164"
+  },
+  {
+   "id": 235971,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 167"
+  },
+  {
+   "id": 235972,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 168"
+  },
+  {
+   "id": 235973,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 170"
+  },
+  {
+   "id": 235974,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 171"
+  },
+  {
+   "id": 235975,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 172"
+  },
+  {
+   "id": 235976,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 173"
+  },
+  {
+   "id": 235977,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 175"
+  },
+  {
+   "id": 235978,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 178"
+  },
+  {
+   "id": 235979,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 180"
+  },
+  {
+   "id": 235980,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 195"
+  },
+  {
+   "id": 235981,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 196"
+  },
+  {
+   "id": 235982,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 197"
+  },
+  {
+   "id": 235983,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 199"
+  },
+  {
+   "id": 235984,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 225"
+  },
+  {
+   "id": 235985,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 226"
+  },
+  {
+   "id": 235986,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FASH 228"
+  },
+  {
+   "id": 235987,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 112"
+  },
+  {
+   "id": 235988,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 117"
+  },
+  {
+   "id": 235989,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 118"
+  },
+  {
+   "id": 235990,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 119"
+  },
+  {
+   "id": 235991,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 153"
+  },
+  {
+   "id": 235992,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 210"
+  },
+  {
+   "id": 235993,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 304.1"
+  },
+  {
+   "id": 235994,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 304.2"
+  },
+  {
+   "id": 235995,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 304.3"
+  },
+  {
+   "id": 235996,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 304.4"
+  },
+  {
+   "id": 235997,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 334.1"
+  },
+  {
+   "id": 235998,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 334.2"
+  },
+  {
+   "id": 235999,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 334.3"
+  },
+  {
+   "id": 236000,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "FITN 334.4"
+  },
+  {
+   "id": 236001,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "GEOG 100"
+  },
+  {
+   "id": 236002,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "GEOG 110"
+  },
+  {
+   "id": 236003,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "GEOL 100"
+  },
+  {
+   "id": 236004,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "GEOL 101"
+  },
+  {
+   "id": 236005,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "HIST 100"
+  },
+  {
+   "id": 236006,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "HIST 101"
+  },
+  {
+   "id": 236007,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "HIST 104"
+  },
+  {
+   "id": 236008,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "HIST 106"
+  },
+  {
+   "id": 236009,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "HIST 245"
+  },
+  {
+   "id": 236010,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "HIST 246"
+  },
+  {
+   "id": 236011,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "HIST 247"
+  },
+  {
+   "id": 236012,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "HIST 422"
+  },
+  {
+   "id": 236013,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 115"
+  },
+  {
+   "id": 236014,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 126"
+  },
+  {
+   "id": 236015,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 128"
+  },
+  {
+   "id": 236016,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 148"
+  },
+  {
+   "id": 236017,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 150"
+  },
+  {
+   "id": 236018,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 151"
+  },
+  {
+   "id": 236019,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 175"
+  },
+  {
+   "id": 236020,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 250"
+  },
+  {
+   "id": 236021,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 260"
+  },
+  {
+   "id": 236022,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 360"
+  },
+  {
+   "id": 236023,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 400"
+  },
+  {
+   "id": 236024,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 450"
+  },
+  {
+   "id": 236025,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "KINE 101"
+  },
+  {
+   "id": 236026,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LIBR 100"
+  },
+  {
+   "id": 236027,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LING 200"
+  },
+  {
+   "id": 236028,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LIT 205"
+  },
+  {
+   "id": 236029,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 314"
+  },
+  {
+   "id": 236030,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 325"
+  },
+  {
+   "id": 236031,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 362"
+  },
+  {
+   "id": 236032,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 363"
+  },
+  {
+   "id": 236033,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 372"
+  },
+  {
+   "id": 236034,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 376"
+  },
+  {
+   "id": 236035,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 378"
+  },
+  {
+   "id": 236036,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 379"
+  },
+  {
+   "id": 236037,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 380"
+  },
+  {
+   "id": 236038,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 389"
+  },
+  {
+   "id": 236039,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 390"
+  },
+  {
+   "id": 236040,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 400"
+  },
+  {
+   "id": 236041,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 405"
+  },
+  {
+   "id": 236042,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 417"
+  },
+  {
+   "id": 236043,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 418"
+  },
+  {
+   "id": 236044,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 420"
+  },
+  {
+   "id": 236045,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 421"
+  },
+  {
+   "id": 236046,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 422"
+  },
+  {
+   "id": 236047,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 431"
+  },
+  {
+   "id": 236048,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MART 432"
+  },
+  {
+   "id": 236049,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH 120"
+  },
+  {
+   "id": 236050,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH 125"
+  },
+  {
+   "id": 236051,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH 130"
+  },
+  {
+   "id": 236052,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH 241"
+  },
+  {
+   "id": 236053,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH 251"
+  },
+  {
+   "id": 236054,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH 252"
+  },
+  {
+   "id": 236055,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH 253"
+  },
+  {
+   "id": 236056,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH 270"
+  },
+  {
+   "id": 236057,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH 275"
+  },
+  {
+   "id": 236058,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 100"
+  },
+  {
+   "id": 236059,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 110"
+  },
+  {
+   "id": 236060,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 115"
+  },
+  {
+   "id": 236061,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 120"
+  },
+  {
+   "id": 236062,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 121"
+  },
+  {
+   "id": 236063,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 140"
+  },
+  {
+   "id": 236064,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 150"
+  },
+  {
+   "id": 236065,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 160"
+  },
+  {
+   "id": 236066,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 164"
+  },
+  {
+   "id": 236067,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 165"
+  },
+  {
+   "id": 236068,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 166"
+  },
+  {
+   "id": 236069,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 167"
+  },
+  {
+   "id": 236070,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 168"
+  },
+  {
+   "id": 236071,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 169"
+  },
+  {
+   "id": 236072,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 190"
+  },
+  {
+   "id": 236073,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MEDA 672"
+  },
+  {
+   "id": 236074,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MUS 100"
+  },
+  {
+   "id": 236075,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MUS 120"
+  },
+  {
+   "id": 236076,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MUS 202"
+  },
+  {
+   "id": 236077,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MUS 210"
+  },
+  {
+   "id": 236078,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MUS 240"
+  },
+  {
+   "id": 236079,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MUS 250"
+  },
+  {
+   "id": 236080,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MUS 301"
+  },
+  {
+   "id": 236081,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MUS 302"
+  },
+  {
+   "id": 236082,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MUS 303"
+  },
+  {
+   "id": 236083,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MUS 304"
+  },
+  {
+   "id": 236084,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MUS 371"
+  },
+  {
+   "id": 236085,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "OCEN 100"
+  },
+  {
+   "id": 236086,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "OCEN 101"
+  },
+  {
+   "id": 236087,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHIL 100"
+  },
+  {
+   "id": 236088,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHIL 103"
+  },
+  {
+   "id": 236089,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHIL 160"
+  },
+  {
+   "id": 236090,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHIL 190"
+  },
+  {
+   "id": 236091,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHIL 200"
+  },
+  {
+   "id": 236092,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHIL 240"
+  },
+  {
+   "id": 236093,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHIL 300"
+  },
+  {
+   "id": 236094,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHYS 210"
+  },
+  {
+   "id": 236095,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHYS 220"
+  },
+  {
+   "id": 236096,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHYS 250"
+  },
+  {
+   "id": 236097,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHYS 260"
+  },
+  {
+   "id": 236098,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PHYS 270"
+  },
+  {
+   "id": 236099,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PLSC 130"
+  },
+  {
+   "id": 236100,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PLSC 150"
+  },
+  {
+   "id": 236101,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PLSC 170"
+  },
+  {
+   "id": 236102,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PLSC 310"
+  },
+  {
+   "id": 236103,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PSYC 106"
+  },
+  {
+   "id": 236104,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PSYC 200"
+  },
+  {
+   "id": 236105,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PSYC 205"
+  },
+  {
+   "id": 236106,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PSYC 300"
+  },
+  {
+   "id": 236107,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PSYC 340"
+  },
+  {
+   "id": 236108,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PSYC 410"
+  },
+  {
+   "id": 236109,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SOCI 105"
+  },
+  {
+   "id": 236110,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SOCI 141"
+  },
+  {
+   "id": 236111,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SOCI 205"
+  },
+  {
+   "id": 236112,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SPAN 110"
+  },
+  {
+   "id": 236113,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SPAN 111"
+  },
+  {
+   "id": 236114,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SPAN 112"
+  },
+  {
+   "id": 236115,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SPAN 120"
+  },
+  {
+   "id": 236116,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SPAN 121"
+  },
+  {
+   "id": 236117,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SPAN 122"
+  },
+  {
+   "id": 236118,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SPAN 140"
+  },
+  {
+   "id": 236119,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SPAN 145"
+  },
+  {
+   "id": 236120,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SPAN 162"
+  },
+  {
+   "id": 236121,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "TEAM 111.1"
+  },
+  {
+   "id": 236122,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "TEAM 111.2"
+  },
+  {
+   "id": 236123,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "TEAM 111.3"
+  },
+  {
+   "id": 236124,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "TEAM 111.4"
+  },
+  {
+   "id": 236125,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "TEAM 132.1"
+  },
+  {
+   "id": 236126,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "TEAM 132.2"
+  },
+  {
+   "id": 236127,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "TEAM 132.3"
+  },
+  {
+   "id": 236128,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "TEAM 141.1"
+  },
+  {
+   "id": 236129,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "TEAM 141.2"
+  },
+  {
+   "id": 236130,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "TEAM 141.3"
+  },
+  {
+   "id": 236131,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "TEAM 141.4"
+  },
+  {
+   "id": 236132,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH 150"
+  },
+  {
+   "id": 236133,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PLSC 103"
+  },
+  {
+   "id": 236134,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ART 304"
+  },
+  {
+   "id": 236135,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE. 191"
+  },
+  {
+   "id": 236136,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE. 223"
+  },
+  {
+   "id": 236137,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE. 225"
+  },
+  {
+   "id": 236138,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE. 240"
+  },
+  {
+   "id": 236139,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE. 241"
+  },
+  {
+   "id": 236140,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE. 242"
+  },
+  {
+   "id": 236141,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE. 244"
+  },
+  {
+   "id": 236142,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECE. 247"
+  },
+  {
+   "id": 236143,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGR 695"
+  },
+  {
+   "id": 236144,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "INTD 276"
+  },
+  {
+   "id": 236145,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LCTR 100"
+  },
+  {
+   "id": 236146,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LCTR 139"
+  },
+  {
+   "id": 236147,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LCTR 140"
+  },
+  {
+   "id": 236148,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LCTR 151"
+  },
+  {
+   "id": 236149,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LCTR 810"
+  },
+  {
+   "id": 236150,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LCTR 822"
+  },
+  {
+   "id": 236151,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LCTR 823"
+  },
+  {
+   "id": 236152,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LCTR 840"
+  },
+  {
+   "id": 236153,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LCTR 841"
+  },
+  {
+   "id": 236154,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LCTR 842"
+  },
+  {
+   "id": 236155,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "LCTR 843"
+  },
+  {
+   "id": 236156,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "VARS 154"
+  },
+  {
+   "id": 236157,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 236158,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 236159,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ARTH 102"
+  },
+  {
+   "id": 236160,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ARTH 103"
+  },
+  {
+   "id": 236161,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ARTH 104"
+  },
+  {
+   "id": 236162,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 236163,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 236164,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 236165,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 236166,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 236167,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 236168,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 236169,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 236170,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 236171,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 236172,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 236173,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 236174,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 236175,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 236176,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 236177,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 236178,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 236179,
+   "kind": "slo",
+   "college": "Cañada College",
+   "course_code": "SOCI C1000"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (235873, 235874, 235875, 235876, 235877, 235878, 235879, 235880, 235881, 235882, 235883, 235884, 235885, 235886, 235887, 235888, 235889, 235890, 235891, 235892, 235893, 235894, 235895, 235896, 235897, 235898, 235899, 235900, 235901, 235902, 235903, 235904, 235905, 235906, 235907, 235908, 235909, 235910, 235911, 235912, 235913, 235914, 235915, 235916, 235917, 235918, 235919, 235920, 235921, 235922, 235923, 235924, 235925, 235926, 235927, 235928, 235929, 235930, 235931, 235932, 235933, 235934, 235935, 235936, 235937, 235938, 235939, 235940, 235941, 235942, 235943, 235944, 235945, 235946, 235947, 235948, 235949, 235950, 235951, 235952, 235953, 235954, 235955, 235956, 235957, 235958, 235959, 235960, 235961, 235962, 235963, 235964, 235965, 235966, 235967, 235968, 235969, 235970, 235971, 235972, 235973, 235974, 235975, 235976, 235977, 235978, 235979, 235980, 235981, 235982, 235983, 235984, 235985, 235986, 235987, 235988, 235989, 235990, 235991, 235992, 235993, 235994, 235995, 235996, 235997, 235998, 235999, 236000, 236001, 236002, 236003, 236004, 236005, 236006, 236007, 236008, 236009, 236010, 236011, 236012, 236013, 236014, 236015, 236016, 236017, 236018, 236019, 236020, 236021, 236022, 236023, 236024, 236025, 236026, 236027, 236028, 236029, 236030, 236031, 236032, 236033, 236034, 236035, 236036, 236037, 236038, 236039, 236040, 236041, 236042, 236043, 236044, 236045, 236046, 236047, 236048, 236049, 236050, 236051, 236052, 236053, 236054, 236055, 236056, 236057, 236058, 236059, 236060, 236061, 236062, 236063, 236064, 236065, 236066, 236067, 236068, 236069, 236070, 236071, 236072, 236073, 236074, 236075, 236076, 236077, 236078, 236079, 236080, 236081, 236082, 236083, 236084, 236085, 236086, 236087, 236088, 236089, 236090, 236091, 236092, 236093, 236094, 236095, 236096, 236097, 236098, 236099, 236100, 236101, 236102, 236103, 236104, 236105, 236106, 236107, 236108, 236109, 236110, 236111, 236112, 236113, 236114, 236115, 236116, 236117, 236118, 236119, 236120, 236121, 236122, 236123, 236124, 236125, 236126, 236127, 236128, 236129, 236130, 236131, 236132, 236133, 236134, 236135, 236136, 236137, 236138, 236139, 236140, 236141, 236142, 236143, 236144, 236145, 236146, 236147, 236148, 236149, 236150, 236151, 236152, 236153, 236154, 236155, 236156, 236157, 236158, 236159, 236160, 236161, 236162, 236163, 236164, 236165, 236166, 236167, 236168, 236169, 236170, 236171, 236172, 236173, 236174, 236175, 236176, 236177, 236178, 236179);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
