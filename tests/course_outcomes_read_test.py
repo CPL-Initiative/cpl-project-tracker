@@ -2405,6 +2405,10 @@ def _():
     for slug in ("santa_ana", "santiago_canyon"):
         for r in load.rows_from(load.read_files("sac", [slug]), "sac")[0]:
             filed[(r["college"], r["course_code"], r["kind"])] = r
+    # Santiago Canyon's rows of this change held Santa Ana's outlines: a later correction takes them out, so the load files none.
+    with open(os.path.join(ROOT, "kb", "migrations", "2027-01-01_s881_santiago_canyon_own_outlines_receipt.json"), encoding="utf-8") as f:
+        gone = {r["id"] for r in json.load(f)["removed"]}
+    assert {e["college"] for e in rec["updated"] if e["id"] in gone} == {"Santiago Canyon College"}, "the later correction's rows"
     for e in rec["updated"]:
         said = {i: why for i, why in reader._headings.form_lines(e["before"], e["source_url"], e["kind"]).items()}
         stay = [x for i, x in enumerate(e["before"]) if i not in said]
@@ -2412,7 +2416,8 @@ def _():
             e["from"], e["to"]), (e["id"], said)
         assert "(%d, '%s', '%s', '%s', array[%s]::int[], '%s', '%s')" % (e["id"], e["college"], e["course_code"], e["kind"], ", ".join(
             map(str, e["places"])), e["from"], e["to"]) in up and "(%d, '%s', '%s', '%s', " % (e["id"], e["kind"], e["to"], e["from"]) in undo, e["id"]
-        assert filed[(e["college"], e["course_code"], e["kind"])]["outcomes"] == stay, (e["id"], "the load files another list")
+        mine = filed.get((e["college"], e["course_code"], e["kind"]))
+        assert (mine is None) if e["id"] in gone else mine["outcomes"] == stay, (e["id"], "the load files another list")
     # Santa Ana's HSENG 065 held no list: the two rows are what the load files from its outline.
     for r in rec["inserted"]:
         mine = filed[(r["college"], r["course_code"], r["kind"])]
