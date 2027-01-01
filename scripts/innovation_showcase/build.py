@@ -23,8 +23,9 @@ import html
 import json
 import re
 import sys
-from datetime import date
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -34,13 +35,18 @@ SHOWN = ("k", "name", "college", "path", "units", "unitsLabel", "unitsNote", "he
 AUG8 = "2026-08-08"
 
 
+PACIFIC = ZoneInfo("America/Los_Angeles")
+
+
 def n(x):
     return f"{int(round(float(x))):,}"
 
 
 def day(iso):
-    d = date.fromisoformat(iso[:10])
-    return f"{d.strftime('%b')} {d.day}, {d.year}"
+    """A date as the page prints it. A scrape's time is read as the Pacific day it fell on; a plain date stays as it is."""
+    at = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    at = at.astimezone(PACIFIC) if at.tzinfo else at
+    return f"{at.strftime('%b')} {at.day}, {at.year}"
 
 
 def units(u):

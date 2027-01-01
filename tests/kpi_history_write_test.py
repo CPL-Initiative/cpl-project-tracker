@@ -94,6 +94,16 @@ check("no scrape time, or one not readable: today", {day(None, at(2027, 1, 1, 9,
 src = open(gen.__file__, encoding="utf-8").read()
 check("the daily entry asks for that day", "today = _snapshot_day(live_data)" in src[src.index("def log_daily_snapshot("):][:600])
 
+# 7. The "as of" a page prints is that Pacific day too: the nightly build scrapes about 10:15 PM PT, tomorrow in UTC.
+check("the day of a scrape is Pacific", gen._scrape_day({"scraped_at": "2027-01-01T06:15:00.123Z"}) == "2026-12-31")
+check("a scrape time with no zone is UTC", gen._scrape_day({"scraped_at": "2027-01-01T06:15:00"}) == "2026-12-31")
+check("no scrape, no day", [gen._scrape_day(x) for x in (None, {}, {"scraped_at": ""})] == ["", "", ""])
+check("no page cuts a scrape's UTC day", '"scraped_at", "")[:10]' not in src and 'live_data["scraped_at"])[:10]' not in src)
+sys.path.insert(0, os.path.join(os.path.dirname(gen.__file__), "scripts", "innovation_showcase"))
+import build as showcase  # noqa: E402
+check("the Innovation Showcase prints that day, and a plain date as it stands",
+      [showcase.day("2027-01-01T07:57:58.973Z"), showcase.day("2026-08-08")] == ["Dec 31, 2026", "Aug 8, 2026"])
+
 # 5. The committed history is readable from git HEAD.
 n = gen._committed_history_length(gen.HISTORY_FILE)
 check(f"committed kpi_history.json length read from git ({n})", isinstance(n, int) and n > 30)
