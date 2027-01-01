@@ -94,7 +94,7 @@
     --paper: #151514; --surface: #1E1E1C; --surface-subtle: #262624; --surface-muted: #30302E;
     --ink: #ECE9E2; --body: #D6D6D0; --muted: #ABABA3; --faint: #9C9C94;
     --border: rgba(255,255,255,.14); --border-strong: rgba(255,255,255,.32);
-    --seal-blue-text: var(--ink); --cobalt: #7DA1D4; --on-accent: #141413;
+    --seal-blue-text: #ECE9E2; --cobalt: #7DA1D4; --on-accent: #141413;
     --hunter: #89A67F; --crimson: #CF8F8F; --mustard-text: #E3B341;
     --shadow: 0 1px 3px rgba(0,0,0,.40), 0 8px 24px rgba(0,0,0,.30);
     --bar-bg: rgba(30,30,28,.92);
