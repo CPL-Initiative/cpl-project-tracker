@@ -580,8 +580,6 @@ RENUMBERED_CONFIDENCE = 80      # as TITLE_AND_NUMBER: the title, the subject, t
 FORM_TITLE = re.compile(r"((cooperative|occupational|general|advanced|vocational) )*(work experience|(independent|directed|individual|"
                         r"special) (study|studies|topics|projects?|problems)|internship|practicum|field (work|experience)|seminar|"
                         r"orientation)( education)?( [0-9a-z]{1,3})?")
-# Rows at these two colleges were being corrected on the day the load was planned. The receipt counts the courses that wait.
-SAME_TITLE_WAITS = ("Crafton Hills College", "Santiago Canyon College")
 # A row filed under a course its outline does not name. An outline of the course's own always outranks one.
 SHARED_FLAGS = (FAMILY_OUTLINE, RENAMED_OUTLINE, SAME_TITLE_OUTLINE)
 # An outline that names another course, by its own labels or by the control number it prints, is nobody's renamed outline.
@@ -936,9 +934,7 @@ def same_title_rows(rows: list[dict], live: dict[tuple, list[dict]]) -> tuple[li
             why, pair = None, None
             good = {k: [r for r in v if outline(r.get("flags"))] for k, v in twins.items()}
             good = {k: v for k, v in good.items() if v}
-            if college in SAME_TITLE_WAITS:
-                why = "rows at the college are being corrected"
-            elif not good:
+            if not good:
                 why = "the only list of the title is a copy, or its outline names another course"
             elif state_spelling(course) in state["common"]:
                 why = "a statewide common course number, whose outline is newer than the local course's"
@@ -2107,7 +2103,7 @@ def file_renamed(run: str, slugs: list[str], dry: bool) -> int:
 
 # The same kind of load for one title under two codes (same_title_rows), run once.
 SAME_TITLE_HOST = "same_title_outlines"
-SAME_TITLE_CEILING = 540   # the plan read on January 1, 2027: 499 rows for 279 courses; a wider rule files none until its plan is read
+SAME_TITLE_CEILING = 540   # the plan worked out on January 1, 2027: 513 rows for 286 courses; a wider rule files none until its plan is read
 
 
 def same_title_on(sent: list[dict], left: list[dict]) -> dict:

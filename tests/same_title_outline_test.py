@@ -206,15 +206,6 @@ def _():
         assert len(filed([row(1, "ART 9", title=title)])[0]) == takes, title
 
 
-@check("GUARD: the two colleges whose rows are being corrected wait, and the receipt counts their courses")
-def _():
-    for name in ("Crafton Hills College", "Santiago Canyon College"):
-        college(BOTH, {"ELECT 12": 4, "ELECT 112": 0}, name=name)
-        got, _, left = filed([row(1, "ELECT 12", college=name)])
-        assert got == {} and load.same_title_left(left) == [{"why": "rows at the college are being corrected", "courses": 1,
-                                                             "lists": 1, "examples": [name + " ELECT 112, ELECT 12"]}], left
-
-
 @check("a course's own outline, read later, stands above the copy: no load holds it back, and a rename the files prove does too")
 def _():
     live = {(HX, "ELECT 112", "slo"): [dict(row(9, "ELECT 112", flags=["same_title_outline"]), read_run="7")]}
