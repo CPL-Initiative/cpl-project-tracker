@@ -661,3 +661,16 @@ first read 45962123468 ($0.156), overwritten by a later summary; Norco has no `s
 04967's tabs sit past the cap; 26 curriQunet catalogs await a capture for group-end counts. The OPTION_PART scorer change
 (recall over 18,970 records: 4 newly named, 2 parts moved, 0 pass to fail) needed `tests/program_piles_s740_sbvc_test.py`
 repaired, since it refused 22784 once s741k3 posted it.
+
+## Moved from the lane (S881, eighteenth checkpoint, January 1, 2027)
+
+As it stood on January 1, 2027, before 1:15 PM PT. Every load it names is live, and so is Palomar's correction. Its links are written from the lane's folder, `docs/reference/lanes/`.
+
+Compton's is too (its own search: read January 1);
+
+and the next line's. **NEXT, by its own apply, with one live SELECT:** Palomar's 194 lists of objectives that stand as SLOs too (#6145).
+
+- **NEXT, loads, one at a time:** `host=same_title_outlines` (#6170), the college's own outline of the same title under another code (flag `same_title_outline`; two levels of one title never share): its run of January 1 posted nothing (856 lists, over the ceiling of 540), so the plan is made again (`claude/same-title-plan-again-s881`). Then 194 SLO and 243 objective lists for 248 courses at Santa Ana, Cuesta, Rio Hondo, San Joaquin Delta and Saddleback, from outlines older lists had passed over (#6177); three rows at Siskiyous (run 53171442589); and **Compton's 530 outlines,** from its public list, found January 1 (compton.curriqunet.com, run 53173824932): 490 print SLOs and all print objectives; 491 courses on Active programs have none of their own. A *Lecture* or *Lab* label before each item leaves first (`claude/lecture-lab-labels-s881`).
+- **NEXT, reads:** San Bernardino Valley's 989 outlines are read (`r-read-san-bernardino-valley-outlines-sam-2027-01-01`; #6181, open): SLOs for 187 courses and objectives for 987, to load next. Then the count Cerritos got, for the courses no reread reaches. **On Sam's word:** Gavilan's 29 outlines, and the state's C-ID descriptors for 2,206 courses with no objectives (not known to print any).
+
+- **A neighbor's outlines, from a list two colleges share.** Crafton Hills is right again (9:06 AM PT, January 1): its own lists for 82 courses are in (168 rows, #6165), and 166 rows of San Bernardino Valley's are gone (#6172). Santiago Canyon: 498 rows of Santa Ana's are gone and ten of its own stand (#6169, #6178); 12 courses on Active programs then hold nothing (`hunt-courses-santiago-canyon-12-not-on-own-list-s881`, January 15). A read takes only the rows its list names for the college (#6173, `kb/outline_colleges.py`).

@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -35,13 +35,11 @@ umbrella has several
 
 ## Status
 
-**APPLIED (S839, Dec 18): the Batch-1 content re-mint:** verbatim in [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S848)*.
-
 **LIVE (#3726, S717): a Common SUBJ for every MQ discipline** (95 assigned codes in `kb/discipline_canonical_subj4.json`, receipt `kb/receipts/csr_assigned_codes_s717.json`): verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S839 checkpoint)*.
 
 **LIVE: the 20th edition and the MQ view's data (#3726; the MQ view `#commons/subjects/mq`, #3745):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S771 checkpoint)*.
 
-**LIVE: Sam's local subject codes, filed in three sets.** December 31: ten codes and four decisions (*"Yes, all four"*, `r-four-approvals-subjects-issuer-public-key-sam-2026-12-31`, #6044), code by code in [the lessons](../../common_subject_code_tab_lessons.md), *S881*. January 1: 44 listings of batches 4 to 6 (*"yes, file the subject changes"*, #6161, #6164) and 37 of batches 2 and 3 (*"Renewed, all three"*, #6155, #6174), 1,730 credit courses, each set read back. **NEXT:** 551 courses move at the next renumbering (*"Move all 551"*, `r-move-551-courses-at-next-renumbering-sam-2027-01-01`), by [the plan](../../plans/move_551_courses_plan.md) (#6175): 288 with their whole common course, 8 into one that teaches the same, 222 to 173 homes of their own, and 33 stay. Its apply script is not written. The 187 where the two reads differ are listed apart, for Sam.
+**LIVE: Sam's local subject codes, filed in three sets.** December 31: ten codes and four decisions (*"Yes, all four"*, `r-four-approvals-subjects-issuer-public-key-sam-2026-12-31`, #6044), code by code in [the lessons](../../common_subject_code_tab_lessons.md), *S881*. January 1: 44 listings of batches 4 to 6 (*"yes, file the subject changes"*, #6161, #6164) and 37 of batches 2 and 3 (*"Renewed, all three"*, #6155, #6174), 1,730 credit courses, each set read back. **NEXT:** 551 courses move at the next renumbering (*"Move all 551"*, `r-move-551-courses-at-next-renumbering-sam-2027-01-01`), by [the plan](../../plans/move_551_courses_plan.md) (#6175): 288 with their whole common course, 8 into one that teaches the same, 222 to 173 homes of their own, and 33 stay. The apply is on `main` (#6196), with its undo and [the order of the land](../../../kb/course_subject_moves_out/2027-01-01/report.md): 294 ids change, from a fresh live read, after a night's build. Nothing has moved. The 187 where the two reads differ are listed apart, for Sam.
 
 **RULED (Sam, 2026-11-23).** `r-csr-codes-settled-on-list-confidence-not-confirmation-sam-2026-11-23`: every MQ
 discipline takes a code without waiting for a course; a code on the list is settled; confidence informs, and a person
@@ -59,7 +57,7 @@ experience), never its discipline ([`methodology-top-is-a-last-in-line-signal`](
 
 **LIVE: the Progress view (S425, 2026-10-19; guard `tests/csr_progress.test.js`):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
 
-**LIVE: the List view (2026-11-01) and the Local subjects List (2026-11-03):** verbatim in [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S848)*.
+**APPLIED, the Batch-1 content re-mint (S839, Dec 18); LIVE, the List view (2026-11-01) and the Local subjects List (2026-11-03):** verbatim in [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S848)*.
 
 **In [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md*, *S778* and *S779 checkpoint*:** #4202 and S776's audit (TRVL hold `hunt-subjects-trvl-tour-remint`, recheck 2026-12-13); the #4298 and #4300 lines; Sam's Citrus common-subject batch, LIVE (#4296, S777), with its HELD shells and the 601-row note for his sheet.
 **WEXP cleanup, #4298 to #4416 (S777 to S785):** verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S819 checkpoint)*. **NEXT** stands there: the Hancock WEEX hold's hunt row; A3 is BLOCKED until the ruled list (`wexp_cleanup.csv`) is committed under `kb/reference/` (#4416); then route (a), `d-wexp-a3-route-a-s777`.
@@ -92,7 +90,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 
 ## The misfiled-subject re-mint (S842 dry run #5132; S843 apply #5134; S850 split apply #5204)
 
-**S843 to S862 (the 144 strong moves, #5134; the split list, #5204; the weak-flag list, #5207; the joint read, S861; the 235 `ready` rows, S862):** verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S865 checkpoint)*. Their NEXTs stand there: the rekey, live SELECT and dashboard dispatch after S862's apply; the later split of Evergreen Valley DESGN 31 and Victor Valley CT 119.
+**S843 to S862 (the 144 strong moves, #5134; the split list, #5204; the weak-flag list, #5207; the joint read, S861; the 235 `ready` rows, S862):** verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S865 checkpoint)*; S842's in [the lessons](../../common_subject_code_tab_lessons.md), *Moved from the lane (S849)*. Their NEXTs stand there: the rekey, live SELECT and dashboard dispatch after S862's apply; the later split of Evergreen Valley DESGN 31 and Victor Valley CT 119.
 **RULED (Sam, 2026-12-22 to 25): all 130 held courses,** in `kb/reference/misfile_rulings.json`, moving nothing until the next re-mint. A split ruling carries `parts`, a move may carry `secondary` (the session's call), and a `note` speaks to the re-mint (COUN M1190, INDT M1137, ITIS M1552). The rulings and the rounds in his words: [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S881)*, and [`commons_lessons`](../../commons_lessons.md), *Moved from the common-subjects lane (S867)*.
 
 **LIVE, filed and counted: Sam's Courses rulings (his typed yes, 8:21 AM PT, Dec 27: *"yes on the courses"*, `r-write-the-courses-rulings-sam-2026-12-27`).** 3,674 rulings stand (#5598, #5606, #5607, #5612 and the 451 he saved himself); how each went in: [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880, third checkpoint*. [#5625](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5625) files them, so the job lists stop showing them: 58 more courses fold into a C-ID course (825 in all, 174 stay), and 83 of 84 M-IDs are ruled to retire (`ruled_mids` of `kb/reference/cid_pattern_folds.json`). Nothing is retired and no M-ID moved.
@@ -133,5 +131,3 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 **Then:** the strays Sheet 106 does not cover (86 codes with no checkable answer, and the seven set aside) stay on
 the discipline-blank worklist for a curator; the Commons' remaining Progress
 views (Exhibit, Course, CR) from the same module.
-
-**S842: misfiled common courses:** verbatim in [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S849)*; its apply landed (#5134) and its NEXT is the step list above.

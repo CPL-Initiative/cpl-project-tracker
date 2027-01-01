@@ -1169,3 +1169,22 @@ print "staging holds exactly the rows sent" and `map_data_loads` should gain id
 - **The report reads the same opportunity files the page does.** The adopt catalog and the regional opportunity files
   feed both My College and the report, so the report's "credit ready to adopt" matches what a college sees on its page
   (Chaffey: 23 adopt-now occupations in the browser check).
+
+## Moved from the MAP Custom Reports lane (S881, eighteenth checkpoint, January 1, 2027)
+
+As it stood before 1:15 PM PT. The five pull requests it waits on merged on December 16 and 17, 2026, and the *one of 14* line is on hold.
+
+**IN FLIGHT:**
+[#4957](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4957) (branch `claude/college-activity-goal-stars-s823b`,
+head `3049b98c`), a star per goal and a *Goals met* dropdown; high-risk (`daily-dashboard.yml` runs `college_activity.js`),
+so it needs a Ready line once `test` passes on its head. [#4951](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4951),
+the Veteran Sprint card counting course credit only for Goal 2, waits on tests.
+**APPROVED, NOT BUILT (Sam: *"yes, I like 1 0f 14! and then we can feature the top 10 or so colleges in the state"*):** on
+My College, a line such as *2 stars: one of 14 colleges* with the next star's target, and a top-ten feature (proposed on
+the Veteran Sprint card and the public veteran map). The older *met any one criterion* star shows only when the veteran
+data fails to load; retire it so one star system stands. Unruled session suggestions: star four, credit delivered to
+students who are not veterans; star five, a posted CPL policy, a named contact and current articulations in MAP; show
+only the earnable stars until four and five are defined.
+
+**NEXT:** (1) the Ready line on #4957, then the five merges (#4950, #4951, #4955, #4956, #4957); (2) build the *one of M*
+line and the top ten, and retire the old star;

@@ -1,7 +1,7 @@
 ---
 title: "MAP Custom Reports (3 new) / ITPI automation — lane state"
 created: 2026-08-28
-updated: 2026-12-29
+updated: 2027-01-01
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -89,24 +89,23 @@ credit recommendations on a college's JSTs, uploading JSTs being only step 1 (hi
 **DECIDED (Sam, 2026-12-16): one five-star system.** The first three stars are the three Veteran Sprint goals, the current
 star becomes the first, the bar rises as colleges improve, stars four and five come later (*"i want them to feel good
 about where they are now and brag to other colleges about their stars"*). **DECIDED (S823, his to revise):** the Goal 3
-star at 25% of eligible credit transcribed. **IN FLIGHT:**
-[#4957](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4957) (branch `claude/college-activity-goal-stars-s823b`,
-head `3049b98c`), a star per goal and a *Goals met* dropdown; high-risk (`daily-dashboard.yml` runs `college_activity.js`),
-so it needs a Ready line once `test` passes on its head. [#4951](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4951),
-the Veteran Sprint card counting course credit only for Goal 2, waits on tests.
-**APPROVED, NOT BUILT (Sam: *"yes, I like 1 0f 14! and then we can feature the top 10 or so colleges in the state"*):** on
-My College, a line such as *2 stars: one of 14 colleges* with the next star's target, and a top-ten feature (proposed on
-the Veteran Sprint card and the public veteran map). The older *met any one criterion* star shows only when the veteran
-data fails to load; retire it so one star system stands. Unruled session suggestions: star four, credit delivered to
-students who are not veterans; star five, a posted CPL policy, a named contact and current articulations in MAP; show
-only the earnable stars until four and five are defined.
+star at 25% of eligible credit transcribed. Live since December 17: a star for each goal and a *Goals met* dropdown
+(#4957), and the Veteran Sprint card counting course credit only for Goal 2 (#4951).
+**ON HOLD (Sam, January 1, 2027, 12:46 PM PT: *"the new star system is still draft and only on the college analysis table on
+the cobi dash. I still need to tweak the parameters with the team's input..."*; `r-star-system-still-draft-college-table-only-sam-2027-01-01`):**
+stars stay on the College Activity table, for the team, until he and the team settle the parameters. No other page shows a
+star, a star's target or a line such as *one of 14 colleges*: My College's new page is built without them
+([lane](my-college-action-page.md)), and the Custom Report reads them and states no count. This takes the place of his December 16 yes to the *one of 14* line and a top ten, as
+`r-stars-cut-scores-team-only-sam-2026-12-16` already did. **The parameters the team has to settle,** as the table reads
+them today: star one at Joint Services Transcripts for 75% of veterans, star two at course credit as the basic training
+default, star three at 25% of eligible credit transcribed, star four at four of five doors, star five at two doors and 100
+units. The older *met any one criterion* star shows only when the veteran data fails to load; it leaves when they settle.
 **FINDING (S823): `map_dash_student_totals_daily` carries an ALL COLLEGES row,** so a plain sum doubles the statewide
 figure; it also carries continuing-education and apprenticeship entries. True Dec 16 statewide: eligible 1,763,291 units,
 applied 280,132 (16%), transcribed 118,709 (42% of applied, 7% of eligible). Eligible units cover all CPL students, not
 veterans only. Credit delivered (transcribed over eligible) leaders: Chaffey 58%, West Los Angeles 51%, Palo Verde 44%,
 Cabrillo 42%, Napa Valley 34%, Merced 33%; 2 colleges at 50% or more, 6 at 25% or more, 11 at 10% or more.
-**NEXT:** (1) the Ready line on #4957, then the five merges (#4950, #4951, #4955, #4956, #4957); (2) build the *one of M*
-line and the top ten, and retire the old star; (3) after the next dashboard run confirm on the live page: Applied Rate,
-Next step, the default credit dropdown, the Goal 2 row; (4) `npm run a11y` on College Activity; (5) the unused
+**NEXT:** (1) the star parameters, with the team (on hold, above); (2) confirm on the live page: Applied Rate,
+Next step, the default credit dropdown, the Goal 2 row; (3) `npm run a11y` on College Activity; (4) the unused
 `CHIP_WORDS` in `kb/_sync_map_dash_reports.py` and the old chip wording in `kb/governance_surface_map.json`; College Activity's
 header look landed in #4973 (S826).
