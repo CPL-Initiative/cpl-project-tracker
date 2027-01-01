@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-29
+updated: 2026-12-31
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -41,6 +41,8 @@ umbrella has several
 
 **LIVE: the 20th edition and the MQ view's data (#3726; the MQ view `#commons/subjects/mq`, #3745):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S771 checkpoint)*.
 
+**LIVE (3:23 PM PT, Dec 31, #6044): Sam's ten local subject codes and four subject decisions** (*"Yes, all four"*, `r-four-approvals-subjects-issuer-public-key-sam-2026-12-31`), 54 rows, counted with one SELECT. Ten codes take their common subject, 42 rows for 920 credit courses: AT to AUTO, BA to BUSI, FST to FIRE, CA to CULN, IS and IT to ITIS, HS (Human Services) to COUN, H S and HS (Health Science) to HLTH, ET to ELET. Nine MiraCosta NCART courses go to ARTS and the tenth stays OLAD; Palomar N CTED splits (901 to HLSN, 905 to BSKL); Allan Hancock WEEX takes its title alone. Undo: `kb/migrations/2026-12-31_s881_subject_decisions_dec31_rollback.sql`. **NEXT:** 179 of the 920 courses stand on a common course under another discipline, for the course list; COBIx's next two batches (20 codes, 37 rows, 849 credit courses) wait for Sam's word, asked at 3:05 PM PT.
+
 **RULED (Sam, 2026-11-23).** `r-csr-codes-settled-on-list-confidence-not-confirmation-sam-2026-11-23`: every MQ
 discipline takes a code without waiting for a course; a code on the list is settled; confidence informs, and a person
 looks only at a low one; Sam changes a code with a note on the CSR tab; a check flags a collision. It supersedes item 6
@@ -67,12 +69,10 @@ experience), never its discipline ([`methodology-top-is-a-last-in-line-signal`](
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
 (local codes confirmed by a person) needs the confirms synced to a committed file.
 
-**The definition of complete (Sam, 2026-11-23, `r-csr-codes-settled-on-list-confidence-not-confirmation-sam-2026-11-23`):**
-every MQ discipline carries a Common SUBJ on the list, the code follows the authority rule, and no code sits on two
-disciplines; a person looks only at a code of low confidence. It replaces the confirmation bar of Sheet 99 card 1
-(2026-10-19). That definition and the measured state of 2026-10-19 and 2026-11-04 moved verbatim to
-[`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S717)*.
-Measured 2026-11-23 at #3726: 251 of 251 carry a code (164 Confident, 84 Likely, 3 Leaning), none on two disciplines.
+**The definition of complete (the same ruling):** every MQ discipline carries a Common SUBJ on the list, the code follows the authority
+rule, and no code sits on two disciplines. Measured 2026-11-23 at #3726: 251 of 251 carry a code (164 Confident, 84 Likely, 3 Leaning).
+The bar it replaced and the earlier measures: [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from
+the lane (S717)* and *(S881)*.
 
 **The machine side (`kb/_csr_trail.py --latest` daily, `kb/_apply_canonical_subj4.py`, the C-ID index) and the Commons row (`row_subjects` in `kb/_build_commons_status.py`):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
 
@@ -84,10 +84,6 @@ Moved verbatim to [`docs/common_subject_code_tab_lessons.md`](../../common_subje
 the lane (S717)*; the 2026-11-23 ruling replaced its steps 4 and 5 (a code waited for a course). Still open from it:
 the AGRI residual (404 identities; a Jev sitting proposes a family each, Sam confirming) and the stray identity codes.
 
-## Sheet 99's six rulings (Sam, 2026-10-19), all applied
-
-Their record moved verbatim to [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S577)*.
-
 ## The stray codes and the title hunt (S730, Sam, 2026-11-25)
 
 The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-25`, `p-subject-title-carries-its-source-sam-2026-11-25`, the runners' title hunt #3832, the 0-100 rescore, the apply #3853 with its restore file): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S749)*. **NEXT:** file common subjects for the 35 held and the 50 under 90 (`kb/subject_title_hunt/20261125_stray_codes_a_person_picks.md`), then rerun the dry run for the rest.
@@ -97,7 +93,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 ## The misfiled-subject re-mint (S842 dry run #5132; S843 apply #5134; S850 split apply #5204)
 
 **S843 to S862 (the 144 strong moves, #5134; the split list, #5204; the weak-flag list, #5207; the joint read, S861; the 235 `ready` rows, S862):** verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S865 checkpoint)*. Their NEXTs stand there: the rekey, live SELECT and dashboard dispatch after S862's apply; the later split of Evergreen Valley DESGN 31 and Victor Valley CT 119.
-**RULED (Sam, 2026-12-22 to 25): all 130 held courses** (`misfile_held.json` order; #5309 to #5324, #5389 for 110 to 114, *"courses fine"* on 2026-12-25 for 115 to 119, *"Yes on 120-125"* for 120 to 124 and *"Y all"* for 125 to 130, the same day), in `kb/reference/misfile_rulings.json`, moving nothing until the next re-mint. A split ruling carries `parts`; a move may carry `secondary`; any row may carry a `note` for the re-mint (COUN M1190: Moreno Valley HMS 37 may be its own course; INDT M1137 bundles A+, Network+, Security+ and Server+; ITIS M1552 holds four Fullerton courses). Secondaries are the session's call. Item 73 (Cuesta ATCH 147, CTCH 247) is confirmed as recorded. The rounds in his words: [`commons_lessons`](../../commons_lessons.md), *Moved from the common-subjects lane (S867)*.
+**RULED (Sam, 2026-12-22 to 25): all 130 held courses,** in `kb/reference/misfile_rulings.json`, moving nothing until the next re-mint. A split ruling carries `parts`, a move may carry `secondary` (the session's call), and a `note` speaks to the re-mint (COUN M1190, INDT M1137, ITIS M1552). The rulings and the rounds in his words: [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S881)*, and [`commons_lessons`](../../commons_lessons.md), *Moved from the common-subjects lane (S867)*.
 
 **LIVE, filed and counted: Sam's Courses rulings (his typed yes, 8:21 AM PT, Dec 27: *"yes on the courses"*, `r-write-the-courses-rulings-sam-2026-12-27`).** 3,674 rulings stand (#5598, #5606, #5607, #5612 and the 451 he saved himself); how each went in: [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880, third checkpoint*. [#5625](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5625) files them, so the job lists stop showing them: 58 more courses fold into a C-ID course (825 in all, 174 stay), and 83 of 84 M-IDs are ruled to retire (`ruled_mids` of `kb/reference/cid_pattern_folds.json`). Nothing is retired and no M-ID moved.
 
@@ -105,7 +101,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 - **Cards that hold two courses (Sam, Dec 28: *"y all"*, *"Move 31 to 60"*, *"Move 61 to 90 and 564"*; `r-two-course-cards-1-to-30-move-sam-2026-12-28`, `r-two-course-cards-31-to-60-move-sam-2026-12-28`, `r-two-course-cards-61-to-90-and-564-move-sam-2026-12-28`).** **91 numbers are live in the table:** 278 courses on 71 cards go to the home shown beside each ([#5705](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5705), `kb/_two_course_moves.py`; applied by [#5708](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5708)). They are 205 rows of `kb_curation`, each the row a person's own Move writes, no M-ID minted or retired, one undo beside the SQL. A course with a C-ID of its own, or one a person placed, stays. On the pages, the program pages ([#5712](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5712)) and SkyView's map ([#5719](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5719)). **The whole list is 1,926 groups, 4,437 courses. All 291 of the surest are read by hand:** 277 hold (759 courses, 108 colleges) and wait for Sam's yes, asked Dec 28; 14 wait for a better home, six of them for Sam, since a person placed a course there. **NEXT:** on the yes, the plan for exactly those 277 and the list on `main`; then thirty at a time. Left of `goes_stale`: the C-ID folds, ten descriptions, three credit records (REAL M1036, REAL M1011), *Verified* on HIT 103 X and MATH M1190, and the titles that no longer fit, to Sam in one list.
 - **301 titles, all answered by Sam (Dec 28):** 287 take the title most of their courses use; 14 stay (ten fire titles, KINE M1213, ENGL M1350, CRIM M1097, ITIS M1090; `r-301-m-id-titles-answered-sam-2026-12-28`). Live ([#5680](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5680)). **ENGL C1000E has its own card (#5865):** two official numbers never fold together. **NEXT:** to Sam, the eight *Programmable Logic Controllers* M-IDs beside C-ID EET 140 X.
 - **NEXT, for a person:** five courses still open (Santa Rosa EMC 162, Palomar WTE 272, San Bernardino WST 62, Reedley MUS 21, Copper Mountain CS 086A); two emptied M-IDs (ARTS M1265, MUSI M1326); three folded courses that stand under two control numbers each and take one (Glendale CSIS 194, Los Angeles Trade-Tech OPMA AP704, San Bernardino SOC 141H); and two titles that say the opposite of their courses: PHIL M1056, *Great Religions of the Eastern World* (four of its eleven courses teach Eastern religions, six Western ones), and FTVE M1060, *Introduction to Digital Filmmaking and Video Production* (its courses teach the intermediate level).
-- **A songwriting title alone decides nothing ([#5645](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5645)):** Sam ruled MUSI M1405, *Songwriting 1*, Music, and MUSC M1014, *Contemporary Songwriting*, is Commercial Music, so MUSI M1545, M1550 and M1621 wait for a person. The five colleges' courses in MUSI M1405 also fold to C-ID CMUS 150 X: look at it with the 83 retirements. Rule W still accepts KINE M1663 wrongly, and its tracked row stays open.
+- **Songwriting, for a person:** MUSI M1545, M1550 and M1621, since such a title alone decides nothing (#5645); and, with the 83 retirements, MUSI M1405's fold to C-ID CMUS 150 X. As it stood, with Rule W's open row: [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S881)*.
 
 **ON HOLD until Sam says go (2026-12-26):** the 83 retirements and the re-mint of the 130 ruled courses under the playbook. A course keeps only its main subject unless a certificate in the other field asks for it (he put *Advanced AutoCAD*, `ARCH M1009`, under Drafting/CADD and Architecture). First add CNMH, DSPN and UAS Technology to `kb/reference/mq_disciplines.json` (none is there). DENT M1001 and M1002, merged into Merritt's radiology cards RADT M1087 and M1088, are a split candidate. The item as it stood, with SLPA M1042/M1043: [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880 checkpoint*.
 
@@ -128,7 +124,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 
 **In [`roadmap_archive_8`](../../roadmap_archive_8.md), verbatim:** **DECIDED** `d-step-b-owner-courses-bot-2026-11-20` (*S745 checkpoint*); for a curator, the five cross-discipline merges and the two ENVR merge candidates (S433, #2278; *S736 checkpoint*).
 
-**Sheet 107 cards 1-3 (S436, 2026-10-20), applied:** the record moved verbatim to [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S577): Sheet 107*.
+**Sheets 99 and 107 (Sam, 2026-10-19 and 20), applied:** their records, verbatim in [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S577)*.
 
 **The quarterly routine and the C-ID source (S433, #2279; the 20th-edition baseline, #3744):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
 

@@ -393,3 +393,141 @@ Paragraphs as they stood in [`program-requirements-harvest`](reference/lanes/pro
 - **PROGRAM OUTCOMES, seven rounds, are LIVE;** round 7: 520 on 128 programs at 28 colleges (#5940, #5943). A round only adds; its `_rollback.sql` takes it back. **NEXT:** Barstow 39360 and 41251, Folsom Lake 15382 and 32474, Modesto 06683 and Calbright 46480 print outcomes our records lack; then Cerritos's 13 unread pages. **Load College of the Desert (20 records), Berkeley City (19976) and Monterey Peninsula (40936) by control number alone:** a whole-college load would post 22 committed records that hold no live row, course or outcome. Southwestern and Clovis refuse the read, and nobody asks again; North Orange stays Sam's; the rest wait in `rechecks` (`kb/program_outcomes_leads.json`) for the 2027-28 catalogs. Rounds 1 to 5: [`roadmap_archive_12`](roadmap_archive_12.md), *S880, tenth checkpoint*.
 
 - **Colleges that print their own CPL standing beside each course:** Madera (*Credit for Prior Learning Addendum*, kept as `cpl_addendum`; its report 511), San Jose City (report 276, 845 rows) and Las Positas (*CPL Request*, 517, 944 rows). None is read whole or shown yet; it would say which courses each college has opened to CPL. **To tell Sam.**
+
+## Moved from the lane (S881, ninth checkpoint)
+
+Paragraphs as they stood in [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md) until December 31, 2026, 3:45 PM PT, word for word, with their links pointed from here.
+
+- **OUTCOME LISTS SHORTER THAN THE PAGE'S:** 112 program records at nine colleges, 46 of them Antelope Valley's and 27 Glendale's (COBIx's count, #3358, December 31). COBIx builds one round from the printed sets on file, with no new read; a match under 80 keeps its flag and its confidence, and a session runs the load.
+
+- **The mark for a shortened page holds only while the record is filed from that page** (#5985, `other_page`): 78 programs lose it. **NEXT:** #6009 (open) rebuilds `cpl_pathways_roep_data.js`, then the display step writes the 78.
+
+- **A record that holds outcomes shows no note that its page prints none** (#5960): `beside_outcomes()` in `kb/reader_notes.py`; the record keeps the reader's words (`tests/reader_notes_test.py`).
+
+- **A load posts only what a college lacks** (`kind=missing` in `.load`, #5992): the SLO list a page shows stays the one it shows, every skip is named, and a college's own objectives take the statewide outline's place. Each row carries a flag and a confidence (#5999).
+
+- **Live, December 31, each counted with one SELECT** (rows added, objectives / SLOs): Fresno City 230 / 228, Cabrillo 1,525 / 364, Columbia 519 / 105, Lake Tahoe 879 / 468, Modesto 1,200 / 315, Los Medanos 83 / 212, Chaffey 104 / 104, and Mission's first 400 rows. Receipts: #6022, #6031, #6038.
+
+- **NEXT to load:** Mission's rest (#6030), San Joaquin Delta (read 53032950678; #6040 first), Diablo Valley's SLOs alone (its outlines print no objectives), then San Jose City, Contra Costa, Siskiyous and Cerro Coso. **On the college:** Los Rios, Southwestern, San Bernardino Valley, San Francisco, Feather River.
+
+- **Outlines on their own course:** twelve rows went home (#6003, #6008), and 678 rows at nine Los Angeles colleges left another course's page (KIN 386-1 had been filed as KIN 301-1; #6014, #6019). One outline that names several courses loads for each (GEOG 16ABC; #6021, flag `family_outline`). **NEXT:** 28 lists that hold topics in place of objectives (#6040, then six small rereads).
+
+- **The queue offers Fresno City, Chaffey, Evergreen Valley, Madera and Imperial Valley again** (#5996), 524 courses: one sampled page no longer closes a college's site.
+
+- **Source links open pages meant for readers** (#5993): a report is linked only where its college's list marks it public (`outline_links.js`, by `kb/_build_outline_links.py`), an eLumen source links the college's public page, and a report no list covers is named without a link.
+
+- **Waiting on the college:** Los Rios (4,249 courses; its robots.txt closes the outline site), Southwestern and San Bernardino Valley, whose three letters are with Sam; Evergreen Valley, whose objectives sections are empty. Hartnell prints none.
+
+**NEXT, the standing queue behind it** (Sam's work order of Nov 20 ranks collection by the M-ID cards each fix unblocks, `r-collect-for-mids-work-order-sam-2026-11-20`: outline fills first, program records second, **DECIDED** `d-mid-ranking-orders-lane-1-s690`; every block is listed until the Commons shows it, `r-a-block-is-a-block-sam-2026-11-21`; never force a re-extraction blind, never rerun an unexplained read or load, the conductor alone writes `.apply`). The list as it stood, with its pointers and slugs: [`roadmap_archive_12`](roadmap_archive_12.md), *S880 checkpoint*. Still open in it:
+
+- **Program loads:** PR 6 (105 found pages the finder refused), PR 12 (`ncl_lookup` on PDF captures, the 9 `held_for_person` records), PR 16 (the census's `COCI_ONLY` and stalled counts); keep-better before every `step=reread`.
+
+- **The title-and-award lookup:** the smaller colleges, then the 35 whose route is a PDF; Taft's two child pages (#4020); a pin for Santa Monica 45012, whose record stands at confidence 10.
+
+- **Records:** Diablo Valley 39775 and Porterville 33085 under `state_course_not_on_page`; the Porterville 06773 guard first (`f-porterville-06773-flips-on-reconcile-s731`; no Porterville reconcile before it).
+
+- **Reader changes:** Los Angeles Pierce 19181, Grossmont 21402, Sierra's `or_units` (40181, 31922, 31923).
+
+- **Eight hunt rows Sam owns** (recheck was Dec 9), named in [`roadmap_archive_8`](roadmap_archive_8.md), *(S754 checkpoint)*.
+
+## Moved from the lessons document at S881's ninth checkpoint (December 31, 2026)
+
+The two sections below stood in [`program_requirements_harvest_lessons`](program_requirements_harvest_lessons.md), and moved here word for word when that file passed its size.
+
+## Moved from the lane (S741 checkpoint, 2026-11-27)
+
+Verbatim from `docs/reference/lanes/program-requirements-harvest.md`, as the lane stood before the S741 checkpoint (relative links re-pointed to this folder); the lane keeps the current text.
+
+**Display build `9e28519af71f` is live, confirmed by its closing count** (S740, #3886 `0017cd97`; 18,743 rows; the gate at Glendale 45829454750, 242 rows, then the whole build 45830104263): 18,743 rows at the build, the same 32 at older builds and none without a display. The confirming read pages by key, never by offset (**DECIDED** `d-display-keyset-confirm-s687`). The census after it, run 45833723371 on `main` (14:03Z): 15,610 of 20,282 active programs pass, 4,082 have no passing record, 590 are collected with a named gap; the closing census: handoff 741.
+
+**S740's posts** (`m-collection-s740`; #3886 `0017cd97` merged; the land #3892 carries all five working branches): 82 records collected (79 at 16:30Z) for under $2 of paid reads: passing by reread or load (Cerritos 2, Copper Mountain 3, Santa Ana 4, San Jose City 11, Solano 6, San Bernardino Valley 2, Los Angeles Trade-Technical 41150) and named gaps by guarded plans (s740a to s740j 23, s740c1 to s740c6 18, s740r2 7, s740r3 1, s740r4 1), plus one registry row (s740r1: Copper Mountain's catalog address moved to the reissue). New code: the kind `units_within_printed_range` (50) in `kb/_program_named_gaps.py`, filed only by reviewed key lists (`f-units-within-range-by-key-only-s740`); Copper Mountain's and San Jose City's cited `course_renumbers` and `course_units` steps; the reread runs `kb/_program_reread_keep_better.py` first (`p-reread-posts-raw-reconcile-keep-better-first-s740`). No outline rows. Each count and run id, and the holds by key: lessons, *S740*.
+
+**Decisions of S740** (the conductor's, each reversible; rows in `cpl_memory`, one line each in handoff 741): **DECIDED** `d-waived-course-counted-at-range-top-s740`; **DECIDED** `d-copper-mountain-registry-moves-to-reissue-s740`. S739's and the older decisions stand: lessons, *Moved from the lane (S740 checkpoint)*, *(S739 checkpoint)*, *(S731 checkpoint)*, *(S727 checkpoint)*, *(S721 checkpoint)* and *(S720 checkpoint)*, and lessons archive 9, *(S714 checkpoint)*.
+
+**NEXT, in order** (Sam's work order of Nov 20 ranks collection by the M-ID cards each fix unblocks, `r-collect-for-mids-work-order-sam-2026-11-20`: outline fills first, program records second, **DECIDED** `d-mid-ranking-orders-lane-1-s690`; every block is listed until the Commons shows it, `r-a-block-is-a-block-sam-2026-11-21`): (0) Standing, each with its slug: lessons, *Moved from the lane (S740 checkpoint)*, NEXT (0), and [`conductor_mode`](conductor_mode.md). The ones that bite first: never force a re-extraction blind (`d-rccd-pilot-no-blind-force-s671`) and never rerun a read or a load whose result is unexplained (`d-west-valley-no-blind-rerun-s727`); read a PR's whole thread before its merge or any apply of a file it carries (`p-apply-before-thread-read-s685`); a records change reruns both Commons builders (`p-check-generated-misses-commons-data-s697`); the conductor alone writes `.apply`, after an APPLY verdict and a clean pre-read (`d-conductor-owns-applies-s720`); a worker's push counts once `git ls-remote` shows its head (`p-worker-push-proved-by-ls-remote-s731`); a scorer change gets an Opus reader and a statewide self-recall that counts what the rule joins (`p-pooled-change-opus-reader-recall-s731`); the rest of S731's and the older ones, in the moved text. S739's: fetch `main` by name before any worker starts, since the shared clone's `origin/main` can be days stale (`p-shared-clone-origin-main-stale-s739`); a new CI test step with the docs-only skip needs its line in `tests/lints_docs_only_skip.json` (`p-new-ci-step-docs-only-skip-needs-list-s739`); an older plan's test that pins posted runs takes `skip=` for the later plans that post on top (`p-older-pile-tests-pin-runs-later-plans-move-s739`); applied plans land apart from the working branch (`d-land-applied-piles-apart-s739`). (1) **Outline readers** (step 11, [`scheduled_sessions`](scheduled_sessions.md)), by the M-ID cards each improves (`f-outline-ranking-s691`): the queue is empty until a census, a harvest capture or a verdict row changes; De Anza, Palo Verde, College of Marin and Antelope Valley each wait on a reader; the standing test in `course-outcomes-load.yml`, the staff-names question and the 12 still-taught hand-ins: lessons, *Moved from the lane (S727 checkpoint)*, NEXT (1). **For a person:** delete the 30-day artifact `course-outcomes-45026998155-part1`, whose shape-trial pages print an Originator's name (`p-lan-not-outcomes-only-filed-names-s703`). **Golden West's 476 header rows** (`f-golden-west-476-header-rows-s690`; plan on `claude/s690-goldenwest-header` 0995d8b5) wait on a plain session's review. (2) **The display build** carrying S740's records, once no apply is in flight, gate college Glendale, then `harvest-gap-census.yml` on `main`. (3) **Lane 1** (free page reads first; a paid read with `only=`, at most $5 a college on the estimate): the kind `units_within_printed_range` is on `main` and files only by a reviewed key list, each key with a second reader (`f-units-within-range-by-key-only-s740`): Santa Ana 31859 and 21789, Copper Mountain 43854, San Bernardino Valley 35833, and Shasta 32162 (held on the own-page guard); Copper Mountain 14737 and 20094 (`total_differs`, 54.6 against 56, its own procedure's to file); San Diego City 22367: rule B of the reader's page checks reads its entry as descriptions, because its own "Courses" child page prints four course descriptions, so a reader change with its self-recall and a second reader comes first, then one 91-minute capture (`f-rule-b-refuses-san-diego-city-22367-s740`); Santa Ana 12242's long read and Orange Coast 03954, 08664 and 31217's read: their results are in handoff 741's *Pending*; Ventura's read behind a second reader of its `tabs_with_prose` opt-in (`sources_from=45853684392`, `only=35654,37415,44994,44995,40179,06948,08253`, `force=06948,08253`, then its reread); Norco's 11 (a curriQunet reader change: the capture text drops where a "Select one" group ends) and 30061 (a paid reread). Reader and scorer changes, each with a second reader: El Camino 19861, 19866, 38948 and 43993 (the Acalog road never reads `site_pages`), Cuyamaca 18634 to 18636 (the capture window opens below the page title) and 18637 (`page_is_own` compares "Science" with "Sciences"), Modesto 35127 (two learner paths, no kind), Cosumnes River 33542 (`OPTION_PART` misses "OPTION II"), Coastline 43057 (the title rule binds legacy 33014), Reedley 30465 (rule A), Los Angeles Pierce 19181 (number runs), Grossmont 21402, Cuesta 43053 and 41744 (paired halves as alternatives). Held as before: West Valley 35588 (its extraction overran the model's output limit even in two parts); Southwestern 32693 and 36634 and Pasadena City 31599 (rule A refuses each page's heading: a reader change and a second reader); the eLumen follow-up's rest (Antelope Valley 16468 keeps its sister-page record; 02139 and 20148 read unequal, collected with no gap; Mission College's 8 binds move at its next capture, `f-mission-binds-move-s727`); Porterville 06773 keeps s721c's gap, and no Porterville reconcile runs before (6)'s guard. Then a fresh census's wave, read against the programs it relists (`f-census-ignores-college-named-gaps-s727`). College of the Desert's 23 stay behind robots.txt and its 8 keep their gap (`f-desert-prior-catalog-behind-robots-s689`). (4) **Saddleback's `repeat` steps** are live and passing (land 3, S731); before Saddleback's next read, put `units:?\s*2(?:\.0+)?\s*` before the code, drop the second step and rerun the recall (`f-saddleback-repeat-window-s731`). (5) **Lane 2, cheap piles** (each hold by key, with its reason, in lessons *S740* and its plan's receipt): not the program's own page (Shasta 32162, 18625; American River 39731, 39732; Long Beach City 37213; El Camino 19883; Butte 14583; Santa Monica 43767) and no proved live run (Gavilan 08464; Cabrillo 11293, 45306; El Camino 19857; Contra Costa 01400, 40761; Santa Monica 21026) wait on a reread or a page pin; not collectable (Los Angeles Trade-Technical 31280, 45285; Santa Barbara City 30746); no kind true (Gavilan 45357; El Camino 31319, 42541; Contra Costa 33660; Butte 01312; Santa Barbara City 43553); the "Recommended" wording rule (Cabrillo 06352, 06380, 06381, 44992); closed-list rescores (Fullerton 33680, 42143; Santa Barbara City 32775); Glendale 44488 stays held (the college's call) and 45068; Orange Coast's other ten keep s739j's reasons. Next: the rest of S720's and S721's holds (Fullerton 7, City College of San Francisco 9, College of the Sequoias 2, East Los Angeles 6, Porterville 4, Butte's others, Orange Coast 08626, which sits on the wrong page, `f-occ-08626-wrong-page-s727`), then a fresh census's piles. Santa Barbara City 05934 keeps its hold (`d-sbcc-05934-keeps-hold-s727`). Los Medanos stays parked. (6) **The night's one follow-up** (after the waves): first, before any Porterville reconcile, keep the filed arithmetic for a `GAP_HELD` record (`kb/_program_requirements_college.py`, about line 7884), with a test that 06773 still fails (`f-porterville-06773-flips-on-reconcile-s731`); then S731's four: "LIST A" then "LIST B CONTINUED" still joins (`f-continued-heading-list-b-joins-s731`), the waiver shape misses six (`f-waiver-shape-misses-six-s731`), a read whose price step holds a partial capture fails or says so (`f-green-read-files-only-preview-s731`), and the pile guards' cast-error abort with `js-tests.yml`'s Long Beach City comment (`f-follow-up-minors-s731`); El Camino 02487's stale pass by its committed `was` step (`f-elcamino-02487-stale-pass-s739`); Shasta 30580 beside 43618 (`f-shasta-30580-shares-43618-list-s739`); the four new named-gap labels `catalog_list_differs`, `certificate_names_the_major`, `list_printed_as_number_run` and `catalog_renumbered`, each with a census match and a recall test (`f-four-new-named-gap-labels-s739`); confirm the heading-apart fix and its Palomar-shaped guard landed (`f-heading-apart-both-awards-s739`). S740's: the Solano, San Bernardino Valley and San Jose City minors (`extracted_run` str to int on restamped records; the page words live only in test strings; 42041's evidence says Human Services sits on p.303 where 08337's note reads p.304; San Bernardino Valley 04873, 04894, 17829, 22784, 22821 and 39483, Solano 30184, 30185, 43134, 38591, San Jose City 18449 and 38499 by their holds in lessons *S740*); the LATTC and S727 Shasta test edits tied to the S740 receipt; Butte 33579's sentence; Copper Mountain's stale `named_gaps_s739.json` row for 43132 and the CDEV C1000 "ECE-010A + ECE-010B" pair. Then the older items, each with its slug (S713's list, SDCCE's 6 SLO-label rows first; COBIx's `f-cobix-minors-s713` and `f-cobix-minors-s714`; Cerritos 35166's pin; the free rules; S721's minors; S727's three): lessons, *Moved from the lane (S731 checkpoint)*, NEXT (6). (7) **Older levers and holds** (City College of San Francisco's 20 unnamed and its Cal-GETC dry run, a plain session's; MiraCosta 36144 and 36171, a wider text window; Fullerton's 15 off their own page; Sacramento City 07334; Cosumnes River 35364; Las Positas 01037, 09227; Antelope Valley 39295; Santa Rosa Junior 06566, 32298; Glendale 38973 to Copper Mountain): each with its slug, lessons, *Moved from the lane (S727 checkpoint)*, NEXT (3), (6) and (7). (8) **The printed-course files** (`m-printed-catalog-courses-s690`, **DECIDED** `d-course-rows-gzipped-s690`): 17,341 printed courses at 16 colleges; no committed pipeline yet fills an M-ID card's missing description from them (lessons archive 8, *Moved from the lane (S703 checkpoint)*). (9) to (16), the older queue, from Lassen's structured fields ([`reference/roep_display_structured_fields_design`](roep_display_structured_fields_design.md)) to #3465's `spent_usd`: lessons, *Moved from the lane (S720 checkpoint)*. **For a person:** the artifact above (S703); the records s727f held, each reason in its receipt: Santa Monica 03281, Glendale 44488, Clovis 36326 and 39539, East Los Angeles 33013, Los Angeles City 32832, Cerritos 44984 (a reload); and Los Angeles Mission 44849 (no live row). Older lists: lessons, S653, S666, *Moved from the lane (S684 checkpoint)* to *(S731 checkpoint)*.
+
+## S741 (SkyWillet, the CPL Queue routine's 06:12Z collection run of 2026-11-27): 52 records, the display build, three reader changes, the keep-better ranking, the degree-floor steps, pins
+
+A conductor run for collection only under Sam's routine prompt of 2026-11-17 and COBIx's brief on #3358, served by Opus 5.5
+(the routine's form names Fable 5.2). One writer (no `list_sessions` or `get_trigger` here). Handoff 742 holds the
+declaration, the college split, every split change with its time and every reader's verdict. Sam spoke no word in this
+session. Census on `main` after the display build (45959377512, 07:38Z): 15,642 of 20,282 active programs pass, 3,996 have
+no passing record, 644 are collected with a named gap; the closing census: handoff 742.
+
+**Merged.** #3900 (`2d0fa074`, 07:07Z), the repair of `main`'s red `test`; #3898 (`de24433f`, 07:34Z), the display build
+`a143061a2ae2` (18,746 rows; the gate at Glendale 45951236087, then the whole build 45951699122). The land
+`claude/s741-land` carries `keys`, `readers`, `piles` and the three sibling branches (`s741-keys-sbvc`, `s741-keys-cuy`,
+`s741-readers-norco` and `s741-readers-sdcity`).
+
+**What ran.** 52 records collected and live: 28 passing, 24 named gaps; paid reads about $3 on their estimates.
+- **`keys`** (17): the kind `units_within_printed_range` by reviewed key lists, each with a second reader: Santa Ana 31859
+  and 21789 (s741k1); San Bernardino Valley 35833 (s741k3, with 22784 `waived_course_counted`); Copper Mountain 45594
+  (`units_within_printed_range`), 14737 and 20094 (`total_differs`), 14710 (`lists_not_closed` on p.78's own sentence,
+  reversing S740's hold), s741k2; Solano 30184, 30185 and 38591 (s741k4, `total_differs`). Two per-college reconcile steps,
+  `degree_total_minimum`: Copper Mountain from "MINIMUM DEGREE UNITS" (43854 and 14751 pass; the real run flags 9
+  records) and Cuyamaca from "Complete 60 transferable units" (18634, 18635, 18636 pass; recall over 180 records: 4
+  flagged, right 4, wrong 0). San Bernardino Valley 22821 passes by a `site_pages` pin and a paid read (45960735042, 7 of 7
+  placed, 20 against the printed 20).
+- **`readers`** (20): rule B's `entry_less_descriptions` (San Diego City 22367 passes: 24 against 24 from its own entry,
+  read 45960365618, load); `window_keeps_tabs` (Ventura 06948, 08253, 35654, 37415, 40179, 44994, 44995 pass at read
+  45964322406, reread 45969224515; 7 of 174 pages move); `cq_group_ends` (Norco: 74 of 185 pages carry 107 group-end
+  lines, no filed program moves); keep-better's ranking (below). Norco: 30061, 30091, 33751, 33854, 40079, 41680, 44792
+  pass (read 45964327019); plan s741r1 filed 32830, 37311, 44961 (`ge_units_not_read`) and 39998, 40064
+  (`noted_figures_differ`) as named gaps (migrate 45971839433).
+- **`piles`** (15): s741a Shasta 32162 under the new own-page form `own_lines`; s741b Orange Coast 08628, 19473, 19474
+  (passing by a rename) and 08664; s741c El Camino 31319, 42541; s741d East Los Angeles 38168 (its `plan_code` rule
+  holds for 90 of 92 headings, pinned); s741e Contra Costa 01400 and 40761; s741f Orange Coast 32790. Site and pdf pins
+  bound American River 39731, 39732 (reads 45962123468, reread 45963855075; $0.16) and 39341 (read 45970104024, an upgrade
+  from a wrong-page gap, not counted), and Fullerton 36798 and 35174 (read 45968499315). Step 3 over its colleges filed
+  nothing (16 discontinued flags, none new; the units rules' dry run moves 0 rows).
+- **Readers** (Sonnet for plans, Fable 5.2 for shared reader code): every plan had an APPLY or GO before the conductor's
+  clean md5 pre-read and apply, one apply in flight at a time.
+
+**Decisions (the conductor's, each reversible).**
+- `d-reread-before-rebuilt-plan-s741`: the Copper Mountain step's reconcile 45957316339 re-filed 14710, 14737 and 45594, so
+  s741k2's plan test failed at that head; the reread of the reconciled run came first, then s741k2 was rebuilt on its
+  rows for its second and last round.
+- `d-shared-reader-change-reader-on-fable-s741`: a shared reader-code change gets the collection model (Fable 5.2) as
+  its second reader; Sonnet stays the plan reader, Opus stays for workers that write shared data or change an apply, under
+  Sam's cost rules of 2026-11-25.
+- `d-crc-filing-parked-for-moved-pdf-s741`: Cosumnes River's reconcile 45972311864 passed 33542 by OPTION_PART, but the
+  college's compiled PDF repaginated (Marketing p.474 to p.473), so the fresh capture moves 04596 and 35899 and two S739
+  tests go red. The filing is parked on `claude/s741-keys-crc` and reverted on `claude/s741-keys`.
+
+**Patterns and pitfalls.**
+- **`p-noncredit-test-injected-key-collides-with-live-save-s741`:** `tests/subject_decisions_noncredit_test.py` injected a
+  Los Angeles Pierce OLD noncredit save and assumed it adds one applied decision; the sync then carried a person's save of
+  that very key (2026-11-26T17:06Z), `lints (6)` went red on `main` at the daily run of 06:26Z, and every PR's `test` runs on
+  its merge with `main`. #3900 expects one more only while no live save holds the key.
+- **`p-conductor-apply-from-detached-head-s741`:** the conductor's apply worktree had checked out the worker's branch name,
+  so its pushes moved the worker's local ref. The conductor applies from a detached HEAD and pushes `HEAD:<branch>`.
+- **`p-migrate-queue-global-pending-cancels-s741`:** the migrate queue is global: a second pending run cancels the first,
+  so s741a, s741b, s741c and s741k2 ran one at a time (45960496863, 45960762506, 45960978175, 45961174423).
+- **`f-ela-committed-passes-live-older-s741`:** ten East Los Angeles records whose committed file is the reconcile
+  45176404274 sit live on older runs, eight passing in the committed files (35087, 35088, 35888, 37510, 38337, 41132, 43725,
+  45987), so the census counts them passed where the live table may not. Keep-better refuses "(Academic Plan E002456C)" as a
+  generic heading, though it carries the record's own number.
+- **`f-keep-better-major-equal-rank-s741`:** keep-better ranks an "incomplete, major equal" re-read above a filed "unequal"
+  (210 such records statewide), but only where the filed record's own major is not equal: a re-read that lost the GE units
+  would otherwise beat a filed record holding them (79 filed records at 27 colleges are unequal at the degree with the
+  major equal; all 79 keep their filed record under the fix).
+
+**Holds, by key** (each needs shared code or a person): San Bernardino Valley 17829 (the reconcile ranked below the filed
+record; the new ranking may admit it), 04873 (the page lists fewer courses than its lists ask), 04894 (the scorer adds MUS
+141X2 and MUS 241X2 at 1.5 where the heading's pair totals 2), 39483 (no reading adds to the printed 27-30); Solano 43134
+(the state lists World Languages A.A. twice: a person's); San Jose City 18449, 38499; Cuesta 43053 and 41744 (recipe:
+`pair_read_as_alternatives` for AVMT 110 and 120); San Diego City 38732, 22352; East Los Angeles 02456, 35088, 35888, 37510
+and Santa Monica 43767 (keep-better says no dispatch); `piles`' pins awaiting free captures (Butte 14583, Orange Coast
+08663 and 08626, El Camino 19883). Parked branches: `claude/s741-keys-wordtest` (`302c12c5`, the 18637 plural fold; recall
+44 right, 0 wrong at 24 colleges; unreviewed) and `claude/s741-keys-crc` (`49e6c644`).
+
+**Readers' MINORs** (for the follow-up): window floor `at - a <= VISIBLE_KEPT_MIN + len(VISIBLE_CUT)` (NIT: 2,501 to 2,561
+visible characters ahead of the panels cost up to 38 tab characters); OPTION_PART ranges ("Option II-III", "OPTION VI-B") and
+"Option Mix" in the none list; 22784's words "from zero units" where its page prints no "0-4"; 38591's notes say its section
+is cut off; 30184's hedged note; 31859's printed low end reachable only through cross-list options the blocks do not
+encode; rule B's recall test counts reach, not what it admits; no test pins American River's Level I and II windows or
+Fullerton's two; Imperial Valley 01873 moves fail to pass at its next rescore; the Spend builder misses American River's
+first read 45962123468 ($0.156), overwritten by a later summary; Norco has no `statewide_cal_getc` entry; Victor Valley
+04967's tabs sit past the cap; 26 curriQunet catalogs await a capture for group-end counts. The OPTION_PART scorer change
+(recall over 18,970 records: 4 newly named, 2 parts moved, 0 pass to fail) needed `tests/program_piles_s740_sbvc_test.py`
+repaired, since it refused 22784 once s741k3 posted it.
