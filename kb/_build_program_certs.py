@@ -153,7 +153,7 @@ CERTS = [
     ("uscg", "U.S. Coast Guard license", "U.S. Coast Guard",
      _c(r"\bCoast Guard\b[^.;]{0,40}\b(?:licens|credential|certif)", I), None),
     ("cdl", "Commercial Driver License", "California DMV", _c(r"\bCommercial Driver'?s?'? License\b|\bCDL\b", I), None),
-    ("servsafe", "ServSafe certification", "National Restaurant Association", _c(r"\bServSafe\b|\bFood Protection Manager\b", I), None),
+    ("servsafe", "ServSafe certification", "National Restaurant Association Educational Foundation", _c(r"\bServSafe\b|\bFood Protection Manager\b", I), None),
     ("dss", "Dietetic Service Supervisor", "California Department of Public Health",
      _c(r"\bDietetic Service Supervisor\b|\bDSS\b(?=[^.;]{0,30}(?:certif|licens|requirement))", I), None),
     ("water", "Water treatment or distribution operator certificate", "California State Water Resources Control Board",

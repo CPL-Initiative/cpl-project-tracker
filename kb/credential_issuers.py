@@ -37,8 +37,6 @@ def fold(name):
 
 def _read(root, rel):
     path = os.path.join(root, rel)
-    if not os.path.exists(path):
-        return {}
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 

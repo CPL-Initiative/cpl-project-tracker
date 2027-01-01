@@ -18,6 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _build_program_certs as B  # noqa: E402
+import credential_issuers  # noqa: E402
 
 results = []
 
@@ -178,6 +179,8 @@ check("trainer: the program's courses only, a credential with none left out",
 # ── Bytes ────────────────────────────────────────────────────────────────────────────────
 again = B.build(ROOT, programs=PROGRAMS, earnable=EARNABLE)
 check("the same inputs write the same bytes", B.dump(again[0]["alpha"]) == B.dump(docs["alpha"]))
+shared = credential_issuers.settled(ROOT).issuer("National Restaurant Association", "ServSafe Food Protection Manager Certification")
+check("ServSafe's issuer is the one the shared list names", [c[2] for c in B.CERTS if c[0] == "servsafe"] == [shared])
 r = subprocess.run([sys.executable, os.path.join(ROOT, "kb", "_build_program_certs.py"), "--check"], cwd=ROOT,
                    capture_output=True, text=True)
 check("the committed files are current (" + (r.stdout.strip() or r.stderr.strip())[:120] + ")", r.returncode == 0)
