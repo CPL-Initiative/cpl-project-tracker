@@ -386,7 +386,7 @@
   "SOCI C100",
   "SOCIC 1000"
  ],
- "left_out": {
+ "passed_over": {
   "rows": 334,
   "why": {
    "a distance education row": 143,
@@ -403,7 +403,7 @@
     "course_id": 11201,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11201?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "AB 51",
@@ -414,7 +414,7 @@
     "course_id": 11210,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11210?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "AB 55",
@@ -425,7 +425,7 @@
     "course_id": 11204,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11204?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "AB 56",
@@ -436,7 +436,7 @@
     "course_id": 11211,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11211?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ACR 101",
@@ -447,7 +447,7 @@
     "course_id": 11197,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11197?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ACR 102",
@@ -458,7 +458,7 @@
     "course_id": 11410,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11410?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ACR 103",
@@ -469,7 +469,7 @@
     "course_id": 11499,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11499?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ACR 105",
@@ -480,7 +480,7 @@
     "course_id": 11500,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11500?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ACR 110",
@@ -491,7 +491,7 @@
     "course_id": 11501,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11501?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ANTH 125",
@@ -502,7 +502,7 @@
     "course_id": 11173,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11173?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ANTH 210",
@@ -513,7 +513,7 @@
     "course_id": 11132,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11132?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ANTH 225",
@@ -524,7 +524,7 @@
     "course_id": 11169,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11169?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "AP C 701",
@@ -535,7 +535,7 @@
     "course_id": 13065,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13065?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 702",
@@ -546,7 +546,7 @@
     "course_id": 13066,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13066?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 703",
@@ -557,7 +557,7 @@
     "course_id": 13067,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13067?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 704",
@@ -568,7 +568,7 @@
     "course_id": 8942,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8942?entityType=Course&reportId=99",
     "proposal_type": "Course Change-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 705",
@@ -579,7 +579,7 @@
     "course_id": 13068,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13068?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 707",
@@ -590,7 +590,7 @@
     "course_id": 13069,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13069?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 708",
@@ -601,7 +601,7 @@
     "course_id": 13070,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13070?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 709",
@@ -612,7 +612,7 @@
     "course_id": 13071,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13071?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 710",
@@ -623,7 +623,7 @@
     "course_id": 13072,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13072?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 712",
@@ -634,7 +634,7 @@
     "course_id": 13073,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13073?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 713",
@@ -645,7 +645,7 @@
     "course_id": 13074,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13074?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 714",
@@ -656,7 +656,7 @@
     "course_id": 13084,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13084?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 716",
@@ -667,7 +667,7 @@
     "course_id": 13086,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13086?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 717",
@@ -678,7 +678,7 @@
     "course_id": 13087,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13087?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 718",
@@ -689,7 +689,7 @@
     "course_id": 13088,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13088?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 719",
@@ -700,7 +700,7 @@
     "course_id": 13089,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13089?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 721",
@@ -711,7 +711,7 @@
     "course_id": 13090,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13090?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 723",
@@ -722,7 +722,7 @@
     "course_id": 13092,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13092?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 725",
@@ -733,7 +733,7 @@
     "course_id": 13093,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13093?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 726",
@@ -744,7 +744,7 @@
     "course_id": 13094,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13094?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 727",
@@ -755,7 +755,7 @@
     "course_id": 13095,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13095?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 728",
@@ -766,7 +766,7 @@
     "course_id": 13096,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13096?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 729",
@@ -777,7 +777,7 @@
     "course_id": 13097,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13097?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 730",
@@ -790,7 +790,7 @@
     "college_slug": "palomar",
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13098?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 735",
@@ -801,7 +801,7 @@
     "course_id": 13099,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13099?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 736",
@@ -812,7 +812,7 @@
     "course_id": 13100,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13100?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 737",
@@ -823,7 +823,7 @@
     "course_id": 13101,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13101?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 739",
@@ -834,7 +834,7 @@
     "course_id": 17042,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/17042?entityType=Course&reportId=99",
     "proposal_type": "Course Change-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 745",
@@ -845,7 +845,7 @@
     "course_id": 13103,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13103?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 747",
@@ -856,7 +856,7 @@
     "course_id": 13104,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13104?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 748",
@@ -867,7 +867,7 @@
     "course_id": 13105,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13105?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 749",
@@ -878,7 +878,7 @@
     "course_id": 13106,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13106?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 750",
@@ -889,7 +889,7 @@
     "course_id": 13107,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13107?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 751",
@@ -900,7 +900,7 @@
     "course_id": 13108,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13108?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 752",
@@ -911,7 +911,7 @@
     "course_id": 13109,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13109?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 753",
@@ -922,7 +922,7 @@
     "course_id": 13110,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13110?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 754",
@@ -933,7 +933,7 @@
     "course_id": 13111,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13111?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 755",
@@ -944,7 +944,7 @@
     "course_id": 13112,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13112?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 756",
@@ -955,7 +955,7 @@
     "course_id": 13113,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13113?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 757",
@@ -966,7 +966,7 @@
     "course_id": 13114,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13114?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 758",
@@ -977,7 +977,7 @@
     "course_id": 13115,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13115?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 761",
@@ -988,7 +988,7 @@
     "course_id": 13116,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13116?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 764",
@@ -999,7 +999,7 @@
     "course_id": 13117,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13117?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 765",
@@ -1010,7 +1010,7 @@
     "course_id": 13118,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13118?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 770",
@@ -1021,7 +1021,7 @@
     "course_id": 13119,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13119?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 771",
@@ -1032,7 +1032,7 @@
     "course_id": 13120,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13120?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 772",
@@ -1043,7 +1043,7 @@
     "course_id": 13121,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13121?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 773",
@@ -1054,7 +1054,7 @@
     "course_id": 13122,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13122?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 774",
@@ -1065,7 +1065,7 @@
     "course_id": 13331,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13331?entityType=Course&reportId=99",
     "proposal_type": "Course Change-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 775",
@@ -1076,7 +1076,7 @@
     "course_id": 13124,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13124?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 776",
@@ -1087,7 +1087,7 @@
     "course_id": 13125,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13125?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 777",
@@ -1098,7 +1098,7 @@
     "course_id": 13126,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13126?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 778",
@@ -1109,7 +1109,7 @@
     "course_id": 13127,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13127?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 779",
@@ -1120,7 +1120,7 @@
     "course_id": 13128,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13128?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 780",
@@ -1131,7 +1131,7 @@
     "course_id": 13129,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13129?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 781",
@@ -1142,7 +1142,7 @@
     "course_id": 13132,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13132?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 782",
@@ -1153,7 +1153,7 @@
     "course_id": 13133,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13133?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 783",
@@ -1164,7 +1164,7 @@
     "course_id": 13333,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13333?entityType=Course&reportId=99",
     "proposal_type": "Course Change-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP C 797",
@@ -1175,7 +1175,7 @@
     "course_id": 8598,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8598?entityType=Course&reportId=99",
     "proposal_type": "Course Change-Credit",
-    "left_out_as": "no course code read"
+    "passed_over_as": "no course code read"
    },
    {
     "code": "AP SC 702",
@@ -1186,7 +1186,7 @@
     "course_id": 11648,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11648?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "AP SC 703",
@@ -1197,7 +1197,7 @@
     "course_id": 11649,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11649?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "AP SC 704",
@@ -1208,7 +1208,7 @@
     "course_id": 11650,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11650?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "AP SC 706",
@@ -1219,7 +1219,7 @@
     "course_id": 11652,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11652?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "AP SM 701",
@@ -1230,7 +1230,7 @@
     "course_id": 11689,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11689?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "AP SM 703",
@@ -1241,7 +1241,7 @@
     "course_id": 11690,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11690?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "AP SM 704",
@@ -1252,7 +1252,7 @@
     "course_id": 11691,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11691?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "AP SM 711",
@@ -1263,7 +1263,7 @@
     "course_id": 11695,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11695?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 105",
@@ -1274,7 +1274,7 @@
     "course_id": 11300,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11300?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 106",
@@ -1285,7 +1285,7 @@
     "course_id": 11368,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11368?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 120",
@@ -1296,7 +1296,7 @@
     "course_id": 11359,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11359?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 121",
@@ -1307,7 +1307,7 @@
     "course_id": 11364,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11364?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 125",
@@ -1318,7 +1318,7 @@
     "course_id": 11369,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11369?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 135",
@@ -1329,7 +1329,7 @@
     "course_id": 11175,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11175?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 136",
@@ -1340,7 +1340,7 @@
     "course_id": 11178,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11178?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 138",
@@ -1351,7 +1351,7 @@
     "course_id": 11289,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11289?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 140",
@@ -1362,7 +1362,7 @@
     "course_id": 11310,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11310?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 145",
@@ -1373,7 +1373,7 @@
     "course_id": 11303,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11303?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 150",
@@ -1384,7 +1384,7 @@
     "course_id": 11304,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11304?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 151",
@@ -1395,7 +1395,7 @@
     "course_id": 11305,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11305?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 164",
@@ -1406,7 +1406,7 @@
     "course_id": 11189,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11189?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 200",
@@ -1417,7 +1417,7 @@
     "course_id": 11631,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11631?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 221",
@@ -1428,7 +1428,7 @@
     "course_id": 11367,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11367?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 250",
@@ -1439,7 +1439,7 @@
     "course_id": 11222,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11222?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 255",
@@ -1450,7 +1450,7 @@
     "course_id": 11312,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11312?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 260",
@@ -1461,7 +1461,7 @@
     "course_id": 11301,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11301?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 261",
@@ -1472,7 +1472,7 @@
     "course_id": 11302,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11302?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 265",
@@ -1483,7 +1483,7 @@
     "course_id": 11223,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11223?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 266",
@@ -1494,7 +1494,7 @@
     "course_id": 11288,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11288?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 270",
@@ -1505,7 +1505,7 @@
     "course_id": 11306,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11306?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ART 278",
@@ -1516,7 +1516,7 @@
     "course_id": 11586,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11586?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ARTD 100",
@@ -1527,7 +1527,7 @@
     "course_id": 11760,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11760?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ARTD 150",
@@ -1538,7 +1538,7 @@
     "course_id": 11628,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11628?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ARTD 220",
@@ -1549,7 +1549,7 @@
     "course_id": 11761,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11761?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ARTI 100",
@@ -1560,7 +1560,7 @@
     "course_id": 11245,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11245?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ARTI 210",
@@ -1571,7 +1571,7 @@
     "course_id": 11254,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11254?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ARTI 246",
@@ -1582,7 +1582,7 @@
     "course_id": 11672,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11672?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ARTI 247",
@@ -1593,7 +1593,7 @@
     "course_id": 11670,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11670?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ARTI 248",
@@ -1604,7 +1604,7 @@
     "course_id": 11668,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11668?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "CFT 100",
@@ -1615,7 +1615,7 @@
     "course_id": 11291,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11291?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "CFT 187",
@@ -1626,7 +1626,7 @@
     "course_id": 11336,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11336?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "CFT 188",
@@ -1639,7 +1639,7 @@
     "college_slug": "palomar",
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11337?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "CFT 189",
@@ -1652,7 +1652,7 @@
     "college_slug": "palomar",
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11339?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "CHEM 104",
@@ -1663,7 +1663,7 @@
     "course_id": 11384,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11384?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "CHEM 115",
@@ -1674,7 +1674,7 @@
     "course_id": 11381,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11381?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "CHEM 205",
@@ -1685,7 +1685,7 @@
     "course_id": 11703,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11703?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "DA 50",
@@ -1696,7 +1696,7 @@
     "course_id": 11014,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11014?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "DA 57",
@@ -1707,7 +1707,7 @@
     "course_id": 11015,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11015?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "DA 70",
@@ -1718,7 +1718,7 @@
     "course_id": 11035,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11035?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "DA 75",
@@ -1729,7 +1729,7 @@
     "course_id": 11036,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11036?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "DA 82",
@@ -1740,7 +1740,7 @@
     "course_id": 11032,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11032?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "DMT 100",
@@ -1751,7 +1751,7 @@
     "course_id": 11163,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11163?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "DMT 105",
@@ -1762,7 +1762,7 @@
     "course_id": 11203,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11203?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "DMT 115",
@@ -1773,7 +1773,7 @@
     "course_id": 11231,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11231?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "DMT 200",
@@ -1784,7 +1784,7 @@
     "course_id": 11229,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11229?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "DMT 201",
@@ -1795,7 +1795,7 @@
     "course_id": 11230,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11230?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ENGR 100",
@@ -1806,7 +1806,7 @@
     "course_id": 11758,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11758?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "ENGR 236",
@@ -1817,7 +1817,7 @@
     "course_id": 11752,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11752?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "FASH 115",
@@ -1828,7 +1828,7 @@
     "course_id": 11177,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11177?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "FASH 126",
@@ -1839,7 +1839,7 @@
     "course_id": 11199,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11199?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "FIRE 115",
@@ -1850,7 +1850,7 @@
     "course_id": 11138,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11138?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "FIRE 51",
@@ -1861,7 +1861,7 @@
     "course_id": 11144,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11144?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "GCMW 201",
@@ -1872,7 +1872,7 @@
     "course_id": 11257,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11257?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 125B",
@@ -1883,7 +1883,7 @@
     "course_id": 11249,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11249?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 125C",
@@ -1894,7 +1894,7 @@
     "course_id": 11246,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11246?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 125D",
@@ -1905,7 +1905,7 @@
     "course_id": 11244,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11244?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 166A",
@@ -1916,7 +1916,7 @@
     "course_id": 11283,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11283?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 166B",
@@ -1927,7 +1927,7 @@
     "course_id": 11299,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11299?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 166C",
@@ -1938,7 +1938,7 @@
     "course_id": 11286,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11286?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 170A",
@@ -1949,7 +1949,7 @@
     "course_id": 11266,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11266?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 170B",
@@ -1960,7 +1960,7 @@
     "course_id": 11267,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11267?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 170C",
@@ -1971,7 +1971,7 @@
     "course_id": 11270,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11270?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 170D",
@@ -1982,7 +1982,7 @@
     "course_id": 11272,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11272?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 170E",
@@ -1993,7 +1993,7 @@
     "course_id": 11277,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11277?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 170G",
@@ -2004,7 +2004,7 @@
     "course_id": 11273,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11273?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 170I",
@@ -2015,7 +2015,7 @@
     "course_id": 11269,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11269?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "KINE 170J",
@@ -2026,7 +2026,7 @@
     "course_id": 11268,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11268?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MACH 191",
@@ -2037,7 +2037,7 @@
     "course_id": 11145,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11145?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MACH 228",
@@ -2048,7 +2048,7 @@
     "course_id": 11147,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11147?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 103",
@@ -2059,7 +2059,7 @@
     "course_id": 11174,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11174?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 106",
@@ -2070,7 +2070,7 @@
     "course_id": 11217,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11217?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 110",
@@ -2081,7 +2081,7 @@
     "course_id": 11218,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11218?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 111",
@@ -2092,7 +2092,7 @@
     "course_id": 11220,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11220?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 115",
@@ -2103,7 +2103,7 @@
     "course_id": 11248,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11248?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 117",
@@ -2114,7 +2114,7 @@
     "course_id": 11252,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11252?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 119",
@@ -2125,7 +2125,7 @@
     "course_id": 11256,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11256?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 130",
@@ -2136,7 +2136,7 @@
     "course_id": 11066,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11066?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 131",
@@ -2147,7 +2147,7 @@
     "course_id": 11068,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11068?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 148",
@@ -2158,7 +2158,7 @@
     "course_id": 11348,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11348?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 151",
@@ -2169,7 +2169,7 @@
     "course_id": 11319,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11319?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 152",
@@ -2180,7 +2180,7 @@
     "course_id": 11279,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11279?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 155",
@@ -2191,7 +2191,7 @@
     "course_id": 11282,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11282?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 158",
@@ -2202,7 +2202,7 @@
     "course_id": 11352,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11352?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 161",
@@ -2213,7 +2213,7 @@
     "course_id": 11353,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11353?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 172",
@@ -2224,7 +2224,7 @@
     "course_id": 11280,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11280?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 175",
@@ -2235,7 +2235,7 @@
     "course_id": 11345,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11345?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 180",
@@ -2246,7 +2246,7 @@
     "course_id": 11373,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11373?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 181",
@@ -2257,7 +2257,7 @@
     "course_id": 11710,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11710?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 184",
@@ -2268,7 +2268,7 @@
     "course_id": 11380,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11380?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 187",
@@ -2279,7 +2279,7 @@
     "course_id": 11379,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11379?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 198",
@@ -2290,7 +2290,7 @@
     "course_id": 11261,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11261?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 210",
@@ -2301,7 +2301,7 @@
     "course_id": 11179,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11179?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 211",
@@ -2312,7 +2312,7 @@
     "course_id": 11181,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11181?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 216",
@@ -2323,7 +2323,7 @@
     "course_id": 11183,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11183?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 220",
@@ -2334,7 +2334,7 @@
     "course_id": 11186,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11186?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 222",
@@ -2345,7 +2345,7 @@
     "course_id": 11344,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11344?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "MUS 225",
@@ -2356,7 +2356,7 @@
     "course_id": 11188,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11188?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "NURS 117-MS",
@@ -2367,7 +2367,7 @@
     "course_id": 17198,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/17198?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "kept under a shorter code"
+    "passed_over_as": "kept under a shorter code"
    },
    {
     "code": "NURS 118-BH",
@@ -2378,7 +2378,7 @@
     "course_id": 17201,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/17201?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "kept under a shorter code"
+    "passed_over_as": "kept under a shorter code"
    },
    {
     "code": "NURS 118-OB",
@@ -2389,7 +2389,7 @@
     "course_id": 13624,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13624?entityType=Course&reportId=99",
     "proposal_type": "Course Change-Credit",
-    "left_out_as": "kept under a shorter code"
+    "passed_over_as": "kept under a shorter code"
    },
    {
     "code": "NURS 118-P",
@@ -2400,7 +2400,7 @@
     "course_id": 17204,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/17204?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "kept under a shorter code"
+    "passed_over_as": "kept under a shorter code"
    },
    {
     "code": "NURS 217-G",
@@ -2411,7 +2411,7 @@
     "course_id": 17207,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/17207?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "kept under a shorter code"
+    "passed_over_as": "kept under a shorter code"
    },
    {
     "code": "NURS 217-M",
@@ -2422,7 +2422,7 @@
     "course_id": 17165,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/17165?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "kept under a shorter code"
+    "passed_over_as": "kept under a shorter code"
    },
    {
     "code": "NURS 217-S",
@@ -2433,7 +2433,7 @@
     "course_id": 17205,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/17205?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "kept under a shorter code"
+    "passed_over_as": "kept under a shorter code"
    },
    {
     "code": "NURS 218-MS",
@@ -2444,7 +2444,7 @@
     "course_id": 17218,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/17218?entityType=Course&reportId=99",
     "proposal_type": "Course Review-Credit",
-    "left_out_as": "kept under a shorter code"
+    "passed_over_as": "kept under a shorter code"
    },
    {
     "code": "PHOT 145",
@@ -2455,7 +2455,7 @@
     "course_id": 11086,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11086?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "PHOT 220",
@@ -2466,7 +2466,7 @@
     "course_id": 11626,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11626?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "PSYC 130",
@@ -2477,7 +2477,7 @@
     "course_id": 11191,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11191?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "SPCH 120",
@@ -2488,7 +2488,7 @@
     "course_id": 11243,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11243?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "TA 184",
@@ -2499,7 +2499,7 @@
     "course_id": 11697,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11697?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "TA 191A",
@@ -2510,7 +2510,7 @@
     "course_id": 11343,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11343?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "TA 191B",
@@ -2521,7 +2521,7 @@
     "course_id": 11360,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11360?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "TA 191C",
@@ -2532,7 +2532,7 @@
     "course_id": 11362,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11362?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "TA 191D",
@@ -2543,7 +2543,7 @@
     "course_id": 11363,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11363?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    },
    {
     "code": "WELD 120",
@@ -2554,7 +2554,7 @@
     "course_id": 11444,
     "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11444?entityType=Course&reportId=99",
     "proposal_type": "Distance Education Modify",
-    "left_out_as": "a distance education row"
+    "passed_over_as": "a distance education row"
    }
   ],
   "not_asked": {

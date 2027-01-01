@@ -455,7 +455,7 @@ def is_current(row: dict, status: str = STATUS_KEEP, client: str = "") -> bool:
 
 
 def keep_row(row: dict, status: str = STATUS_KEEP, client: str = "") -> bool:
-    """A current course outline, and not a distance education row (an addendum at Riverside; left_out counts them)."""
+    """A current course outline, and not a distance education row (an addendum at Riverside; passed_over counts them)."""
     return is_current(row, status, client) and not DISTANCE.search(row.get("ProposalTypeTitle") or "")
 
 
@@ -655,7 +655,7 @@ def joined_codes(today: dict[str, dict], index: dict) -> set[str]:
             states.course_key.prefix_aliases([(states._names().get(slug) or ("",))[0]], mine, held)}
 
 
-def left_out(rows: list[dict], index: dict, today: dict[str, dict], base: str, form: str = LEGACY_FORM,
+def passed_over(rows: list[dict], index: dict, today: dict[str, dict], base: str, form: str = LEGACY_FORM,
              title: str = REPORT_TITLE, ids=None, status: str = STATUS_KEEP, client: str = "", subjects=(),
              joined=frozenset()) -> dict:
     """The current rows build_index passes over: how many for which reason, the courses a read asks for because the row is
@@ -684,7 +684,7 @@ def left_out(rows: list[dict], index: dict, today: dict[str, dict], base: str, f
             rest.append([printed, row.get("Title"), NOT_READ[reason], stop])
         else:
             courses[k] = {**course, "title": row.get("Title") or course.get("title"), "course_id": row.get("CourseId"),
-                          "report": reports[0], "proposal_type": row.get("ProposalTypeTitle"), "left_out_as": NOT_READ[reason]}
+                          "report": reports[0], "proposal_type": row.get("ProposalTypeTitle"), "passed_over_as": NOT_READ[reason]}
     return {"rows": sum(why.values()), "why": dict(sorted(why.items())), "courses": [c for _, c in sorted(courses.items())],
             "not_asked": {w: sum(1 for r in rest if r[3] == w) for w in sorted({r[3] for r in rest})}, "not_asked_rows": sorted(rest, key=str)}
 
@@ -791,7 +791,7 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
     union = set().union(*wanted.values()) if wanted else set()
     with_report = {c for c, v in index.items() if any(x["reports"] for x in v)}
     today = courses_today(sorted(wanted))
-    left = left_out(rows, index, today, base, form, title, ids, status, client, subjects, joined_codes(today, index))
+    left = passed_over(rows, index, today, base, form, title, ids, status, client, subjects, joined_codes(today, index))
     # The records' key of such a course can be a cut one too ("AP SC 702" reads SC 702).
     found = {states.key(k) for c in left["courses"] for k in (c["code"], norm_code(undotted(c["code"]), subjects=subjects))}
     reached = with_report | {c for c in union if states.key(c) in found}
@@ -810,7 +810,7 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
            public_reports.PUBLIC_ONLY: True, "not_public": public_reports.standing({"index": index})[public_reports.NOT_PUBLIC],
            "active_codes": len(index), "active_with_report": len(with_report),
            "wanted_union": len(union), "wanted_with_outline": len(union & reached),
-           "coverage": coverage, "missing": sorted(union - reached), "left_out": left,
+           "coverage": coverage, "missing": sorted(union - reached), "passed_over": left,
            **({TWO_PART_MARK: list(subjects)} if subjects else {}), DECIMAL_MARK: True, "index": index}
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, "index_%s.json" % run)
