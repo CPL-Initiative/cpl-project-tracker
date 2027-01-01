@@ -1,3 +1,5 @@
-{"about": "A school's page after Copy link and Print moved to the first row", "pages": [
- {"name": "A school's page", "at": "#cpl-pathways/schools/Chino%20Valley%20Adult%20School", "root": "body", "must": ["Copy link", "Print"], "never": []}
+{"about": "The CPL Pathways tour on the live site, January 1, 2027", "pages": [
+ {"name": "The tour, first slide", "at": "library/cpl-pathways-tour/", "root": "body", "must": ["CPL Pathways"], "never": []},
+ {"name": "The tour on a phone", "at": "library/cpl-pathways-tour/", "root": "body", "must": ["CPL Pathways"], "never": [], "width": 390},
+ {"name": "CPL Pathways front page names the tour", "at": "#cpl-pathways", "root": "body", "must": ["Tour"], "never": []}
 ]}
