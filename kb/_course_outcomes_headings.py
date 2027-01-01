@@ -122,10 +122,12 @@ APPROVAL_AREA = re.compile(r"Area (?:[A-Z]\d?|\d[A-Za-z]?)[.:] \S.*")
 # An editor's note in place of a line, by host: a database course names DELETE.
 EDITOR_NOTE_BY_HOST = {"catalog.vcccd.edu": re.compile(r"DELETE")}
 # The mark of an empty field, the whole line. Each word opens with a capital, for a small "none" can end a wrapped
-# sentence. "NA" is no mark (Narcotics Anonymous), and "NULL" is one only where nothing else stays: a database course
-# names it.
-EMPTY_FIELD = re.compile(r"[Nn]/[Aa]|N(?i:ot applicable|one|o (?:SLO|objective)s? available)|T(?i:o be determined)")
-EMPTY_LIST = re.compile(r"NULL|\"NULL\"")
+# sentence; in brackets it is the mark in any case (College of the Redwoods' MA 152). "NA" is no mark (Narcotics
+# Anonymous). Two more are marks only where nothing else stays: "NULL", which a database course names, and a pointer to
+# an appendix the outline does not carry (Cerro Coso's ADMJ C145).
+EMPTY_FIELD = re.compile(r"[Nn]/[Aa]|N(?i:ot applicable|one|o (?:SLO|objective)s? available)|T(?i:o be determined)"
+                         r"|\[(?i:none)\]")
+EMPTY_LIST = re.compile(r"NULL|\"NULL\"|(?i:see appendix(?: [a-z0-9]{1,4})?\.?)")
 ITEM_NUMBER = re.compile(r"\(?(\d{1,2})(?:[.):]\s*|\s+(?=[A-Z]))(?=\S)")
 CLOSED = re.compile(r"[.;:?!][\"'\u201d\u2019)\]]?$")
 # The end of a sentence its page broke over two lines, alone on its own. "outcome." is never an outcome, so a list that
