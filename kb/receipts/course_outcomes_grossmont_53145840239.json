@@ -1,0 +1,1780 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "grossmont",
+ "load_run": "53145840239",
+ "reads": [
+  "kb/course_outcomes/grossmont/read_53139252277_p1of1.json",
+  "kb/course_outcomes/grossmont/read_53140831122_p1of1.json",
+  "kb/course_outcomes/grossmont/read_53141382181_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": [
+   {
+    "college": "Grossmont College",
+    "course_code": "MUS 148",
+    "kind": "slo",
+    "outline": "MUS 248",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Grossmont College",
+    "course_code": "MUS 148",
+    "kind": "slo",
+    "outline": "MUS 249",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Grossmont College",
+    "course_code": "MUS 148",
+    "kind": "objective",
+    "outline": "MUS 248",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Grossmont College",
+    "course_code": "MUS 148",
+    "kind": "objective",
+    "outline": "MUS 249",
+    "why": "the outline's code is another course's, by its control number"
+   }
+  ]
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 264,
+ "inserted": 264,
+ "kept": 0,
+ "skipped": 17,
+ "skipped_rows": [
+  {
+   "course_code": "BUS 258",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the link opens another course's outline: BUSINESS 259 – INTRODUCTION TO GLOBAL TRADE OPERATIONS"
+  },
+  {
+   "course_code": "CVTE 109",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the Word file gave no text"
+  },
+  {
+   "course_code": "CVTE 115",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the Word file gave no text"
+  },
+  {
+   "course_code": "CVTE 116",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the Word file gave no text"
+  },
+  {
+   "course_code": "ES 4",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the link opens another course's outline: EXERCISE SCIENCE 004A – BEGINNING FITNESS FOR THE NEWCOMER"
+  },
+  {
+   "course_code": "MUS 165",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the link opens another course's outline: MUSIC 164-165-264-265 – MUSICAL THEATRE ORCHESTRA"
+  },
+  {
+   "course_code": "MUS 264",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the link opens another course's outline: MUSIC 164-165-264-265 – MUSICAL THEATRE ORCHESTRA"
+  },
+  {
+   "course_code": "PHIL 155",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the link opens another course's outline: PHILOSOPHY 114 – THE MEDIEVAL MIND"
+  },
+  {
+   "course_code": "PHYC 202",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the link opens another course's outline: PHYSICS 203 – LIGHT, OPTICS, AND MODERN PHYSICS"
+  },
+  {
+   "course_code": "PSY 125",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the link opens another course's outline: PSYCHOLOGY 132 – PSYCHOLOGY OF HEALTH"
+  },
+  {
+   "course_code": "THTR 112B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the link opens another course's outline: THEATRE ARTS 122 B – THEATRE WORKSHOP LABORATORY: ACTING II"
+  },
+  {
+   "course_code": "THTR 112D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the link opens another course's outline: THEATRE ARTS 122 D – THEATRE WORKSHOP LABORATORY: ACTING IV"
+  },
+  {
+   "course_code": "MUS 148",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the Word file answered 200 and gives no list: the link opens another course's outline: MUSIC 149 – CLASSICAL GUITAR ENSEMBLE"
+  },
+  {
+   "course_code": "MUS 268",
+   "status": 200,
+   "shape": "list",
+   "kind": "slo",
+   "college": "Grossmont College",
+   "why": "read 53140831122 opened the page again and holds another list"
+  },
+  {
+   "course_code": "MUS 290",
+   "status": 200,
+   "shape": "list",
+   "kind": "objective",
+   "college": "Grossmont College",
+   "why": "read 53140831122 opened the page again and holds another list"
+  },
+  {
+   "course_code": "MUS 291",
+   "status": 200,
+   "shape": "list",
+   "kind": "objective",
+   "college": "Grossmont College",
+   "why": "read 53140831122 opened the page again and holds another list"
+  },
+  {
+   "course_code": "PSC 100",
+   "status": 200,
+   "shape": "list",
+   "kind": "objective",
+   "college": "Grossmont College",
+   "why": "read 53140831122 opened the page again and holds another list"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 236180,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "ART 283A"
+  },
+  {
+   "id": 236181,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "ART 283A"
+  },
+  {
+   "id": 236182,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "ART 283B"
+  },
+  {
+   "id": 236183,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "ART 283B"
+  },
+  {
+   "id": 236184,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "BUS 137A"
+  },
+  {
+   "id": 236185,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "BUS 137A"
+  },
+  {
+   "id": 236186,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "BUS 137B"
+  },
+  {
+   "id": 236187,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "BUS 137B"
+  },
+  {
+   "id": 236188,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "BUS 137C"
+  },
+  {
+   "id": 236189,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "BUS 137C"
+  },
+  {
+   "id": 236190,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "BUS 137D"
+  },
+  {
+   "id": 236191,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "BUS 137D"
+  },
+  {
+   "id": 236192,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "BUS 265A"
+  },
+  {
+   "id": 236193,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "BUS 265A"
+  },
+  {
+   "id": 236194,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "BUS 265B"
+  },
+  {
+   "id": 236195,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "BUS 265B"
+  },
+  {
+   "id": 236196,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "BUS 265C"
+  },
+  {
+   "id": 236197,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "BUS 265C"
+  },
+  {
+   "id": 236198,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "BUS 265D"
+  },
+  {
+   "id": 236199,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "BUS 265D"
+  },
+  {
+   "id": 236200,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 160"
+  },
+  {
+   "id": 236201,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 160"
+  },
+  {
+   "id": 236202,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 163"
+  },
+  {
+   "id": 236203,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 163"
+  },
+  {
+   "id": 236204,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 164"
+  },
+  {
+   "id": 236205,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 164"
+  },
+  {
+   "id": 236206,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 166"
+  },
+  {
+   "id": 236207,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 166"
+  },
+  {
+   "id": 236208,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 167"
+  },
+  {
+   "id": 236209,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 167"
+  },
+  {
+   "id": 236210,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 170"
+  },
+  {
+   "id": 236211,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 170"
+  },
+  {
+   "id": 236212,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 171"
+  },
+  {
+   "id": 236213,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 171"
+  },
+  {
+   "id": 236214,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 172"
+  },
+  {
+   "id": 236215,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 172"
+  },
+  {
+   "id": 236216,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 173"
+  },
+  {
+   "id": 236217,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 173"
+  },
+  {
+   "id": 236218,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 174"
+  },
+  {
+   "id": 236219,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 174"
+  },
+  {
+   "id": 236220,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 175"
+  },
+  {
+   "id": 236221,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 175"
+  },
+  {
+   "id": 236222,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 176"
+  },
+  {
+   "id": 236223,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 176"
+  },
+  {
+   "id": 236224,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 177"
+  },
+  {
+   "id": 236225,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 177"
+  },
+  {
+   "id": 236226,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 178"
+  },
+  {
+   "id": 236227,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 178"
+  },
+  {
+   "id": 236228,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 180"
+  },
+  {
+   "id": 236229,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 180"
+  },
+  {
+   "id": 236230,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 183"
+  },
+  {
+   "id": 236231,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 183"
+  },
+  {
+   "id": 236232,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 184"
+  },
+  {
+   "id": 236233,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 184"
+  },
+  {
+   "id": 236234,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 185"
+  },
+  {
+   "id": 236235,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 185"
+  },
+  {
+   "id": 236236,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 186"
+  },
+  {
+   "id": 236237,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 186"
+  },
+  {
+   "id": 236238,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 280"
+  },
+  {
+   "id": 236239,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 280"
+  },
+  {
+   "id": 236240,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 281"
+  },
+  {
+   "id": 236241,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 281"
+  },
+  {
+   "id": 236242,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA 282"
+  },
+  {
+   "id": 236243,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA 282"
+  },
+  {
+   "id": 236244,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CA165"
+  },
+  {
+   "id": 236245,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CA165"
+  },
+  {
+   "id": 236246,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 105"
+  },
+  {
+   "id": 236247,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 105"
+  },
+  {
+   "id": 236248,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 112"
+  },
+  {
+   "id": 236249,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 112"
+  },
+  {
+   "id": 236250,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 113"
+  },
+  {
+   "id": 236251,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 113"
+  },
+  {
+   "id": 236252,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 119"
+  },
+  {
+   "id": 236253,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 119"
+  },
+  {
+   "id": 236254,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 120"
+  },
+  {
+   "id": 236255,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 120"
+  },
+  {
+   "id": 236256,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 121"
+  },
+  {
+   "id": 236257,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 121"
+  },
+  {
+   "id": 236258,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 133"
+  },
+  {
+   "id": 236259,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 133"
+  },
+  {
+   "id": 236260,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 135"
+  },
+  {
+   "id": 236261,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 135"
+  },
+  {
+   "id": 236262,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 145"
+  },
+  {
+   "id": 236263,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 145"
+  },
+  {
+   "id": 236264,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 147"
+  },
+  {
+   "id": 236265,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 147"
+  },
+  {
+   "id": 236266,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 151"
+  },
+  {
+   "id": 236267,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 151"
+  },
+  {
+   "id": 236268,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 165"
+  },
+  {
+   "id": 236269,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 165"
+  },
+  {
+   "id": 236270,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 180"
+  },
+  {
+   "id": 236271,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 180"
+  },
+  {
+   "id": 236272,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 213"
+  },
+  {
+   "id": 236273,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 213"
+  },
+  {
+   "id": 236274,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 240"
+  },
+  {
+   "id": 236275,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 240"
+  },
+  {
+   "id": 236276,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 250"
+  },
+  {
+   "id": 236277,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 250"
+  },
+  {
+   "id": 236278,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 255"
+  },
+  {
+   "id": 236279,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 255"
+  },
+  {
+   "id": 236280,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 263"
+  },
+  {
+   "id": 236281,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 263"
+  },
+  {
+   "id": 236282,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 264"
+  },
+  {
+   "id": 236283,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 264"
+  },
+  {
+   "id": 236284,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 265"
+  },
+  {
+   "id": 236285,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 265"
+  },
+  {
+   "id": 236286,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 276"
+  },
+  {
+   "id": 236287,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 276"
+  },
+  {
+   "id": 236288,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 290"
+  },
+  {
+   "id": 236289,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 290"
+  },
+  {
+   "id": 236290,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 293"
+  },
+  {
+   "id": 236291,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 293"
+  },
+  {
+   "id": 236292,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 295"
+  },
+  {
+   "id": 236293,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 295"
+  },
+  {
+   "id": 236294,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 296"
+  },
+  {
+   "id": 236295,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 296"
+  },
+  {
+   "id": 236296,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 70"
+  },
+  {
+   "id": 236297,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 71"
+  },
+  {
+   "id": 236298,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 72"
+  },
+  {
+   "id": 236299,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS 72"
+  },
+  {
+   "id": 236300,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS125"
+  },
+  {
+   "id": 236301,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS125"
+  },
+  {
+   "id": 236302,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS132"
+  },
+  {
+   "id": 236303,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS132"
+  },
+  {
+   "id": 236304,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS294"
+  },
+  {
+   "id": 236305,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS294"
+  },
+  {
+   "id": 236306,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS297"
+  },
+  {
+   "id": 236307,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CSIS297"
+  },
+  {
+   "id": 236308,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CVTE 221"
+  },
+  {
+   "id": 236309,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CVTE 221"
+  },
+  {
+   "id": 236310,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CVTE 222"
+  },
+  {
+   "id": 236311,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CVTE 222"
+  },
+  {
+   "id": 236312,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CVTE 251"
+  },
+  {
+   "id": 236313,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CVTE 251"
+  },
+  {
+   "id": 236314,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CVTE 252"
+  },
+  {
+   "id": 236315,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CVTE 252"
+  },
+  {
+   "id": 236316,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "DANC 083B"
+  },
+  {
+   "id": 236317,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "DANC 083B"
+  },
+  {
+   "id": 236318,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "ES 016C"
+  },
+  {
+   "id": 236319,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "ES 016C"
+  },
+  {
+   "id": 236320,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "GERM 121"
+  },
+  {
+   "id": 236321,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "GERM 121"
+  },
+  {
+   "id": 236322,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "JAPN 120"
+  },
+  {
+   "id": 236323,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "JAPN 120"
+  },
+  {
+   "id": 236324,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "JAPN 121"
+  },
+  {
+   "id": 236325,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "JAPN 121"
+  },
+  {
+   "id": 236326,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "JAPN 149"
+  },
+  {
+   "id": 236327,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "JAPN 149"
+  },
+  {
+   "id": 236328,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "JAPN 220"
+  },
+  {
+   "id": 236329,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "JAPN 220"
+  },
+  {
+   "id": 236330,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "JAPN 221"
+  },
+  {
+   "id": 236331,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "JAPN 221"
+  },
+  {
+   "id": 236332,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "JAPN 250"
+  },
+  {
+   "id": 236333,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "JAPN 250"
+  },
+  {
+   "id": 236334,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "JAPN 251"
+  },
+  {
+   "id": 236335,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "JAPN 251"
+  },
+  {
+   "id": 236336,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MCOM 119B"
+  },
+  {
+   "id": 236337,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MCOM 119B"
+  },
+  {
+   "id": 236338,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MCOM 119C"
+  },
+  {
+   "id": 236339,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MCOM 119C"
+  },
+  {
+   "id": 236340,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MCOM 216A"
+  },
+  {
+   "id": 236341,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MCOM 216A"
+  },
+  {
+   "id": 236342,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MCOM 216B"
+  },
+  {
+   "id": 236343,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MCOM 216B"
+  },
+  {
+   "id": 236344,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MCOM 216C"
+  },
+  {
+   "id": 236345,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MCOM 216C"
+  },
+  {
+   "id": 236346,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 111"
+  },
+  {
+   "id": 236347,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 111"
+  },
+  {
+   "id": 236348,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 115"
+  },
+  {
+   "id": 236349,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 115"
+  },
+  {
+   "id": 236350,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 160"
+  },
+  {
+   "id": 236351,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 160"
+  },
+  {
+   "id": 236352,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 233"
+  },
+  {
+   "id": 236353,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 233"
+  },
+  {
+   "id": 236354,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 238"
+  },
+  {
+   "id": 236355,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 238"
+  },
+  {
+   "id": 236356,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 239"
+  },
+  {
+   "id": 236357,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 239"
+  },
+  {
+   "id": 236358,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 240"
+  },
+  {
+   "id": 236359,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 240"
+  },
+  {
+   "id": 236360,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 241"
+  },
+  {
+   "id": 236361,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 241"
+  },
+  {
+   "id": 236362,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 248"
+  },
+  {
+   "id": 236363,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 248"
+  },
+  {
+   "id": 236364,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 249"
+  },
+  {
+   "id": 236365,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 249"
+  },
+  {
+   "id": 236366,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 250"
+  },
+  {
+   "id": 236367,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 250"
+  },
+  {
+   "id": 236368,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 251"
+  },
+  {
+   "id": 236369,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 251"
+  },
+  {
+   "id": 236370,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 252"
+  },
+  {
+   "id": 236371,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 252"
+  },
+  {
+   "id": 236372,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 253"
+  },
+  {
+   "id": 236373,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 253"
+  },
+  {
+   "id": 236374,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 254"
+  },
+  {
+   "id": 236375,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 254"
+  },
+  {
+   "id": 236376,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 255"
+  },
+  {
+   "id": 236377,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 255"
+  },
+  {
+   "id": 236378,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 256"
+  },
+  {
+   "id": 236379,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 256"
+  },
+  {
+   "id": 236380,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 257"
+  },
+  {
+   "id": 236381,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 257"
+  },
+  {
+   "id": 236382,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 266"
+  },
+  {
+   "id": 236383,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 266"
+  },
+  {
+   "id": 236384,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 267"
+  },
+  {
+   "id": 236385,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 267"
+  },
+  {
+   "id": 236386,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 268"
+  },
+  {
+   "id": 236387,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 269"
+  },
+  {
+   "id": 236388,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 269"
+  },
+  {
+   "id": 236389,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 290"
+  },
+  {
+   "id": 236390,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 291"
+  },
+  {
+   "id": 236391,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "PHIL 145"
+  },
+  {
+   "id": 236392,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "PHIL 145"
+  },
+  {
+   "id": 236393,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "PHYC 110"
+  },
+  {
+   "id": 236394,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "PHYC 110"
+  },
+  {
+   "id": 236395,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "PHYC 130"
+  },
+  {
+   "id": 236396,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "PHYC 130"
+  },
+  {
+   "id": 236397,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "PHYC 131"
+  },
+  {
+   "id": 236398,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "PHYC 131"
+  },
+  {
+   "id": 236399,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "PHYC 201"
+  },
+  {
+   "id": 236400,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "PHYC 201"
+  },
+  {
+   "id": 236401,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "PSC 100"
+  },
+  {
+   "id": 236402,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "PSC 110"
+  },
+  {
+   "id": 236403,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "PSC 110"
+  },
+  {
+   "id": 236404,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "PSC 111"
+  },
+  {
+   "id": 236405,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "PSC 111"
+  },
+  {
+   "id": 236406,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "PSC 120"
+  },
+  {
+   "id": 236407,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "PSC 120"
+  },
+  {
+   "id": 236408,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "THTR 122A"
+  },
+  {
+   "id": 236409,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "THTR 122A"
+  },
+  {
+   "id": 236410,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "THTR 122B"
+  },
+  {
+   "id": 236411,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "THTR 122B"
+  },
+  {
+   "id": 236412,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "THTR 122D"
+  },
+  {
+   "id": 236413,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "THTR 122D"
+  },
+  {
+   "id": 236414,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "THTR 123A"
+  },
+  {
+   "id": 236415,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "THTR 123A"
+  },
+  {
+   "id": 236416,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "THTR 134A"
+  },
+  {
+   "id": 236417,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "THTR 134A"
+  },
+  {
+   "id": 236418,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CVTE 109"
+  },
+  {
+   "id": 236419,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CVTE 109"
+  },
+  {
+   "id": 236420,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CVTE 115"
+  },
+  {
+   "id": 236421,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CVTE 115"
+  },
+  {
+   "id": 236422,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CVTE 116"
+  },
+  {
+   "id": 236423,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "CVTE 116"
+  },
+  {
+   "id": 236424,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 165"
+  },
+  {
+   "id": 236425,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 165"
+  },
+  {
+   "id": 236426,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 264"
+  },
+  {
+   "id": 236427,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 264"
+  },
+  {
+   "id": 236428,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 268"
+  },
+  {
+   "id": 236429,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 290"
+  },
+  {
+   "id": 236430,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 291"
+  },
+  {
+   "id": 236431,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "PSC 100"
+  },
+  {
+   "id": 236432,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 171"
+  },
+  {
+   "id": 236433,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 171"
+  },
+  {
+   "id": 236434,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 270"
+  },
+  {
+   "id": 236435,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 270"
+  },
+  {
+   "id": 236436,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 271"
+  },
+  {
+   "id": 236437,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 271"
+  },
+  {
+   "id": 236438,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "MUS 265"
+  },
+  {
+   "id": 236439,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "MUS 265"
+  },
+  {
+   "id": 236440,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "PHYC 203"
+  },
+  {
+   "id": 236441,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "PHYC 203"
+  },
+  {
+   "id": 236442,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 70"
+  },
+  {
+   "id": 236443,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "CSIS 71"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (236180, 236181, 236182, 236183, 236184, 236185, 236186, 236187, 236188, 236189, 236190, 236191, 236192, 236193, 236194, 236195, 236196, 236197, 236198, 236199, 236200, 236201, 236202, 236203, 236204, 236205, 236206, 236207, 236208, 236209, 236210, 236211, 236212, 236213, 236214, 236215, 236216, 236217, 236218, 236219, 236220, 236221, 236222, 236223, 236224, 236225, 236226, 236227, 236228, 236229, 236230, 236231, 236232, 236233, 236234, 236235, 236236, 236237, 236238, 236239, 236240, 236241, 236242, 236243, 236244, 236245, 236246, 236247, 236248, 236249, 236250, 236251, 236252, 236253, 236254, 236255, 236256, 236257, 236258, 236259, 236260, 236261, 236262, 236263, 236264, 236265, 236266, 236267, 236268, 236269, 236270, 236271, 236272, 236273, 236274, 236275, 236276, 236277, 236278, 236279, 236280, 236281, 236282, 236283, 236284, 236285, 236286, 236287, 236288, 236289, 236290, 236291, 236292, 236293, 236294, 236295, 236296, 236297, 236298, 236299, 236300, 236301, 236302, 236303, 236304, 236305, 236306, 236307, 236308, 236309, 236310, 236311, 236312, 236313, 236314, 236315, 236316, 236317, 236318, 236319, 236320, 236321, 236322, 236323, 236324, 236325, 236326, 236327, 236328, 236329, 236330, 236331, 236332, 236333, 236334, 236335, 236336, 236337, 236338, 236339, 236340, 236341, 236342, 236343, 236344, 236345, 236346, 236347, 236348, 236349, 236350, 236351, 236352, 236353, 236354, 236355, 236356, 236357, 236358, 236359, 236360, 236361, 236362, 236363, 236364, 236365, 236366, 236367, 236368, 236369, 236370, 236371, 236372, 236373, 236374, 236375, 236376, 236377, 236378, 236379, 236380, 236381, 236382, 236383, 236384, 236385, 236386, 236387, 236388, 236389, 236390, 236391, 236392, 236393, 236394, 236395, 236396, 236397, 236398, 236399, 236400, 236401, 236402, 236403, 236404, 236405, 236406, 236407, 236408, 236409, 236410, 236411, 236412, 236413, 236414, 236415, 236416, 236417, 236418, 236419, 236420, 236421, 236422, 236423, 236424, 236425, 236426, 236427, 236428, 236429, 236430, 236431, 236432, 236433, 236434, 236435, 236436, 236437, 236438, 236439, 236440, 236441, 236442, 236443);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
