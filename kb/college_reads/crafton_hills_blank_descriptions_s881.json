@@ -1,0 +1,49 @@
+{
+ "_readme": "S881: descriptions of courses on the State's list that stand blank on our pages (kb/reference/local_course_descriptions.json, flag public_outline_found_not_read). Each page prints its description section and nothing else. Report 337 is the course outline the host marks public. robots.txt is obeyed, 4 seconds between loads, and the host is asked nothing more once it says no. The text is filed afterwards with kb/_local_descriptions_load.py --csv.",
+ "college": "Crafton Hills College",
+ "questions": {
+  "description": "The catalog description the college's own outline prints for each course, word for word."
+ },
+ "keywords": [
+  "description"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6503?entityType=Course&reportId=337",
+   "why": "PBSF 115 Introduction to Hazard Mitigation",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*student learning outcomes",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6572?entityType=Course&reportId=337",
+   "why": "PBSF 140 National Incident Management System-An Introduction",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*student learning outcomes",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6573?entityType=Course&reportId=337",
+   "why": "PBSF 141 Multi-Agency Coordination System",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*student learning outcomes",
+    "lines": 14
+   }
+  }
+ ]
+}
