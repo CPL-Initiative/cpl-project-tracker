@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1818,
-    "bytes": 22665738,
+    "bytes": 22664858,
     "over_budget": 8,
     "handoff_max": 882,
     "always_loaded_files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 205,
-        "bytes": 8561917,
+        "bytes": 8562155,
         "over": 4
       },
       "index": {
@@ -36,7 +36,7 @@
       },
       "lessons": {
         "files": 91,
-        "bytes": 3124306,
+        "bytes": 3122990,
         "over": 1
       },
       "kb_note": {
@@ -46,24 +46,23 @@
       },
       "roadmap_lane": {
         "files": 46,
-        "bytes": 558145,
+        "bytes": 558320,
         "over": 2
       },
       "handoff": {
         "files": 831,
-        "bytes": 7232675,
+        "bytes": 7232698,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 8,
       "citation_drift": 1,
-      "vault_heavy_path": 134,
-      "checkpoint_overdue": 1
+      "vault_heavy_path": 134
     },
     "vault": {
       "files": 39001,
-      "bytes": 2022677998,
+      "bytes": 2022677118,
       "heavy_bytes": 1333089870,
       "heavy_share": 0.659,
       "ignore_filters": [
@@ -272,13 +271,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 367564,
+        "bytes": 367802,
         "limit": 150000,
         "lane": "other",
-        "over_by": 217564,
+        "over_by": 217802,
         "ratio": 2.45
       },
-      "message": "367,564 B is 2.5× the other budget (150,000 B) — candidate for compaction",
+      "message": "367,802 B is 2.5× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {
@@ -1659,17 +1658,6 @@
         "kind": "file"
       },
       "message": "2,017,840 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_882_handoff.md",
-      "detail": {
-        "commits_since": 22,
-        "budget": 6,
-        "handoff": "session_882_handoff.md"
-      },
-      "message": "22 commit(s) have landed since `docs/session_882_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }
