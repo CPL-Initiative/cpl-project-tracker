@@ -9,8 +9,8 @@
   "subjects-lr-job7-b5-20270101@bot",
   "subjects-lr-job7-b6-20270101@bot"
  ],
- "status": "not applied: waits for Sam's typed yes",
- "ruling": "__SAMS_YES__",
+ "status": "not applied yet",
+ "ruling": "Sam, January 1, 2027, 7:53 AM PT, in session: \"yes, file the subject changes\"",
  "staged_by": {
   "who": "COBIx, #3358",
   "batch_4_refile_sql_sha256": "f8740c7c958b7c819bbe261ae0aa8f4c43d2256dd850b6c7d5b3eb148749c9be",
@@ -23,9 +23,9 @@
   ]
  },
  "live_read_before": {
-  "at": null,
+  "at": "2027-01-01T15:39:38Z",
   "query": "the 44 keys, any field",
-  "result": "not read yet"
+  "result": "none of the 44 keys"
  },
  "declared_rows": "-- declared-rows: public.kb_curation 44 max (add-only)",
  "counted": {
@@ -570,8 +570,8 @@
    "batch": 5
   }
  ],
- "rows_md5": "4b55d1f747dbd071eb4c9a5662d75ac8",
- "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order; taken again once the yes is filled in",
+ "rows_md5": "210e35f8b24846e7e50713c3d1bc63d8",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
  "left_alone": [
   "SUBJ:cerro_coso_community|EMTCC|credit: the title a person saved on November 27, 2026",
   "SUBJ:bakersfield|MCAG|nc:short-term-vocational: the noncredit decision of December 1, 2026"
