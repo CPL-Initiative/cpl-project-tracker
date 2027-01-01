@@ -608,6 +608,43 @@ def _():
     assert got["e"] == ["read_200_p1of1.json", "read_300_p1of2.json", "read_300_p2of2.json", "read_400_p1of1.json"], got["e"]
 
 
+@check("two short reads in a row leave the full read before them (Rio Hondo College's 946 courses, then 1, then 36; S881): the newest "
+       "read that is not a short one stands, every short or new-only read since adds to it, and a full reread replaces them all")
+def _():
+    saved = load.OUT_DIR
+
+    def after(*reads):
+        """{run: its courses} of the rows a load files, after each (courses, new-only) read in turn, the run its place in the list."""
+        with tempfile.TemporaryDirectory() as load.OUT_DIR:
+            os.makedirs(os.path.join(load.OUT_DIR, "riohondo"))
+            for run, (courses, new_only) in enumerate(reads, 1):
+                texts = {n: ["Read %d describes course %d." % (run, n)] for n in courses}
+                d = {"run": str(run), "at": "2026-12-%02dT00:00:00Z" % run, "part": 1, "of": 1, "slugs": "rio_hondo", "complete": True, "rows": [
+                    {"code": "ART %d" % n, "course_id": n, "status": 200, "named_by": ["rio_hondo"], "report": "https://riohondo.curriqunet.com/r/%d" % n,
+                     "shape": "paragraph", "outcomes": text, "fingerprint": load.fingerprint(text)} for n, text in texts.items()]}
+                with open(os.path.join(load.OUT_DIR, "riohondo", "read_%d_p1of1.json" % run), "w") as f:
+                    json.dump(dict(d, new_only={"asked": len(texts)}) if new_only else d, f)
+            got = {}
+            for r in load.rows_from(load.read_files("riohondo"), "riohondo")[0]:
+                got.setdefault(int(r["read_run"]), []).append(int(r["course_code"].split()[1]))
+        return {run: sorted(ns) for run, ns in sorted(got.items())}
+    full, one, two = (list(range(1, 11)), False), ([11], False), ([12, 13], False)
+    try:
+        assert after(full, one) == {1: full[0], 2: [11]}, after(full, one)
+        assert after(full, one, two) == {1: full[0], 2: [11], 3: [12, 13]}, ("the full read is left out", after(full, one, two))
+        assert after(full, ([14], True), one, two, ([15], True)) == {1: full[0], 2: [14], 3: [11], 4: [12, 13], 5: [15]}, "new-only reads among them"
+        assert after(full, one, ([3, 12], False)) == {1: [1, 2, 4, 5, 6, 7, 8, 9, 10], 2: [11], 3: [3, 12]}, "a course read again speaks through its newest read"
+        more = (list(range(21, 29)), True)      # a new-only read adds however long it is (Mt. San Antonio's 1,121 beside 1,703)
+        assert after(full, more, one) == {1: full[0], 2: more[0], 3: [11]}, after(full, more, one)
+        again = (list(range(1, 9)), False)
+        assert after(full, one, two, again) == {4: again[0]}, "a full reread replaces every read before it"
+        assert after(full, one, again, two) == {3: again[0], 4: [12, 13]}, "the short read before the full reread stays replaced"
+        # A college whose first read was new-only (El Camino, Fresno City, Santa Rosa): it asked for every course, so it is the full one.
+        assert after((full[0], True), one, two) == {1: full[0], 2: [11], 3: [12, 13]}, after((full[0], True), one, two)
+    finally:
+        load.OUT_DIR = saved
+
+
 def load_job_steps(wf: str) -> tuple[str, list[str]]:
     """The load job's header (its lines above steps:) and each of its steps as written, one block a step."""
     job = wf[wf.index("\n  load:\n"):]
