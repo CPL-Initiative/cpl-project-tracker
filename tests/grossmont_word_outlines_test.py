@@ -15,7 +15,8 @@ WHAT THIS GUARDS:
   (5) the rows of the filed reads: each course once, every empty row with its reason, no page words, no staff line, and
       the same lists as the read of December 10 where both read the same file;
   (6) the load: a later reread of a file stands in for the earlier one, each row carries the marks, and a link that opens
-      another course's outline is named, never loaded.
+      another course's outline is named, never loaded;
+  (7) the programs that open an older .doc file are installed for every read that names the college, alone or among others.
 Run: python3 tests/grossmont_word_outlines_test.py
 """
 import glob
@@ -24,6 +25,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import zipfile
 
@@ -145,8 +147,6 @@ import _course_outcomes_read as R  # noqa: E402
 
 check("the host stops a read at its first refusal", W.HOST in R.STOP_AT_REFUSAL_HOSTS and R.refused({"report": no, "status": 403, "access": "blocked"}))
 check("the PDF road does not take a Word file", not R.pdf_host(good))
-wf = open(os.path.join(ROOT, ".github", "workflows", "course-outcomes-read.yml")).read()
-check("the read's runner installs the reader of older Word files", re.search(r"slugs=grossmont.*antiword catdoc", wf))
 
 print("(4) the marks")
 check("the month from the file's own name", W.approved_month(good) == "2022-06" and W.approved_month(BASE + "aoj/207-aoj-12-08.doc") == "0000-00")
@@ -213,6 +213,19 @@ check("every row carries the archive's marks and the flag that removes this batc
 check("a link that opens another course's outline loads nothing and the log names that course",
       not [k for k in of if k[0] == "BUS 258"] and any(s["course_code"] == "BUS 258" and "BUSINESS 259" in s["why"] for s in skipped),
       [s["why"] for s in skipped if s["course_code"] == "BUS 258"])
+
+print("(7) the programs a read installs")
+# The step that installs antiword and catdoc asks kb/course_outcomes/.run with one grep, and this runs that very pattern.
+with open(os.path.join(ROOT, ".github", "workflows", "course-outcomes-read.yml"), encoding="utf-8") as f:
+    step = re.search(r"if grep -qE '([^']+)' kb/course_outcomes/\.run; then sudo apt-get install -y -qq antiword catdoc", f.read())
+asks = lambda run: bool(step) and subprocess.run(["grep", "-qE", step.group(1)], input=run, text=True).returncode == 0
+runs = {"alone": "index=a.json\nslugs=%s\nparts=1\n", "first of two": "slugs=%s,cuesta\n", "last of two": "slugs=cuesta,%s\n",
+        "between two, with spaces": "slugs=cuesta, %s, laney\n", "by its list alone": "index=kb/course_outline_index/index_%s_word_outlines_s881.json\n"}
+check("a read that names a college with Word outlines installs them, alone or among others",
+      all(asks(x % W.SLUG) for x in runs.values()), [k for k, x in runs.items() if not asks(x % W.SLUG)])
+others = ["slugs=cuesta\n", "slugs=cuesta,laney\n", "slugs=\n", "catalog=el_camino\n", "slugs=%s_adult\n" % W.SLUG,
+          "run=the %s read of January 1\nslugs=cuesta\n" % W.SLUG]
+check("and no other read does", not any(asks(x) for x in others), [x for x in others if asks(x)])
 
 print("\n%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)
