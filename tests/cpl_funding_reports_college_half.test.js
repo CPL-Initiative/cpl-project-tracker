@@ -85,6 +85,7 @@ function load(opts) {
   const dom = new JSDOM('<!doctype html><html><body><div id="college-briefing-root"></div><div id="panel"></div></body></html>',
     { url: "https://example.org/", runScripts: "dangerously" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (opts.phrase) w.localStorage.setItem("cpl_team_pass", "phrase");
   if (opts.token) w.CPL_SESSION = { get: () => ({ access_token: TOKEN, email: "coord@chaffey.edu" }) };
   const calls = [];
