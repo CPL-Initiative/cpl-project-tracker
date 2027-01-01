@@ -55,24 +55,36 @@
       HIDE.map(function (h) { return "body.simple " + h; }).join(",\n") + "{display:none !important}",
       // The package replaces the gold rule under the title with the cards.
       "body.sv-pkg .title-accent{display:none}",
-      // The switch: the header row's center, its own line on a phone.
+      // The switch, on the blue masthead (../library/public_band.css; Sam, 2026-12-31): off, a white outline and white words; on, white with
+      // words in the band's blue. The masthead gives every word in it white and a pressed one a gold line, so the switch sets its own.
       ".sv-center:not([hidden]){flex:1 1 auto; display:flex; flex-direction:column; align-items:center; justify-content:center}",
-      "@media (max-width:760px){ .sv-center:not([hidden]){order:3; flex-basis:100%; align-items:flex-start} }",
       "#simpleBtn{display:inline-flex; align-items:center; gap:12px; min-height:48px; padding:6px 18px 6px 10px;",
-      "  border:2px solid var(--seal-blue); border-radius:999px; background:var(--surface-opaque); color:var(--seal-blue);",
-      "  font:inherit; font-size:clamp(1.1rem,2.2vw,1.3rem); font-weight:700; cursor:pointer}",
-      "#simpleBtn:focus-visible{outline:3px solid var(--focus-ring); outline-offset:2px}",
-      "#simpleBtn .sv-track{position:relative; width:46px; height:26px; border-radius:999px; background:var(--surface-muted);",
-      "  border:2px solid var(--seal-blue); flex:none; box-sizing:border-box}",
+      "  border:2px solid var(--on-band); border-radius:999px; background:none; color:var(--on-band);",
+      "  font:inherit; font-size:clamp(1.1rem,2.2vw,1.3rem); font-weight:700; text-decoration:none; cursor:pointer}",
+      "#simpleBtn span{color:inherit}",
+      "#simpleBtn:focus-visible{outline:3px solid var(--on-band); outline-offset:2px}",
+      "#simpleBtn .sv-track{position:relative; width:46px; height:26px; border-radius:999px; border:2px solid var(--on-band); flex:none; box-sizing:border-box}",
       "#simpleBtn .sv-knob{position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%;",
-      "  background:var(--seal-blue); transition:left .15s}",
+      "  background:var(--on-band); transition:left .15s}",
       "#simpleBtn .sv-onoff{font-size:.8em; font-weight:600}",
-      "#simpleBtn[aria-pressed=\"true\"]{background:var(--seal-blue); color:var(--surface-opaque)}",
-      "#simpleBtn[aria-pressed=\"true\"] .sv-track{background:var(--surface-opaque); border-color:var(--surface-opaque)}",
+      "#simpleBtn[aria-pressed=\"true\"]{background:var(--on-band); color:var(--band)}",
+      "#simpleBtn[aria-pressed=\"true\"] .sv-track{background:var(--band); border-color:var(--band)}",
       "#simpleBtn[aria-pressed=\"true\"] .sv-knob{left:22px}",
       "@media (prefers-reduced-motion: reduce){ #simpleBtn .sv-knob{transition:none} }",
-      // The line under the switch, in the header.
-      ".sv-line:not([hidden]){display:block; margin:4px 0 0; text-align:center; font-size:.9rem; font-style:italic; color:var(--seal-blue)}",
+      // The line under the switch. Off, it keeps its room, so a press moves neither the switch nor the page under it.
+      ".sv-center .sv-line{display:block; margin:4px 0 0; text-align:center; font-size:.9rem; font-style:italic}",
+      ".sv-center .sv-line[hidden]{visibility:hidden}",
+      // How tall the masthead stands with the switch in it: the band reaches up by exactly that, so both boxes are told
+      // (public_band.css), and Resource Links opens under its own word. The switch stands between the name and the links;
+      // in a window 66rem wide or less, or beside Ask Sierra's open bar, it takes a line of its own under them.
+      "@media screen{ body.sv-pkg :is(.cpl-band-mast,.cpl-band-below){--band-mast:5.75rem} body.sv-pkg .cplh-panel{top:calc(100% - 2.25rem)} }",
+      [["(max-width:66rem)", "body.sv-pkg"], ["(min-width:1200px)", ".sbar-open body.sv-pkg"]].map(function (w) {
+        return "@media screen and " + w[0] + "{ " + w[1] + " .sv-center{order:3; flex-basis:100%; align-items:flex-start; margin-top:2px} " +
+          w[1] + " :is(.cpl-band-mast,.cpl-band-below){--band-mast:calc(clamp(3rem,var(--band-two),4.75rem) + 4.5rem)} " +
+          w[1] + " .cplh-panel{top:calc(100% - 4.5rem)} }";
+      }).join("\n"),
+      // A contrast theme paints a clear border, so there the blue stays under the masthead.
+      "@media screen and (forced-colors:active){ html body.sv-pkg .cpl-band.cpl-band-below{--band-mast:0px} }",
       // The cards: 5, then 3, 2 and 1 across.
       ".sv-cards:not([hidden]){display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin:14px 0 12px}",
       // A sixth card (Priority 2's transition support, once it is measured; #4510): six across on a wide screen.

@@ -133,8 +133,9 @@ seal"* (`r-funding-page-takes-the-blue-header-sam-2026-12-27`, #5595).
   `library/story_hero.js` as the story manager draws them.
 - **The words are white, and each is measured against the pixels behind it,** because
   the light changes the ground from place to place. On the funding page the lowest are
-  4.88 to 1 for the large title and 5.53 to 1 for small text. A small word in the
-  brightest corner stands on a 38 percent shade. The keyboard's ring is white here.
+  4.81 to 1 for the name in the masthead's corner, 5.52 to 1 for the title and 6.79 to 1
+  for its note (2026-12-31). A small word in the brightest corner stands on a 38 percent
+  shade. The keyboard's ring is white here.
 - **A header whose words cross the light takes `cpl-band-words` too,** which adds
   that shade behind them. A Library piece gets both from `library/piece_header.js`,
   so a new piece carries the header without a line of its own.
@@ -162,6 +163,13 @@ seal"* (`r-funding-page-takes-the-blue-header-sam-2026-12-27`, #5595).
   its date, map link, *Collapse all* and *Print or save*). Its stylesheet says how tall
   the masthead then stands, in `--band-mast` on the header and the band alike, and
   nothing about its look. The Fact Sheet's saved PDF keeps the CPL Initiative logo.
+- **The funding page holds its Simple view switch between the words** (2026-12-31), and
+  on a line of its own where the page is 66rem wide or less. It is the one control there
+  that is not a word: a white pill with blue words while it is on, a white outline while
+  it is off, drawn and measured for by `funding-model/simple_view.js`. The page's list
+  keeps its own links, since the CPL Library is off it, so its word asks
+  `resource_links.js` for *What is CPL?* and *Common terms* alone. Its saved PDF keeps
+  the logo too.
 - **Live since December 27** on the funding page (#5595), 25 more public pages
   (#5609), Sierra's page while she arrives (#5623) and CPL Pathways' new front page
   (#5628). A page that comes next goes with a picture to Sam first. The list:

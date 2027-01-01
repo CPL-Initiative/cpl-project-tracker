@@ -71,7 +71,6 @@
     var st = make("style");
     st.id = "pe-css";
     st.textContent = [
-      "#edit-page-btn[aria-pressed=\"true\"]{color:var(--seal-blue); text-decoration:underline 2px}",
       ".pe-bar{display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; padding:10px 14px; margin:0 0 12px;",
       "  background:var(--tint-cobalt); border-radius:4px; color:var(--text-strong); font-size:.95rem}",
       ".pe-bar p{margin:0; max-width:none}",
