@@ -8,16 +8,16 @@
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
-  "listed": 23,
-  "mids": 20,
-  "candidate_mids": 20,
+  "listed": 21,
+  "mids": 18,
+  "candidate_mids": 18,
   "skipped": {
    "not an M-ID": 563,
    "not CTE": 40416,
    "not credit": 1325,
    "shell title": 16,
    "few districts": 5975,
-   "already comparable": 1133
+   "already comparable": 1135
   }
  },
  "courses": [
@@ -151,22 +151,6 @@
   },
   {
    "rank": 9,
-   "college": "Compton College",
-   "college_read": true,
-   "code": "ACR 125",
-   "course_title": "Energy Efficient Residential, Commercial and Industrial Air Conditioning",
-   "units": 4,
-   "mid": "CNST M1132",
-   "mid_title": "Energy Efficient Residential, Commercial and Industrial Air Conditioning",
-   "discipline": "Construction Technology",
-   "districts": 5,
-   "members": 5,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 10,
    "college": "Lassen College",
    "college_read": true,
    "code": "AJ 65",
@@ -182,7 +166,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 11,
+   "rank": 10,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 159",
@@ -198,7 +182,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 12,
+   "rank": 11,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 155S",
@@ -214,7 +198,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 13,
+   "rank": 12,
    "college": "Chabot College",
    "college_read": true,
    "code": "DHYG 40",
@@ -230,7 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 14,
+   "rank": 13,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "FIRET 31",
@@ -246,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 15,
+   "rank": 14,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FT 332",
@@ -262,23 +246,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
-   "college": "Compton College",
-   "college_read": true,
-   "code": "CIS 140",
-   "course_title": " Introduction to Networks Cisco 1",
-   "units": 3,
-   "mid": "ITIS M1003",
-   "mid_title": "Introduction to Networks Cisco 1",
-   "discipline": "Computer Information Systems",
-   "districts": 5,
-   "members": 5,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 17,
+   "rank": 15,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 14",
@@ -294,7 +262,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 18,
+   "rank": 16,
    "college": "Cypress College",
    "college_read": true,
    "code": "AT 130 C",
@@ -310,7 +278,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 19,
+   "rank": 17,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 40",
@@ -326,7 +294,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 20,
+   "rank": 18,
    "college": "Chabot College",
    "college_read": true,
    "code": "ADMJ 9954",
@@ -342,7 +310,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 21,
+   "rank": 19,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 135",
@@ -358,7 +326,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 22,
+   "rank": 20,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1102",
@@ -374,7 +342,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 23,
+   "rank": 21,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "FIRE 9007",
