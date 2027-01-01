@@ -1,0 +1,113 @@
+{
+ "run": "53141382181",
+ "index": "kb/course_outline_index/index_grossmont_word_outlines_csis_s881.json",
+ "host": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/",
+ "system": "other",
+ "source_kind": "course_outline",
+ "slugs": "grossmont",
+ "part": 1,
+ "of": 1,
+ "wanted": 2,
+ "slice": 2,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": null,
+ "parser_fingerprint": "e084f9ed8f0d7ae163f73d63a0f56666",
+ "not_read": [],
+ "at": "2027-01-01T12:58:01Z",
+ "complete": true,
+ "summary": {
+  "read": 2,
+  "shapes": {
+   "list": 2
+  },
+  "status_not_200": 0,
+  "outcomes": 8
+ },
+ "rows": [
+  {
+   "code": "CSIS 70",
+   "title": "Drone Flight School",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/070-csis-cor-2022-03-08.docx",
+   "named_by": [
+    "grossmont"
+   ],
+   "status": 200,
+   "final_url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/070-csis-cor-2022-03-08.docx",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 3842,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "word_bytes": 29190,
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to do the following:",
+   "outcomes": [
+    "Student will obtain an FAA UAV/Drone License with a Night Certificate Authorization as well as receive FAA airspace authorization to fly a drone in federal airspace",
+    "Student will be able to read an FAA Sectional Flight Chart and operate a drone safely, and get a drone log book and log flight hours and missions",
+    "Student will able to apply to several drone sourcing companies and get immediate work as a Drone Real Estate Photographer",
+    "Student will know how to apply for drone jobs and set-up an online portfolio to promote drone work"
+   ],
+   "maps_to": null,
+   "parsed_from": "word",
+   "fingerprint": "5a0a5dfa3b72e0a5d0f08067bd2663eb",
+   "shape": "list",
+   "objectives": [
+    "Use Judgment –The need for the student to demonstrate common sense is an important characteristic to ensure safe flight operations, and how human factors can effect that judgment.",
+    "Understand Standard Operations - Standard operations vary across different drone manufacturers and types. It is important for the student to understand the standard operations of the particular aircraft being operated.",
+    "Implement Emergency Procedures - Emergency procedures vary from aircraft to aircraft, but generally include a standardized guideline. It is important for the student to thoroughly understand the emergency procedures as specified by the FAA, a job site, and manufacturer.",
+    "Be expected to know and understand Crew Resource Management and the Aeronautical Decision-making process as defined by the FAA."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will:",
+   "objectives_fingerprint": "ef216008ed1cc8b93962cc6fe54423fd",
+   "course_printed": "CSIS 070 Drone Flight School 0"
+  },
+  {
+   "code": "CSIS 71",
+   "title": "Drone Cinematography",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/071-csis-cor-2022-03-08.docx",
+   "named_by": [
+    "grossmont"
+   ],
+   "status": 200,
+   "final_url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/071-csis-cor-2022-03-08.docx",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 2922,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "word_bytes": 28230,
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to do the following:",
+   "outcomes": [
+    "Students will learn how to set-up and use the drone camera",
+    "Students will learn flight maneuvers and techniques used in drone cinematography",
+    "Students will be able to apply to several drone sourcing companies and get immediate work as a Drone Real Estate Photographer",
+    "Students will know how to apply for drone jobs and set-up an online portfolio to promote drone work"
+   ],
+   "maps_to": null,
+   "parsed_from": "word",
+   "fingerprint": "69d9668ce7b7928eb3d86b5d0d247eed",
+   "shape": "list",
+   "objectives": [
+    "Receive flight training drone cinematography",
+    "Learn basic and advanced cinematography techniques",
+    "Learn flight theory and operations of both standard and advanced/precision camera shots",
+    "Learn how to set-up an online portfolio to promote drone work and know how to apply for drone jobs"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will:",
+   "objectives_fingerprint": "c0b77463e9144d033d98952c562867da",
+   "course_printed": "COMPUTER SCIENCE AND INFORMATION SYSTEMS 071-DRONE CINEMATOGRAPHY (Non-Credit)"
+  }
+ ]
+}
