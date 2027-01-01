@@ -6,10 +6,12 @@ One spelling per course code, as the program records and the outline lists print
 them, and the courses the loaded records name for the three RCCD colleges. Pure
 stdlib; run from the repo root.
 """
+import gzip
 import importlib.util
 import json
 import os
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("idx", os.path.join(ROOT, "kb", "_course_outline_index.py"))
@@ -468,6 +470,85 @@ check("13 San Joaquin Delta's records: only two-part subjects gain keys, and onl
       all(c.rsplit(" ", 1)[0] in sjd for c in sjd_new - sjd_old) and len(sjd_new - sjd_old) > 100
       and all(any(s.endswith(" " + c.rsplit(" ", 1)[0]) for s in sjd) for c in sjd_old - sjd_new),
       (len(sjd_old), len(sjd_new), sorted(sjd_old - sjd_new)[:6]))
+
+# 14. S881, January 1, 2027: the current rows the index passes over. Palomar's index run 53133854610 passed over 211 of 1,710
+# and said nothing: distance education rows that hold a course's only current outline, a subject that ends in one letter
+# ("AP C 701"), and a nursing number with a hyphen ("NURS 118-OB", kept as NURS 118).
+outline = [{"Id": 99, "Title": "Course Outline", "IsPublicReport": True}]
+
+
+def lo_row(i, subject, number, title, kind="Course Review-Credit", status="Active", reports=outline):
+    return {"CourseId": i, "SubjectCode": subject, "CourseNumber": number, "Title": title, "StatusTitle": status,
+            "ProposalTypeTitle": kind, "MetaReports": reports}
+
+
+lo_rows = [
+    lo_row(11201, "AB", "50", "Auto Body Repair I", "Distance Education Modify"),
+    lo_row(11100, "AB", "50", "Auto Body Repair I", "Distance Education Modify"),                       # an older one of the same
+    lo_row(13065, "AP C", "701", "Orientation"),
+    lo_row(15200, "NURS", "118-OB", "Health Concepts for the Childbearing Family"),
+    lo_row(15201, "NURS", "118-P", "Health Concepts for Pediatrics"),
+    lo_row(12001, "ACCT", "103", "Financial Accounting"),
+    lo_row(12002, "ACCT", "103", "Financial Accounting", "Distance Education Modify"),                  # beside a current outline
+    lo_row(3800, "ACC", "1ADE", "Principles of Accounting I", "Distance Education Proposal"),           # Riverside's addendum
+    lo_row(7001, "ART", "135", "Ceramics I", "Distance Education Modify",
+           reports=[{"Id": 99, "Title": "Course Outline", "IsPublicReport": False}]),                   # not public
+    lo_row(7002, "ART", "150", "Jewelry and Metalsmithing Design I", "Distance Education Modify", reports=[]),
+    lo_row(7003, "BUS", "170", "Word for Business - Basic", "Distance Education Modify"),               # retitled since
+    lo_row(7004, "AP C", "702", "Safety and Health Certification", status="Historical")]
+lo_today = {idx.states.key(c): {"code": c, "named_by": ["palomar"]} for c in
+            ("AB 50", "AP C 701", "AP C 702", "NURS 118-OB", "NURS 118-P", "ACCT 103", "ART 135", "ART 150")}
+lo_today["BUS170"] = {"code": "BUS 170", "title": "Introduction to Hospitality", "named_by": [], "college_from_file": True,
+                      "college": "Palomar College", "college_slug": "palomar"}
+lo_index = idx.build_index(lo_rows, "https://palomar.curriqunet.com/")
+lo = idx.passed_over(lo_rows, lo_index, lo_today, "https://palomar.curriqunet.com/")
+check("14 build_index keeps its keys: no distance education row, no AP C, and NURS 118 for the two nursing courses",
+      {c: len(v) for c, v in lo_index.items()} == {"NURS 118": 2, "ACCT 103": 1}, {c: len(v) for c, v in lo_index.items()})
+check("14 a course whose only current outline is a row passed over is asked for, under the code its college prints, at the "
+      "newest such row",
+      [(c["code"], c["course_id"], c["report"], c["passed_over_as"]) for c in lo["courses"]] == [
+          ("AB 50", 11201, "https://palomar.curriqunet.com/Report/Course/GetReport/11201?reportId=99", idx.NOT_READ["distance"]),
+          ("AP C 701", 13065, "https://palomar.curriqunet.com/Report/Course/GetReport/13065?reportId=99", idx.NOT_READ["no_code"]),
+          ("NURS 118-OB", 15200, "https://palomar.curriqunet.com/Report/Course/GetReport/15200?reportId=99", idx.NOT_READ["cut"]),
+          ("NURS 118-P", 15201, "https://palomar.curriqunet.com/Report/Course/GetReport/15201?reportId=99", idx.NOT_READ["cut"])],
+      lo["courses"])
+check("14 every other current row is named with why no read asks for it, and an older status is none of them",
+      {r[0]: r[3] for r in lo["not_asked_rows"]} == {
+          "AB 50": idx.NOT_ASKED["held"], "ACCT 103": idx.NOT_ASKED["held"], "ACC 1ADE": idx.NOT_ASKED["none"],
+          "ART 135": idx.public_reports.WHYS[0], "ART 150": idx.NOT_ASKED["no_report"], "BUS 170": idx.NOT_ASKED["title"]}
+      and lo["rows"] == len(lo["courses"]) + len(lo["not_asked_rows"]) == sum(lo["why"].values()) == sum(lo["not_asked"].values()) + 4,
+      (lo["not_asked_rows"], lo["why"], lo["not_asked"]))
+check("14 another college's rows on a shared host are not counted here",
+      idx.passed_over([{**r, "ClientTitle": "Irvine Valley College"} for r in lo_rows], {}, lo_today, "https://x.example/",
+                   client="Saddleback")["rows"] == 0)
+# Palomar's program records print AP AC 731, its index keeps AC 731, and the counts join the two (kb/course_key.py).
+lo_ap = [lo_row(13701, "AP AC", "731", "Acoustical Ceilings"), lo_row(15200, "NURS", "118-OB", "Health Concepts for the Childbearing Family")]
+lo_ap_today = {idx.states.key(c): {"code": c, "named_by": ["palomar"]} for c in ("AP AC 731", "NURS 118-OB")}
+lo_ap_index = idx.build_index(lo_ap, "https://palomar.curriqunet.com/")
+lo_joined = idx.joined_codes(lo_ap_today, lo_ap_index)
+lo_ap_left = idx.passed_over(lo_ap, lo_ap_index, lo_ap_today, "https://palomar.curriqunet.com/", joined=lo_joined)
+check("14 a code kept without the prefix that the one course key joins to it is not passed over, and a cut number is",
+      sorted(lo_ap_index) == ["AC 731", "NURS 118"] and lo_joined == {"APAC731"} and lo_ap_left["rows"] == 1
+      and [c["code"] for c in lo_ap_left["courses"]] == ["NURS 118-OB"], (sorted(lo_ap_index), lo_joined, lo_ap_left["why"]))
+pal = idx.courses_today(["palomar"])
+check("14 Palomar's courses today: its records' codes as printed, a teach-out program's courses, and no folded code",
+      pal[idx.states.key("AP C 701")] == {"code": "AP C 701", "named_by": ["palomar"]}
+      and pal[idx.states.key("NURS 118-OB")]["code"] == "NURS 118-OB" and idx.states.key("NURS 118") not in pal
+      and pal[idx.states.key("PWM 50")]["college_from_file"] and pal[idx.states.key("PWM 50")]["college_slug"] == "palomar",
+      [pal.get(idx.states.key(c)) for c in ("AP C 701", "NURS 118-OB", "NURS 118", "PWM 50")])
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "chatbox"))
+import build_program_courses  # noqa: E402
+with tempfile.TemporaryDirectory() as tmp:       # one college's rows of the State's Program Course File
+    os.makedirs(os.path.join(tmp, "reference"))
+    with gzip.open(os.path.join(tmp, "reference", "coci_program_course_file.csv.gz"), "wt", encoding="utf-8") as f:
+        f.write("CollegeCode,CourseControlNumber,CrsId,Title,CourseStatus,ProgramStatus\n" + "".join(x + "\n" for x in (
+            "061,CCC1,PWM50,Introduction to Public Works,Active,Active - Teachout Only", "061,CCC2,ART100,Art Appreciation,Approved,Active",
+            "061,CCC3,ART100,Introduction to Art,Active,Active", "061,CCC4,ART1,Art,Inactive,Active", "061,CCC5,ART2,Art,Active,Deleted")))
+    counted = idx.states.state_courses("061", tmp)
+check("14 the State's file gives the courses COBI counts, whichever counted status they hold, and an Active one speaks for its code",
+      idx.states.COUNTED == build_program_courses.KEEP_STATUS
+      and counted == {"CCC3": ("ART100", "Introduction to Art"), "CCC1": ("PWM50", "Introduction to Public Works")}, counted)
 
 passed = sum(1 for _, ok, _ in results if ok)
 for name, ok, why in results:

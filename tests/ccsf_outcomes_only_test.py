@@ -590,7 +590,7 @@ for slug, name in (("saddleback", sbh["index"]), ("rio_hondo", "index_4488223971
         read.variant_mix, read.folded_pair = _vm, _fp
     drops[slug] = {"wanted": len(kept), "variant": sorted(by_variant), "folded": sorted(every - kept - by_variant)}
 check("7 no code Saddleback's or Rio Hondo's records want drops to the honors-or-lab rule; the folded-code rule drops "
-      "Rio Hondo's HOND 045 alone (Saddleback 1,306 wanted, Rio Hondo 995)",
+      "Rio Hondo's HOND 045 alone (Saddleback 1,309 wanted, Rio Hondo 995)",
       # Rio Hondo 946 to 956 (S759): the lookup read filed seven noncredit programs with no closed list, and they
       # name ten courses the index holds an outline for (NART 291 to 294, NBAS 016 to 019, NBIZ 038 and 039).
       # Saddleback 1,301 to 1,306 (S880): the missing-records round filed two noncredit programs, and they name five
@@ -601,7 +601,8 @@ check("7 no code Saddleback's or Rio Hondo's records want drops to the honors-or
       # named CDE 128 and CDE 129, and it named them only as courses of the state's list that its page did not print.
       # Saddleback 1,304 to 1,306 and Rio Hondo 994 to 995 (S881): a read also asks for the courses on an Active program
       # that only the State's file names (state_listed): CDE 128 and CUL 271NC, and CIT 103.
-      drops == {"saddleback": {"wanted": 1306, "variant": [], "folded": []},
+      # Saddleback 1,306 to 1,309 (S881): and for the courses COBI counts on a program in teach-out or approved.
+      drops == {"saddleback": {"wanted": 1309, "variant": [], "folded": []},
                 "rio_hondo": {"wanted": 995, "variant": [], "folded": ["HOND 045"]}}, drops)
 
 # 8. The read names every code it leaves unread because one index code holds two courses (S852). wanted_courses

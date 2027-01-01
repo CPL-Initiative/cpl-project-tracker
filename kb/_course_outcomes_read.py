@@ -1259,7 +1259,10 @@ def new_only(courses: list[dict], have: dict, opened: dict | None = None, loaded
 
     def is_held(c: dict) -> bool:
         titles = [t for s, t in groups[host_slug(c.get("report") or "")].items() if s in asked_for(c)]
-        return _read_key(c) in have or bool(titles) and all(_read_key(c) + (t,) in have for t in titles)
+        # A course only the State's file names can stand there without its space: COMM98 is the outline read as COMM 98.
+        spaced = re.sub(r"^([A-Z]+)(?=\d)", r"\1 ", c.get("code") or "") if c.get("college_from_file") else c.get("code")
+        return any(k in have or bool(titles) and all(k + (t,) in have for t in titles)
+                   for k in {_read_key(c), _read_key({**c, "code": spaced})})
     def is_loaded(c: dict) -> bool:
         key = _course_key.fold(_course_key.raw_key(c.get("code")) or "")
         return bool(loaded and asked_for(c)) and all((s, key) in loaded for s in asked_for(c))
@@ -1320,7 +1323,15 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
     # The Active-program courses no loaded record names, where the college's index lists them (Santa Rosa, S880), or where
     # the index holds an outline of theirs: on 2027-01-01, 133 courses with neither SLOs nor objectives at 19 colleges stood
     # in a filed index, and no read had asked for them (S881).
-    return out + [dict(c) for c in index.get("listed") or state_listed(index, slugs)[0]]
+    out += [dict(c) for c in index.get("listed") or state_listed(index, slugs)[0]]
+    # Then the courses whose only current outline is a row the index passes over (kb/_course_outline_index.py passed_over).
+    # Such an outline leaves the shorter code it also stood under: Palomar's NURS 117-MS was asked for as NURS 117 too.
+    more = [(c, [s for s in asked_for(c) if s in slugs]) for c in (index.get("passed_over") or {}).get("courses") or []]
+    more = [{**c, "named_by": names if c.get("named_by") else []} for c, names in more if names]
+    theirs = {c["report"] for c in more}
+    out = [c for c in out if c.get("report") not in theirs]
+    got = {srweb.state.key(c["code"]) for c in out}
+    return out + [c for c in more if srweb.state.key(c["code"]) not in got]
 
 
 def state_listed(index: dict, slugs: list[str]) -> tuple[list[dict], list[dict]]:
