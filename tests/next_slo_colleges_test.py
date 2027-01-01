@@ -22,6 +22,7 @@ import json
 import os
 import sys
 import tempfile
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -170,7 +171,8 @@ with tempfile.TemporaryDirectory() as root:
           by["Elpass"]["trigger"] == ("kb/course_outcomes/.run", ["catalog=elpass", "parts=1", "new_only=1"]), by["Elpass"])
     check("a first read and a trial never carry new_only",
           "new_only=1" not in M.trigger("read", "x", 900)[1] and "new_only=1" not in M.trigger("read", "x", 900, trial=True, new_only=True)[1]
-          and M.trigger("read", "x", 900, index="i.json", new_only=True)[1] == ["index=i.json", "slugs=x", "parts=3", "new_only=1"])
+          and M.trigger("read", "x", 900, index={"path": "i.json", "slugs": "x"}, new_only=True)[1]
+          == ["index=i.json", "slugs=x", "parts=3", "new_only=1"])
     tq = M.todo(rows)
     gaps = [r["college"] for r in tq if r["state"] == "gap"]
     check("the gaps come after the colleges with no rows yet, largest gap first",
@@ -762,6 +764,98 @@ with tempfile.TemporaryDirectory() as root:
     o = {r["slug"]: r for r in M.queue(root)[0]}["opened"]
     check("(S880) a newer index starts the count again", o.get("asks") == 3 and not o.get("nothing_new"), o)
 
+# S881: one filed index can hold several colleges' outlines (Peralta's four on lan.curriqunet.com, San Diego's three,
+# Riverside's three), and the queue printed the row's own college alone. The failures this guards: a line the reader's gate
+# refuses (Peralta's recall file counts the four together); parts counted for one college when the pages are three's; the
+# same run offered again for a sibling while the first one's pull request is open.
+def together(root, host, colleges, run, held=None, types=None):
+    """Colleges whose outlines one filed index holds: slug -> (name, its record codes), in the index's own order. held: the
+    codes their one complete read printed SLOs for, with its load; None for colleges nothing was read for yet. types: slug
+    -> its proposal type, on a host that keeps one outline a college for a code."""
+    site = "https://%s.curriqunet.com/" % host
+    for slug, (name, own) in colleges.items():
+        college(root, slug, name, "https://%s.example.edu/" % slug, own)
+    of = M._record_codes(root)(list(colleges))
+    index, read = {}, []
+    for code in sorted({c for own in of.values() for c in own}):
+        named = [s for s in colleges if code in of[s]]
+        for who in [[s] for s in named] if types else [named]:
+            n = len(read) + 1
+            index.setdefault(code, []).append(dict({"course_id": n, "title": code, "reports": ["%sr/%d?reportId=7" % (site, n)]},
+                                                   **({"proposal_type": types[who[0]]} if types else {})))
+            read.append(dict({"code": code, "course_id": n, "status": 200, "named_by": who,
+                              "outcomes": ["x"] if code in (held or ()) else []}, **({"row_college": who[0]} if types else {})))
+    write(root, "course_outline_index/index_%d.json" % run, {
+        "run": str(run), "at": "2026-11-01T00:00:00Z", "url": site, "report_title": "^Course Outline$", "status_keep": "Active",
+        "coverage": {s: {"courses": len(of[s]), "with_outline": len(of[s])} for s in colleges},
+        "report_titles": [{"id": 7, "title": "Course Outline", "comparison": False, "read": True, "public": True}], "index": index})
+    if held is not None:
+        write(root, "course_outcomes/%s/read_%d_p1of1.json" % (host, run + 1), {
+            "run": str(run + 1), "slugs": ",".join(colleges), "part": 1, "of": 1, "complete": True, "at": "2026-11-02T00:00:00Z",
+            "index": "kb/course_outline_index/index_%d.json" % run, "summary": {"read": len(read), "status_not_200": 0}, "rows": read})
+        write(root, "receipts/course_outcomes_%s_%d.json" % (host, run + 2), {
+            "host": host, "load_run": str(run + 2), "reads": ["kb/course_outcomes/%s/read_%d_p1of1.json" % (host, run + 1)],
+            "inserted_keys": [{"id": run + i, "college": name, "course_code": of[slug][0]}
+                              for i, (slug, (name, _)) in enumerate(colleges.items())]})
+    return [{"college": name, "cor_system": "curriqunet", "cor_access": "public", "cor_outline": "outline_with_slos", "cor_url": site}
+            for name, _ in colleges.values()]
+
+
+with tempfile.TemporaryDirectory() as root:
+    above, was, M.PAGES_PER_PART = os.path.basename(root), M.PAGES_PER_PART, 2
+    district = {"north": ("North", codes(5, "NOR")), "south": ("South", codes(4, "SOU") + ["NOR 5"])}
+    peralta = {s: (n, codes(3, s[:3].upper()) + ["ENGL 1"]) for s, n in (
+        ("berkeley_city", "Berkeley City"), ("college_of_alameda", "College of Alameda"), ("laney", "Laney"), ("merritt", "Merritt"))}
+    first = {"first_one": ("First One", codes(3, "FON")), "first_two": ("First Two", codes(3, "FTW"))}
+    census = (together(root, "di", district, 100, held=codes(3, "NOR") + codes(3, "SOU"))
+              + together(root, "lan", peralta, 200, held=["ENGL 1"] + [c for s in peralta for c in codes(2, s[:3].upper())],
+                         types={"laney": "Laney New", "merritt": "MC New", "college_of_alameda": "COA New", "berkeley_city": "BCC New"})
+              + together(root, "fi", first, 300)
+              + [indexed(root, "apart_one", "Apart One", "ap", 5, "2026-11-01T00:00:00Z", "2026-11-02T00:00:00Z", 400),
+                 indexed(root, "apart_two", "Apart Two", "ap", 4, "2026-11-01T00:00:00Z", "2026-11-02T00:00:00Z", 500)])
+    write(root, "course_outline_census/census_1.json", {"rows": census})
+    write(root, "exhibits_adoption.json", {"colleges": [r["college"] for r in census], "credentials": {
+        "Cred": {"a": {str(i): [1.0, []] for i in range(len(census))}}}})
+    live(root, dict({s: (5, 3, 0) for s in district}, **{s: (4, 3, 0) for s in peralta}, apart_one=(6, 5, 0), apart_two=(6, 4, 0)))
+    q = M.queue(root)[0]
+    by = {r["slug"]: r for r in q}
+    check("⭐ GUARD (S881): one index, two colleges: each row's reread names both, in parts for the courses of both (3, where "
+          "each college asks for 2)",
+          all(by[s]["trigger"] == ("kb/course_outcomes/.run", ["index=%s/course_outline_index/index_100.json" % above,
+                                                               "slugs=north,south", "parts=2", "new_only=1"])
+              and "serves the 2 colleges of that index and asks for 3 courses in all" in by[s]["why"] for s in district),
+          [by[s] for s in district])
+    check("(S881) the row's own count, which ranks it, stays its college's", [by[s].get("asks") for s in district] == [2, 2],
+          [by[s].get("asks") for s in district])
+    _gate = M._reader()
+    _line = json.load(open(_gate.recall_path("lan.curriqunet.com")))["slugs"]
+    check("⭐ GUARD (S881): at Peralta's host each row prints the line of the host's recall file, in its order, so the reader's "
+          "gate takes it", _line.split(",") != list(peralta) and set(_line.split(",")) == set(peralta)
+          and all(by[s]["trigger"][1][1:] == ["slugs=" + _line, "parts=2", "new_only=1"] and by[s].get("asks") == 1 for s in peralta),
+          [by[s] for s in peralta])
+    check("(S881) an index of one of Peralta's colleges alone prints the recall file's line too; where no file counts the "
+          "colleges, the line is the index's own",
+          M.index_slugs("lan.curriqunet.com", ["laney"]) == _line and M.index_slugs("lan.curriqunet.com", ["laney", "x"]) == "laney,x"
+          and M.index_slugs("saddleback.curriqunet.com", ["irvine_valley"]) == "irvine_valley"
+          and M.index_slugs("di.curriqunet.com", ["south", "north"]) == "south,north" and M.index_slugs("di.curriqunet.com", {}) == "")
+    check("(S881) a trial of a shared index names every college it lists too: a recall file counts the trial's own colleges",
+          all(by[s]["state"] == "trial" and by[s]["trigger"][1][1:] == ["slugs=first_one,first_two", "trial=12"] for s in first),
+          [by[s] for s in first])
+    check("(S881) colleges indexed apart on one host keep a read each",
+          all(by[s]["trigger"][1][1] == "slugs=" + s and "serves the" not in by[s]["why"] for s in ("apart_one", "apart_two")),
+          (by["apart_one"], by["apart_two"]))
+    left = {r["slug"] for r in M.todo(q, skip={"north", "apart_one"})}
+    check("(S881) --skip passes over a college the skipped one's read serves too, and no other on its host",
+          left == {"apart_two"} | set(peralta) | set(first), sorted(left))
+    write(root, "course_outcomes/trial_301/read.json", {
+        "run": "301", "index": "kb/course_outline_index/index_300.json", "slugs": "first_one,first_two", "complete": True,
+        "host": "https://fi.curriqunet.com/", "rows": [{"status": 200, "shape": "list"}] * 6})
+    by = {r["slug"]: r for r in M.queue(root)[0]}
+    check("(S881) the first full read of a shared index asks for the courses of every college it lists",
+          all(by[s]["state"] == "read" and by[s]["trigger"][1][1:] == ["slugs=first_one,first_two", "parts=3"] for s in first),
+          [by[s] for s in first])
+    M.PAGES_PER_PART = was
+
 rows, census_file = M.queue()
 check("the repo's queue reads a census", bool(census_file))
 # S761 (addendum 1, item 3): the hard gate "every college course_outcomes holds is done" is gone on purpose. A college
@@ -782,6 +876,20 @@ for r in rows:
 check("every college course_outcomes holds is done only at a zero live gap, else listed with its gap", not _bad, _bad[:5])
 check("every queued college has a slug and course codes",
       all(r["slug"] and r["courses"] for r in rows if r["state"] in M.ACTIONS))
+# S881, on the committed files: 9 of the queue's reads named one college of an index that lists three or four.
+_gate, _bad, _seen = M._reader(), [], 0
+for r in rows:
+    line = dict(x.split("=", 1) for x in (r["trigger"] or ("", []))[1])
+    if not line.get("index", "").endswith(".json"):
+        continue                                        # a catalog read, a load or an index run
+    _seen += 1
+    index, named = json.load(open(os.path.join(ROOT, line["index"]))), line["slugs"]
+    counted = _gate.recall_path(urllib.parse.urlparse(index["url"]).netloc.lower(), named)
+    counted = (json.load(open(counted)).get("slugs") if counted and os.path.exists(counted) else None) or named
+    if not set(index["coverage"]) <= set(named.split(",")) or (set(index["coverage"]) <= set(counted.split(",")) and named != counted):
+        _bad.append((r["slug"], named, counted))
+check("⭐ GUARD (S881): every read and trial of a filed index names every college the index lists, as the host's recall file "
+      "counts them", _seen and not _bad, _bad[:5])
 
 failed = [r for r in results if not r[1]]
 for name, ok, why in results:
