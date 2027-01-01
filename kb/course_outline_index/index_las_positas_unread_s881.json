@@ -1,0 +1,221 @@
+{
+ "_about": "Las Positas College: 8 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://laspositas.curriqunet.com/",
+ "report_title": "outline",
+ "host": "laspositas",
+ "source": [
+  "kb/course_outline_index/index_41589640082.json"
+ ],
+ "index": {
+  "NESL 201": [
+   {
+    "course_id": 4815,
+    "title": "Vocational ESL for Retail 1",
+    "proposal_type": "New Noncredit Course Proposal",
+    "reports": [
+     "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4815?entityType=Course&reportId=347"
+    ],
+    "withheld": {
+     "not_public": [
+      516
+     ]
+    }
+   }
+  ],
+  "NESL 202": [
+   {
+    "course_id": 4816,
+    "title": "Vocational ESL for Retail 2",
+    "proposal_type": "New Noncredit Course Proposal",
+    "reports": [
+     "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4816?entityType=Course&reportId=347"
+    ],
+    "withheld": {
+     "not_public": [
+      516
+     ]
+    }
+   }
+  ],
+  "NESL 260": [
+   {
+    "course_id": 5610,
+    "title": "Introduction to Achievement in Community College for ESL Students",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5610?entityType=Course&reportId=347"
+    ],
+    "withheld": {
+     "not_public": [
+      516
+     ]
+    }
+   }
+  ],
+  "NESL 261": [
+   {
+    "course_id": 5612,
+    "title": "Achievement in Community College for ESL Students 1",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5612?entityType=Course&reportId=347"
+    ],
+    "withheld": {
+     "not_public": [
+      516
+     ]
+    }
+   }
+  ],
+  "NESL 262": [
+   {
+    "course_id": 5614,
+    "title": "Achievement in Community College for ESL Students 2",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5614?entityType=Course&reportId=347"
+    ],
+    "withheld": {
+     "not_public": [
+      516
+     ]
+    }
+   }
+  ],
+  "NESL 263": [
+   {
+    "course_id": 5621,
+    "title": "Achievement in Community College for ESL Students  3",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5621?entityType=Course&reportId=347"
+    ],
+    "withheld": {
+     "not_public": [
+      516
+     ]
+    }
+   }
+  ],
+  "NPCN 209": [
+   {
+    "course_id": 5131,
+    "title": "Career/Major Exploration",
+    "proposal_type": "New Noncredit Course Proposal",
+    "reports": [
+     "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5131?entityType=Course&reportId=347"
+    ],
+    "withheld": {
+     "not_public": [
+      516
+     ]
+    }
+   }
+  ],
+  "NPCN 211": [
+   {
+    "course_id": 5132,
+    "title": "Career Preparation",
+    "proposal_type": "New Noncredit Course Proposal",
+    "reports": [
+     "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5132?entityType=Course&reportId=347"
+    ],
+    "withheld": {
+     "not_public": [
+      516
+     ]
+    }
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "NESL 201",
+   "title": "Vocational ESL for Retail 1",
+   "course_id": 4815,
+   "control_number": "CCC000627066",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Las Positas College",
+   "report": "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4815?entityType=Course&reportId=347",
+   "college_slug": "las_positas"
+  },
+  {
+   "code": "NESL 202",
+   "title": "Vocational ESL for Retail 2",
+   "course_id": 4816,
+   "control_number": "CCC000627067",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Las Positas College",
+   "report": "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4816?entityType=Course&reportId=347",
+   "college_slug": "las_positas"
+  },
+  {
+   "code": "NESL 260",
+   "title": "Introduction to Achievement in Community College for ESL Students",
+   "course_id": 5610,
+   "control_number": "CCC000650601",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Las Positas College",
+   "report": "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5610?entityType=Course&reportId=347",
+   "college_slug": "las_positas"
+  },
+  {
+   "code": "NESL 261",
+   "title": "Achievement in Community College for ESL Students 1",
+   "course_id": 5612,
+   "control_number": "CCC000650602",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Las Positas College",
+   "report": "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5612?entityType=Course&reportId=347",
+   "college_slug": "las_positas"
+  },
+  {
+   "code": "NESL 262",
+   "title": "Achievement in Community College for ESL Students 2",
+   "course_id": 5614,
+   "control_number": "CCC000650603",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Las Positas College",
+   "report": "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5614?entityType=Course&reportId=347",
+   "college_slug": "las_positas"
+  },
+  {
+   "code": "NESL 263",
+   "title": "Achievement in Community College for ESL Students  3",
+   "course_id": 5621,
+   "control_number": "CCC000650604",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Las Positas College",
+   "report": "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5621?entityType=Course&reportId=347",
+   "college_slug": "las_positas"
+  },
+  {
+   "code": "NPCN 209",
+   "title": "Career/Major Exploration",
+   "course_id": 5131,
+   "control_number": "CCC000639250",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Las Positas College",
+   "report": "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5131?entityType=Course&reportId=347",
+   "college_slug": "las_positas"
+  },
+  {
+   "code": "NPCN 211",
+   "title": "Career Preparation",
+   "course_id": 5132,
+   "control_number": "CCC000639251",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Las Positas College",
+   "report": "https://laspositas.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5132?entityType=Course&reportId=347",
+   "college_slug": "las_positas"
+  }
+ ]
+}

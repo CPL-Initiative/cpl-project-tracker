@@ -1,0 +1,321 @@
+{
+ "_about": "Madera College: 16 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://madera.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "madera",
+ "source": [
+  "kb/course_outline_index/index_52114502961.json"
+ ],
+ "index": {
+  "ADS 1": [
+   {
+    "course_id": 770,
+    "title": "Introduction to Addiction Studies",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/770?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "ADS 10": [
+   {
+    "course_id": 804,
+    "title": "Field Studies Seminar",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/804?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "ADS 11": [
+   {
+    "course_id": 822,
+    "title": "Field Studies Seminar – Internship ",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/822?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "ADS 2": [
+   {
+    "course_id": 771,
+    "title": "Pharmacology of Psychoactive Drugs of Abuse ",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/771?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "ADS 3": [
+   {
+    "course_id": 772,
+    "title": "Prevention, Intervention, Treatment, and Recovery ",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/772?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "ADS 4": [
+   {
+    "course_id": 773,
+    "title": "Co-Occurring Disorders",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/773?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "ADS 5": [
+   {
+    "course_id": 774,
+    "title": "Diverse Population",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/774?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "ADS 6": [
+   {
+    "course_id": 806,
+    "title": "Family Dynamics of Addiction ",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/806?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "ADS 7": [
+   {
+    "course_id": 807,
+    "title": "Law & Ethics ",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/807?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "ADS 8": [
+   {
+    "course_id": 808,
+    "title": "Group Process",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/808?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "ADS 9": [
+   {
+    "course_id": 813,
+    "title": "Case Management & Documentation",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/813?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "ESL 1A": [
+   {
+    "course_id": 111,
+    "title": "College Composition for ESL Students",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/111?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "MATH 21": [
+   {
+    "course_id": 556,
+    "title": "Finite Mathematics",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/556?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "MATH 3A": [
+   {
+    "course_id": 108,
+    "title": "College Algebra",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/108?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "MATH 4P": [
+   {
+    "course_id": 349,
+    "title": "Mathematics for College Students",
+    "proposal_type": "Course New",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/349?entityType=Course&reportId=504"
+    ]
+   }
+  ],
+  "SLPA 7": [
+   {
+    "course_id": 812,
+    "title": "Fieldwork",
+    "proposal_type": "Course Modify",
+    "reports": [
+     "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/812?entityType=Course&reportId=504"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ADS 1",
+   "title": "Introduction to Addiction Studies",
+   "course_id": 770,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/770?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "ADS 10",
+   "title": "Field Studies Seminar",
+   "course_id": 804,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/804?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "ADS 11",
+   "title": "Field Studies Seminar – Internship ",
+   "course_id": 822,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/822?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "ADS 2",
+   "title": "Pharmacology of Psychoactive Drugs of Abuse ",
+   "course_id": 771,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/771?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "ADS 3",
+   "title": "Prevention, Intervention, Treatment, and Recovery ",
+   "course_id": 772,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/772?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "ADS 4",
+   "title": "Co-Occurring Disorders",
+   "course_id": 773,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/773?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "ADS 5",
+   "title": "Diverse Population",
+   "course_id": 774,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/774?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "ADS 6",
+   "title": "Family Dynamics of Addiction ",
+   "course_id": 806,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/806?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "ADS 7",
+   "title": "Law & Ethics ",
+   "course_id": 807,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/807?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "ADS 8",
+   "title": "Group Process",
+   "course_id": 808,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/808?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "ADS 9",
+   "title": "Case Management & Documentation",
+   "course_id": 813,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/813?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "ESL 1A",
+   "title": "College Composition for ESL Students",
+   "course_id": 111,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/111?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "MATH 21",
+   "title": "Finite Mathematics",
+   "course_id": 556,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/556?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "MATH 3A",
+   "title": "College Algebra",
+   "course_id": 108,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/108?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "MATH 4P",
+   "title": "Mathematics for College Students",
+   "course_id": 349,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/349?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  },
+  {
+   "code": "SLPA 7",
+   "title": "Fieldwork",
+   "course_id": 812,
+   "report": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/812?entityType=Course&reportId=504",
+   "named_by": [
+    "madera"
+   ]
+  }
+ ]
+}
