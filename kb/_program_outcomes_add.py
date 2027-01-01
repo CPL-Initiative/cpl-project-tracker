@@ -1352,7 +1352,10 @@ PARTIAL_SESSION, PARTIAL_DAY, PARTIAL_BATCH = "S881", "2026-12-31", "plo_partial
 # The rules whose printed set is the program's own. A department's list, or a page that is another award's, completes nothing.
 COMPLETES = ("public_view_own_number", "public_view_title_and_award", "public_view_set_named_for_another", "own_page_own_number",
              "own_page", "own_page_set_of_the_program")
-PARTIAL_LIVE = None         # what the read-back said, filled in after the apply
+PARTIAL_LIVE = {            # the read-back after the apply, one SELECT for all six colleges
+    slug: {"rows": rows, "outcomes": outcomes, "read_at": "2027-01-01T01:08Z", "apply_run": 53066621165}
+    for slug, rows, outcomes in (("antelope_valley", 44, 194), ("city_of_san_francisco", 4, 17), ("contra_costa", 12, 62),
+                                 ("de_anza", 2, 10), ("foothill", 16, 61), ("glendale_community", 27, 99))}
 WHOLE = "the record already holds every outcome its program prints"
 HELD_AS_IT_IS = "held_as_it_is"         # the application of a row that takes a flag and keeps its list
 OUTCOMES_IN_ONE = {"outcomes_in_one_entry": 75}

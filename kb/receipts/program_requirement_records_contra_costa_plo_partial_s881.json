@@ -2,23 +2,7 @@
  "session": "S881",
  "college": "Contra Costa College",
  "table": "public.program_requirement_records",
- "status": "live",
- "applied": {
-  "pull_request": 6068,
-  "run": 53066621165,
-  "receipt": "kb/receipts/migration_s881_plo_partial_53066621165.json",
-  "version": "20270101010736"
- },
- "live_check": {
-  "at": "2027-01-01T01:08:16Z",
-  "at_pacific": "December 31, 2026, 5:08 PM",
-  "by": "Sky 881, one SELECT (live_select below)",
-  "rows": 12,
-  "outcomes": 62,
-  "planned_rows": 12,
-  "planned_outcomes": 62,
-  "matches_plan": true
- },
+ "status": "applied",
  "verdicts": "kb/program_outcomes_partial.json",
  "migration": "kb/migrations/2026-12-31_s881_plo_partial.sql",
  "rollback": "kb/migrations/2026-12-31_s881_plo_partial_rollback.sql",
@@ -980,5 +964,10 @@
   "rows": 12,
   "outcomes": 62
  },
- "live_select_result": null
+ "live_select_result": {
+  "rows": 12,
+  "outcomes": 62,
+  "read_at": "2027-01-01T01:08Z",
+  "apply_run": 53066621165
+ }
 }
