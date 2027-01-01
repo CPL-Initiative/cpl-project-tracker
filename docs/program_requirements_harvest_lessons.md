@@ -596,3 +596,8 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
 - **A course keeps its decimals.** AED 36.03 and AED 36.04 were read as one course, because the reader matched on the number before the point (#6079). Read one college that numbers by decimals before a wave, and count its courses, not its outlines.
 - **An empty field has marks of its own.** *[none]* and a lone *SEE APPENDIX I* would have loaded as an objective and an SLO at two colleges (#6081). Sort a new read's shortest lines first: every such mark was among the ten shortest.
 - **Look at home before reading again.** Of 13,589 Active-program courses with neither objectives nor SLOs, many were renamed: the same title and number has its outline on file under the college's newer code, and no program uses that code. About 550 courses at 49 colleges can take it with no read at all.
+
+## Two things the renamed courses taught before they loaded (S881, December 31, 2026)
+
+- **A load that copies filed rows waits for the corrections of those rows.** The renamed courses copy an outline from one code to another, and 87 outlines stood under a wrong course. Loaded first, karate, soccer and golf would have gone to West Valley's *Advanced Pilates*, and the correction's guard would have refused all 169 rows. Ask of each pair of jobs on one table: does either read what the other writes?
+- **Print the plan from the live table before a limit is set.** The offline count said 992 rows; the live table said 1,139, because outlines loaded that afternoon gave more courses a source. A branch whose limit is 0 prints every row and posts none.

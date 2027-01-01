@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1817,
-    "bytes": 22505970,
+    "bytes": 22515808,
     "over_budget": 8,
     "handoff_max": 882,
     "always_loaded_files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 204,
-        "bytes": 8442471,
+        "bytes": 8450645,
         "over": 4
       },
       "index": {
@@ -36,36 +36,36 @@
       },
       "lessons": {
         "files": 91,
-        "bytes": 3101273,
+        "bytes": 3102024,
         "over": 1
       },
       "kb_note": {
         "files": 643,
-        "bytes": 3117955,
+        "bytes": 3117979,
         "over": 0
       },
       "roadmap_lane": {
         "files": 46,
-        "bytes": 556000,
+        "bytes": 556047,
         "over": 2
       },
       "handoff": {
         "files": 831,
-        "bytes": 7225279,
+        "bytes": 7226121,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 8,
       "citation_drift": 1,
-      "vault_heavy_path": 133,
+      "vault_heavy_path": 134,
       "checkpoint_overdue": 1
     },
     "vault": {
-      "files": 38687,
-      "bytes": 1953284772,
-      "heavy_bytes": 1283348374,
-      "heavy_share": 0.657,
+      "files": 38698,
+      "bytes": 1959146377,
+      "heavy_bytes": 1285499664,
+      "heavy_share": 0.656,
       "ignore_filters": [
         "wt-cplw/kb/program_requirements_college",
         "wt-cplw/cip_fitcheck",
@@ -150,7 +150,7 @@
         "wt-cplw/kb/course_outcomes/elumen_dvc/read_53032948107_p1of1.json",
         "wt-cplw/kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json",
         "wt-cplw/regional_cpl_opportunity_la.js",
-        "wt-cplw/kb/status/mid_outcomes_compare_2026-12-31.json.gz",
+        "wt-cplw/kb/status/mid_outcomes_compare_2027-01-01.json.gz",
         "wt-cplw/kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json",
         "wt-cplw/coci_lookup_desc_B.js",
         "wt-cplw/kb/course_outcomes/elumen_mission/read_53005499503_p1of1.json",
@@ -199,6 +199,7 @@
         "wt-cplw/kb/course_outcomes/elumen_sccollege/read_47765423972_p2of2.json",
         "wt-cplw/kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json",
         "wt-cplw/kb/authority_recode_out/2026-09-03/alias_map.json",
+        "wt-cplw/kb/course_outcomes/elumen_ccc/read_53070015455_p1of1.json",
         "wt-cplw/coci_lookup_desc_K.js"
       ]
     }
@@ -232,13 +233,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 542557,
+        "bytes": 543883,
         "limit": 150000,
         "lane": "other",
-        "over_by": 392557,
-        "ratio": 3.62
+        "over_by": 393883,
+        "ratio": 3.63
       },
-      "message": "542,557 B is 3.6× the other budget (150,000 B) — candidate for compaction",
+      "message": "543,883 B is 3.6× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
     },
     {
@@ -271,13 +272,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 346583,
+        "bytes": 353120,
         "limit": 150000,
         "lane": "other",
-        "over_by": 196583,
-        "ratio": 2.31
+        "over_by": 203120,
+        "ratio": 2.35
       },
-      "message": "346,583 B is 2.3× the other budget (150,000 B) — candidate for compaction",
+      "message": "353,120 B is 2.4× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {
@@ -424,10 +425,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 12284345,
+        "bytes": 12287598,
         "kind": "dir"
       },
-      "message": "directory totals 12,284,345 B inside the vault"
+      "message": "directory totals 12,287,598 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1152,12 +1153,12 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "kb/status/mid_outcomes_compare_2026-12-31.json.gz",
+      "path": "kb/status/mid_outcomes_compare_2027-01-01.json.gz",
       "detail": {
-        "bytes": 2931784,
+        "bytes": 2985950,
         "kind": "file"
       },
-      "message": "2,931,784 B single file inside the vault"
+      "message": "2,985,950 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1514,10 +1515,10 @@
       "fixable": false,
       "path": "kb/dependency_map.json",
       "detail": {
-        "bytes": 2381380,
+        "bytes": 2386303,
         "kind": "file"
       },
-      "message": "2,381,380 B single file inside the vault"
+      "message": "2,386,303 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1638,6 +1639,16 @@
         "kind": "file"
       },
       "message": "2,162,802 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "kb/course_outcomes/elumen_ccc/read_53070015455_p1of1.json",
+      "detail": {
+        "bytes": 2088948,
+        "kind": "file"
+      },
+      "message": "2,088,948 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
