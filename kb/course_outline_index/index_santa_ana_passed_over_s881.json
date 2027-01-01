@@ -1,0 +1,835 @@
+{
+ "_about": "Santa Ana College: 74 courses on Active programs with neither list on file, whose current outline is a distance education proposal, each at the address the college's own list gives it (S881).",
+ "url": "https://sac.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "rows_seen": {
+  "client_labels": {
+   "Santa Ana": 1902
+  }
+ },
+ "host": "sac",
+ "source": [
+  "kb/course_outline_index/index_53158017904.json"
+ ],
+ "index": {},
+ "courses": [
+  {
+   "code": "ABE 027",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Academic Vocabulary for Language Arts",
+   "course_id": 10589,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10589?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 140A",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Watercolor Painting",
+   "course_id": 10502,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10502?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 140B",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Watercolor Painting",
+   "course_id": 10503,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10503?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 141",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Beginning Painting",
+   "course_id": 10504,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10504?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 143",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Landscape Watercolor",
+   "course_id": 10505,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10505?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 151",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Ceramics-Introductory Level",
+   "course_id": 10506,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10506?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 155",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Plaster Mold Making",
+   "course_id": 10510,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10510?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 156",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Clay Calculation: An Approach in Color Study",
+   "course_id": 10511,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10511?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 157",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Ceramics-Raku and Saggar Firing Techniques",
+   "course_id": 10512,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10512?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 159B",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Ceramic Color Decoration: High Temperature",
+   "course_id": 10515,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10515?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 240",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Intermediate Watercolor",
+   "course_id": 10408,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10408?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 241",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Intermediate Painting",
+   "course_id": 10405,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10405?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 242",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Advanced Painting",
+   "course_id": 10403,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10403?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 243",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Portrait and Life Painting",
+   "course_id": 10402,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10402?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 251",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Ceramics-Advanced Throwing and Handbuilding",
+   "course_id": 10401,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10401?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 252",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Ceramics-Advanced Study Process in Ceramics with Non-Traditional Media",
+   "course_id": 10400,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10400?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 253",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Electric Kiln Ceramics",
+   "course_id": 10399,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10399?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 292",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Mural Painting and Design III",
+   "course_id": 10392,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10392?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ASL 116",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Introduction to Deaf Studies ",
+   "course_id": 11793,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11793?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CHEM 229",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "General Chemistry and Qualitative Analysis",
+   "course_id": 14496,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14496?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CHEM 249",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Organic Chemistry I",
+   "course_id": 14447,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14447?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CHEM 259",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Organic Chemistry II",
+   "course_id": 14224,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14224?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CMPR 140",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Discrete Structures for Computer Science",
+   "course_id": 10409,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10409?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CMST 206",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Gender Communication",
+   "course_id": 11707,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11707?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CMST 206H",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Honors Gender Communication",
+   "course_id": 11708,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11708?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CULN 190",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Food & Beverage Production Management ",
+   "course_id": 14541,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14541?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "DM 101",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "TV and Society: A Visual History",
+   "course_id": 10457,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10457?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "DNCE 120A",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Introduction to Hip-Hop Dance",
+   "course_id": 12899,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12899?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "FOT 130A",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Fire Inspector 1A: Duties and Administration",
+   "course_id": 14556,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14556?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "FOT 130C",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Fire Inspector 1C: Field Inspection",
+   "course_id": 14554,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14554?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "GEOG 101L",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Introduction to the Natural Environment Laboratory",
+   "course_id": 11622,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11622?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HIST 102H",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Honors World Civilizations Since the 16th Century",
+   "course_id": 11703,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11703?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HIST 105",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Ancient Mesoamerican Civilization",
+   "course_id": 11729,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11729?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HIST 124H",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Honors Mexican American History in the United States",
+   "course_id": 12914,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12914?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HIST 151",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Modern Latin American Civilization",
+   "course_id": 12752,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12752?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HSOTH 740",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Spanish 1 ",
+   "course_id": 12891,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12891?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HSOTH 742",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Spanish 2",
+   "course_id": 12892,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12892?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HSOTH 743",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Spanish 3",
+   "course_id": 12893,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12893?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HSOTH 744",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Spanish 4",
+   "course_id": 12894,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12894?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "INFO 100",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Library Research Fundamentals",
+   "course_id": 12919,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12919?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KNAC 123",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Personal Fitness Training",
+   "course_id": 10724,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10724?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KNAC 150A",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Beginning Hatha Yoga",
+   "course_id": 10796,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10796?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KNAC 155A",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Beginning Self-Defense",
+   "course_id": 11605,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11605?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KNAC 170A",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Beginning Yoga",
+   "course_id": 10798,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10798?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KNAF 140A",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Beginning Walking/Jogging for Fitness",
+   "course_id": 11517,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11517?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KNAF 143A",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Boot Camp Workout",
+   "course_id": 10851,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10851?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KNAF 150A",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Beginning Stretch, Flex and Tone",
+   "course_id": 10736,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10736?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KNFI 112A",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Beginning Circuit Training",
+   "course_id": 10737,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10737?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KNHE 108",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Stress Management",
+   "course_id": 10750,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10750?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KNPR 200",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Theory of Baseball",
+   "course_id": 10779,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10779?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KNPR 275",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Sport Psychology Applications-Football",
+   "course_id": 10722,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10722?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LRN 164",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Introductory Algebra",
+   "course_id": 10890,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10890?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LRN 750",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Intensive Writing and Grammar",
+   "course_id": 10891,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10891?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LRN 084",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Composition 2",
+   "course_id": 10905,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10905?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "OTA 101",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Foundations of Occupation and Occupational Therapy",
+   "course_id": 14715,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14715?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "OTA 101L",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Exploration of Occupation Through Activity",
+   "course_id": 14714,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14714?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "OTA 102",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Psychosocial Function and Dysfunction",
+   "course_id": 14717,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14717?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "OTA 102L",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Psychosocial Components of Occupation",
+   "course_id": 14718,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14718?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "OTA 103",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Physical Function and Dysfunction",
+   "course_id": 14720,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14720?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "OTA 110",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Human Occupation Across the Lifespan",
+   "course_id": 14719,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14719?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "OTA 111",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Applied Kinesiology",
+   "course_id": 13988,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13988?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "OTA 115",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Human Disease and Occupation",
+   "course_id": 14721,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14721?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "OTA 120",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Level I Fieldwork Part A",
+   "course_id": 13967,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13967?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "OTA 130",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Level I Fieldwork Part B",
+   "course_id": 13966,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13966?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "OTA 201",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Contemporary Models of Occupational Therapy Practice",
+   "course_id": 14722,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14722?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PHAR 051",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Body Systems I",
+   "course_id": 14136,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14136?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PHAR 055",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Pharmacy Calculations",
+   "course_id": 12600,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12600?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PHAR 072L-2",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Pharmacy Technology Skills Lab",
+   "course_id": 14154,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14154?entityType=Course&reportId=267",
+   "proposal_type": "Revised Course Proposal",
+   "passed_over_as": "kept under a shorter code"
+  },
+  {
+   "code": "POLT 200",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "American Political Thought",
+   "course_id": 11032,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11032?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "POLT 201",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Introduction to Comparative Politics",
+   "course_id": 11709,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11709?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "POLT 220",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "International Politics",
+   "course_id": 11623,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11623?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "VBUS 282",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "QuickBooks I",
+   "course_id": 10896,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10896?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "VCNST 630",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Heating/Ventilation/Air Conditioning/Refrigeration (HVAC-R) Technology",
+   "course_id": 10352,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10352?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "VFOOD 220",
+   "named_by": [
+    "santa_ana"
+   ],
+   "title": "Introduction to Baking & Pastry",
+   "course_id": 11678,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11678?entityType=Course&reportId=267",
+   "proposal_type": "Distance Education Revision Only",
+   "passed_over_as": "a distance education row"
+  }
+ ]
+}
