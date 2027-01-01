@@ -61,7 +61,8 @@
   "on_common_courses_approved_in_bulk": 134,
   "common_courses_approved_in_bulk": 76,
   "credit_records_that_travel": 26,
-  "credit_records_a_person_moves": 13,
+  "credit_records_that_move_with_a_course": 10,
+  "credit_records_that_stay": 3,
   "a_person_reads": 16,
   "ids_changed_now": 0
  },
@@ -178,14 +179,18 @@
  "topics_open": {
   "artificial intelligence": 7
  },
- "credit_a_person_moves": [
+ "credit": [
   {
    "card": "HUMA M1057",
    "exhibit": "MAPCBES-CBEA2-1-001",
    "credential": "Generic Credit by Exam: Saddleback College",
    "college": "Saddleback College",
    "course": "HS 112",
-   "goes_to": "COUN M10XF"
+   "course_title": "CONFLICT RESOLUTION AND MEDIATION",
+   "goes_to": "COUN M10XF",
+   "names": "HS 112, CONFLICT RESOLUTION AND MEDIATION",
+   "moves": true,
+   "why": "it names this course of this college"
   },
   {
    "card": "HLTH M1033",
@@ -193,7 +198,11 @@
    "credential": "Nurse Assistant Training",
    "college": "Lemoore College",
    "course": "HS 61",
-   "goes_to": "HTEC M1111"
+   "course_title": "Nurse Assistant Training",
+   "goes_to": "HTEC M1111",
+   "names": "HS 61, Nurse Assistant Training",
+   "moves": true,
+   "why": "it names this course of this college"
   },
   {
    "card": "HLTH M1033",
@@ -201,7 +210,11 @@
    "credential": "Certified Nurse Assistant (CNA)",
    "college": "Lemoore College",
    "course": "HS 61",
-   "goes_to": "HTEC M1111"
+   "course_title": "Nurse Assistant Training",
+   "goes_to": "HTEC M1111",
+   "names": "HS 61, Nurse Assistant Training",
+   "moves": true,
+   "why": "it names this course of this college"
   },
   {
    "card": "WELD M9046",
@@ -209,7 +222,11 @@
    "credential": "FIW Orientation",
    "college": "Cerritos College",
    "course": "IWAP 40.07",
-   "goes_to": "CNST M10TH"
+   "course_title": "FIW - Orientation",
+   "goes_to": "CNST M10TH",
+   "names": "IWAP 40.07, FIW - Orientation",
+   "moves": true,
+   "why": "it names this course of this college"
   },
   {
    "card": "WELD M9012",
@@ -217,7 +234,11 @@
    "credential": "Ironworker Apprenticeship: Mixed Base",
    "college": "Cerritos College",
    "course": "IWAP 40.5",
-   "goes_to": "CNST M10TI"
+   "course_title": "IW - Mixed Base - Reinforcing",
+   "goes_to": "CNST M10TI",
+   "names": "IWAP 40.5, IW - Mixed Base - Reinforcing",
+   "moves": true,
+   "why": "it names this course of this college"
   },
   {
    "card": "INDT M1032",
@@ -225,7 +246,11 @@
    "credential": "Iron Workers Apprenticeship: H01",
    "college": "American River College",
    "course": "IW 110",
-   "goes_to": "CNST M10TJ"
+   "course_title": "Mixed Base",
+   "goes_to": "CNST M10TJ",
+   "names": "IW 110, Mixed Base",
+   "moves": true,
+   "why": "it names this course of this college"
   },
   {
    "card": "CNST M1093",
@@ -233,7 +258,11 @@
    "credential": "Rigging",
    "college": "American River College",
    "course": "IW 120",
-   "goes_to": "CNST M10TK"
+   "course_title": "Rigging",
+   "goes_to": "CNST M10TK",
+   "names": "CARPT 107, Rigging",
+   "moves": false,
+   "why": "it names CARPT 107, Rigging"
   },
   {
    "card": "CNST M1093",
@@ -241,7 +270,11 @@
    "credential": "Rigging",
    "college": "American River College",
    "course": "IW 120",
-   "goes_to": "CNST M10TK"
+   "course_title": "Rigging",
+   "goes_to": "CNST M10TK",
+   "names": "CARPT 107, Rigging",
+   "moves": false,
+   "why": "it names CARPT 107, Rigging"
   },
   {
    "card": "CNST M1093",
@@ -249,7 +282,11 @@
    "credential": "Rigging",
    "college": "American River College",
    "course": "IW 120",
-   "goes_to": "CNST M10TK"
+   "course_title": "Rigging",
+   "goes_to": "CNST M10TK",
+   "names": "CARPT 107, Rigging",
+   "moves": false,
+   "why": "it names CARPT 107, Rigging"
   },
   {
    "card": "CNST M1093",
@@ -257,7 +294,11 @@
    "credential": "Iron Workers Apprenticeship: H15",
    "college": "American River College",
    "course": "IW 120",
-   "goes_to": "CNST M10TK"
+   "course_title": "Rigging",
+   "goes_to": "CNST M10TK",
+   "names": "IW 120, Rigging",
+   "moves": true,
+   "why": "it names this course of this college"
   },
   {
    "card": "INDT M1040",
@@ -265,7 +306,11 @@
    "credential": "Iron Workers Apprenticeship: H65/H70",
    "college": "American River College",
    "course": "IW 140",
-   "goes_to": "CNST M10TL"
+   "course_title": "Precast Concrete and Metal Buildings",
+   "goes_to": "CNST M10TL",
+   "names": "IW 140, Precast Concrete and Metal Buildings",
+   "moves": true,
+   "why": "it names this course of this college"
   },
   {
    "card": "WELD M1181",
@@ -273,7 +318,11 @@
    "credential": "Iron Workers Apprenticeship: H40",
    "college": "American River College",
    "course": "IW 170",
-   "goes_to": "CNST M10TM"
+   "course_title": "Structural I",
+   "goes_to": "CNST M10TM",
+   "names": "IW 170, Structural I",
+   "moves": true,
+   "why": "it names this course of this college"
   },
   {
    "card": "INDT M1094",
@@ -281,7 +330,11 @@
    "credential": "Iron Workers Apprenticeship — H45/B87",
    "college": "American River College",
    "course": "IW 171",
-   "goes_to": "CNST M10TN"
+   "course_title": "Structural II",
+   "goes_to": "CNST M10TN",
+   "names": "IW 171, Structural II",
+   "moves": true,
+   "why": "it names this course of this college"
   }
  ],
  "alias": {

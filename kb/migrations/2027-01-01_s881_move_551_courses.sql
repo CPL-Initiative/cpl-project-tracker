@@ -10,6 +10,8 @@
 --   1 are new: the second subject a ruling asks for.
 -- The guard refuses the whole file, naming the rows, when one is not as it was read, when a course was placed or a home merged
 -- since, or when a person saved one of the common courses since. The runner backs every changed row up first.
+-- The 10 credit records that follow their course are in kb/coci_articulations.json. Its one live copy, chatbox_peer_articulations,
+-- is written again from that file by credential-catalog-sync.yml after the daily build.
 -- It runs only when a pull request names it in kb/migrations/.apply, in one window with supabase-rekey.yml (kb/course_subject_moves_out/2027-01-01/alias_map.json).
 -- Privacy (Rule 10 a3): course and card numbers and common subjects; no student or staff detail.
 -- RECEIPT: kb/course_subject_moves_out/2027-01-01/receipt.json

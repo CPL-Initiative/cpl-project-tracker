@@ -46,7 +46,35 @@ Sam typed in session on January 1, 2027, 8:13 AM Pacific: *"Move all 551"*. Noth
 - **Mostly leaving:** BUSI M1204 Operation of a Small Business, 4 of 5; ELCT M1018 A+ Operating Systems Technologies, 2 of 3; INDT M1149 IW - Structural Lead Hazard, 2 of 3; ITIS M1372 Introduction to Game Programming, 3 of 5; MANU M1036 Creo Parametric Surface Modeling, 15 of 16; MANU M1057 SolidWorks (Introduction), 10 of 11; WELD M1111 IW - Detailing/Reinforcing Iron, 2 of 3. The courses left behind were not on the list.
 - **Approved in bulk on December 26 and 27:** 134 courses of the list, on 76 common courses. 9 of those common courses take a new code whole: AGAS M1018 Zoo Work Skills First Year Spring, AGAS M1021 Zoo Work Skills Second Year-Spring, HLTH M1227 Clinical Experience 4, INDT M1150 Reinforcing II/Post Tension, INDT M1152 IW - Structural Steel Ll, INDT M1153 IW - Post - Tension Lll, MANU M1014 Introduction to Computer Aided Design Using Siemens NX, WWKF M1012 Cabinetry Production/European, WWKF M1013 Cabinetry Production/Face Frame. Their bulk approval names the old subject, so the apply retires that row with its copy kept.
 - **Already ruled to move whole:** ARCH M1009 Advanced AutoCAD, with 9 other courses (the ruling of 2026-12-26 moves the whole common course); EDTC M1002 Adobe Illustrator Overview, with 2 other courses (the ruling of 2026-12-22 moves the whole common course).
-- **Credit on file:** 26 records travel with their common course (for example Advanced AutoCAD). 13 records name a course that leaves alone, so a person moves each one: Certified Nurse Assistant (CNA), Lemoore College HS 61; FIW Orientation, Cerritos College IWAP 40.07; Generic Credit by Exam: Saddleback College, Saddleback College HS 112; Iron Workers Apprenticeship — H45/B87, American River College IW 171; Iron Workers Apprenticeship: H01, American River College IW 110; Iron Workers Apprenticeship: H15, American River College IW 120; Iron Workers Apprenticeship: H40, American River College IW 170; Iron Workers Apprenticeship: H65/H70, American River College IW 140; Ironworker Apprenticeship: Mixed Base, Cerritos College IWAP 40.5; Nurse Assistant Training, Lemoore College HS 61; Rigging, American River College IW 120.
+- **Credit on file:** 26 records travel with their common course (for example Advanced AutoCAD). 13 more stand on a common course that a listed course leaves by itself; the table below settles each one.
+
+## The 13 credit records a course leaves behind, one by one
+
+A record moves only when it names the same course of the same college: 10 move with their course and 3 stay. Each record that moves is then offered to the colleges that teach the new common course, which are fewer than those of the old one.
+
+| Credit record | Course that leaves | Decision | Why |
+|---|---|---|---|
+| MAPCBES-CBEA2-1-001, Generic Credit by Exam: Saddleback College | Saddleback College HS 112, CONFLICT RESOLUTION AND MEDIATION | moves, HUMA M1057 to COUN M10XF | It names this course of this college |
+| MAPCXH-HAWH1-1-001, Nurse Assistant Training | Lemoore College HS 61, Nurse Assistant Training | moves, HLTH M1033 to HTEC M1111 | It names this course of this college |
+| MAPCXH-LFAC-1-001, Certified Nurse Assistant (CNA) | Lemoore College HS 61, Nurse Assistant Training | moves, HLTH M1033 to HTEC M1111 | It names this course of this college |
+| MAPCXA-FO-1-001, FIW Orientation | Cerritos College IWAP 40.07, FIW - Orientation | moves, WELD M9046 to CNST M10TH | It names this course of this college |
+| MAPCXA-IMB-1-001, Ironworker Apprenticeship: Mixed Base | Cerritos College IWAP 40.5, IW - Mixed Base - Reinforcing | moves, WELD M9012 to CNST M10TI | It names this course of this college |
+| MAPICA-IWTC2-1-001, Iron Workers Apprenticeship: H01 | American River College IW 110, Mixed Base | moves, INDT M1032 to CNST M10TJ | It names this course of this college |
+| MAPICA-CTCC7-1-001, Rigging | American River College IW 120, Rigging | stays on CNST M1093 | It names CARPT 107, Rigging |
+| MAPICA-CTCC8-1-001, Rigging | American River College IW 120, Rigging | stays on CNST M1093 | It names CARPT 107, Rigging |
+| MAPICA-CTCC9-1-001, Rigging | American River College IW 120, Rigging | stays on CNST M1093 | It names CARPT 107, Rigging |
+| MAPICA-IWTC3-1-001, Iron Workers Apprenticeship: H15 | American River College IW 120, Rigging | moves, CNST M1093 to CNST M10TK | It names this course of this college |
+| MAPICA-IWTC6-1-001, Iron Workers Apprenticeship: H65/H70 | American River College IW 140, Precast Concrete and Metal Buildings | moves, INDT M1040 to CNST M10TL | It names this course of this college |
+| MAPICA-IWTC10-1-001, Iron Workers Apprenticeship: H40 | American River College IW 170, Structural I | moves, WELD M1181 to CNST M10TM | It names this course of this college |
+| MAPICA-IWTC10-1-001, Iron Workers Apprenticeship — H45/B87 | American River College IW 171, Structural II | moves, INDT M1094 to CNST M10TN | It names this course of this college |
+
+## Settled before the land
+
+- **Nine courses not on the list travel with ARCH M1009 Advanced AutoCAD.** Sam moved the whole common course to Drafting/CADD on December 26, 2026, with Architecture as its second subject.
+- **Two travel with EDTC M1002 Adobe Illustrator Overview.** Sam, December 22, 2026, lightning round 2: *"Y all"* (`kb/reference/misfile_rulings.json`).
+- **San Joaquin Delta A-IND 77M, Air Conditioning, goes to HVAC.** On December 21, 2026, a session's split list (`kb/_misfile_split_list.py`, #5204) parted MANU M1016 by local department: Los Angeles Pierce A S T 7 to Automotive, Sacramento City MET 381 to HVAC, and this course stayed in Manufacturing Technology because its local code is A IND. Sam had ruled that mixed groups be split, not where this course goes, and no person placed it by hand. His *"Move all 551"* names it and is newer, so it stands.
+- **Modesto VETT 201 and VETT 202 stay where they are.** `kb/reference/course_list_additions.csv` already gives each a home: AGAS M10VK with ANSC 253 and AGAS M1129 with ANSC 254, the same courses under their earlier codes. Those two are not on the list, so a VETT home would part each course from its own earlier code.
+- **Allan Hancock's four lines (ET 189 twice, ET 389 twice) stay as they are.** They are codes with no title.
 
 ## How sure a join is
 
@@ -73,6 +101,5 @@ It fits. A keep-number re-code is the same step, and no course on this list goes
 ## What a person settles
 
 - The 16 near courses in `to_read`.
-- The 13 credit records above.
 - Topics with no single home yet, on this list: artificial intelligence (7, for example Santa Ana College BA 160, Microsoft Designer – AI Design). They move as listed.
-- The courses with no record of their own, for example Allan Hancock College ET 189, ET 189.
+- Whether Modesto's ANSC 253 and ANSC 254 go to VETT, and take VETT 201 and VETT 202 with them.

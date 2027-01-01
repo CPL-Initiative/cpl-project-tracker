@@ -15,7 +15,8 @@ governs the steps. Nothing here reads or writes the live table: the live half is
 WHAT --apply DOES, in a clean checkout, or nothing at all
   1  The gates. Only the ruled list moves (only_the_ruled), a person's own placement stands (by_hand), the plan made now is the
      reviewed one, and the live read agrees with the overlay (agrees).
-  2  The five identity files, through kb/_course_subject_moves.py copied(): the merge rows, a record for each new home, then
+  2  The five identity files, through kb/_course_subject_moves.py copied(): the merge rows, a record for each new home, the
+     credit records that name a course that leaves by itself (each only with its own course: credit_is_its_own), then
      kb/_eths_remint.py apply_plan for the re-keys, under the stamp `_course_subject_move_from`.
   3  The map joins ALIAS_MAPS in kb/alias_chain.py, and SkyView's points take their new ids.
   4  STEPS: kb/_post_apply_chain.py (the split manifest, the mirrors, the subject seed), then every builder whose file holds an id.
@@ -347,6 +348,48 @@ def through_the_chain(p, rows):
             for c in p["courses"] if now[c["line"] - 2] != c["card"]]
 
 
+def credit_is_its_own(p, filed):
+    """Every credit record the plan moves is on file where the plan found it, and names the same course of the same college as the course
+    it follows. One that names the course and would stay behind stops it too."""
+    at, bad = defaultdict(list), []
+    for g in filed:
+        at[(g["course_id"], g["exhibit_id"])].append(g)
+    going = {(c["college"], c["course"], c["new_id"]): c for c in p["courses"] if c["route"] in ("join", "mint")}
+    for r in p["credit"]:
+        g, c = at[(r["card"], r["exhibit"])], going.get((r["college"], r["course"], r["goes_to"]))
+        say = "%s on %s, for %s %s," % (r["exhibit"], r["card"], r["college"], r["course"])
+        if len(g) != 1 or not c or c["record"] != r["card"]:
+            bad.append("%s is not on file as the plan read it" % say)
+        elif M.own_record(g[0], c) != r["moves"]:
+            bad.append("%s %s" % (say, "would move, and it names another course" if r["moves"] else "names this very course, and would stay"))
+    return bad
+
+
+def left_with_no_credit(p, filed):
+    """The common courses whose last credit record moves away. Their entries in `identities` stay: dropping one takes a ruling
+    (kb/_identities_rebuild.py --drop-orphans)."""
+    on, go = Counter(g["course_id"] for g in filed), Counter(r["card"] for r in p["credit"] if r["moves"])
+    return sorted(p["alias"].get(k, k) for k, n in go.items() if on[k] == n)
+
+
+def credit_after(before, after, p):
+    """What is wrong with the credit records after the apply: each listed one moved and no other, each new common course has its entry,
+    and nothing else in a record changed."""
+    to, alias = {(r["card"], r["exhibit"]): r["goes_to"] for r in p["credit"] if r["moves"]}, p["alias"]
+    was, now = before["articulations"]["articulations"], after["articulations"]["articulations"]
+    if len(was) != len(now):
+        return ["%d records were on file and %d are" % (len(was), len(now))]
+    entries, bad = after["articulations"].get("identities") or {}, []
+    for a, b in zip(was, now):
+        new = to.get((a.get("course_id"), a.get("exhibit_id")))
+        own = {"course_id", STAMP} | ({"adoption_leverage", "adoption_leverage_count", M.CREDIT_STAMP} if new else set())
+        if b.get("course_id") != (new or alias.get(a.get("course_id"), a.get("course_id"))) or (new and new not in entries):
+            bad.append("%s on %s" % (a.get("exhibit_id"), b.get("course_id")))
+        elif {k: v for k, v in a.items() if k not in own} != {k: v for k, v in b.items() if k not in own}:
+            bad.append("%s changed beyond its common course" % a.get("exhibit_id"))
+    return bad
+
+
 def cards_of(docs):
     single, minted = docs["singletons"]["courses"], docs["courses"]["courses"]
     return two.Cards(docs["memberships"]["memberships"], single, docs["curation"]["curations"],
@@ -373,6 +416,7 @@ def after_gates(before, after, p, riding):
         set(records) | set(after["memberships"]["memberships"]) | set(saved) | set(after["curation"].get("_bulk_confirms") or {})
         | {g.get("course_id") for g in after["articulations"]["articulations"]} | set(after["articulations"].get("identities") or {})
         | {e.get(f) for e in saved.values() for f in curation_pointers.POINTER_FIELDS}))
+    bad["a credit record is not where the plan puts it"] = credit_after(before, after, p)
     new = [e["new_id"] for e in p["groups"] if e.get("how") == "new number"]
     bad["a number is given out that was taken"] = sorted((set(new) | set(alias.values())) & (
         set(before["courses"]["courses"]) | set(before["singletons"]["courses"]) | set(before["curation"]["curations"])))
@@ -466,6 +510,8 @@ def migration(p, read_at):
            + "-- The rows:\n" + "".join("--   %s.\n" % (SAID[k] % n[k]) for k in SAID if n[k])
            + "-- The guard refuses the whole file, naming the rows, when one is not as it was read, when a course was placed or a home merged\n"
              "-- since, or when a person saved one of the common courses since. The runner backs every changed row up first.\n"
+           + "-- The %d credit records that follow their course are in kb/coci_articulations.json. Its one live copy, chatbox_peer_articulations,\n-- is written again from that file by credential-catalog-sync.yml after the daily build.\n"
+           % sum(r["moves"] for r in p["credit"])
            + tail + "-- ROLLBACK: %s\n" % SQL_BACK + forward)
     return sql, (head + "-- THE ROLLBACK of %s: each row goes back to what it read, with who saved it and when.\n"
                  "-- Run supabase-rekey.yml with %s first: these rows name the numbers of before the re-key.\n" % (SQL, UNDO_MAP) + tail + back)
@@ -502,6 +548,11 @@ def report(p, diffs, riding, src, state):
           "- Courses off the list that move with a common course a ruling moves whole: %s." % (
               "; ".join("%d with %s %s" % (len(v), k, src["cards"].title(k)) for k, v in sorted(riding.items())) or "none")]
     L += ["- " + x + "." for x in p["left_as_saved"]]
+    go = [r for r in p["credit"] if r["moves"]]
+    L += ["- Credit records that follow a course that leaves by itself: %d of %d. The other %d name another course and stay." % (
+              len(go), len(p["credit"]), len(p["credit"]) - len(go)),
+          "- Common courses that keep an entry and no credit record: %s. `kb/_identities_rebuild.py --drop-orphans` drops an entry, with a ruling."
+          % (", ".join(p["_no_credit_left"]) or "none")]
     L += ["", "## Against the committed plan", ""]
     L += ["- %s: %s to %s. %s." % (one(d), " ".join(map(str, d["planned"])), " ".join(map(str, d["now"])), d["cause"]) for d in diffs] or ["No difference."]
     L += ["", "## The land, in this order", "",
@@ -512,12 +563,12 @@ def report(p, diffs, riding, src, state):
           "3. COBIx reviews that pull request. Read the live rows again; when the read differs, start at 1.",
           "4. The merge. Its `kb/migrations/.apply` names `%s`, which must read applied before the next step." % SQL,
           "5. `supabase-rekey.yml` with `alias_map_path=%s`." % MAP,
-          "6. `daily-dashboard.yml`, then `python3 kb/_build_cid_pattern_folds.py --refresh`, then `done_when` of `%s` on the live table." % RECEIPT,
+          "6. `daily-dashboard.yml`, then `credential-catalog-sync.yml` (the live copy of the credit records), then `python3 kb/_build_cid_pattern_folds.py --refresh`, then `done_when` of `%s` on the live table." % RECEIPT,
           "", "Steps 4 to 6 end before 06:17 UTC, the next build's first start.",
           "", "## The undo, in this order", "",
           "1. `supabase-rekey.yml` with `alias_map_path=%s`." % UNDO_MAP, "2. `%s`, through `kb/migrations/.apply`." % SQL_BACK,
           "3. `python3 kb/_course_subject_moves_apply.py --undo`, one commit. When a build has run since, the undo names the files that moved and "
-          "writes nothing: revert the land's commit instead, and run the build again.", ""]
+          "writes nothing: revert the land's commit instead.", "4. `daily-dashboard.yml`, then `credential-catalog-sync.yml`.", ""]
     return "\n".join(L)
 
 
@@ -533,7 +584,9 @@ def receipt(p, read, state, steps=None):
                                  "'still_folded_away', (select count(*) from public.kb_curation where field = 'merge_into' and course_id in (%s)))"
                                  % (two.lit(M.COHORT), old, old, ", ".join(two.lit(p["alias"].get(g, g)) for g in gone) or "null"),
                           "expect": {"ours": sum(r["after"] is not None for r in p["rows"]), "left_on_an_old_number": 0, "still_folded_away": 0}},
-            "applied": None, "rows": p["rows"]}
+            "applied": None,
+            "credit": [dict(r, file="kb/coci_articulations.json", before=r["card"], after=r["goes_to"] if r["moves"] else r["card"]) for r in p["credit"]],
+            "common_courses_left_with_no_credit_record": p["_no_credit_left"], "rows": p["rows"]}
 
 
 def write_plan(p, diffs, riding, src, read, state, applied=None, rehearsal=False, steps=None):
@@ -597,10 +650,12 @@ def main(argv=None):
     p, _kept = M.build(M.saved_rows(read))
     p = with_followers(p, docs["curation"], read)
     p["_planned"] = committed["counts"]
+    p["_no_credit_left"] = left_with_no_credit(p, docs["articulations"]["articulations"])
     src, rows = two.sources(), M.listed()
     riding, diffs = rides(p, src), differences(committed, p, rows)
     gates = {"the plan is whole": M.plan_problems(rows, p), "only the ruled courses move": only_the_ruled(p, rows, M.listed(M.APART), src),
              "every stored id went through the chain": through_the_chain(p, rows), "a person's own placement stands": by_hand(p, read, rows),
+             "a credit record moves only with its own course": credit_is_its_own(p, docs["articulations"]["articulations"]),
              "the live rows are the overlay's": agrees(p, read, docs["curation"]["curations"], docs["curation"].get("_bulk_confirms") or {})}
     before = {k: json.loads(json.dumps(v)) for k, v in docs.items()}
     after = carried_out(p, docs)
@@ -610,12 +665,13 @@ def main(argv=None):
     if any(gates.values()):
         return 1
     print(json.dumps({"planned": {r: committed["counts"][r] for r in M.ROUTES}, "now": {r: p["counts"][r] for r in M.ROUTES}, "take another number": len(p["alias"]),
-                      "live rows": dict(Counter(r["kind"] for r in p["rows"])), "differences": len(diffs)}, indent=1))
+                      "live rows": dict(Counter(r["kind"] for r in p["rows"])),
+                      "credit records": {"move": sum(r["moves"] for r in p["credit"]), "stay": sum(not r["moves"] for r in p["credit"])}, "differences": len(diffs)}, indent=1))
     if not a.apply:
         write_plan(p, diffs, riding, src, read, "dry run")
         return 0
     reviewed = json.loads(two.read(MAP))["aliases"] if os.path.exists(os.path.join(ROOT, MAP)) else None
-    if reviewed != alias_doc(p)["aliases"] or diffs:
+    if reviewed != alias_doc(p)["aliases"] or diffs or p["credit"] != committed["credit"]:
         raise SystemExit("the plan made now is not the reviewed one (%d differences): run it again without --apply, and have it read" % len(diffs))
     day = time.strftime("%Y-%m-%d", time.gmtime())
     try:

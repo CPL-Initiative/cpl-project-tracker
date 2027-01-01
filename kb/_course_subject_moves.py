@@ -44,6 +44,7 @@ sys.path.insert(0, HERE)
 import _authority_recode_dryrun as rec  # noqa: E402  (Allocator, parse_id, kept_number, load_id_reservations)
 import _closest_mid as closest  # noqa: E402  (tokens)
 import _eths_remint as er  # noqa: E402  (load_docs, apply_plan, ever_minted_ids, skyview_ids)
+import _identities_rebuild as identities  # noqa: E402  (derive_entry, refresh_leverage: a card's colleges, and who could adopt)
 import _mid_outcomes_compare as outcomes  # noqa: E402  (Space, stems_of, levels_differ)
 import _two_course_moves as two  # noqa: E402  (sources, Cards, stays, rows_for, pages)
 import alias_chain  # noqa: E402
@@ -62,6 +63,7 @@ COLUMNS = ("college", "local_code", "course_number", "title", "control_number", 
 SAME_TITLE, NEAR_TITLE, NEAR_TEXT, MARGIN = 0.2, 0.5, 0.9, 0.2
 SAMPLE = 150                                                             # courses of each subject in the recall test
 COHORT = "course-subject-moves@bot"
+CREDIT_STAMP = "_course_subject_move_credit_from"
 OPEN = {"medical terminology": r"medical term", "artificial intelligence": r"artificial intell|\bAI\b",
         "CNC": r"\bCNC\b", "heart rhythm": r"rhythm|dysrhythm|arrhythm|\bE[CK]G\b|electrocardio"}
 
@@ -409,6 +411,30 @@ def number(courses, recode, honors, planned, to_read, cards, m, by_subject, src)
     return finish(courses, recode, planned, to_read, {k: v[0] for k, v in new.items() if v[0] != k}, cards, src)
 
 
+def own_record(record, c):
+    """A credit record is this course's own when it names one college and one local course, and they are this course's. A record that
+    names another course beside it, or instead of it, stays where it is."""
+    code = lambda *parts: re.sub(r"[\s-]+", "", "".join(str(x or "") for x in parts)).upper()
+    college = two.cid_pattern_folds.norm_college
+    return ({college(x) for x in record["earned_by_colleges"]} == {college(c["college"])}
+            and {code(x["subject"], x["number"]) for x in record["local_courses"]} == {code(c["course"])})
+
+
+def credit_of(going, credit):
+    """Every credit record on a common course that a listed course leaves by itself, earned at that course's college: it moves with the
+    course when it is the course's own, and stays when it is not. `goes_to` is where the course goes, `moves` whether the record does."""
+    out, college = [], two.cid_pattern_folds.norm_college
+    for c in going:
+        for g in credit.get(c["record"], ()):
+            if college(c["college"]) in {college(x) for x in g["earned_by_colleges"]}:
+                names = ", ".join("%s %s, %s" % (x["subject"], x["number"], x["title"]) for x in g["local_courses"]) or "no course"
+                own = own_record(g, c)
+                out.append({"card": c["record"], "exhibit": g["exhibit_id"], "credential": g.get("unified_title"),
+                            "college": c["college"], "course": c["course"], "course_title": c["title"], "goes_to": c["new_id"], "names": names,
+                            "moves": own, "why": "it names this course of this college" if own else "it names %s" % names})
+    return out
+
+
 def finish(courses, recode, planned, to_read, alias, cards, src):
     going = {c["control_number"]: dict(c, number=0) for c in courses if c["route"] in ("join", "mint")}
     rows = two.rows_for(going, [], cards)
@@ -418,14 +444,8 @@ def finish(courses, recode, planned, to_read, alias, cards, src):
     for card, r in recode.items():
         r.update(exhibits=travels[card], approved_in_bulk=card in bulk)
     carried = {r["course_id"] for r in rows if not r["course_id"].startswith("CN:")}
-    credit, goes = [], sorted({(rec_, c["college"], c["new_id"]) for c in going.values() for rec_ in [c["record"]] if rec_ in carried
-                               and src["credit"].get(rec_)})
-    for c in going.values():
-        if c.get("row", "").startswith("CN:"):
-            for g in src["credit"].get(c["record"], ()):
-                if two.cid_pattern_folds.norm_college(c["college"]) in {two.cid_pattern_folds.norm_college(x) for x in g["earned_by_colleges"]}:
-                    credit.append({"card": c["record"], "exhibit": g["exhibit_id"], "credential": g.get("unified_title"),
-                                   "college": c["college"], "course": c["course"], "goes_to": c["new_id"]})
+    goes = sorted({(rec_, c["college"], c["new_id"]) for c in going.values() for rec_ in [c["record"]] if rec_ in carried and src["credit"].get(rec_)})
+    credit = credit_of([c for c in going.values() if c.get("row", "").startswith("CN:")], src["credit"])
     for c in courses:
         c["approved_in_bulk"] = c["card"] in bulk
         c["topic_open"] = next((t for t, pat in OPEN.items() if c["route"] != "stays" and re.search(pat, c["title"], re.I)), None)
@@ -442,7 +462,8 @@ def finish(courses, recode, planned, to_read, alias, cards, src):
             "on_common_courses_approved_in_bulk": sum(c["approved_in_bulk"] for c in courses),
             "common_courses_approved_in_bulk": len({c["card"] for c in courses if c["approved_in_bulk"]}),
             "credit_records_that_travel": sum(travels.values()) + sum(len(src["credit"][r]) for r in {g[0] for g in goes}),
-            "credit_records_a_person_moves": len(credit), "a_person_reads": len(to_read), "ids_changed_now": 0},
+            "credit_records_that_move_with_a_course": sum(r["moves"] for r in credit),
+            "credit_records_that_stay": sum(not r["moves"] for r in credit), "a_person_reads": len(to_read), "ids_changed_now": 0},
         "stays": dict(Counter(re.sub(r"^(it carries|the course pages already show it on) .*", "it carries a C-ID or a common course number, or the course pages show it on one", re.sub(r"CCC\d+|[A-Z]{4} M\w{4}", "...", c["reason"]))
                               for c in courses if c["route"] == "stays")),
         "common_courses_left_empty": sorted(c for c in off if on[c] == off[c] and c not in recode),
@@ -450,7 +471,7 @@ def finish(courses, recode, planned, to_read, alias, cards, src):
         "mostly_leave": [{"card": c, "title": cards.title(c), "leave": off[c], "on_it": on[c]} for c in sorted(off)
                          if on[c] > off[c] and off[c] * 2 > on[c]],
         "topics_open": dict(Counter(c["topic_open"] for c in courses if c["topic_open"])),
-        "credit_a_person_moves": credit}
+        "credit": credit}
     return dict(plan, alias=dict(sorted(alias.items())), recode=[recode[k] for k in sorted(recode)], groups=planned, to_read=to_read,
                 rows=rows, courses=courses)
 
@@ -525,11 +546,31 @@ def copied(p, docs):
                                     "typical_units": old.get("typical_units"), "origin": "curator mint",
                                     "corroboration_members": len(e["courses"]), "subject_spread": 1,
                                     "source_college_count": len({by_cn[cn]["college"] for cn in e["courses"]}), "confidence": 0.9}
+    filed = docs["articulations"]
+    to = {(r["card"], r["exhibit"]): r["goes_to"] for r in p["credit"] if r["moves"]}
+    for g in filed["articulations"]:
+        new = to.get((g.get("course_id"), g.get("exhibit_id")))
+        if new:
+            g.update({"course_id": new, CREDIT_STAMP: g["course_id"]})
     target = {k: v.split(" ")[0] for k, v in p["alias"].items()}
     for k, code in target.items():
         if (saved.get(k) or {}).get("discipline"):
             saved[k]["discipline"] = name[code]
     docs, _counts = er.apply_plan(docs, {"alias": p["alias"], "moves": {k: {"discipline": name[c]} for k, c in target.items()}})
+    colleges = defaultdict(list)
+    for c in p["courses"]:
+        if c["route"] != "stays":
+            colleges[c["new_id"]].append({"college": c["college"]})
+    known = docs["articulations"]["identities"]
+    for new in sorted(set(to.values()) - set(known)):       # the entry the export reads a card's colleges from
+        known[new] = identities.derive_entry(new, docs["courses"]["courses"], docs["singletons"]["courses"], colleges)
+    if to:
+        touched = [g for g in docs["articulations"]["articulations"] if g["course_id"] in set(to.values())]
+        identities.refresh_leverage({"identities": known, "articulations": touched}, maps=[])
+        every = docs["articulations"]["articulations"]
+        docs["articulations"].update({"identities_with_articulations": len({g["course_id"] for g in every}),
+                                      "records_with_nonempty_leverage": sum(1 for g in every if g.get("adoption_leverage_count")),
+                                      "total_adoption_leverage": sum(g.get("adoption_leverage_count") or 0 for g in every)})
     return docs
 
 
@@ -657,10 +698,30 @@ def page(p, kept):
               ", ".join("%s %s" % (x["card"], x["title"]) for x in p["recode"] if x["approved_in_bulk"])),
           "- **Already ruled to move whole:** " + "; ".join("%s %s, with %d other courses (%s)" % (x["card"], x["title"], x["others_on_it"], x["why"])
                                                           for x in p["recode"] if x["others_on_it"]) + ".",
-          "- **Credit on file:** %d records travel with their common course (for example %s). %d records name a course that leaves alone, so "
-          "a person moves each one: %s." % (
-              n["credit_records_that_travel"], next(x["title"] for x in p["recode"] if x["exhibits"]), n["credit_records_a_person_moves"],
-              "; ".join(sorted({"%s, %s %s" % (x["credential"], x["college"], x["course"]) for x in p["credit_a_person_moves"]})))]
+          "- **Credit on file:** %d records travel with their common course (for example %s). %d more stand on a common course that a listed "
+          "course leaves by itself; the table below settles each one." % (
+              n["credit_records_that_travel"], next(x["title"] for x in p["recode"] if x["exhibits"]), len(p["credit"])),
+          "", "## The %d credit records a course leaves behind, one by one" % len(p["credit"]), "",
+          "A record moves only when it names the same course of the same college: %d move with their course and %d stay. Each record that moves "
+          "is then offered to the colleges that teach the new common course, which are fewer than those of the old one." % (
+              n["credit_records_that_move_with_a_course"], n["credit_records_that_stay"]), "",
+          "| Credit record | Course that leaves | Decision | Why |", "|---|---|---|---|"]
+    L += ["| %s, %s | %s %s, %s | %s | %s |" % (x["exhibit"], x["credential"], x["college"], x["course"], x["course_title"],
+                                              "moves, %s to %s" % (x["card"], x["goes_to"]) if x["moves"] else "stays on %s" % x["card"],
+                                              x["why"][0].upper() + x["why"][1:]) for x in p["credit"]]
+    L += ["", "## Settled before the land", "",
+          "- **Nine courses not on the list travel with ARCH M1009 Advanced AutoCAD.** Sam moved the whole common course to Drafting/CADD on "
+          "December 26, 2026, with Architecture as its second subject.",
+          "- **Two travel with EDTC M1002 Adobe Illustrator Overview.** Sam, December 22, 2026, lightning round 2: *\"Y all\"* "
+          "(`kb/reference/misfile_rulings.json`).",
+          "- **San Joaquin Delta A-IND 77M, Air Conditioning, goes to HVAC.** On December 21, 2026, a session's split list "
+          "(`kb/_misfile_split_list.py`, #5204) parted MANU M1016 by local department: Los Angeles Pierce A S T 7 to Automotive, Sacramento "
+          "City MET 381 to HVAC, and this course stayed in Manufacturing Technology because its local code is A IND. Sam had ruled that mixed "
+          "groups be split, not where this course goes, and no person placed it by hand. His *\"Move all 551\"* names it and is newer, so it stands.",
+          "- **Modesto VETT 201 and VETT 202 stay where they are.** `kb/reference/course_list_additions.csv` already gives each a home: AGAS "
+          "M10VK with ANSC 253 and AGAS M1129 with ANSC 254, the same courses under their earlier codes. Those two are not on the list, so a "
+          "VETT home would part each course from its own earlier code.",
+          "- **Allan Hancock's four lines (ET 189 twice, ET 389 twice) stay as they are.** They are codes with no title."]
     L += ["", "## How sure a join is", "",
           "The matcher reads titles and catalog descriptions, never units or TOP codes. On %(asked)s courses already settled, with their own "
           "college taken off the card, it was right %(right)s times, wrong %(wrong)s (%(wrong_percent_of_answers)s percent of its answers) "
@@ -696,10 +757,9 @@ def page(p, kept):
           "outside the approved 12. Nothing was changed for it here.",
           "", "## What a person settles", "",
           "- The %d near courses in `to_read`." % len(p["to_read"]),
-          "- The %d credit records above." % n["credit_records_a_person_moves"],
           "- Topics with no single home yet, on this list: %s. They move as listed." % (
               ", ".join("%s (%d, for example %s)" % (k, v, one(next(c for c in cs if c["topic_open"] == k))) for k, v in p["topics_open"].items()) or "none"),
-          "- The courses with no record of their own, for example %s." % one(next(c for c in cs if str(c["reason"]).startswith("no record"))), ""]
+          "- Whether Modesto's ANSC 253 and ANSC 254 go to VETT, and take VETT 201 and VETT 202 with them.", ""]
     return "\n".join(L)
 
 

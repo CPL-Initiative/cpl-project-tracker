@@ -6,7 +6,8 @@
   3. A person's own placement stops it: a saved home, "this course belongs here", a local subject code placed elsewhere.
   4. An id that did not go through kb/alias_chain.py stops it.
   5. The undo restores files that were changed, added and removed, and writes nothing when the rollback file misses one row.
-  6. The live rows must be the overlay's, and no live row may stand on a number that is to be given out.
+  6. A credit record follows a course only when it names that course of that college; one that names another stays, and is listed.
+  7. The live rows must be the overlay's, and no live row may stand on a number that is to be given out.
 
 It reads committed files that no daily build writes, except the subject tables. Run: python3 tests/course_subject_moves_apply_test.py
 """
@@ -20,6 +21,7 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "kb")]
+import _build_inactive_cards as inactive  # noqa: E402
 import _course_subject_moves as M  # noqa: E402
 import _course_subject_moves_apply as A  # noqa: E402
 import _rekey_kb_curation_supabase as live_rekey  # noqa: E402
@@ -57,6 +59,10 @@ check("the live re-key can run in one order: no number is both left and given", 
       and len(live_rekey.order_pairs(flat)) == len(flat))
 check("a card that already stands under its new code keeps its number", not [k for k, v in flat.items() if k[:4] == v[:4]])
 check("every row the SQL changes or removes was a pass's own", all(not r["before"] or two.is_bot(r["before"]["saved_by"]) for r in receipt["rows"]))
+check("the receipt holds the plan's 13 credit records: 10 move, and the 3 that name CARPT 107 stay",
+      [{k: v for k, v in r.items() if k not in ("file", "before", "after")} for r in receipt["credit"]] == plan["credit"]
+      and [r["moves"] for r in plan["credit"]].count(True) == 10 and {r["names"] for r in plan["credit"] if not r["moves"]} == {"CARPT 107, Rigging"}
+      and len(plan["credit"]) == 13, [(r["exhibit"], r["moves"], r["names"]) for r in plan["credit"]])
 check("the second subject the ruling asks for is a row", [r["after"] for r in receipt["rows"] if r["course_id"] == "ARCH M1009"] == ["Architecture"])
 
 # ---- made-up cards ----------------------------------------------------------------------------------------------------
@@ -208,7 +214,70 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         A.ROOT, two.ROOT = real, here
 
-# ---- 6. the live read ----------------------------------------------------------------------------------------------------
+# ---- 6. the credit records ---------------------------------------------------------------------------------------------------
+def record(exhibit, number, college="Alpha", **more):
+    return dict({"course_id": "MANU M1901", "exhibit_id": exhibit, "exhibit_title": exhibit, "unified_title": exhibit, "identity_system": "M-ID",
+                 "earned_by_colleges": [college], "local_courses": [{"subject": "X", "number": number, "title": "T"}], "adoption_leverage": ["Beta"],
+                 "adoption_leverage_count": 1}, **more)
+
+
+OWN, SAYS = record("E-OWN", "A1"), record("E-OTHER", "A7")          # the course that leaves; another course of the same college
+TWO = record("E-TWO", "A1", local_courses=[{"subject": "X", "number": "A1", "title": "T"}, {"subject": "X", "number": "A2", "title": "T"}])
+BOTH = record("E-BOTH", "A1", earned_by_colleges=["Alpha", "Beta"])
+AWAY = record("E-AWAY", "A2", college="Beta")                       # a course of another college, which stays on the common course
+filed = [OWN, SAYS, TWO, BOTH, AWAY]
+paper = copy.deepcopy(docs)
+paper["articulations"] = {"articulations": copy.deepcopy(filed), "identities": {"MANU M1901": {"identity_system": "M-ID", "colleges_offering": ["Alpha", "Beta"]}}}
+credit = defaultdict(list, {"MANU M1901": filed})
+with_credit = M.route(asked, dict(src, cards=A.cards_of(paper), credit=credit), said, texts)
+verdict = {r["exhibit"]: r["moves"] for r in with_credit["credit"]}
+check("a record moves only when it names that course of that college and no other", verdict == {"E-OWN": True, "E-OTHER": False, "E-TWO": False, "E-BOTH": False}, verdict)
+check("the plan's own records pass", not A.credit_is_its_own(with_credit, filed), A.credit_is_its_own(with_credit, filed))
+moved = A.carried_out(with_credit, copy.deepcopy(paper))
+home = next(c["new_id"] for c in with_credit["courses"] if c["control_number"] == "A1")
+got = {g["exhibit_id"]: g for g in moved["articulations"]["articulations"]}
+check("the record lands on its course's new home and the others stay", [got[e]["course_id"] for e in ("E-OWN", "E-OTHER", "E-TWO", "E-BOTH", "E-AWAY")]
+      == [home] + ["MANU M1901"] * 4, {k: v["course_id"] for k, v in got.items()})
+entry = moved["articulations"]["identities"].get(home) or {}
+check("the new home has its entry, with the college that teaches it, and no college is offered a course it does not teach",
+      entry.get("colleges_offering") == ["Alpha"] and entry.get("discipline") == M.disciplines()["DRAF"] and got["E-OWN"]["adoption_leverage"] == [], (entry, got["E-OWN"]))
+check("the file's own counts are right", (moved["articulations"]["identities_with_articulations"], moved["articulations"]["total_adoption_leverage"]) == (2, 4))
+check("that apply passes every gate", A.after_gates(paper, moved, with_credit, {}) == {}, A.after_gates(paper, moved, with_credit, {}))
+for what, which in (("another course's record marked to move", "E-OTHER"), ("the course's own record marked to stay", "E-OWN")):
+    wrong = copy.deepcopy(with_credit)
+    for r in wrong["credit"]:
+        r["moves"] = (not r["moves"]) if r["exhibit"] == which else r["moves"]
+    check(what + " stops it", [which in b for b in A.credit_is_its_own(wrong, filed)] == [True], A.credit_is_its_own(wrong, filed))
+renamed = copy.deepcopy(filed)
+renamed[0]["course_id"] = "MANU M1999"
+check("a record that is not where the plan read it stops it", any("not on file" in b for b in A.credit_is_its_own(with_credit, renamed)))
+for what, change in (("left behind", lambda a: a["articulations"][0].update(course_id="MANU M1901")), ("taken along although it stays", lambda a: a["articulations"][1].update(course_id=home)),
+                     ("lost", lambda a: a["articulations"].pop()), ("moved to a home with no entry", lambda a: a["identities"].pop(home)),
+                     ("changed beyond its common course", lambda a: a["articulations"][1].update(credit_recommendations=["9 hours"]))):
+    after_it = copy.deepcopy(moved)
+    change(after_it["articulations"])
+    check("a record %s stops it" % what, A.after_gates(paper, after_it, with_credit, {}).get("a credit record is not where the plan puts it"))
+
+# Between the apply and the next daily build the credential reference still names the card a record left.
+def reference(*cids):
+    return {"unified_titles": [{"articulations": [{"cid": c} for c in cids]}]}
+
+
+late, links = reference("HLTH M1", "CNST M1"), {"articulations": [{"course_id": "HTEC M2", inactive.MOVED_CREDIT: "HLTH M1"},
+                                                                 {"course_id": "CNST M3", inactive.MOVED_CREDIT: "CNST M1"}, {"course_id": "CNST M1"}]}
+check("the stamp is one name in both files", inactive.MOVED_CREDIT == M.CREDIT_STAMP)
+check("a reference built before the apply stops the flag builder until it follows the records that moved", stops(inactive.assert_links_agree, links, late))
+inactive.follow_moved_credit(links, late)
+check("it follows a record off a card that holds none now, and leaves a card that still holds one", late == reference("HTEC M2", "CNST M1")
+      and not stops(inactive.assert_links_agree, links, late), late)
+stray = reference("WELD M9")
+inactive.follow_moved_credit(links, stray)
+check("a link no moved record explains still stops it", stops(inactive.assert_links_agree, links, stray))
+recoded = reference("AUTO M7")
+inactive.follow_moved_credit({"articulations": [{"course_id": "HTEC M2", inactive.MOVED_CREDIT: "INDT M7"}]}, recoded, [{"INDT M7": "AUTO M7"}])
+check("it follows one off a card that took another number in the same apply", recoded == reference("HTEC M2"), recoded)
+
+# ---- 7. the live read ----------------------------------------------------------------------------------------------------
 over = docs["curation"]
 check("a read that is the overlay's passes", not A.agrees(small, read, over["curations"], over["_bulk_confirms"]), A.agrees(small, read, over["curations"], over["_bulk_confirms"]))
 late = copy.deepcopy(read)
