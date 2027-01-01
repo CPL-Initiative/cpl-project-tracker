@@ -1,4 +1,4 @@
-host=sdccd
+host=cccd
 kind=missing
-slugs=san_diego_mesa,san_diego_city
-run=2027-01-01T08:33Z S881 San Diego Mesa College and San Diego City College: the SLOs of 3 courses and the objectives of 4 courses that lack them, from read 53105685334
+slugs=coastline_community
+run=2027-01-01T08:38Z S881 Coastline Community College: the SLOs and the objectives of 16 courses that lack them, from read 53106168044
