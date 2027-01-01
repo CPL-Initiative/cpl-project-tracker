@@ -687,6 +687,13 @@ def load_report(body: str) -> dict:
                       "rows are not listed here: read public.load_overflow for this load's version"}
 
 
+def receipt_name(name: str, run, version: str, attempt=None) -> str:
+    """The receipt's file name. A run started again keeps its run id, and GitHub gives it the next attempt number: the
+    first attempt's file may be on main already, so a later attempt adds `_a<attempt>` and never meets it."""
+    n = int(attempt) if str(attempt or "").isdigit() else 1
+    return "migration_%s_%s%s.json" % (name, run or version, "_a%d" % n if run and n > 1 else "")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--trigger", required=True)
@@ -715,6 +722,7 @@ def main(argv=None) -> int:
     receipt = {"what": "supabase-migrate: one committed SQL file applied through the Management API",
                "file": t["file"], "name": t["name"], "version": version,
                "sha256": hashlib.sha256(sql.encode()).hexdigest(), "run": os.environ.get("GITHUB_RUN_ID"),
+               "attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
                "project": t.get("project", "work-plan"), "project_ref": project_ref(t),
                "nets": {"one_transaction": True,
                         "declared_rows": {"%s.%s" % k: v for k, v in sorted(rows.items())},
@@ -748,7 +756,7 @@ def main(argv=None) -> int:
         lstatus, lbody = post(ledger_sql(version, t["name"], sql), token, ref)
         receipt.update(ledger_status=lstatus, ledger_response=lbody[:1000])
     os.makedirs(RECEIPTS, exist_ok=True)
-    path = os.path.join(RECEIPTS, "migration_%s_%s.json" % (t["name"], receipt["run"] or version))
+    path = os.path.join(RECEIPTS, receipt_name(t["name"], receipt["run"], version, receipt["attempt"]))
     json.dump(receipt, open(path, "w"), indent=1)
     print(json.dumps({k: v for k, v in receipt.items() if k != "response"}, indent=1))
     print(body[:2000])

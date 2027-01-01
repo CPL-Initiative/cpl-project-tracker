@@ -229,6 +229,43 @@ check(("2026-12-01_s761_load_overflow.sql" in _apply
       "the trigger names the load_overflow migration (or its receipt shows it applied), never its rollback, which declares its rows like any file")
 
 
+# A run started again files its own receipt (run 53128444733, 2027-01-01: the first attempt's refusal stood on main under
+# the same name, so attempt 4 wrote the data and could not file its receipt). main() runs here as the workflow runs it,
+# with the database's answer given: a refusal, then a success, then two attempts more.
+import contextlib, io  # noqa: E401,E402
+
+
+def _attempts(answers):
+    """main() once for each (attempt, HTTP status), into one receipts folder: {file name: receipt}."""
+    saved, old = {k: os.environ.get(k) for k in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "SUPABASE_ACCESS_TOKEN")}, (M.RECEIPTS, M.post)
+    with tempfile.TemporaryDirectory() as td:
+        open(os.path.join(td, "apply"), "w").write("file=kb/migrations/2026-12-01_s761_load_overflow.sql\nname=again_and_again\n")
+        try:
+            M.RECEIPTS = os.path.join(td, "receipts")
+            os.environ["SUPABASE_ACCESS_TOKEN"] = "sbp_test"
+            for attempt, status in answers:
+                for k, v in (("GITHUB_RUN_ID", "53128444733"), ("GITHUB_RUN_ATTEMPT", attempt)):
+                    os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+                M.post = lambda sql, token, ref, _s=status: (_s, "[]" if _s < 300 else '{"message":"Unauthorized"}')
+                with contextlib.redirect_stdout(io.StringIO()):
+                    M.main(["--trigger", os.path.join(td, "apply")])
+            return {f: json.load(open(os.path.join(M.RECEIPTS, f))) for f in sorted(os.listdir(M.RECEIPTS))}
+        finally:
+            M.RECEIPTS, M.post = old
+            for k, v in saved.items():
+                os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+
+
+_first = "migration_again_and_again_53128444733"
+_got = _attempts([("1", 401), ("2", 201), ("3", 201)])
+check(list(_got) == [_first + ".json", _first + "_a2.json", _first + "_a3.json"],
+      "each attempt files its own receipt, the first under today's name, and they sort oldest first: %s" % list(_got))
+check([(r.get("attempt"), r.get("status")) for r in _got.values()] == [("1", 401), ("2", 201), ("3", 201)],
+      "a later attempt leaves the earlier receipt as it was filed, and each says its attempt and its own answer")
+check(list(_attempts([(None, 201)])) == [_first + ".json"] and M.receipt_name("x_y", None, "20270101000000", "2") == "migration_x_y_20270101000000.json",
+      "with no attempt given, or outside a run, the name is today's")
+
+
 # The nets against a real Postgres: CI's runner has the server installed (initdb as its own user); a local run uses
 # PGTEST_HOST/PGTEST_PORT when set. Skipped, and said so, where neither is available.
 def _postgres():
