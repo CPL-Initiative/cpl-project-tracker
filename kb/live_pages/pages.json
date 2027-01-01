@@ -1,70 +1,10 @@
 {
- "about": "The College Courses list after its first nightly rebuild",
+ "about": "The funding page with the blue masthead, after #6115",
  "pages": [
-  {
-   "name": "Barstow COUN 6",
-   "at": "#coci-lookup",
-   "must": [
-    "Transfer Planning & Success",
-    "Barstow",
-    "This course explores the transfer process for California Community College students"
-   ],
-   "never": [
-    "cannot reach",
-    "could not reach",
-    "did not load"
-   ],
-   "steps": [
-    {
-     "into": "#ccl-find",
-     "type": "Transfer Planning & Success"
-    },
-    {
-     "row": "td.ccl-title",
-     "with": "Transfer Planning & Success"
-    }
-   ]
-  },
-  {
-   "name": "Barstow ETHN 10",
-   "at": "#coci-lookup",
-   "must": [
-    "Introduction to Asian American Studies",
-    "The introductory-level course is a critical study of the Asian American experience"
-   ],
-   "never": [
-    "cannot reach",
-    "could not reach",
-    "did not load"
-   ],
-   "steps": [
-    {
-     "into": "#ccl-find",
-     "type": "Barstow ETHN 10"
-    },
-    {
-     "row": "td.ccl-title",
-     "with": "Introduction to Asian American Studies"
-    }
-   ]
-  },
-  {
-   "name": "Citrus MUS 2",
-   "at": "#coci-lookup",
-   "must": [
-    "May 21, 2026"
-   ],
-   "never": [
-    "cannot reach",
-    "could not reach",
-    "did not load"
-   ],
-   "steps": [
-    {
-     "into": "#ccl-find",
-     "type": "Citrus MUS 2"
-    }
-   ]
-  }
+  {"name": "Funding page, computer", "at": "funding-model/", "root": "body", "must": ["Credit for Prior Learning Initiative", "Resource Links"], "never": ["cannot reach", "could not reach", "did not load"], "steps": []},
+  {"name": "Funding page, phone", "at": "funding-model/", "root": "body", "width": 390, "must": ["Credit for Prior Learning Initiative"], "never": ["cannot reach", "could not reach", "did not load"], "steps": []},
+  {"name": "Funding page, Resource Links open", "at": "funding-model/", "root": "body", "must": ["What is CPL\\?"], "never": ["cannot reach", "could not reach"], "steps": ["Resource Links"]},
+  {"name": "Funding page, Simple view pressed", "at": "funding-model/", "root": "body", "must": ["Simple view"], "never": ["cannot reach", "could not reach"], "steps": ["Simple view"]},
+  {"name": "Funding memo", "at": "funding-model/memo/", "root": "body", "must": ["funding"], "never": ["cannot reach", "could not reach"], "steps": []}
  ]
 }
