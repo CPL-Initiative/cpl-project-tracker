@@ -1372,11 +1372,14 @@ def _():
         assert words == {"section": lines[at + 1:-1], "button": ["Toggle", "Toggle"]} and lines[-1] == "Toggle", words
         assert words["section"][0] == "General Education Status" and len(words["section"]) == areas + 1, words
         assert got["objectives_fingerprint"] == reader.fingerprint(got["objectives"]), code
-    # Santa Ana College prints "N/A" under a label with nothing to say; a label with no colon is not shown to be one.
+    # Santa Ana College prints "N/A" under a label with nothing to say, and its form's headings among the objectives.
     parsed, got = read_again(SANTA_ANA, "HSENG 083")
-    assert got["page_words"] == {"objective": {"label": ["4.Careers:"], "empty": ["N/A"] * 4}}, got["page_words"]
-    assert got["objectives"] == [x for x in parsed["objectives"] if x not in ("N/A", "4.Careers:")], got["objectives"]
-    assert got["objectives"][-3:] == ["Civic Responsibility", "Life Skills", "Careers"], got["objectives"]
+    words = got["page_words"]["objective"]
+    assert words == {"label": ["4.Careers:"], "empty": ["N/A"] * 4, "form_heading": [
+        "2.\xa0\xa0 Thinking and Reasoning:", "Information Management", "a: Information Competency", "b: Technology Competency",
+        "Civic Responsibility", "Life Skills", "Careers"]}, words
+    assert got["objectives"] == [x for x in parsed["objectives"] if x not in sum(words.values(), [])], got["objectives"]
+    assert len(got["objectives"]) == 7 and got["objectives"][-1].startswith("Use Internet to locate information"), got["objectives"]
 
 
 @check("each form of the page's own words leaves with its reason, and every other line of the list stays in its place")
@@ -2094,6 +2097,91 @@ def _():
     got = row([HELP_LINE, first], [first])
     assert (got["outcomes"], got["shape"], got["lead"], got["objectives"], got["objectives_lead"]) == ([], "none", None, [], None), got
     assert got["page_words"] == {"slo": {"help": [HELP_LINE], "lead_in": [first]}, "objective": {"lead_in": [first]}}, got["page_words"]
+
+
+# The Rancho Santiago district's form prints the names of its core competencies between the lines of a list. The objectives
+# of Santa Ana's HSENG 097 and HSENG 065 and of Santiago Canyon's HSENG 067 as filed: each line, and whether it stays.
+SAC_URL = "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10615?entityType=Course&reportId=267"
+COMPETENCY_LISTS = {
+    "HSENG 097": [("1.\xa0 Communication Skills:", 0), ("Use new vocabulary words in conversation and written form", 1),
+                  ("2.\xa0 Thinking and Reasoning:", 0), ("Use context clues to develop vocabulary skills", 1),
+                  ("Use word parts to find the meaning of a word", 1), ("Analyze word parts and word origins", 1),
+                  ("Figure out a relationship between a pair of words and find a similar relationship between a second pair of words", 1),
+                  ("3.\xa0 Information Competency:", 0), ("Utilize dictionaries and thesauruses to define vocabulary", 1),
+                  ("4.\xa0 Diversity:", 0),
+                  ("Recognize word origins in English that were derived from other languages\xa0 and cultures", 1),
+                  ("6.\xa0 Life Skills:", 0), ("Establish an academic foundation of vocabulary words", 1)],
+    "HSENG 065": [("Communication Skills:", 0), ("Reading and Writing", 0),
+                  ("Identify and produce proper grammar, mechanics, and format in sentences and letters.", 1),
+                  ("Thinking and Reasoning:", 0), ("Critical Thinking", 0), ("Classify four different types of sentences.", 1),
+                  ("Information Management:", 0), ("Information Competency", 0), ("Technology Competency\xa0\xa0 \xa0N/A", 0),
+                  ("Diversity:", 0)],
+    "HSENG 067": [("1.\xa0 Communication Skills:", 0),
+                  ("Write in an organized and grammatically correct method in order to explain ideas, express opinions, and support "
+                   "conclusions", 1),
+                  ("2.\xa0 Thinking and Reasoning:", 0), ("Express oneself in writing to solve problems and conflicts", 1),
+                  ("Edit samples exercises and make revision", 1),
+                  ("Apply knowledge of sentence structure to write sentences in a variety of ways", 1),
+                  ("3.\xa0 Information Management:", 0), ("Information Competency", 0), ("Technology Competency", 0)]}
+# The other names and numberings the form prints alone (HSENG 083, HSENG 084 and HSRDG 089 at both colleges).
+COMPETENCIES = ("A.\xa0\xa0 \xa0Reading and Writing", "B.\xa0\xa0 \xa0Listening and Speaking", "a: Information Competency",
+                "b: Technology Competency", "5.\xa0 Civic\xa0 responsibility", "Civic Responsibility", "Careers", "6.\xa0 Life Skills")
+# Lines of the same two colleges where the name opens an outcome. The last one is made up.
+COMPETENCY_OUTCOMES = (
+    "Communication Skills Identify the 4 steps in the writing process",
+    "Life Skills: The student will identify inter-professional collaboration.",
+    "Information Management: Students will be able to employ ARC GIS technology.",
+    "Reading and Writing - Students will learn the basics of the technical vocabulary of biology.",
+    "Critical Thinking - Students will develop their critical thinking skills by evaluating scientific evidence to reach valid conclusions.",
+    "Diversity - Students will compare and contrast the political histories of different ethnic/gender groups in American politics.",
+    "Careers: The student will identify how to function knowledgeably, safely, and effectively in nursing practice.",
+    "Critical Thinking: evaluate evidence")
+
+
+@check("a core competency's name alone on its line leaves both lists of the Rancho Santiago form, and an outcome it opens stays")
+def _():
+    for code, printed in COMPETENCY_LISTS.items():
+        lines, stay = [x for x, _ in printed], [x for x, mark in printed if mark]
+        names = [x for x, mark in printed if not mark]
+        got = lists_after(lines, lines, SAC_URL)
+        assert got == (stay, stay, {k: {"form_heading": names} for k in ("slo", "objective")}), (code, got)
+        # The rule is that form's alone: another host's page can list one of these as an item.
+        assert lists_after(lines, lines, OTHER_URL) == (lines, lines, None), code
+    weld = "Weld a joint."
+    for name in COMPETENCIES:
+        assert lists_after([name, weld], [weld, name], SAC_URL) == ([weld], [weld], {
+            k: {"form_heading": [name]} for k in ("slo", "objective")}), name
+    for line in COMPETENCY_OUTCOMES:
+        assert lists_after([line, weld], [line, weld], SAC_URL) == ([line, weld], [line, weld], None), line
+
+
+@check("the form-heading change, its undo and its receipt agree with the rule, and the load files the same lists from the committed reads")
+def _():
+    load = module("load_form_headings", "kb", "_course_outcomes_load.py")
+    stem = os.path.join(ROOT, "kb", "migrations", "2026-12-31_s881_outline_form_headings")
+    rec, up, undo = json.load(open(stem + "_receipt.json", encoding="utf-8")), open(stem + ".sql", encoding="utf-8").read(), open(
+        stem + "_rollback.sql", encoding="utf-8").read()
+    assert rec["rows"] == {"updated": len(rec["updated"]), "inserted": len(rec["inserted"])} == {"updated": 12, "inserted": 2}, rec["rows"]
+    for text in (up, undo):
+        assert text.startswith("-- declared-rows: public.course_outcomes 14\n") and "All 14 rows or nothing" in text, text[:200]
+    filed = {}
+    for slug in ("santa_ana", "santiago_canyon"):
+        for r in load.rows_from(load.read_files("sac", [slug]), "sac")[0]:
+            filed[(r["college"], r["course_code"], r["kind"])] = r
+    for e in rec["updated"]:
+        said = {i: why for i, why in reader._headings.form_lines(e["before"], e["source_url"], e["kind"]).items()}
+        stay = [x for i, x in enumerate(e["before"]) if i not in said]
+        assert said == dict.fromkeys(e["places"], "form_heading") and (reader.fingerprint(e["before"]), reader.fingerprint(stay)) == (
+            e["from"], e["to"]), (e["id"], said)
+        assert "(%d, '%s', '%s', '%s', array[%s]::int[], '%s', '%s')" % (e["id"], e["college"], e["course_code"], e["kind"], ", ".join(
+            map(str, e["places"])), e["from"], e["to"]) in up and "(%d, '%s', '%s', '%s', " % (e["id"], e["kind"], e["to"], e["from"]) in undo, e["id"]
+        assert filed[(e["college"], e["course_code"], e["kind"])]["outcomes"] == stay, (e["id"], "the load files another list")
+    # Santa Ana's HSENG 065 held no list: the two rows are what the load files from its outline.
+    for r in rec["inserted"]:
+        mine = filed[(r["college"], r["course_code"], r["kind"])]
+        assert (r["college"], r["course_code"]) == ("Santa Ana College", "HSENG 065") and {k: mine[k] for k in mine if k in r} == {
+            k: r[k] for k in mine if k in r} and r["fingerprint"] in up and r["fingerprint"] in undo, (r["kind"], mine)
+    assert {r["kind"] for r in rec["inserted"]} == {"slo", "objective"}
 
 
 @check("GUARD: an outcome that opens like a lead-in stays as printed, and so do a part with a name and a lead-in that says which lines follow")

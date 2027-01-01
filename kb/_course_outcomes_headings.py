@@ -2,8 +2,9 @@
 heading, and the page's own words (its button, another section's lines, the mark of an empty field, its approvals); and
 the end of a sentence its page broke off, which joins the line above. The label an outline prints before an outcome
 ("ACCT 120 SLO1 -", "CSLO 2:") leaves its line, and the outcome's own words stay. Letters a page broke are made whole.
-The outline form's own words leave too (S881): its help text, the number of a part of the form ("PART 2:"), and the
-lead-in ("Upon completion of the course, students will be able to:"), which becomes the list's lead where it has none.
+The outline form's own words leave too (S881): its help text, its headings, the number of a part of the form ("PART 2:"),
+and the lead-in ("Upon completion of the course, students will be able to:"), which becomes the list's lead where it has
+none.
 So does an objective list that is a topic of the course content under a heading like the objectives' own (S881).
 settle_lists runs the rules. One copy, used by
 the reader (kb/_course_outcomes_read.py settle_row and its reparses), the LA and Ventura districts' readers
@@ -54,6 +55,10 @@ Where the form's own words came from (the committed reads and the same table, 20
 - Ventura College prints "Effective Fall 2018" between its earlier outcomes and the later ones (14 lists); both stay.
 - Madera College's form goes on with "Specifications" after 6 SLO lists, and College of the Canyons parts 3 short SLO
   lists with "Lecture" and "Lab".
+- The Rancho Santiago district's form names its core competencies, and the outlines of seven high school courses at Santa Ana
+  and Santiago Canyon colleges print each name on a line of its own ("1. Communication Skills:", "A. Reading and
+  Writing"), with the outcomes under it: 14 lists, where a third to four fifths of the lines were names. In other outlines
+  there a name opens an outcome ("Critical Thinking - Students will ..."), and that line stays.
 
 Where the labels came from (the committed reads and the same table):
 - Santa Barbara City, Allan Hancock and Lemoore colleges print the course's code and the outcome's number before each
@@ -162,6 +167,12 @@ BASE_COURSE = re.compile(r"Base Course: Course (?:Student Learning Outcomes|Obje
 TERM_OF_EFFECT = re.compile(r"Effective (?:Fall|Winter|Spring|Summer) \d{4}:?")
 # "Lecture" or "Lab" alone, in an SLO list. An objective list is long and its headings part it, so they stay there.
 LECTURE_LAB = re.compile(r"(?:Lecture|Lab):?", re.I)
+# A heading of the form, by host: the name of a core competency alone on its line, with its number or letter and, where
+# the field is empty, "N/A" (Santa Ana and Santiago Canyon colleges). On another host's page one of these can be an item.
+FORM_HEADING_BY_HOST = {"sac.curriqunet.com": re.compile(
+    r"(?:(?:\d|[a-z]) ?[.:] ?)?(?:Communication Skills|Listening and Speaking|Reading and Writing|Thinking and Reasoning"
+    r"|Critical Thinking|Information Management|(?:Information|Technology) Competency|Diversity|Civic Responsibility"
+    r"|Life Skills|Careers) ?:?(?: N/A)?", re.I)}
 # A scoring rubric: its name alone, right above a line of points or of what the student does, and each such line under it
 # (Shasta College's chemistry courses). With no such line the word can be a teaching course's topic, and it stays.
 RUBRIC_NAME = "Rubric"
@@ -176,6 +187,7 @@ AFTER_WORDS = {SAME: "the lines after it left too, for the course's SLO row hold
 BUTTON, SECTION, EMPTY, LABEL = "button", "section", "empty", "label"
 APPROVALS, EDITOR = "approvals", "editor"
 HELP, LEAD, PART, BASE, TERM, HALF, RUBRIC = "help", "lead_in", "part", "base_course", "term", "lecture_lab", "rubric"
+NAMED = "form_heading"
 TOPIC = "content_topic"
 SHORT = "cut_short"
 PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's next section",
@@ -185,7 +197,7 @@ PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's
                   HELP: "the form's help text", LEAD: "a lead-in, kept as the list's lead where it had none",
                   PART: "the number of a part of the form", BASE: "the form's mark of a base course",
                   TERM: "the term the outcomes under it took effect", HALF: "\"Lecture\" or \"Lab\" alone on a line",
-                  RUBRIC: "a scoring rubric",
+                  RUBRIC: "a scoring rubric", NAMED: "a heading of the form: a core competency's name alone",
                   TOPIC: "a topic of the course content, under a heading like the objectives' own",
                   SHORT: "a list that stops before the outline's next section, so a part of it is missing"}
 # The keys a settled row keeps its record under; a row parsed again drops them first.
@@ -476,8 +488,9 @@ def lead_in(line: str | None) -> str | None:
 def form_lines(lines: list[str], url: str | None, kind: str) -> dict[int, str]:
     """{place: why} for the lines of a list that are the outline form's own words."""
     out: dict[int, str] = {}
+    heading = FORM_HEADING_BY_HOST.get(urllib.parse.urlparse(url or "").netloc.lower())
     whole = ((PART_NUMBER, PART), (BASE_COURSE, BASE), (TERM_OF_EFFECT, TERM)) + (
-        ((LECTURE_LAB, HALF),) if kind == "slo" else ())
+        ((LECTURE_LAB, HALF),) if kind == "slo" else ()) + (((heading, NAMED),) if heading else ())
     said = _said(lines)
     for i, (line, below) in enumerate(zip(said, said[1:] + [""])):
         if line == HELP_TEXT:
