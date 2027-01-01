@@ -619,7 +619,8 @@ def build_index(rows: list[dict], base: str, form: str = LEGACY_FORM, title: str
 # ("NURS 118-OB" reads NURS 118). No run said so: at Palomar that was 211 of 1,710 Active rows (index run 53133854610), each
 # the only current outline of its course, and 184 of the 199 Palomar courses with no SLOs stood among them, 117 of those
 # under a "Distance Education Modify" proposal whose report prints the whole outline. So each row passed over is counted
-# with its reason, and one that is the only current outline of a course the college offers today is asked for.
+# with its reason, and one that is the only current outline of a course the college offers today is asked for. A code kept
+# without a prefix that the one course key joins to it (Palomar's AP AC 731, read as AC 731) is not passed over.
 NOT_READ = {"distance": "a distance education row", "no_code": "no course code read", "cut": "kept under a shorter code"}
 NOT_ASKED = {"held": "its course has another current outline", "none": "no course of the college today",
              "title": "the college gives the code another title today", "no_report": "no outline report"}
@@ -643,10 +644,23 @@ def courses_today(slugs: list[str]) -> dict[str, dict]:
     return out
 
 
+def joined_codes(today: dict[str, dict], index: dict) -> set[str]:
+    """The keys of today's courses (courses_today) whose outline the index holds under the code without the college's program
+    prefix, where the counts read the two as one course (prefix_aliases in kb/course_key.py)."""
+    held, of = {states.key(c) for c in index}, {}
+    for k, c in today.items():
+        for slug in c["named_by"] or [c["college_slug"]]:
+            of.setdefault(slug, set()).add(k)
+    return {k for slug, mine in of.items() for k in
+            states.course_key.prefix_aliases([(states._names().get(slug) or ("",))[0]], mine, held)}
+
+
 def left_out(rows: list[dict], index: dict, today: dict[str, dict], base: str, form: str = LEGACY_FORM,
-             title: str = REPORT_TITLE, ids=None, status: str = STATUS_KEEP, client: str = "", subjects=()) -> dict:
+             title: str = REPORT_TITLE, ids=None, status: str = STATUS_KEEP, client: str = "", subjects=(),
+             joined=frozenset()) -> dict:
     """The current rows build_index passes over: how many for which reason, the courses a read asks for because the row is
-    their only current outline (today: courses_today), and every other row with why it is not asked for."""
+    their only current outline (today: courses_today), and every other row with why it is not asked for. joined: the courses
+    the index holds under a shorter code that is as good as their own (joined_codes)."""
     held = {states.key(code) for code, entries in index.items() if any(e.get("reports") for e in entries)}
     why: dict[str, int] = {}
     courses, rest = {}, []
@@ -656,7 +670,8 @@ def left_out(rows: list[dict], index: dict, today: dict[str, dict], base: str, f
         distance = bool(DISTANCE.search(row.get("ProposalTypeTitle") or ""))
         printed = " ".join(("%s %s" % (row.get("SubjectCode") or "", row.get("CourseNumber") or "")).upper().split())
         k, code = states.key(printed), row_code(row, subjects)
-        reason = "distance" if distance else "no_code" if not code else "cut" if len(states.key(code)) < len(k) else None
+        reason = ("distance" if distance else "no_code" if not code else
+                  "cut" if len(states.key(code)) < len(k) and k not in joined else None)
         if not reason:
             continue
         why[NOT_READ[reason]] = why.get(NOT_READ[reason], 0) + 1
@@ -775,7 +790,8 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
     wanted = {slug: sorted({index_key(c, index, url) for c in codes}) for slug, codes in wanted.items()}
     union = set().union(*wanted.values()) if wanted else set()
     with_report = {c for c, v in index.items() if any(x["reports"] for x in v)}
-    left = left_out(rows, index, courses_today(sorted(wanted)), base, form, title, ids, status, client, subjects)
+    today = courses_today(sorted(wanted))
+    left = left_out(rows, index, today, base, form, title, ids, status, client, subjects, joined_codes(today, index))
     # The records' key of such a course can be a cut one too ("AP SC 702" reads SC 702).
     found = {states.key(k) for c in left["courses"] for k in (c["code"], norm_code(undotted(c["code"]), subjects=subjects))}
     reached = with_report | {c for c in union if states.key(c) in found}

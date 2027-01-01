@@ -73,29 +73,36 @@ def subject_list(slug: str, root: str = HERE) -> dict[str, tuple[str, str]]:
     return out
 
 
-# The programs COBI counts a course on (chatbox/build_program_courses.py KEEP_STATUS). A program in teach-out still has its
-# students, and its courses count among the ones that lack SLOs: until these stood here no read asked for a course only
-# such a program lists, and on January 1, 2027, 115 of them with no SLOs had an outline in a filed index (S881).
-PROGRAM_STATUS = ("Active", "Approved", "Active - Teachout Only")
+# The words, for a program and for a course on it, that COBI counts (chatbox/build_program_courses.py KEEP_STATUS). A
+# program in teach-out still has its students, and its courses count among the ones that lack SLOs; until these three
+# stood here no read asked for them, and on January 1, 2027, 114 such courses with no SLOs had an outline in a filed index
+# (S881).
+COUNTED = ("Active", "Approved", "Active - Teachout Only")
 
 
 @functools.lru_cache(maxsize=2)
 def _program_file(root: str) -> dict[str, dict[str, tuple[str, str]]]:
-    """state_courses() of every college, from one pass over the file: the queue asks for a hundred of them."""
+    """state_courses() of every college, from one pass over the file: the queue asks for a hundred of them. An Active course
+    on an Active program speaks first for its code; the other counted ones add the codes no such course carries."""
     out: dict[str, dict[str, tuple[str, str]]] = {}
+    more: dict[str, dict[str, tuple[str, str]]] = {}
     with gzip.open(os.path.join(root, "reference", "coci_program_course_file.csv.gz"), "rt", encoding="utf-8-sig",
                    newline="") as f:
         for r in csv.DictReader(f):
-            control = (r.get("CourseControlNumber") or "").strip().upper()
-            if control and r.get("ProgramStatus") in PROGRAM_STATUS and r.get("CourseStatus") == "Active":
-                out.setdefault((r.get("CollegeCode") or "").strip(), {}).setdefault(
+            control, words = (r.get("CourseControlNumber") or "").strip().upper(), (r.get("ProgramStatus"), r.get("CourseStatus"))
+            if control and all(w in COUNTED for w in words):
+                (out if words == ("Active", "Active") else more).setdefault((r.get("CollegeCode") or "").strip(), {}).setdefault(
                     control, ((r.get("CrsId") or "").strip(), (r.get("Title") or "").strip()))
+    for college, courses in more.items():
+        mine = out.setdefault(college, {})
+        codes = {key(code) for code, _ in mine.values()}
+        mine.update({c: x for c, x in courses.items() if c not in mine and key(x[0]) not in codes})
     return out
 
 
 def state_courses(mis: str, root: str = HERE) -> dict[str, tuple[str, str]]:
-    """{control number: (code as the State spells it, title)} of every Active course on one of a college's current
-    programs (PROGRAM_STATUS); mis is the college's code in the State's files (kb/reference/mis_district_college_codes.json)."""
+    """{control number: (code as the State spells it, title)} of every course COBI counts on one of a college's programs
+    (COUNTED); mis is the college's code in the State's files (kb/reference/mis_district_college_codes.json)."""
     return dict(_program_file(root).get(mis) or {})
 
 
