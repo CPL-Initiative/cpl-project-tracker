@@ -484,6 +484,14 @@ Paragraphs as they stood in [`program-requirements-harvest`](reference/lanes/pro
 
 - **A short read adds to a college's full read and never stands for it** (the Commons card, #6105; the loader's rule for two in a row comes with (5)). A reread asks too for courses only the State's list names (#6104). An outline stands under its own number (#6079); *[none]* is an empty field (#6081).
 
+## Moved from the lane (S881, fourteenth checkpoint)
+
+The lane's paragraphs as they stood on January 1, 2027, before 3:30 AM PT.
+
+- **LIVE, the night of December 31:** renamed courses take the outline on file under their newer code: 1,560 rows in three loads (flag `renamed_outline`; #6102, #6111; the last, 53103293163). They mend the counts; no program page changed, for its record prints the newer code. Two rounds of rereads add 336 rows at six colleges (#6106) and 292 lists for 161 courses at 21. San Diego's three colleges share one list of objectives: 235 rows (flag `listed_by_sister_college`, #6104). The Los Angeles library, read again (53097304408), gives 62 lists (53115852444): of its 6,536 courses on Active programs, 277 lack SLOs and 240 objectives. The outline form's headings left 12 lists at Santa Ana and Santiago Canyon (#6110, #6114).
+
+- **NEXT, in this order:** (1) #6120. **DECIDED** `d-statewide-objectives-give-way-to-own-s881`: the state's list leaves where the college prints its own. 220 stand beside one at 16 colleges, and six show in its place (the outline prints *ARTHC 1100* for ARTH C1100). Then its `.apply` alone, one SELECT, and the nightly run. (2) **DECIDED** `d-lead-in-or-form-line-is-no-outcome-s881`: the form's own beginning (*the student will be able to:*) and its word to the writer are no outcome. 14 lists in Los Angeles hold one: the rule first (`claude/lead-in-rule-s881`), then one migration, its `.apply` alone. (3) The third round of rereads, running (`claude/slo-rereads-third-s881`): College of San Mateo first, up to 174 courses with neither list, then Sierra, Clovis, Butte, Napa Valley and the Sequoias. (4) The records: `claude/slo-rereads-second-records-s881`, `claude/la-library-records-s881`. (5) San Joaquin Delta's ENG 49A (rows 233526, 233559): two of the state's files give ENGL 49A two control numbers. (6) 4,099 courses at 89 colleges need the count Cerritos got (the plan).
+
 ## Moved from the lessons document at S881's ninth checkpoint (December 31, 2026)
 
 The two sections below stood in [`program_requirements_harvest_lessons`](program_requirements_harvest_lessons.md), and moved here word for word when that file passed its size.

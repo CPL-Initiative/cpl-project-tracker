@@ -18,11 +18,15 @@ action on MAP itself).
 Usage: python3 kb/_verify_map_exhibit_links.py [--statewide statewide_data.js]
        python3 kb/_verify_map_exhibit_links.py --recheck   (ask MAP's search for each ID
        the last run did not find, and for IDs it never checked; no full paging)
+       python3 kb/_verify_map_exhibit_links.py --renames   (by_title read through the applied
+       credential renames; no call to MAP. The daily build runs it, and Sierra reads the file
+       from main, so a renamed credential's links reach her with no deploy)
 """
 import argparse
 import json
 import os
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -87,6 +91,36 @@ def by_title(sw, found):
     return dict(sorted((t, sorted(v)) for t, v in out.items()))
 
 
+def as_checked(out):
+    """by_title as the check wrote it: what follow_renames added (`by_title_renamed`) taken back out."""
+    added = out.get("by_title_renamed") or {}
+    left = {t: [i for i in ids if i not in set(added.get(t) or [])] for t, ids in out["by_title"].items()}
+    return {t: ids for t, ids in left.items() if ids}
+
+
+def follow_renames(out, root=ROOT):
+    """Put each renamed title's exhibit IDs under the title it names now as well, by the one resolver
+    (kb/credential_aliases.py), so only a move the repository records adds a link. by_title_renamed keeps what was
+    added, and each run starts from the titles as checked: an undone rename takes its links back."""
+    sys.path.insert(0, HERE)
+    import credential_aliases
+    base = as_checked(out)
+    now = credential_aliases.by_current_title(base, root)
+    added = {t: [i for i in ids if i not in set(base.get(t) or [])] for t, ids in now.items()}
+    out["by_title"] = dict(sorted(now.items()))
+    out["by_title_renamed"] = dict(sorted((t, ids) for t, ids in added.items() if ids))
+    return out
+
+
+def renames():
+    out = json.load(open(OUT, encoding="utf-8"))
+    before = json.dumps(out)
+    follow_renames(out)
+    if json.dumps(out) != before:
+        write(out)
+    print(f"{OUT}: {len(out['by_title'])} titles, {len(out['by_title_renamed'])} of them given a renamed title's links")
+
+
 def write(out):
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
@@ -97,8 +131,8 @@ def retitle(sw):
     """Rebuild by_title from the last run's `found` and today's statewide_data.js, with no call
     to MAP: the daily data can rename a common title between MAP checks."""
     out = json.load(open(OUT, encoding="utf-8"))
-    out["by_title"] = by_title(sw, out["found"])
-    write(out)
+    out["by_title"], out["by_title_renamed"] = by_title(sw, out["found"]), {}
+    write(follow_renames(out))
     print(f"{OUT}: by_title rebuilt, {len(out['by_title'])} titles")
 
 
@@ -114,8 +148,8 @@ def recheck(wanted, sw):
     out["not_found"] = sorted(i for i in wanted if i not in out["found"])
     out["checked"] = len(wanted)
     out["rechecked_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    out["by_title"] = by_title(sw, out["found"])
-    write(out)
+    out["by_title"], out["by_title_renamed"] = by_title(sw, out["found"]), {}
+    write(follow_renames(out))
     print(f"{OUT}: rechecked {len(todo)}; {len(out['found'])} listed, {len(out['not_found'])} not")
 
 
@@ -124,7 +158,11 @@ def main():
     ap.add_argument("--statewide", default=os.path.join(ROOT, "statewide_data.js"))
     ap.add_argument("--recheck", action="store_true")
     ap.add_argument("--retitle", action="store_true")
+    ap.add_argument("--renames", action="store_true")
     a = ap.parse_args()
+    if a.renames:
+        renames()
+        return
     sw = load_js(a.statewide)
     if a.retitle:
         retitle(sw)
@@ -179,9 +217,7 @@ def main():
         "pages_unread": skipped,
     }
     out["by_title"] = by_title(sw, out["found"])
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, indent=1, ensure_ascii=False)
-        f.write("\n")
+    write(follow_renames(out))
     print(f"{OUT}: {len(found)} of {len(wanted)} exhibit IDs listed ({len(listed)} exhibits on the page)")
 
 

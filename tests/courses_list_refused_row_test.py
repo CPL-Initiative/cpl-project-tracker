@@ -10,7 +10,8 @@ come back is held here, on the real guard, the real step of scripts/daily_build.
       night's file alone, and a refusal keeps the guard's words;
   (5) a dry run writes nothing;
   (6) the night's commit carries the file, the hunt rows are built after the list, and the site does not serve the file;
-  (7) the count follows every sentence the guard can say.
+  (7) the count follows every sentence the guard can say;
+  (8) a file that cannot be read gives one row that says so, and every other hunt is still built.
 Run: python3 tests/courses_list_refused_row_test.py"""
 import contextlib
 import io
@@ -123,6 +124,14 @@ with open(os.path.join(tree, N.FILE), "w", encoding="utf-8") as f:
     f.write("<<<<<<< half a file")
 code, said = night("2027-01-07", courses(large=range(799)))
 check(code == 0 and open(os.path.join(tree, N.FILE), "rb").read() == null, "(3) a file that cannot be read is written new, and never stops the list", (code, said))
+for name, text in {"half a file": "<<<<<<< half a file", "a night without its fields": '{"refused": {"kind": "refused"}}', "no night": "{}", "a list": "[]"}.items():
+    with open(os.path.join(tree, N.FILE), "w", encoding="utf-8") as f:
+        f.write(text)
+    rows = hunts(tree)
+    check(len(rows) == 1 and "cannot be read" in rows[0]["reason"] and rows[0]["found_on"] == N.today() and rows[0]["recheck_on"] > N.today()
+          and rows[0]["frees"]["n"] == 0 and rows[0]["owner"], "(8) %s gives one row that says the record cannot be read" % name, rows)
+N.put(tree, None)
+check(hunts(tree) == [], "(8) the record written new takes the row away")
 
 # ── the step itself, as the daily build runs it, in a scratch repository ──
 build = read(ROOT, "scripts", "daily_build.sh")

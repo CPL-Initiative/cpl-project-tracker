@@ -185,6 +185,116 @@ check("MATH 120: items 5 and 6, printed on lines of their own after a folded 4.,
 hist = parse("san_mateo", "HIST_201")
 check("HIST 201: the text past objective 6 (page 2 not in the log) is unclosed and never counted",
       len(hist["objectives"]) == 6 and "objectives" in (hist.get("unclosed") or {}), hist.get("unclosed"))
+# 4b. San Mateo where a page ends inside a list (S881). The runs are the college's own text, as the reads of December 13
+# and January 1 filed it: each item, its number, and the section's number where the page ends.
+def sm(run, section=5):
+    return R.san_mateo_items(R.san_mateo_pages(run, section))
+
+
+ONE_TO = lambda n: " ".join("Name part %s of the plan. %d." % (chr(64 + i), i) for i in range(1, n + 1))
+bus, left = sm(ONE_TO(13) + " Summarize the framework for global strategy, including organizational, situational, and 14. 5. "
+               "Summarize the framework for global strategy, including organizational, situational, and country/region-specific "
+               "analysis. 14. Describe the processes for planning, organization, and control of international marketing. 15.")
+check("BUS 230: the item its page cuts after one line, and the next page prints whole, is one objective",
+      len(bus) == 15 and bus[13] == "Summarize the framework for global strategy, including organizational, situational, and "
+      "country/region-specific analysis." and bus[14].startswith("Describe the processes") and left == "", bus[13:])
+biol, left = sm(ONE_TO(2) + " Demonstrate an understanding of life cycles within and among major plant, fungal, and photosynthetic "
+                "protist taxa. 3. 5. protist taxa. Provide evidence for evolution. 4. Use a key. 5.")
+check("BIOL 220: a last line printed on both pages is kept once, and the next item starts with its own words",
+      biol[2].endswith("photosynthetic protist taxa.") and biol[3] == "Provide evidence for evolution." and len(biol) == 5
+      and left == "", biol[2:])
+inf, left = sm(ONE_TO(2) + " Describe buffer systems of the body, adjustments of the infant 3. 5. adjustments of the infant to extrauterine "
+               "life, events that lead to genetic variability of gametes. Recognize and name the stages of mitosis and meiosis. 4.")
+check("BIOL 260: an item the page cuts is made whole before its number",
+      inf[2] == "Describe buffer systems of the body, adjustments of the infant to extrauterine life, events that lead to genetic "
+      "variability of gametes." and inf[3] == "Recognize and name the stages of mitosis and meiosis." and left == "", inf[2:])
+chem, left = sm(ONE_TO(3) + " Use computer simulations to ensure mastery of this material. 4. 5. simulations to ensure mastery of this "
+                "material. Compare substitution and elimination reactions. 5. Plan a synthesis. 6.")
+check("CHEM 231: the section's 5. in the place of the fifth item's number loses no objective",
+      len(chem) == 6 and chem[4] == "Compare substitution and elimination reactions." and left == "", (chem[3:], left))
+lower, left = sm(ONE_TO(6) + " understand region diversity within the 7. 5. understand region diversity within the United States; describe "
+                 "the legacies that inform the U.S. History of today. Demonstrate the ability to compose an argument. 8.")
+check("an item cut after a word it cannot end on goes on past a capital and an initial, to its own sentence's end",
+      lower[6] == "understand region diversity within the United States; describe the legacies that inform the U.S. History of today."
+      and lower[7] == "Demonstrate the ability to compose an argument.", lower[6:])
+same = ONE_TO(5)
+check("a list on one page is read as before: the section's number after its last item, and an item 5 that is the last",
+      sm(same + " 5.") == R.san_mateo_items(same) and len(sm(same + " 5.")[0]) == 5
+      and R.san_mateo_pages(same + " 5.", 5) == same + " 5.")
+check("a number inside an item's text is no page's end (Chapter 10. 5. closes item 5)",
+      R.san_mateo_pages(ONE_TO(4) + " Read Chapter 10. 5. Write a summary of it. 6.", 5)
+      == ONE_TO(4) + " Read Chapter 10. 5. Write a summary of it. 6.")
+check("the SLOs' own section number is 4.: ETHN 106 prints its last line again under it, and files nothing twice",
+      sm(ONE_TO(5) + " Describe struggle, for example, in immigration, language policies. 6. 4. immigration, language policies.", 4)
+      == ([*sm(ONE_TO(5))[0], "Describe struggle, for example, in immigration, language policies."], ""))
+mus, left = sm("RHYTHM/METER: identify meters. 1. FUNDAMENTAL SKILLS/TONALITY: Construct and identify the following: 1. major and minor "
+               "scales; 2. key signatures; 3. simple intervals (up to an octave); and 4. all qualities of triads in any position. 2. "
+               "MELODY: compose and transpose melodies, and analyze phrase structures.3. HARMONY: Conduct harmonic analysis. 4. 5.")
+check("MUS 131: a list typed inside an item stays in that item, and the items after it are the outline's own",
+      len(mus) == 4 and mus[1].startswith("FUNDAMENTAL SKILLS") and mus[1].endswith("and 4. all qualities of triads in any position.")
+      and mus[2].startswith("MELODY") and mus[3] == "HARMONY: Conduct harmonic analysis." and left == "", mus)
+check("an item that ends in a colon before its own number is no typed list",
+      sm("Sketch the graphs of functions and relations: 1. Find and sketch inverse functions. 2. Solve problems. 3. 5.")[0]
+      == ["Sketch the graphs of functions and relations:", "Find and sketch inverse functions.", "Solve problems."])
+check("MUS 302: a last number printed against the number before it is the item's, where the list prints that number elsewhere",
+      sm("Perform elements of piano technique developed in Music 301. 1. Read music scores. 2. Incorporate musical concepts "
+         "developed in Music 3013. 5.") == (["Perform elements of piano technique developed in Music 301.", "Read music scores.",
+                                             "Incorporate musical concepts developed in Music 301"], "")
+      and len(sm("Name a part. 1. Name a part. 2. Cite the law of 19643. 5.")[0]) == 2)
+check("FITN 225: a 1. typed before the first item is not that item's number",
+      sm("1. Demonstrate greater strength by lifting more weight. 1. Demonstrate greater flexibility.2. Jump further.3. 5.")[0]
+      == ["Demonstrate greater strength by lifting more weight.", "Demonstrate greater flexibility.", "Jump further."])
+check("MUS 202: items lettered A., B., C. after their text are a list, and one letter alone is not",
+      sm("Define the basic elements of musicA. Recognize the basic elements of music aurallyB. Understand the traditions of the "
+         "U.S.A. and of EuropeC. 5.") == (["Define the basic elements of music", "Recognize the basic elements of music aurally",
+                                           "Understand the traditions of the U.S.A. and of Europe"], "")
+      and sm("Describe vitamin A. and its sources")[0] == [])
+paln, left = sm("Interpret graphical representations associated with dimensionless speed and radiometric dating. A. Interpret "
+                "geologic maps, cross sections and stratigraphic columns.B. Draw appropriate conclusions in writing and diagrams. C. 5.")
+check("PALN 111: a letter straight after the item's own period is that item's, as one after a space is",
+      len(paln) == 3 and paln[1] == "Interpret geologic maps, cross sections and stratigraphic columns." and left == "", (paln, left))
+phys, left = sm(ONE_TO(2) + " General objectives: Upon completion of this course, the student will be better able to: Follow "
+                "scientific arguments.1. Use the language of physics. 2. 5.")
+check("PHYS 260: a second list under its own heading follows the first, without the heading and its lead-in",
+      phys[2:] == ["Follow scientific arguments.", "Use the language of physics."] and left == "", phys)
+glued = R.san_mateo_pdf_parse(["COURSE ID: BIOL 240\nSTUDENT LEARNING OUTCOME(S) (SLO'S):4.\nUpon successful completion of this course, a "
+                               "student will meet the following outcomes:\nName a microbe. 1.\nCulture it. 2.\n4.\n4.\nSPECIFIC "
+                               "INSTRUCTIONAL OBJECTIVES:\nUpon successful completion of this course, a student will be able to:\n"
+                               "Name a microbe. 1.\nCulture it. 2.\n5.\nCOURSE CONTENT:6.\nLecture Content:\nMicrobesA.\n7."])
+check("BIOL 240: a heading with its section's number on its line opens the SLOs and ends the objectives",
+      glued["outcomes"] == glued["objectives"] == ["Name a microbe.", "Culture it."] and glued["lead"].startswith("Upon successful")
+      and "unclosed" not in glued, glued)
+open_ = R.san_mateo_pdf_parse(["STUDENT LEARNING OUTCOME(S) (SLO'S):\nName a part. 1.\n" + "Describe the whole plan in words " * 20
+                               + "\nCourse Originator: [a name]\nStudent Outcomes: see Outcomes Lead, lead@example.edu"])
+check("the text a list leaves open is kept past 200 characters, and ends before the originator's line",
+      200 < len(open_["unclosed"]["outcomes"]) <= R.SM_OPEN_KEPT and "a name" not in json.dumps(open_), open_.get("unclosed"))
+none = R.san_mateo_pdf_parse(["COURSE ID: DANC 390\nExpected Outcomes:\nDance. 1.\nCourse Originator: [a name] (outcomes)\n"
+                              "Outcomes Lead: lead@example.edu"])
+check("an outline with no heading this reader knows keeps the lines that name a list, and no line with a person on it",
+      none["lines_naming_a_list"] == ["Expected Outcomes:"] and none["outcomes"] == [] and none["why_none"], none)
+
+# 4c. Every San Mateo list of the December read, rebuilt as the run it was read from and read again (self-recall, S881).
+# The lists named here are the ones a page's end or a second heading had changed (BIOL 240's sixth, "5. COURSE CONTENT:", is
+# a heading line, which the rebuilt run cannot show); every other one is the same to the byte.
+SM_FIXED = {"objective": """BIOL 210, BIOL 220, BIOL 240, BIOL 260, COMM 115, ETHN 101, ETHN 104, ETHN 105, ETHN 107, ETHN 108, ETHN 109, ETHN 265, ETHN 288,
+            ETHN 300, ETHN 585, FITN 225, HIST 261, HIST 262, HSCI 100, LCTR 105, MATH 222, PSYC 110, PSYC 121, PSYC 200, PSYC 220,
+            PSYC 320, PSYC 330""", "slo": "ETHN 103"}
+told, held, moved = {k: {c.strip() for c in v.split(",")} for k, v in SM_FIXED.items()}, 0, {"slo": set(), "objective": set()}
+for part in (1, 2):
+    for row in json.load(open(os.path.join(ROOT, "kb", "course_outcomes", "san_mateo",
+                                           "read_49139639721_p%dof2.json" % part)))["rows"]:
+        for kind, field, section in (("slo", "outcomes", 4), ("objective", "objectives", 5)):
+            filed = row.get(field) or []
+            if not filed and not (row.get("unclosed") or {}).get(field) or row.get("objectives_groups"):
+                continue
+            run = " ".join(["%s %d." % (x, i) for i, x in enumerate(filed, 1)] + [(row.get("unclosed") or {}).get(field) or ""])
+            if sm(run, section)[0] == filed:
+                held += 1
+            else:
+                moved[kind].add(row["code"])
+check("the December read's lists, read again: %d the same to the byte, %d changed, each one named here" % (
+    held, sum(map(len, moved.values()))), moved == told and held > 750,
+      {k: (sorted(moved[k] - told[k]), sorted(told[k] - moved[k])) for k in told})
 for key, want in EXPECT["san_mateo"].items():
     row = R.outline_reader_parse({"code": want["code"], "report": want["report"], "status": 200},
                                  "\n".join(pages("san_mateo_" + key)))
@@ -386,8 +496,10 @@ check("NURS 211: ten group headings, THEORY and CLINICAL each I. to V., set apar
 check("NURS 211: THEORY I's 17 items, then II starts again at 1 (Define the process of communication.)",
       nurs["objectives"][16] == "Define chronic versus acute illness." and nurs["objectives"][17] ==
       "Define the process of communication.", nurs["objectives"][16:18])
-check("NURS 211: the repeated item after a stray 5. is unclosed text, never a 95th objective",
-      "List three examples" in ((nurs.get("unclosed") or {}).get("objectives") or ""), nurs.get("unclosed"))
+check("NURS 211: the item its page's end prints twice (7. / the section's 5. / the item and its 7. again) is one objective, "
+      "never a 95th, and no text is left over from it (S881)",
+      len(nurs["objectives"]) == 94 and sum("List three examples" in x for x in nurs["objectives"]) == 1
+      and "List three examples" not in ((nurs.get("unclosed") or {}).get("objectives") or ""), nurs.get("unclosed"))
 check("NURS 211: the SLO (one paragraph) is as before", nurs["outcomes"] == [
     "Using the nursing process, students engage in an ongoing evaluation of care delivered and change the plan of care "
     "as appropriate."], nurs["outcomes"])

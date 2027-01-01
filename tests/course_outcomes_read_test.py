@@ -1138,6 +1138,127 @@ def _():
     assert "letters_mended" not in headings.settle_lists(dict(clean))
 
 
+# Line breaks that a page prints as a backslash and an n, in lines as outlines print them, and how many lines each stands
+# for. One where the break only ends the line or cuts a sentence, or where the line is a heading and its topics or an
+# unfinished outcome and its list; more where it stands between two outcomes.
+WRITTEN = [
+    (r"Identify a problem with a bakery product, and use knowledge and critical thinking to troubleshoot the problem.\n", 1),
+    (r"Compare and contrast the different types of assessments and their components used in the field of speech-language "
+     r"pathology\\n\\n", 1),
+    (r"1. Practice industry-standard safe work habits and\ndocumentation.", 1),
+    (r"Play chord progressions and harmonize a simple accompaniment to a diatonic melody using the I, \nIV, and V or V7 chords in "
+     r"all keys, and transpose these to other keys. (PSLO 1, 6)", 1),
+    (r"How markets operate\\na. Definition of a market\\nb. Supply and demand model\\nc. Producer / consumer surplus and "
+     r"efficiency\\nd. Government intervention", 1),
+    (r"Utilize proper circuit training techniques to improve\\no Muscular strength and endurance\\no Cardiovascular endurance\\no "
+     r"flexibility\\no specific to their sport", 1),
+    (r"Demonstrate accurate therapeutic skills including:\\na. Document the speech sound production of a sample client using an "
+     r"articulation screener.\\nb. Transcribe and analyze a speech sample to develop a speech sound inventory, sound error "
+     r"inventory, and intelligibility measurement.\\nc. Document assessment performance of a sample client, using articulation and "
+     r"phonological analysis.\\nd. Demonstrate therapeutic techniques for treating articulation and phonological disorders.", 1),
+    (r"Responsibility and Accountability: \\n- discuss ethical and legal standards of nursing practice. \\n---- focus on the "
+     r"foundations and the legal framework of nursing practice.", 1),
+    (r"Define the cash function, internal controls surrounding cash, and\\nperform bank reconciliations.", 1),
+    (r"Use a standard communication technique to communicate with members of the healthcare team.\\nWork with interdisciplinary "
+     r"collaborative teams when providing patient care.", 2),
+    (r"Describe the workplace settings, requirements, regulations, practices, and expected behaviors of service providers related "
+     r"to adult acquired communication disorders.\\nb. Use objective writing to summarize and document observed therapy sessions "
+     r"at accepted\\nstandards.", 2),
+    (r"Safety/Technical Skills: \\n- provide caring, safe, technically competent fundamental and beginning medical-surgical "
+     r"patient-centered primary nursing care to 1-2 adult and/or geriatric patients with common, acute and chronic health and "
+     r"self-care needs in common and emerging healthcare settings. \\n- assist the patient with activities of daily living, provide "
+     r"safe medication administration and IV maintenance, and identify actual and potential health deviations.", 2),
+    (r"For additional topics:\\na. Recognize the relationship between functions and their inverses graphically and "
+     r"algebraically\\nb. Apply transformations to the graphs of functions\\nc. Use linear programming to solve problems.\\nd. Apply "
+     r"techniques for finding zeros of polynomials and roots of equations\\ne. Solve and apply linear systems using matrices and "
+     r"determinants\\nf. Analyze conics algebraically and graphically\\ng. Use combinatorial rules to calculate probabilities.\\nh. "
+     r"Use sequences and series to solve application problems.", 8),
+]
+
+
+@check("a line break written as a backslash and an n ends a line, cuts a sentence, or parts two outcomes, and no word is lost")
+def _():
+    import _course_outcomes_headings as headings
+    told = lambda line: re.sub(r"\\{1,2}n", " ", line).split()
+    for line, lines in WRITTEN:
+        got = headings.lines_of(line)
+        assert len(got) == lines and " ".join(got).split() == told(line), (lines, got)
+    # A break that cut a word at its hyphen, or a sentence before its period, was no space (Oxnard's ACCT R100, Citrus'
+    # SPCH 106). A backslash that stands for "or" is none at all (Los Angeles Harbor's SOC 021), and a mark alone is no line.
+    assert headings.lines_of(r"starting with\\nanalyzing business transactions all the way to compiling a post-\\nclosing trial "
+                             r"balance.") == ["starting with analyzing business transactions all the way to compiling a "
+                                              "post-closing trial balance."]
+    assert headings.lines_of(r"manage conflict in the small group setting\\n.") == ["manage conflict in the small group setting."]
+    slash = r"Describe the motivations\behaviors\norms concerning various Commercial Sexual behaviors."
+    assert headings.lines_of(slash) == [slash] and headings.lines_of(r"\\n \\n") == []
+    # The form's own words before a break are a line of their own, which the rule for those words takes out.
+    assert headings.lines_of(r"Student Learning Outcomes:\n1. Identify the parts\n2. Explain each part") == [
+        "Student Learning Outcomes:", "1. Identify the parts", "2. Explain each part"]
+    # The row: each line that an outcome became maps to what the outcome did, a group's lines are read too, and a list with
+    # no such break is the same list.
+    two, one = next(line for line, lines in WRITTEN if lines == 2), WRITTEN[0][0]
+    row = {"code": "NURS 1", "title": "Nursing", "outcomes": ["Name the parts", two], "maps_to": [["PLO 1"], ["PLO 2"]], "shape": "list",
+           "fingerprint": headings._fingerprint(["Name the parts", two]), "objectives": [one], "groups": [{"outcomes": [one]}]}
+    got = headings.settle_lists(dict(row))
+    assert got["outcomes"] == ["Name the parts", *headings.lines_of(two)] and got["maps_to"] == [["PLO 1"], ["PLO 2"], ["PLO 2"]], got
+    assert got["fingerprint"] == headings._fingerprint(got["outcomes"]) and got["objectives"] == [one[:-2]] == got["groups"][0]["outcomes"], got
+    assert got["line_breaks"] == {"slo": [2, 3], "objective": [1, 1]} and "line_breaks" in headings.RECORD_KEYS, got
+    clean = {"code": "NURS 1", "title": "Nursing", "outcomes": [slash], "objectives": ["Name the parts"], "groups": []}
+    assert headings._breaks_read(clean) is clean and "line_breaks" not in headings.settle_lists(dict(clean))
+
+
+# The reads that held a line break as letters on January 1, 2027, and by folder and kind: the lists with one, their lines
+# before and after, and how many of those lines stood for more than one.
+BREAK_RUNS = ("41399075269 42585338847 43984094171 44251936045 51263988881 52531386556 52540760915 53106168044 48075657356 48120213385 "
+              "46312672023 46306454606 53057761340 53032948107 52113989532 47279910629 44253304246 49139636265 52129237815 52112888985")
+BREAKS_FILED = {
+    ("cccd", "objective"): (32, 411, 441, 26), ("cccd", "slo"): (19, 66, 66, 0), ("citruscollege", "objective"): (51, 444, 449, 1),
+    ("elumen_avc", "slo"): (3, 12, 12, 0), ("elumen_bakersfield", "slo"): (1, 3, 3, 0), ("elumen_cerritos", "slo"): (1, 12, 12, 0),
+    ("elumen_lmc", "slo"): (6, 25, 25, 0), ("elumen_mendocino", "slo"): (1, 6, 6, 0), ("lbcc_public", "slo"): (17, 36, 36, 0),
+    ("lmc", "slo"): (5, 20, 20, 0), ("sierra", "slo"): (23, 92, 92, 0), ("vcccd_moorpark", "objective"): (45, 347, 359, 9),
+    ("vcccd_moorpark", "slo"): (52, 143, 151, 4), ("vcccd_oxnard", "objective"): (29, 507, 1252, 24),
+    ("vcccd_oxnard", "slo"): (26, 114, 114, 0), ("vcccd_ventura", "objective"): (83, 719, 735, 8),
+    ("vcccd_ventura", "slo"): (41, 119, 123, 2),
+}
+
+
+@check("every line break that a filed read holds as letters is read, no other list changes, and no character is lost but the mark")
+def _():
+    from collections import defaultdict
+    import _course_outcomes_headings as headings
+    mark, n, rows = re.compile(r"\\{1,2}n"), defaultdict(lambda: [0, 0, 0, 0]), {}
+    squeezed = lambda lines: "".join(mark.sub("", "".join(lines)).split())
+    for path in sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "*", "read_*_p*.json"))):
+        raw, folder = open(path, "rb").read(), os.path.basename(os.path.dirname(path))
+        if b"\\\\n" not in raw:   # the mark as JSON writes it
+            continue
+        for r in json.loads(raw)["rows"]:
+            got = headings._breaks_read(r)
+            for kind, items in (("slo", "outcomes"), ("objective", "objectives")):
+                was, now = r.get(items) or [], got.get(items) or []
+                held = [x for x in was if mark.search(x)]
+                assert squeezed(was) == squeezed(now) and (held or was == now), (folder, r["code"], kind)
+                # The one list whose backslash before an n is no line break says "motivations", "behaviors" or "norms".
+                assert not any(mark.search(x) for x in now) or r["code"] == "SOC 021", (folder, r["code"], now)
+                if was != now and os.path.basename(path).split("_")[1] in BREAK_RUNS:
+                    for i, more in enumerate((1, len(was), len(now), sum(len(headings.lines_of(x)) > 1 for x in held))):
+                        n[folder, kind][i] += more
+            if "line_breaks" in got:
+                rows[folder, r["code"]] = r
+    assert {k: tuple(v) for k, v in n.items()} == BREAKS_FILED, dict(n)
+    # Oxnard's fire academy: ten items, each a heading and its numbered objectives.
+    fire = [headings.lines_of(x) for x in rows["vcccd_oxnard", "FT R170"]["objectives"]]
+    assert [len(x) for x in fire] == [286, 112, 95, 22, 65, 27, 95, 34, 3, 2], [len(x) for x in fire]
+    assert [x[0].split(":")[0] for x in fire[:3]] == ["Fire Fighter 1A - Lecture Objectives", "Fire Fighter 1A - Laboratory Outcomes",
+                                                      "Fire Fighter 1B - Lecture Objectives"]
+    assert fire[1][1:3] == ["2. Doff structural PPE", "3. " + fire[1][2][3:]] and fire[1][-1] == "112. Demonstrate Interview techniques"
+    # The form's own word before a break leaves by its own rule once it is a line of its own.
+    hist, arch = headings.settle_lists(rows["cccd", "HIST C1002"]), headings.settle_lists(rows["vcccd_ventura", "ARCH V24"])
+    assert hist["page_words"]["objective"] == {"part": ["Part 1:", "Part 2:"]} and len(hist["objectives"]) == 8, hist
+    assert hist["objectives"][0].startswith("Demonstrate the ability to interpret primary"), hist["objectives"][0]
+    assert arch["page_words"]["slo"] == {"term": ["Effective Fall 2018"]} and len(arch["outcomes"]) == 6, arch["outcomes"]
+
+
 @check("a course page whose objectives ran on into its SLOs files each list with its own lines (College of the Siskiyous)")
 def _():
     # ECONC 2001 prints "SLO:" and four outcomes after its objectives, and its Requisites card prints another course's
@@ -2220,6 +2341,52 @@ def _():
     assert {r["kind"] for r in rec["inserted"]} == {"slo", "objective"}
 
 
+@check("the Los Angeles lists, their undo and their receipt agree with the rule and the code plan, and the load files the same rows from the committed read")
+def _():
+    load, lit = module("load_los_angeles_lists", "kb", "_course_outcomes_load.py"), lambda s: "'%s'" % s.replace("'", "''")
+    stem = os.path.join(ROOT, "kb", "migrations", "2027-01-01_s881_los_angeles_outline_lists")
+    rec, up, undo = json.load(open(stem + "_receipt.json", encoding="utf-8")), open(stem + ".sql", encoding="utf-8").read(), open(
+        stem + "_rollback.sql", encoding="utf-8").read()
+    assert rec["rows"] == {"updated": len(rec["shorter"] + rec["given"]), "deleted": len(rec["deleted"]), "inserted": len(rec["copied"])} == {
+        "updated": 17, "deleted": 2, "inserted": 2}, rec["rows"]
+    for text in (up, undo):
+        assert text.startswith("-- declared-rows: public.course_outcomes 21\n") and "All 21 rows or nothing" in text, text[:200]
+    filed = {}
+    for r in load.rows_from(load.read_files("laccd"), "laccd")[0]:
+        filed.setdefault((r["college"], r["course_code"], r["kind"]), []).append(r)
+    for e in rec["shorter"]:
+        said = reader._headings.form_lines(e["before"], e["source_url"], e["kind"])
+        stay = [x for i, x in enumerate(e["before"]) if i not in said]
+        assert (sorted(said), sorted(set(said.values()))) == (e["places"], e["why"]) and (
+            reader.fingerprint(e["before"]), reader.fingerprint(stay)) == (e["from"], e["to"]), (e["id"], said)
+        assert "(%d, %s, array[%s]::int[], %s, '%s', '%s')" % (e["id"], ", ".join(map(lit, (e["college"], e["course_code"], e["kind"]))), ", ".join(
+            map(str, e["places"])), lit(e["lead"]), e["from"], e["to"]) in up and "(%d, %s, '%s')" % (
+            e["id"], lit(e["course_code"]), e["to"]) in undo and '{"id": %d, ' % e["id"] in undo, e["id"]
+        assert [(r["outcomes"], r["lead"]) for r in filed[(e["college"], e["course_code"], e["kind"])]] == [(stay, e["lead"])], (
+            e["id"], "the load files another list")
+    # Valley's BRDCSTG 003 takes its newer outline. West's outline of the survey's second half stands under its own code, and
+    # ART 101, the first half, takes what the outline of ARTH C1100 says.
+    for e in rec["given"]:
+        mine = filed.get((e["college"], e["becomes"].get("course_code", e["course_code"]), e["kind"])) or []
+        assert len(mine) == 1, (e["id"], "the load files %d lists" % len(mine))
+        r = mine[0]
+        assert {k: r[k] for k in e["becomes"] if k != "read_run"} == {k: v for k, v in e["becomes"].items() if k != "read_run"}, (e["id"], r)
+        assert r["fingerprint"] == e["becomes"].get("fingerprint", r["fingerprint"]) and "(%d, %s, '%s')" % (
+            e["id"], lit(r["course_code"]), r["fingerprint"]) in undo and '{"id": %d, ' % e["id"] in undo, e["id"]
+    west = "West Los Angeles College"
+    assert not {(west, "ART 101", "slo"), (west, "ART 101", "objective"), (west, "ADM JUS 014", "slo")} & set(filed)
+    for e in rec["copied"]:
+        r = filed[(west, "ARTH C1100", e["kind"])]
+        assert [(x["outcomes"], x["fingerprint"]) for x in r] == [(e["outcomes"], e["fingerprint"])] and "outline_of:ARTH C1100" in e["flags"], e["kind"]
+    # What leaves: a list that is a lead-in alone, and the statewide list of the course that has the college's own now.
+    empty, state = rec["deleted"]
+    assert len(reader._headings.form_lines(empty["outcomes"], empty["source_url"], "slo")) == len(empty["outcomes"]) == 1, empty["outcomes"]
+    assert (state["course_code"], state["flags"]) == ("ARTH C1200", ["statewide_template"]), state["flags"]
+    for e in rec["deleted"]:
+        assert "(%d, %s, '%s')" % (e["id"], ", ".join(map(lit, (e["college"], e["course_code"], e["kind"]))), e["fingerprint"]) in up, e["id"]
+        assert '{"id": %d, ' % e["id"] in undo, e["id"]
+
+
 @check("a lead-in the page broke over two lines leaves whole and becomes the lead, and each half by itself stays")
 def _():
     weld, cut = "Weld a joint.", "Cut a plate."
@@ -2550,6 +2717,72 @@ def _():
             assert str(e).endswith("(slo): the list " + why), (str(e), why)
             continue
         raise AssertionError("the plan went on: %s" % rows)
+
+
+@check("the line-breaks migration, its undo and its receipt agree list by list, and the load files the same lists from the committed reads")
+def _():
+    fix = module("line_breaks_fix", "kb", "_outcome_line_breaks_fix.py")
+    rec, up, undo = json.loads(fix.read(fix.RECEIPT)), fix.read(fix.FORWARD), fix.read(fix.UNDO)
+    assert not fix.problems(rec, up, undo), fix.problems(rec, up, undo)[:3]
+    n = len(rec["updated"]) + len(rec["deleted"])
+    for text in (up, undo):
+        assert text.startswith("-- declared-rows: public.course_outcomes %d\n" % n) and "All %d or nothing is written" % n in text, text[:80]
+        assert len(text.encode()) < 475000 and not re.search(r"^\s*(begin|commit)\b", text, re.I | re.M), len(text.encode())
+    # A list loses its breaks and the form's own words, which the receipt names, and no other character.
+    squeezed = lambda lines: sorted(re.sub(r"\\{1,2}n|\s", "", "".join(lines)))
+    for e in rec["updated"]:
+        after, left = fix.whole(e["after"], e["before"]), e.get("leave", [])
+        assert all(re.fullmatch(r"Part \d:?|Effective Fall 2018", x) for x in left), left
+        assert squeezed(after + left) == squeezed(e["before"]) and (len(after) >= len(e["before"]) or left), (e["id"], left)
+    # The row that leaves, and the list whose backslash is a slash.
+    assert [(e["id"], e["same"], e["row"]["course_code"], e["row"]["id"]) for e in rec["deleted"]] == [(172429, 7290, "ECON C170", 172429)]
+    assert [e["course_code"] for e in rec["left"]] == ["SOC 021"] and rec["rows"]["lists_with_a_backslash_n"] == n + 1, rec["rows"]
+    # The check itself fails on a changed word, a changed place, a changed fingerprint and a changed file.
+    for bend in (lambda e: e["before"].append("Weld a joint."), lambda e: e["after"].append(1), lambda e: e.update(to="0" * 32)):
+        bent = json.loads(json.dumps(rec))
+        bend(bent["updated"][0])
+        assert "row %d: its lists are not the ones its fingerprints name" % rec["updated"][0]["id"] in fix.problems(bent, up, undo)
+    assert fix.problems(rec, up.replace("the", "a", 1), undo) == ["%s is not what the receipt gives" % fix.FORWARD]
+    assert fix.problems(rec, up, undo.replace("the", "a", 1)) == ["%s is not what the receipt gives" % fix.UNDO]
+    if not rec["applied"]:   # after the apply the receipt is a record, and the rule may grow
+        # Four colleges here; --check reads the committed reads of all 14.
+        some = {c: fix.FOLDERS[c] for c in ("Citrus College", "Oxnard College", "Ventura College", "Los Medanos College")}
+        compared, differs, away = fix.load_problems(rec, some)
+        assert not differs and not away and compared == sum(1 for e in rec["updated"] if e["college"] in some) > 200, (compared, differs[:3])
+
+
+@check("the line-breaks plan writes a changed list by its new lines and the places of the others, and stops at a case its SQL has no answer for")
+def _():
+    fix = module("line_breaks_plan", "kb", "_outcome_line_breaks_fix.py")
+    weld, cut, two = "Weld a joint.", "Cut a plate.", next(line for line, lines in WRITTEN if lines == 2)
+    parts = two.split("\\\\n")
+
+    def row(i, code, lines, kind="slo", **more):
+        return {**dict.fromkeys(fix.COLUMNS), "id": i, "college": "Mission College", "course_code": code, "outcomes": lines,
+                "shape": fix.shape(lines), "fingerprint": reader.fingerprint(lines), "kind": kind, "read_run": 1,
+                "source_url": ELUMEN_URL + code, "beside": None, **more}
+    slash = r"Describe the motivations\behaviors\norms of a crew."
+    p = fix.plan([row(6, "F", [slash]), row(2, "B", [weld, two, cut], "objective"), row(1, "A", [r"Part 1:\\n" + weld, cut, weld]),
+                  row(4, "D", [WRITTEN[0][0]]), row(5, "E", [weld, two], beside=[[9, "0" * 32], [8, reader.fingerprint([weld, *parts])]])])
+    assert [(e["id"], e["after"], e.get("leave")) for e in p["updated"]] == [
+        (1, [weld, 2, 3], ["Part 1:"]), (2, [1, *parts, 3], None), (4, [WRITTEN[0][0][:-2]], None)], p["updated"]
+    assert [(e["id"], e["same"], e["after"], e["row"]["outcomes"]) for e in p["deleted"]] == [(5, 8, [1, *parts], [weld, two])], p["deleted"]
+    assert [(e["id"], e["lines"]) for e in p["left"]] == [(6, [slash])], p["left"]
+    for e in p["updated"]:
+        after = fix.whole(e["after"], e["before"])
+        assert e["to"] == reader.fingerprint(after) and fix.whole(fix.told(e["before"], after), after) == e["before"], e
+    for lines, more, why in (([weld, two], {"fingerprint": "0" * 32}, "is not the list its fingerprint names"),
+                             ([weld, two], {"shape": "groups"}, "names another shape"),
+                             ([weld, two], {"maps_to": ["ILO 1", None]}, "says what each outcome maps to"),
+                             ([r"\\n"], {}, "would be left empty"),
+                             ([LEAD_INS[0][0] + r"\\n" + weld, cut], {}, "takes another lead"),
+                             ([r"Course Objectives\\n" + weld, cut], {}, "loses a line that is not the outline form's own")):
+        try:
+            fix.plan([row(1, "A", lines, **more)])
+        except SystemExit as stop:
+            assert why in str(stop), stop
+        else:
+            raise AssertionError("the plan went on: " + why)
 
 
 def main():

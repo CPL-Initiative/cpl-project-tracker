@@ -193,6 +193,8 @@ gives up at the second (the builds of December 28, 29 and 31, Pacific time).
 **An entry in `kpi_history.json` takes the Pacific day its figures were scraped** (#6119).
 A build started at 11:54 PM PT on December 31 filed them after midnight, under January 1,
 and left December 31 without one (Critical Rule 3).
+**Sierra's index of MAP links follows renamed credentials** (`kb/_verify_map_exhibit_links.py --renames`, #6133).
+If that step fails, the build keeps the index it had and prints a warning.
 The job is idempotent (concurrency group `daily-dashboard` + same-day
 snapshot/`kpi_history` overwrite + "no staged diff → no commit"), so a later cron
 firing after a good earlier run is a safe no-op. Diagnosis + fix playbook:
@@ -787,12 +789,13 @@ JSON) and Saves/Resumes to Supabase `tmc_submissions`.
 
 ### 8. Supabase Database (Separate System)
 
-**The public key lives in one file, `cpl_api.js`** (Sam's yes, 2026-12-31; #6076). A page loads that file before its own scripts and asks it for the address and the key. A page without it says that it cannot reach the data, and never falls back to a key of its own. The newer public key goes on the `apikey` header alone. It is no token: on `Authorization: Bearer` a server function with the platform check refuses it. A signed-in person's own token stays on `Authorization`. Both kinds of key work side by side, and the older one stays on until every page reads the shared file; turning it off is Sam's call.
+**The public key lives in one file, `cpl_api.js`** (Sam's yes, 2026-12-31; #6076). A page loads that file before its own scripts and asks it for the address and the key. A page without it says that it cannot reach the data, and never falls back to a key of its own. The newer public key goes on the `apikey` header alone. It is no token: on `Authorization: Bearer` a server function with the platform check refuses it. A signed-in person's own token stays on `Authorization`. Every page reads the shared file since January 1, 2027 (#6118). The older key still works beside the newer one, and turning it off is Sam's call.
 
 - **Project**: `hvuwhnbuahrtptokpqfh.supabase.co`
 - **The public key** is in one file, `cpl_api.js`, which a page loads before any script that calls. The key goes on
   `apikey` alone and a person's own token on `Authorization`: `CPL_API.headers(token, extra)`. A Python job reads it
-  through `kb/public_key.py`. Guard: `tests/public_key_one_file.test.js`, which names each file that still carries its own copy.
+  through `kb/public_key.py`. Guard: `tests/public_key_one_file.test.js`; a page file
+  with a copy of its own turns it red. `cloudflare-worker-proxy.js` keeps one by design, equal to the shared one.
 - **Tables**: projects, budget_expenditures, personnel, workplan_goals
 - **`projects` writes (Session 95):** INSERT/UPDATE gated `is_allowed_reviewer() OR team_pass_ok()` (widened in S95 for the since-retired `project_add.js` flow, migration `projects_write_team_phrase_widen`; the Annual Goals add dialog writes under the same policy); DELETE reviewer-only; public SELECT. Schema of record: `kb/supabase_projects_rls_tighten.sql`.
 - **Team-phrase widening Phase 1 (2026-07-03, migrations `team_phrase_widen_p1`

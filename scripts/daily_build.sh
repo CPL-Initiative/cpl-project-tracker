@@ -731,6 +731,12 @@ step "Rebuild the credential title moves table" <<'STEP'
 python3 kb/credential_aliases.py || echo "::warning title=Credential title moves not rebuilt::kb/credential_aliases.py failed; map_links.js reads the previous table. Check the step log."
 STEP
 
+# The MAP link index read through those renames (S881), with no call to MAP: Sierra and the ASE list look a
+# credential up by its title now, and read this file as it stands on main.
+step "Follow the credential renames in the MAP link index" <<'STEP'
+python3 kb/_verify_map_exhibit_links.py --renames || echo "::warning title=MAP link index not rebuilt::kb/_verify_map_exhibit_links.py --renames failed; Sierra reads the previous index. Check the step log."
+STEP
+
 # The List view's AI sort (Sam, 2026-11-01: "like with like in an alpha-like order"): every credential
 # grouped by the subject words its title shares, the groups A to Z. Reads the credential reference
 # this run wrote. kb/exhibits_ai_sort.json; exhibits.js reads it when AI sort is pressed.

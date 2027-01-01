@@ -138,8 +138,9 @@ collected). Beside them, PROGRAMS_DIR/<slug>.outcomes.json for each harvested co
                    "programs": [{"cn", "title", "award", "outcomes": ["<the record's own words>", ...][, "set_by": "department"]}]}
 programs are the filed records' program learning outcomes (record.program.outcomes), text; courses are counts only,
 from the committed course-outline reads (kb/course_outcomes/<folder>/read_*.json, trial folders left out), a course
-counted once on its normalized key (d-course-key-normalized-s648) and attributed through each row's named_by. The
-live read's per-college counts stay the headline; these say what the committed files hold.
+counted once on its normalized key (d-course-key-normalized-s648) and attributed through each row's named_by. One
+list read from one outline under AQUA 109 and again under AQUA 109.1 is one course (counted_once, S881). The live read's
+per-college counts stay the headline; these say what the committed files hold.
 
 Usage, from the repo root:
   python3 kb/_build_commons_data_status.py [--root DIR] [--out PATH] [--programs-out DIR] [--live PATH] [--check] [--quiet]
@@ -581,6 +582,21 @@ def objectives_printed(s: dict | None):
     return False if all(x in NO_OBJECTIVES_SYSTEMS for x in s["systems"]) else None
 
 
+def counted_once(read: dict) -> set:
+    """The courses of {course key: {(the outline's address, its list's fingerprint), ...}}, each outline's list counted
+    once: a whole number leaves when every list it was read with was also read, from the same address, under that number
+    with a decimal. An index that drops the decimals files AQUA 109.1's outline under AQUA 109, and a later read files it
+    under its own number (S881: 22 courses of College of San Mateo and 2 of Victor Valley). A whole number and a decimal
+    with an outline each, or with another list on one page, stay two courses."""
+    decimals: dict[str, set] = {}
+    for key, lists in read.items():
+        whole, dot, part = key.rpartition(".")
+        if dot and part.isdigit() and whole in read:
+            decimals.setdefault(whole, set()).update(lists)
+    return {key for key, lists in read.items()
+            if any(None in one for one in lists) or not lists <= decimals.get(key, set())}
+
+
 def college_outcomes(root: str, harvested: dict) -> dict:
     """{slug: sidecar} of what is collected about outcomes (S649, Sam's ask 4 in session): each filed record's program
     learning outcomes, in the record's own words, and the committed course-outline reads' SLO and objective courses by
@@ -604,17 +620,19 @@ def college_outcomes(root: str, harvested: dict) -> dict:
             for slug in row.get("named_by") or from_file:
                 if slug not in harvested:
                     continue
-                s = slo.setdefault(slug, {"slo": set(), "obj": set(), "at": None, "files": set(), "systems": set()})
+                s = slo.setdefault(slug, {"slo": {}, "obj": {}, "at": None, "files": set(), "systems": set()})
                 if d.get("system"):
                     s["systems"].add(d["system"])
                 # a "groups" row holds each college's SLOs in its own group (sdccd's reports)
                 if row.get("outcomes") or any((g or {}).get("outcomes") for g in row.get("groups") or []):
-                    s["slo"].add(k)
+                    s["slo"].setdefault(k, set()).add((row.get("report"), row.get("fingerprint")))
                 if row.get("objectives"):
-                    s["obj"].add(k)
+                    s["obj"].setdefault(k, set()).add((row.get("report"), row.get("objectives_fingerprint")))
                 s["files"].add(rel)
                 if d.get("at") and (s["at"] is None or d["at"] > s["at"]):
                     s["at"] = d["at"]
+    for s in slo.values():
+        s["slo"], s["obj"] = counted_once(s["slo"]), counted_once(s["obj"])
     out = {}
     for slug, h in sorted(harvested.items()):
         rd = os.path.join(root, COLLEGE_DIR, slug, "records")

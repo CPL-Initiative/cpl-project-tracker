@@ -10922,7 +10922,7 @@
      ],
      "title": "Deploy a Supabase Edge Function from the runner, not by hand",
      "type": "playbook",
-     "updated": "2026-08-07"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-08-06",

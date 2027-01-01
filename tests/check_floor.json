@@ -492,6 +492,7 @@
     "map_data_quality.test.js": 25,
     "map_data_quality_address.test.js": 14,
     "map_export.test.js": 70,
+    "map_link_index_follows_renames.test.js": 11,
     "map_links.test.js": 23,
     "map_links_renamed_title.test.js": 12,
     "map_team_queue.test.js": 83,
@@ -669,7 +670,7 @@
     "signin_confirm_close.test.js": 12,
     "signin_confirm_page.test.js": 30,
     "signin_returns_to_view.test.js": 16,
-    "smoke_answer_checks.test.js": 14,
+    "smoke_answer_checks.test.js": 16,
     "smoke_mode_filter.test.js": 13,
     "smoke_negation_stripper.test.js": 48,
     "smoke_retry_report.test.js": 28,
@@ -721,7 +722,7 @@
     "cc_find_and_replace.test.js": 29,
     "check_counts_in_logs.test.js": 8,
     "commons_list_engine.test.js": 35,
-    "sierra_partly_approved.test.js": 35,
+    "sierra_partly_approved.test.js": 51,
     "old_exhibits_list_gone.test.js": 54
   }
 }
