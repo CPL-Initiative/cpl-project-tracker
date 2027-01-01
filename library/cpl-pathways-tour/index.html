@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var t=null;try{t=localStorage.getItem("cpl_theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})()</script>
+<title>CPL Pathways tour</title>
+<meta name="description" content="CPL Pathways, each college's CPL page and Credit for Being You, together in one suite for students, colleges and partners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap">
+<link rel="icon" href="../../cccco_seal.png">
+<!-- The CPL Pathways tour. This file is the original: edit it here. scripts/library_page.py gave it its frame. -->
+<style>:root{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>:root{--sierra-bar-bg:var(--cplh-bg);--sierra-bar-ink:var(--cplh-fg);--sierra-bar-heading:var(--cplh-strong);--sierra-bar-link:var(--cplh-link);--sierra-bar-line:var(--cplh-line);--sierra-bar-focus:var(--cplh-link);--sierra-bar-chip-bg:var(--cplh-link);--sierra-bar-chip-ink:var(--cplh-bg);--sierra-bar-shadow:var(--cplh-shadow)}html.sbar-chip-on body{padding-bottom:72px}</style>
+</head>
+<body>
+<style>
+:root{--page:#FFFFFF;--wash:#F1F5F9;--nest:#E1E8F2;--card:#FFFFFF;--ink:#16222E;--ink2:#3D4B5A;--rule:#D5DEE7;--word:#1B4F8F;--figure:var(--word);--fill:#002F6D;--on:#FFFFFF;--track:#DCE4EC;--bar:64px;--link:var(--word);--line:var(--rule); /* the last two: the names What is CPL? reads its colors by */
+  --face:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',system-ui,sans-serif;--big:-apple-system,BlinkMacSystemFont,'Inter Display','Inter','Helvetica Neue',system-ui,sans-serif}
+:root[data-theme="dark"]{--page:#12161B;--wash:#181D23;--nest:#2A3644;--card:#20262D;--ink:#E9EEF3;--ink2:#B9C4CF;--rule:#36404A;--word:#A3C6F2;--figure:var(--ink);--fill:#2C68AE;--track:#3A444F}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(var(--bar) + 12px)} /* a field that takes the keyboard stands clear of the bar */
+body{margin:0;background:var(--wash);color:var(--ink);font:400 clamp(16px,.56vw + 11.2px,21px)/1.5 var(--face)}
+.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h2:focus{outline:none} /* a title takes the focus so a screen reader starts there; it is no control */
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:var(--word);text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--word);outline-offset:3px;border-radius:6px}
+.band :focus-visible{outline-color:var(--on)}
+/* the public masthead, on the slides' own margins and in their typeface */
+.cplh,.cplh *{font-family:var(--face)}.cplh .cplh-in{max-width:none;padding-left:clamp(20px,6vw,88px);padding-right:clamp(20px,6vw,88px)}
+.skip{position:absolute;left:-999px;top:0;z-index:9;background:var(--card);padding:12px 16px}
+.skip:focus{left:8px}
+.slide{min-height:calc(100svh - var(--bar) - var(--mast,56px));display:flex;flex-direction:column}
+.slide[hidden]{display:none}
+/* the band: deep along the top, deepest in the upper right corner, lighter at the foot, with the light from the left */
+.band{position:relative;isolation:isolate;overflow:hidden;background:var(--fade,var(--fill));color:var(--on)}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--beams,none);pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 124% 560px at -20px -46px,black 12%,rgba(0,0,0,.66) 45%,rgba(0,0,0,.08) 100%);mask-image:radial-gradient(ellipse 124% 560px at -20px -46px,black 12%,rgba(0,0,0,.66) 45%,rgba(0,0,0,.08) 100%)}
+.head{--foot:clamp(18px,2.2vw,34px);padding:clamp(24px,2.9vw,52px) clamp(20px,6vw,88px) clamp(24px,2.6vw,44px)}
+.head h2{font:300 clamp(28px,3.9vw,46px)/1.14 var(--big);letter-spacing:-.022em;text-wrap:balance}
+.head p{margin-top:10px;font-size:1.06em}
+.state{display:block;margin-bottom:8px;font-size:.86em;font-weight:500}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,2vw,36px) clamp(20px,6vw,88px);background:var(--wash)}
+/* the Chancellor's Office seal, ghosted in the band's upper left corner: COBI's own file, size and place (December 26 and January 1) */
+.slide.band::after,.slide>.band::after{content:"";position:absolute;z-index:-1;left:-171px;top:-183px;width:590px;height:590px;background:url(../../commons_seal.svg) 0 0/100% no-repeat;pointer-events:none}
+/* the opening */
+.open{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,64px) clamp(20px,6vw,88px)}
+.open h2{font:300 clamp(36px,4.3vw,70px)/1.08 var(--big);letter-spacing:-.03em;text-wrap:balance}
+.open p{margin-top:20px;font-size:clamp(17px,1.5vw,24px);line-height:1.45}
+.go{display:inline-block;margin-top:34px;align-self:flex-start;background:var(--on);color:#002F6D;border-radius:12px;padding:14px 26px;font-weight:500;font-size:18px}
+.go:hover{text-decoration:none;background:#E8F0F9}
+.fill{display:inline-block;background:var(--fill);color:var(--on);border-radius:12px;padding:13px 24px;font-weight:500}
+/* the opening's picture: the three sites, drawn as pages */
+.first{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.fan{position:relative;height:clamp(300px,31vw,440px)}
+.pg{position:absolute;width:62%;border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:0 18px 50px rgba(0,16,42,.42)}
+.pg .band{--foot:22px;padding:18px 20px 40px;font:300 clamp(17px,1.5vw,22px)/1.2 var(--big);letter-spacing:-.016em}
+.pg i{display:block;height:9px;border-radius:5px;background:#DCE4EC;margin:14px 20px}.pg i:nth-of-type(2){width:58%}.pg i:last-child{width:38%;margin-bottom:22px}
+.p1{left:0;top:0}.p2{left:19%;top:22%}.p3{left:38%;top:44%}
+/* the invitation */
+.ask{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;align-content:center}
+.ask h2{font:300 clamp(34px,4.6vw,60px)/1.08 var(--big);letter-spacing:-.028em;text-wrap:balance}
+.also{display:flex;flex-wrap:wrap;gap:8px 26px}.ask .also :is(a,button){color:var(--on);padding:6px 0;font-weight:500;letter-spacing:normal}.also button:hover{text-decoration:underline}
+#join{color:var(--ink);display:grid;gap:6px;padding:clamp(20px,2.4vw,32px)}
+#join label{font-weight:500;font-size:16px;margin-top:6px;display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair input{margin-top:6px}
+#join input,#join textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid #6B7B8C;border-radius:10px;padding:11px 13px;width:100%;resize:vertical}
+#join :focus-visible{outline-color:var(--word)}
+#join .fill{margin-top:16px;justify-self:start}
+#join p{margin-top:6px;font-size:15px;color:var(--ink2)}#join .said{font-size:17px;color:var(--ink)}#join .said:empty{margin:-6px 0 0} /* in the page from the start, so a screen reader hears what is put in it */
+#join .said a{padding:0;margin:0}
+/* cards and lists */
+.row{display:grid;gap:clamp(14px,1.8vw,24px)}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.card{background:var(--card);border-radius:16px;padding:clamp(18px,1.9vw,26px)}
+.card h3,.h3{font:400 clamp(20px,1.9vw,29px)/1.22 var(--big);letter-spacing:-.016em}
+.card p{margin-top:8px;color:var(--ink2)}
+.card a,.foot a{display:inline-block;padding:6px 0;margin-top:8px}
+.by{font-size:.86em}
+.note{margin-top:18px;color:var(--ink2)}
+.line{border-top:3px solid var(--brand,var(--fill));padding-top:14px}
+.fig{font:300 clamp(32px,3.4vw,46px)/1.05 var(--big);letter-spacing:-.03em;color:var(--figure)}
+.fig+span{display:block;color:var(--ink2);font-size:.88em;margin-top:4px}
+/* the collection, the crosswalk and what they open */
+.lead{margin:0 0 10px}.big .fig{font-size:clamp(34px,4vw,62px)}
+.halves{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(20px,3.2vw,56px)}.halves>div{display:flex;flex-direction:column}.pairs{grid-template-columns:repeat(2,minmax(0,1fr));flex:1;align-content:space-between}.halves .weave{flex:1}
+.pairline{display:flex;justify-content:space-between;align-items:baseline;gap:8px 40px}.pairline p{flex:1 1 auto}.pairline a{flex:none;padding:5px 0}
+.say1{margin:13px 0 0;font:300 clamp(20px,2vw,30px)/1.25 var(--big);letter-spacing:-.018em}
+.weave{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,2vw,32px);align-items:center;padding-top:12px;padding-bottom:12px}
+.weave .fig{font-size:clamp(38px,4.6vw,72px)}.weave span{font-size:1.06em}
+.weft{width:100%;height:auto;max-height:230px;fill:var(--word);stroke:var(--word);stroke-width:1.4}.weft path{fill:none;opacity:.5}.weft circle{stroke:none}.weft .hub{fill:var(--fill);stroke:var(--word);stroke-width:2}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) clamp(18px,2.6vw,44px) minmax(0,1.25fr) clamp(18px,2.6vw,44px) minmax(0,1.35fr);align-items:center}.flow+.lead{margin-top:10px}
+.flow .card{padding:10px 20px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.flow .card p{margin-top:4px}
+.flow .to{height:2px;background:var(--word);opacity:.6}
+h4{margin:0;font:400 clamp(18px,1.5vw,22px)/1.25 var(--big);letter-spacing:-.012em}
+.plain li{padding:3px 0}
+.dotmap{display:block;width:100%;max-width:400px;height:auto;fill:none;stroke:var(--word);stroke-width:1.5;margin-bottom:6px}.dotmap .on{fill:var(--fill);stroke:var(--word)}
+.k{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--word);margin-right:9px;vertical-align:-1px}.k.on{background:var(--fill)}
+.reach{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.huge{font-size:clamp(72px,8.6vw,150px);margin:8px 0 6px;letter-spacing:-.045em}.reach h4{margin-top:16px}
+.share{height:26px;border-radius:13px;border:1.5px solid var(--word);overflow:hidden;margin-top:8px;background:var(--card)}.share i{display:block;height:100%;background:var(--fill)}
+.ends{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.ends strong{font-weight:500;color:var(--ink)}
+.slim{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3.2vw,56px)}.ways{grid-template-columns:minmax(0,1fr);align-content:space-evenly}.ways .fig{font-size:clamp(40px,4.6vw,72px)}
+.narrow{display:block;width:100%;height:clamp(110px,21vh,240px);margin:10px 0 6px}.narrow .on{fill:var(--fill)}.narrow .next{fill:var(--card);stroke:var(--word);stroke-width:2;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}.narrow .rib{fill:var(--word);opacity:.13}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}.steps3 .fig{font-size:clamp(28px,3.4vw,54px)}
+.nest{border-radius:16px;padding:clamp(8px,.78vw,16px) clamp(14px,1.4vw,22px)}.nest p{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);align-items:end;gap:0 16px;line-height:1.3}.nest b{grid-column:1;font:300 clamp(30px,2.6vw,48px)/1.06 var(--big);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.nest span{grid-column:1}.nest em{grid-column:2;grid-row:1/3;font-style:normal;text-align:right}.nest .nest{margin-top:clamp(6px,.7vw,12px)}
+.n1{flex:1;display:flex;flex-direction:column;justify-content:space-between;background:var(--card);color:var(--ink)}.n1>p b{color:var(--figure)}.n2{background:var(--nest)}.n2>p b{color:var(--figure)}.n3{background:var(--fill);color:#fff}.n3>p b{color:#fff}
+/* one suite: two doors over one floor */
+.doors{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,48px);max-width:1160px;margin:0 auto}
+.door{border-radius:18px;overflow:hidden;background:var(--card)}
+.door .band,.site .band{--foot:14px}.door .band{padding:22px 24px 26px}.door .band h3{font:300 clamp(22px,2.2vw,30px)/1.15 var(--big);letter-spacing:-.02em}
+.door p{padding:16px 24px 20px;color:var(--ink2)}
+.join{height:34px;width:100%;max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,48px)}
+.join i{width:2px;height:100%;background:var(--word);margin:0 auto;opacity:.6}
+.floor{width:100%;max-width:1160px;margin:0 auto;background:var(--card);border-radius:18px;padding:20px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:center}
+.floor span{font:400 clamp(17px,1.6vw,24px)/1.3 var(--big)}
+/* a small site, drawn live */
+.site{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--rule)}
+.site .band{padding:16px 22px 20px}
+.site .name{font:300 20px/1.2 var(--big);letter-spacing:-.016em}
+.site .sub{font-size:.82em}
+.site .say{font:300 clamp(22px,2.3vw,31px)/1.16 var(--big);letter-spacing:-.022em;margin:14px 0 12px}
+.find{display:flex;gap:10px;flex-wrap:wrap}
+.find span{background:var(--on);color:#16222E;border-radius:10px;padding:10px 14px;font-size:.94em}
+.find .in{flex:1 1 220px}.find .do{color:var(--deepword,#002F6D);font-weight:500}
+.site .in2{padding:14px 22px 14px;background:var(--card)}
+.list li{display:flex;gap:14px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.list li:last-child{border-bottom:0}
+.list .n{color:var(--ink2);white-space:nowrap}
+.meter{height:9px;border-radius:5px;background:var(--track);overflow:hidden;flex:1 1 90px;max-width:210px}
+.meter i{display:block;height:100%;background:var(--brand,var(--fill))}
+.sw{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.sw button{width:46px;height:46px;border-radius:12px;border:1px solid var(--rule)}
+.sw button[aria-pressed="true"]{outline:3px solid var(--word);outline-offset:3px}
+.sw label{display:flex;align-items:center;gap:10px;color:var(--word);font-weight:500;min-height:46px}
+.sw input{width:46px;height:46px;padding:0;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+/* local and systemwide */
+.grid{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+.grid th,.grid td{text-align:left;vertical-align:top;padding:clamp(14px,1.6vw,22px) clamp(14px,1.8vw,26px);border-bottom:1px solid var(--rule);font-weight:400}
+.grid thead th{font:400 clamp(18px,1.6vw,22px)/1.25 var(--big)}
+.grid tbody th{width:17%;font:400 clamp(19px,1.7vw,23px)/1.25 var(--big)}
+.grid td{color:var(--ink2);width:41.5%}
+.grid tbody tr:last-child>*{border-bottom:0}
+.steps{counter-reset:s}.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:300 34px/1 var(--big);color:var(--figure);margin-bottom:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:22px}.acts a{padding:5px 0}
+/* the bar */
+.bar{position:sticky;bottom:0;z-index:5;min-height:var(--bar);background:var(--card);border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px clamp(20px,6vw,88px)}
+.bar>button,.bar>a{min-height:44px;color:var(--word);font-weight:500}
+.bar>button[disabled]{visibility:hidden}
+.dots{display:flex;gap:4px}
+.dots button{width:34px;height:28px;display:grid;place-items:center}
+.dots button::before{content:"";width:26px;height:4px;border-radius:2px;background:var(--track)}
+.dots button[aria-current]::before{background:var(--word);height:6px}
+.count{color:var(--ink2);font-size:15px;min-width:5.5em;text-align:center}
+@media (prefers-reduced-motion:no-preference){.slide.on .rise{animation:rise .55s both cubic-bezier(.2,.7,.2,1)}.slide.on .rise:nth-child(2){animation-delay:.09s}.slide.on .rise:nth-child(3){animation-delay:.18s}.slide.on .rise:nth-child(4){animation-delay:.27s}@keyframes rise{from{opacity:0;transform:translateY(14px)}}}
+/* a short window on a laptop: the same slide, drawn closer, so it needs no scrolling */
+@media (min-width:981px) and (max-height:735px){
+  :root{--bar:52px}.bar{padding-top:3px;padding-bottom:3px}
+  body{font-size:clamp(15px,2.35vh,17px)}
+  .head{--foot:12px;padding-top:clamp(14px,2.7vh,22px);padding-bottom:clamp(14px,2.5vh,20px)}.head h2{font-size:clamp(28px,5.1vh,38px)}.head p{margin-top:4px}.state{margin-bottom:2px}
+  .body{padding-top:12px;padding-bottom:12px}
+  .open{padding-top:16px;padding-bottom:16px}.open h2{font-size:clamp(34px,7vh,50px)}.open p{font-size:18px;margin-top:14px}.go{margin-top:20px;padding:12px 24px;font-size:17px}.fan{height:clamp(270px,46vh,330px)}.pg .band{padding-bottom:28px}
+  .ask h2{font-size:clamp(32px,6.4vh,46px)}#join{padding:16px 22px}#join input,#join textarea{padding:7px 12px}#join label{margin-top:2px}#join .fill{margin-top:8px;padding:10px 22px}.also{margin-top:14px}
+  .card{padding:16px 20px}.card h3,.h3{font-size:clamp(19px,3.3vh,24px)}.card p{margin-top:5px}.note{margin-top:10px}.line{padding-top:10px}.row{gap:16px}.card a,.foot a{margin-top:4px;padding:4px 0}
+  .fig{font-size:clamp(28px,5vh,38px)}.door .band{padding:14px 22px 16px}.door p{padding:12px 22px 14px}.join{height:22px}.floor{padding:14px 22px}
+  .site .band{padding:12px 20px 14px}.site .say{font-size:clamp(20px,3.5vh,26px);margin:8px 0}.find span{padding:7px 12px}.site .in2{padding:8px 20px 10px}.list li{padding:5px 0}
+  .sw{margin-top:8px}.sw button,.sw input{width:38px;height:38px}.sw label{min-height:38px}
+  .lead{margin-bottom:5px;font-size:20px}.big .fig{font-size:clamp(30px,6vh,42px)}.say1{margin:9px 0 10px;font-size:20px}.weave{padding-top:6px;padding-bottom:6px}.weave .fig{font-size:clamp(32px,7vh,50px)}.weft{max-height:150px}.flow .card{padding:8px 16px}.flow .card p{margin-top:2px}.flow+.lead{margin-top:10px}.plain li{padding:1px 0}h4{font-size:17px}.dotmap{max-width:300px;margin-bottom:3px}.huge{font-size:clamp(64px,15vh,104px);margin:0}.narrow{margin:4px 0 2px}.nest{padding:6px 14px;border-radius:12px}.nest p{grid-template-columns:auto auto minmax(0,1fr);align-items:baseline}.nest b{font-size:27px}.nest span{grid-column:2}.nest em{grid-column:3;grid-row:1}.nest .nest{margin-top:5px}.steps3 .fig{font-size:clamp(26px,5.6vh,38px)}.ways .fig{font-size:clamp(34px,7vh,48px)}.reach h4{margin-top:9px}.share{height:20px;margin-top:5px}
+  .grid th,.grid td{padding-top:11px;padding-bottom:11px}.steps li::before{font-size:28px;margin-bottom:4px}.acts{margin-top:14px}
+}
+@media (max-width:980px){.pairline{flex-wrap:wrap}.flow,.reach,.halves,.slim{grid-template-columns:minmax(0,1fr)}.flow .to{width:2px;height:18px;margin:0 auto}.weave{grid-template-columns:minmax(0,1fr)}.weft{max-width:260px}.first{grid-template-columns:minmax(0,1fr)}.fan{display:none}.ask{grid-template-columns:minmax(0,1fr);justify-content:stretch}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.three,.two{grid-template-columns:minmax(0,1fr)}.dots{display:none}}
+@media (max-width:359px){.cplh .cplh-in{padding-left:16px;padding-right:16px}} /* so its words keep to two rows */
+@media (max-width:620px){.slide.band::after,.slide>.band::after{left:-122px;top:-130px;width:420px;height:420px}.pair{grid-template-columns:minmax(0,1fr);gap:6px}.four,.doors,.floor{grid-template-columns:minmax(0,1fr)}.join{grid-template-columns:1fr}.join i+i{display:none}.door+.door{margin-top:0}
+  .grid,.grid tbody,.grid tr,.grid td,.grid tbody th{display:block;width:100%}.grid thead{position:absolute;left:-999px}.grid tbody th{border-bottom:0;padding-bottom:0}.grid td{padding-top:8px;padding-bottom:10px;border-bottom:0}.grid td::before{content:attr(data-at);display:block;color:var(--ink);font-weight:500}.grid tbody tr{display:block;border-bottom:1px solid var(--rule);padding-bottom:8px}}
+/* the accessibility line every Library page ends on: under the bar of the last slide, and on paper */
+.bar~.cpl-check-line{margin:0;padding:8px clamp(20px,6vw,88px);font-size:15px}.cpl-check-line p{margin:0}
+@media screen{main:has(> #s15[hidden])~.cpl-check-line{display:none}}
+@media print{.bar,.skip{display:none}.slide,.slide[hidden]{display:flex!important;min-height:0;break-after:page}#s15{break-after:auto}}
+</style>
+<a class="skip" href="#tour">Skip to the slides</a>
+<!-- cpl-public-header:start (CPLBrain/04-projects/cpl-initiative/public-header; apply.py writes this block, edit here and re-apply) -->
+<style>
+/* The public header: COBI's blue masthead, with plain words where the CPL Initiative logo stood (the lead, 2026-12-31: "I
+   prefer the blue masthead background we are using for cobi front page rather than the white masthead with the CPL
+   Initiative logo...just looks simpler and less distracting"). The words open the Chancellor's Office CPL page, as the
+   logo did. Resource Links opens the way out to the public CPL pages, What is CPL? first, each with a line in gray
+   saying what it is (the lead, 2026-10-26: "so new-to-CPL users will not be immediately lost in our acronyms").
+   A page kept on another site loads nothing from this one, so the whole look is here. A page on this site takes it
+   from library/public_band.css, which outranks these rules. The blue is the same in light and dark: white on it is 12.9:1,
+   the gold line 7:1. The list has a ground of its own, and its gray (--cplh-muted) is 6.74:1 in light, 7.52:1 in dark.
+   On paper the words stand in dark ink. The tokens are the header's own, so it looks the same on any page. */
+:root{--cplh-bg:#FFFFFF;--cplh-line:#D9D5CB;--cplh-fg:#3A3A36;--cplh-muted:#5C5C55;--cplh-link:#0047AB;--cplh-strong:#1C1C1A;--cplh-shadow:rgba(28,28,26,.14);--cplh-band:#002F6D;--cplh-on-band:#FFFFFF;--cplh-gold:#F2B527}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--cplh-bg:#1E2127;--cplh-line:#3A3F49;--cplh-fg:#D8D5CD;--cplh-muted:#B4B1A8;--cplh-link:#7DA1D4;--cplh-strong:#F2F0EA;--cplh-shadow:rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--cplh-bg:#1E2127;--cplh-line:#3A3F49;--cplh-fg:#D8D5CD;--cplh-muted:#B4B1A8;--cplh-link:#7DA1D4;--cplh-strong:#F2F0EA;--cplh-shadow:rgba(0,0,0,.45)}
+.cplh{position:relative;z-index:50;background:var(--cplh-bg);color:var(--cplh-fg);font-family:'Source Sans 3',Arial,sans-serif;font-size:.95rem;line-height:1.4}
+/* The words stand on the page's own left edge: its content gutter where it sets one (--gutter-l and --gutter-r), else the
+   1080px column. */
+.cplh-in{position:relative;max-width:calc(1080px + var(--gutter-l,0px)*9999);min-height:3.5rem;margin:0 auto;padding-left:var(--gutter-l,max(16px,env(safe-area-inset-left,0px)));padding-right:var(--gutter-r,max(16px,env(safe-area-inset-right,0px)));display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;gap:2px 32px}
+.cplh-end{margin-left:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 24px}
+.cplh a{color:var(--cplh-link)}
+.cplh a.cplh-name{display:inline-flex;align-items:center;min-height:26px;color:var(--cplh-strong);font-size:1.0625rem;text-decoration:none;text-underline-offset:3px}
+/* Past the 24px floor (S641): a control sized at exactly 24 reads 23.9 at a browser zoom of 90% or 133%, where layout
+   rounds to the device pixel, and the CPL Library's check and WCAG 2.2 then count it short. */
+.cplh-word,.cplh-theme button{background:none;border:0;padding:0;min-height:26px;min-width:26px;font:inherit;font-weight:600;color:var(--cplh-link);text-decoration:none;text-underline-offset:3px;cursor:pointer}
+.cplh :is(a.cplh-name,.cplh-word,.cplh-theme button):is(:hover,:focus-visible){text-decoration:underline}
+.cplh-panel{box-sizing:border-box;position:absolute;top:100%;right:max(16px,env(safe-area-inset-right,0px));width:min(38rem,calc(100% - 32px));margin-top:1px;background:var(--cplh-bg);border:1px solid var(--cplh-line);box-shadow:0 10px 28px var(--cplh-shadow);padding:.35rem 1rem}
+.cplh-panel[hidden]{display:none}
+.cplh-nav{margin:0;padding:0;list-style:none}
+.cplh-nav li{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.1rem 1rem;align-items:baseline;padding:.5rem 0;border-top:1px solid var(--cplh-line)}
+.cplh-nav li:first-child{border-top:0}
+.cplh-nav a{display:inline-flex;align-items:center;min-height:25px;font-weight:600;text-decoration:none;text-underline-offset:3px}
+.cplh-nav a:is(:hover,:focus-visible){text-decoration:underline}
+.cplh-desc{color:var(--cplh-muted);font-size:.9rem}
+.cplh-theme{display:flex;gap:18px;align-items:baseline}
+.cplh :is(.cplh-word[aria-expanded="true"],.cplh-theme button[aria-pressed="true"]){color:var(--cplh-strong);text-decoration:underline 2px}
+.cplh a:focus-visible,.cplh button:focus-visible{outline:2px solid var(--cplh-link);outline-offset:2px}
+@media screen{.cplh{background:var(--cplh-band)}
+.cplh .cplh-in :is(a,button,span):not(.cplh-panel *){color:var(--cplh-on-band)}
+.cplh .cplh-in :is(.cplh-word[aria-expanded="true"],.cplh-theme button[aria-pressed="true"]){text-decoration-color:var(--cplh-gold)}
+.cplh .cplh-in :is(a,button):not(.cplh-panel *):focus-visible{outline-color:var(--cplh-on-band)}}
+@media (max-width:699px){.cplh-in{min-height:4.75rem}.cplh-end{margin-left:0;min-width:100%;justify-content:space-between;gap:2px 12px}}
+@media (max-width:560px){.cplh-nav li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="cplh" role="banner">
+  <div class="cplh-in">
+    <a class="cplh-name" href="https://www.cccco.edu/about-us/chancellors-office/divisions/educational-services-and-support/credit-for-prior-learning/" target="_blank" rel="noopener">Credit for Prior Learning Initiative</a>
+    <div class="cplh-end">
+      <nav class="cplh-links" aria-label="CPL pages">
+        <button type="button" class="cplh-word" data-cplh-links aria-expanded="false" aria-controls="cplh-panel">Resource Links</button>
+        <div class="cplh-panel" id="cplh-panel" hidden>
+          <ul class="cplh-nav">
+            <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/fact-sheet/#what-is-cpl" target="_blank" rel="noopener" aria-describedby="cplh-d-what">What is CPL?</a><span class="cplh-desc" id="cplh-d-what">Credit for learning gained outside a college class</span></li>
+            <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-initiative-overview/" target="_blank" rel="noopener" aria-describedby="cplh-d-about">The CPL Initiative</a><span class="cplh-desc" id="cplh-d-about">What the Chancellor&#x27;s Office CPL Initiative does, in one page</span></li>
+            <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/fact-sheet/" target="_blank" rel="noopener" aria-describedby="cplh-d-fact">CPL Fact Sheet</a><span class="cplh-desc" id="cplh-d-fact">Credit for prior learning (CPL) in California: goals, live progress and funding</span></li>
+            <li><a href="https://map.rccd.edu/" target="_blank" rel="noopener" aria-describedby="cplh-d-map">MAP</a><span class="cplh-desc" id="cplh-d-map">The Mapping Articulated Pathways (MAP) platform, where colleges record the credit they award</span></li>
+            <li><a href="https://map.rccd.edu/cpllandingpages/" target="_blank" rel="noopener" aria-describedby="cplh-d-college">Find your college</a><span class="cplh-desc" id="cplh-d-college">Your college's credit for prior learning page and the person to contact</span></li>
+            <li><a href="https://cpldashboardcccco.azurewebsites.net/insights/dashboard" target="_blank" rel="noopener" aria-describedby="cplh-d-dash">MAP dashboard</a><span class="cplh-desc" id="cplh-d-dash">Live statewide counts of students, units of credit and savings, by college</span></li>
+            <li><a href="https://creditforbeingyou.org/" target="_blank" rel="noopener" aria-describedby="cplh-d-cfby">Credit for Being You</a><span class="cplh-desc" id="cplh-d-cfby">The student portal: add what you have learned and request credit</span></li>
+            <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/library/" target="_blank" rel="noopener" aria-describedby="cplh-d-lib">CPL Library</a><span class="cplh-desc" id="cplh-d-lib">Presentations, films, visuals and briefs from the Credit for Prior Learning Initiative</span></li>
+            <li><a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/" target="_blank" rel="noopener" aria-describedby="cplh-d-catalog">Credential Catalog</a><span class="cplh-desc" id="cplh-d-catalog">Credentials colleges award credit for, and how to adopt one in MAP</span></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="cplh-theme" role="group" aria-label="Theme">
+        <span>Theme</span>
+        <button type="button" data-cplh-theme="light" aria-pressed="false">Light</button>
+        <button type="button" data-cplh-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var KEY = "cpl_theme", root = document.documentElement;
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function current() {
+    var t = root.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function paint() {
+    var t = current();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cplh-theme]"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-cplh-theme") === t));
+    });
+  }
+  var saved = read();
+  if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-cplh-theme]") : null;
+    if (!b) return;
+    var t = b.getAttribute("data-cplh-theme");
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem(KEY, t); } catch (err) { /* private window: the choice holds for this visit */ }
+    paint();
+  });
+  if (window.matchMedia) { try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint); } catch (e) {} }
+  paint();
+
+  // Resource Links: one word opens the list. Escape, a click outside it, or Tab past its last
+  // link shuts it; Escape hands focus back to the word.
+  var word = document.querySelector("[data-cplh-links]");
+  var panel = word && document.getElementById(word.getAttribute("aria-controls"));
+  var nav = word && word.closest ? word.closest("nav") : null;
+  if (!word || !panel || !nav) return;
+  function isOpen() { return word.getAttribute("aria-expanded") === "true"; }
+  function setOpen(on) { word.setAttribute("aria-expanded", String(on)); panel.hidden = !on; }
+  word.addEventListener("click", function () { setOpen(!isOpen()); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !isOpen()) return;
+    var inside = nav.contains(document.activeElement);
+    setOpen(false);
+    if (inside) word.focus();
+  });
+  document.addEventListener("click", function (e) { if (isOpen() && !nav.contains(e.target)) setOpen(false); });
+  nav.addEventListener("focusout", function (e) { if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) setOpen(false); });
+})();
+</script>
+<!-- cpl-public-header:end -->
+<main id="tour" aria-label="CPL Pathways tour">
+<h1 class="heard">CPL Pathways tour</h1>
+
+<section class="slide band" id="s1" data-title="Opening" data-brand="#002F6D" aria-labelledby="h1">
+  <div class="open first"><div>
+    <h2 id="h1" tabindex="-1">College credit for what people already know, in one connected place</h2>
+    <p>CPL Pathways, each college's CPL page and Credit for Being You are coming together to serve students, colleges and partners, at one college and across California.</p>
+    <button type="button" class="go" data-go="next">Start the tour</button></div>
+    <div class="fan" aria-hidden="true"><div class="pg p1"><div class="band" data-brand="#0F6B4F">Your College</div><i></i><i></i><i></i></div><div class="pg p2"><div class="band" data-brand="#0B6E8A">CPL Pathways</div><i></i><i></i><i></i></div><div class="pg p3"><div class="band" data-brand="#002F6D">Credit for Being You</div><i></i><i></i><i></i></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s2" data-title="Three sites today" aria-labelledby="h2">
+  <div class="band head" data-brand="#002F6D"><span class="state">Live now</span>
+    <h2 id="h2" tabindex="-1">Three sites, each with its own strength</h2>
+    <p>A student may need all three, and each has its own search.</p></div>
+  <div class="body"><div class="row three">
+    <div class="card rise"><h3>CPL Pathways</h3><p>Every active program at 118 colleges, with its stages from high school to a bachelor's degree and a career.</p><p class="by">Built on the work of college curriculum committees, the state's course inventory and Program Pathways Mapper.</p><a href="https://cpl-initiative.github.io/cpl-project-tracker/#cpl-pathways">Open CPL Pathways</a></div>
+    <div class="card rise"><h3>College CPL pages</h3><p>The credit a college has approved, the people who can help, and a way to ask for it.</p><p class="by">Kept by each college's own CPL team.</p><a href="https://map.rccd.edu/cpllandingpages/">Find your college</a></div>
+    <div class="card rise"><h3>Credit for Being You</h3><p>A student's licenses, service and exams in one profile, matched to credit at the colleges.</p><p class="by">Built by the team behind the Mapping Articulated Pathways (MAP) platform.</p><a href="https://creditforbeingyou.org/">Open Credit for Being You</a></div>
+  </div></div>
+</section>
+
+<section class="slide" id="s3" data-title="California's curriculum, gathered and aligned" aria-labelledby="h3">
+  <div class="band head" data-brand="#002F6D"><span class="state">Live now</span>
+    <h2 id="h3" tabindex="-1">California's curriculum, gathered and aligned</h2>
+    <p>Faculty at every college wrote it. One crosswalk lines it up, college to college.</p></div>
+  <div class="body">
+    <div class="row halves"><div><h3 class="h3 lead">Gathered</h3>
+    <div class="row pairs big">
+      <div class="line rise"><div class="fig">118</div><span>college catalogs</span></div>
+      <div class="line rise"><div class="fig">19,210</div><span>active programs, with their course requirements</span></div>
+      <div class="line rise"><div class="fig">97,152</div><span>courses with student learning outcomes</span></div>
+      <div class="line rise"><div class="fig">87,191</div><span>courses with objectives</span></div>
+    </div></div>
+    <div><h3 class="h3 lead">Aligned</h3>
+    <div class="nest n1 rise"><p><b>247</b><span>common subjects</span><em>Fire Technology</em></p>
+      <div class="nest n2"><p><b>12,856</b><span>common courses</span><em>Principles of Emergency Services</em></p>
+        <div class="nest n3"><p><b>93,961</b><span>college courses</span><em>FTECH 301 at Modesto Junior College</em></p></div></div></div></div></div>
+    <p class="say1">More than a million outcomes and objectives, in faculty's own words.</p>
+    <p class="note by">Each common course is taught at two or more colleges. From college catalogs, course outlines and the state's inventory, as of January 1, 2027.</p>
+  </div>
+</section>
+<section class="slide" id="s4" data-title="The crosswalk at work" aria-labelledby="h4">
+  <div class="band head" data-brand="#002F6D"><span class="state">Live now</span>
+    <h2 id="h4" tabindex="-1">One match opens doors at many colleges</h2>
+    <p>The crosswalk joins a certification to its courses, and a course to the same course at other colleges.</p></div>
+  <div class="body">
+    <h3 class="h3 lead">A certification to its courses</h3>
+    <div class="flow rise"><div class="card"><h4>CompTIA Security+</h4><p>Industry certification</p></div><i class="to"></i>
+      <div class="card"><ul class="plain"><li>Introduction to Information Systems Security</li><li>Introduction to Cybersecurity: Ethical Hacking</li><li>Cloud Security Fundamentals</li></ul></div><i class="to"></i>
+      <div class="card"><svg class="dotmap" viewBox="0 0 346 61" role="img" aria-label="25 colleges give CPL; 66 more teach a matching course"><circle cx="8" cy="8" r="5" class="on"/><circle cx="23" cy="8" r="5" class="on"/><circle cx="38" cy="8" r="5" class="on"/><circle cx="53" cy="8" r="5" class="on"/><circle cx="68" cy="8" r="5" class="on"/><circle cx="83" cy="8" r="5" class="on"/><circle cx="98" cy="8" r="5" class="on"/><circle cx="113" cy="8" r="5" class="on"/><circle cx="128" cy="8" r="5" class="on"/><circle cx="143" cy="8" r="5" class="on"/><circle cx="158" cy="8" r="5" class="on"/><circle cx="173" cy="8" r="5" class="on"/><circle cx="188" cy="8" r="5" class="on"/><circle cx="203" cy="8" r="5" class="on"/><circle cx="218" cy="8" r="5" class="on"/><circle cx="233" cy="8" r="5" class="on"/><circle cx="248" cy="8" r="5" class="on"/><circle cx="263" cy="8" r="5" class="on"/><circle cx="278" cy="8" r="5" class="on"/><circle cx="293" cy="8" r="5" class="on"/><circle cx="308" cy="8" r="5" class="on"/><circle cx="323" cy="8" r="5" class="on"/><circle cx="338" cy="8" r="5" class="on"/><circle cx="8" cy="23" r="5" class="on"/><circle cx="23" cy="23" r="5" class="on"/><circle cx="38" cy="23" r="5"/><circle cx="53" cy="23" r="5"/><circle cx="68" cy="23" r="5"/><circle cx="83" cy="23" r="5"/><circle cx="98" cy="23" r="5"/><circle cx="113" cy="23" r="5"/><circle cx="128" cy="23" r="5"/><circle cx="143" cy="23" r="5"/><circle cx="158" cy="23" r="5"/><circle cx="173" cy="23" r="5"/><circle cx="188" cy="23" r="5"/><circle cx="203" cy="23" r="5"/><circle cx="218" cy="23" r="5"/><circle cx="233" cy="23" r="5"/><circle cx="248" cy="23" r="5"/><circle cx="263" cy="23" r="5"/><circle cx="278" cy="23" r="5"/><circle cx="293" cy="23" r="5"/><circle cx="308" cy="23" r="5"/><circle cx="323" cy="23" r="5"/><circle cx="338" cy="23" r="5"/><circle cx="8" cy="38" r="5"/><circle cx="23" cy="38" r="5"/><circle cx="38" cy="38" r="5"/><circle cx="53" cy="38" r="5"/><circle cx="68" cy="38" r="5"/><circle cx="83" cy="38" r="5"/><circle cx="98" cy="38" r="5"/><circle cx="113" cy="38" r="5"/><circle cx="128" cy="38" r="5"/><circle cx="143" cy="38" r="5"/><circle cx="158" cy="38" r="5"/><circle cx="173" cy="38" r="5"/><circle cx="188" cy="38" r="5"/><circle cx="203" cy="38" r="5"/><circle cx="218" cy="38" r="5"/><circle cx="233" cy="38" r="5"/><circle cx="248" cy="38" r="5"/><circle cx="263" cy="38" r="5"/><circle cx="278" cy="38" r="5"/><circle cx="293" cy="38" r="5"/><circle cx="308" cy="38" r="5"/><circle cx="323" cy="38" r="5"/><circle cx="338" cy="38" r="5"/><circle cx="8" cy="53" r="5"/><circle cx="23" cy="53" r="5"/><circle cx="38" cy="53" r="5"/><circle cx="53" cy="53" r="5"/><circle cx="68" cy="53" r="5"/><circle cx="83" cy="53" r="5"/><circle cx="98" cy="53" r="5"/><circle cx="113" cy="53" r="5"/><circle cx="128" cy="53" r="5"/><circle cx="143" cy="53" r="5"/><circle cx="158" cy="53" r="5"/><circle cx="173" cy="53" r="5"/><circle cx="188" cy="53" r="5"/><circle cx="203" cy="53" r="5"/><circle cx="218" cy="53" r="5"/><circle cx="233" cy="53" r="5"/><circle cx="248" cy="53" r="5"/><circle cx="263" cy="53" r="5"/><circle cx="278" cy="53" r="5"/><circle cx="293" cy="53" r="5"/><circle cx="308" cy="53" r="5"/><circle cx="323" cy="53" r="5"/></svg><p><b class="k on"></b>25 colleges give CPL</p><p><b class="k"></b>66 more teach a matching course</p></div></div>
+    <h3 class="h3 lead">One college to another</h3>
+    <div class="flow rise"><div class="card"><h4>ServSafe Food Protection Manager</h4><p>CPL approved at six colleges</p></div><i class="to"></i>
+      <div class="card"><ul class="plain"><li>Sanitation and Safety</li></ul><p>C-ID HOSP 110, written by faculty statewide</p></div><i class="to"></i>
+      <div class="card"><svg class="dotmap" viewBox="0 0 346 46" role="img" aria-label="6 colleges give CPL; 47 more teach a matching course"><circle cx="8" cy="8" r="5" class="on"/><circle cx="23" cy="8" r="5" class="on"/><circle cx="38" cy="8" r="5" class="on"/><circle cx="53" cy="8" r="5" class="on"/><circle cx="68" cy="8" r="5" class="on"/><circle cx="83" cy="8" r="5" class="on"/><circle cx="98" cy="8" r="5"/><circle cx="113" cy="8" r="5"/><circle cx="128" cy="8" r="5"/><circle cx="143" cy="8" r="5"/><circle cx="158" cy="8" r="5"/><circle cx="173" cy="8" r="5"/><circle cx="188" cy="8" r="5"/><circle cx="203" cy="8" r="5"/><circle cx="218" cy="8" r="5"/><circle cx="233" cy="8" r="5"/><circle cx="248" cy="8" r="5"/><circle cx="263" cy="8" r="5"/><circle cx="278" cy="8" r="5"/><circle cx="293" cy="8" r="5"/><circle cx="308" cy="8" r="5"/><circle cx="323" cy="8" r="5"/><circle cx="338" cy="8" r="5"/><circle cx="8" cy="23" r="5"/><circle cx="23" cy="23" r="5"/><circle cx="38" cy="23" r="5"/><circle cx="53" cy="23" r="5"/><circle cx="68" cy="23" r="5"/><circle cx="83" cy="23" r="5"/><circle cx="98" cy="23" r="5"/><circle cx="113" cy="23" r="5"/><circle cx="128" cy="23" r="5"/><circle cx="143" cy="23" r="5"/><circle cx="158" cy="23" r="5"/><circle cx="173" cy="23" r="5"/><circle cx="188" cy="23" r="5"/><circle cx="203" cy="23" r="5"/><circle cx="218" cy="23" r="5"/><circle cx="233" cy="23" r="5"/><circle cx="248" cy="23" r="5"/><circle cx="263" cy="23" r="5"/><circle cx="278" cy="23" r="5"/><circle cx="293" cy="23" r="5"/><circle cx="308" cy="23" r="5"/><circle cx="323" cy="23" r="5"/><circle cx="338" cy="23" r="5"/><circle cx="8" cy="38" r="5"/><circle cx="23" cy="38" r="5"/><circle cx="38" cy="38" r="5"/><circle cx="53" cy="38" r="5"/><circle cx="68" cy="38" r="5"/><circle cx="83" cy="38" r="5"/><circle cx="98" cy="38" r="5"/></svg><p><b class="k on"></b>6 colleges give CPL</p><p><b class="k"></b>47 more teach a matching course</p></div></div>
+  </div>
+</section>
+<section class="slide" id="s5" data-title="The opportunity now in reach" aria-labelledby="h5">
+  <div class="band head" data-brand="#002F6D"><span class="state">Live now</span>
+    <h2 id="h5" tabindex="-1">The opportunity now in reach</h2>
+    <p>Each match is ready for a college's own faculty to review and decide.</p></div>
+  <div class="body">
+    <div class="row reach">
+      <div class="card rise"><h3>For a college</h3><div class="fig huge">360</div>
+        <p>credentials already approved at another college match a course that a typical college teaches</p></div>
+      <div class="card rise"><h3>Across California</h3>
+        <h4>All CPL</h4><div class="share" role="img" aria-label="6,055 approvals today, 43,227 more in reach"><i style="width:12.3%"></i></div>
+        <p class="ends"><span><strong>6,055</strong> approvals today</span><span><strong>43,227</strong> more in reach</span></p>
+        <h4>Industry certifications</h4><div class="share" role="img" aria-label="1,484 approvals today, 8,916 more in reach"><i style="width:14.3%"></i></div>
+        <p class="ends"><span><strong>1,484</strong> approvals today</span><span><strong>8,916</strong> more in reach</span></p></div>
+    </div>
+    <div class="pairline"><p class="note by">An approval is one credential at one college. In reach: the college teaches a matching course. AP, IB and CLEP exams are not counted. From MAP and the Credential Catalog, as of January 1, 2027.</p>
+    <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/" target="_blank" rel="noopener">Open the Credential Catalog</a></div>
+  </div>
+</section>
+<section class="slide" id="s6" data-title="A shorter list, a wider reach" aria-labelledby="h6">
+  <div class="band head" data-brand="#002F6D"><span class="state">Planned</span>
+    <h2 id="h6" tabindex="-1">A shorter list, a wider reach</h2>
+    <p>Faculty bring matching courses together over time, and each approval then reaches more colleges.</p></div>
+  <div class="body">
+    <div class="row slim">
+      <div class="card rise"><h3 class="h3">Common courses</h3><svg class="narrow" viewBox="0 0 640 230" preserveAspectRatio="none" aria-hidden="true"><path class="rib" d="M54 8.0 C 134 8.0, 134 73.4, 214 73.4 L214 156.6 C 134 156.6, 134 222.0, 54 222.0 Z"/><path class="rib" d="M268 73.4 C 348 73.4, 348 90.0, 428 90.0 L428 140.0 C 348 140.0, 348 156.6, 268 156.6 Z"/><rect class="on" x="1" y="8.0" width="54" height="214.0" rx="3"/><rect class="next" x="214" y="73.4" width="54" height="83.2" rx="3"/><rect class="next" x="428" y="90.0" width="54" height="49.9" rx="3"/></svg>
+        <div class="steps3"><div><div class="fig">12,856</div><span>today, in 247 common subjects</span></div><div><div class="fig">5,000</div><span>a next step</span></div><div><div class="fig">3,000</div><span>or the number faculty find feasible</span></div></div></div>
+      <div class="row ways"><div class="line rise"><div class="fig">71%</div><span>of the courses in the crosswalk already sit under its 3,000 most widely taught common courses</span></div>
+        <div class="line rise"><div class="fig">523</div><span>common courses already carry a C-ID or a statewide course number, the work of faculty across California</span></div></div>
+    </div>
+    <p class="note by">5,000 and 3,000 are examples. Faculty decide which courses are the same, and the pace. Counts as of January 1, 2027.</p>
+  </div>
+</section>
+<section class="slide" id="s7" data-title="One suite, two front doors" aria-labelledby="h7">
+  <div class="band head" data-brand="#002F6D"><span class="state">In design</span>
+    <h2 id="h7" tabindex="-1">One suite with two front doors</h2>
+    <p>Students start at their own college or from anywhere in California, and find the same answers behind both doors.</p></div>
+  <div class="body">
+    <div class="doors rise">
+      <div class="door"><div class="band" data-brand="#0F6B4F"><h3>Your College</h3></div><p>The college's own site, in its color and words, with its approved credit and its people.</p></div>
+      <div class="door"><div class="band" data-brand="#002F6D"><h3>Credit for Being You</h3></div><p>All of California: every college, compared side by side.</p></div>
+    </div>
+    <div class="join" aria-hidden="true"><i></i><i></i></div>
+    <div class="floor rise" role="group" aria-label="Shared by both front doors"><span>The same programs</span><span>One credit search</span><span>One request</span><span>Sierra's guidance</span></div>
+    <p class="note" style="text-align:center">Student records stay in Credit for Being You and the MAP platform.</p>
+  </div>
+</section>
+
+<section class="slide" id="s8" data-title="A student's path" aria-labelledby="h8">
+  <div class="band head" data-brand="#002F6D"><span class="state">Search and programs live now. One request in design.</span>
+    <h2 id="h8" tabindex="-1">A paramedic finds 38.5 units of college credit</h2>
+    <p>One search leads to the credit, the degree it counts toward, and the request.</p></div>
+  <div class="body"><ol class="row four">
+    <li class="line rise"><h3 class="h3">Search</h3><div class="card" style="margin-top:12px"><p style="margin:0">Your license, service, exam or work</p><p style="color:var(--ink);font-size:20px;margin-top:4px">Paramedic license</p></div></li>
+    <li class="line rise"><h3 class="h3">Credit</h3><div class="card" style="margin-top:12px"><div class="fig">38.5</div><span>units, in 11 courses</span><p>11 colleges give CPL for this license.</p></div></li>
+    <li class="line rise"><h3 class="h3">Program</h3><div class="card" style="margin-top:12px"><p style="color:var(--ink);margin:0 0 12px">Paramedic, Associate in Science</p><div class="meter" style="max-width:none"><i style="width:100%"></i></div><p>All 38.5 units in the major. General education is left.</p></div></li>
+    <li class="line rise"><h3 class="h3">Request</h3><div class="card" style="margin-top:12px"><p style="margin:0">The license goes with one request to each college the student chooses.</p></div></li>
+  </ol>
+  <p class="note by">One college's approved credit in MAP and its catalog, as of January 1, 2027. Each college decides the credit it gives.</p></div>
+</section>
+
+<section class="slide" id="s9" data-title="A college's own front door" aria-labelledby="h9">
+  <div class="band head" data-brand="#002F6D"><span class="state">In design</span>
+    <h2 id="h9" tabindex="-1">A college's own front door</h2>
+    <p>One color and the college's own words set the page.</p></div>
+  <div class="body"><div class="row two">
+    <div class="site rise" id="sample"><div class="band" data-brand="#0F6B4F"><div class="name">Your College</div><div class="sub">Credit for Prior Learning</div><p class="say">Turn your skills and experience into college credit</p><div class="find"><span class="in">Paramedic license</span><span class="do">Find my credit</span></div></div>
+      <div class="in2"><div class="row" style="grid-template-columns:repeat(3,auto);justify-content:start;gap:28px"><div><div class="fig">38.5</div><span>units of credit</span></div><div><div class="fig">11</div><span>courses</span></div><div><div class="fig">$1,771</div><span>in fees, at $46 a unit</span></div></div>
+      <div style="margin-top:16px">Paramedic, Associate in Science</div><div class="meter" style="max-width:none;margin-top:8px"><i style="width:100%"></i></div></div></div>
+    <div class="rise"><h3 class="h3" id="pick">Your college's color</h3>
+      <div class="sw" role="group" aria-labelledby="pick">
+        <button type="button" data-c="#0F6B4F" aria-pressed="true" aria-label="Green" style="background:#0F6B4F"></button><button type="button" data-c="#7A1538" aria-pressed="false" aria-label="Burgundy" style="background:#7A1538"></button><button type="button" data-c="#5A2D82" aria-pressed="false" aria-label="Purple" style="background:#5A2D82"></button><button type="button" data-c="#B4531A" aria-pressed="false" aria-label="Orange" style="background:#B4531A"></button><button type="button" data-c="#0B6E8A" aria-pressed="false" aria-label="Teal" style="background:#0B6E8A"></button>
+        <label><input type="color" id="any" value="#0F6B4F">Any color</label></div>
+      <h3 class="h3" style="margin-top:30px">Carried over from MAP</h3>
+      <ul class="list"><li>Approved credit</li><li>Contacts and veterans services</li><li>Welcome words</li><li>The page's present address</li></ul></div>
+  </div></div>
+</section>
+
+<section class="slide" id="s10" data-title="California's front door" aria-labelledby="h10">
+  <div class="band head" data-brand="#002F6D"><span class="state">In design</span>
+    <h2 id="h10" tabindex="-1">California's front door</h2>
+    <p>Students compare every college that gives CPL for what they know.</p></div>
+  <div class="body"><div class="row two">
+    <div class="site rise"><div class="band" data-brand="#002F6D"><div class="name">Credit for Being You</div><div class="sub">California Community Colleges</div><p class="say">College credit for what you already know</p><div class="find"><span class="in">Paramedic license</span><span class="do">Find my credit</span></div></div>
+      <div class="in2"><div style="font:400 20px/1.25 var(--big)">11 colleges give CPL for this license</div><ul class="list" style="margin-top:6px"><li><span style="flex:1 1 46%">College of the Desert</span><span class="meter" aria-hidden="true"><i style="width:100%"></i></span><span class="n">12 courses</span></li><li><span style="flex:1 1 46%">City College of San Francisco</span><span class="meter" aria-hidden="true"><i style="width:92%"></i></span><span class="n">11 courses</span></li><li><span style="flex:1 1 46%">West Los Angeles College</span><span class="meter" aria-hidden="true"><i style="width:92%"></i></span><span class="n">11 courses</span></li></ul></div></div>
+    <div class="row rise" style="align-content:start"><div><div class="fig">118</div><span>colleges</span></div><div><div class="fig">20,282</div><span>active programs</span></div><div><div class="fig">2,560</div><span>credentials that earn CPL, at 105 colleges so far</span></div><p class="by" style="color:var(--ink2)">From MAP and the state's program inventory, as of January 1, 2027.</p></div>
+  </div></div>
+</section>
+
+<section class="slide" id="s11" data-title="Partners" aria-labelledby="h11">
+  <div class="band head" data-brand="#002F6D"><span class="state">First views live now. More in design.</span>
+    <h2 id="h11" tabindex="-1">Partners join the same path</h2>
+    <p>Learning starts in many places, and each one can see where it leads.</p></div>
+  <div class="body"><div class="row three">
+    <div class="line rise"><h3 class="h3">High schools and adult schools</h3><p style="margin-top:6px;color:var(--ink2)">Learners see the college credit their program leads to.</p></div>
+    <div class="line rise"><h3 class="h3">Apprenticeships and unions</h3><p style="margin-top:6px;color:var(--ink2)">Training and certificates show the credit they earn.</p></div>
+    <div class="line rise"><h3 class="h3">Employers</h3><p style="margin-top:6px;color:var(--ink2)">The skills of a job connect to credentials and programs.</p></div>
+    <div class="line rise"><h3 class="h3">Workforce boards</h3><p style="margin-top:6px;color:var(--ink2)">Career centers guide people to credit near them.</p></div>
+    <div class="line rise"><h3 class="h3">Professional organizations</h3><p style="margin-top:6px;color:var(--ink2)">Their standards and certifications line up with course outcomes.</p></div>
+    <div class="line rise"><h3 class="h3">Universities</h3><p style="margin-top:6px;color:var(--ink2)">The bachelor's degree is the next stage of the same path.</p></div>
+  </div>
+  <div class="acts"><a href="https://cpl-initiative.github.io/cpl-project-tracker/#cpl-pathways">Partner view on CPL Pathways</a><a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/">Adult education and noncredit</a></div></div>
+</section>
+
+<section class="slide" id="s12" data-title="Local and systemwide" aria-labelledby="h12">
+  <div class="band head" data-brand="#002F6D"><span class="state">In design</span>
+    <h2 id="h12" tabindex="-1">The same suite, at one college and across California</h2></div>
+  <div class="body"><div role="region" aria-label="The suite for each person, local and systemwide"><table class="grid rise">
+    <thead><tr><th scope="col">For</th><th scope="col">At one college</th><th scope="col">Across California</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Students</th><td data-at="At one college">The credit their college gives, the degree it counts toward, and a person to talk with.</td><td data-at="Across California">Every college that gives CPL for what they know, and one request to those they choose.</td></tr>
+      <tr><th scope="row">Colleges</th><td data-at="At one college">A site in their own brand that stays current with their catalog and their approved credit.</td><td data-at="Across California">Credit other colleges have approved, ready for their own faculty to review and adopt.</td></tr>
+      <tr><th scope="row">Partners</th><td data-at="At one college">The local programs that count their training.</td><td data-at="Across California">The same training, seen at every college.</td></tr>
+    </tbody></table></div></div>
+</section>
+
+<section class="slide" id="s13" data-title="Services at each step" aria-labelledby="h13">
+  <div class="band head" data-brand="#002F6D"><span class="state">In design</span>
+    <h2 id="h13" tabindex="-1">Every service at the step where it helps</h2>
+    <p>California has built strong services for students. The suite brings each one in at the right moment.</p></div>
+  <div class="body"><ol class="row four">
+    <li class="line rise"><h3 class="h3">Explore</h3><p style="margin-top:6px;color:var(--ink2)">Program Pathways Mapper<br>Credential Catalog</p></li>
+    <li class="line rise"><h3 class="h3">Get credit</h3><p style="margin-top:6px;color:var(--ink2)">Credit for Being You<br>Joint Services Transcript</p></li>
+    <li class="line rise"><h3 class="h3">Apply</h3><p style="margin-top:6px;color:var(--ink2)">CCCStart</p></li>
+    <li class="line rise"><h3 class="h3">Pay</h3><p style="margin-top:6px;color:var(--ink2)">Financial aid and fee waivers</p></li>
+    <li class="line rise"><h3 class="h3">Bring records</h3><p style="margin-top:6px;color:var(--ink2)">eTranscript California</p></li>
+    <li class="line rise"><h3 class="h3">Take a class</h3><p style="margin-top:6px;color:var(--ink2)">California Virtual Campus</p></li>
+    <li class="line rise"><h3 class="h3">Transfer</h3><p style="margin-top:6px;color:var(--ink2)">ASSIST</p></li>
+    <li class="line rise"><h3 class="h3">Carry it to work</h3><p style="margin-top:6px;color:var(--ink2)">Career Passport</p></li>
+  </ol></div>
+</section>
+
+<section class="slide" id="s14" data-title="Steps ahead" aria-labelledby="h14">
+  <div class="band head" data-brand="#002F6D"><span class="state">Planned</span>
+    <h2 id="h14" tabindex="-1">Steps ahead</h2>
+    <p>Each college moves when it is ready, and its page's address and settings carry over.</p></div>
+  <div class="body"><ol class="row four steps">
+    <li class="card rise"><h3>Pilot colleges</h3><p>A few colleges try their new site beside the page they have today.</p></li>
+    <li class="card rise"><h3>California's front door</h3><p>Credit for Being You opens with every college in one search.</p></li>
+    <li class="card rise"><h3>One request, one sign-in</h3><p>A student's documents and requests follow them from college to college.</p></li>
+    <li class="card rise"><h3>Every college</h3><p>Present addresses lead to the new sites, so no link breaks.</p></li>
+  </ol></div>
+</section>
+
+<section class="slide band" id="s15" data-title="Join the pilot" data-brand="#002F6D" aria-labelledby="h15">
+  <div class="open ask"><div class="rise">
+    <h2 id="h15" tabindex="-1">Bring your college into the pilot</h2>
+    <p>Your new CPL site starts beside the page you have today, with your color, your words and the credit you have already approved.</p>
+    <p class="also"><a href="https://cpl-initiative.github.io/cpl-project-tracker/#cpl-pathways">Open CPL Pathways</a><a href="https://creditforbeingyou.org/">Credit for Being You</a><button type="button" data-sierra-open>Ask Sierra</button></p></div>
+    <form id="join" class="card rise" novalidate>
+      <label for="j-college">College or organization</label><input id="j-college" name="college" autocomplete="organization" maxlength="120" required>
+      <div class="pair"><div><label for="j-name">Name</label><input id="j-name" name="name" autocomplete="name" maxlength="120" required></div><div><label for="j-email">Work email</label><input id="j-email" name="email" type="email" autocomplete="email" maxlength="200" required></div></div>
+      <label for="j-note">Note (optional)</label><textarea id="j-note" name="note" rows="2" maxlength="1500"></textarea>
+      <button type="submit" class="fill">Request to participate</button>
+      <p class="said" id="j-said" role="status"></p>
+      <p id="j-lost" hidden>The request did not go through, and your words are still here. Try again, or write to <a href="mailto:map@rccd.edu">map@rccd.edu</a>.</p>
+      <p class="by">Only the CPL team reads your request.</p>
+    </form>
+  </div>
+</section>
+</main>
+<nav class="bar" aria-label="Slides">
+  <button type="button" data-go="prev">Previous</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button type="button" data-go="next">Next</button>
+</nav>
+<script src="../../cpl_api.js"></script>
+<script>
+// A request to join the pilot goes to the CPL team's own list: the table that holds CPL Pathways' credit requests (adopt_panel.js),
+// which a visitor may add to and only the team may read. Credit requests (cpl_pathways_requests.js) shows these apart, by their
+// program_id. Nothing is emailed.
+window.CPL_TOUR_SEND = function (form) {
+  var PILOT = "College CPL site pilot";
+  function cut(value, most) { return String(value || "").trim().slice(0, most); }
+  return fetch(CPL_API.url + "/rest/v1/cpl_adoption_interest", {
+    method: "POST",
+    headers: CPL_API.headers(null, { "Content-Type": "application/json", "Prefer": "return=minimal" }),
+    body: JSON.stringify({
+      program_id: "pilot:college-cpl-site", program_label: PILOT, course_title: PILOT, credentials: PILOT,
+      adopter_college: cut(form.college, 120), contact_name: cut(form.name, 120), contact_email: cut(form.email, 200), note: cut(form.note, 2000) || null
+    })
+  }).then(function (answer) { if (!answer.ok) throw new Error("intake " + answer.status); });
+};
+</script>
+<script>
+(function () {
+  "use strict";
+  // one color in, every shade out: the same hue at the lightness where white words read at a given contrast
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  const lin = (x) => (x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4));
+  const enc = (x) => (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055);
+  const white = (h) => { const c = rgb(h).map(lin); return 1.05 / (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] + 0.05); };
+  function lch(h) {
+    const c = rgb(h).map(lin), r = c[0], g = c[1], b = c[2];
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, Math.hypot(A, B), Math.atan2(B, A)];
+  }
+  function hex(L, C, H) {
+    for (;;) {
+      const A = C * Math.cos(H), B = C * Math.sin(H), l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3), s = Math.pow(L - 0.0894841775 * A - 1.291485548 * B, 3);
+      const c = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+      if (c.every((x) => x >= -0.0005 && x <= 1.0005) || C < 0.002) return "#" + c.map((x) => Math.round(255 * Math.min(1, Math.max(0, enc(Math.max(0, x))))).toString(16).padStart(2, "0")).join("");
+      C *= 0.97;
+    }
+  }
+  function at(h, target, chroma) {
+    const v = lch(h); let lo = 0.05, hi = 0.98;
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (white(hex(mid, v[1] * chroma, v[2])) > target) lo = mid; else hi = mid; }
+    return hex(lo, v[1] * chroma, v[2]);
+  }
+  const tint = (h, a) => "rgba(" + rgb(h).map((x) => Math.round(x * 255)).join(",") + "," + (a / 100).toFixed(3) + ")";
+  const RAYS = [[0, 0], [3, 7.5], [6, 21.6], [9, 9.4], [13.5, 43.2], [18, 16], [23, 47], [28.5, 13.2], [34, 31], [40, 7.5], [47, 21.6], [55, 4.7], [63, 11.3], [74, 0]];
+  // a full page of color keeps the light whole; a short band holds its words close to the foot, so its color stays deeper there and the rays softer
+  function paint(el, brand) {
+    const full = el.classList.contains("slide"), head = el.classList.contains("head"), K = full ? 0.94 : head ? 0.62 : 0.38, pool = full || head ? "118px 60px" : "58px 30px", MID = full ? 9.6 : 11, LOW = full ? 6.8 : 7.8;
+    const H = lch(brand)[2] * 180 / Math.PI, green = H > 120 && H < 232; // COBI's gold turns green on a teal, so a teal takes the amber
+    const top = at(brand, 13.2, 1), mid = at(brand, MID, 1.1), low = at(brand, LOW, 1.15), edge = at(brand, 3.3, 1.1), corner = at(brand, 17.2, 1), beam = green ? "#ffbb4d" : "#ffd068", glow = green ? "#ffe0a0" : "#ffe7a8", deep = at(brand, 4.3, 1.15);
+    el.style.setProperty("--fade", "radial-gradient(ellipse 66% 88% at 100% 0," + corner + " 0," + tint(corner, 74) + " 30%," + tint(corner, 28) + " 64%," + tint(corner, 0) + " 100%),linear-gradient(180deg," + top + " 0," + top + " 9%," + mid + " 46%," + low + " calc(100% - var(--foot,30px))," + edge + " 100%)," + low);
+    el.style.setProperty("--beams", "radial-gradient(ellipse " + pool + " at 0 -10px," + tint(glow, 95) + "," + tint(beam, 52) + " 34%," + tint(beam, 0) + " 100%),conic-gradient(from 90deg at -20px -46px," + RAYS.map((r) => tint(beam, r[1] * K) + " " + r[0] + "deg").join(",") + "),radial-gradient(ellipse 62% 300px at 0 0," + tint(deep, 40 * K) + "," + tint(deep, 0) + " 100%)");
+    el.style.setProperty("--deepword", at(brand, 7, 1));
+  }
+  document.querySelectorAll(".band[data-brand]").forEach((el) => paint(el, el.dataset.brand));
+  // the college's color, picked by the viewer
+  const sample = document.getElementById("sample"), swatches = [...document.querySelectorAll(".sw button")], any = document.getElementById("any");
+  function college(c) { paint(sample.querySelector(".band"), c); sample.style.setProperty("--brand", white(c) < 3.2 ? at(c, 4.6, 1) : c); swatches.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c.toLowerCase() === c.toLowerCase()))); }
+  swatches.forEach((b) => b.addEventListener("click", () => { any.value = b.dataset.c; college(b.dataset.c); }));
+  any.addEventListener("input", () => college(any.value));
+  college("#0F6B4F");
+  // the request to participate goes to the team's own list (CPL_TOUR_SEND, above); a request that does not get there leaves every word in the form
+  const form = document.getElementById("join"), said = document.getElementById("j-said"), lost = document.getElementById("j-lost"), ask = form.querySelector(".fill");
+  const short = (f) => f.required && f.value.trim().length < (f.name === "college" ? 2 : 1); // the list takes no blank, and no one-letter college
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const bad = [...form.elements].find((f) => f.willValidate && (!f.checkValidity() || short(f)));
+    if (bad) { said.textContent = bad.id === "j-email" && bad.value.trim() ? "Check the work email." : "Add your " + form.querySelector('label[for="' + bad.id + '"]').textContent.toLowerCase() + "."; bad.focus(); return; }
+    ask.disabled = true; said.textContent = "Sending";
+    new Promise((done) => done(window.CPL_TOUR_SEND(Object.fromEntries(new FormData(form)))))
+      .then(() => { said.textContent = "Request received. A person on the CPL team will write to you."; form.reset(); }, () => { said.replaceChildren(...lost.cloneNode(true).childNodes); })
+      .then(() => { ask.disabled = false; });
+  });
+  // a slide fills what the masthead, the bar and, on the last one, the accessibility line leave of the window; the masthead takes a second row on a phone
+  const mast = document.querySelector("header.cplh");
+  function fit() { const line = document.querySelector(".cpl-check-line"); document.documentElement.style.setProperty("--mast", mast.offsetHeight + (line ? line.offsetHeight : 0) + "px"); }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(mast);
+  addEventListener("load", fit);
+  // the slides: one at a time, each with its own address
+  const slides = [...document.querySelectorAll(".slide")], dots = document.getElementById("dots"), count = document.getElementById("count"), prev = document.querySelector('.bar [data-go="prev"]'), next = document.querySelector('.bar [data-go="next"]');
+  dots.innerHTML = slides.map((s, i) => '<button type="button" data-n="' + i + '" aria-label="Slide ' + (i + 1) + ", " + s.dataset.title.replace(/"/g, "&quot;") + '" title="' + s.dataset.title.replace(/"/g, "&quot;") + '"></button>').join("");
+  const n = () => { const m = /^#(\d+)$/.exec(location.hash); return m ? Math.min(slides.length, Math.max(1, +m[1])) - 1 : 0; };
+  let now = -1;
+  function show(i, focus) {
+    if (i < 0 || i >= slides.length || i === now) return;
+    now = i;
+    slides.forEach((s, k) => { s.hidden = k !== i; s.classList.toggle("on", k === i); });
+    [...dots.children].forEach((d, k) => (k === i ? d.setAttribute("aria-current", "step") : d.removeAttribute("aria-current")));
+    count.textContent = i + 1 + " of " + slides.length; prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    document.title = (i ? slides[i].dataset.title + " | " : "") + "CPL Pathways tour"; fit();
+    if (focus) { history.replaceState(null, "", "#" + (i + 1)); scrollTo(0, 0); slides[i].querySelector("h2").focus({ preventScroll: true }); }
+  }
+  document.addEventListener("click", (e) => { const g = e.target.closest("[data-go]"), d = e.target.closest("[data-n]"); if (g) show(now + (g.dataset.go === "next" ? 1 : -1), true); else if (d) show(+d.dataset.n, true); else if (e.target.closest(".skip")) { e.preventDefault(); slides[now].querySelector("h2").focus(); } });
+  // Ask Sierra and What is CPL? open over the slides and keep their own keys and swipes
+  const apart = (e) => !!(e.target.closest && e.target.closest("dialog,.sbar"));
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || apart(e) || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); show(now + 1, true); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(now - 1, true); } else if (e.key === "Home") show(0, true); else if (e.key === "End") show(slides.length - 1, true);
+  });
+  let x0 = null, y0 = null;
+  // one finger on a page at its own size: two fingers, or a page drawn larger, is a reader looking closer
+  addEventListener("touchstart", (e) => { x0 = e.touches.length > 1 || apart(e) || (window.visualViewport && visualViewport.scale > 1.05) ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) show(now + (dx < 0 ? 1 : -1), true); }, { passive: true });
+  addEventListener("hashchange", () => { if (/^#\d+$/.test(location.hash)) show(n(), true); });
+  show(n(), false);
+})();
+</script>
+<!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Accessibility: Not yet certified.</p></div>
+<!-- /cpl-library-check -->
+<!-- Ask Sierra: a chip in the bottom-right corner opens Sierra in a side bar, as on the CPL Library. -->
+<script src="../../sierra/sidebar.js" defer></script>
+</body>
+</html>

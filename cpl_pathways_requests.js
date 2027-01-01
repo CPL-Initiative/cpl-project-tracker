@@ -2,6 +2,7 @@
 //
 // #cpl-pathways/requests
 //   draw(ctx)   the page: each request, newest first, with its college, course, credentials and who asked, and its letter.
+//               Under it, in a box of their own, the requests to join the pilot.
 //   open()      true where this browser holds the team phrase or a sign-in.
 //
 // WHY. A credential's page, a course and the Credential Catalog can each ask a college for credit (adopt_panel.js), and the
@@ -11,6 +12,10 @@
 // empty list to anyone else, so the page asks who is reading before it says there are none.
 // IN MAP. A request is in MAP once the Catalog's nightly file, read from MAP, holds the credential's credit at that college in
 // the course asked. Credit there in other courses leaves it open, and those courses are named.
+// PILOT. The CPL Pathways tour ends on a request to join the pilot of the college CPL sites (library/cpl-pathways-tour/, the lead,
+// 2027-01-01: "the end of the tour should be an invitation to join the pilot"). It lands in the same table with a program_id that
+// begins pilot:, names no course, and is never counted or listed among the credit requests. Its email is counted, never shown
+// (ruling of 2026-11-06).
 // It reads, and writes nothing. The letter is a person's to send (cpl_letter.js).
 // Guarded by tests/cpl_pathways_requests.test.js.
 (function () {
@@ -18,8 +23,8 @@
   if (window.CPL_PATHWAYS_REQUESTS) return;
 
   var KEY = "cpl_team_pass", FEW = 25, MOST = 1000;
-  var COLS = "id,created_at,program_label,course_code,course_title,credentials,adopter_college,contact_name,contact_email,note";
-  var V = null, now = null, rows = null, state = "", which = "";   // state: "", reading, closed, refused, barred, failed, read
+  var COLS = "id,created_at,program_id,program_label,course_code,course_title,credentials,adopter_college,contact_name,contact_email,note";
+  var V = null, now = null, rows = null, joins = [], state = "", which = "";   // rows: credit requests; joins: pilot requests; state: "", reading, closed, refused, barred, failed, read
 
   function F() { return window.CPL_PATHWAYS_FRAME; }
   function W() { return window.CPL_PATHWAYS_WAY.words; }
@@ -49,11 +54,12 @@
     return allowed(ctx, words).then(function (ok) {
       if (!ok) { state = words !== undefined ? "refused" : signed() ? "barred" : "closed"; return; }
       if (words) try { window.localStorage.setItem(KEY, words); } catch (e) { /* a private window: the phrase lasts the page */ }
-      return ask(ctx, "cpl_adoption_interest?select=" + COLS + "&order=created_at.desc&limit=" + MOST, words).then(function (got) { rows = got || []; state = "read"; });
+      return ask(ctx, "cpl_adoption_interest?select=" + COLS + "&order=created_at.desc&limit=" + MOST, words).then(function (got) { got = got || []; rows = got.filter(function (r) { return !pilot(r); }); joins = got.filter(pilot); state = "read"; });
     }).catch(function () { state = "failed"; }).then(function () { if (now) now.again(); });
   }
 
   /* ── One request ── */
+  function pilot(r) { return /^pilot:/.test(r.program_id || ""); }
   // The form saves the titles in one line, "A | B"; past its limit, "12 exhibits, listed in the note", which no card matches.
   function names(r) { return String(r.credentials || "").split(" | ").map(function (t) { return t.trim(); }).filter(Boolean); }
   function card(name) { return ((now.data || {}).credentials || []).filter(function (c) { return c.t === name; })[0] || null; }
@@ -132,15 +138,27 @@
     if (!list.length) say.textContent = which === "map" ? "None is in MAP yet." : "None is open.";
     return [pick, say].concat(list.length ? C().table("Credit requests", ["College", "Course", "Credentials", "From", "Date", "Status", "Letter"], list, FEW, cells) : []);
   }
+  // The requests to join the pilot, newest first: who asked, for which college or organization, and when.
+  function paintJoins() {
+    if (state !== "read" || !joins.length) return [];
+    var K = C(), mails = joins.filter(function (r) { return r.contact_email; }).length, head = el("h3", "cplpf-h2", "Pilot requests");
+    head.tabIndex = -1;
+    return [head, el("p", "cplprq-note", W().many(joins.length, "request") + ". " + R().num(mails) + " left an email, which stays in the record.")]
+      .concat(K.table("Pilot requests", ["College or organization", "Name", "Note", "Date"], joins, FEW, function (r) {
+        return [K.th(r.adopter_college), K.td(r.contact_name || "", "Name"), K.td(r.note || "", "Note"), K.td(when(r.created_at), "Date")];
+      }));
+  }
+  function toJoins() { var h = V.pilot.querySelector("h3"); if (!h) return; if (V.pilot.scrollIntoView) V.pilot.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
   function draw(ctx) {
     R().ensureCss(); C().css(); css();
     now = ctx;
-    if (!V) V = { page: null, box: el("section", "cplpf-box") }, V.page = el("div", "cplpf cplps cplpcr cplprq", [V.box]);
+    if (!V) V = { page: null, box: el("section", "cplpf-box"), pilot: el("section", "cplpf-box") }, V.page = el("div", "cplpf cplps cplpcr cplprq", [V.box, V.pilot]);
     if (!state) { if (open()) load(ctx); else state = "closed"; }
-    var key = [state, which, !!ctx.data, (rows || []).length].join("|");
-    if (V.key !== key) { V.key = key; R().fill(V.box, paint(ctx)); }
-    var n = (rows || []).length, k = state === "read" && ctx.data ? rows.filter(done).length : 0;
-    F().set({ shape: "small", trail: ctx.trail, title: "Credit requests", lead: state === "read" && n ? W().many(n, "request") + (k ? ", " + R().num(k) + " in MAP" : "") + "." : "" });
+    var key = [state, which, !!ctx.data, (rows || []).length, joins.length].join("|");
+    if (V.key !== key) { V.key = key; R().fill(V.box, paint(ctx)); R().fill(V.pilot, paintJoins()); }
+    var n = (rows || []).length, k = state === "read" && ctx.data ? rows.filter(done).length : 0, lead = state === "read" && n ? [W().many(n, "request") + (k ? ", " + R().num(k) + " in MAP" : "") + "."] : [];
+    if (!V.pilot.hidden) lead = lead.concat(n ? " " : [], [[W().many(joins.length, "pilot request"), toJoins]], ".");
+    F().set({ shape: "small", trail: ctx.trail, title: "Credit requests", lead: lead });
     return V.page;
   }
   function css() {

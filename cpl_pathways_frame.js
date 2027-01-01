@@ -61,7 +61,7 @@
     BAND + " [hidden] { display:none; }",
     /* The light in the header's corner is brightest behind these words, so they sit on a wash of the header's own blue. */
     BAND + " .cplpf-trail, " + BAND + " .cplpf-who, " + BAND + " .cplpf-more { padding:1px 12px; margin-left:-12px; border-radius:999px; background:color-mix(in srgb, var(--band, var(--seal-blue)) 38%, transparent); }",
-    BAND + " .cplpf-who > *, " + BAND + " .cplpf-as > *, " + BAND + " .cplpf-more > .cplpf-word { line-height:24px; }",
+    BAND + " .cplpf-who > *, " + BAND + " .cplpf-as > *, " + BAND + " .cplpf-more > .cplpf-word { line-height:24px; }", BAND + " .cplpf-more { display:flex; gap:16px; align-items:baseline; }",
     /* Resource Links: the list hangs from the row its word stands in, over the page (Sam, 2026-12-31: "include that on all
        cobi headers"). It is as wide as the row lets it be, so it never leaves the screen. */
     BAND + " .cplpf-end { display:flex; flex-wrap:wrap; gap:6px 24px; align-items:baseline; }",
@@ -248,7 +248,8 @@
     P.links = word("Resource Links", function () { links(P.list.hidden); });
     P.links.setAttribute("aria-expanded", "false"); P.links.setAttribute("aria-controls", "cplpf-links");
     P.list = el("ul", "cplpf-list"); P.list.id = "cplpf-links"; P.list.hidden = true;
-    P.more = el("div", "cplpf-more", [P.links, P.list]);
+    P.tour = el("a", "cplpf-word", "Tour"); P.tour.href = "library/cpl-pathways-tour/";   // how CPL Pathways, the college pages and Credit for Being You come together
+    P.more = el("div", "cplpf-more", [P.tour, P.links, P.list]);
     P.more.addEventListener("keydown", function (e) { if (e.key === "Escape" && !P.list.hidden) { e.stopPropagation(); links(false); P.links.focus(); } });
     document.addEventListener("click", function (e) {   // a press elsewhere closes it; one in the window it opened does not
       if (!P.list.hidden && !P.more.contains(e.target) && !(e.target.closest && e.target.closest("dialog"))) links(false);

@@ -6,7 +6,8 @@
 //   (b) "No requests yet" told to a reader the database turned away, or to one whose read failed;
 //   (c) a request called in MAP when one of its credentials is not, or when MAP's own list did not load;
 //   (d) a row written, or a letter sent: the page reads, and a person sends;
-//   (e) typed names that become markup.
+//   (e) typed names that become markup;
+//   (f) a request to join the pilot, from the CPL Pathways tour, listed or counted as a request for a course's credit, or its email shown.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_requests.test.js`).
 const fs = require("fs");
 const V = require("./cpl_pathways_views_page.js");
@@ -108,6 +109,24 @@ const cell = (tr, l) => txt(tr.querySelector('[data-l="' + l + '"]'));
   check("⭐ (b) a read that fails says so and offers another try", /The requests did not load\./.test(txt(q.page)) && /Try again/.test(txt(q.page)) && !/No requests/.test(txt(q.page)), txt(q.page));
   q = await open({ phrase: "right", data: null });
   check("⭐ (c) with MAP's list missing, no request is called open or in MAP", q.rows().length === 4 && q.rows().every((x) => cell(x, "Status") === ""), q.rows().map((x) => cell(x, "Status")));
+
+  // (f) the tour's requests: the same table, told apart by program_id.
+  const join = (id, college, more) => Object.assign({ id, created_at: "2027-01-0" + id + "T20:00:00Z", program_id: "pilot:college-cpl-site", program_label: "College CPL site pilot", course_code: null, course_title: "College CPL site pilot", credentials: "College CPL site pilot", adopter_college: college, contact_name: "Alex Example", contact_email: "alex@example.edu", note: null }, more);
+  const first = (x) => x.page.children[0], second = (x) => x.page.children[1], lead = (x) => txt(x.w.document.querySelector(".cplpf-lead"));
+  q = await open({ phrase: "right", rows: [join(3, "Example College", { note: "We <i>want</i> this" }), ...ROWS, join(1, "An Adult School")] });
+  check("\u2b50 (f) a pilot request is never in the credit requests: their rows and their filters are as they were", first(q).querySelectorAll("tbody tr").length === 4 && !/pilot|Alex Example|An Adult School/i.test(txt(first(q))), txt(first(q)).slice(0, 300));
+  const box2 = second(q), lines = [...box2.querySelectorAll("tbody tr")];
+  check("\u2b50 (f) the pilot requests stand in a box of their own, under their own heading", txt(box2.querySelector("h3")) === "Pilot requests" && !box2.hidden && lines.map((x) => txt(x.cells[0])).join("|") === "Example College|An Adult School" && cell(lines[0], "Name") === "Alex Example" && cell(lines[0], "Date") === "Jan 3, 2027", txt(box2));
+  check("\u2b50 (f) an email there is counted, never shown, and a note stays text", /^2 requests\. 2 left an email, which stays in the record\.$/.test(txt(box2.querySelector("p"))) && !/@/.test(box2.innerHTML) && !box2.querySelector("a, td i"), box2.innerHTML.slice(0, 400));
+  check("\u2b50 (f) the header counts each apart", lead(q) === "4 requests, 1 in MAP. 2 pilot requests.", lead(q));
+  q.w.document.body.appendChild(q.page); [...q.w.document.querySelectorAll(".cplpf-lead button")].find((b) => txt(b) === "2 pilot requests").click();
+  check("(f) and its figure opens what it counts", q.w.document.activeElement === box2.querySelector("h3"), txt(q.w.document.activeElement).slice(0, 80));
+  check("(f) no status, no letter: nothing there says Open or In MAP", !/Open|In MAP|Draft letter/.test(txt(box2)));
+  await q.press("Open"); check("(f) a filter on the credit requests leaves the pilot's alone", second(q).querySelectorAll("tbody tr").length === 2 && first(q).querySelectorAll("tbody tr").length === 3);
+  q = await open({ phrase: "right", rows: [join(1, "Example College")] });
+  check("(f) with a pilot request alone, the credit requests are still none", /^No requests yet\.$/.test(txt(first(q))) && second(q).querySelectorAll("tbody tr").length === 1, txt(q.page));
+  q = await open({ phrase: "right" });
+  check("(f) with none, no heading stands for them", second(q).hidden && !second(q).firstChild);
 
   let failed = 0;
   results.forEach((x) => { if (!x[1]) failed++; console.log((x[1] ? "ok   " : "FAIL ") + x[0] + (x[1] ? "" : "  " + JSON.stringify([x[2]]).slice(0, 600))); });
