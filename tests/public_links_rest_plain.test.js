@@ -62,9 +62,7 @@ const KEPT = [
   ['.s-about[aria-expanded="true"]', "sierra/sierra.css", "About Sierra, open"],
   ['.btn[aria-pressed="true"]', "veteran-sprint-map/ca_cpl_map_selfcontained.html", "the map's chosen region"],
   [".mlist li.shared .cd", "prototype/skyview.html", "a course number that names several courses, so it cannot be moved"],
-  ['#edit-page-btn[aria-pressed="true"]', "funding-model/edit_page.js", "the team's Edit this page, on"],
   ['.pe-w[aria-pressed="true"]', "funding-model/edit_page.js", "the chosen word in the same editor"],
-  ['.cplh-links .btn[aria-expanded="true"]', "funding-model/index.html", "the funding page's Resource Links, open"],
   ['.cplfund-repword[aria-expanded="true"]', "funding-model/index.html", "the report form's word, open"],
   // Not a link.
   [".cplfund-ftesrow", "cpl_funding.js", "a row of the FTES table; the line is the row's own"],

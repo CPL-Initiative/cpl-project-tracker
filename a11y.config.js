@@ -95,15 +95,17 @@ async function resourceLinksChecks(page) {
 /* The blue masthead (library/public_band.css, cpl-band-mast), measured from its pixels, since its ground is a light no computed color shows. At five widths:
    room over and under its words, no line where it meets the band under it, every word at 4.5 to 1 on what lies behind it, and a word at rest with no line, border or fill but the gold one
    under the chosen theme. Then the line under the pointer and at keyboard focus, the skip link over the words, and the list that Resource Links opens.
-   A page that leaves room under its masthead ({ flat: true }) has a plain blue bar instead of the join; { noSkip: true } is a page that has never had a skip link. */
-async function mastheadChecks(page, { flat, noSkip } = {}) {
-  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) }), WORDS = ".cpl-band-mast .cplh-in :is(a,button,summary,.cplh-theme>span,[role=status]):not(.cplh-panel *)";
+   A page that leaves room under its masthead ({ flat: true }) has a plain blue bar instead of the join; { noSkip: true } is a page that has never had a skip link; { least } is how many
+   words a page has at the fewest. The funding page's Simple view switch is a pill: its words are read on its own ground where it has one, and what else it draws is simpleSwitchChecks'. */
+async function mastheadChecks(page, { flat, noSkip, least = 5 } = {}) {
+  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) }), WORDS = ".cpl-band-mast .cplh-in :is(a,button,summary,.cplh-theme>span,.sv-line,#simpleOnOff,[role=status]):not(.cplh-panel *)";
   for (const width of [1440, 1024, 800, 390, 320]) {
     await page.setViewportSize({ width, height: 900 }); await page.mouse.move(width / 2, 890); await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await page.waitForTimeout(150);
     const words = await page.evaluate((q) => Array.from(document.querySelectorAll(q)).filter((e) => e.getClientRects().length).map((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(), on = e.getAttribute("aria-pressed") === "true";
       const line = c.textDecorationLine + (c.textDecorationLine === "none" ? "" : " " + c.textDecorationColor), gold = getComputedStyle(document.querySelector(".cpl-band-mast")).getPropertyValue("--band-gold").trim();
       const probe = document.createElement("i"); probe.style.color = gold; document.body.appendChild(probe); const want = on ? "underline " + getComputedStyle(probe).color : "none"; probe.remove();
-      return { says: e.textContent.trim(), ink: c.color.match(/[\d.]+/g).slice(0, 3).map(Number), x: r.left, y: r.top, w: r.width, h: r.height, plain: line === want && parseFloat(c.borderTopWidth) === 0 && parseFloat(c.borderBottomWidth) === 0 && /^rgba\(0, 0, 0, 0\)$/.test(c.backgroundColor), act: /^(A|BUTTON|SUMMARY)$/.test(e.tagName) }; }), WORDS);
+      let own = null; for (let g = e; !own && !g.matches(".cplh-in"); g = g.parentElement) if (/^rgb\(/.test(getComputedStyle(g).backgroundColor)) own = getComputedStyle(g).backgroundColor.match(/[\d.]+/g).map(Number);
+      return { says: e.textContent.trim(), ink: c.color.match(/[\d.]+/g).slice(0, 3).map(Number), own, x: r.left, y: r.top, w: r.width, h: r.height, plain: !!e.closest("#simpleBtn") || line === want && parseFloat(c.borderTopWidth) === 0 && parseFloat(c.borderBottomWidth) === 0 && /^rgba\(0, 0, 0, 0\)$/.test(c.backgroundColor), act: /^(A|BUTTON|SUMMARY)$/.test(e.tagName) }; }), WORDS);
     const join = await page.evaluate(() => document.querySelector(".cpl-band-mast").getBoundingClientRect().bottom), reach = await page.evaluate(() => { const b = document.querySelector(".cpl-band-below"); return b && parseFloat(getComputedStyle(b).borderTopWidth); });
     const room = { masthead: join, "the band behind it": reach, over: Math.min(...words.map((w) => w.y)), under: join - Math.max(...words.map((w) => w.y + w.h)) };
     say(width + (flat ? "px: the masthead stands alone" : "px: the band reaches up by the masthead's whole height") + ", and there is room over and under the words", (flat ? reach === null : reach !== null && Math.abs(join - reach) < 0.5) && room.over >= 8 && room.under >= 8, room);
@@ -112,7 +114,7 @@ async function mastheadChecks(page, { flat, noSkip } = {}) {
     const read = await page.evaluate(async ([png, all, at]) => {
       const img = new Image(); img.src = "data:image/png;base64," + png; await img.decode(); const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d"); g.drawImage(img, 0, 0);
       const W = img.width, d = g.getImageData(0, 0, W, img.height).data, lin = (v) => (v /= 255) <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4), lum = (r, gr, b) => 0.2126 * lin(r) + 0.7152 * lin(gr) + 0.0722 * lin(b);
-      const low = all.map((w) => { const ink = lum(...w.ink); let min = 99; for (let y = Math.floor(w.y); y < w.y + w.h; y++) for (let x = Math.floor(w.x); x < w.x + w.w; x++) { const i = (y * W + x) * 4, on = lum(d[i], d[i + 1], d[i + 2]); min = Math.min(min, (Math.max(ink, on) + 0.05) / (Math.min(ink, on) + 0.05)); } return { says: w.says, ratio: +min.toFixed(2) }; }).sort((a, b) => a.ratio - b.ratio)[0];
+      const low = all.map((w) => { const ink = lum(...w.ink), own = w.own && lum(...w.own); let min = 99; if (w.own) min = (Math.max(ink, own) + 0.05) / (Math.min(ink, own) + 0.05); else for (let y = Math.floor(w.y); y < w.y + w.h; y++) for (let x = Math.floor(w.x); x < w.x + w.w; x++) { const i = (y * W + x) * 4, on = lum(d[i], d[i + 1], d[i + 2]); min = Math.min(min, (Math.max(ink, on) + 0.05) / (Math.min(ink, on) + 0.05)); } return { says: w.says, ratio: +min.toFixed(2) }; }).sort((a, b) => a.ratio - b.ratio)[0];
       // How far a row stands from the rows two above and two below it, over the whole width: a line crosses all of it, the seal's drawing only a part.
       const step = (y) => { let sum = 0; for (let x = 0; x < W; x++) { let far = 0; for (let k = 0; k < 3; k++) far = Math.max(far, Math.abs(d[(y * W + x) * 4 + k] - (d[((y - 2) * W + x) * 4 + k] + d[((y + 2) * W + x) * 4 + k]) / 2)); sum += far; } return sum / W; };
       const y = Math.round(at), here = Math.max(...[-2, -1, 0, 1, 2].map((o) => step(y + o))), near = []; for (let o = 4; o < 25; o++) near.push(step(y - o), step(y + o));
@@ -121,16 +123,44 @@ async function mastheadChecks(page, { flat, noSkip } = {}) {
     }, [shot, words, join]);
     if (flat) say(width + "px: the masthead is one plain blue from edge to edge", read.odd === 0 && read.blue[2] > read.blue[0] + 60, { blue: read.blue, "pixels of another color": read.odd });
     else say(width + "px: the masthead and the band under it are one blue, with no line between them", read.here <= read.near + 0.5, { join: read.here, "rows near it": read.near });
-    say(width + "px: every word in it stands at 4.5 to 1 on what lies behind it", words.length >= 5 && read.low.ratio >= 4.5, { words: words.length, lowest: read.low });
+    say(width + "px: every word in it stands at 4.5 to 1 on what lies behind it", words.length >= least && read.low.ratio >= 4.5, { words: words.length, lowest: read.low });
     const odd = words.filter((w) => !w.plain || (w.act && w.h < 24)).map((w) => w.says); say(width + "px: a word at rest is a word alone, 24px tall, with gold under the chosen theme", odd.length === 0, odd);
   }
-  const line = (q) => page.evaluate((q) => getComputedStyle(document.querySelector(q)).textDecorationLine, q), DARK = '.cpl-band-mast [data-cplh-theme]:not([aria-pressed="true"])';
+  const line = (q) => page.evaluate((q) => getComputedStyle(document.querySelector(q)).textDecorationLine, q), DARK = '.cpl-band-mast :is([data-cplh-theme]:not([aria-pressed="true"]),#pdf-btn)';
   await page.setViewportSize({ width: 1280, height: 900 }); await page.hover(DARK); const over = await line(DARK); await page.mouse.move(640, 890);
-  await page.evaluate(() => { document.activeElement.blur(); }); await page.focus(".cpl-band-mast .cplh-name"); await page.keyboard.press("Tab"); const ring = await page.evaluate(() => { const c = getComputedStyle(document.activeElement); return [document.activeElement.matches(".cpl-band-mast .cplh-end :is(a,button)"), c.textDecorationLine, c.outlineStyle !== "none" && parseFloat(c.outlineWidth) >= 2]; });
+  await page.evaluate(() => { document.activeElement.blur(); }); await page.focus(await page.isVisible("#simpleBtn") ? "#simpleBtn" : ".cpl-band-mast .cplh-name"); await page.keyboard.press("Tab"); const ring = await page.evaluate(() => { const c = getComputedStyle(document.activeElement); return [document.activeElement.matches(".cpl-band-mast .cplh-end :is(a,button)"), c.textDecorationLine, c.outlineStyle !== "none" && parseFloat(c.outlineWidth) >= 2]; });
   say("a word takes a line under the pointer, and a line and a ring at keyboard focus", over === "underline" && ring[0] && ring[1] === "underline" && ring[2], { pointer: over, focus: ring });
   if (!noSkip) await page.focus('body a[href^="#"]'); const skip = noSkip ? [] : await page.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(); return [0.1, 0.5, 0.9].map((k) => { const on = document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2); return on === e ? "itself" : on && on.textContent.trim().slice(0, 30); }); });
   if (!noSkip) say("the skip link stands over the masthead's words when the keyboard reaches it", skip.length === 3 && skip.every((x) => x === "itself"), skip);
   return out.concat(await resourceLinksChecks(page));
+}
+// The funding page with Simple view on for every reader, as the live setting has it.
+async function seedSimpleView(page) {
+  await page.evaluate(() => { const T = window.CPL_FUNDING_TAB; T._setShared({ participationDeadline: "2099-11-01", simpleViewLive: true }); T.render(); window.CPL_REPAINT(); });
+  await page.waitForSelector("#simpleBtn", { state: "visible", timeout: 20000 }); await page.waitForTimeout(400);
+}
+/* The funding page's Simple view switch in the blue masthead (funding-model/simple_view.js), on and off: between the name and the links, on a line of its own in a narrower window, and beside
+   Ask Sierra's open bar. Its edge and its knob stand at 3 to 1, a press moves neither the switch nor the title under it, and the list opens right under Resource Links. */
+async function simpleSwitchChecks(page) {
+  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) });
+  const at = () => page.evaluate(() => {
+    const el = (q) => document.querySelector(q), head = el("header.cplh"), btn = el("#simpleBtn"), knob = el("#simpleBtn .sv-knob"), rgb = (v) => v.match(/[\d.]+/g).map(Number), css = (e, k) => getComputedStyle(e)[k];
+    const lum = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }, ratio = (a, b) => +((Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05)).toFixed(1);
+    const under = (e) => { for (; e !== head; e = e.parentElement) if (/^rgb\(/.test(css(e, "backgroundColor"))) break; return rgb(css(e, "backgroundColor")).slice(0, 3); }, box = (e) => { const r = e.getBoundingClientRect(); return [r.left, r.top].map(Math.round).join(); };
+    return { on: btn.getAttribute("aria-pressed"), switch: box(btn), title: box(el("#page-title")), edge: ratio(rgb(css(btn, "borderTopColor")).slice(0, 3), under(btn.parentElement)), knob: ratio(rgb(css(knob, "backgroundColor")).slice(0, 3), under(knob.parentElement)),
+      masthead: head.getBoundingClientRect().height, band: parseFloat(css(el(".cpl-band-below"), "borderTopWidth")), row: btn.getBoundingClientRect().top < el(".cplh-end").getBoundingClientRect().bottom, side: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  const measure = async (where, row) => {
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); const a = await at(); await page.click("#simpleBtn"); await page.waitForTimeout(300); const b = await at(); await page.click("#simpleBtn"); await page.waitForTimeout(150);
+    say(where + ": the switch stands " + (row ? "between the name and the links" : "on a line of its own") + ", and the masthead is as tall as the blue behind it", [a, b].every((s) => s.row === row && Math.abs(s.masthead - s.band) < 0.5 && s.side === 0), [a, b]);
+    say(where + ": a press turns it, and moves neither the switch nor the title under it", a.on === "true" && b.on === "false" && a.switch.split(",")[1] === b.switch.split(",")[1] && a.title === b.title, [a, b].map((s) => [s.on, s.switch, s.title]));
+    say(where + ": its edge and its knob stand at 3 to 1, on and off", [a, b].every((s) => s.edge >= 3 && s.knob >= 3), [a, b].map((s) => [s.edge, s.knob]));
+    await page.click("[data-cplh-links]"); const list = await page.evaluate(() => { const w = document.querySelector("[data-cplh-links]").getBoundingClientRect(), p = document.getElementById("cplh-panel").getBoundingClientRect(); return { below: Math.round(p.top - w.bottom), left: Math.round(p.left), right: Math.round(p.right), page: document.documentElement.clientWidth }; }); await page.click("[data-cplh-links]");
+    say(where + ": the list opens right under Resource Links, inside the page", list.below >= 0 && list.below <= 16 && list.left >= 0 && list.right <= list.page, list);
+  };
+  for (const width of [1440, 1057, 1056, 390, 320]) { await page.setViewportSize({ width, height: 900 }); await measure(width + "px", width > 1056); }
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.click(".sbar-chip"); await page.waitForSelector(".sbar-open"); await measure("1440px beside Ask Sierra's bar", false); await page.click(".sbar-close");
+  return out;
 }
 // The Fact Sheet's own menu on the masthead, Print or save: its two words open inside the window, a keyboard reaches them, and
 // the masthead stays as tall as the blue behind it is drawn for.
@@ -4055,7 +4085,31 @@ module.exports = {
     file: "funding-model/index.html",
     title: "Funding model explainer (public)",
     mayHideBelow: [],
-    keyboard: async (page) => resourceLinksChecks(page),
+    /* COBI's blue masthead since 2026-12-31: the name, Resource Links, PDF and Collapse all. */
+    keyboard: async (page) => mastheadChecks(page, { least: 4 }),
+  },
+  /* With its Simple view switch, as every reader meets the page (simpleViewLive, on since 2026-11-25). The setting comes
+     from the live store, which no target reads, so it is set here. */
+  "funding-model-simple": {
+    file: "funding-model/index.html",
+    title: "Funding model explainer with its Simple view switch, on",
+    widths: [320, 390, 768, 1024, 1280, 1440],
+    mayHideBelow: [],
+    seed: (page) => seedSimpleView(page),
+    keyboard: async (page) => (await mastheadChecks(page)).concat(await simpleSwitchChecks(page)),
+  },
+  /* What is CPL? pressed in this page's own list. */
+  "funding-model-what-is-cpl": {
+    file: "funding-model/index.html",
+    title: "Funding model explainer, What is CPL? and the common terms",
+    widths: [390, 1280],
+    settle: 1200,
+    mayHideBelow: [],
+    seed: async (page) => {
+      await seedSimpleView(page); await page.waitForSelector("#cplh-panel [data-cpllk]", { state: "attached", timeout: 20000 });
+      for (const word of ["[data-cplh-links]", '#cplh-panel [data-cpllk="cpl"]']) { await page.focus(word); await page.keyboard.press("Enter"); await page.waitForTimeout(400); }
+    },
+    keyboard: (page) => cplWindowChecks(page, ["Resource Links", "Resource Links", "Resource Links"]),
   },
   "funding-model-sierra": {
     file: "funding-model/index.html",

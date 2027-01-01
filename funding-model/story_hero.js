@@ -29,13 +29,9 @@
         "linear-gradient(90deg,var(--fh-wash) 0%,var(--fh-wash) 51%,var(--fh-page) 72%,var(--fh-end) 100%)}",
       // The public header standard (Sam, 2026-12-27: "the same blue header with the downlight and seal ... I don't want anything else
       // changed on the page"): the ground is library/public_band.css, and only the words' colors follow it. On paper the light ground stays.
+      // The page's own markup carries the band and its style the title's white, so both are there before the stories are (2026-12-31).
       "@media screen{:root .masthead.fh-hero.cpl-band{--fh-wash:var(--band);--fh-chip:color-mix(in srgb,var(--band) 90%,transparent);--fh-name:var(--on-band);--fh-cap:var(--on-band);--fh-head:var(--on-band);" +
-        "--fh-mark:var(--band-gold);--fh-sigglow:var(--band);--fh-plate:#FFFFFF;--fh-plpad:3px 6px}" +
-        ".cpl-band.fh-hero h1,.cpl-band.fh-hero .ver,.masthead.cpl-band.fh-hero .mh-update{color:var(--on-band)}" +
-        // The six boxes keep their own white ground. A pressed one was told by its navy edge, which the blue swallows, so on the band it takes a
-        // white ring clear of the box; the keyboard's ring is white here too (the blue one reads 2.8 to 1 on this ground).
-        ".cpl-band.fh-hero .sv-card[aria-pressed=\"true\"]{box-shadow:0 0 0 2px var(--band),0 0 0 4px var(--on-band)}" +
-        ".cpl-band.fh-hero :is(.sv-card,.fh-pause,a,button):focus-visible{outline-color:var(--on-band)}}",
+        "--fh-mark:var(--band-gold);--fh-sigglow:var(--band);--fh-plate:#FFFFFF;--fh-plpad:3px 6px}}",
       "@media screen and (max-width:760px){.cpl-band.fh-hero .fh-photo{background:none}.cpl-band.fh-hero .fh-slide::after{content:none}" +
         ".cpl-band.fh-hero .fh-slide{-webkit-mask:linear-gradient(to right,#000 62%,transparent);mask:linear-gradient(to right,#000 62%,transparent)}}",
       ".fh-hero .head{display:grid;grid-template-columns:58% 42%;grid-template-areas:'text photo' 'sig photo';grid-template-rows:auto 1fr;" +
@@ -143,7 +139,7 @@
     var sec = doc.querySelector("section.masthead"), head = sec && sec.querySelector(".head");
     if (!head || head.querySelector(".fh-photo")) return false;
     css();
-    sec.classList.add("fh-hero", "cpl-band");
+    sec.classList.add("fh-hero");
     if ((stories || []).some(function (p) { return p && p.logo; })) sec.classList.add("fh-logos");
     head.insertAdjacentHTML("beforeend",
       '<div class="fh-photo" id="fh-photo"><span class="fh-markwrap" aria-hidden="true"><span class="fh-mark"></span></span>' +

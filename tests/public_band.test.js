@@ -35,12 +35,12 @@ const dim = /::before\{content:"";position:absolute;inset:0;z-index:-1;pointer-e
 check("(3) the shade under words that cross the light lies over that light", !!dim && dim[3] === light[3] && +dim[1] > +light[1] && +dim[2] > +light[2] && /isolation:isolate/.test(over), over);
 check("(3) and a header that sets its own position keeps it", over.startsWith(":where(.cpl-band-words){position:relative}"), over.slice(0, 80));
 check("(1) with no light on the floor the build stops and says so", says({ band: Object.assign({}, K, { sealed: () => "background-image:url(x)" }) }).includes("LIGHT.band.land"));
-// Every public page on the standard: the stylesheet it links, and the header that carries the class, in its markup (tag) or in the script that draws it (header).
+// Every public page on the standard: the stylesheet it links, and the header that carries the class in its markup (tag).
 // A Library piece takes it from library/piece_header.js, which adds the link and the class together; the veteran map loads nothing, so the file is written into it, seal and all.
 const SEAL64 = "url(data:image/svg+xml;base64," + fs.readFileSync(path.join(ROOT, "commons_seal.svg")).toString("base64") + ")";
 const INSIDE = css.replace(/url\(\.\.\/commons_seal\.svg\)/g, "var(--band-seal)").replace(".cpl-band{--band:", ":root{--band-seal:" + SEAL64 + ";--band:");
 const PAGES = [
-  { page: "funding-model/index.html", link: "../library/public_band.css", header: "funding-model/story_hero.js", adds: /classList\.add\("fh-hero"[^)]*\)/g },
+  { page: "funding-model/index.html", link: "../library/public_band.css", tag: /<section class="masthead[^>]*>/g },
   { page: "library/index.html", link: "./public_band.css", tag: /<section class="hero[^>]*>/g },
   { page: "library/adopt/index.html", link: "../public_band.css", tag: /<section class="hero[^>]*>/g },
   { page: "library/adopt/evidence/index.html", link: "../../public_band.css", tag: /<[a-z]+ class="[^"]*\bev-band\b[^>]*>/g },
@@ -56,7 +56,7 @@ const PAGES = [
 ];
 PAGES.forEach((p) => {
   check("(4) " + p.page + (p.link ? " links the shared band" : " brings the shared band in"), read(p.page).includes(p.has || '<link rel="stylesheet" href="' + p.link + '">'));
-  const adds = (read(p.header || p.page) + (p.also ? read(p.also) : "")).match(p.adds || p.tag) || [];
+  const adds = (read(p.page) + (p.also ? read(p.also) : "")).match(p.tag) || [];
   check("(4) " + p.page + " puts it on its header, wherever the header is drawn", adds.length > 0 && adds.every((a) => /\bcpl-band\b/.test(a)), adds);
 });
 // Every piece in the Library has a header piece_header.js knows, and loads the script that brings it (sierra/sidebar.js). One is a sketch of CPL Pathways with no header of its own.
@@ -115,11 +115,11 @@ const weight = (sel) => {
   return sum + take(/::[\w-]+/g) + 1e6 * take(/#[\w-]+/g) + 1e3 * take(/\[[^\]]*\]|:[\w-]+(\([^)]*\))?|\.[\w-]+/g) + take(/[a-z][\w-]*/gi);
 };
 const fits = (media, px) => media.every((m) => m.split(",").some((one) => !/print|prefers|forced/.test(one) &&
-  [...one.matchAll(/\((min|max)-width:\s*(\d+)px\)/g)].every(([, end, at]) => end === "min" ? px >= +at : px <= +at)));
+  [...one.matchAll(/\((min|max)-width:\s*([\d.]+)(px|rem)\)/g)].map(([, end, at, unit]) => [end, at * (unit === "rem" ? 16 : 1)]).every(([end, at]) => end === "min" ? px >= at : px <= at)));
 // Every rule that reaches a part of the page as it stands now, with the widths it asks for.
 const reach = (d) => {
   const out = []; let turn = 0;
-  const walk = (rules, media) => { for (const r of rules) if (r.selectorText) { turn++; split(r.selectorText).forEach((sel) => { const [, on, part = ""] = /^(.*?)(::[\w-]+)?$/.exec(sel), rank = weight(sel) * 1e4 + turn;
+  const walk = (rules, media) => { for (const r of rules) if (r.selectorText) { turn++; split(r.selectorText.replace(/\s+/g, " ")).forEach((sel) => { const [, on, part = ""] = /^(.*?)(::[\w-]+)?$/.exec(sel), rank = weight(sel) * 1e4 + turn;
     d.querySelectorAll(on || "*").forEach((el) => out.push({ el, part, media, rank, style: r.style })); }); } else if (r.cssRules) walk(r.cssRules, r.media ? media.concat(r.media.mediaText) : media); };
   [...d.styleSheets].forEach((sheet) => walk(sheet.cssRules, [])); return out;
 };
@@ -192,12 +192,12 @@ const unlike = (night, day) => [...new Set([...night.keys(), ...day.keys()])].fi
   // (6) The blue masthead. Sam, 2026-12-31, on a picture of the Credential Catalog: "mock looks good, but I prefer the blue masthead background we are using for
   // cobi front page rather than the white masthead with the CPL Initiative logo...just looks simpler and less distracting". A page takes it with two classes,
   // cpl-band-mast on its header and cpl-band-below on the band under it, and this reads every page that has either. A line at the join and a word's contrast
-  // need a painted page: `npm run a11y public-adopt public-library public-adopt-evidence fact-sheet` measures those.
+  // need a painted page: `npm run a11y public-adopt public-library public-adopt-evidence fact-sheet funding-model funding-model-simple` measures those.
   const RULED = ["library/index.html", "library/adopt/index.html", "library/adopt/evidence/index.html"], CO = "https://www.cccco.edu/about-us/chancellors-office/divisions/educational-services-and-support/credit-for-prior-learning/";
   const htmls = [...new Set(RULED.concat(PAGES.map((p) => p.page).filter((f) => /\.html$/.test(f)), pieces.map((x) => "library/" + x + "/index.html")))];
   const classed = (f) => /class="[^"]*\bcpl-band-(?:mast|below)\b/.test(read(f)), masted = htmls.filter(classed);
-  const WEAR = RULED.concat("fact-sheet/index.html");   // the pages that bring it in their own markup; a Library piece takes it from piece_header.js
-  check("(6) the Library's front page, the Catalog, its evidence page and the Fact Sheet have the blue masthead", WEAR.every((f) => masted.includes(f)), WEAR.filter((f) => !masted.includes(f)));
+  const WEAR = RULED.concat("fact-sheet/index.html", "funding-model/index.html");   // the pages that bring it in their own markup; a Library piece takes it from piece_header.js
+  check("(6) the Library's front page, the Catalog, its evidence page, the Fact Sheet and the funding page have the blue masthead", WEAR.every((f) => masted.includes(f)), WEAR.filter((f) => !masted.includes(f)));
   const LINKED = /<link rel="stylesheet" href="[^"]*public_band\.css">/, sheet = (text) => () => "<style>" + text + "</style>";
   // A page with the sheets it links from this site written in where it links them, so what its own say of the masthead is read with the shared one.
   const whole = (page, f) => page.replace(/<link rel="stylesheet" href="(\.[^"?#]+\.css)">/g, (all, href) => sheet(read(path.posix.join(path.posix.dirname(f), href)))());
@@ -248,6 +248,16 @@ const unlike = (night, day) => [...new Set([...night.keys(), ...day.keys()])].fi
     const into = reach(plain).filter((r) => r.el.closest(".cplh")), hit = into.filter((r) => r.el.closest(".cplh-panel"));
     check("⭐ (6) " + f + ": no rule of the masthead reaches into the list that Resource Links opens", into.length > 20 && hit.length === 0, [into.length, hit.slice(0, 3).map((r) => r.el.outerHTML.slice(0, 80))]);
   });
+  // The funding page's Simple view switch makes its masthead taller, and simple_view.js says how tall, to the header and the band alike. The page's own script draws it here.
+  { const f = "funding-model/index.html", { window: v } = new JSDOM(whole(read(f), f), { runScripts: "outside-only" }), at = v.document, [head, band, spot] = ["header.cplh", ".cpl-band-below", "#svCenter"].map((q) => at.querySelector(q));
+    v.CPL_FUNDING_TAB = { simplePackageShown: () => true, condCards: () => [], condFilter: () => "" }; v.eval(read("funding-model/simple_view.js"));
+    const look = (px, bar) => { at.documentElement.classList.toggle("sbar-open", !!bar); const got = given(reach(at), px), tall = [head, band].map((el) => part(got, el)["--band-mast"].v.replace(/\s+/g, "")), own = part(got, spot);
+      return { tall: tall[0], same: tall[0] === tall[1] && said(got, band, part(got, band)["margin-top"].v).replace(/\s+/g, "") === "calc(-1*" + said(got, band, tall[1]).replace(/\s+/g, "") + ")", line: (own.order || {}).v === "3" && (own["flex-basis"] || {}).v === "100%" }; };
+    const wide = [1440, 1057].map((px) => look(px)), slim = [1056, 390].map((px) => look(px)).concat(look(1440, true));
+    check("⭐ (6) with its Simple view switch the funding page's band still reaches up by the masthead's own height", !spot.hidden && [...wide, ...slim].every((x) => x.same), [wide, slim]);
+    check("(6) the switch stands between the name and the links, and takes a line of its own at 66rem and under, or beside Ask Sierra's bar", wide.every((x) => !x.line && x.tall === "5.75rem") && slim.every((x) => x.line && x.tall === "calc(clamp(3rem,var(--band-two),4.75rem)+4.5rem)"), [wide, slim]);
+    const sets = reach(at).filter((r) => r.el === band && r.style.getPropertyValue("--band-mast")), forced = sets.filter((r) => r.media.some((m) => m.includes("forced-colors")));
+    check("(6) and in a contrast theme its band stays under the masthead, the switch there or not", forced.length === 2 && Math.max(...forced.map((r) => r.rank)) === Math.max(...sets.map((r) => r.rank)) && forced.every((r) => r.style.getPropertyValue("--band-mast") === "0px"), forced.map((r) => r.style.cssText)); }
   const acts = css.split("\n").filter((l) => l.startsWith(":root .cpl-band-mast.cpl-band-mast .cplh-in :is(a,button):not(.cplh-panel *)"));
   check("(6) the line comes back under the pointer and at keyboard focus, and the keyboard's ring is white and drawn whole", acts.some((l) => l.endsWith(":is(:hover,:focus-visible){text-decoration:underline}")) && acts.some((l) => l.endsWith(":focus-visible{outline:2px solid var(--on-band);outline-offset:2px}")), acts);
   // Read from the file's own text: jsdom drops a min-width that holds a clamp().

@@ -486,7 +486,16 @@ check("the status line is empty on a successful paint",
         doc.querySelectorAll("#cplh-panel .cplh-nav a").length === 5 &&
         !doc.querySelector('#cplh-panel a[href*="/library/"]');
     })());
+  // What is CPL? and Common terms come from the shared file (Sam, 2026-12-31). The word asks for those two and never for the
+  // whole shared list ("all"), which holds the CPL Library, off this page's list since 2026-10-26.
+  check("Resource Links takes What is CPL? and Common terms from the shared file, and no more",
+    /<script src="\.\.\/resource_links\.js" defer><\/script>/.test(html) && doc.querySelector("[data-cplh-links]").getAttribute("data-cplh-links") === "");
   const print = (html.match(/@media print\{[\s\S]*?\n\}/) || [""])[0];
+  // On screen the masthead names the initiative in words (Sam, 2026-12-31). The saved PDF keeps the logo it had, on its light ground.
+  check("on paper the logo stands where the name is on screen, the same link, and on screen it is not drawn",
+    !!doc.querySelector('a.cplh-name > img.cplh-paper[alt*="Credit for Prior Learning Initiative"]') && !!doc.querySelector("a.cplh-name > span") &&
+    /\.cplh-name span\{display:none\}/.test(print) && /\.cplh-paper\{display:block; height:34pt;/.test(print) &&
+    /\n\.cplh-paper\{display:none\}/.test(html.slice(0, html.indexOf("@media print{"))));
   // Landscape (Sam, 2026-10-15: "If you need to use horizontal layout, that's fine").
   check("the print stylesheet exists and sets a landscape page box",
     /@page\{size:letter landscape/.test(print));

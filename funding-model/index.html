@@ -55,11 +55,11 @@
    explainer-defines-only-its-own-tokens): on :root they painted its header
    navy behind body-colored text, 1.13:1 (npm run a11y, 2026-10-01). So they
    are defined only where this page's own chrome and the Ask Sierra side bar read them.
-   The public header (.cplh) holds the Simple view switch, and the count cards and the line under the header
-   paint with --seal-blue too (simple_view.js). The header moved from .masthead to .cplh with the public header,
-   so the switch read an undefined token and drew white on white: there, but invisible (Sam, 2026-11-25:
-   "the simple view toggle is not longer showing on the masthead"). */
-.masthead, .cplh, .sv-cards, .sv-line, .sbar, .sbar-chip{
+   The count cards paint with --seal-blue too (simple_view.js). The Simple view switch read it until 2026-12-31;
+   on the blue masthead it paints with the band's own two colors, --band and --on-band
+   (../library/public_band.css). It once read a token its place did not define and drew white on white: there,
+   but invisible (Sam, 2026-11-25: "the simple view toggle is not longer showing on the masthead"). */
+.masthead, .sv-cards, .sbar, .sbar-chip{
   --seal-blue:#082B61; --on-accent:#FFFFFF; --surface:var(--surface-opaque);
 }
 /* The Ask Sierra side bar (../sierra/sidebar.js; Sam, Open Asks Sheet 126 card 1) paints with these, mapped onto
@@ -112,7 +112,7 @@ a{color:var(--cobalt); text-decoration:none; text-underline-offset:2px}
 :is(#cplFundingMount,body) .cplfund-repword[aria-expanded="true"]{text-decoration-line:underline}
 :focus-visible{outline:2px solid var(--focus-ring); outline-offset:3px; border-radius:3px}
 .skip{position:absolute; left:-9999px; top:0; background:var(--surface-opaque); color:var(--cobalt);
-  padding:10px 16px; border:1px solid var(--border-strong); border-radius:0 0 6px 0; z-index:20; font-weight:600}
+  padding:10px 16px; border:1px solid var(--border-strong); border-radius:0 0 6px 0; z-index:60; font-weight:600}  /* over the masthead's words, at 50 */
 .skip:focus{left:0}
 
 /* ── the controls (Sam, 2026-10-01: the Fact Sheet's layout; 2026-10-09: in
@@ -139,36 +139,34 @@ a{color:var(--cobalt); text-decoration:none; text-underline-offset:2px}
 .btn.nct-go:is(:hover,:focus-visible){background:var(--cobalt); text-decoration:underline}
 .nct-chip{display:inline-block; border:1px solid var(--cobalt); border-radius:4px; padding:1px 6px; margin:0 4px 4px 0; font-size:.8rem}
 
-/* ── the public header (the library's): the CPL Initiative lockup to the
-   Chancellor's Office CPL page, and the way out to the public CPL pages ── */
+/* ── the public header: COBI's blue masthead, with no logo (Sam, 2026-12-31: "I prefer the blue masthead background
+   we are using for cobi front page rather than the white masthead with the CPL Initiative logo...just looks simpler
+   and less distracting"). The initiative's name in words opens the Chancellor's Office CPL page, then the Simple view
+   switch, Resource Links and this page's controls. How it looks on screen is ../library/public_band.css; the rules
+   here place it on this page, and draw it on paper, which keeps the light ground and the logo. ── */
 .mh-update{margin:10px 0 0; font-weight:700; color:var(--seal-blue)}
 .cplh{background:var(--surface-opaque); border-bottom:1px solid var(--header-line); color:var(--text-body); font-size:.95rem; line-height:1.4}
-.cplh-in{position:relative; min-height:76px; padding-block:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 32px}
-.cplh-logo{display:inline-flex; min-height:24px}
-.cplh-logo img{display:block; height:54px; width:auto; max-width:100%}
-.cplh-nav a{display:inline-flex; align-items:center; min-height:24px; color:var(--cobalt); font-weight:400; text-underline-offset:3px}
+.cplh-in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between}
+.cplh-name{display:inline-flex; min-height:24px}
+.cplh-paper{display:none}
+.cplh-nav li > :is(a,button[data-cpllk]){display:inline-flex; align-items:center; min-height:24px; color:var(--cobalt); font-weight:400; text-underline-offset:3px}
 /* Sam, 2026-10-26, on a screenshot of this page: "put all the links in the header in one
    Resource Links drop down. Collapse all link should be the one furthest right and pdf just to
    the left of it", and the row under the title (Collapse all, PDF, the version) moves up here.
    Resource Links opens the library's list, each link with a line in gray saying what it is
    (--text-muted on --surface-opaque). The page's controls follow it, Collapse all last. */
-.cplh-end{display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; min-width:0}
-.cplh-links .btn[aria-expanded="true"]{color:var(--seal-blue); text-decoration:underline 2px}
-.cplh-panel{position:absolute; z-index:60; top:100%; right:clamp(16px,4vw,28px); width:min(38rem, calc(100% - 2*clamp(16px,4vw,28px))); margin-top:1px; padding:6px 18px; background:var(--surface-opaque); border:1px solid var(--border-strong); border-radius:4px}
+.cplh-end{display:flex; flex-wrap:wrap; align-items:baseline}
+.cplh-panel{position:absolute; z-index:60; top:100%; right:var(--cplh-side); width:min(38rem, calc(100% - 2*var(--cplh-side))); margin-top:1px; padding:6px 18px; background:var(--surface-opaque); border:1px solid var(--border-strong); border-radius:4px}
 .cplh-panel[hidden]{display:none}
 .cplh-nav{margin:0; padding:0; list-style:none}
 .cplh-nav li{display:grid; grid-template-columns:11rem minmax(0,1fr); gap:2px 16px; align-items:baseline; margin:0; padding:9px 0; border-top:1px solid var(--border)}
 .cplh-nav li:first-child{border-top:0}
 .cplh-desc{color:var(--text-muted); font-size:.9rem}
-@media (max-width:560px){ .cplh-logo img{height:40px} .cplh-nav li{grid-template-columns:minmax(0,1fr)} }
-/* A phone's header (Sam, 2026-10-29: "If you can tighten things up on mobile view so header
-   doesn't take so much real estate"): a smaller lockup and the version and the four words
-   in short rows. The title block's air is halved below, after its own rules. */
-@media (max-width:560px){
-  .cplh-in{min-height:0; padding-block:6px; gap:2px 16px}
-  .cplh-logo img{height:34px}
-  .cplh-end{gap:0 16px}
-}
+@media (max-width:560px){ .cplh-nav li{grid-template-columns:minmax(0,1fr)} }
+/* The words stand on the hero's own edges (story_hero.js), so the name and the title start at one line. */
+.cplh{--cplh-side:clamp(16px,2vw,40px)}
+@media (max-width:760px){ .cplh{--cplh-side:clamp(16px,4vw,40px)} }
+@media screen{ .cplh .cplh-in{max-width:none; padding-inline:var(--cplh-side)} }
 
 /* ── masthead: the title over the library's gold rule, the controls beneath ── */
 .masthead{background:transparent}
@@ -183,16 +181,16 @@ a{color:var(--cobalt); text-decoration:none; text-underline-offset:2px}
 .ver{margin:0; font-size:.8rem; color:var(--text-muted); white-space:nowrap; font-variant-numeric:tabular-nums}
 .ver abbr{text-decoration:none}
 /* The As of label sits on the Resource Links words' baseline (Sam, 2026-11-24): one baseline, one line box. */
-.cplh-end{align-items:baseline}
 .cplh-end > .ver:not([hidden]){display:inline-flex; align-items:center; min-height:24px; line-height:1.2; padding:2px 0; box-sizing:border-box}
 .mh-row{margin-top:0}
-.mh-actions{display:flex; flex-wrap:wrap; align-items:center; gap:4px 22px}
-.mh-actions .btn, .mh-actions .btn.primary, .cplh-links .btn{
-  background:none; border:0; border-radius:2px; padding:2px 0; min-height:24px;
-  color:var(--cobalt); font-size:.95rem; font-weight:400;
-  text-decoration:none; text-underline-offset:3px}
-.mh-actions .btn:is(:hover,:focus-visible), .mh-actions .btn.primary:is(:hover,:focus-visible), .cplh-links .btn:is(:hover,:focus-visible){
-  background:none; color:var(--seal-blue); text-decoration:underline 2px}
+.mh-actions{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 24px}
+.mh-actions .btn, .cplh-links .btn{border-radius:2px; font-size:.95rem}  /* white words, by ../library/public_band.css */
+/* On the blue the title and its note are white. The cards keep their own white ground: a pressed one is told by its navy edge, which
+   the blue swallows, so there it takes a white ring clear of the box. */
+@media screen{
+  .masthead.cpl-band :is(h1,.mh-update){color:var(--on-band)}
+  .masthead.cpl-band .sv-card[aria-pressed="true"]{box-shadow:0 0 0 2px var(--band),0 0 0 4px var(--on-band)}
+}
 /* A phone's title block (Sam, 2026-10-29: "tighten things up on mobile view"): its air halved. */
 @media (max-width:560px){
   .masthead{padding-block:6px}
@@ -426,8 +424,9 @@ ul.timing li.open{font-style:italic; color:var(--text-muted)}
   /* the action bar (with Ask Sierra in it) and the Contents are screen
      navigation; the PDF opens every fold instead */
   .skip, .mh-actions, #contents, #live-status, .cplh-links, .cplh-panel, .cplh-end > .ver{display:none}
-  .cplh-in{min-height:0; padding-block:0 4pt}
-  .cplh-logo img{height:34pt}
+  .cplh-in{padding-block:0 4pt}
+  .cplh-name span{display:none}
+  .cplh-paper{display:block; height:34pt; width:auto; max-width:100%}
   .head{padding-block:4pt 10pt}
   .title-accent{margin:6pt 0 0}
   body{background:var(--print-paper); background-image:none; font-size:10.5pt; line-height:1.45}
@@ -493,30 +492,33 @@ section[hidden], #contents[hidden]{display:none}
 <a class="skip" href="#start">Skip to the explanation</a>
 
 <!-- ── THE MASTHEAD (Sam, 2026-10-09, on a screenshot: "Let's clean up the
-     explainer page formatting a bit"). The CPL Initiative's lockup replaces the
-     colleges' logo; the title drops "How It Works"; the eyebrow and the draft,
-     scenario and window tags go. Since 2026-10-26 the version and the page's
-     controls sit in the public header, and Ask Sierra is the chip in the
-     window's lower-right corner (../sierra/sidebar.js; Sam: "She should open in
-     a resizable sidebar view like the other public pages"). Outside <main>, so
-     a reorder of the sections never moves it. -->
-<!-- THE PUBLIC HEADER (Sam, 2026-10-21: every public page carries the CPL
-     Initiative logo to the Chancellor's Office CPL page and the links out; the
-     library's version, 2026-10-24). The CPL Library is off this page's list
-     (Sam, 2026-10-26: "we'll just use it with our meetings with colleges and
-     agencies since it limited curated content"). The lockup moved here from beside the
-     title (Sam, 2026-10-25: the library's look). Light only, so the header
-     carries no Light and Dark words (Sam, 2026-10-25: "Let's just leave it light
-     only"). -->
-<header class="cplh" role="banner">
+     explainer page formatting a bit"). The title drops "How It Works"; the
+     eyebrow and the draft, scenario and window tags go. Since 2026-10-26 the
+     version and the page's controls sit in the public header, and Ask Sierra is
+     the chip in the window's lower-right corner (../sierra/sidebar.js; Sam: "She
+     should open in a resizable sidebar view like the other public pages").
+     Outside <main>, so a reorder of the sections never moves it. -->
+<!-- THE PUBLIC HEADER (Sam, 2026-10-21: every public page links to the
+     Chancellor's Office CPL page and carries the links out). Since 2026-12-31 it
+     is COBI's blue masthead: the initiative's name in words, where the logo was,
+     on the blue the band under it draws (library/public_band.css). On paper and
+     in a saved PDF the logo stands in their place. The CPL Library is off this
+     page's list (Sam, 2026-10-26: "we'll just use it with our meetings with
+     colleges and agencies since it limited curated content"), so the word asks
+     for What is CPL? and Common terms alone (../resource_links.js). Light only,
+     so the header carries no Light and Dark words (Sam, 2026-10-25: "Let's just
+     leave it light only"). -->
+<header class="cplh cpl-band-mast" role="banner">
   <div class="wrap cplh-in">
-    <a class="cplh-logo" href="https://www.cccco.edu/about-us/chancellors-office/divisions/educational-services-and-support/credit-for-prior-learning/" target="_blank" rel="noopener">
-      <img src="../sierra/cpl-initiative-logo-navy.png" alt="California Community Colleges Credit for Prior Learning Initiative, at the Chancellor's Office" width="1115" height="209">
+    <a class="cplh-name" href="https://www.cccco.edu/about-us/chancellors-office/divisions/educational-services-and-support/credit-for-prior-learning/" target="_blank" rel="noopener">
+      <span>Credit for Prior Learning Initiative</span>
+      <img class="cplh-paper" src="../sierra/cpl-initiative-logo-navy.png" alt="California Community Colleges Credit for Prior Learning Initiative, at the Chancellor's Office" width="1115" height="209">
     </a>
     <!-- SIMPLE VIEW (Sam, 2026-11-24): the switch, centered in the header row, on its
-         own line on a phone. Hidden until simple_view.js shows it to a signed-in
-         team member, or to every reader once the funding tab's Simple view on the
-         public page setting is on. On by default; never remembered. -->
+         own line where the row cannot hold it. Hidden until simple_view.js shows it
+         to a signed-in team member, or to every reader once the funding tab's
+         Simple view on the public page setting is on. On by default; never
+         remembered. -->
     <div class="sv-center" id="svCenter" hidden>
       <button type="button" id="simpleBtn" aria-pressed="true"><span class="sv-track" aria-hidden="true"><span class="sv-knob"></span></span>Simple view <span class="sv-onoff" id="simpleOnOff">On</span></button>
       <!-- The line under the switch, in the header (Sam, 2026-11-25: "move simple view note up below the toggle in
@@ -577,7 +579,7 @@ section[hidden], #contents[hidden]{display:none}
 })();
 </script>
 </header>
-<section class="masthead" aria-labelledby="page-title">
+<section class="masthead cpl-band cpl-band-below" aria-labelledby="page-title">
   <div class="wrap head">
     <div class="mh-text">
       <h1 id="page-title">2026-2028 CPL Initiative Funding</h1>
@@ -1848,6 +1850,7 @@ window.CPL_SIERRA_SUGGESTED = [
 ];
 </script>
 <script>window.CPL_SIERRA_SURFACE = "fact-sheet";</script>
+<script src="../resource_links.js" defer></script>
 <script src="../sierra/sidebar.js" defer></script>
 <script>
 (function () {
