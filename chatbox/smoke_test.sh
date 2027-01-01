@@ -227,6 +227,44 @@ answer_rule_must_not_match() { # [-i] regex label
   [ "${SKIP_MODE:-0}" = 1 ] && return 0   # its run() was not asked (SMOKE_MODES)
   local SMOKE_ANSWER_CHECKS=fail; answer_must_not_match "$@"
 }
+# A UNIT TOTAL IS THE CATALOG'S OR IT IS WRONG (7q). rows: the college's complete records, as
+# PostgREST returns them. Every "N units total" the answer states must be a figure one of
+# them prints (program, degree, general education or block); with no complete record none may
+# stand, which is Sam's rule that she never adds units up (sheet 29 card 4).
+answer_totals_must_be_printed() { # rows-json label
+  [ "${SKIP_MODE:-0}" = 1 ] && return 0   # its run() was not asked (SMOKE_MODES)
+  local rows="$1" label="$2" why
+  why="$(SMOKE_ANSWER="$LAST_ANSWER" SMOKE_ROWS="$rows" python3 - <<'PY'
+import json, os, re
+try:
+    rows = json.loads(os.environ["SMOKE_ROWS"])
+    assert isinstance(rows, list)
+except Exception:
+    raise SystemExit(print("the complete records did not read: " + os.environ["SMOKE_ROWS"][:120]))
+printed = set()
+def add(d):
+    for k in ("min", "max"):
+        if isinstance(d, dict) and d.get(k) is not None: printed.add(float(d[k]))
+for row in rows:
+    record = row.get("record") or {}
+    prog = record.get("program") or {}
+    add({"min": row.get("total_min"), "max": row.get("total_max")})
+    add(prog.get("degree_total")); add(prog.get("ge_units"))
+    for b in record.get("blocks") or []: add(b.get("stated"))
+text = re.sub(r"[*_]", "", os.environ["SMOKE_ANSWER"])
+N = r"(\d+(?:\.\d+)?)(?:\s*(?:-|\u2013|to)\s*(\d+(?:\.\d+)?))?"
+said = re.findall(r"\btotal(?:ing|s)?(?: units?)?(?: of| is|:)? ?" + N + r"[ -]units?", text, re.I)
+said += re.findall(N + r" units? (?:in )?total", text, re.I) + re.findall(r"\btotal units?(?: of| is|:)? ?" + N, text, re.I)
+bad = sorted({n for pair in said for n in pair if n and float(n) not in printed}, key=float)
+if bad: print("a total of %s units is on no complete record (%d read)" % (", ".join(bad), len(rows)))
+PY
+)"
+  if [ -n "$why" ]; then
+    report_answer_miss "$label: answer should NOT match /a unit total no complete record prints/ ($why)"
+  else
+    echo "  [assert ok] $label"
+  fi
+}
 # The same NOT-match, but a NEGATED phrase does not count. A framing guard asks
 # "does the answer call this a failure / report an absent college as zero"; a
 # correct answer often says the opposite in the guard's own words — 15a read
@@ -945,8 +983,9 @@ answer_must_not_match -i "rather than (as )?(substitutes|alternatives)|(are|as) 
 # row, not the function); a person's confirm sets checked only when they pass, so
 # the 32 confirmed records sit inside the set. The public reads every row (Open
 # Asks Sheet 67), so the retrieval assert is the anon key reading Mt. SAC's
-# LVN-to-RN record THROUGH THAT FILTER, and the answer assert is the old negative
-# on a college that holds no record at all.
+# LVN-to-RN record THROUGH THAT FILTER. The answer assert was a flat negative on a
+# college with no record; El Camino's Welding record has since passed the checks and
+# prints 26 to 28 units, so the assert now reads the records and allows their totals only.
 echo "===================================================================="
 echo "MODE: 7q catalog requirements for a complete record; lists for every other program"
 qrow="$(curl -sS --max-time 30 "$REST_BASE/program_requirement_records?select=control_number,catalog_year,total_min,total_max&college=eq.Mt.%20San%20Antonio%20College&control_number=eq.08086&checks-%3E%3Ecoverage=eq.true&checks-%3E%3Einvented=eq.true&checks-%3E%3Earithmetic=in.(equal,unstated)" \
@@ -955,10 +994,14 @@ case "$qrow" in
   *'"08086"'*'"2026-2027"'*) echo "  [assert ok] 7q ⭐ the anon key reads the complete LVN-to-RN record through the machine-check filter (2026-2027 catalog)" ;;
   *) echo "::error::7q ⭐ the anon key read $(printf '%s' "$qrow" | head -c 200) for Mt. SAC 08086 through the machine-check filter — expected its complete record. Check that kb/receipts/program_requirement_records_load_2026-10-04.sql was applied and that its checks pass."; fail=1 ;;
 esac
-run "7q program course list without a checked record (El Camino, Welding)" \
+run "7q program course list, totals from complete records only (El Camino, Welding)" \
   '{"query":"What courses are in the Welding program at El Camino College?","session_id":"smoke-ci","history":[]}'
 answer_must_match -i "\bWELD[ -]?[0-9]" "7q names a Welding course by number"
-answer_must_not_match -i "total(ing|s)? (of )?[0-9]+(\.[0-9]+)? units|[0-9]+(\.[0-9]+)? units (in )?total" "7q ⭐ never adds up the units for a program without a checked record — honors twins and alternatives are listed together"
+if [ "${SKIP_MODE:-0}" != 1 ]; then
+  wrows="$(curl -sS --max-time 30 "$REST_BASE/program_requirement_records?select=control_number,total_min,total_max,record&college=eq.El%20Camino%20College&program_title=ilike.*Welding*&checks-%3E%3Ecoverage=eq.true&checks-%3E%3Einvented=eq.true&checks-%3E%3Earithmetic=in.(equal,unstated)" \
+    -H "apikey: $ANON" -H "Authorization: Bearer $ANON")"
+  answer_totals_must_be_printed "$wrows" "7q ⭐ states a unit total only where a complete record prints it, and never adds one up"
+fi
 
 # ── MODE 7t: CPL on a checked program, from the ROEP display build (S327) ─────
 # Sam, 2026-10-04: CPL Pathways shows each program's CPL in three kinds and an
@@ -971,15 +1014,20 @@ answer_must_not_match -i "total(ing|s)? (of )?[0-9]+(\.[0-9]+)? units|[0-9]+(\.[
 # 16th Ironworker course and the build moved to 38.0), so the check compares
 # Sierra's table to the page, never to a number someone typed here.
 ROEP_JS="$(dirname "$0")/../cpl_pathways_roep_data.js"
-EXPECT_UP_TO="$(python3 - "$ROEP_JS" <<'PY' 2>/dev/null
+EXPECT_FIGURE="$(python3 - "$ROEP_JS" <<'PY' 2>/dev/null
 import re, sys
 s = open(sys.argv[1]).read()
 i = s.find('"key": "cerritos_42158"')
 j = s.find('"key":', i + 10)
-m = re.search(r'"display":\s*\{.*?"up_to":\s*([0-9.]+)', s[i:j if j > 0 else len(s)], re.S) if i >= 0 else None
-print(m.group(1) if m else "")
+m = re.search(r'"display":\s*\{.*?"up_to":\s*([0-9.]+)([^{}]*"total":\s*\{\s*"min":\s*([0-9.]+),\s*"max":\s*([0-9.]+))?', s[i:j if j > 0 else len(s)], re.S) if i >= 0 else None
+whole = m and m.group(2) and float(m.group(1)) == float(m.group(4)) and float(m.group(3)) < float(m.group(4))
+print((m.group(1) if m else "") + (" " + m.group(3) if whole else ""))
 PY
 )"
+EXPECT_UP_TO="${EXPECT_FIGURE%% *}"
+# The figure reaches the top of the catalog's own range (38 of 34 to 38), so CPL meets the
+# whole degree and "34–38 units" says the same thing. Empty whenever it does not.
+WHOLE_FROM="$(printf '%s' "$EXPECT_FIGURE" | sed -n 's/^[^ ]* //p' | sed 's/\.0$//; s/\./\\./g')"
 echo "===================================================================="
 echo "MODE: 7t CPL figure on a checked program (Cerritos, Field Ironworkers A.S.)"
 rrow="$(curl -sS --max-time 30 "$REST_BASE/program_requirement_records?select=control_number,up_to:display->figure->>up_to,build:display->>build&college=eq.Cerritos%20College&control_number=eq.42158" \
@@ -993,8 +1041,9 @@ esac
 run "7t CPL on a checked program (Cerritos, Field Ironworkers A.S.)" \
   '{"query":"Which courses in the Field Ironworkers A.S. degree at Cerritos College can a learner clear through credit for prior learning?","session_id":"smoke-ci","history":[]}'
 answer_must_match "\bIWAP[ -]?4[01]\.[0-9]" "7t names an Ironworker course by number"
-# The figure stands alone: "34-38 units" or "138" must not satisfy it (COBIx on #4468).
-answer_must_match "(^|[^0-9.–-])$(printf '%s' "${EXPECT_UP_TO:-x.x}" | sed 's/\.0$//; s/\./\\./g')(\.0)?([^0-9.]|$)" "7t ⭐ gives the CPL figure the display build states (up to ${EXPECT_UP_TO:-?} units, as the page shows)"
+# The figure stands alone: a range or "138" must not satisfy it (COBIx on #4468), except the
+# catalog's own range where CPL meets all of it (WHOLE_FROM).
+answer_must_match "(^|[^0-9.–-])${WHOLE_FROM:+($WHOLE_FROM(\.0)? ?(-|–|to) ?)?}$(printf '%s' "${EXPECT_UP_TO:-x.x}" | sed 's/\.0$//; s/\./\\./g')(\.0)?([^0-9.]|$)" "7t ⭐ gives the CPL figure the display build states (up to ${EXPECT_UP_TO:-?} units, as the page shows)"
 
 # Who the CPL Initiative serves (Sam, open-asks sheets 33-34, 2026-10-04): his
 # statement counts California's 116 community colleges and names Cal State LA
