@@ -8,16 +8,16 @@
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
-  "listed": 24,
-  "mids": 21,
-  "candidate_mids": 21,
+  "listed": 23,
+  "mids": 20,
+  "candidate_mids": 20,
   "skipped": {
    "not an M-ID": 563,
    "not CTE": 40416,
    "not credit": 1325,
    "shell title": 16,
    "few districts": 5975,
-   "already comparable": 1132
+   "already comparable": 1133
   }
  },
  "courses": [
@@ -135,22 +135,6 @@
   },
   {
    "rank": 8,
-   "college": "Rio Hondo College",
-   "college_read": true,
-   "code": "RDIO 104",
-   "course_title": "Radio Broadcasting",
-   "units": 3,
-   "mid": "BRDC M1007",
-   "mid_title": "Radio Broadcasting",
-   "discipline": "Broadcasting Technology",
-   "districts": 5,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 9,
    "college": "Moorpark College",
    "college_read": true,
    "code": "CD M25",
@@ -166,7 +150,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 10,
+   "rank": 9,
    "college": "Compton College",
    "college_read": true,
    "code": "ACR 125",
@@ -182,7 +166,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 11,
+   "rank": 10,
    "college": "Lassen College",
    "college_read": true,
    "code": "AJ 65",
@@ -198,7 +182,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 12,
+   "rank": 11,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 159",
@@ -214,7 +198,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 13,
+   "rank": 12,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 155S",
@@ -230,7 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 14,
+   "rank": 13,
    "college": "Chabot College",
    "college_read": true,
    "code": "DHYG 40",
@@ -246,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 15,
+   "rank": 14,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "FIRET 31",
@@ -262,7 +246,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
+   "rank": 15,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FT 332",
@@ -278,7 +262,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 17,
+   "rank": 16,
    "college": "Compton College",
    "college_read": true,
    "code": "CIS 140",
@@ -294,7 +278,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 18,
+   "rank": 17,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 14",
@@ -310,7 +294,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 19,
+   "rank": 18,
    "college": "Cypress College",
    "college_read": true,
    "code": "AT 130 C",
@@ -326,7 +310,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 20,
+   "rank": 19,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 40",
@@ -342,7 +326,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 21,
+   "rank": 20,
    "college": "Chabot College",
    "college_read": true,
    "code": "ADMJ 9954",
@@ -358,7 +342,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 22,
+   "rank": 21,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 135",
@@ -374,7 +358,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 23,
+   "rank": 22,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1102",
@@ -390,7 +374,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 24,
+   "rank": 23,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "FIRE 9007",
