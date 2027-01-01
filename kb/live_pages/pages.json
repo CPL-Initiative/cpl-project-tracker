@@ -1,57 +1,70 @@
 {
- "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
+ "about": "The College Courses list after its first nightly rebuild",
  "pages": [
   {
-   "name": "Cerritos 19166 (HIST 102)",
-   "at": "#cpl-pathways/college/Cerritos College/record/19166",
+   "name": "Barstow COUN 6",
+   "at": "#coci-lookup",
    "must": [
-    "HIST 102"
+    "Transfer Planning & Success",
+    "Barstow",
+    "This course explores the transfer process for California Community College students"
    ],
    "never": [
     "cannot reach",
     "could not reach",
     "did not load"
    ],
-   "steps": []
+   "steps": [
+    {
+     "into": "#ccl-find",
+     "type": "Transfer Planning & Success"
+    },
+    {
+     "row": "td.ccl-title",
+     "with": "Transfer Planning & Success"
+    }
+   ]
   },
   {
-   "name": "Diablo Valley 15541 (BIOSC 116)",
-   "at": "#cpl-pathways/college/Diablo Valley College/record/15541",
+   "name": "Barstow ETHN 10",
+   "at": "#coci-lookup",
    "must": [
-    "BIOSC 116"
+    "Introduction to Asian American Studies",
+    "The introductory-level course is a critical study of the Asian American experience"
    ],
    "never": [
     "cannot reach",
     "could not reach",
     "did not load"
    ],
-   "steps": []
+   "steps": [
+    {
+     "into": "#ccl-find",
+     "type": "Barstow ETHN 10"
+    },
+    {
+     "row": "td.ccl-title",
+     "with": "Introduction to Asian American Studies"
+    }
+   ]
   },
   {
-   "name": "Berkeley City 39254 (MMDI020B)",
-   "at": "#cpl-pathways/college/Berkeley City College/record/39254",
+   "name": "Citrus MUS 2",
+   "at": "#coci-lookup",
    "must": [
-    "MMDI"
+    "May 21, 2026"
    ],
    "never": [
     "cannot reach",
     "could not reach",
     "did not load"
    ],
-   "steps": []
-  },
-  {
-   "name": "Mt. San Antonio 38942 (AHIS 6)",
-   "at": "#cpl-pathways/college/Mt. San Antonio College/record/38942",
-   "must": [
-    "AHIS 6"
-   ],
-   "never": [
-    "cannot reach",
-    "could not reach",
-    "did not load"
-   ],
-   "steps": []
+   "steps": [
+    {
+     "into": "#ccl-find",
+     "type": "Citrus MUS 2"
+    }
+   ]
   }
  ]
 }
