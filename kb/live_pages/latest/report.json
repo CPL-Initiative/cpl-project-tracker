@@ -1,80 +1,56 @@
 {
- "read_at": "2027-01-01T06:31Z",
+ "read_at": "2027-01-01T08:30Z",
  "site": "https://cpl-initiative.github.io/cpl-project-tracker/",
- "pages": 4,
- "failing": 4,
+ "pages": 3,
+ "failing": 0,
  "rows": [
   {
-   "name": "Cerritos 19166 (HIST 102)",
-   "at": "#cpl-pathways/college/Cerritos College/record/19166",
+   "name": "Barstow COUN 6",
+   "at": "#coci-lookup",
    "width": 1440,
-   "ok": false,
+   "ok": true,
    "settled": true,
-   "missing": [
-    "HIST 102"
-   ],
+   "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Cerritos College View as Student College Partner Resource Links Cerritos College 222 of 312 programs have CPL to adopt. CPL counts in 17 programs. College Cerritos College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Network+ CompTIA Cerritos teaches CIS 101, CIS 170A and CIS 170B. 28 colleges give CPL. Request Adopt ASE A1: Engine Repair National Institute for Automotive Service Excellence (ASE) Cerritos teaches AUTO 110 and AUTO 111. 27 colleges give CPL. Request Adopt ASE A2: Automatic Transmission/Transaxle National Institute for Automotive Service Excellence (ASE) Cerritos teaches AUTO 120 and AUTO 202. 25 colleges give CPL. Request Adopt See all 46 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Field Ironworkers High school to a bachelor’s degree and a career 3 of 24 courses could take another credential Open the pathway Natural Sciences - General A.S. degree 36 of 85 courses could take CPL Open History A.A.-T degree 30 of 97 courses could take CPL Open Law, Public Policy, and Society A.A.-T degree 26 of 62 courses could take CPL Open English ",
+   "words": "Courses and Programs the Catalog Commons' Courses List: COCI's 142,084 local courses, banded by M-ID Progress Courses Programs 12,140 of 16,020 cards the auditor scores 0.85 or better · 61 common courses (cards) carry a discipline no seed has touched, capped at 0.79 · 4 common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology) · 3,209 common courses (cards) with a unit anomaly · 537 common courses (cards) with a blank catalog description Hide the top Common Course Reference: progress In progressLocal courses grouped into shared common courses, each named by its M-ID and mapped in SkyView. Figures read Jan 1, 12:23 AM PT. Open SkyView How it is kept: the alias chain, the re-mint playbook, TOP last in line 12,140 of 16,020 common-course cards the auditor scores 0.85 or better Recently: 78 drafted course descriptions were written again after courses moved to the card they belong on, and a draft now waits once its courses have left (PR 5725). 16,481 identities and 33,387 stand-alone courses on the canvas (the 2026-12-28 layout); 33,391 stand-alone in today's build. No decisions wait on a ruling. Needs attention 192 cards the audi",
    "picture": "01.jpg",
-   "ms": 4612,
+   "ms": 15304,
    "errors": [],
    "stopped": [],
-   "tries": 2
+   "tries": 1
   },
   {
-   "name": "Diablo Valley 15541 (BIOSC 116)",
-   "at": "#cpl-pathways/college/Diablo Valley College/record/15541",
+   "name": "Barstow ETHN 10",
+   "at": "#coci-lookup",
    "width": 1440,
-   "ok": false,
+   "ok": true,
    "settled": true,
-   "missing": [
-    "BIOSC 116"
-   ],
+   "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Diablo Valley College View as Student College Partner Resource Links Diablo Valley College 208 of 240 programs have CPL to adopt. CPL counts in 6 programs. College Diablo Valley College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Network+ CompTIA Diablo Valley teaches CNT 106. 28 colleges give CPL. Request Adopt CompTIA A+ CompTIA Diablo Valley teaches CNT 104. 27 colleges give CPL. Request Adopt CompTIA Security+ CompTIA Diablo Valley teaches CNT 140 and CNT 148. 25 colleges give CPL. Request Adopt See all 27 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Hospitality Management A.S.-T degree 10 of 11 courses could take CPL Open the program Law, Public Policy, and Society A.A.-T degree 26 of 43 courses could take CPL Open Natural Science A.S. degree 17 of 72 courses could take CPL Open Business Two certificates and an associate degree 15 of 31 courses could take CPL Open the pathway General Business: Confidence 60 . The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no ",
+   "words": "Courses and Programs the Catalog Commons' Courses List: COCI's 142,084 local courses, banded by M-ID Progress Courses Programs 12,140 of 16,020 cards the auditor scores 0.85 or better · 61 common courses (cards) carry a discipline no seed has touched, capped at 0.79 · 4 common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology) · 3,209 common courses (cards) with a unit anomaly · 537 common courses (cards) with a blank catalog description Hide the top Common Course Reference: progress In progressLocal courses grouped into shared common courses, each named by its M-ID and mapped in SkyView. Figures read Jan 1, 12:23 AM PT. Open SkyView How it is kept: the alias chain, the re-mint playbook, TOP last in line 12,140 of 16,020 common-course cards the auditor scores 0.85 or better Recently: 78 drafted course descriptions were written again after courses moved to the card they belong on, and a draft now waits once its courses have left (PR 5725). 16,481 identities and 33,387 stand-alone courses on the canvas (the 2026-12-28 layout); 33,391 stand-alone in today's build. No decisions wait on a ruling. Needs attention 192 cards the audi",
    "picture": "02.jpg",
-   "ms": 4530,
+   "ms": 15773,
    "errors": [],
    "stopped": [],
-   "tries": 2
+   "tries": 1
   },
   {
-   "name": "Berkeley City 39254 (MMDI020B)",
-   "at": "#cpl-pathways/college/Berkeley City College/record/39254",
+   "name": "Citrus MUS 2",
+   "at": "#coci-lookup",
    "width": 1440,
-   "ok": false,
+   "ok": true,
    "settled": true,
-   "missing": [
-    "MMDI"
-   ],
+   "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Berkeley City College View as Student College Partner Resource Links Berkeley City College 66 of 90 programs have CPL to adopt. CPL counts in 14 programs. College Berkeley City College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Network+ CompTIA Berkeley City teaches CIS 1. 28 colleges give CPL. Request Adopt CompTIA Tech+ CompTIA Berkeley City teaches CIS 1. 8 colleges give CPL. Request Adopt Defense Language Proficiency Test (DLPT): Spanish Defense Language Institute Foreign Language Center (DLIFLC) Berkeley City teaches SPAN 001A, SPAN 001B, SPAN 002A and 3 more courses. 9 colleges give CPL. Request Adopt See all 5 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt General Business A certificate and an associate degree 9 of 19 courses could take CPL Open the pathway Social Sciences A.A. degree 21 of 47 courses could take CPL Open Arts and Humanities A.A. degree 16 of 53 courses could take CPL Open Social Work and Human Services A certificate and an associate degree 15 of 19 courses could take CPL Open the pathway Associate degree: Confidence 20 . Th",
+   "words": "Courses and Programs the Catalog Commons' Courses List: COCI's 142,084 local courses, banded by M-ID Progress Courses Programs 12,140 of 16,020 cards the auditor scores 0.85 or better · 61 common courses (cards) carry a discipline no seed has touched, capped at 0.79 · 4 common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology) · 3,209 common courses (cards) with a unit anomaly · 537 common courses (cards) with a blank catalog description Hide the top Common Course Reference: progress In progressLocal courses grouped into shared common courses, each named by its M-ID and mapped in SkyView. Figures read Jan 1, 12:23 AM PT. Open SkyView How it is kept: the alias chain, the re-mint playbook, TOP last in line 12,140 of 16,020 common-course cards the auditor scores 0.85 or better Recently: 78 drafted course descriptions were written again after courses moved to the card they belong on, and a draft now waits once its courses have left (PR 5725). 16,481 identities and 33,387 stand-alone courses on the canvas (the 2026-12-28 layout); 33,391 stand-alone in today's build. No decisions wait on a ruling. Needs attention 192 cards the audi",
    "picture": "03.jpg",
-   "ms": 4554,
+   "ms": 12800,
    "errors": [],
    "stopped": [],
-   "tries": 2
-  },
-  {
-   "name": "Mt. San Antonio 38942 (AHIS 6)",
-   "at": "#cpl-pathways/college/Mt. San Antonio College/record/38942",
-   "width": 1440,
-   "ok": false,
-   "settled": true,
-   "missing": [
-    "AHIS 6"
-   ],
-   "found": [],
-   "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Mt. San Antonio College View as Student College Partner Resource Links Mt. San Antonio College 284 of 421 programs have CPL to adopt. CPL counts in 42 programs. College Mt. San Antonio College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Linux+ CompTIA Mt. San Antonio teaches CISN 31 and CISS 21. 18 colleges give CPL. Request Adopt CompTIA Tech+ CompTIA Mt. San Antonio teaches CISB 11. 8 colleges give CPL. Request Adopt CompTIA Cloud+ CompTIA Mt. San Antonio teaches CISN 71, CISN 74A and VOC CSN71. 7 colleges give CPL. Request Adopt See all 53 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Computer and Networking Technology Two noncredit programs, three certificates and an associate degree 2 of 15 courses could take another credential Open the pathway Public Health A.S.-T degree 51 of 85 courses could take CPL Open Social and Behavioral Sciences A.A. degree 49 of 95 courses could take CPL Open Confidence 20 . The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet. Social Justice ",
-   "picture": "04.jpg",
-   "ms": 4644,
-   "errors": [],
-   "stopped": [],
-   "tries": 2
+   "tries": 1
   }
  ]
 }
