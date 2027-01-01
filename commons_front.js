@@ -802,6 +802,7 @@
   var PART_OF = { outside: "college", cobi: "cobi", ruled: "cobi" };
   function partsOf(it, sizeOf) {
     var by = {}, out = [], open = (it.x || 0) + (it.z || 0), total = it.size ? it.size.courses : null;
+    if (it.split && !(open > 0)) return it.split;   /* counted college by college: outlineSplit */
     function part(who, n, names) {
       if (!by[who]) out.push(by[who] = { who: who, n: 0, names: [] });
       var p = by[who];
@@ -815,6 +816,35 @@
       p.courses = z ? z.courses : out.length === 1 ? total : null;
     });
     return out;
+  }
+  /* What COBI can do now and what waits on a college, for a field read from course outlines (Sam, 2026-12-31: "Label work that waits on
+     colleges and work Sky or a bot can do accordingly"). A college holds its own gap when none of its outlines is loaded and its reply
+     is awaited (stuckSplit's outside groups), or when its row on the Collect list names the field in awaits_college: the outlines COBI
+     read print none, or the source is closed to a reader. COBI can read the rest. */
+  var OUTLINE_FIELDS = ["slos", "objectives"];
+  function outlineWaits(nothing, hunts) {
+    var at = { slos: {}, objectives: {} };
+    function put(f, name, ask) { var k = normName(name); if (at[f] && k) at[f][k] = ask || at[f][k] || { name: name }; }
+    stuckSplit(nothing).parked.forEach(function (g) {
+      if (PART_OF[g.status] === "college") g.names.forEach(function (n, i) { OUTLINE_FIELDS.forEach(function (f) { put(f, n, (g.asks || [])[i]); }); });
+    });
+    ((hunts && hunts.rows) || []).forEach(function (r) {
+      [r].concat(r.also || []).forEach(function (x) { (x.awaits_college || []).forEach(function (f) { put(f, r.college); }); });
+    });
+    return at;
+  }
+  /* The two shares, each the sum of its colleges' own gaps, largest first: { who, n colleges, names, courses, each, asks }. Null, and the
+     job keeps one share, where the college rows do not add up to the field's count. */
+  function outlineSplit(rows, field, left, waits) {
+    var P = { cobi: { who: "cobi", n: 0, names: null, courses: 0 }, college: { who: "college", n: 0, names: [], courses: 0, each: {}, asks: [] } };
+    (rows || []).map(function (c) { var x = (c.fields || {})[field] || {}; return { name: c.name, left: Math.max(0, (x.needed || 0) - (x.collected || 0)) }; })
+      .filter(function (c) { return c.left > 0; }).sort(function (a, b) { return b.left - a.left || a.name.localeCompare(b.name); })
+      .forEach(function (c) {
+        var w = (waits[field] || {})[normName(c.name)], p = P[w ? "college" : "cobi"];
+        p.n++; p.courses += c.left;
+        if (w) { p.names.push(c.name); p.each[c.name] = c.left; if (w.access || w.export) p.asks.push(w); }
+      });
+    return P.cobi.courses + P.college.courses === left ? [P.cobi, P.college].filter(function (p) { return p.n > 0; }) : null;
   }
   function waitsOnWho(it) {
     if (awaitingSam(it)) return "person";
@@ -1110,14 +1140,16 @@
          31,286 courses with no objectives had no row of their own. Programs keeps its own job, below. */
       var FIELD_JOB = { objectives: ["Course objectives still to collect", "course outlines"], slos: ["Course SLOs still to collect", "course outlines"],
         plos: ["Program outcomes still to collect", "catalogs"] };
+      var onCollege = outlineWaits(C && C.nothing, M.huntsFile);
       fieldsLeft.forEach(function (f) {
         var J = FIELD_JOB[f.key], byCourse = J && J[1] === "course outlines";
         if (!J || !(f.left > 0)) return;
         add({ key: f.key, pillar: "Collect", n: f.left, park: false, to: "#commons/bar/catalogs", name: J[0],
-          covers: byCourse ? { direct: f.left } : { noOutcomes: true, items: f.left },
+          covers: byCourse ? { direct: f.left } : { noOutcomes: true, items: f.left }, split: byCourse ? outlineSplit(CV.rows, f.key, f.left, onCollege) : null,
           metric: fmt(f.done) + " of " + fmt(f.of) + (byCourse ? " courses on programs active in COCI" : " programs") + " done, read from " + J[1],
           counted: "kb/status/commons_data.json catalog_coverage (kb/_catalog_coverage.py), every item statewide"
-            + (byCourse ? "" : "; programs set aside, college to confirm, are left out (ruling, 2026-12-09)"),
+            + (byCourse ? "; a college holds its own share while a request to it is unanswered or its row in kb/status/collect_hunts.json names the field in awaits_college"
+              : "; programs set aside, college to confirm, are left out (ruling, 2026-12-09)"),
           first: "The field's list on the Collect view, weakest college first.",
           rule: "Nothing; the read is COBI's.", holds: "A paid extract waits on your go.",
           recheck: und[0] || JOB_RECHECK, x: 0, cobiLine: fmt(f.left) + (byCourse ? " courses" : " programs") + " still to collect" });

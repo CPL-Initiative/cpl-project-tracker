@@ -1289,3 +1289,18 @@ M1143 and CNST M1188/M1189; the islands did not move). The KIN, ART and CHICANO 
   and six hold a course that a person placed. A person's save stands.
 - **After a move four things go stale:** the C-ID folds, the descriptions drawn from the courses that left, the titles only
   those courses used, and SkyView's map. The receipt lists them (`goes_stale`), so none is found by a reader.
+
+## Moved from the lane (S881)
+
+Three paragraphs of [`common-subjects-reference`](reference/lanes/common-subjects-reference.md) as they stood until December 31, 2026, 3:45 PM PT, word for word, with their links pointed from here.
+
+**RULED (Sam, 2026-12-22 to 25): all 130 held courses** (`misfile_held.json` order; #5309 to #5324, #5389 for 110 to 114, *"courses fine"* on 2026-12-25 for 115 to 119, *"Yes on 120-125"* for 120 to 124 and *"Y all"* for 125 to 130, the same day), in `kb/reference/misfile_rulings.json`, moving nothing until the next re-mint. A split ruling carries `parts`; a move may carry `secondary`; any row may carry a `note` for the re-mint (COUN M1190: Moreno Valley HMS 37 may be its own course; INDT M1137 bundles A+, Network+, Security+ and Server+; ITIS M1552 holds four Fullerton courses). Secondaries are the session's call. Item 73 (Cuesta ATCH 147, CTCH 247) is confirmed as recorded. The rounds in his words: [`commons_lessons`](commons_lessons.md), *Moved from the common-subjects lane (S867)*.
+
+**The definition of complete (Sam, 2026-11-23, `r-csr-codes-settled-on-list-confidence-not-confirmation-sam-2026-11-23`):**
+every MQ discipline carries a Common SUBJ on the list, the code follows the authority rule, and no code sits on two
+disciplines; a person looks only at a code of low confidence. It replaces the confirmation bar of Sheet 99 card 1
+(2026-10-19). That definition and the measured state of 2026-10-19 and 2026-11-04 moved verbatim to
+[`docs/common_subject_code_tab_lessons.md`](common_subject_code_tab_lessons.md), *Moved from the lane (S717)*.
+Measured 2026-11-23 at #3726: 251 of 251 carry a code (164 Confident, 84 Likely, 3 Leaning), none on two disciplines.
+
+- **A songwriting title alone decides nothing ([#5645](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5645)):** Sam ruled MUSI M1405, *Songwriting 1*, Music, and MUSC M1014, *Contemporary Songwriting*, is Commercial Music, so MUSI M1545, M1550 and M1621 wait for a person. The five colleges' courses in MUSI M1405 also fold to C-ID CMUS 150 X: look at it with the 83 retirements. Rule W still accepts KINE M1663 wrongly, and its tracked row stays open.

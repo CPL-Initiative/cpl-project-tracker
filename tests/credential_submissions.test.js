@@ -87,6 +87,7 @@ function loadCatalog(opts) {
     if (/adopt_ai|adopt_align/.test(url)) return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
     return ok(DATA);
   };
+  w.eval(fs.readFileSync("cpl_api.js", "utf8"));
   w.eval(JS);
   return new Promise((res) => setTimeout(() => res({ w: w, d: w.document, posts: posts }), 80));
 }
@@ -165,7 +166,7 @@ function btn(root, label) { return Array.from(root.querySelectorAll("button")).f
   form.dispatchEvent(new t.w.Event("submit", { cancelable: true, bubbles: true }));
   await tick(60);
   const p0 = t.posts[0];
-  check("the post goes to the one add function with the anon key and the fields", p0 && /\/rpc\/credential_submission_add$/.test(p0.url) && p0.headers.apikey && p0.body.p_name === "life agent"
+  check("the post goes to the one add function with the public key, no Authorization, and the fields", p0 && /\/rpc\/credential_submission_add$/.test(p0.url) && p0.headers.apikey === require("../cpl_api.js").key && !p0.headers.Authorization && p0.body.p_name === "life agent"
     && p0.body.p_issuer === "California Department of Insurance" && p0.body.p_kind === "license" && p0.body.p_link === "https://www.insurance.ca.gov/license"
     && p0.body.p_email === "ao@example.edu" && p0.body.p_college === null);
   check("the reply says the team checks it first", /Received/.test(txt(t.d.getElementById("pn-add-msg"))) && form.hidden);
@@ -189,7 +190,7 @@ function btn(root, label) { return Array.from(root.querySelectorAll("button")).f
   t.d.getElementById("pn-add-issuer").value = "CDI"; t.d.getElementById("pn-add-link").value = "https://x.example/";
   t.d.getElementById("pn-add-form").dispatchEvent(new t.w.Event("submit", { cancelable: true, bubbles: true }));
   await tick(80);
-  check("an already-added credential counts as a request to prioritize instead", t.posts.length === 2 && /credential_priority_request$/.test(t.posts[1].url)
+  check("an already-added credential counts as a request to prioritize instead", t.posts.length === 2 && /credential_priority_request$/.test(t.posts[1].url) && !t.posts[1].headers.Authorization
     && t.posts[1].body.p_credential === "life agent" && /already added/.test(txt(t.d.getElementById("pn-add-msg"))));
 
   // Verified submissions join the Catalog.
