@@ -1,0 +1,3394 @@
+{
+ "run": "53135403543",
+ "index": "https://laney.edu/sharedgovernance/learning-assessment-committee",
+ "host": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+ "system": "oats_xlsx",
+ "source_kind": "other",
+ "slugs": "laney",
+ "part": 1,
+ "of": 1,
+ "collects": [
+  "slo"
+ ],
+ "objectives_printed": false,
+ "at": "2027-01-01T12:02:02Z",
+ "complete": true,
+ "wanted": 109,
+ "slice": 109,
+ "counts": {
+  "to_load": 78,
+  "outline_on_file": 25,
+  "not_in_the_sheet": 6
+ },
+ "rows": [
+  {
+   "code": "ASTR 10",
+   "title": "Descriptive Astronomy",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Describe and explain the general structure of the universe in terms of planets, stars, and galaxies, and their scales of distance.",
+    "Describe basic astronomical phenomena related to the sky, including the motion of the Sun, Moon, and planets among the background of stars, the seasons of Earth, the phases of the Moon, and solar and lunar eclipses.",
+    "Describe the origin, development, and properties of planetary systems, stars, galaxies, and the universe."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "dea7aea82d93bb0910fead38108afa82",
+   "code_printed": "ASTR 010",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "BIOL 11",
+   "title": "Principles of Biology",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Differentiate between a hypothesis and a theory.",
+    "Discuss the principles of biology as the study of living things including biological hierarchies, classification of living things, chemical processes of the cell and organisms.",
+    "Read and discuss articles related to current issues in biology. Form opinions on these issues and express and defend those opinions biologically in discussions and written essays."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "35eaf26adc5040c4421b22e944b05f0e",
+   "code_printed": "BIOL 011",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "BIOL 24",
+   "title": "Basic Human Anatomy and Physiology",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Define and correctly use terminology in regard to structure and function of the human body.",
+    "Asssess personal needs in regard to study time and methods, and accept responsibility for the learning process.",
+    "Work well independently and in small groups, demonstrating both self-direction and motivation, and contributing to group work.",
+    "Safely and efficiently set up and operate laboratory equipment.",
+    "Maintain organized lab materials with important information from class."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "c92c837bcf38c522927669ebd84f21f5",
+   "code_printed": "BIOL 024",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "CHEM 012A",
+   "title": "Organic Chemistry",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Apply naming rules (nomenclature) to name or draw the structures for organic molecules and, where appropriate, indicate stereochemistry.",
+    "Describe the overall structure and properties of organic molecules using the principles of chemical bonding, atomic hybridization, and orbital theory. (Bonding)",
+    "Apply thermodynamic and kinetic principles to characterize organic chemical reactions and mechanisms.",
+    "Use common spectroscopic techniques (NMR, IR, UV/Vis, MS) to determine the molecular structure of organic compounds and also to correlate with chemical reactivity. (Spectroscopy)",
+    "Operate in the laboratory using routine acceptable safe laboratory practices to handle chemicals, glassware, and common laboratory equipment. (Apply the precautionary principle when handling hazardous materials, especially those of unknown toxicity.) (Lab Safety)",
+    "Record laboratory results and data correctly into a scientific notebook and report and interpret results using appropriate notational and descriptive content in standard scientific format. (Notebook)"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "7fed2d3d3b490a5daa0b40414332bbdc",
+   "code_printed": "CHEM 012A",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "CHEM 012B",
+   "title": "Organic Chemistry",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Apply naming rules (nomenclature) to name or draw the structures for organic molecules and, where appropriate, indicate stereochemistry.",
+    "Describe the overall structure and properties of organic molecules using the principles of chemical bonding, atomic hybridization, and orbital theory. (Bonding)",
+    "Apply thermodynamic and kinetic principles to characterize organic chemical reactions and mechanisms. (Mechanisms)",
+    "Use common spectroscopic techniques (NMR, IR, UV/Vis, MS) to determine the molecular structure of organic compounds and also to correlate with chemical reactivity. (Spectroscopy)",
+    "Operate in the laboratory using routine acceptable safe laboratory practices to handle chemicals, glassware, and common laboratory equipment. (Apply the precautionary principle when handling hazardous materials, especially those of unknown toxicity.) (Lab Safety)",
+    "Record laboratory results and data correctly into a scientific notebook and report and interpret results using appropriate notational and descriptive content in standard scientific format. (Notebook)",
+    "Devise synthetic approaches to relatively simple organic compounds using the concepts of multi-step synthesis, which includes retro-synthetic analysis. (Synthesis)"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "6fd353287f7ac00010645e6d740ca2d1",
+   "code_printed": "CHEM 012B",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "CHEM 10",
+   "title": "Chemistry for Liberal Arts",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Evaluate current scientific theories and observations utilizing a scientific mindset and an understanding of matter and the changes it undergoes.",
+    "Use chemical theories, principles, and models in conjunction with the scientific method to analyze social phenomena involved in chemistry and Society",
+    "Investigate independently contemporary topics in which chemistry has a significant role"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "00c2b069d48f0f1f9d1318136c649bd7",
+   "code_printed": "CHEM 010",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "CHEM 32",
+   "title": "Integrated General, Organic, and Biological Chemistry",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Use dimensional analysis to solve quantitative chemistry problems.",
+    "Evaluate, categorize, and draw the structures of organic and biomolecules, and construct systematic names for organic molecules.",
+    "Classify organic and metabolic reactions in biochemical processes.",
+    "Use inter/intramolecular forces to predict trends in physical properties of organic compounds and explain the structures of biomolecules.",
+    "Perform laboratory work using standard safety procedures and interpret the results of experiments."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "09dce1f093e1be4f1241c3ba8156835e",
+   "code_printed": "CHEM 032",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "CIS 25",
+   "title": "Object Oriented Programming Using C++",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Solve Problems with Computers: Demonstrate all the steps of a functional program solution in C++",
+    "Program Structure: Select & construct data types to define variables and arrays",
+    "Development Tools: Create programs using software development tools including editors, libraries and compilers"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "72f8b4ebe63cf18b14bab6debee4b393",
+   "code_printed": "CIS 025",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "COUN 24",
+   "title": "College Success",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Apply the resources, knowledge and skills needed to become a fully engaged, organized college student.",
+    "Cooperate as a productive member of a college class by engaging in interactive learning.",
+    "Describe and apply essential study skills techniques and strategies."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "c1ecd08251155a0901122e0e280771f9",
+   "code_printed": "COUN 024",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "COUN 57",
+   "title": "Career and Life Planning",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Conduct a self-analysis of values, interests and personality type and apply to career choices.",
+    "Research and report on two potential careers of interest.",
+    "Function as a productive member of a group by cooperating in interactive learning tasks.",
+    "Explain and model components of a successful career search."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "40e4872eab8f6838872f032a908c2528",
+   "code_printed": "COUN 057",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "DANCFOLK 10",
+   "title": "Beginning Hip-Hop and Break Dance",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Discriminate fundamental hip hop and break dance technique through freezing, rocking, power moves and integration of standing, center floor work, and progressions.",
+    "Synthesize historical and cultural influences on development of hip hop dance from a global perspective."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "3cdbbd2d561504de7e7552f54af08cc1",
+   "code_printed": "DANCFOLK 010",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 100",
+   "title": "Pilates Mat Teacher Training I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to organize and teach beginning to intermediate level one-one and group Mat Pilates classes.",
+    "Students will be able to design mind-body awareness programs to address back and joint pain, fall prevention for seniors, pre/post-natal exercise.",
+    "Students will be able to judge criteria for injury assessment to design safe programs for physical wellness training and mind-body awareness."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "d0013e4d93c720dcc3da70ab5cc5f883",
+   "code_printed": "DANCFOLK 100",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 103",
+   "title": "Restorative Mind Body Healing I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to analyze best practices for stress management and restorative body mind healing.",
+    "Students will be able to identify cultural influences contributing to healthy and unhealthy restorative practices.",
+    "Students will be able to experiment with therapeutic breathing techniques and improvements for mental health and mind-body wellness."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "41e14ec871cf20716c134fb6fb27c7ee",
+   "code_printed": "DANCFOLK 103",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 104",
+   "title": "Restorative Mind Body Healing II",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to demonstrate best practices for stress management and restorative body mind healing.",
+    "Students will be able to compare and contrast cultural influences contributing to healthy and unhealthy restorative practices",
+    "Students will be able to design therapeutic breathing techniques and improvements for mental health and mind-body wellness."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "facf4ed6080d155281f27a7a313d5485",
+   "code_printed": "DANCFOLK 104",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 105",
+   "title": "Restorative Mind Body Healing III",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to design best practices for stress management and restorative body mind healing for self and others.",
+    "Students will be able to defend cultural perspectives contributing to healthy and unhealthy restorative practices"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "7c856d1301e5a3a04fce8233f4c762aa",
+   "code_printed": "DANCFOLK 105",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 106",
+   "title": "Restorative Mind Body Healing IV",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to design and implement best practices for stress management and restorative body mind healing for self and others.",
+    "Students will be able to compare and contrast diverse cultural perspectives contributing to healthy and unhealthy restorative practices"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "fc55f47a3bd322167f7766a10b154981",
+   "code_printed": "DANCFOLK 106",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 107",
+   "title": "Advanced Restorative Mind Body Healing",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to select practices for stress management and restorative body mind healing for self and others.",
+    "Students will be able to interpret diverse cultural perspectives contributing to healthy and unhealthy restorative practices"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "08ffce8d45df275a89ed4c4c464128cd",
+   "code_printed": "DANCFOLK 107",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 108",
+   "title": "Whole Body Lifestyle I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Differentiate local and national food justice issues and community initiatives.",
+    "Investigate socio-economic impact on access to mind body wellness living and lifestyle choice."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "52daec19730c9edbbc5ed7a1f02af8e6",
+   "code_printed": "DANCFOLK 108",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 109",
+   "title": "Whole Body Lifestyle II",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Weigh solutions to mind-body wellness lifestyle inequities in relation to food justice and access to health and wellness education.",
+    "Investigate food preparation strategies for optimal health."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "90ad924edefce5120e172af9d72f101e",
+   "code_printed": "DANCFOLK 109",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 110",
+   "title": "Mat Teacher Training II",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to organize and teach intermediate to advanced level one-one and group Mat Pilates classes.",
+    "Students will be able formulate mind-body awareness programs to address back and joint pain, injury prevention for athletes, dancers, and everyday people.",
+    "Students will be able to select, design, and implement mind-body awareness programs to address back and joint pain, fall prevention for seniors, pre/post-natal exercise."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "7a1ef5e1d92aaf0b202be27b4ba14d48",
+   "code_printed": "DANCFOLK 110",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 112",
+   "title": "Pilates Joyful Movement I: Personal/Observation/Student Teaching",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to develop safe, effective, mind-body exercise programs"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "6dc0bc053eeb9a4726573401e634e311",
+   "code_printed": "DANCFOLK 112",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 113",
+   "title": "Pilates Joyful Movement II: Personal/Observation/Student Teaching",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to translate self-reflective practice into effective Pilates teaching methods for diverse body types."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "1543c355eaba8c29ec08326bd0822431",
+   "code_printed": "DANCFOLK 113",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 114",
+   "title": "Pilates Joyful Movement III: Personal Observation Student Teaching",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will formulate beginning to intermediate level Pilates-based body conditioning programs integrating Mat and Reformer."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "18910154501e54836d444b311d9233bf",
+   "code_printed": "DANCFOLK 114",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 115",
+   "title": "Pilates Joyful Movement IV: Personal/Observation/Student Teaching",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to demonstrate and teach beginning and intermediate level Pilates-based level exercises to other students.",
+    "Students will be able to design safe, mind-body wellness programs for diverse populations integrating Pilates-based movement principles and teaching methodologies."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "62c8ae84ddefc98774dd1db3aa7a7a63",
+   "code_printed": "DANCFOLK 115",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 116",
+   "title": "Advanced Pilates Joyful Movement: Personal/Observation/Student Teaching",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to demonstrate and teach beginning, intermediate and advanced level Pilates-based exercises to diverse populations including people with diverse body types and different strength levels.",
+    "Students will be able to design safe, mind-body wellness programs integrating Pilates-based excercises and teaching methodologies using Comprehensive Pilates Apparatus including Chair, Reformer, Cadillac, and small equipment for Mat training."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "8f9bdf505b3c9c1667723799a3dd34bf",
+   "code_printed": "DANCFOLK 116",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 117",
+   "title": "Pilates Technique I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will demonstrate controlled exercises to increase core strength and postural stability. A rubric will attached to the assessment.",
+    "Students will integrate body mechanic awareness into Dance technique and movement used by everyday people.",
+    "Students will apply and demonstrate principles of improved strength, flexibility, balance, and coordination."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "957bc55a2a88e22ea0f8764e98b94c0a",
+   "code_printed": "DANCFOLK 117",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 118",
+   "title": "Pilates Technique II",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to demonstrate beginning to intermediate level exercises to increase core strength and postural stability.",
+    "Students will investigate appropriate theory and application of Pilates equipment used to enhance performance of athletes, advanced dancers, and everyday people."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "9f8e058af463986f3ef1763242513e1b",
+   "code_printed": "DANCFOLK 118",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 119",
+   "title": "Pilates Technique III",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to demonstrate beginning, intermediate and advanced level exercises to increase core strength and postural stability."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "f85e337c75d37d5ca1a0ea78b4a24c91",
+   "code_printed": "DANCFOLK 119",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 120",
+   "title": "Pilates Technique IV",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to demonstrate and teach beginning, intermediate and advanced level exercises to increase core strength and postural stability.",
+    "Students will be able to teach intermediate - advanced level Pilates-based exercises and conditioning for improved strength, flexibility, balance, and coordination using Pilates reformer apparatus."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "a337f05a5db279838b99de3f556565ed",
+   "code_printed": "DANCFOLK 120",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 124",
+   "title": "Intergenerational Wealth and Wellness I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to apply financial concepts to build personal wealth profiles.",
+    "Students will critique cultural, historical, and structural impacts on intergenerational wealth attainment."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "7236a8e4288e4894e638e51eb52c43df",
+   "code_printed": "DANCFOLK 124",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 125",
+   "title": "Intergenerational Wealth and Wellness II",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Critique historical, cultural, and institutional impact on intergenerational wealth in communities of color."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "59f1f70195570b73123be02ee635c834",
+   "code_printed": "DANCFOLK 125",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 2",
+   "title": "Hip Hop Dance Evolution",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to analyze the impact of Hip Hip and urban social dance and music in a global context.",
+    "Students will be able to integrate social media and digital technology creating a communication process for artistic collaborations utilizing dance.",
+    "Students will be able to analyze socio-political structures and impacts on the preservation of hip hop music and culture."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "78219ce7d9045c3a83bec3d4187c645f",
+   "code_printed": "DANCFOLK 002",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 3",
+   "title": "Ballet Folklórico Zapateado I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Discriminate fundamental ballet folklorico zapateado dance technique through footwork, rhythmic patterns, musicality, and integration of standing, center floor work, and progressions."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "3fcc8916f6c39f83dd6f0e1b02b0eddf",
+   "code_printed": "DANCFOLK 003",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 4",
+   "title": "Dance Conditioning I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to apply specific exercises to enhance strength, flexibility, and ranges of motion for enhanced body conditioning and physical performance.",
+    "Students will be able to develop personalized exercise programs in accordance with personal goals for enhanced body conditioning and body mechanic awareness,"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "fccb4d630ded3f8685d188bb38b4bf92",
+   "code_printed": "DANCFOLK 004",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 55",
+   "title": "Polynesian Dance",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Demonstrate form and function of Polynesian dance forms.",
+    "Identify primary and secondary movement qualties as they relate to Polynesian Islander Dance forms.",
+    "Compare and contrast Polynesian dance forms to other cultural dance forms."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "d04e21ee7b42d416d895eded98e5eabf",
+   "code_printed": "DANCFOLK 055",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 56",
+   "title": "Dance, Drums, and African Polyrhythms",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will organize fundamental rhythms, movements and songs specific to various ethnic groups within the African Diaspora into choregraphic statements.",
+    "Students will analyze global impact of West African Dance, music, and cultural development in the US."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "c88c1b964b8744e33d4da38422bf8af8",
+   "code_printed": "DANCFOLK 056",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 57",
+   "title": "Haitian Folkloric Dance I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Recall and demonstrate foundational Haitian folkloric dance steps, rhytmic patters, and songs.",
+    "Discuss African Diaspora cultural traditions and colonial influences on the development of Haitian Folkloric culture.",
+    "Create a high quality presentation demonstrating knowledge of Haitian Folklore and Katherine Dunham Technique."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "c3a9491aceba3d1825fe7346200123f6",
+   "code_printed": "DANCFOLK 057",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 58",
+   "title": "Haitian Folkloric Dance II",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to translate origins of Haitian folkloric dance steps, rhythmic patterns, and songs.",
+    "Students will be able to demonstrate advanced-beginning Haitian Folkloric and Katherine Dunham dance techniques.",
+    "Students will be able to execute polyrhythmic isolations, Katherine Dunham Technique progressions, and center floor work integrating Haitian folkloric and African diaspora dance forms."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "2e2c9c34cd2f2e3f5f73f858088abc3c",
+   "code_printed": "DANCFOLK 058",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 72",
+   "title": "Jazz Tap I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to demonstrate and define a basic tap vocabulary.",
+    "Students will be able to demonstrate proper body alignment, foot articulation, and rhythmic acuity characteristic of Jazz Tap.",
+    "Students will be able to demonstrate the relationship of tap rhythmic accuracy to musical form and accompaniment."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "2a0185839cde75bc2b85b609d6a30937",
+   "code_printed": "DANCFOLK 072",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 73",
+   "title": "Jazz Tap II",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to demonstrate and define a basic and essential tap vocabulary.",
+    "Students will be able to demonstrate proper body alignment, foot articulation, and rhythmic acuity characteristic of Jazz Tap.",
+    "Students will be able to demonstrate the relationship of Jazz Tap rhythmic accuracy to musical form, and accompaniment."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "557ee5cd6cb8b3b14a130d2f6c781c01",
+   "code_printed": "DANCFOLK 073",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 76",
+   "title": "West African Folkloric Dance I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will define, demonstrate, and perform specific West African movements.",
+    "Students will be able to perform West African dances and their corresponding songs simultaneously.",
+    "Students will be able to integrate specific West African dance movements into choreography while developing movement choices reflecting the aesthetic values of West African rhythm, dance, and song."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "1e2ac9645bed3e2909fdf00f436c04d9",
+   "code_printed": "DANCFOLK 076",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 77",
+   "title": "West African Folkloric Dance II",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will define, demonstrate, and perform specific West African dance movements.",
+    "Students will be able to perform specific West African dances and their corresponding songs simultaneously.",
+    "Students will integrate specific West African dance movements into choreography while developing movement choices reflecting the aesthetic values of West African rhythm, dance, and song."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "a75ef09c1d4ec5eb5124827766c34350",
+   "code_printed": "DANCFOLK 077",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 78",
+   "title": "West African Dance Folkloric III",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to perform specific West African dances and their corresponding songs simultaneously.",
+    "Students will define, demonstrate, and perform specific West African dance movements.",
+    "Students will integrate specific West African dance movements into choreography while developing movement choices reflecting the aesthetic values of West African rhythm, dance, and song."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "22064477b627d6af4fa852c1de8e83d6",
+   "code_printed": "DANCFOLK 078",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 79",
+   "title": "West African Folkloric Dance IV",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will define, demonstrate, and perform specific West African dance movements.",
+    "Students will be able to perform specific West African dances and their corresponding songs simultaneously.",
+    "Students will integrate specific West African dance movements into choreography while developing movement choices reflecting the aesthetic values of West African rhythm, dance, and song."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "a75ef09c1d4ec5eb5124827766c34350",
+   "code_printed": "DANCFOLK 079",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 9",
+   "title": "Dance Movement Curriculum Integration",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to create age appropriate lesson plans for building body awareness.",
+    "Students will apply teaching and learning methodologies to teach cross-curricular/interdisciplinary topics through movement.",
+    "Define the four main learning and teaching modalities VARK (Visual, auditory, reading/writing, kinesthetic)."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "995a64f1d5c5dff4609538fd673a4d8d",
+   "code_printed": "DANCFOLK 009",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 92",
+   "title": "Latin-Caribbean Folk Dance I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Distinguish various forms of Salsa dance.",
+    "Recognize and respond to basic Salsa dance techniques.",
+    "Synthesize Salsa dance patterns and music."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "36c63d6784f28cc9e61da7430b3c211b",
+   "code_printed": "DANCFOLK 092",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 97",
+   "title": "Anatomy of Movement",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to identify function of major muscle and joint structure in relation to varying movement modalities.",
+    "Students will demonstrate anatomical vocabulary in relation to planes of movement and body mechanics.",
+    "Students will be able to analyze healthy and unhealthy movement patterns to design safe programs."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "51452b420866d79829a3271d1e144953",
+   "code_printed": "DANCFOLK 097",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 98",
+   "title": "Apparatus Comprehensive Teacher Training",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Apply Joseph Pilates teaching methodologies to design whole body conditioning exercises utilizing the spectrum of Comprehensive Pilates Apparatus.",
+    "Apply Pilates industry safety standards to design conditioning exercises appropriate for diverse populations, body types, and ability levels."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "f46e95426ae00ae39d7dce9ddd488d90",
+   "code_printed": "DANCFOLK 098",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "DANCFOLK 99",
+   "title": "Reformer Teacher Training",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Differentiate beginning, intermediate, and advanced Pilates Reformer exercises for the spine, hips, and shoulders.",
+    "Explain safe and effective Pilates industry standards for using the Pilates Reformer.",
+    "Apply Pilates industry safety standards to design conditioning exercises appropriate for diverse populations, body types, and ability levels."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "73e384028229f50cd8028fc1acebdc2c",
+   "code_printed": "DANCFOLK 099",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MACH 211",
+   "title": "Dimensional Metrology",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Demonstrate appropriate tool selection and use of tools to inspect parts based on feature dimensions and tolerances specified in engineering drawings.",
+    "Define the duties and responsibilities of a Quality Control inspector in industry."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "ab6e264d014327432a48f4a161af18e4",
+   "code_printed": "MACH 211",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MACH 212",
+   "title": "Introduction to Quality Assurance",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will apply basic quality assurance processes used in industry to improve manufacturing quality (such as cost of quality, defect prevention and analysis, problem solving, continuous improvement, inspection planning, audits, and statistical process control)",
+    "Students will use the principles of calibration systems to improve manufacturing quality.",
+    "Students will apply basic statistics as it applies to quality assurance to improve manufacturing quality."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "9720510055220fc82ad857d994185a34",
+   "code_printed": "MACH 212",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MACH 466L",
+   "title": "Work Experience in Machine Technology",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Completes learning objectives as agreed upon by student, supervisor, and faculty at the beginning of the semester.",
+    "Demonstrates professional behavior on the job and in the classroom",
+    "Student completes a job journal chronicling assignments and reflections of the experience."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "ccdd597e0d0a14e2c2a548ab407608b8",
+   "code_printed": "MACH 466L",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MATH 016B",
+   "title": "Calculus for Business and the Life and Social Sciences",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Applications: Determine solutions to optimization problems, for example find maximum profit from a combination of labor and capital, by applying the method of Lagrange multipliers.",
+    "Algebra: Compute derivatives and anti-derivatives of trigonometric functions, and solve linear differential equations.",
+    "Graphs: Analyze the graphs of multivariable functions for maximum/minimum problems – be able to report the max/min of the function as well as the combination of inputs that correspond to the max/min."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "3529e59fc9bb6e846045acf27b341d12",
+   "code_printed": "MATH 016B",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MATH 1",
+   "title": "Pre-Calculus",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Apply concepts of functions to help solve application problems.",
+    "Solve algebraic equations or simplify expressions that contain compositions of functions.",
+    "Express graphically the behavior of rational functions near asymptotes and at infinity using the concept of the limit."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "4da9e97ac60f950897165dc037c4dd98",
+   "code_printed": "MATH 001",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MATH 15",
+   "title": "Mathematics for Liberal Arts Students",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Compute, with sophisticated formulas, such quantities as interest payments for amortized loans.",
+    "Solve, using algebraic methods, various types of measurement problems, for example: perimeter, surface area and/or volume",
+    "Analyze, using a graph of an Euler and/or Hamiltonian Circuit, to decide on the solvability of such types of circuits."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "d9c7116e1d00fd81cbb4c306e163bd50",
+   "code_printed": "MATH 015",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MATH 2",
+   "title": "Precalculus with Analytic Geometry",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Apply concepts of analytic geometry to help solve application problems.",
+    "Evaluate functions at numerical values and simplify algebraic expressions with functions evaluated at symbolic values and analyze and simplify compositions of functions.",
+    "Establish the behavior of rational functions graphically near asymptotes and at infinity using the concept of the limit"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "41e558f69dcfa0253c3ecbb118ce95a4",
+   "code_printed": "MATH 002",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MEDIA 044A",
+   "title": "Virtual Production l",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Design and create a Virtual Production project from concept to final product.",
+    "Collaborate effectively with production team.",
+    "Adapt professional skills to most current Virtual Production technology industry standards"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "1abd8ce093fbaa7ab7d2256a31253eeb",
+   "code_printed": "MEDIA 044A",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 044B",
+   "title": "Virtual Production ll",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Design and create a Virtual Production project from concept to final product.",
+    "Collaborate effectively with production team.",
+    "Adapt professional skills to most current Virtual Production technology industry standards"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "1abd8ce093fbaa7ab7d2256a31253eeb",
+   "code_printed": "MEDIA 044B",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 044C",
+   "title": "Virtual Production lll: Cinematography",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Design and create a Virtual Production project from concept to final product.",
+    "Collaborate effectively with production team.",
+    "Adapt professional skills to most current Virtual Production technology industry standards"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "1abd8ce093fbaa7ab7d2256a31253eeb",
+   "code_printed": "MEDIA 044C",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 044D",
+   "title": "Virtual Production lV: Capstone",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Design and create a Virtual Production project from concept to final product.",
+    "Collaborate effectively with production team.",
+    "Adapt professional skills to most current Virtual Production technology industry standards"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "1abd8ce093fbaa7ab7d2256a31253eeb",
+   "code_printed": "MEDIA 044D",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 100A",
+   "title": "Broadcast Media Announcing and Performance",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Analyze announcing copy to develop a performance which integrates appropriate vocal technique, characterization and emotional interpretation.",
+    "Write and announce original PSA's, commercials, product demonstrations, news broadcasts and interviews for radio and television.",
+    "Interpret and critique television performances, and provide concrete suggestions for improvement and expansion."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "7e2490e6b5c18cdcb140e9b9a8336fd3",
+   "code_printed": "MEDIA 100A",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 101A",
+   "title": "Acting/Directing for Film and Digital Media",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Identify and evaluate aesthetic choices in acting for film and digital media.",
+    "Apply teamwork practices to the acting/directing for film and video scenarios.",
+    "Identify and employ key strategies towards employment access in the acting and voice over media field."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "c18609450fa2c5338c2ba3594fbbf336",
+   "code_printed": "MEDIA 101A",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 101B",
+   "title": "Acting/ Directing for Film and Digital Media",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Demonstrate advanced range of verbal, written and presentational skills.",
+    "Compare, criticize and evaluate aesthetic choices in acting for film and video.",
+    "Apply teamwork practices to the acting/directing for film and video scenarios.",
+    "Identify and employ key strategies towards employment access in the acting and voice over media field."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "d682e931a0fa51f40534ed79d5358576",
+   "code_printed": "MEDIA 101B",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 104",
+   "title": "Beginning Digital Video Production",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Create an entire video production, from conception to final product.",
+    "Employ cooperative behavior in order to function as a productive team member in content creation activities",
+    "Communicate effectively, orally, in written form and in the medium."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "a1e4eb75d64f0cda2b209f37c3266b4e",
+   "code_printed": "MEDIA 104",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 108",
+   "title": "Studio Production",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Describe and explain the studio production process (use of cameras, lighting, and post production workflow) from conception to final product.",
+    "Function as a productive member of a studio production team.",
+    "Demonstrate the ability to communicate effectively, orally, in written form and in the medium."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "709a4d3f5e5b27ffdb907dd5185f2deb",
+   "code_printed": "MEDIA 108",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 111",
+   "title": "Basic Audio Production",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Apply basic audio principles to audio scenarios.",
+    "Apply audio concepts and practices to the audio production scenario.",
+    "Operate basic audio equipment competently.",
+    "Recognize and evaluate audio scenarios for successful aesthetic and production choices.",
+    "Implement teamwork practices in the audio production process."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "371d1ebcd7b38d379374f0bbd42448cd",
+   "code_printed": "MEDIA 111",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 112",
+   "title": "Media Freelancing and Entrepreneurship",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Realistically evaluate personal talents and skills necessary for real world media enterprises",
+    "Design and produce a client project",
+    "Set up their own small media business, utilizing professional and legal standards"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "dc887ecb9e82a5d600143776ccf3f1fa",
+   "code_printed": "MEDIA 112",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 115",
+   "title": "Media-based Computing and Mac OS X",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Create digital audio content",
+    "Organize, display and create photo slide shows utilizing Photos",
+    "Edit short videos utilizing iMovie"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "7f21ea9c3d55c0febdd8bc7b70c040a1",
+   "code_printed": "MEDIA 115",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 120",
+   "title": "Making Documentaries",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Apply the basic principles of audio and video recording used in documentary.",
+    "Identify and evaluate key elements and strategies specific to documentary production.",
+    "Create a documentary video."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "5bf734904a116b9a09bbbb558f52db60",
+   "code_printed": "MEDIA 120",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 122",
+   "title": "Music Video Production",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Identify and evaluate key elements and strategies specific to music video production",
+    "Operate video equipment.",
+    "Create a complete music video."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "2e9d5c5be3267fcc48be969504ec2621",
+   "code_printed": "MEDIA 122",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 125",
+   "title": "Scriptwriting for Video, Broadcast and Digital Cinematography",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Demonstrate verbal and written presentation skills",
+    "Identify and analyze aesthetic choices in scripts for the broadcast media",
+    "Create a completed broadcast script."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "2bba765cda86805e9232623c715ce35a",
+   "code_printed": "MEDIA 125",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 129",
+   "title": "Portfolio Development",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Create a short digital feature from planning through final screening.",
+    "Create an industry-relevant demo reel",
+    "Generate an online presence for showcasing digital media projects."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "f5df8983748e12e39d742ef351065135",
+   "code_printed": "MEDIA 129",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 130",
+   "title": "Final Cut Pro I: Beginning Nonlinear Editing for Video, Broadcast and Digital Cinematography",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Design, organize and produce an editing project from conception to final output.",
+    "Trim, add basic effects, color correct, apply motion graphics, manipulate audio, at a basic level.",
+    "Recognize and explain the various formats, video systems, terminology used in the editing industry."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "b7a9f2c085f37e0a0eae40b4a5a9b6af",
+   "code_printed": "MEDIA 130",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 131",
+   "title": "Final Cut Pro II: Intermediate Nonlinear Editing for Video, Broadcast and Digital Cinematography",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Organize and produce an editing project from conception to final output",
+    "Use Final Cut Pro with in depth proficiency in editing and in applying special effects techniques",
+    "Apply editing aesthetics and the conventions to a final project.",
+    "Use Compressor and Motion templates to enhance their editing exercises and final project"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "27b2a5fb775033751e4d4e9aa4153dfe",
+   "code_printed": "MEDIA 131",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 132",
+   "title": "Final Cut Pro III: Advanced Nonlinear Editing for Video, Broadcast, and Digital Photography",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to design, organize and produce an editing project from conception to final output, at an advanced level.",
+    "Apply Motion (the application) and/or Compressor to enhance an editing project",
+    "Students will be able to trim, add basic effects, color correct, apply motion graphics, manipulate audio, at an advanced level"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "d56be51798fa660b71c2454983709ec6",
+   "code_printed": "MEDIA 132",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 135",
+   "title": "Premiere Pro 1: Nonlinear Editing for Video, Broadcast and Digital Cinematography",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will be able to trim, add basic effects, color correct, apply motion graphics, manipulate audio, at a basic level",
+    "Students will be able to design, organize and produce an editing project from conception to final output",
+    "Recognize and explain the various formats, video systems, terminology used in the editing industry"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "baa229ebad2548c0dff428711294149f",
+   "code_printed": "MEDIA 135",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 136",
+   "title": "Basic Video Editing/Multiple Platforms",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Design, organize and produce an editing project from conception to final output, using current industry editing applications.",
+    "Trim, add basic effects, color correct, apply motion graphics, manipulate audio, at a basic level.",
+    "Recognize and explain the various formats, video systems, terminology used in the editing industry."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "0cf2d0b9cd54ed6fb1f93707691ae11f",
+   "code_printed": "MEDIA 136",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 138",
+   "title": "DaVinci Resolve: Video Editing",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Propose, design and create an edited short film for portfolio using DaVinci Resolve",
+    "Demonstrate and apply DaVinci software for use in finishing all types of digital media projects",
+    "Analyze, compare and distinguish between different editing techniques"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "3403dd11cb4d065612294dcf6ea554d3",
+   "code_printed": "MEDIA 138",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 139",
+   "title": "DaVinci Resolve: Advanced Video Editing",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Propose, design and create an edited short film for portfolio",
+    "Illustrate skills required for online editing employment",
+    "Analyze, compare and distinguish between offline and online edited work"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "8d7da446b3965f70fe70308f3c03eaf5",
+   "code_printed": "MEDIA 139",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 140",
+   "title": "After Effects: Motion Graphics for Video, Broadcast and Digital Cinematography",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Create a motion graphics project, using after effects, from conception to final outcome.",
+    "Analyze and deconstruct \"real world\" motion graphic effects, and apply the same method to their work.",
+    "Explain the basic techniques and aesthetics of motion graphic effects."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "e9adf68a78419a13723542f206351eec",
+   "code_printed": "MEDIA 140",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 150",
+   "title": "Pro Tools: Sound Design/Aesthetics for Video, Broadcast and Digital Cinematography",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Evaluate and apply the basic principles of post production digital audio editing, mixing and mastering for final distribution.",
+    "Operate recording studio hardware and software.",
+    "Create advanced level digital audio mixes, utilizing plug-ins and audio codecs for multiple distribution streams."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "28924f2e0eda6cde0ed490f9e3e619d3",
+   "code_printed": "MEDIA 150",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 155",
+   "title": "Basic Sound Recording and Music Video",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Identify the basic principles of the stages of multi-track audio production.",
+    "Employ and operate professional studio recording equipment competently.",
+    "Design and employ proper microphone schemes, with regard to best placement for voice, ensembles and musical instruments."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "01a00a56a1314214e913e96b0ff6fada",
+   "code_printed": "MEDIA 155",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 156",
+   "title": "Sound Mixing and Mastering",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Describe, and define the advanced concepts of workflow in an audio mixing and mastering project.",
+    "Demonstrate and employ competent operation of recording studio hardware and software, including plug-ins, utilized to edit audio files.",
+    "Demonstrate and employ audio codecs for multiple distribution streams"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "a42456109ed4a16b5d1c2cb3057fa2fa",
+   "code_printed": "MEDIA 156",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 165",
+   "title": "AV Essentials I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Employ current industry best practices in video, audio and networking AV installations",
+    "Design and test an AV control system.",
+    "Practice team cooperation and creative thinking skills in performance of AV installation"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "05ad6a20ac40eb40ba37a52210b63813",
+   "code_printed": "MEDIA 165",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 166",
+   "title": "AV Essentials II",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Implement the fundamentals of technology used in current AV industry best practices",
+    "Assemble, measure, verify AV systems.",
+    "Practice team cooperative skills in the performance of AV installations"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "7ec4a2cf70e0a296132f889938d3ed5a",
+   "code_printed": "MEDIA 166",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 460A",
+   "title": "Work Experience in Media Communications",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Completes learning objectives as agreed upon by student, supervisor, and faculty at the beginning of the semester."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "daff8475d1762a3c800b3a03aa9d90b7",
+   "code_printed": "MEDIA 460A",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 538",
+   "title": "DaVinci Resolve: Video Editing",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Propose, design and create an edited short film for portfolio using DaVinci Resolve",
+    "Demonstrate and apply DaVinci software for use in finishing all types of digital media projects",
+    "Analyze, compare and distinguish between different editing techniques"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "3403dd11cb4d065612294dcf6ea554d3",
+   "code_printed": "MEDIA 538",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 539",
+   "title": "DaVinci Resolve: Advanced Video",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Propose, design and create an edited short film for portfolio",
+    "Illustrate skills required for online editing employment",
+    "Analyze, compare and distinguish between offline and online edited work"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "8d7da446b3965f70fe70308f3c03eaf5",
+   "code_printed": "MEDIA 539",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 70",
+   "title": "XR Design: Virtual Reality",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Collaborate effectively with production team.",
+    "Adapt professional skills to most current Virtual Production technology industry standards",
+    "Students will be able to design and create a VR project from concept to final product."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "96fac0ccc56f3789cd2caec01c5952c5",
+   "code_printed": "MEDIA 070",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 72",
+   "title": "3D Modeling for AR/VR",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Design and build models appropriate for AR and VR content from concept to final product.",
+    "Collaborate effectively with production team.",
+    "Adapt professional skills to most current Immersive Design and AR/VR technology industry standards"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "8c5f5fca2875c674264f39dc4c6b4bcf",
+   "code_printed": "MEDIA 072",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 77",
+   "title": "Virtual Cinema",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Design and create a Virtual Reality Cinema project from concept to final prototype.",
+    "Collaborate effectively with production team.",
+    "Adapt professional skills to most current VR, AR Virtual Cinema technology industry standards"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "2bdd836b708e6f209f0ad0605091b3d9",
+   "code_printed": "MEDIA 077",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MEDIA 80",
+   "title": "Advanced AR/VR Unity Training",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Design and create an AR/VR project from concept to final product.",
+    "Collaborate effectively with production team.",
+    "Adapt professional skills to most current VR and AR technology industry standards"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "905f1472d813c70cfcb34a992da42e9a",
+   "code_printed": "MEDIA 080",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": []
+  },
+  {
+   "code": "MUSIC CM 001A",
+   "title": "Beginning MIDI and Electronic Music",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Analyze and describe beginning level processes and techniques used in working with a Digital Audio Workstation that is MIDI-capable at an introductory level.",
+    "Define beginning level vocabulary used in working with a Digital Audio Workstation that is MIDI-capable at an introductory level.",
+    "Demonstrate and apply beginning level processes and techniques used in working with a Digital Audio Workstation that is MIDI-capable at an introductory level."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "7e8e2a7911a3a16dcc06390971f6ca88",
+   "code_printed": "MUSIC-CM 001A",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MUSIC CM 001B",
+   "title": "Intermediate MIDI and Electronic Music",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Analyze and describe processes and techniques used in working with a Digital Audio Workstation that is MIDI capable at an intermediate level.",
+    "Define vocabulary used in working with a Digital Audio Workstation that is MIDI capable at an intermediate level.",
+    "Demonstrate and apply processes and techniques used in working with a Digital Audio Workstation that is MIDI capable at an intermediate level."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "2e616ca2df2a280fdb43c230e5b65080",
+   "code_printed": "MUSIC-CM 001B",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MUSIC CM 001C",
+   "title": "Advanced MIDI and Electronic Music",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Analyze and describe processes and techniques used in working with a Digital Audio Workstation that is MIDI at an advanced level. capable",
+    "Define vocabulary used in working with a Digital Audio Workstation that is MIDI capable at an advanced level.",
+    "Demonstrate and apply processes and techniques used in working with a Digital Audio Workstation that is MIDI capable at an advanced level."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "10beea45b59f9683887decd04112a7b9",
+   "code_printed": "MUSIC-CM 001C",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MUSIC CM 002A",
+   "title": "Introduction to Songwriting",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Compose one or more original songs using introductory level methods presented in the course.",
+    "Perform one or more introductory level original songs for the class.",
+    "Create one or more lead sheet(s) for introductory level original songs; including noted melody, correct use of chord symbols, correct lyric placement, and any needed repeat signs."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "3d52b8fe05787a52ab71cf58a35f075e",
+   "code_printed": "MUSIC-CM 002A",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MUSIC CM 002B",
+   "title": "Intermediate Songwriting",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Compose one or more original songs using intermediate level methods presented in the course.",
+    "Perform one or more intermediate level original songs for the class.",
+    "Create one or more lead sheet(s) for intermediate level original songs; including noted melody, correct use of chord symbols, correct lyric placement, and any needed repeat signs."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "e96c86e5a7bfa59511480e849fbffa8f",
+   "code_printed": "MUSIC-CM 002B",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MUSIC CM 003A",
+   "title": "Introduction to Live Sound Systems",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Apply sound reinforcement techniques at an introductory level.",
+    "Use sound reinforcement equipment effectively at an introductory level."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "0e2b586611a6c7f560c1e12c30a60b1b",
+   "code_printed": "MUSIC-CM 003A",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MUSIC CM 003B",
+   "title": "Intermediate Sound Systems",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Apply sound reinforcement techniques at an intermediate level.",
+    "Use sound reinforcement equipment and effectively at an intermediate level."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "0bbc77d6fad649cb613c1f84094c9c34",
+   "code_printed": "MUSIC-CM 003B",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MUSIC CM 004A",
+   "title": "Introduction to Music Business",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Create a publishing contract for a fictional work of music (recording or score, beginning level).",
+    "Construct a business proposal for a concert tour of a fictional music act (beginning level).",
+    "Apply music industry specs of the following: copyrights, publishing, licensing, royalties, recording contracts, record companies, mechanicals, composer agreements, marketing, promotion, advertisement, merchandising, and concert tours, managers, agents, attorneys, producers, and promoters (beginning level)."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "dcfaec8a989c58b9c47f35244e2978cb",
+   "code_printed": "MUSIC-CM 004A",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MUSIC CM 004B",
+   "title": "Intermediate Music Business",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Create a publishing contract for a fictional work of music (recording or score, intermediate level).",
+    "Construct a business proposal for a concert tour of a fictional music act (intermediate level).",
+    "Apply music industry specs of the following: copyrights, publishing, licensing, royalties, recording contracts, record companies, mechanicals, composer agreements, marketing, promotion, advertisement, merchandising, and concert tours, managers, agents, attorneys, producers, and promoters (intermediate level)."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "6387dbfc9b8ba29110b5569cfeb98f50",
+   "code_printed": "MUSIC-CM 004B",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MUSIC CM 460",
+   "title": "Work Experience in Commercial Music",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Completes learning objectives as agreed upon by student, supervisor, and faculty at the beginning of the semester."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "daff8475d1762a3c800b3a03aa9d90b7",
+   "code_printed": "MUSIC-CM 460",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "code": "MUSICCM002C",
+   "title": "Advanced Songwriting",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": null,
+   "code_printed": null,
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "the sheet prints no outcome for it"
+  },
+  {
+   "code": "MUSICCM003C",
+   "title": "Advanced Sound Systems",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": null,
+   "code_printed": null,
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "the sheet prints no outcome for it"
+  },
+  {
+   "code": "MUSICCM004C",
+   "title": "Advanced Music Business",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": null,
+   "code_printed": null,
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "the sheet prints no outcome for it"
+  },
+  {
+   "code": "MUSICCM005A",
+   "title": "Recording I",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": null,
+   "code_printed": null,
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "the sheet prints no outcome for it"
+  },
+  {
+   "code": "MUSICCM005B",
+   "title": "Recording II",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": null,
+   "code_printed": null,
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "the sheet prints no outcome for it"
+  },
+  {
+   "code": "MUSICCM005C",
+   "title": "Recording III",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": null,
+   "code_printed": null,
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "the sheet prints no outcome for it"
+  },
+  {
+   "code": "PHYS 10",
+   "title": "Introduction to Physics",
+   "course_id": null,
+   "named_by": [
+    "laney"
+   ],
+   "report": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Explain and discuss concepts related to topics in physics and apply them to everyday phenomena and interdisciplinary examples.",
+    "Apply simple formulas to solve physics situational problems at an introductory level.",
+    "Using critical and creative thinking explain and discuss physical principles underlying classroom demonstrations."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_sheet",
+   "fingerprint": "242d00993db18b67f1215f838a3658f6",
+   "code_printed": "PHYS 010",
+   "title_printed": null,
+   "report_date": "2025-10-20",
+   "confidence": 60,
+   "flags": [
+    "slo_sheet_2025",
+    "sheet_dated_2025_10_20",
+    "title_unchecked"
+   ],
+   "objectives": [],
+   "why_none": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  }
+ ]
+}

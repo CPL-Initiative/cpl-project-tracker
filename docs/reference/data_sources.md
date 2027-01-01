@@ -87,6 +87,7 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | El Camino's one PDF of program outcomes, by department | Read once (S880) | Programs (outcomes) | Read it again when the college prints a new one |
 | Department pages that print one list of outcomes: Sierra, Mt. San Jacinto, Victor Valley, Cañada | Read once (S880) | Programs (outcomes) | Read them again with the 2027-28 catalogs, for the records they leave empty |
 | Cañada's SLO reports of December 2018, two a department | Read once (S881) | Courses (outcomes) | Ask the college for its current outlines: the reports are eight years old and print no objectives |
+| Laney's SLO sheets, one a term since fall 2020 | Read once (S881) | Courses (outcomes) | Read the next term's sheet when the college posts it: it lists courses the district's outline list no longer carries |
 | San Diego College of Continuing Education's outcomes page | Connected, read once; 100 program records live (S880, #5627) | Programs (outcomes) | Read it again when the college reviews its outcomes |
 | Colleges' public eLumen view, for program outcomes | Connected, read for two colleges (S880, #5621) | Programs (outcomes) | Read it for a college on eLumen whose catalog prints few or none |
 
@@ -513,6 +514,16 @@ without the words of an outcome. Plug-in: SLOs for 307 of the college's courses,
 none (as of 2027-01-01, from the filed read), under the flag `slo_report_2018` and at confidence 25 to 55 by how well the two
 titles agree. Connection: `catalog=ca_ada` in `kb/_course_outcomes_read.py` reads the page and its reports once
 (`kb/_course_outcomes_canada.py`). Plan: [`objectives_slos_push_plan`](../plans/objectives_slos_push_plan.md).
+
+### Laney's SLO sheets, one a term
+Found by Sky 881, 2027-01-01. Holder: the college's learning assessment committee, at
+https://laney.edu/sharedgovernance/learning-assessment-committee, one public page that links an Excel sheet for each term since
+fall 2020. What the sheet of October 20, 2025 holds: about 3,100 student learning outcomes, one a line, each beside its subject
+and course number. It prints no course title and no objectives. Measured against the 25 courses whose outline was read the same
+day: the same SLOs, word for word, in all 25. Plug-in: SLOs for the 78 of Laney's courses on an Active program that hold none and
+have no current outline (as of 2027-01-01), under the flag `slo_sheet_2025` and at confidence 60. Connection: a page read by hand
+(run 53135403543); the filed read is `kb/course_outcomes/laney_slo_sheet/`. Plan:
+[`objectives_slos_push_plan`](../plans/objectives_slos_push_plan.md).
 
 ### San Diego College of Continuing Education's outcomes page
 Found by Sky 880 on 2026-12-27, after its course outlines turned out to print no outcomes. Holder: the college, at

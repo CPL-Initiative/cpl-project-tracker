@@ -1,0 +1,1262 @@
+{
+ "_about": "Foothill College: 69 courses on Active programs that hold neither SLOs nor objectives, each at the address the college's own list of outlines gives it (college page read 53134736359). 68 stand under a subject of two words (C S, D A, R T, V T), which no read had keyed (S881).",
+ "url": "https://catalog.foothill.edu/course-outlines/",
+ "client": null,
+ "host": "foothill",
+ "decimal_codes": true,
+ "two_part_subjects": [
+  "C S",
+  "D A",
+  "R T",
+  "V T"
+ ],
+ "source": [
+  "College page read 53134736359"
+ ],
+ "index": {
+  "C S 10": [
+   {
+    "title": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-10/"
+    ]
+   }
+  ],
+  "C S 11A": [
+   {
+    "title": "INTRODUCTION TO ARTIFICIAL INTELLIGENCE",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-11A/"
+    ]
+   }
+  ],
+  "C S 12A": [
+   {
+    "title": "INTRODUCTION TO MACHINE LEARNING",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-12A/"
+    ]
+   }
+  ],
+  "C S 18": [
+   {
+    "title": "DISCRETE MATHEMATICS",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-18/"
+    ]
+   }
+  ],
+  "C S 1A": [
+   {
+    "title": "OBJECT-ORIENTED PROGRAMMING METHODOLOGIES IN JAVA",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-1A/"
+    ]
+   }
+  ],
+  "C S 1B": [
+   {
+    "title": "INTERMEDIATE SOFTWARE DESIGN IN JAVA",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-1B/"
+    ]
+   }
+  ],
+  "C S 1C": [
+   {
+    "title": "ADVANCED DATA STRUCTURES & ALGORITHMS IN JAVA",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-1C/"
+    ]
+   }
+  ],
+  "C S 20A": [
+   {
+    "title": "PROGRAMMING IN C#",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-20A/"
+    ]
+   }
+  ],
+  "C S 22A": [
+   {
+    "title": "JAVASCRIPT FOR PROGRAMMERS",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-22A/"
+    ]
+   }
+  ],
+  "C S 2A": [
+   {
+    "title": "OBJECT-ORIENTED PROGRAMMING METHODOLOGIES IN C++",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-2A/"
+    ]
+   }
+  ],
+  "C S 2B": [
+   {
+    "title": "INTERMEDIATE SOFTWARE DESIGN IN C++",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-2B/"
+    ]
+   }
+  ],
+  "C S 2C": [
+   {
+    "title": "ADVANCED DATA STRUCTURES & ALGORITHMS IN C++",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-2C/"
+    ]
+   }
+  ],
+  "C S 30A": [
+   {
+    "title": "INTRODUCTION TO LINUX",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-30A/"
+    ]
+   }
+  ],
+  "C S 30B": [
+   {
+    "title": "LINUX SHELL PROGRAMMING",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-30B/"
+    ]
+   }
+  ],
+  "C S 31A": [
+   {
+    "title": "INTRODUCTION TO DATABASE MANAGEMENT SYSTEMS",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-31A/"
+    ]
+   }
+  ],
+  "C S 3A": [
+   {
+    "title": "OBJECT-ORIENTED PROGRAMMING METHODOLOGIES IN PYTHON",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-3A/"
+    ]
+   }
+  ],
+  "C S 3B": [
+   {
+    "title": "INTERMEDIATE SOFTWARE DESIGN IN PYTHON",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-3B/"
+    ]
+   }
+  ],
+  "C S 3C": [
+   {
+    "title": "ADVANCED DATA STRUCTURES & ALGORITHMS IN PYTHON",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-3C/"
+    ]
+   }
+  ],
+  "C S 40A": [
+   {
+    "title": "SOFTWARE ENGINEERING METHODOLOGIES",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-40A/"
+    ]
+   }
+  ],
+  "C S 48A": [
+   {
+    "title": "DATA VISUALIZATION",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-48A/"
+    ]
+   }
+  ],
+  "C S 50A": [
+   {
+    "title": "INTRODUCTION TO NETWORKS (CCNA)",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-50A/"
+    ]
+   }
+  ],
+  "C S 50B": [
+   {
+    "title": "SWITCHING, ROUTING & WIRELESS ESSENTIALS (CCNA)",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-50B/"
+    ]
+   }
+  ],
+  "C S 50C": [
+   {
+    "title": "ENTERPRISE NETWORKING, SECURITY & AUTOMATION (CCNA)",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-50C/"
+    ]
+   }
+  ],
+  "C S 53A": [
+   {
+    "title": "CYBERSECURITY FUNDAMENTALS",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-53A/"
+    ]
+   }
+  ],
+  "C S 53B": [
+   {
+    "title": "FIREWALLS & THREAT MANAGEMENT",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-53B/"
+    ]
+   }
+  ],
+  "C S 53C": [
+   {
+    "title": "ETHICAL HACKING",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-53C/"
+    ]
+   }
+  ],
+  "C S 53D": [
+   {
+    "title": "INTRODUCTION TO COMPUTER FORENSICS",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-53D/"
+    ]
+   }
+  ],
+  "C S 55A": [
+   {
+    "title": "INTRODUCTION TO CLOUD COMPUTING IN AMAZON WEB SERVICES",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-55A/"
+    ]
+   }
+  ],
+  "C S 55B": [
+   {
+    "title": "DATABASE ESSENTIALS IN AMAZON WEB SERVICES",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-55B/"
+    ]
+   }
+  ],
+  "C S 55C": [
+   {
+    "title": "COMPUTE ENGINES IN AMAZON WEB SERVICES",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-55C/"
+    ]
+   }
+  ],
+  "C S 55D": [
+   {
+    "title": "SECURITY IN AMAZON WEB SERVICES",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-55D/"
+    ]
+   }
+  ],
+  "C S 56B": [
+   {
+    "title": "IT ESSENTIALS",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-56B/"
+    ]
+   }
+  ],
+  "C S 63A": [
+   {
+    "title": "DEVELOPING APPLICATIONS FOR IOS",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-63A/"
+    ]
+   }
+  ],
+  "C S 64A": [
+   {
+    "title": "WRITING APPS FOR THE ANDROID",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-64A/"
+    ]
+   }
+  ],
+  "C S 77A": [
+   {
+    "title": "ADVANCED WEB APPLICATION DEVELOPMENT",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-77A/"
+    ]
+   }
+  ],
+  "C S 77B": [
+   {
+    "title": "PROJECTS IN WEB APPLICATION DEVELOPMENT",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-77B/"
+    ]
+   }
+  ],
+  "C S 80A": [
+   {
+    "title": "OPEN SOURCE CONTRIBUTION",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-80A/"
+    ]
+   }
+  ],
+  "C S 84A": [
+   {
+    "title": "DATABASE-DRIVEN WEB APPLICATION DEVELOPMENT",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-84A/"
+    ]
+   }
+  ],
+  "C S 8A": [
+   {
+    "title": "INTRODUCTION TO DATA SCIENCE",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/C-S-8A/"
+    ]
+   }
+  ],
+  "D A 51A": [
+   {
+    "title": "INTRODUCTION TO CHAIRSIDE DENTAL ASSISTING",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-51A/"
+    ]
+   }
+  ],
+  "D A 51B": [
+   {
+    "title": "INTERMEDIATE CLINICAL DENTAL ASSISTING",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-51B/"
+    ]
+   }
+  ],
+  "D A 51C": [
+   {
+    "title": "ADVANCED DENTAL ASSISTING SKILLS",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-51C/"
+    ]
+   }
+  ],
+  "D A 53A": [
+   {
+    "title": "INTRODUCTION TO RADIOGRAPHY I",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-53A/"
+    ]
+   }
+  ],
+  "D A 53B": [
+   {
+    "title": "DENTAL RADIOGRAPHY II",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-53B/"
+    ]
+   }
+  ],
+  "D A 53C": [
+   {
+    "title": "DENTAL RADIOGRAPHY III",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-53C/"
+    ]
+   }
+  ],
+  "D A 56": [
+   {
+    "title": "DENTAL HEALTH EDUCATION",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-56/"
+    ]
+   }
+  ],
+  "D A 57": [
+   {
+    "title": "OFFICE EMERGENCY PROCEDURES",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-57/"
+    ]
+   }
+  ],
+  "D A 58": [
+   {
+    "title": "SPECIALTY PRACTICE PROCEDURES",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-58/"
+    ]
+   }
+  ],
+  "D A 60A": [
+   {
+    "title": "DENTAL OFFICE BUSINESS PRACTICES I",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-60A/"
+    ]
+   }
+  ],
+  "D A 60B": [
+   {
+    "title": "DENTAL OFFICE BUSINESS PRACTICES II",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-60B/"
+    ]
+   }
+  ],
+  "D A 62A": [
+   {
+    "title": "DENTAL SCIENCES I",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-62A/"
+    ]
+   }
+  ],
+  "D A 62B": [
+   {
+    "title": "DENTAL SCIENCES II",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-62B/"
+    ]
+   }
+  ],
+  "D A 62C": [
+   {
+    "title": "DENTAL SCIENCES III",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-62C/"
+    ]
+   }
+  ],
+  "D A 63": [
+   {
+    "title": "SPECIAL PATIENT POPULATIONS",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-63/"
+    ]
+   }
+  ],
+  "D A 71": [
+   {
+    "title": "INFECTION CONTROL & HAZARDOUS WASTE MANAGEMENT",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-71/"
+    ]
+   }
+  ],
+  "D A 73": [
+   {
+    "title": "DENTAL ASSISTING SUPERVISED CLINIC",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-73/"
+    ]
+   }
+  ],
+  "D A 74": [
+   {
+    "title": "DENTAL ASSISTING CLINICAL PRACTICE",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-74/"
+    ]
+   }
+  ],
+  "D A 85": [
+   {
+    "title": "RDA REVIEW",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-85/"
+    ]
+   }
+  ],
+  "D A 88": [
+   {
+    "title": "PIT & FISSURE SEALANTS",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/D-A-88/"
+    ]
+   }
+  ],
+  "GID 77": [
+   {
+    "title": "ADVANCED WEBSITE DESIGN & DEVELOPMENT",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/GID-77/"
+    ]
+   }
+  ],
+  "R T 51A": [
+   {
+    "title": "FUNDAMENTALS OF RADIOLOGIC TECHNOLOGY I",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/R-T-51A/"
+    ]
+   }
+  ],
+  "R T 51B": [
+   {
+    "title": "FUNDAMENTALS OF RADIOLOGIC TECHNOLOGY II",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/R-T-51B/"
+    ]
+   }
+  ],
+  "R T 51C": [
+   {
+    "title": "FUNDAMENTALS OF RADIOLOGIC TECHNOLOGY III",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/R-T-51C/"
+    ]
+   }
+  ],
+  "R T 63C": [
+   {
+    "title": "RADIOGRAPHIC CLINICAL PRACTICUM III",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/R-T-63C/"
+    ]
+   }
+  ],
+  "V T 51B": [
+   {
+    "title": "CURRENT TOPICS IN VETERINARY TECHNOLOGY II",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/V-T-51B/"
+    ]
+   }
+  ],
+  "V T 51E": [
+   {
+    "title": "CURRENT TOPICS IN VETERINARY TECHNOLOGY V",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/V-T-51E/"
+    ]
+   }
+  ],
+  "V T 52A": [
+   {
+    "title": "VETERINARY ASSISTING I",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/V-T-52A/"
+    ]
+   }
+  ],
+  "V T 52B": [
+   {
+    "title": "VETERINARY ASSISTING II",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/V-T-52B/"
+    ]
+   }
+  ],
+  "V T 88A": [
+   {
+    "title": "CLINICAL PRECEPTORSHIP I",
+    "course_id": null,
+    "reports": [
+     "https://catalog.foothill.edu/course-outlines/V-T-88A/"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "C S 10",
+   "title": "COMPUTER ARCHITECTURE & ORGANIZATION",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-10/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 11A",
+   "title": "INTRODUCTION TO ARTIFICIAL INTELLIGENCE",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-11A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 12A",
+   "title": "INTRODUCTION TO MACHINE LEARNING",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-12A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 18",
+   "title": "DISCRETE MATHEMATICS",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-18/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 1A",
+   "title": "OBJECT-ORIENTED PROGRAMMING METHODOLOGIES IN JAVA",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-1A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 1B",
+   "title": "INTERMEDIATE SOFTWARE DESIGN IN JAVA",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-1B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 1C",
+   "title": "ADVANCED DATA STRUCTURES & ALGORITHMS IN JAVA",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-1C/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 20A",
+   "title": "PROGRAMMING IN C#",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-20A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 22A",
+   "title": "JAVASCRIPT FOR PROGRAMMERS",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-22A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 2A",
+   "title": "OBJECT-ORIENTED PROGRAMMING METHODOLOGIES IN C++",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-2A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 2B",
+   "title": "INTERMEDIATE SOFTWARE DESIGN IN C++",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-2B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 2C",
+   "title": "ADVANCED DATA STRUCTURES & ALGORITHMS IN C++",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-2C/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 30A",
+   "title": "INTRODUCTION TO LINUX",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-30A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 30B",
+   "title": "LINUX SHELL PROGRAMMING",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-30B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 31A",
+   "title": "INTRODUCTION TO DATABASE MANAGEMENT SYSTEMS",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-31A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 3A",
+   "title": "OBJECT-ORIENTED PROGRAMMING METHODOLOGIES IN PYTHON",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-3A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 3B",
+   "title": "INTERMEDIATE SOFTWARE DESIGN IN PYTHON",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-3B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 3C",
+   "title": "ADVANCED DATA STRUCTURES & ALGORITHMS IN PYTHON",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-3C/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 40A",
+   "title": "SOFTWARE ENGINEERING METHODOLOGIES",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-40A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 48A",
+   "title": "DATA VISUALIZATION",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-48A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 50A",
+   "title": "INTRODUCTION TO NETWORKS (CCNA)",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-50A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 50B",
+   "title": "SWITCHING, ROUTING & WIRELESS ESSENTIALS (CCNA)",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-50B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 50C",
+   "title": "ENTERPRISE NETWORKING, SECURITY & AUTOMATION (CCNA)",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-50C/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 53A",
+   "title": "CYBERSECURITY FUNDAMENTALS",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-53A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 53B",
+   "title": "FIREWALLS & THREAT MANAGEMENT",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-53B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 53C",
+   "title": "ETHICAL HACKING",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-53C/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 53D",
+   "title": "INTRODUCTION TO COMPUTER FORENSICS",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-53D/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 55A",
+   "title": "INTRODUCTION TO CLOUD COMPUTING IN AMAZON WEB SERVICES",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-55A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 55B",
+   "title": "DATABASE ESSENTIALS IN AMAZON WEB SERVICES",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-55B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 55C",
+   "title": "COMPUTE ENGINES IN AMAZON WEB SERVICES",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-55C/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 55D",
+   "title": "SECURITY IN AMAZON WEB SERVICES",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-55D/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 56B",
+   "title": "IT ESSENTIALS",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-56B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 63A",
+   "title": "DEVELOPING APPLICATIONS FOR IOS",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-63A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 64A",
+   "title": "WRITING APPS FOR THE ANDROID",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-64A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 77A",
+   "title": "ADVANCED WEB APPLICATION DEVELOPMENT",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-77A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 77B",
+   "title": "PROJECTS IN WEB APPLICATION DEVELOPMENT",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-77B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 80A",
+   "title": "OPEN SOURCE CONTRIBUTION",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-80A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 84A",
+   "title": "DATABASE-DRIVEN WEB APPLICATION DEVELOPMENT",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-84A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "C S 8A",
+   "title": "INTRODUCTION TO DATA SCIENCE",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/C-S-8A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 51A",
+   "title": "INTRODUCTION TO CHAIRSIDE DENTAL ASSISTING",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-51A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 51B",
+   "title": "INTERMEDIATE CLINICAL DENTAL ASSISTING",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-51B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 51C",
+   "title": "ADVANCED DENTAL ASSISTING SKILLS",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-51C/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 53A",
+   "title": "INTRODUCTION TO RADIOGRAPHY I",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-53A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 53B",
+   "title": "DENTAL RADIOGRAPHY II",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-53B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 53C",
+   "title": "DENTAL RADIOGRAPHY III",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-53C/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 56",
+   "title": "DENTAL HEALTH EDUCATION",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-56/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 57",
+   "title": "OFFICE EMERGENCY PROCEDURES",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-57/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 58",
+   "title": "SPECIALTY PRACTICE PROCEDURES",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-58/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 60A",
+   "title": "DENTAL OFFICE BUSINESS PRACTICES I",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-60A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 60B",
+   "title": "DENTAL OFFICE BUSINESS PRACTICES II",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-60B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 62A",
+   "title": "DENTAL SCIENCES I",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-62A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 62B",
+   "title": "DENTAL SCIENCES II",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-62B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 62C",
+   "title": "DENTAL SCIENCES III",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-62C/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 63",
+   "title": "SPECIAL PATIENT POPULATIONS",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-63/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 71",
+   "title": "INFECTION CONTROL & HAZARDOUS WASTE MANAGEMENT",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-71/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 73",
+   "title": "DENTAL ASSISTING SUPERVISED CLINIC",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-73/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 74",
+   "title": "DENTAL ASSISTING CLINICAL PRACTICE",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-74/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 85",
+   "title": "RDA REVIEW",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-85/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "D A 88",
+   "title": "PIT & FISSURE SEALANTS",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/D-A-88/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "GID 77",
+   "title": "ADVANCED WEBSITE DESIGN & DEVELOPMENT",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/GID-77/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "R T 51A",
+   "title": "FUNDAMENTALS OF RADIOLOGIC TECHNOLOGY I",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/R-T-51A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "R T 51B",
+   "title": "FUNDAMENTALS OF RADIOLOGIC TECHNOLOGY II",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/R-T-51B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "R T 51C",
+   "title": "FUNDAMENTALS OF RADIOLOGIC TECHNOLOGY III",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/R-T-51C/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "R T 63C",
+   "title": "RADIOGRAPHIC CLINICAL PRACTICUM III",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/R-T-63C/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "V T 51B",
+   "title": "CURRENT TOPICS IN VETERINARY TECHNOLOGY II",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/V-T-51B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "V T 51E",
+   "title": "CURRENT TOPICS IN VETERINARY TECHNOLOGY V",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/V-T-51E/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "V T 52A",
+   "title": "VETERINARY ASSISTING I",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/V-T-52A/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "V T 52B",
+   "title": "VETERINARY ASSISTING II",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/V-T-52B/",
+   "named_by": [
+    "foothill"
+   ]
+  },
+  {
+   "code": "V T 88A",
+   "title": "CLINICAL PRECEPTORSHIP I",
+   "course_id": null,
+   "report": "https://catalog.foothill.edu/course-outlines/V-T-88A/",
+   "named_by": [
+    "foothill"
+   ]
+  }
+ ]
+}
