@@ -69,5 +69,5 @@
  "proof": [
   "tests/statewide_objectives_sql_proof.py, part (10), on a throwaway Postgres"
  ],
- "applied": null
+ "applied": {"at": "2027-01-01T15:57Z (7:57 AM PT)", "by": "supabase-migrate.yml on main, after #6159 merged", "run": "53162071337", "receipt": "kb/receipts/migration_s881_statewide_title_dashes_53162071337.json", "live": {"at": "2027-01-01T15:57:35Z", "titled": 3, "misread": 0, "function_md5": "b8fc3cdf2f67b329e4d429de000be1a6", "course_outcomes_rows": 185202}}
 }

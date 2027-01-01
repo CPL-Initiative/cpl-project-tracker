@@ -9,7 +9,7 @@
  "read_at": "2027-01-01T11:00:18Z (3:00 AM PT), row 172429 whole at 11:04:13Z",
  "table_rows_when_read": 183926,
  "rows": {"lists_with_a_backslash_n": 433, "updated": 431, "deleted": 1, "left": 1},
- "applied": null,
+ "applied": {"at": "2027-01-01T16:14Z (8:14 AM PT)", "by": "supabase-migrate.yml on main, after #6162 merged", "run": "53164039480", "receipt": "kb/receipts/migration_s881_outcome_line_breaks_53164039480.json", "live": {"at": "2027-01-01T16:15:09Z", "lists_changed": 431, "hold_their_new_list": 431, "md5_over_id_and_fingerprint": "26d86c8ad8523969f2ebd3a2bf852ac7", "lists_with_a_break": 0, "econ_c170": [7290], "course_outcomes_rows": 185219}},
  "done_when": {"sql": "select count(*) as lists from public.course_outcomes o where o.kind in ('slo', 'objective') and exists (select 1 from jsonb_array_elements_text(o.outcomes) x(line) where x.line ~ '\\\\\\\\n' or (x.line ~ '\\\\n' and x.line !~ '(^|[^\\\\])\\\\[A-Za-mo-z]'))", "expect": {"lists": 0}},
  "how_to_read": "updated: one entry per list. before: the list as it was read. after: the list now, where a number is a line that stays, by its place in `before`, counted from 1. from, to: the list's fingerprint before and after. leave: the outline form's own words that leave it. deleted: a row whose page holds the new list already, whole, and the id of the row that stays (`same`). left: a list whose backslash stands for a slash, and the line that says so.",
  "counts": [

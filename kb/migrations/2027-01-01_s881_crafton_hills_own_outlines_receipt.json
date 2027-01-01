@@ -91,7 +91,7 @@
   }
  },
  "undo": "file=kb/migrations/2027-01-01_s881_crafton_hills_own_outlines_rollback.sql in kb/migrations/.apply puts all 166 rows back as they were. The runner's own copy of them is the table course_outcomes_backup_m<version> that its receipt names",
- "applied": null,
+ "applied": {"at": "2027-01-01T17:05Z (9:05 AM PT)", "by": "supabase-migrate.yml on main, after #6172 merged", "run": "53170180791", "receipt": "kb/receipts/migration_s881_crafton_hills_own_outlines_53170180791.json", "live": {"at": "2027-01-01T17:06Z", "college_rows": 1284, "own_rows": {"slo": 83, "objective": 85}, "other_college_rows_left": 0, "active": {"courses": 534, "no_slos": 27, "no_objectives": 20}, "two_lists": 0}},
  "removed": [
   {
    "id": 37031,

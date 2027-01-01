@@ -280,7 +280,7 @@
   }
  },
  "undo": "file=kb/migrations/2027-01-01_s881_santiago_canyon_own_outlines_rollback.sql in kb/migrations/.apply puts all 498 rows back as they were and takes the ten lists away. The runner's own copy of the 498 is the table course_outcomes_backup_m<version> that its receipt names",
- "applied": null,
+ "applied": {"at": "2027-01-01T18:08Z (10:08 AM PT)", "by": "supabase-migrate.yml on main, after #6178 merged", "run": "53177923336", "receipt": "kb/receipts/migration_s881_santiago_canyon_own_outlines_53177923336.json", "live": {"at": "2027-01-01T18:09:06Z", "college_rows": 2940, "other_college_rows_left": 0, "added": 10, "added_md5": "65717338d501b94ad3d03fd0a06b0b48", "active": {"courses": 942, "no_slos": 31, "no_objectives": 30}, "course_outcomes_rows": 184733}},
  "removed": [
   {
    "id": 34133,
