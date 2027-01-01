@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order: size.courses, the courses of active programs the job adds data to or connects, most first, and a job whose size is not known last. waits_on names who the work waits on and parts its shares. order_of_operations carries each gate as computed and each card's stage and edges, a label since December 31, 2026; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2027-01-01T12:51:58Z",
- "head": "44abfbc6cf85af7c57d1ce8535d98a09ff757f8b",
+ "generated_at": "2027-01-01T13:15:07Z",
+ "head": "5688bfad8e13f59debbb11ffaa9929e09c0b69f2",
  "items": [
   {
    "id": "objectives",
@@ -269,13 +269,13 @@
    "parts": [
     {
      "who": "cobi",
-     "n": 93,
+     "n": 94,
      "names": null,
-     "courses": 5422
+     "courses": 5847
     },
     {
      "who": "college",
-     "n": 27,
+     "n": 26,
      "names": [
       "City College of San Francisco",
       "American River College",
@@ -292,7 +292,6 @@
       "Hartnell College",
       "MiraCosta College",
       "Los Medanos College",
-      "Cañada College",
       "Taft College",
       "Feather River College",
       "North Orange Continuing Education",
@@ -305,7 +304,7 @@
       "El Camino College",
       "Cerritos College"
      ],
-     "courses": 17799,
+     "courses": 17374,
      "each": {
       "City College of San Francisco": 1563,
       "American River College": 1549,
@@ -322,7 +321,6 @@
       "Hartnell College": 533,
       "MiraCosta College": 528,
       "Los Medanos College": 435,
-      "Cañada College": 425,
       "Taft College": 356,
       "Feather River College": 317,
       "North Orange Continuing Education": 309,
@@ -396,10 +394,6 @@
       {
        "name": "Los Medanos College",
        "why": "outlines print none"
-      },
-      {
-       "name": "Cañada College",
-       "export": "2026-12-09"
       },
       {
        "name": "Taft College",
@@ -576,13 +570,13 @@
    "parts": [
     {
      "who": "cobi",
-     "n": 95,
+     "n": 96,
      "names": null,
-     "courses": 6241
+     "courses": 6666
     },
     {
      "who": "college",
-     "n": 20,
+     "n": 19,
      "names": [
       "Fullerton College",
       "Pasadena City College",
@@ -590,7 +584,6 @@
       "Citrus College",
       "Ohlone College",
       "MiraCosta College",
-      "Cañada College",
       "Taft College",
       "North Orange Continuing Education",
       "Southwestern College",
@@ -605,7 +598,7 @@
       "Cerro Coso Community College",
       "Folsom Lake College"
      ],
-     "courses": 8539,
+     "courses": 8114,
      "each": {
       "Fullerton College": 1409,
       "Pasadena City College": 1318,
@@ -613,7 +606,6 @@
       "Citrus College": 1007,
       "Ohlone College": 739,
       "MiraCosta College": 528,
-      "Cañada College": 425,
       "Taft College": 356,
       "North Orange Continuing Education": 309,
       "Southwestern College": 286,
@@ -652,10 +644,6 @@
       },
       {
        "name": "MiraCosta College",
-       "export": "2026-12-09"
-      },
-      {
-       "name": "Cañada College",
        "export": "2026-12-09"
       },
       {
@@ -841,19 +829,19 @@
    "parts": [
     {
      "who": "cobi",
-     "n": 3,
+     "n": 4,
      "names": [
+      "Cañada College",
       "Calbright College",
       "Compton College",
       "Santa Monica College"
      ],
-     "courses": 1864
+     "courses": 2289
     },
     {
      "who": "college",
-     "n": 10,
+     "n": 9,
      "names": [
-      "Cañada College",
       "Copper Mountain College",
       "MiraCosta College",
       "Ohlone College",
@@ -864,7 +852,7 @@
       "Fullerton College",
       "North Orange Continuing Education"
      ],
-     "courses": 6612
+     "courses": 6187
     }
    ],
    "open_question": null,
@@ -893,6 +881,16 @@
    },
    "parked": [
     {
+     "k": "load",
+     "status": "cobi",
+     "reason": "A read is on file; queued on COBI to load",
+     "n": 1,
+     "names": [
+      "Cañada College"
+     ],
+     "to": "#commons/bar/outlines"
+    },
+    {
      "k": "elumen",
      "status": "ruled",
      "reason": "Covered by your eLumen delegate ruling; COBI reads as your delegate",
@@ -907,9 +905,8 @@
      "k": "export",
      "status": "outside",
      "reason": "Requests sent",
-     "n": 7,
+     "n": 6,
      "names": [
-      "Cañada College",
       "Copper Mountain College",
       "MiraCosta College",
       "Ohlone College",
@@ -918,10 +915,6 @@
       "Taft College"
      ],
      "asks": [
-      {
-       "name": "Cañada College",
-       "export": "2026-12-09"
-      },
       {
        "name": "Copper Mountain College",
        "export": "2026-12-12"

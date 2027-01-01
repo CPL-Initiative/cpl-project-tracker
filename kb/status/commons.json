@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2027-01-01T12:51:54Z",
+ "written_at": "2027-01-01T13:15:05Z",
  "rows": [
   {
    "key": "requirements",
@@ -526,7 +526,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2027-01-01T03:22:53Z",
+    "at": "2027-01-01T03:47:49Z",
     "every_hours": null
    },
    "facts": {
@@ -737,7 +737,7 @@
     {
      "n": 151530,
      "of": null,
-     "words": "outcomes read from 101,307 courses at 103 colleges",
+     "words": "outcomes read from 101,614 courses at 104 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -746,7 +746,7 @@
    ],
    "facts": {
     "outcomes": 151530,
-    "courses": 101307,
+    "courses": 101614,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -754,6 +754,7 @@
      "bakersfield",
      "barstow_community",
      "berkeley_city",
+     "ca_ada",
      "cabrillo",
      "cerritos",
      "cerro_coso_community",
@@ -852,11 +853,11 @@
      "woodland_community",
      "yuba"
     ],
-    "reads": 273
+    "reads": 274
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2027-01-01T10:35:30Z",
+    "at": "2027-01-01T11:57:43Z",
     "every_hours": null
    },
    "sources": [
