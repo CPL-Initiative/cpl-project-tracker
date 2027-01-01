@@ -1,0 +1,727 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "laney_slo_sheet",
+ "load_run": "53149259523",
+ "reads": [
+  "kb/course_outcomes/laney_slo_sheet/read_53135403543_p1of1.json"
+ ],
+ "kind": "missing_slo",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 78,
+ "inserted": 78,
+ "kept": 0,
+ "skipped": 31,
+ "skipped_rows": [
+  {
+   "course_code": "ASTR 10",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "BIOL 11",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "BIOL 24",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "CHEM 012A",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "CHEM 012B",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "CHEM 10",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "CHEM 32",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "COUN 24",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "COUN 57",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MACH 466L",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MATH 016B",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MATH 1",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MATH 15",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MATH 2",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MUSIC CM 001A",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MUSIC CM 001B",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MUSIC CM 001C",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MUSIC CM 002A",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MUSIC CM 002B",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MUSIC CM 003A",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MUSIC CM 003B",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MUSIC CM 004A",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MUSIC CM 004B",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MUSIC CM 460",
+   "status": 200,
+   "shape": "paragraph",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  },
+  {
+   "course_code": "MUSICCM002C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the sheet prints no outcome for it"
+  },
+  {
+   "course_code": "MUSICCM003C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the sheet prints no outcome for it"
+  },
+  {
+   "course_code": "MUSICCM004C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the sheet prints no outcome for it"
+  },
+  {
+   "course_code": "MUSICCM005A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the sheet prints no outcome for it"
+  },
+  {
+   "course_code": "MUSICCM005B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the sheet prints no outcome for it"
+  },
+  {
+   "course_code": "MUSICCM005C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the sheet prints no outcome for it"
+  },
+  {
+   "course_code": "PHYS 10",
+   "status": 200,
+   "shape": "list",
+   "course_id": null,
+   "why": "its own course outline is on file (read 53138420749); the sheet's outcomes are kept here to check the sheet against it"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 237076,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "CIS 25"
+  },
+  {
+   "id": 237077,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 10"
+  },
+  {
+   "id": 237078,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 100"
+  },
+  {
+   "id": 237079,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 103"
+  },
+  {
+   "id": 237080,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 104"
+  },
+  {
+   "id": 237081,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 105"
+  },
+  {
+   "id": 237082,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 106"
+  },
+  {
+   "id": 237083,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 107"
+  },
+  {
+   "id": 237084,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 108"
+  },
+  {
+   "id": 237085,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 109"
+  },
+  {
+   "id": 237086,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 110"
+  },
+  {
+   "id": 237087,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 112"
+  },
+  {
+   "id": 237088,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 113"
+  },
+  {
+   "id": 237089,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 114"
+  },
+  {
+   "id": 237090,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 115"
+  },
+  {
+   "id": 237091,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 116"
+  },
+  {
+   "id": 237092,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 117"
+  },
+  {
+   "id": 237093,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 118"
+  },
+  {
+   "id": 237094,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 119"
+  },
+  {
+   "id": 237095,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 120"
+  },
+  {
+   "id": 237096,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 124"
+  },
+  {
+   "id": 237097,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 125"
+  },
+  {
+   "id": 237098,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 2"
+  },
+  {
+   "id": 237099,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 3"
+  },
+  {
+   "id": 237100,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 4"
+  },
+  {
+   "id": 237101,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 55"
+  },
+  {
+   "id": 237102,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 56"
+  },
+  {
+   "id": 237103,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 57"
+  },
+  {
+   "id": 237104,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 58"
+  },
+  {
+   "id": 237105,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 72"
+  },
+  {
+   "id": 237106,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 73"
+  },
+  {
+   "id": 237107,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 76"
+  },
+  {
+   "id": 237108,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 77"
+  },
+  {
+   "id": 237109,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 78"
+  },
+  {
+   "id": 237110,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 79"
+  },
+  {
+   "id": 237111,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 9"
+  },
+  {
+   "id": 237112,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 92"
+  },
+  {
+   "id": 237113,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 97"
+  },
+  {
+   "id": 237114,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 98"
+  },
+  {
+   "id": 237115,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "DANCFOLK 99"
+  },
+  {
+   "id": 237116,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MACH 211"
+  },
+  {
+   "id": 237117,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MACH 212"
+  },
+  {
+   "id": 237118,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 044A"
+  },
+  {
+   "id": 237119,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 044B"
+  },
+  {
+   "id": 237120,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 044C"
+  },
+  {
+   "id": 237121,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 044D"
+  },
+  {
+   "id": 237122,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 100A"
+  },
+  {
+   "id": 237123,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 101A"
+  },
+  {
+   "id": 237124,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 101B"
+  },
+  {
+   "id": 237125,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 104"
+  },
+  {
+   "id": 237126,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 108"
+  },
+  {
+   "id": 237127,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 111"
+  },
+  {
+   "id": 237128,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 112"
+  },
+  {
+   "id": 237129,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 115"
+  },
+  {
+   "id": 237130,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 120"
+  },
+  {
+   "id": 237131,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 122"
+  },
+  {
+   "id": 237132,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 125"
+  },
+  {
+   "id": 237133,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 129"
+  },
+  {
+   "id": 237134,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 130"
+  },
+  {
+   "id": 237135,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 131"
+  },
+  {
+   "id": 237136,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 132"
+  },
+  {
+   "id": 237137,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 135"
+  },
+  {
+   "id": 237138,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 136"
+  },
+  {
+   "id": 237139,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 138"
+  },
+  {
+   "id": 237140,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 139"
+  },
+  {
+   "id": 237141,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 140"
+  },
+  {
+   "id": 237142,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 150"
+  },
+  {
+   "id": 237143,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 155"
+  },
+  {
+   "id": 237144,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 156"
+  },
+  {
+   "id": 237145,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 165"
+  },
+  {
+   "id": 237146,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 166"
+  },
+  {
+   "id": 237147,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 460A"
+  },
+  {
+   "id": 237148,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 538"
+  },
+  {
+   "id": 237149,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 539"
+  },
+  {
+   "id": 237150,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 70"
+  },
+  {
+   "id": 237151,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 72"
+  },
+  {
+   "id": 237152,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 77"
+  },
+  {
+   "id": 237153,
+   "kind": "slo",
+   "college": "Laney College",
+   "course_code": "MEDIA 80"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (237076, 237077, 237078, 237079, 237080, 237081, 237082, 237083, 237084, 237085, 237086, 237087, 237088, 237089, 237090, 237091, 237092, 237093, 237094, 237095, 237096, 237097, 237098, 237099, 237100, 237101, 237102, 237103, 237104, 237105, 237106, 237107, 237108, 237109, 237110, 237111, 237112, 237113, 237114, 237115, 237116, 237117, 237118, 237119, 237120, 237121, 237122, 237123, 237124, 237125, 237126, 237127, 237128, 237129, 237130, 237131, 237132, 237133, 237134, 237135, 237136, 237137, 237138, 237139, 237140, 237141, 237142, 237143, 237144, 237145, 237146, 237147, 237148, 237149, 237150, 237151, 237152, 237153);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
