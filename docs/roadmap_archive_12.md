@@ -831,3 +831,7 @@ Four lines of the lane, as they stood on December 30, 2026:
 ## Moved from INDEX.md, *Update history* (S881, fifteenth checkpoint)
 
 - **2026-12-30 UTC (Sky 880, a twenty-first checkpoint, full, that closes):** a printed common course number finds its card at every college, Sierra names the credit already on record, 44 more catalog records, the missing courses plan past its second step, and Sam's words on the SLO and PLO lists. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
+
+## Moved from INDEX.md, *Update history* (S881, sixteenth checkpoint)
+
+- **2026-12-30 UTC (Sky 881, a first checkpoint, full, that saves):** CPL Pathways as one pathway for every view, with a page for each credential and its evidence; 165 programs that show the state's course list where the catalog record held none; the Adult Ed page that follows MAP each night; each unique learning outcome once, on its way. The handoff is [`session_882_handoff.md`](session_882_handoff.md).

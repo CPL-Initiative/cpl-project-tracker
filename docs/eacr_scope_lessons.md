@@ -679,3 +679,7 @@ CLEP Spanish under 16; Chromium at 390 and 1440 reads "No CIP assigned yet (3)".
 The harness that recomputed sectors from the published payload with the
 generator's own functions predicted every number the build then produced,
 which is what made each step safe to ship without a trial build.
+
+## Moved from the lane (S881, sixteenth checkpoint)
+
+**LIVE, Dec 29: the Credential Catalog in fewer words** (#5788; Sam's microcopy standard, `r-microcopy-minimal-labels-sam-2026-12-29`): 2,184 words to 1,433 as it opens, no figure or link moved.

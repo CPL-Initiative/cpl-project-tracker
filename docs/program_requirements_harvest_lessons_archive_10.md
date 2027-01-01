@@ -492,6 +492,22 @@ The lane's paragraphs as they stood on January 1, 2027, before 3:30 AM PT.
 
 - **NEXT, in this order:** (1) #6120. **DECIDED** `d-statewide-objectives-give-way-to-own-s881`: the state's list leaves where the college prints its own. 220 stand beside one at 16 colleges, and six show in its place (the outline prints *ARTHC 1100* for ARTH C1100). Then its `.apply` alone, one SELECT, and the nightly run. (2) **DECIDED** `d-lead-in-or-form-line-is-no-outcome-s881`: the form's own beginning (*the student will be able to:*) and its word to the writer are no outcome. 14 lists in Los Angeles hold one: the rule first (`claude/lead-in-rule-s881`), then one migration, its `.apply` alone. (3) The third round of rereads, running (`claude/slo-rereads-third-s881`): College of San Mateo first, up to 174 courses with neither list, then Sierra, Clovis, Butte, Napa Valley and the Sequoias. (4) The records: `claude/slo-rereads-second-records-s881`, `claude/la-library-records-s881`. (5) San Joaquin Delta's ENG 49A (rows 233526, 233559): two of the state's files give ENGL 49A two control numbers. (6) 4,099 courses at 89 colleges need the count Cerritos got (the plan).
 
+## Moved from the lane (S881, sixteenth checkpoint)
+
+The lane's paragraphs as they stood on January 1, 2027, before 8:16 AM PT.
+
+- **Two notes leave a record by themselves:** *prints no outcomes*, once it holds some (`beside_outcomes()` in `kb/reader_notes.py`, #5960), and *shortened*, once it is filed from another page (`other_page`, #5985, #6009).
+
+- **LIVE, the night into January 1:** renamed courses take the outline on file under their newer code, 1,560 rows (flag `renamed_outline`; #6102, #6111). Three rounds of rereads: 336 rows at six colleges (#6106), 292 at 21 (#6124) and 845 at five (#6143). San Diego's three colleges share one list of objectives, 235 rows (flag `listed_by_sister_college`, #6104). The Los Angeles library: 62 lists (#6123). **Cañada:** 307 SLO lists from its reports of December 2018, confidence 25 to 55 (flag `slo_report_2018`, #6144). **Grossmont:** both lists for 132 courses, from its Word outlines (flag `word_outline_read`, #6146). **Palomar:** 160 SLO and 229 objective lists, from outlines our index had passed over (#6147). **Foothill, Laney and Santa Ana:** 69, 31 and 22 courses from outlines not read for them before; 78 SLO lists at Laney from its fall 2025 sheet (#6148). Undo: each receipt.
+
+- **NEXT: six applies, held since 2:56 AM PT, January 1,** because the apply workflow's access token is refused (run 53128444733, *401*). Only Sam can renew it. Then one at a time, each with one live SELECT: (1) #6120's, by its failed job run again (**DECIDED** `d-statewide-objectives-give-way-to-own-s881`). (2) Los Angeles (#6131, 21 rows; **DECIDED** `d-lead-in-or-form-line-is-no-outcome-s881`: the form's lead-in and its word to the writer are no outcome). (3) College of San Mateo's 84 older rows (#6137). (4) Three of the state's titles with a broken dash (#6138). (5) 432 lists at 14 colleges that show a line break as `\n` (#6139): **until it has run, no load for the Coast district and no new read of the other eleven.** (6) Palomar's 194 lists of objectives that stand as SLOs too (#6145).
+
+- **NEXT, records and reads:** the receipts of these seven loads (#6150, open); El Camino's SLO reports (91 courses) and a fourth round, 118 outlines at eleven colleges, being read (Gavilan's 29 wait on Sam); fresh indexes at the colleges #6147 names; seven San Mateo outlines (#6136); and, for the courses no reread reaches, the count Cerritos got (the plan). **On Sam's word:** the state's C-ID descriptors, for 2,206 courses on Active programs with no objectives; whether they print objectives is not known.
+
+From *Course objectives, collected with every SLO read*: 898 rows at 72 colleges. `public.add_statewide_objectives()` adds where a course has none. **Written, not live:** it also takes a statewide row away where the college's own list stands (220 rows; #6120, the first apply below). **NEXT after it:** the nightly run.
+
+From *Waiting on the college*: Southwestern and San Bernardino Valley, whose letters, with Los Rios's, are with Sam; 52 at El Camino and 22 at Foothill (#6148).
+
 ## Moved from the lane (S881, fifteenth checkpoint)
 
 The lane's paragraphs as they stood on January 1, 2027, before 5:54 AM PT.

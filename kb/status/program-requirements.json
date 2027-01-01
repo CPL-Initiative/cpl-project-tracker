@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2027-01-01T14:09:58Z",
+  "written_at": "2027-01-01T16:16:54Z",
   "session": 881,
   "moniker": "Sky 881",
   "run": "a session",
@@ -9,7 +9,7 @@
   "handoff": "docs/session_882_handoff.md",
   "next_step": {
     "title": "Course objectives and learning outcomes, college by college",
-    "text": "As of 3:01 AM Pacific on January 1, 14,683 of the 88,650 courses on active programs had no learning outcomes on file and 22,630 had no objectives. Since then 207 of them at Cañada College gained learning outcomes, 132 at Grossmont College gained both, and more came from outlines found at Palomar, Foothill, Laney and Santa Ana. Next come El Camino College's own reports, for 91 courses, and 118 outlines at eleven other colleges. Courses whose college shows no outline in public wait on that college."
+    "text": "As of 3:01 AM Pacific on January 1, 14,683 of the 88,650 courses on active programs had no learning outcomes on file and 22,630 had no objectives. Since then courses at Cañada, Grossmont, Palomar, Foothill, Laney, Santa Ana and El Camino gained lists from sources that had not been read before. Next, courses at Crafton Hills and Santiago Canyon that show another college's outline get their own. Then come San Bernardino Valley College's outlines, 893 of them on a public list. Courses whose college shows no outline in public wait on that college."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,34 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2027-01-01T16:15:00Z",
+      "text": "431 outcome lists at 14 colleges show their line breaks again (PR 6139)."
+    },
+    {
+      "at": "2027-01-01T16:04:00Z",
+      "text": "114 courses at eleven colleges gained 81 lists of learning outcomes and 81 of objectives, from outlines that had not been read before (PR 6157)."
+    },
+    {
+      "at": "2027-01-01T15:57:00Z",
+      "text": "Three of the state's course titles have their dashes back, with one course each at Citrus, MiraCosta and Pasadena City (PR 6138)."
+    },
+    {
+      "at": "2027-01-01T15:43:00Z",
+      "text": "101 courses at El Camino and Foothill gained learning outcomes, and 14 of them objectives, from dated copies of outlines taken down and from El Camino's own lists of 2013 to 2019 (PR 6158)."
+    },
+    {
+      "at": "2027-01-01T15:32:00Z",
+      "text": "84 older outcome rows at College of San Mateo follow the college's current outlines, and no course there has two lists (PR 6137)."
+    },
+    {
+      "at": "2027-01-01T15:05:00Z",
+      "text": "21 outcome lists at the Los Angeles colleges hold their outlines' own lines, without the form's (PR 6131)."
+    },
+    {
+      "at": "2027-01-01T14:36:00Z",
+      "text": "220 statewide lists of objectives gave way to the colleges' own lists, at 16 colleges (PR 6120)."
+    },
     {
       "at": "2027-01-01T14:09:00Z",
       "text": "78 more courses at Laney College gained learning outcomes, from the college's own list of fall 2025 (PR 6148)."

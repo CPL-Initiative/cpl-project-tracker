@@ -1,7 +1,7 @@
 ---
 title: "CPL Pathways — lane state"
 created: 2026-12-30
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -45,8 +45,6 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
   transfer). The row reads `kb/reference/cpl_pathways_families.json`, from `kb/_build_cpl_pathways_candidates.py`: 27 of 424 pathways, in
   these four families, hold every stage, and 36 lack one. A class counts at the college that gives CPL for it, an adult school comes from the class list the
   Adult Ed page publishes, and the course is in the pathway's own field.
-- ***Resource Links*, *What is CPL?* first,** stands in COBI's header and in this one (#5981, #5986), from `resource_links.js`. The window
-  shows the Fact Sheet's own section and follows a dark device (#5989).
 - **The pages say *CPL* where *credit* was vague** (#6000): a credential *earns CPL*, a college *gives CPL*, a course *has CPL*, and the
   labels below follow (*No CPL yet*, *Related CPL*). *Get credit*, *Request credit*, *units of credit*, *noncredit*, transfer credit and
   the names that hold the word stay.
@@ -86,8 +84,8 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
   row would count as a catalog record; a program leaves once its record is filed. A record that holds no course shows the same list
   (#5889, #5890). The state names a program's courses and never which are required, so no rule is claimed.
 - **A course with no outcomes of its own** shows those of a college in its district, under that college's name (#5924), measured again
-  every night (#5939). A common course with no objectives on file shows the statewide outline's, named as such (#5941, 898 courses at 72
-  colleges); the nightly run for new ones waits on an approval
+  every night (#5939). A common course with no objectives on file shows the statewide outline's, named as such (#5941; 677 courses on
+  January 1, 2027); the nightly run for new ones waits on an approval
   ([program requirements lane](program-requirements-harvest.md), *Course objectives*).
 - **Match notes are the college's** (#5887): *Catalog check* stands in the College view, open to anyone who chooses it. A student sees
   the confidence bar, and one short line where the score is low. The list has a *Confidence* column and the filter *Low confidence*.
@@ -173,10 +171,9 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
    [program requirements lane](program-requirements-harvest.md)'s (*the missing pieces run*).
 4. **Left of a request:** *Request Adopt* on a phone, and `/sent`, which draws only once a request is saved.
 5. ***Colleges that teach it*, rules still to write:** notary public, loan signing agent and dialysis technician. Two
-   *Medical Assisting* exhibits at College of the Canyons credit screenwriting courses: their own titles are written and wait for Sam's yes
-   (`claude/two-screenwriting-exhibits-s881`).
+   *Medical Assisting* exhibits at College of the Canyons credit screenwriting courses: their own titles wait for their apply (#6154).
 6. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`): 17 working pages open every night with the live database, and
-   a page joins with one row; the first scheduled run passed December 31, 11:56 AM PT, hours after its 12:19 UTC. A session asks for its own look by a new line in
+   a page joins with one row. A session asks for its own look by a new line in
    `kb/live_pages/.run` on a `claude/` branch. Left: dark and the signed-in views; Safari and Firefox; one CVC chip at rest.
 7. **Retiring the Adult Ed page** is Sam's to say.
 
