@@ -49,8 +49,8 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 - ✅ **The Adult Ed page is built** (`library/adult-ed-cpl-starting-points/`): where an adult school or noncredit student can
   get credit now, and which college could adopt an exhibit. 1,733 adult school programs, 1,550 noncredit programs, 68
   credentials; its College noncredit block covers 2,807 programs at 106 colleges, rebuilt nightly in `cer-procedures.yml`.
-  Sam listed it in the Public Library on 2026-12-09; the automatic check took it off on Dec 21 when the page changed, and a
-  fault kept it off after it passed. #5395 fixes that and lists it again on the next run after merge.
+  Sam listed it in the Public Library on 2026-12-09. A change to the page takes it off the list until its check passes, and the same
+  run lists it again (#5395), as on December 31.
 - ✅ **The noncredit chip is live:** *"the credit version of this course"*, from 3,738 course pairs at 104 colleges
   (`kb/_build_noncredit_mirror_pairs.py`, `kb/noncredit_mirror_pairs.json`). A pair scored under 100 says the college has not
   confirmed it.
@@ -74,9 +74,9 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 ## How it works
 
 - **A page edit goes into the vault first:** `CPLBrain/04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/page.html`,
-  then `scripts/library_page.py`; the noncredit block is `kb/_build_adult_ed_noncredit_exam.py`. **The vault's copy is behind:** the
-  sentence in *Read the method* on nightly reads ([#5888](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5888)) and *Degree route* ([#5900](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5900)) are in the tracker's page
-  alone. Copy both into `page.html` before the next `library_page.py` run, or that run takes them away.
+  then `scripts/library_page.py`; the noncredit block is `kb/_build_adult_ed_noncredit_exam.py`. **The vault's copy stands at
+  #6006** (CPLBrain #1150). The changes of [#6037](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6037) are in the tracker's page alone: copy them into `page.html` before the
+  next `library_page.py` run, or that run takes them away.
 - **The page's 68 credentials have names of their own.** CPL Pathways ties them to the Catalog's: 56 open one credential, 9 a list, and
   3 name no certification (IT support, Welding, Food safety).
 - **The convention that lets a noncredit exhibit be counted:** its training agency names the noncredit program. When last
@@ -98,21 +98,22 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 
 ## Next
 
-- **LIVE: the Adult Ed page in harmony** (#6006; its blue masthead and *gives CPL*: [#6037](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6037);
-  `r-pathways-first-then-catalog-and-adult-ed-in-harmony-sam-2026-12-31`): the search level with the filters, *Ask Sierra* on a line that
-  also filters the list, *Resource Links*, *CPL* in place of a vague *credit*, and links to CPL Pathways: 65 of its 68 credentials, all 175
-  adult schools and 83 of its 106 noncredit colleges have a page there. Sources and dates stand in one closed fold.
-- **After it:** the vault's copy of the page (`04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/page.html`); COBI's blue
-  masthead with no logo (`r-public-pages-take-cobis-blue-masthead-sam-2026-12-31`); *gives CPL* where it says *awards CPL*; its new title on
-  CPL Pathways' bar and COBI's sidebar link; and one Catalog link, *Certified Medical Administrative Assistant*, that opens another issuer's
-  record. A rebuild keeps its descriptions since #5979.
+- **LIVE: the Adult Ed page in harmony** (#6006, [#6037](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6037);
+  `r-pathways-first-then-catalog-and-adult-ed-in-harmony-sam-2026-12-31`): COBI's blue masthead with no logo
+  (`r-public-pages-take-cobis-blue-masthead-sam-2026-12-31`), the search level with the filters, *Ask Sierra* on a line that also filters
+  the list (one *Ask Sierra* stands at a time), *Resource Links*, *a college gives CPL* in place of a vague *credit*, and links to CPL
+  Pathways: 65 of its 68 credentials, all 175 adult schools and 83 of its 106 noncredit colleges have a page there. Sources and dates
+  stand in one closed fold. CPL Pathways' bar and COBI's sidebar call it by its own title, *Adult education and noncredit: CPL starting
+  points*. A rebuild keeps its descriptions since #5979.
+  Looked at live at 3:52 PM PT, December 31, wide and phone; its accessibility check passed and the Public Library lists it (3:55 PM PT).
+- **Owed after #6037:** the new title on its Library record, whose public summary is a person's to save; the vault's copy (*How it
+  works*); and, on a phone, *Ask Sierra* waits while the search and the filters are in sight (#6066, in testing).
 - **A session:** *Closest credit* where no college credits a certification, then a page for each school on CPL Pathways, both designed in
   [`cpl-pathways`](cpl-pathways.md), *Next*, 3 and 4. The Adult Ed page's school panel links there first; retiring the page is Sam's to
   say.
 - **For the team to ask Modesto Junior College:** which certification do its exhibits for MDAST 322, 323, 325 and 326 accept? Their
   titles say *Industry Certification* and name only the course.
-- **A session:** read the Adult Ed page back on the Public Library after #5395 merges.
-- **Sam:** the page's title, if *Adult Education and Noncredit CPL Starting Points* is still wanted; who enters exhibits in MAP for the three institutions (hunt row
+- **Sam:** who enters exhibits in MAP for the three institutions (hunt row
   `hunt-nc-standalone-institutions-map-zero`, whose recheck date of 2026-12-19 has passed); the six questions in the tab.
   On the first, Sam (2026-12-24): almost all colleges have high school articulation for CTE courses; the counts are still needed.
 - **A person's match:** partner credential names broader than the catalog's stand as their own rows in Credentials; some may

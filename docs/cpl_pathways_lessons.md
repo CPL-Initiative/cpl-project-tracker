@@ -993,6 +993,14 @@ the trial. #5592: a press on a program always counts. What stands and what is ne
 
 **What a page adds to a question stays the page's.** Context helps Sierra answer, and drawn in the reader's bubble it reads as words put in their mouth. The question travels word for word, the page travels beside it with its own label, and the panel names it on a line of its own. A school goes by what it is, *the classes of Murrieta, an adult school or college noncredit program*, because she had answered that no college is called Murrieta.
 
+## S881, December 31 (2026), before 3:12 PM PT: a stage counts where a student could take it ([#6034](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6034))
+
+**A credential two colleges share had joined their records.** Two thirds of the high school stages behind *Featured programs* rested on another college's class, matched through the credential both name. A class counts now only at the college that gives CPL for it. KIN 30, a first aid course on a list of choices, had carried three colleges' early childhood pathways the same way; the course must now be in the pathway's own field, at least a quarter of the courses its certificate or degree requires, or of all it lists. With the adult schools read from the class list the Adult Ed page publishes, 27 of 424 pathways hold every stage, from 11, and no pathway was added or dropped to reach that count.
+
+**A title is a claim, so its rule changes with it.** *Featured programs showing all stages* was live while the row still picked its three cards by the most credit, and a card could lack a stage. The row reads the complete pathways alone now, and each stage on a card is a link, so a reader can check the claim.
+
+**Learn how a college writes a mark before you name a school from it.** Moreno Valley marks a high school class *(HS: RCOE)* or *HS CE(MVUSD)*. The page read neither, so *Before college* named no high school, or a school called *Ce*.
+
 ## Moved from the My College lane (S881, first checkpoint, December 30, 2026)
 
 These paragraphs stood in [`my-college-action-page`](reference/lanes/my-college-action-page.md) until CPL Pathways took a lane of its own, [`cpl-pathways`](reference/lanes/cpl-pathways.md). They are word for word, with their links pointed from here. What is still true of them is in that lane.
@@ -1207,3 +1215,23 @@ ironworkers'? Its reuse terms are not confirmed.
 5. **Colleges that teach it, the rules still to write:** notary public (West Los Angeles CAOT 023A to C, and East Los Angeles LAW 002, by
    its outcomes and not its title), loan signing agent and dialysis technician. Left out of *Related credit*: College of the Canyons'
    *Medical Assisting*, whose units sit in two screenwriting courses (MEA 108, 208); read that exhibit in MAP first.
+
+## Moved from the CPL Pathways lane (S881, ninth checkpoint, December 31, 2026)
+
+Three paragraphs of [`cpl-pathways`](reference/lanes/cpl-pathways.md) as they stood at 3:45 PM PT that day, word for word, with their links pointed from here.
+
+### A license by name, and the shared table on a phone
+
+- **A license said by name opens its own page** (#5998, looked at live): *i have a dental assisting license* opens *Dental assistant (RDA)*, where only a
+  college's course carries those words; two licenses that fit alike open the search (`cardFor()`, `tests/cpl_pathways_license.test.js`).
+- **On a phone, the shared table names each value** (#6001): a row stacks, with each column's name above its value, on the credential,
+  adult school and partner pages.
+
+### Next, 1, before the featured row and the Adult Ed page were live
+
+1. **The good features on the Catalog, then on the Adult Ed and noncredit page** (Sam, December 31). The Catalog's part is the
+   [library lane](reference/lanes/library.md)'s; the other views' open figures are live (#5984, `cpl-figs`). The Adult Ed page is in work
+   (`claude/adult-ed-harmony-s881`), and its source in the vault changes with it.
+   **More complete pathways to feature** (Sam): COBIx extends `kb/_build_cpl_pathways_candidates.py` (the adult
+   school stage from the class list, each stage in the pathway's own field, a family for each); then the featured row reads the complete
+   families, Moreno Valley, Santa Ana, Cerritos and West Los Angeles first.

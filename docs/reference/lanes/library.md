@@ -113,11 +113,12 @@ noncredit page follows, *"integrated and in harmony"*.
   (`r-certified-welder-review-look-sam-2026-12-31`). 21 of the 28 are compared (#5983). Seven wait: ASE MLR, ASE AST, CPC, Stukent and
   CRCST for the issuer's own list of skills, SACA C-101 and C-103 for more than one line each. **NEXT:** `library/adopt/review_matches.json`
   joins the nightly build, and Certified Welder gains *personal safety equipment* from the society's standard.
-- ***Resource Links* and *CPL* in place of a vague *credit*** (#5997), on the Catalog, its evidence page and the Library's front page. *What
-  is CPL?* and *Common terms* lead the list. A college here *awards CPL*; on CPL Pathways it *gives CPL*, and *gives* becomes the one word.
+- ***Resource Links* and *CPL* in place of a vague *credit*** (#5997), on the Catalog, its evidence page and the Library's front page, and
+  on every piece with the public header (#6042, from `library/piece_header.js`). *What is CPL?* and *Common terms* lead the list. A college
+  *gives CPL*, a credential *earns* it: the one wording here, in the list's CSV and on the Adult Ed page (#6037).
 - **LIVE: COBI's blue masthead, with no logo** (`r-public-pages-take-cobis-blue-masthead-sam-2026-12-31`), on the Catalog, its evidence
-  page and the Library's front page (#6016). Open: the Library's pieces (#6035) and the Adult Ed page (#6037). **NEXT:** the Fact Sheet
-  on screen, and the funding page once December 31 has passed.
+  page and the Library's front page (#6016), its pieces (#6035), the Fact Sheet on screen (#6047, looked at live; its saved PDF keeps the
+  logo) and the Adult Ed page (#6037). **NEXT:** the funding page, once December 31 has passed.
 - **A new exhibit in MAP** starts with its title, CPL type and learning mode. The three MAP reports we take each day carry those; none carries
   the status, agency, sector, SOC, CIP, description, hours, dates, notes or competencies. Sam has a draft note to Malone that asks for them.
 - **A request carries its evidence** (`library/adopt/evidence/`; #5893, #5897, #5902): the [CPL Pathways lane](cpl-pathways.md)'s.
