@@ -1,0 +1,6316 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "palomar",
+ "load_run": "53147335014",
+ "reads": [
+  "kb/course_outcomes/palomar/read_44695267546_p1of4.json",
+  "kb/course_outcomes/palomar/read_44695267546_p2of4.json",
+  "kb/course_outcomes/palomar/read_44695267546_p3of4.json",
+  "kb/course_outcomes/palomar/read_44695267546_p4of4.json",
+  "kb/course_outcomes/palomar/read_50750366432_p1of1.json",
+  "kb/course_outcomes/palomar/read_53140514091_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 2293,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "Palomar College",
+   "kind": "objective",
+   "why": "the college's own objectives are on file and stay the current ones",
+   "courses": [
+    "AAS 100",
+    "AB 105",
+    "AB 97",
+    "ABED 901",
+    "ABED 902",
+    "AC 701",
+    "AC 702",
+    "AC 703",
+    "AC 704",
+    "AC 705",
+    "AC 706",
+    "AC 707",
+    "AC 708",
+    "AC 709",
+    "AC 710",
+    "AC 711",
+    "AC 712",
+    "AC 713",
+    "AC 714",
+    "AC 715",
+    "AC 774",
+    "ACCT 101",
+    "ACCT 104",
+    "ACCT 105",
+    "ACCT 107",
+    "ACCT 110",
+    "ACCT 115",
+    "ACCT 201",
+    "ACCT 202",
+    "ACR 111",
+    "AEWP 901",
+    "AEWP 902",
+    "AEWP 903",
+    "AEWP 904",
+    "AEWP 905",
+    "AEWP 906",
+    "AIS 100",
+    "AIS 101",
+    "AIS 102",
+    "AIS 104",
+    "AIS 105",
+    "AIS 107A",
+    "AIS 107B",
+    "AIS 108A",
+    "AIS 108B",
+    "AIS 110",
+    "AIS 115",
+    "AIS 121",
+    "AIS 125",
+    "AIS 130",
+    "AIS 135",
+    "AIS 140",
+    "AIS 145",
+    "AIS 150",
+    "AIS 165",
+    "AIS 166A",
+    "AIS 166B",
+    "AIS 167A",
+    "AIS 167B",
+    "AIS 180A",
+    "AIS 180B",
+    "AIS 181A",
+    "AIS 181B",
+    "AIS 207A",
+    "AIS 207B",
+    "AIS 266A",
+    "AIS 266B",
+    "AIS 282A",
+    "AIS 282B",
+    "AJ 100",
+    "AJ 101",
+    "AJ 102",
+    "AJ 103",
+    "AJ 104",
+    "AJ 106",
+    "AJ 110",
+    "AJ 131",
+    "AJ 141",
+    "AJ 151",
+    "AJ 152",
+    "AJ 153",
+    "AJ 180",
+    "AJ 210",
+    "AJ 85",
+    "AJ 86",
+    "AJ 87A",
+    "AJ 87B",
+    "AJ 88A",
+    "AJ 88B",
+    "AMS 100",
+    "AMS 105",
+    "AMS 200",
+    "ANTH 103",
+    "ANTH 105",
+    "ANTH 107",
+    "ANTH 110",
+    "ANTH 115",
+    "ANTH 120",
+    "ANTH 121",
+    "ANTH 126",
+    "ANTH 130",
+    "ANTH 135",
+    "ANTH 137",
+    "ANTH 140",
+    "ANTH 155",
+    "ANTH 205",
+    "ANTH 206",
+    "ANTH 215",
+    "ANTH C1000",
+    "ANTH C1001",
+    "ANTH C1001L",
+    "AODS 150",
+    "AODS 155",
+    "AODS 160",
+    "AODS 165",
+    "AODS 250",
+    "AODS 255",
+    "AODS 260",
+    "AODS 270",
+    "AODS 298",
+    "AODS 298L",
+    "AODS 299",
+    "AODS 299L",
+    "AP AC 701",
+    "AP AC 702",
+    "AP AC 703",
+    "AP AC 704",
+    "AP AC 705",
+    "AP AC 706",
+    "AP AC 707",
+    "AP AC 708",
+    "AP AC 709",
+    "AP AC 710",
+    "AP AC 711",
+    "AP AC 712",
+    "AP AC 713",
+    "AP AC 714",
+    "AP AC 715",
+    "AP AC 774",
+    "AP DL 701",
+    "AP DL 702",
+    "AP DL 703",
+    "AP DL 704",
+    "AP DL 705",
+    "AP DL 706",
+    "AP DL 707",
+    "AP DL 708",
+    "AP DL 709",
+    "AP DL 710",
+    "AP DL 711",
+    "AP DL 712",
+    "AP DL 713",
+    "AP DL 714",
+    "AP DL 715",
+    "AP DL 716",
+    "AP DL 717",
+    "AP DL 718",
+    "AP DL 720",
+    "AP DL 721",
+    "AP DL 722",
+    "AP DL 723",
+    "AP DL 724",
+    "AP DL 726",
+    "AP DL 728",
+    "AP DL 729",
+    "AP DL 730",
+    "AP DL 731",
+    "AP DL 732",
+    "AP DL 774",
+    "AP DL 797",
+    "AP IT 701",
+    "AP IT 702",
+    "AP IT 703",
+    "AP IT 704",
+    "AP IT 705",
+    "AP IT 706",
+    "AP IT 707",
+    "AP IT 708",
+    "AP IW 701",
+    "AP IW 702",
+    "AP IW 703",
+    "AP IW 704",
+    "AP IW 705",
+    "AP IW 706",
+    "AP IW 713",
+    "AP IW 714",
+    "AP IW 716",
+    "AP IW 725",
+    "AP IW 726",
+    "AP PL 701",
+    "AP PL 702",
+    "AP PL 703",
+    "AP PL 715",
+    "AP PL 716",
+    "AP PL 717",
+    "AP PL 718",
+    "AP PL 774",
+    "AP PL 783",
+    "AP SC 701",
+    "AP SC 705",
+    "AP SC 707",
+    "AP SM 702",
+    "AP SM 705",
+    "AP SM 706",
+    "AP SM 709",
+    "AP SM 710",
+    "AP SM 712",
+    "AP WE 710",
+    "AP WE 711",
+    "AP WE 712",
+    "AP WE 713",
+    "AP WE 730",
+    "AP WE 731",
+    "AP WE 732",
+    "AP WE 733",
+    "ARAB 101",
+    "ARAB 102",
+    "ARAB 201",
+    "ARCH 105",
+    "ARCH 120",
+    "ARCH 121",
+    "ARCH 122",
+    "ARCH 135",
+    "ARCH 145",
+    "ARCH 150",
+    "ARCH 202",
+    "ARCH 204",
+    "ARCH 206",
+    "ARCH 215",
+    "ARCH 216",
+    "ARCH 217",
+    "ARCH 218",
+    "ARCH 295",
+    "ART 100",
+    "ART 101",
+    "ART 102",
+    "ART 103",
+    "ART 104",
+    "ART 147",
+    "ART 155",
+    "ART 156",
+    "ART 160",
+    "ART 163",
+    "ART 169",
+    "ART 205",
+    "ART 220",
+    "ART 235",
+    "ART 236",
+    "ART 275",
+    "ART 280",
+    "ART 290",
+    "ARTD 200",
+    "ARTD 210",
+    "ARTH C1100",
+    "ARTH C1200",
+    "ARTI 220",
+    "AS 100",
+    "AS 101",
+    "AS 102",
+    "AS 120",
+    "ASL 100",
+    "ASL 101",
+    "ASL 105",
+    "ASL 110",
+    "ASL 115",
+    "ASL 205",
+    "ASL 206",
+    "ASL 208",
+    "ASL 210",
+    "ASL 211",
+    "ASL 215",
+    "ASL 216",
+    "ASL 220",
+    "ASL 298",
+    "ASTR 120",
+    "ASTR 210",
+    "ASTR 295",
+    "ASTR C1001",
+    "ASTR C1001L",
+    "AT 100",
+    "AT 105",
+    "AT 110",
+    "AT 115",
+    "AT 120",
+    "AT 125",
+    "AT 130",
+    "AT 135",
+    "AT 160",
+    "AT 165",
+    "AT 170",
+    "AT 210",
+    "AT 215",
+    "AT 225",
+    "BIOL 102",
+    "BIOL 110",
+    "BIOL 118",
+    "BIOL 118L",
+    "BIOL 125",
+    "BIOL 126",
+    "BIOL 126L",
+    "BIOL 130",
+    "BIOL 131",
+    "BIOL 131L",
+    "BIOL 135",
+    "BIOL 140",
+    "BIOL 145",
+    "BIOL 145L",
+    "BIOL 200",
+    "BIOL 201",
+    "BIOL 210",
+    "BIOL 211",
+    "BIOL 212",
+    "BIOL C1000",
+    "BIOL C1001",
+    "BIOL C1001L",
+    "BMGT 101",
+    "BMGT 121",
+    "BMGT 130",
+    "BMGT 153",
+    "BMGT 986",
+    "BMGT 987",
+    "BMGT 988",
+    "BUS 100",
+    "BUS 110",
+    "BUS 117",
+    "BUS 125",
+    "BUS 129",
+    "BUS 130",
+    "BUS 136",
+    "BUS 138",
+    "BUS 145",
+    "BUS 150",
+    "BUS 152",
+    "BUS 155",
+    "BUS 157",
+    "BUS 166",
+    "BUS 171",
+    "BUS 173",
+    "BUS 175",
+    "BUS 176",
+    "BUS 177",
+    "BUS 183",
+    "BUS 204",
+    "BUS 205",
+    "BUS 80",
+    "BUS 82",
+    "BUS 84",
+    "BUS 86",
+    "BUS 88",
+    "CDEV C1000",
+    "CE 100",
+    "CE 150",
+    "CFT 105",
+    "CFT 108",
+    "CFT 110A",
+    "CFT 110B",
+    "CFT 111A",
+    "CFT 111B",
+    "CFT 118",
+    "CFT 128",
+    "CFT 132A",
+    "CFT 132B",
+    "CFT 133A",
+    "CFT 133B",
+    "CFT 134A",
+    "CFT 134B",
+    "CFT 135A",
+    "CFT 135B",
+    "CFT 142",
+    "CFT 143",
+    "CFT 144",
+    "CFT 145",
+    "CFT 148",
+    "CFT 149",
+    "CFT 151",
+    "CFT 152",
+    "CFT 153",
+    "CFT 155",
+    "CFT 156",
+    "CFT 159A",
+    "CFT 159B",
+    "CFT 160A",
+    "CFT 160B",
+    "CFT 163",
+    "CFT 165A",
+    "CFT 165B",
+    "CFT 167A",
+    "CFT 167B",
+    "CFT 168",
+    "CFT 169",
+    "CFT 170",
+    "CFT 175",
+    "CFT 176",
+    "CFT 177",
+    "CFT 178",
+    "CFT 180",
+    "CFT 185",
+    "CFT 195",
+    "CFT 198",
+    "CHDV 101",
+    "CHDV 102",
+    "CHDV 103",
+    "CHDV 104",
+    "CHDV 105",
+    "CHDV 105A",
+    "CHDV 106",
+    "CHDV 110",
+    "CHDV 115",
+    "CHDV 120",
+    "CHDV 145",
+    "CHDV 150",
+    "CHDV 155",
+    "CHDV 172",
+    "CHDV 180",
+    "CHDV 182",
+    "CHDV 184",
+    "CHDV 185",
+    "CHDV 190",
+    "CHDV 195",
+    "CHDV 201",
+    "CHDV 201A",
+    "CHEM 100",
+    "CHEM 105",
+    "CHEM 110",
+    "CHEM 110L",
+    "CHEM 115L",
+    "CHEM 220",
+    "CHEM 221",
+    "CHIN 101",
+    "CHIN 102",
+    "CHIN 201",
+    "CINE 100",
+    "CINE 102",
+    "CINE 103",
+    "CINE 105",
+    "CINE 106",
+    "CINE 110",
+    "CINE 115",
+    "CINE 120",
+    "CINE 122",
+    "CINE 123",
+    "CINE 125",
+    "CINE 170",
+    "CINE 225",
+    "CINE 270",
+    "CINE 275",
+    "CMPST 110",
+    "CMPST 111",
+    "CMPST 130",
+    "CMPST 210",
+    "CMPST 211",
+    "COMM 100",
+    "COMM 104",
+    "COMM 105",
+    "COMM 204",
+    "COMM C1000",
+    "COMM C1004",
+    "COUN 110",
+    "COUN 115",
+    "COUN 120",
+    "COUN 148",
+    "CS 100",
+    "CS 101",
+    "CS 102",
+    "CS 140",
+    "CS 155",
+    "CS 160",
+    "CSCI 112",
+    "CSCI 114",
+    "CSCI 130",
+    "CSCI 160",
+    "CSCI 161",
+    "CSCI 210",
+    "CSCI 212",
+    "CSCI 222",
+    "CSCI 250",
+    "CSCI 260",
+    "CSCI 290",
+    "CSIT 105",
+    "CSIT 110",
+    "CSIT 125",
+    "CSIT 128",
+    "CSIT 150",
+    "CSIT 152",
+    "CSIT 155",
+    "CSIT 165",
+    "CSIT 175",
+    "CSIT 180",
+    "CSIT 226",
+    "CSIT 230",
+    "CSIT 275",
+    "CSNT 110",
+    "CSNT 111",
+    "CSNT 120",
+    "CSNT 121",
+    "CSNT 122",
+    "CSNT 130",
+    "CSNT 150",
+    "CSNT 151",
+    "CSNT 152",
+    "CSNT 153",
+    "CSNT 160",
+    "CSNT 161",
+    "CSNT 181",
+    "CSNT 250",
+    "CSNT 255",
+    "CSNT 260",
+    "CSNT 261",
+    "CSNT 280",
+    "DA 60",
+    "DA 65",
+    "DA 71",
+    "DA 83",
+    "DA 85",
+    "DA 92",
+    "DBA 100",
+    "DBA 105",
+    "DBA 110",
+    "DBA 115",
+    "DBA 120",
+    "DBA 125",
+    "DBA 130",
+    "DBA 135A",
+    "DBA 135B",
+    "DBA 135C",
+    "DBA 135D",
+    "DBA 170",
+    "DBA 225",
+    "DBA 230",
+    "DBA 240A",
+    "DBA 240B",
+    "DBA 240C",
+    "DBA 240D",
+    "DBA 270",
+    "DBA 275",
+    "DBA 298",
+    "DBA 298B",
+    "DBA 298C",
+    "DL 701",
+    "DL 702",
+    "DL 703",
+    "DL 704",
+    "DL 705",
+    "DL 706",
+    "DL 707",
+    "DL 708",
+    "DL 709",
+    "DL 710",
+    "DL 711",
+    "DL 712",
+    "DL 713",
+    "DL 714",
+    "DL 715",
+    "DL 716",
+    "DL 717",
+    "DL 718",
+    "DL 720",
+    "DL 721",
+    "DL 722",
+    "DL 723",
+    "DL 724",
+    "DL 726",
+    "DL 728",
+    "DL 729",
+    "DL 730",
+    "DL 731",
+    "DL 732",
+    "DL 739",
+    "DL 774",
+    "DL 797",
+    "DMT 110",
+    "DMT 120",
+    "DMT 125",
+    "DMT 130",
+    "DMT 135",
+    "DNCE 100",
+    "DNCE 101",
+    "DNCE 102",
+    "DNCE 105",
+    "DNCE 110",
+    "DNCE 111",
+    "DNCE 115",
+    "DNCE 116",
+    "DNCE 117",
+    "DNCE 118",
+    "DNCE 120",
+    "DNCE 121",
+    "DNCE 130",
+    "DNCE 131",
+    "DNCE 137",
+    "DNCE 138",
+    "DNCE 145",
+    "DNCE 148",
+    "DNCE 149",
+    "DNCE 150",
+    "DNCE 151",
+    "DNCE 152",
+    "DNCE 153",
+    "DNCE 154",
+    "DNCE 155",
+    "DNCE 156",
+    "DNCE 158",
+    "DNCE 159",
+    "DNCE 161",
+    "DNCE 162",
+    "DNCE 163",
+    "DNCE 165",
+    "DNCE 173",
+    "DNCE 174",
+    "DNCE 190",
+    "DNCE 205",
+    "DNCE 206",
+    "DNCE 210",
+    "DNCE 211",
+    "DNCE 215",
+    "DNCE 216",
+    "DNCE 217",
+    "DNCE 218",
+    "DNCE 225",
+    "DNCE 226",
+    "DNCE 230",
+    "DNCE 231",
+    "DNCE 237",
+    "DNCE 238",
+    "DNCE 248",
+    "DNCE 249",
+    "DNCE 250",
+    "DNCE 251",
+    "DNCE 252",
+    "DNCE 253",
+    "DNCE 254",
+    "DNCE 255",
+    "DNCE 258",
+    "DNCE 259",
+    "DNCE 270",
+    "DNCE 271",
+    "DNCE 272",
+    "DNCE 273",
+    "DNCE 274",
+    "DNCE 276",
+    "DNCE 277",
+    "DNCE 278",
+    "DNCE 279",
+    "DNCE 280",
+    "DNCE 282",
+    "DNCE 287",
+    "DNCE 288",
+    "DNCE 289",
+    "DT 101",
+    "DT 102",
+    "DT 103",
+    "DT 104",
+    "DT 110",
+    "DT 111",
+    "DT 114",
+    "DT 115",
+    "DT 226",
+    "DT 227",
+    "ECON 100",
+    "ECON 110",
+    "ECON 115",
+    "ECON 120",
+    "ECON 125",
+    "ECON 295",
+    "ECON C2001",
+    "ECON C2002",
+    "EDUC 172",
+    "EME 106",
+    "EME 106L",
+    "EME 175",
+    "EME 175L",
+    "EME 206",
+    "EME 206L",
+    "EME 207",
+    "EME 207L",
+    "EME 208",
+    "EME 208L",
+    "EME 209",
+    "EME 209L",
+    "EME 210",
+    "EME 211",
+    "EME 212",
+    "EME 215",
+    "ENG 135",
+    "ENG 136",
+    "ENG 137",
+    "ENG 150",
+    "ENG 210",
+    "ENG 211",
+    "ENG 220",
+    "ENG 221",
+    "ENG 225",
+    "ENG 226",
+    "ENG 230",
+    "ENG 250",
+    "ENG 255",
+    "ENG 260",
+    "ENG 270",
+    "ENG 280",
+    "ENG 290",
+    "ENGL C1000",
+    "ENGL C1000E",
+    "ENGL C1001",
+    "ENGL C1002",
+    "ENGL C1003",
+    "ENGR 126",
+    "ENGR 210",
+    "ENGR 210L",
+    "ENGR 235",
+    "ENGR 245",
+    "ES 115",
+    "ESL 106",
+    "ESL 110",
+    "ESL 901",
+    "ESL 902",
+    "ESL 903",
+    "ESL 904",
+    "ESL 909",
+    "ESL 910",
+    "ESL 913",
+    "ESL 914",
+    "ESL 920",
+    "ESL 922",
+    "ESL 923",
+    "ESL 931",
+    "ESL 972",
+    "ESL 982",
+    "ESL 983",
+    "ESL 984",
+    "ESL 993",
+    "ESL 994",
+    "FASH 100",
+    "FASH 105",
+    "FASH 110",
+    "FASH 116",
+    "FASH 120",
+    "FASH 125",
+    "FASH 130",
+    "FASH 135",
+    "FASH 136",
+    "FASH 139",
+    "FASH 141",
+    "FASH 145",
+    "FASH 148",
+    "FASH 155",
+    "FASH 175",
+    "FASH 195",
+    "FIRE 100",
+    "FIRE 101",
+    "FIRE 118",
+    "FIRE 120",
+    "FIRE 130",
+    "FIRE 131",
+    "FIRE 132",
+    "FIRE 133",
+    "FIRE 142",
+    "FIRE 151",
+    "FIRE 160",
+    "FIRE 165",
+    "FIRE 173",
+    "FREN 101",
+    "FREN 102",
+    "FREN 140",
+    "FREN 201",
+    "FREN 202",
+    "GBST 101",
+    "GBST 102",
+    "GC 115",
+    "GCIP 105",
+    "GCIP 140",
+    "GCIP 141",
+    "GCIP 149",
+    "GCIP 152",
+    "GCIP 158",
+    "GCIP 168",
+    "GCIP 170",
+    "GCIP 172",
+    "GCIP 240",
+    "GCIP 252",
+    "GCIP 268",
+    "GCIP 270",
+    "GCMW 101",
+    "GCMW 102",
+    "GCMW 106",
+    "GCMW 115",
+    "GCMW 165",
+    "GCMW 177",
+    "GCMW 202",
+    "GCMW 204",
+    "GCMW 205",
+    "GCMW 215",
+    "GEOG 100",
+    "GEOG 100L",
+    "GEOG 103",
+    "GEOG 105",
+    "GEOG 110",
+    "GEOG 115",
+    "GEOG 120",
+    "GEOG 132",
+    "GEOG 134",
+    "GEOG 136",
+    "GEOG 138",
+    "GEOG 140",
+    "GEOG 142",
+    "GEOG 143",
+    "GEOG 144",
+    "GEOG 145",
+    "GEOG 195",
+    "GEOG 900",
+    "GEOG 901",
+    "GEOL 100",
+    "GEOL 100L",
+    "GEOL 110",
+    "GEOL 120",
+    "GEOL 150",
+    "GEOL 150L",
+    "GEOL 195A",
+    "GEOL 195B",
+    "GEOL 195C",
+    "GEOL 195D",
+    "GEOL 195E",
+    "GEOL 195F",
+    "GEOL 197",
+    "GEOL 295",
+    "GERM 101",
+    "GERM 102",
+    "GERM 201",
+    "GERM 202",
+    "GERM 225",
+    "HE 100",
+    "HE 100L",
+    "HE 104",
+    "HIST 105",
+    "HIST 106",
+    "HIST 107",
+    "HIST 108",
+    "HIST 121",
+    "HIST 130",
+    "HIST 140",
+    "HIST 141",
+    "HIST 150",
+    "HIST 151",
+    "HIST 160",
+    "HIST C1001",
+    "HIST C1002",
+    "HUM 100",
+    "HUM 101",
+    "IBUS 100",
+    "IBUS 120",
+    "ID 100",
+    "ID 105",
+    "ID 125",
+    "ID 141",
+    "ID 145",
+    "ID 150",
+    "ID 151",
+    "ID 170",
+    "ID 250",
+    "IT 108",
+    "IT 701",
+    "IT 702",
+    "IT 703",
+    "IT 704",
+    "IT 705",
+    "IT 706",
+    "IT 707",
+    "IT 708",
+    "ITAL 101",
+    "ITAL 102",
+    "ITAL 201",
+    "ITAL 202",
+    "ITAL 225",
+    "IW 701",
+    "IW 702",
+    "IW 703",
+    "IW 704",
+    "IW 705",
+    "IW 706",
+    "IW 713",
+    "IW 714",
+    "IW 716",
+    "IW 725",
+    "IW 726",
+    "JAPN 101",
+    "JAPN 102",
+    "JAPN 130",
+    "JAPN 201",
+    "JAPN 202",
+    "JOUR 101",
+    "JOUR 105",
+    "JOUR 130",
+    "JOUR 200",
+    "JOUR 205",
+    "JOUR 210",
+    "JOUR 215",
+    "JOUR 295",
+    "KINE 100",
+    "KINE 102",
+    "KINE 105",
+    "KINE 117A",
+    "KINE 117B",
+    "KINE 117C",
+    "KINE 120A",
+    "KINE 120B",
+    "KINE 125A",
+    "KINE 128A",
+    "KINE 128B",
+    "KINE 128C",
+    "KINE 128D",
+    "KINE 135A",
+    "KINE 135B",
+    "KINE 135C",
+    "KINE 140A",
+    "KINE 140B",
+    "KINE 140C",
+    "KINE 150A",
+    "KINE 150B",
+    "KINE 150C",
+    "KINE 155A",
+    "KINE 155B",
+    "KINE 155C",
+    "KINE 168A",
+    "KINE 168B",
+    "KINE 168C",
+    "KINE 170F",
+    "KINE 170H",
+    "KINE 170O",
+    "KINE 170P",
+    "KINE 176",
+    "KINE 181A",
+    "KINE 182",
+    "KINE 196",
+    "KINE 298",
+    "LS 121",
+    "LS 145",
+    "LS 240",
+    "LT 100",
+    "LT 105",
+    "LT 110",
+    "LT 115",
+    "LT 120",
+    "LT 130",
+    "LT 140",
+    "MACH 117",
+    "MACH 120",
+    "MACH 125",
+    "MACH 190",
+    "MATH 100",
+    "MATH 100E",
+    "MATH 101",
+    "MATH 101E",
+    "MATH 105",
+    "MATH 106",
+    "MATH 110",
+    "MATH 110E",
+    "MATH 115",
+    "MATH 115E",
+    "MATH 126",
+    "MATH 127",
+    "MATH 130",
+    "MATH 130E",
+    "MATH 135",
+    "MATH 14",
+    "MATH 141E",
+    "MATH 200",
+    "MATH 205",
+    "MATH 206",
+    "MATH 245",
+    "MATH 915",
+    "MATH C2210",
+    "MATH C2210E",
+    "MATH C2220",
+    "MCS 100",
+    "MCS 200",
+    "MEDC 901",
+    "MEDC 902",
+    "MEDC 903",
+    "MEDC 997",
+    "MIL 100",
+    "MIL 101",
+    "MIL 102",
+    "MIL 103",
+    "MIL 195",
+    "MIL 198",
+    "MIL 199",
+    "MUS 100",
+    "MUS 101",
+    "MUS 102",
+    "MUS 105",
+    "MUS 116",
+    "MUS 137",
+    "MUS 138",
+    "MUS 150",
+    "MUS 159",
+    "MUS 169",
+    "MUS 171",
+    "MUS 173",
+    "MUS 174",
+    "MUS 176",
+    "MUS 215",
+    "MUS 224",
+    "MUS 251",
+    "N ABED 901",
+    "N ABED 902",
+    "N AEWP 901",
+    "N AEWP 902",
+    "N AEWP 903",
+    "N AEWP 904",
+    "N AEWP 905",
+    "N AEWP 906",
+    "N ESL 901",
+    "N ESL 902",
+    "N ESL 903",
+    "N ESL 910",
+    "N ESL 913",
+    "N ESL 920",
+    "N ESL 923",
+    "N ESL 972",
+    "N ESL 983",
+    "N ESL 984",
+    "N ESL 993",
+    "N ESL 994",
+    "N MATH 915",
+    "N MEDC 901",
+    "N MEDC 902",
+    "N MEDC 903",
+    "N MEDC 997",
+    "N READ 990",
+    "NAPPRE901",
+    "NAPPRE902",
+    "NAPPRE903",
+    "NAPPRE908",
+    "NAPPRE909",
+    "NAPPRE920",
+    "NAPPRE930",
+    "NAPPRE940",
+    "NUTR 100",
+    "NUTR 120",
+    "NUTR 165",
+    "NUTR 185",
+    "OCN 100",
+    "OCN 100L",
+    "PHIL 111",
+    "PHIL 114",
+    "PHIL 116",
+    "PHIL 121",
+    "PHIL 122",
+    "PHIL 125",
+    "PHIL 126",
+    "PHIL 140",
+    "PHIL 141",
+    "PHIL 142",
+    "PHIL 200",
+    "PHIL 250",
+    "PHOT 100",
+    "PHOT 105",
+    "PHOT 120",
+    "PHOT 125",
+    "PHOT 130",
+    "PHOT 135",
+    "PHOT 140",
+    "PHOT 160",
+    "PHOT 171",
+    "PHOT 209",
+    "PHOT 210",
+    "PHOT 215",
+    "PHOT 225",
+    "PHSC 101",
+    "PHYS 101",
+    "PHYS 102",
+    "PHYS 120",
+    "PHYS 121",
+    "PHYS 200",
+    "PHYS 201",
+    "PHYS 210",
+    "PHYS 230",
+    "PHYS 231",
+    "PHYS 232",
+    "PL 701",
+    "PL 702",
+    "PL 703",
+    "PL 706",
+    "PL 707",
+    "PL 708",
+    "PL 709",
+    "PL 710",
+    "PL 711",
+    "PL 713",
+    "PL 715",
+    "PL 716",
+    "PL 717",
+    "PL 718",
+    "PL 774",
+    "PL 783",
+    "POLS C1000",
+    "POSC 100",
+    "POSC 103",
+    "POSC 110",
+    "PRE 901",
+    "PRE 902",
+    "PRE 903",
+    "PRE 906",
+    "PRE 908",
+    "PRE 909",
+    "PRE 910",
+    "PRE 920",
+    "PRE 930",
+    "PRE 940",
+    "PSYC 105",
+    "PSYC 110",
+    "PSYC 115",
+    "PSYC 120",
+    "PSYC 125",
+    "PSYC 145",
+    "PSYC 150",
+    "PSYC 155",
+    "PSYC 205",
+    "PSYC 210",
+    "PSYC 211",
+    "PSYC 225",
+    "PSYC 230",
+    "PSYC 235",
+    "PSYC C1000",
+    "RE 100",
+    "RE 105",
+    "RE 110",
+    "RE 111",
+    "RE 115",
+    "RE 120",
+    "RE 140",
+    "RE 150",
+    "READ 110",
+    "READ 120",
+    "READ 950",
+    "READ 990",
+    "RS 101",
+    "RS 102",
+    "RS 103",
+    "RS 105",
+    "RS 108",
+    "SC 701",
+    "SC 705",
+    "SC 707",
+    "SM 702",
+    "SM 705",
+    "SM 706",
+    "SM 709",
+    "SM 710",
+    "SM 712",
+    "SOC 105",
+    "SOC 110",
+    "SOC 115",
+    "SOC 125",
+    "SOC 130",
+    "SOC 135",
+    "SOC 145",
+    "SOC 150",
+    "SOC 155",
+    "SOC 165",
+    "SOC 170",
+    "SOC 175",
+    "SOC 180",
+    "SOC 200",
+    "SOC 205",
+    "SOC 210",
+    "SOCI C1000",
+    "SPAN 101",
+    "SPAN 101A",
+    "SPAN 101B",
+    "SPAN 102",
+    "SPAN 201",
+    "SPAN 202",
+    "SPAN 211",
+    "SPAN 212",
+    "SPAN 235",
+    "SPCH 105",
+    "SPCH 125",
+    "SPCH 131",
+    "SPCH 170",
+    "SPCH 290",
+    "STAT C1000",
+    "STAT C1000E",
+    "SWHS 100",
+    "SWHS 120",
+    "TA 100",
+    "TA 106",
+    "TA 107",
+    "TA 108",
+    "TA 109",
+    "TA 113A",
+    "TA 115",
+    "TA 116",
+    "TA 119",
+    "TA 125",
+    "TA 150",
+    "TA 160",
+    "TA 173",
+    "TA 174",
+    "TA 192A",
+    "TA 192B",
+    "TA 192C",
+    "TA 192D",
+    "TA 215",
+    "TA 216",
+    "WE 710",
+    "WE 711",
+    "WE 712",
+    "WE 713",
+    "WE 730",
+    "WE 731",
+    "WE 732",
+    "WE 733",
+    "WELD 100",
+    "WELD 108",
+    "WELD 110",
+    "WELD 115",
+    "WELD 135",
+    "WELD 140",
+    "WELD 145",
+    "WELD 150",
+    "WELD 160",
+    "WTE 102",
+    "WTE 149",
+    "WTE 152",
+    "WTE 153",
+    "WTE 154",
+    "WTE 155",
+    "WTE 156",
+    "WTE 158",
+    "WTE 160",
+    "WTE 162",
+    "WTE 164",
+    "WTE 166",
+    "WTE 197",
+    "WTE 263",
+    "WTE 272",
+    "WTE 274",
+    "WTE 51",
+    "ZEVTEC 205",
+    "ZEVTEC 210",
+    "ZEVTEC 215",
+    "ZEVTEC 225"
+   ]
+  },
+  {
+   "college": "Palomar College",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "AAS 100",
+    "AB 105",
+    "ABED 901",
+    "ABED 902",
+    "ACCT 101",
+    "ACCT 104",
+    "ACCT 105",
+    "ACCT 107",
+    "ACCT 110",
+    "ACCT 115",
+    "ACCT 201",
+    "ACCT 202",
+    "ACR 111",
+    "AEWP 901",
+    "AEWP 902",
+    "AEWP 903",
+    "AEWP 904",
+    "AEWP 905",
+    "AEWP 906",
+    "AIS 100",
+    "AIS 101",
+    "AIS 102",
+    "AIS 104",
+    "AIS 105",
+    "AIS 107A",
+    "AIS 107B",
+    "AIS 108A",
+    "AIS 108B",
+    "AIS 110",
+    "AIS 115",
+    "AIS 121",
+    "AIS 125",
+    "AIS 130",
+    "AIS 135",
+    "AIS 140",
+    "AIS 145",
+    "AIS 150",
+    "AIS 165",
+    "AIS 166A",
+    "AIS 166B",
+    "AIS 167A",
+    "AIS 167B",
+    "AIS 180A",
+    "AIS 180B",
+    "AIS 181A",
+    "AIS 181B",
+    "AIS 207A",
+    "AIS 207B",
+    "AIS 266A",
+    "AIS 266B",
+    "AIS 282A",
+    "AIS 282B",
+    "AJ 100",
+    "AJ 101",
+    "AJ 102",
+    "AJ 103",
+    "AJ 104",
+    "AJ 106",
+    "AJ 110",
+    "AJ 131",
+    "AJ 141",
+    "AJ 151",
+    "AJ 152",
+    "AJ 153",
+    "AJ 180",
+    "AJ 210",
+    "AJ 85",
+    "AJ 86",
+    "AJ 87A",
+    "AJ 87B",
+    "AJ 88A",
+    "AJ 88B",
+    "AMS 100",
+    "AMS 105",
+    "AMS 200",
+    "ANTH 103",
+    "ANTH 105",
+    "ANTH 107",
+    "ANTH 110",
+    "ANTH 115",
+    "ANTH 120",
+    "ANTH 121",
+    "ANTH 126",
+    "ANTH 130",
+    "ANTH 135",
+    "ANTH 137",
+    "ANTH 140",
+    "ANTH 155",
+    "ANTH 205",
+    "ANTH 206",
+    "ANTH 215",
+    "ANTH C1000",
+    "ANTH C1001",
+    "ANTH C1001L",
+    "AODS 150",
+    "AODS 155",
+    "AODS 160",
+    "AODS 165",
+    "AODS 250",
+    "AODS 255",
+    "AODS 260",
+    "AODS 270",
+    "AODS 298",
+    "AODS 298L",
+    "AODS 299",
+    "AODS 299L",
+    "AP WE 730",
+    "AP WE 731",
+    "AP WE 732",
+    "AP WE 733",
+    "ARAB 101",
+    "ARAB 102",
+    "ARAB 201",
+    "ARCH 105",
+    "ARCH 120",
+    "ARCH 121",
+    "ARCH 122",
+    "ARCH 135",
+    "ARCH 145",
+    "ARCH 150",
+    "ARCH 202",
+    "ARCH 204",
+    "ARCH 206",
+    "ARCH 215",
+    "ARCH 216",
+    "ARCH 217",
+    "ARCH 218",
+    "ARCH 295",
+    "ART 100",
+    "ART 101",
+    "ART 102",
+    "ART 103",
+    "ART 104",
+    "ART 147",
+    "ART 155",
+    "ART 156",
+    "ART 160",
+    "ART 163",
+    "ART 169",
+    "ART 205",
+    "ART 220",
+    "ART 235",
+    "ART 236",
+    "ART 275",
+    "ART 280",
+    "ART 290",
+    "ARTD 200",
+    "ARTD 210",
+    "ARTH C1100",
+    "ARTH C1200",
+    "ARTI 220",
+    "AS 100",
+    "AS 101",
+    "AS 102",
+    "AS 120",
+    "ASL 100",
+    "ASL 101",
+    "ASL 105",
+    "ASL 110",
+    "ASL 115",
+    "ASL 205",
+    "ASL 206",
+    "ASL 208",
+    "ASL 210",
+    "ASL 211",
+    "ASL 215",
+    "ASL 216",
+    "ASL 220",
+    "ASL 298",
+    "ASTR 120",
+    "ASTR 210",
+    "ASTR 295",
+    "ASTR C1001",
+    "ASTR C1001L",
+    "AT 100",
+    "AT 105",
+    "AT 110",
+    "AT 115",
+    "AT 120",
+    "AT 125",
+    "AT 130",
+    "AT 135",
+    "AT 160",
+    "AT 165",
+    "AT 170",
+    "AT 210",
+    "AT 215",
+    "AT 225",
+    "BIOL 102",
+    "BIOL 110",
+    "BIOL 118",
+    "BIOL 118L",
+    "BIOL 125",
+    "BIOL 126",
+    "BIOL 126L",
+    "BIOL 130",
+    "BIOL 131",
+    "BIOL 131L",
+    "BIOL 135",
+    "BIOL 140",
+    "BIOL 145",
+    "BIOL 145L",
+    "BIOL 200",
+    "BIOL 201",
+    "BIOL 210",
+    "BIOL 211",
+    "BIOL 212",
+    "BIOL C1000",
+    "BIOL C1001",
+    "BIOL C1001L",
+    "BMGT 101",
+    "BMGT 121",
+    "BMGT 130",
+    "BMGT 153",
+    "BMGT 986",
+    "BMGT 987",
+    "BMGT 988",
+    "BUS 100",
+    "BUS 110",
+    "BUS 117",
+    "BUS 125",
+    "BUS 129",
+    "BUS 130",
+    "BUS 136",
+    "BUS 138",
+    "BUS 145",
+    "BUS 150",
+    "BUS 152",
+    "BUS 155",
+    "BUS 157",
+    "BUS 166",
+    "BUS 171",
+    "BUS 173",
+    "BUS 175",
+    "BUS 176",
+    "BUS 177",
+    "BUS 183",
+    "BUS 204",
+    "BUS 205",
+    "BUS 80",
+    "BUS 82",
+    "BUS 84",
+    "BUS 86",
+    "BUS 88",
+    "CDEV C1000",
+    "CE 100",
+    "CE 150",
+    "CFT 105",
+    "CFT 108",
+    "CFT 110A",
+    "CFT 110B",
+    "CFT 111A",
+    "CFT 111B",
+    "CFT 118",
+    "CFT 128",
+    "CFT 132A",
+    "CFT 132B",
+    "CFT 133A",
+    "CFT 133B",
+    "CFT 134A",
+    "CFT 134B",
+    "CFT 135A",
+    "CFT 135B",
+    "CFT 142",
+    "CFT 143",
+    "CFT 144",
+    "CFT 145",
+    "CFT 148",
+    "CFT 149",
+    "CFT 151",
+    "CFT 152",
+    "CFT 153",
+    "CFT 155",
+    "CFT 156",
+    "CFT 159A",
+    "CFT 159B",
+    "CFT 160A",
+    "CFT 160B",
+    "CFT 163",
+    "CFT 165A",
+    "CFT 165B",
+    "CFT 167A",
+    "CFT 167B",
+    "CFT 168",
+    "CFT 169",
+    "CFT 170",
+    "CFT 175",
+    "CFT 176",
+    "CFT 177",
+    "CFT 178",
+    "CFT 180",
+    "CFT 185",
+    "CFT 195",
+    "CFT 198",
+    "CHDV 101",
+    "CHDV 102",
+    "CHDV 103",
+    "CHDV 104",
+    "CHDV 105",
+    "CHDV 105A",
+    "CHDV 106",
+    "CHDV 110",
+    "CHDV 115",
+    "CHDV 120",
+    "CHDV 145",
+    "CHDV 150",
+    "CHDV 155",
+    "CHDV 172",
+    "CHDV 180",
+    "CHDV 182",
+    "CHDV 184",
+    "CHDV 185",
+    "CHDV 190",
+    "CHDV 195",
+    "CHDV 201",
+    "CHDV 201A",
+    "CHEM 100",
+    "CHEM 105",
+    "CHEM 110",
+    "CHEM 110L",
+    "CHEM 115L",
+    "CHEM 220",
+    "CHEM 221",
+    "CHIN 101",
+    "CHIN 102",
+    "CHIN 201",
+    "CINE 100",
+    "CINE 102",
+    "CINE 103",
+    "CINE 105",
+    "CINE 106",
+    "CINE 110",
+    "CINE 115",
+    "CINE 120",
+    "CINE 122",
+    "CINE 123",
+    "CINE 125",
+    "CINE 170",
+    "CINE 225",
+    "CINE 270",
+    "CINE 275",
+    "CMPST 110",
+    "CMPST 111",
+    "CMPST 130",
+    "CMPST 210",
+    "CMPST 211",
+    "COMM 100",
+    "COMM 104",
+    "COMM 105",
+    "COMM 204",
+    "COMM C1000",
+    "COMM C1004",
+    "COUN 110",
+    "COUN 115",
+    "COUN 120",
+    "COUN 148",
+    "CS 100",
+    "CS 101",
+    "CS 102",
+    "CS 140",
+    "CS 155",
+    "CS 160",
+    "CSCI 112",
+    "CSCI 114",
+    "CSCI 130",
+    "CSCI 160",
+    "CSCI 161",
+    "CSCI 210",
+    "CSCI 212",
+    "CSCI 222",
+    "CSCI 250",
+    "CSCI 260",
+    "CSCI 290",
+    "CSIT 105",
+    "CSIT 110",
+    "CSIT 125",
+    "CSIT 128",
+    "CSIT 150",
+    "CSIT 152",
+    "CSIT 155",
+    "CSIT 165",
+    "CSIT 175",
+    "CSIT 180",
+    "CSIT 226",
+    "CSIT 230",
+    "CSIT 275",
+    "CSNT 110",
+    "CSNT 111",
+    "CSNT 120",
+    "CSNT 121",
+    "CSNT 122",
+    "CSNT 130",
+    "CSNT 150",
+    "CSNT 151",
+    "CSNT 152",
+    "CSNT 153",
+    "CSNT 160",
+    "CSNT 161",
+    "CSNT 181",
+    "CSNT 250",
+    "CSNT 255",
+    "CSNT 260",
+    "CSNT 261",
+    "CSNT 280",
+    "DA 60",
+    "DA 65",
+    "DA 71",
+    "DA 83",
+    "DA 85",
+    "DA 91",
+    "DA 92",
+    "DBA 100",
+    "DBA 105",
+    "DBA 110",
+    "DBA 115",
+    "DBA 120",
+    "DBA 125",
+    "DBA 130",
+    "DBA 135A",
+    "DBA 135B",
+    "DBA 135C",
+    "DBA 135D",
+    "DBA 170",
+    "DBA 225",
+    "DBA 230",
+    "DBA 240A",
+    "DBA 240B",
+    "DBA 240C",
+    "DBA 240D",
+    "DBA 270",
+    "DBA 275",
+    "DBA 298B",
+    "DBA 298C",
+    "DMT 110",
+    "DMT 120",
+    "DMT 125",
+    "DMT 130",
+    "DMT 135",
+    "DNCE 100",
+    "DNCE 101",
+    "DNCE 102",
+    "DNCE 105",
+    "DNCE 110",
+    "DNCE 111",
+    "DNCE 115",
+    "DNCE 116",
+    "DNCE 117",
+    "DNCE 118",
+    "DNCE 120",
+    "DNCE 121",
+    "DNCE 130",
+    "DNCE 131",
+    "DNCE 137",
+    "DNCE 138",
+    "DNCE 145",
+    "DNCE 148",
+    "DNCE 149",
+    "DNCE 150",
+    "DNCE 151",
+    "DNCE 152",
+    "DNCE 153",
+    "DNCE 154",
+    "DNCE 155",
+    "DNCE 156",
+    "DNCE 158",
+    "DNCE 159",
+    "DNCE 161",
+    "DNCE 162",
+    "DNCE 163",
+    "DNCE 165",
+    "DNCE 173",
+    "DNCE 174",
+    "DNCE 190",
+    "DNCE 205",
+    "DNCE 206",
+    "DNCE 210",
+    "DNCE 211",
+    "DNCE 215",
+    "DNCE 216",
+    "DNCE 217",
+    "DNCE 218",
+    "DNCE 225",
+    "DNCE 226",
+    "DNCE 230",
+    "DNCE 231",
+    "DNCE 237",
+    "DNCE 238",
+    "DNCE 248",
+    "DNCE 249",
+    "DNCE 250",
+    "DNCE 251",
+    "DNCE 252",
+    "DNCE 253",
+    "DNCE 254",
+    "DNCE 255",
+    "DNCE 258",
+    "DNCE 259",
+    "DNCE 270",
+    "DNCE 271",
+    "DNCE 272",
+    "DNCE 273",
+    "DNCE 274",
+    "DNCE 276",
+    "DNCE 277",
+    "DNCE 278",
+    "DNCE 279",
+    "DNCE 280",
+    "DNCE 282",
+    "DNCE 287",
+    "DNCE 288",
+    "DNCE 289",
+    "DT 101",
+    "DT 102",
+    "DT 103",
+    "DT 104",
+    "DT 110",
+    "DT 111",
+    "DT 114",
+    "DT 115",
+    "DT 226",
+    "DT 227",
+    "ECON 100",
+    "ECON 110",
+    "ECON 115",
+    "ECON 120",
+    "ECON 125",
+    "ECON 295",
+    "ECON C2001",
+    "ECON C2002",
+    "EDUC 172",
+    "EME 106",
+    "EME 106L",
+    "EME 175",
+    "EME 175L",
+    "EME 206",
+    "EME 206L",
+    "EME 207",
+    "EME 207L",
+    "EME 208",
+    "EME 208L",
+    "EME 209",
+    "EME 209L",
+    "EME 210",
+    "EME 211",
+    "EME 212",
+    "EME 215",
+    "ENG 135",
+    "ENG 136",
+    "ENG 137",
+    "ENG 150",
+    "ENG 210",
+    "ENG 211",
+    "ENG 220",
+    "ENG 221",
+    "ENG 225",
+    "ENG 226",
+    "ENG 230",
+    "ENG 250",
+    "ENG 255",
+    "ENG 260",
+    "ENG 270",
+    "ENG 280",
+    "ENG 290",
+    "ENGL C1000",
+    "ENGL C1000E",
+    "ENGL C1001",
+    "ENGL C1002",
+    "ENGL C1003",
+    "ENGR 126",
+    "ENGR 210",
+    "ENGR 210L",
+    "ENGR 235",
+    "ENGR 245",
+    "ES 115",
+    "ESL 106",
+    "ESL 110",
+    "ESL 901",
+    "ESL 902",
+    "ESL 903",
+    "ESL 904",
+    "ESL 909",
+    "ESL 910",
+    "ESL 912",
+    "ESL 913",
+    "ESL 914",
+    "ESL 920",
+    "ESL 922",
+    "ESL 923",
+    "ESL 931",
+    "ESL 972",
+    "ESL 982",
+    "ESL 983",
+    "ESL 984",
+    "ESL 993",
+    "ESL 994",
+    "FASH 100",
+    "FASH 105",
+    "FASH 110",
+    "FASH 116",
+    "FASH 120",
+    "FASH 125",
+    "FASH 130",
+    "FASH 135",
+    "FASH 136",
+    "FASH 139",
+    "FASH 141",
+    "FASH 145",
+    "FASH 148",
+    "FASH 155",
+    "FASH 175",
+    "FIRE 100",
+    "FIRE 101",
+    "FIRE 118",
+    "FIRE 120",
+    "FIRE 130",
+    "FIRE 131",
+    "FIRE 132",
+    "FIRE 133",
+    "FIRE 142",
+    "FIRE 151",
+    "FIRE 160",
+    "FIRE 165",
+    "FIRE 173",
+    "FREN 101",
+    "FREN 102",
+    "FREN 140",
+    "FREN 201",
+    "FREN 202",
+    "GBST 101",
+    "GBST 102",
+    "GC 115",
+    "GCIP 105",
+    "GCIP 140",
+    "GCIP 141",
+    "GCIP 149",
+    "GCIP 152",
+    "GCIP 158",
+    "GCIP 168",
+    "GCIP 170",
+    "GCIP 172",
+    "GCIP 240",
+    "GCIP 252",
+    "GCIP 268",
+    "GCIP 270",
+    "GCMW 101",
+    "GCMW 102",
+    "GCMW 106",
+    "GCMW 115",
+    "GCMW 165",
+    "GCMW 177",
+    "GCMW 202",
+    "GCMW 204",
+    "GCMW 205",
+    "GCMW 215",
+    "GEOG 100",
+    "GEOG 100L",
+    "GEOG 103",
+    "GEOG 105",
+    "GEOG 110",
+    "GEOG 115",
+    "GEOG 120",
+    "GEOG 132",
+    "GEOG 134",
+    "GEOG 136",
+    "GEOG 138",
+    "GEOG 140",
+    "GEOG 142",
+    "GEOG 143",
+    "GEOG 144",
+    "GEOG 145",
+    "GEOG 195",
+    "GEOG 900",
+    "GEOG 901",
+    "GEOL 100",
+    "GEOL 100L",
+    "GEOL 110",
+    "GEOL 120",
+    "GEOL 150",
+    "GEOL 150L",
+    "GEOL 195A",
+    "GEOL 195B",
+    "GEOL 195C",
+    "GEOL 195D",
+    "GEOL 195E",
+    "GEOL 195F",
+    "GEOL 197",
+    "GEOL 295",
+    "GERM 101",
+    "GERM 102",
+    "GERM 201",
+    "GERM 202",
+    "GERM 225",
+    "HE 100",
+    "HE 100L",
+    "HE 104",
+    "HIST 105",
+    "HIST 106",
+    "HIST 107",
+    "HIST 108",
+    "HIST 121",
+    "HIST 130",
+    "HIST 140",
+    "HIST 141",
+    "HIST 150",
+    "HIST 151",
+    "HIST 160",
+    "HIST C1001",
+    "HIST C1002",
+    "HUM 100",
+    "HUM 101",
+    "IBUS 100",
+    "IBUS 120",
+    "ID 100",
+    "ID 105",
+    "ID 125",
+    "ID 141",
+    "ID 145",
+    "ID 150",
+    "ID 151",
+    "ID 170",
+    "ID 250",
+    "IT 108",
+    "ITAL 101",
+    "ITAL 102",
+    "ITAL 201",
+    "ITAL 202",
+    "ITAL 225",
+    "JAPN 101",
+    "JAPN 102",
+    "JAPN 130",
+    "JAPN 201",
+    "JAPN 202",
+    "JOUR 101",
+    "JOUR 105",
+    "JOUR 130",
+    "JOUR 200",
+    "JOUR 205",
+    "JOUR 210",
+    "JOUR 215",
+    "JOUR 295",
+    "KINE 100",
+    "KINE 102",
+    "KINE 105",
+    "KINE 117A",
+    "KINE 117B",
+    "KINE 117C",
+    "KINE 120A",
+    "KINE 120B",
+    "KINE 125A",
+    "KINE 128A",
+    "KINE 128B",
+    "KINE 128C",
+    "KINE 128D",
+    "KINE 135A",
+    "KINE 135B",
+    "KINE 135C",
+    "KINE 140A",
+    "KINE 140B",
+    "KINE 140C",
+    "KINE 150A",
+    "KINE 150B",
+    "KINE 150C",
+    "KINE 155A",
+    "KINE 155B",
+    "KINE 155C",
+    "KINE 168A",
+    "KINE 168B",
+    "KINE 168C",
+    "KINE 170F",
+    "KINE 170H",
+    "KINE 170O",
+    "KINE 170P",
+    "KINE 176",
+    "KINE 181A",
+    "KINE 182",
+    "KINE 196",
+    "KINE 298",
+    "LS 121",
+    "LS 145",
+    "LS 240",
+    "LT 100",
+    "LT 105",
+    "LT 110",
+    "LT 115",
+    "LT 120",
+    "LT 130",
+    "LT 140",
+    "MACH 117",
+    "MACH 120",
+    "MACH 125",
+    "MACH 190",
+    "MATH 100",
+    "MATH 100E",
+    "MATH 101",
+    "MATH 101E",
+    "MATH 105",
+    "MATH 106",
+    "MATH 110",
+    "MATH 110E",
+    "MATH 115",
+    "MATH 115E",
+    "MATH 126",
+    "MATH 127",
+    "MATH 130",
+    "MATH 130E",
+    "MATH 135",
+    "MATH 14",
+    "MATH 141E",
+    "MATH 200",
+    "MATH 205",
+    "MATH 206",
+    "MATH 245",
+    "MATH 915",
+    "MATH C2210",
+    "MATH C2210E",
+    "MATH C2220",
+    "MCS 100",
+    "MCS 200",
+    "MEDC 901",
+    "MEDC 902",
+    "MEDC 903",
+    "MEDC 997",
+    "MIL 100",
+    "MIL 101",
+    "MIL 102",
+    "MIL 103",
+    "MIL 195",
+    "MIL 198",
+    "MIL 199",
+    "MUS 100",
+    "MUS 101",
+    "MUS 102",
+    "MUS 105",
+    "MUS 116",
+    "MUS 137",
+    "MUS 138",
+    "MUS 159",
+    "MUS 171",
+    "MUS 173",
+    "MUS 174",
+    "MUS 176",
+    "MUS 215",
+    "MUS 224",
+    "N ABED 901",
+    "N ABED 902",
+    "N AEWP 901",
+    "N AEWP 902",
+    "N AEWP 903",
+    "N AEWP 904",
+    "N AEWP 905",
+    "N AEWP 906",
+    "N ESL 901",
+    "N ESL 902",
+    "N ESL 903",
+    "N ESL 910",
+    "N ESL 912",
+    "N ESL 913",
+    "N ESL 920",
+    "N ESL 923",
+    "N ESL 972",
+    "N ESL 983",
+    "N ESL 984",
+    "N ESL 993",
+    "N ESL 994",
+    "N MATH 915",
+    "N MEDC 901",
+    "N MEDC 902",
+    "N MEDC 903",
+    "N MEDC 997",
+    "N READ 990",
+    "NAPPRE901",
+    "NAPPRE903",
+    "NAPPRE908",
+    "NAPPRE909",
+    "NAPPRE920",
+    "NAPPRE930",
+    "NAPPRE940",
+    "NUTR 100",
+    "NUTR 120",
+    "NUTR 165",
+    "NUTR 185",
+    "OCN 100",
+    "OCN 100L",
+    "PHIL 111",
+    "PHIL 114",
+    "PHIL 116",
+    "PHIL 121",
+    "PHIL 122",
+    "PHIL 125",
+    "PHIL 126",
+    "PHIL 140",
+    "PHIL 141",
+    "PHIL 142",
+    "PHIL 200",
+    "PHIL 250",
+    "PHOT 100",
+    "PHOT 105",
+    "PHOT 120",
+    "PHOT 125",
+    "PHOT 130",
+    "PHOT 135",
+    "PHOT 140",
+    "PHOT 160",
+    "PHOT 171",
+    "PHOT 209",
+    "PHOT 210",
+    "PHOT 215",
+    "PHOT 225",
+    "PHSC 101",
+    "PHYS 101",
+    "PHYS 102",
+    "PHYS 120",
+    "PHYS 121",
+    "PHYS 200",
+    "PHYS 201",
+    "PHYS 210",
+    "PHYS 230",
+    "PHYS 231",
+    "PHYS 232",
+    "POLS C1000",
+    "POSC 100",
+    "POSC 103",
+    "POSC 110",
+    "PRE 901",
+    "PRE 903",
+    "PRE 906",
+    "PRE 908",
+    "PRE 909",
+    "PRE 910",
+    "PRE 920",
+    "PRE 930",
+    "PRE 940",
+    "PSYC 105",
+    "PSYC 110",
+    "PSYC 115",
+    "PSYC 120",
+    "PSYC 125",
+    "PSYC 150",
+    "PSYC 155",
+    "PSYC 205",
+    "PSYC 210",
+    "PSYC 211",
+    "PSYC 225",
+    "PSYC 230",
+    "PSYC 235",
+    "PSYC C1000",
+    "RE 100",
+    "RE 105",
+    "RE 110",
+    "RE 111",
+    "RE 115",
+    "RE 120",
+    "RE 140",
+    "RE 150",
+    "READ 110",
+    "READ 120",
+    "READ 950",
+    "READ 990",
+    "RS 101",
+    "RS 102",
+    "RS 103",
+    "RS 105",
+    "RS 108",
+    "SOC 105",
+    "SOC 110",
+    "SOC 115",
+    "SOC 125",
+    "SOC 130",
+    "SOC 135",
+    "SOC 150",
+    "SOC 155",
+    "SOC 165",
+    "SOC 170",
+    "SOC 175",
+    "SOC 180",
+    "SOC 200",
+    "SOC 205",
+    "SOC 210",
+    "SOCI C1000",
+    "SPAN 101",
+    "SPAN 101A",
+    "SPAN 101B",
+    "SPAN 102",
+    "SPAN 201",
+    "SPAN 202",
+    "SPAN 211",
+    "SPAN 212",
+    "SPAN 235",
+    "SPCH 105",
+    "SPCH 125",
+    "SPCH 131",
+    "SPCH 170",
+    "SPCH 290",
+    "STAT C1000",
+    "STAT C1000E",
+    "SWHS 100",
+    "SWHS 120",
+    "TA 100",
+    "TA 106",
+    "TA 107",
+    "TA 108",
+    "TA 109",
+    "TA 113A",
+    "TA 115",
+    "TA 116",
+    "TA 119",
+    "TA 125",
+    "TA 150",
+    "TA 160",
+    "TA 173",
+    "TA 174",
+    "TA 192A",
+    "TA 192B",
+    "TA 192C",
+    "TA 192D",
+    "TA 215",
+    "TA 216",
+    "WE 730",
+    "WE 731",
+    "WE 732",
+    "WE 733",
+    "WELD 100",
+    "WELD 108",
+    "WELD 110",
+    "WELD 115",
+    "WELD 135",
+    "WELD 140",
+    "WELD 145",
+    "WELD 150",
+    "WELD 160",
+    "WTE 102",
+    "WTE 149",
+    "WTE 152",
+    "WTE 153",
+    "WTE 154",
+    "WTE 155",
+    "WTE 156",
+    "WTE 158",
+    "WTE 160",
+    "WTE 162",
+    "WTE 164",
+    "WTE 166",
+    "WTE 197",
+    "WTE 263",
+    "WTE 272",
+    "WTE 274",
+    "WTE 51",
+    "ZEVTEC 205",
+    "ZEVTEC 210",
+    "ZEVTEC 215",
+    "ZEVTEC 225"
+   ]
+  }
+ ],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": [
+   {
+    "college": "Palomar College",
+    "course_code": "AP WE 711",
+    "kind": "slo",
+    "outline": "WE 730",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 704",
+    "kind": "objective",
+    "outline": "AC 704",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 774",
+    "kind": "objective",
+    "outline": "AC 774",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 774",
+    "kind": "objective",
+    "outline": "AC 774",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 702",
+    "kind": "objective",
+    "outline": "DL 702",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 702",
+    "kind": "objective",
+    "outline": "DL 702",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 703",
+    "kind": "objective",
+    "outline": "PL 703",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 703",
+    "kind": "objective",
+    "outline": "PL 703",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 715",
+    "kind": "objective",
+    "outline": "PL 715",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 774",
+    "kind": "objective",
+    "outline": "PL 774",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 774",
+    "kind": "objective",
+    "outline": "PL 774",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 701",
+    "kind": "objective",
+    "outline": "AC 701",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 701",
+    "kind": "objective",
+    "outline": "AC 701",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 703",
+    "kind": "objective",
+    "outline": "DL 703",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 703",
+    "kind": "objective",
+    "outline": "DL 703",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 715",
+    "kind": "objective",
+    "outline": "DL 715",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 774",
+    "kind": "objective",
+    "outline": "DL 774",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 774",
+    "kind": "objective",
+    "outline": "DL 774",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 716",
+    "kind": "objective",
+    "outline": "PL 716",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 702",
+    "kind": "objective",
+    "outline": "AC 702",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 702",
+    "kind": "objective",
+    "outline": "AC 702",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 704",
+    "kind": "objective",
+    "outline": "DL 704",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 716",
+    "kind": "objective",
+    "outline": "DL 716",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 701",
+    "kind": "objective",
+    "outline": "PL 701",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 701",
+    "kind": "objective",
+    "outline": "PL 701",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP WE 711",
+    "kind": "objective",
+    "outline": "WE 730",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 703",
+    "kind": "objective",
+    "outline": "AC 703",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 703",
+    "kind": "objective",
+    "outline": "AC 703",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 713",
+    "kind": "objective",
+    "outline": "AC 715",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 701",
+    "kind": "objective",
+    "outline": "DL 701",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 701",
+    "kind": "objective",
+    "outline": "DL 701",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 715",
+    "kind": "objective",
+    "outline": "DL 713",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 702",
+    "kind": "objective",
+    "outline": "PL 702",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 702",
+    "kind": "objective",
+    "outline": "PL 702",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP WE 730",
+    "kind": "objective",
+    "outline": "WE 711",
+    "why": "the code without its prefix is another one"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 701",
+    "kind": "objective",
+    "outline": "AP C 701",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 701",
+    "kind": "objective",
+    "outline": "AP C 701",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 701",
+    "kind": "objective",
+    "outline": "AP C 701",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 703",
+    "kind": "objective",
+    "outline": "AP C 703",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 703",
+    "kind": "objective",
+    "outline": "AP C 703",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 703",
+    "kind": "objective",
+    "outline": "AP C 703",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 704",
+    "kind": "objective",
+    "outline": "AP C 704",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 704",
+    "kind": "objective",
+    "outline": "AP C 704",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 707",
+    "kind": "objective",
+    "outline": "AP C 723",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP AC 774",
+    "kind": "objective",
+    "outline": "AP C 774",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP DL 774",
+    "kind": "objective",
+    "outline": "AP C 774",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 774",
+    "kind": "objective",
+    "outline": "AP C 774",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP PL 783",
+    "kind": "objective",
+    "outline": "AP C 783",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Palomar College",
+    "course_code": "AP IW 703",
+    "kind": "objective",
+    "outline": "AP SC 703",
+    "why": "the outline's code is another course's, by its control number"
+   }
+  ]
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 389,
+ "inserted": 389,
+ "kept": 0,
+ "skipped": 174,
+ "skipped_rows": [
+  {
+   "course_code": "AC 704",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13592,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate comprehension and application of construction blueprints., Interpret and describe working drawings., Accurately estimate the amount of materials needed for the job., Demonstrate proper job protocol., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 708",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13166,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the necessity and construction of soffits., Construct both square and slant-faced soffits., Construct a tapered and sloped transition soffit., Construct a concealed system soffit., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 712",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13169,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the materials used for three different metal pan and security systems., Demonstrate the ability to layout a metal pan ceiling and a security system ceil ..., Demonstrate the ability to install a metal pan ceiling., Demonstrate the ability to construct a soffit using metal pan, both square and r ..., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 774",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13329,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe scaffold components and applicable OSHA regulations;, Conduct scaffold safety and equipment inspections;, Properly stage, assemble, and disassemble selected scaffolding;, Meet UBC criteria for erecting and dismantling scaffolds correctly;, and 8 more line(s)), so no SLO; its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DBA 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": 14928,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate skills in the operation of television and radio equipment., Apply television production skills learned in production classes to actual produ ..., Analyze and evaluate production techniques as they apply to television and radio ..., Apply classroom skills to duties performed at professional broadcast, cable, rad ..., and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 702",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13336,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Meet UBC qualifications for the safe operation of Gradall equipment., Complete OSHA 10 safety training certification., Demonstrate the safe operation of two types of aerial lifts., Perform and pass American Red Cross first aid, CPR and AED training.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 706",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13177,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate accurate layout and framing., Demonstrate shaft wall and soffit applications., Demonstrate proper installation & alignment of Drywall/Lath finish trims., Demonstrate safe & proper use of hand and power tools., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 710",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13180,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Identify terms and nomenclature necessary to successfully complete certification ..., Acquire the skills and knowledge to decipher code information., Obtain a working knowledge of basic joints utilized throughout the Dry/Lathing f ..., Develop and properly demonstrate welding procedures for groove, filet and plug w ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 714",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13183,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the different door types, door sizes and regulations on blueprints., Demonstrate accurate blueprint interpretation, layout math and framing technique ..., Demonstrate various door frame installations accurately., Demonstrate accurate door and hardware installation., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 718",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13187,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate the basic use of the bazooka., Demonstrate the basic operation of the 7\", 10\", angle box and other machine tool ..., Demonstrate proper tool handling., Demonstrate the basic skills on how to read drywall joints for proper applicatio ..., and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 723",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13191,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and explain methods, material characteristics, and building codes;, Describe the uses and advanced application of lath and trims types;, Calculate materials and select trim products per shop specifications and drawing ..., Layout, cut, and safely handle various components, trims and beads;, and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 729",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13195,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and describe methods, material characteristics, and building codes., Describe the uses and advanced application of light gage components., Interpret prints to locate dimensions and calculate materials per specifications ..., Use advanced layout techniques to form pattern for various curved shapes., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 739",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17043,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Read door blueprint and hardware schedules., Perform necessary mathematical calculations for installation., Select proper power tools for installation., Interpret and use specifications and manufacturer's catalogs.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FASH 195",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7611,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Appraise and evaluate manufacturers, designers, retailers, museums, fashion publ ..., Consider and identify which aspect of the fashion industry most meets their care ...), so no SLO; its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IT 704",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9508,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Select and evaluate elements of blueprint drawings including projection type, li ..., Explain importance job site layout and preparation have toward the success of a ..., Demonstrate how to properly hoist a load;, Calculate the current, voltage, and resistance in DC combination circuits;, and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IT 708",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13207,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Apply standard NEC installation practices and procedures;, Explain the design, layout, and language of the NEC;, Demonstrate the proper use of Chapters, Articles, Parts and sections to solve co ..., Perform the calculations necessary to solve for voltage drop, load calculations ..., and 5 more line(s)), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IW 703",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12957,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Apply Kirchhoff's law, Thevenin's Theorem and Norton's Theorem to solve for circ ..., Analyze and interpret industrial specifications, feeder diagrams, and panel sche ..., Use electrical, mechanical, and architectural blueprints, sections, and schedule ..., Describe characteristics and operation of semiconductors., and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IW 713",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12971,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Analyze the design process; role of electrical engineer; electrical design liabi ..., Identify the estimating and bidding process; RFPs; where plans are found to bid; ..., Identify the benefits of service work; drawbacks of service work; Importance of ..., Plan overtime efficiency losses; crew rates; job tracking; Gantt charts; PM/fore ..., and 5 more line(s)), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IW 726",
+   "status": 200,
+   "shape": "none",
+   "course_id": 8621,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe and apply safety procedures when working with electrical equipment., Explain blueprint symbols and specifications., Demonstrate knowledge of the CSI Master Format., Apply the knowledge of drawing lines and construction symbols., and 15 more line(s)), so no SLO; its 19 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUS 169",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9393,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Identify and aurally discern the differences between various styles of rock and ..., Analyze impact of cultural, social and technological developments on popular mus ..., Apply musical concepts such as rhythm, timbre, harmony and form to demonstrate c ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 703",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13556,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms, nomenclature and lines for reading blueprints., Describe the different sections and pages of Blueprints., Visualize and interpret what the architect and owner want., Demonstrate accurate layout math for accurate layout., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 709",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13139,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate proper application of all required coats in a three coat gypsum plas ..., Demonstrate application of a one coat veneer system., Demonstrate proper mixing and proportioning., Describe two coat conventional and veneer systems., and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 715",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17044,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the different materials, methods and types of EIFS applications in the D ..., Demonstrate accurate blueprint interpretation and attention to details of the EI ..., Describe climatic considerations, moisture barriers, drainage systems and sealan ..., Demonstrate safety and environmental considerations., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 774",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13330,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe scaffold components and applicable OSHA regulations;, Conduct scaffold safety and equipment inspections;, Properly stage, assemble, and disassemble selected scaffolding;, Meet UBC criteria for erecting and dismantling scaffolds correctly;, and 8 more line(s)), so no SLO; its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SC 707",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13044,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Apply standard NEC installation practices and procedures., Apply standard NFPA 72 installation practices and procedures., Explain the design, layout, and language of the NEC., Explain the design, layout, and language of the NFPA 72., and 13 more line(s)), so no SLO; its 17 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SM 709",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13014,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the major duties and responsibilities of a sheet metal foreman and a pr ..., Write effectively to communicate between owners, architects, engineers, and work ..., Describe how leadership plays a major role in problem solving., Explain quality control and productivity schedules., and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "WE 712",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12144,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Exercise standard and acceptable behavior traits for successful employment., Apply classroom instructions and rules for safe use of equipment on the job., Choose equipment appropriate for each employment environment and/or work conditi ..., Identify, select and use appropriate techniques and processes for each assignmen ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 701",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13551,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain union and apprenticeship rules, regulations and policies., Discuss Health & Welfare and retirement benefits., Demonstrate safe and proper use of hand, power and powder actuated tools., Safely construct welded framed scaffolds including mobile towers., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 705",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13164,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define nomenclature of the acoustical industry., Demonstrate use of materials used in the acoustical industry, Demonstrate accurate ceiling layout., Demonstrate proper application of wall molds and trims., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 709",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13167,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the tools and materials needed., Demonstrate accurate layouts for both wall and ceiling systems., Demonstrate the ability to install both systems., Demonstrate safe and proper use of all necessary hand and power tools.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 713",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13170,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms, methods, material characteristics, green rating systems and buildi ..., Explain the characteristics of multifaceted ceiling grid layouts;, Describe techniques used to install drywall for custom grid ceilings;, Calculate materials and select materials per shop specifications and drawings;, and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 703",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7403,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms, nomenclature and lines for reading blueprints., Describe the different sections and pages of Blueprints., Visualize and interpret what the architect and owner want., Demonstrate accurate layout math for accurate layout., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 707",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9082,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and nomenclature of the Drywall/Lath industry;, Demonstrate proper use of materials used in the Drywall/Lath industry;, Visualize, interpret and demonstrate accurate print layout;, Demonstrate safe and proper use of all necessary hand and power tools;, and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 711",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13181,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Complete the requirements needed to successfully obtain an L.A. City Certificati ..., Interpret basic welding symbols used throughout the Light Gage Welding Industry., Demonstrate the proper use of Shielded Metal Arc Welding electrodes., Complete the practical test plates prior to taking the L.A. City D1.3 Light Gage ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 715",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17045,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the different materials, methods and types of EIFS applications in the D ..., Demonstrate accurate blueprint interpretation and attention to details of the EI ..., Describe climatic considerations, moisture barriers, drainage systems and sealan ..., Demonstrate safety and environmental considerations., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 720",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13188,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate how to prepare gypsum board and begin taping., Demonstrate the proper installation of drywall tape and free blisters., Demonstrate the proper installation of corner bead, flex tape and L-Metal., Demonstrate the proper steps to tape finish trims.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 724",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13192,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the features of highly sophisticated architectural ceiling and soffit de ..., Interpret prints to determine dimension and material requirements., Match finish application techniques to selected ceiling and soffit specification ..., Select and attach the appropriate trims and beads., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 730",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13196,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe uses and energy efficiency of air barrier systems;, Discuss the importance of proper building sealing to achieve energy efficiency;, Find air and moisture barrier and insulation details on plans;, Interpret prints to determine layout dimensions and assess designs flaws;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 774",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13328,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe scaffold components and applicable OSHA regulations;, Conduct scaffold safety and equipment inspections;, Properly stage, assemble, and disassemble selected scaffolding;, Meet UBC criteria for erecting and dismantling scaffolds correctly;, and 8 more line(s)), so no SLO; its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IT 701",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9505,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Understand the structure of apprenticeship programs and the responsibilities of ..., Describe the intelligent transportation industry, general job site tasks, and wo ..., Explain what sexual harassment is and how to address this behavior in the workpl ..., Identify common hand tools and their proper use;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IT 705",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9509,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the importance productivity has on a jobsite;, Examine the economics of unemployment and the realities of working in a construc ..., Describe the attributed and benefits of leadership in the workplace;, Describe and analyze techniques for electrical power quality problem mitigation;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IW 704",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12963,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the operation and application of different types of AC and DC motors., Explain the installation requirements for electrical motors (including wiring re ..., Draw wiring connection diagrams of wye- and delta-wired motors to meet the requi ..., Explain motor control theory and describe operation of standard motor control eq ..., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IW 714",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12970,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Apply standard NEC installation practices and procedures., Explain the design, layout, and language of the NEC.., Describe the hierarchical nature of NEC codes and which parts take precedence., Perform the necessary calculations to properly apply the NEC., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 706",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7958,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the purpose for plastering., Describe different types of plaster and finishes., Describe different types of lath, trims, beads, their purpose and proper install ..., Demonstrate job site safety and awareness when around pump/gun work., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 710",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13140,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Design and develop a simple mold profile., Explain the components of a mold., Transfer a profile and cut it out., Horse a mold., and 5 more line(s)), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 716",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12374,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the materials, methods and types of EIFS applications in the Drywall/La ..., Demonstrate accurate blueprint interpretation and attention to details of the EI ..., Explain the climatic considerations, moisture barriers, drainage systems and sea ..., Explain safety and environmental considerations., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 783",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13332,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the role of a supervisor and the differences in leadership styles;, Discuss methods for setting goals and developing action plans;, Describe methods and techniques used to motivate others;, Describe the ways supervisors, management, and crews communicate;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SM 702",
+   "status": 200,
+   "shape": "none",
+   "course_id": 8632,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Apply the techniques for reading and classroom note taking to develop effective ..., Describe types of money management mistakes and employ techniques to set-up a pe ..., Explain trade terminology used in reference to alternative materials and demonst ..., Apply the basic principles of drafting, layout, fabrication, and construction te ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SM 710",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13015,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe and discuss the major areas of an architectural project., Write effective communications between owners, architects, engineers, and worker ..., Explain and discuss the importance of quality control and productivity schedules ..., Discuss the major steps of an architectural project from start to completion.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SOC 145",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12446,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (evaluate the historical and social factors that influence our contemporary under ..., evaluate basic demographic data and analyses related to the older populations in ..., apply basic psychological and sociological analytical frameworks to assist them ..., evaluate current and projected demographic data that will assist them in evaluat ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "WE 713",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13064,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Exercise standard and acceptable behavior traits for successful employment., Employ appropriate safety rules and regulations when using equipment., Demonstrate sound judgment when adapting safety rules and regulations to equipme ..., Demonstrate skills appropriate to the level of training and experience.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AB 97",
+   "status": 200,
+   "shape": "none",
+   "course_id": 8510,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (The course objectives will depend on the specific topic covered. A set of object ...), so no SLO; its 1 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 702",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13553,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Meet UBC qualifications for the safe operation of Gradall equipment., Complete OSHA 10 safety training certification., Demonstrate the safe operation of two types of aerial lifts., Perform and pass American Red Cross first aid, CPR and AED training.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 706",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13165,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate accurate layout, and installation of an AH@ pattern ceiling., Demonstrate accurate layout, and installation of a ceiling with a radius wall., Demonstrate accurate layout, and installation of a gable ceiling., Demonstrate accurate layout, and installation of a diagonal pattern ceiling., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 710",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13168,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe all materials used in the construction of a concealed ceiling., Demonstrate the ability to layout a concealed ceiling system., Demonstrate the ability to install a concealed ceiling system., Demonstrate the ability to construct a soffit with concealed materials.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 714",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13171,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain terms and building codes and seismic considerations;, Describe the advanced methods used to layout complex ceiling grids;, Describe the tools and techniques used to construct grid ceiling patterns;, Calculate layout angles per shop specifications and drawings;, and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 704",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13593,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate comprehension and application of construction blueprints., Interpret and describe working drawings., Accurately estimate the amount of materials needed for the job., Demonstrate proper job protocol., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 708",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13178,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate proper use of materials, suspension methods, furring and framing req ..., Demonstrate accurate blueprint interpretation, layout, math and framing techniqu ..., Demonstrate accurate drywall and lath application., Demonstrate accurate installation of finish trims., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 712",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13182,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain terms, characteristics and types of material and trims., Identification and proper use basic hand tools and equipment., State the procedures used in the various levels of the finishing process., Measure project area and calculate material needs., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 716",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13185,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the materials, methods and types of EIFS applications in the Drywall/La ..., Demonstrate accurate blueprint interpretation and attention to details of the EI ..., Explain the climatic considerations, moisture barriers, drainage systems and sea ..., Explain safety and environmental considerations., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 721",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13189,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate proper use of hand tools., Demonstrate the proper technique for coating drywall joints and metal trims., Demonstrate the proper way to sand and inspect final sanding., Demonstrate hands on experience as a prerequisite for advancement.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 726",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13193,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and explain safety and material handling considerations;, State the characteristics and uses of GFRG and GFRC products;, Locate components, reference points and calculate dimensions using information o ..., Verify gridlines, offsets and layout of column patterns;, and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 731",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13197,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain terms, methods, and material characteristics for repairing exterior/inte ..., Describe damage types and causes;, Explain the proper repair techniques used to correct damage;, Verify location of plumbing/electrical system;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 797",
+   "status": 200,
+   "shape": "none",
+   "course_id": 8600,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (The course objectives will depend on the specific topic covered. A set of object ...), so no SLO; its 1 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IT 702",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9506,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate the proper rigging an hoisting of an overhead load;, Describe the components of a complete fall protection system;, Show how to perform proper knot tying techniques for individual knots;, Identify the underground and trenching equipment commonly used in electrical con ..., and 5 more line(s)), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IT 706",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9510,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe and analyze techniques for electrical power quality problem mitigation;, Construct, troubleshoot, and test CATV, CCTV, VDV, and security systems;, Explain the operation and installation requirements for intrusion detector senso ..., List the components needed to complete a photovoltaic system and describe their ..., and 5 more line(s)), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IW 701",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12953,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain sexual harassment and how to address this behavior in the workplace., Calculate current-carrying capabilities of conductors based on AWG, insulation t ..., Explain the effects of electric shock and how to protect oneself from it., Show how to tie basic knots quickly and correctly. Select the proper knot for di ..., and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IW 705",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12968,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate how to install, test, and document the operation of selected low vol ..., Install and test telephony and data communications system wiring., Complete a NFPA record of completion for a fire alarm system., Describe the basic construction and operation of various temperature devices., and 7 more line(s)), so no SLO; its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IW 716",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12967,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Establish the basic requirements for safe and reliable PV system installation., Demonstrate how to identify and conduct site surveys for photovoltaic systems., Describe how to successfully and safely complete PV systems installations in acc ..., Identify electrical and mechanical design issues associated with PV system insta ..., and 9 more line(s)), so no SLO; its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUS 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5415,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate singing technique;, Interpret musically and dramatically musical theater literature;, Experience work in ensembles with other singers/actors to prepare scenes or enti ..., Develop an awareness of style in singing that is appropriate to the musical scor ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 701",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13552,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain union and apprenticeship rules, regulations and policies., Discuss Health & Welfare and retirement benefits., Demonstrate safe and proper use of hand, power and powder actuated tools., Safely construct welded framed scaffolds including mobile towers., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 707",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13137,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe each coat required in Portland Cement Plastering (a.k.a. stucco)., Describe the different mixes and proportions of cement, sand, lime and water., Explain the adverse effects of improper mixing and poor workmanship., Explain the names and purpose of plasterer’s hand tools and have the ability to ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 711",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13141,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Lay out an elliptical arch that is true to working drawings., Build a sturdy bench with a good working surface., Horse all required molds., Run bench molds., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 717",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6348,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and explain materials and building codes., Compare hand application from pump application., Interpret prints to find dimensions and choose materials for job planning., Use proper proportioning and mixing techniques., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SC 701",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12974,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate ability to research and identify applicable sections of the Electric ..., Analyze basic theory of data transmission and protocols., Explain the use of basic wiring methods and fastening devices., Identify the value of exhibiting a positive attitude in regard to apprenticeship ..., and 7 more line(s)), so no SLO; its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SM 705",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13012,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain and demonstrate the set-up and safe handling of Oxygen Fuel cutting equi ..., Explain and demonstrate the set-up and safe procedures to begin Shielded Metal A ..., Explain and demonstrate the set-up and safe procedures to begin Gas Metal Arc We ..., Explain trade terminology used in reference to tools, materials, and fundamental ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SM 712",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13017,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Use plans and specifications and related documents for a construction project., Apply the fundamental principles of load calculation and duct design., Describe the purpose and importance of Testing, Adjusting and Balancing (TAB) an ..., Explain the commissioning process and how to achieve acceptable indoor air quali ..., and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "WE 710",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13062,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Exhibit standard and acceptable behavior traits for employment., Employ rules rendering safe use of equipment., Adapt safety rules and regulations to equipment, environment and/or conditions., Identify and select appropriate lay-out and manufacturing technique needed to co ..., and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 703",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13555,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms, nomenclature and lines for reading blueprints., Describe the different sections and pages of Blueprints., Visualize and interpret what the architect and owner want., Demonstrate accurate layout math for accurate layout., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 707",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12632,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate accurate layout, and installation of an AH@ pattern ceiling., Demonstrate accurate layout, and installation of a ceiling with a radius wall., Demonstrate accurate layout, and installation of a gable ceiling., Demonstrate accurate layout, and installation of a diagonal pattern ceiling., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 711",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7326,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Identify the custom perimeter trim products, Axiom, Infinity and Compasso., Calculate the materials needed to complete each project., Layout accurately an advanced grid ceiling system., Install “S” wave trimmed ceiling to meet accuracy criteria on plans., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AC 715",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13172,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain terms, methods, material characteristics, and building codes., Explain the characteristics of three types of ceiling grid layouts., Describe the tools and techniques used to install drywall for standard grid ceil ..., Calculate materials and select materials per shop specifications and drawings., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 701",
+   "status": 200,
+   "shape": "none",
+   "course_id": 8599,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain union and apprenticeship rules, regulations and policies., Discuss Health & Welfare and retirement benefits., Demonstrate safe and proper use of hand, power and powder actuated tools., Safely construct welded framed scaffolds including mobile towers., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 705",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13176,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain terms and explain material characteristics, tools and equipment., Describe the uses of trims and fasteners in lath and plaster applications., Install trim products per project specifications and drawings., Select, measure, layout, cut, handle, align and secure metal frame, trims and be ..., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 709",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13179,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the different materials, layout methods, framing, waterproofing and han ..., Demonstrate accurate blueprint interpretation, layout, math and framing techniqu ..., Demonstrate accurate drywall and lath application;, Demonstrate accurate installation of finish trims;, and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 713",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7413,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain terms, methods, material characteristics, and building codes., Explain the characteristics of three types of ceiling grid layouts., Describe the tools and techniques used to install drywall for standard grid ceil ..., Calculate materials and select materials per shop specifications and drawings., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 717",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13186,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the different tools, materials, methods, furring and framing requiremen ..., Demonstrate accurate graph and model interpretation, layout grids and form light ..., Demonstrate safe cutting, handling and proper lath application., Demonstrate basic welding and lath tying techniques., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 722",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13190,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Tape in different drywall situations., Demonstrate advanced utilization of all machine tools., Coat all field and butt joints.), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 728",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13194,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain materials and terms;, Interpret project plans to determine dimensions and specification details;, Demonstrate accurate layout and framing;, Demonstrate proper installation & alignment of drywall and finish trims;, and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DL 732",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13198,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define welding terms;, Describe the process and procedure used in the AWS welding standards;, Explain the importance of using the proper safety attire;, Demonstrate safe work practices for welding tasks;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IT 703",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9507,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate the ability to solve for circuit variable using Ohm's law;, Calculate the voltage, resistance, current and power for DC parallel circuits;, Use the National Electrical Code book to answer code questions;, Explain the arrangement for the sections in the National Electrical Code book;, and 5 more line(s)), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IT 707",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13206,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the operation and application of different types of AC and DC motors;, Explain the function of over current protection and demonstrate how to properly ..., Analyze wiring connection diagrams of wye and delta wired motors then determine ..., Develop a functioning schematic drawing that incorporates push buttons, selector ..., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IW 702",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12954,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe types of drugs, their effects on the human body and the steps taken to ..., Explain the characteristics of, and differences between, 1Ø and 3Ø electrical sy ..., Set up and solve equations to calculate resistance, voltage, current, and power ..., Demonstrate us of the following meters: ohmmeter, ammeter (series and clamp-on), ..., and 12 more line(s)), so no SLO; its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IW 706",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12969,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe and analyze techniques for electrical power quality problem mitigation., Install, troubleshoot, and test CATV, CCTV, VDV, and security systems., Explain the operation and installation requirements for intrusion detector senso ..., Demonstrate advanced technique in conduit bending., and 5 more line(s)), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "IW 725",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12972,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the basic requirements for safe and reliable Building Automation System ..., Demonstrate how to identify and conduct site surveys for Building Automation Sys ..., Describe how to successfully and safely complete Building Automation Systems ins ..., Design, install, commission, troubleshoot, and maintain fluorescent lighting sys ..., and 5 more line(s)), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUS 251",
+   "status": 200,
+   "shape": "none",
+   "course_id": 8393,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Develop and analyze a broad perspective of the outlines and development of keybo ..., Analyze and apply these tools to the performance of keyboard works;, Examine the lives and works of major keyboard composers to analyze in detail sel ..., Compare and contrast the specific sound elements which constitute music for the ..., and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 702",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13554,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Meet UBC qualifications for the safe operation of Gradall equipment., Complete OSHA 10 safety training certification., Demonstrate the safe operation of two types of aerial lifts., Perform and pass American Red Cross first aid, CPR and AED training.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 708",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13138,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Square up a project using the center line or 3-4-5 method., Establish control lines and finish wall lines., Plumb and align a project using dots and screeds., Space, set and press dots and run screeds., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 713",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13142,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Plan and execute a simple project using manufactured rock;, Set the rock in a panel;, Apply the required coats of cement plaster, lay out, and carve a simple carved i ..., Describe the three types of real rock formations, their names and origin;, and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PL 718",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13144,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms, machinery components and applicable OSHA regulations., Compare the quality and production of machinery versus hand tools., Match safety hazards and precautions for machinery handling., List the steps used in the set up and operation of the machinery., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSYC 145",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13575,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (evaluate the historical and social factors that influence our contemporary under ..., evaluate basic demographic data and analyses related to the older populations in ..., apply basic psychological and sociological analytical frameworks to assist them ..., evaluate current and projected demographic data that will assist them in evaluat ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SC 705",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12980,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Justify the advantages of using digital technology., Identify the major application of digital techniques in electrical and electroni ..., Apply the principles of the numbering system and make conversions between decima ..., Identify the major components used in implementing digital circuits and explain ..., and 28 more line(s)), so no SLO; its 32 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SM 706",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13013,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the plans and specifications for a given project., Write steps of changing or adding information to the specifications., Describe the organization of a set of plans., Apply the information about a project in a given set of plans and specifications ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "WE 711",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13063,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Exhibit standard and acceptable behavior traits for employment., Employ rules rendering safe use of equipment., Adapt safety rules and regulations to equipment, environment and/or conditions., Identify, select and adapt appropriate work processes and tools to complete assi ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PRE 902",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13061,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Recognize what worker rights are protected under OSHA;, Recognize what responsibilities an employer has under OSHA;, Identify major fall hazards;, Identify common caught-in or -between hazards;, and 8 more line(s)), so no SLO; its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 701",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13065,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the trade history rules and apprenticeship regulations., Match safety hazards and precautions including the safe use of hand and power to ..., Discuss trade installations, applications, quality, and productivity practices., Calculate linear measurements and convert units of measure., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 702",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13066,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain scaffold and aerial lift components and applicable OSHA regulations., Match safety hazards and precautions for scaffold and aerial lift equipment., Discuss health emergencies and demonstrate first aid and CPR techniques., Conduct scaffold and aerial lift safety inspections., and 5 more line(s)), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 703",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13067,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the various sections of blue prints and their function., Identify and explain the various \"lines\"., Identify and explain the various symbols used on prints., Explain the relationship of one section of the blueprint to another.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 704",
+   "status": 200,
+   "shape": "none",
+   "course_id": 8942,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the difference between residential prints and commercial prints, Demonstrate the use of multiple story blue prints, Demonstrate the ability to do material take offs, Perform material estimations), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 705",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13068,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe foundation/flatwork types, function and construction methods., Interpret prints to identify formwork elements and determine materials., Calculate and layout dimensions for formwork construction., Install batterboards and establish formwork elevation using builders’ level., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 707",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13069,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Pros and cons of tilt-up construction, Forming techniques, Function of inserts, Rigging and placement of panels), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 708",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13070,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the use of poured in place concrete, Demonstrate techniques of wood forming, Calculate materials needed to build forms, Calculate materials needed to build forms, and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 709",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13071,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and describe materials and gang and column types and uses., Use proper layout techniques for gang and column formwork., Calculate formwork dimensions and materials and create a cut list., Accurately measure, cut and assemble form panel to project specifications., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 710",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13072,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the basic column shapes., Erect the basic column forms., Describe types of form materials., Describe types of patented forming systems and all of parts., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 712",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13073,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain terms, materials, and column types and uses., Use proper layout techniques for column formwork., Calculate formwork dimensions and materials and create a cut list., Accurately measure, cut and assemble form panel to project specifications., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 713",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13074,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain terms, building codes and beam and deck types and uses., Interpret prints and plan views to find dimensions, and identify materials for j ..., Calculate dimensions, and apply math formulas to determine materials, create cut ..., Select and use the appropriate layout techniques and tools., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 714",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13084,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the theory and practices of wood wall framing, Demonstrate the ability to read floor plans, Demonstrate the ability to layout walls, Demonstrate the ability to plate and detail), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 716",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13086,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Analyze floor blueprints for layout and relations to other structural members, Analyze the building codes and apply them to structural requirements, Demonstrate how to layout and assemble various floors), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 717",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13087,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate the mathematics used to layout and build a set of stairs, Analyze and use the proper building codes for stairs, Layout and cut a set of stair stringers, Construct a complete set of stairs), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 718",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13088,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Calculate riser and treads for various complex stairways, Identify various types of stairs, Demonstrate the knowledge to layout a set of winder stairs, Construct a set of winder stairs), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 719",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13089,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Interoperate the various blueprints that address exterior finishes, Differentiate between structural and structural elements, Demonstrate the ability to apply various trims, Layout exterior projections), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 721",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13090,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Analyze and apply information from roof framing plans, Calculate the span, run and unit of rise for various roof designs, Identify various types of roofs and their application, Demonstrate the ability to layout and assemble a gable roof), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 723",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13092,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Analyze and compare the differences in design and construction of wood framing v ..., Demonstrate the use of the specialized tools used in metal stud framing, Identify various types of assembling techniques used in metal vs. wood, Demonstrate how to layout and assemble a metal framed house), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 725",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13093,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Design various form structures., Apply the mathematical calculations required to compute the amount of various ma ..., Explain various sequential and logistical problems involved within the construct ...), so no SLO; its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 726",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13094,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define the nomenclature of concrete box girder bridges and forms., Describe materials used in the construction of concrete box girder bridges., Interpret prints to locate forms and determine dimensions., Calculate concrete volume for designated forms., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 727",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13095,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the various stairs and ramp forming techniques., Identify stairs and ramp locations on blueprints., Apply the mathematical calculations required to compute the amount of materials ..., Layout and construct stair forms., and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 728",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13096,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the design, styles and types of stairs and trims., Interpret prints to calculate materials., Correctly and safely use tools and equipment., Accurately measure layout trim., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 729",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13097,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Read shop drawings., Demonstrate the application of various joints., Perform mathematical calculations used in determining necessary materials., Use various construction techniques.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 730",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13098,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Read finish blueprints., Install base cabinets., Perform mathematical calculations used to determine necessary materials., Use working/installation drawings., and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 735",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13099,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Read blueprints and specifications., Demonstrate the application of various moldings., Perform mathematical calculations used in determining required materials., Demonstrate various construction techniques.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 736",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13100,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe terms, applications and characteristics of manufactured products., Discuss the common types of countertop substrates., Select and apply the appropriate adhesives., Accurately measure and cut plastic laminates to size., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 737",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13101,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Read door blueprints and hardware schedules., Use specifications and manufactures catalogs., Demonstrate knowledge of relevant fire codes., Use shop and job site power tools used for door hardware installation.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 739",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17042,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Read door blueprint and hardware schedules., Perform necessary mathematical calculations for installation., Select proper power tools for installation., Interpret and use specifications and manufacturer's catalogs.), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 745",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13103,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and explain parts, components and hardware for wall panel and valan ..., Interpret prints to identify dimensions, parts, material types, and layout fabri ..., Calculate measurements and create material and cut lists for fabrication and ass ..., Demonstrate proper fabrication techniques for measuring, cutting, smoothing and ..., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 747",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13104,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and describe characteristics associated with suspended scaffold., Apply scaffold standards appropriate for suspended scaffold applications., Utilize the correct hardware for constructing basic suspended configurations., Identify safety precautions and jobsite hazards in typical work environments., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 748",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13105,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the hazards and precautions necessary to safely construct suspended sca ..., Calculate load bearing capacity of structural supporting members., Create a list of the materials and hardware for a structurally suspended scaffol ..., Utilize proper procedures and installation techniques for structurally suspended ..., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 749",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13106,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and describe characteristics associated with scaffold system compon ..., Explain safety precautions and jobsite hazards in typical work environments., Describe the materials and hardware used for typical systems scaffold ., Apply the appropriate scaffold standards for system configurations., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 750",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13107,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the typical types of cantilevered designs for system scaffold., Explain safety precautions and jobsite hazards in typical in site specific work ..., Create a list of the materials and hardware used for typical system cantilevered ..., Apply modification of standard procedures and methods for cantilevered designs., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 751",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13108,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe surface obstacles and equipment contours in boiler applications., Explain safety precautions and jobsite hazards in typical industrial work enviro ..., Modify a scaffold design to accommodate selected surface voids., Create a list of the materials and hardware required for bridging voids and foll ..., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 752",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13109,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and describe characteristics associated with scaffold frame compone ..., Explain safety precautions and jobsite hazards in typical work environments., Create a list of the materials and hardware used for typical frame scaffold., Apply the appropriate scaffold standards for basic frame configurations., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 753",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13110,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the typical types of obstacles for industry segments., Explain safety precautions and jobsite hazards in typical in site specific work ..., Create a list of the materials and hardware typically used in intermediate frame ..., Apply modification of procedures and installation techniques to handle obstacles ..., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 754",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13111,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the characteristics associated with heavy-duty elevated platform constr ..., Calculate and compare platform load with heavy-duty ratings., Explain safety precautions and jobsite hazards in typical work environments., Create a list of the materials and hardware required for heavy-duty elevated pla ..., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 755",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13112,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and describe the characteristics associated with tube and clamp sca ..., Describe safety precautions and jobsite hazards in typical work environments., Apply the scaffold appropriate standards to tube and clamp installations., Utilize the correct hardware for constructing basic tube and clamp configuration ..., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 756",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13113,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms and describe characteristics of confined spaces., Explain safety precautions and jobsite hazards in typical confined work environm ..., Apply air monitoring, isolation, ventilation and safe entry procedures., Perform the steps necessary for safe initial monitoring of a confined space., and 3 more line(s)), so no SLO; its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 757",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13114,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Compare commercial and industrial characteristics associated with mobile tower a ..., Calculate ramp, chute and mobile tower configurations and material requirements., Interpret prints to identify scaffold components, layout, and dimensions., Construct a chute to project specifications., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 758",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13115,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain shoring equipment components and their uses., Describe safety considerations for loading frames in re-shore applications., Interpret dimensions on prints and create an elevation view., Conduct a job walk and complete site inspections., and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 761",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13116,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe basic wall framing components and material types., Calculate horizontal and vertical layout using prints., Create a list of the materials and hardware used for wall framing., Execute wall layout using the 3,4,5 method, and complete plating-detail tasks., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 764",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13117,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the materials and component parts used in abutments., Identify tools and equipment, materials, personal protective equipment., Read and recognize elements represented on project drawings., Convert and calculate measurements in decimal and fractional units., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 765",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13118,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate the theories, historical, and modern rigging tools and inventions;, Describe industry accepted safety standards and rigging regulations;, Identify the design, construction, and safe working load of various slings;, Demonstrate ability to correctly attach slings; properly tie selected types of k ..., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 770",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13119,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define Green Building & Weatherization terminology., Identify industry standard Green Building & Weatherization “construction systems ..., Describe Green Building & Weatherization materials’ properties and limitations., Analyze Energy Conservation Codes, including any State Green Building Code, Inte ..., and 2 more line(s)), so no SLO; its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 771",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13120,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Identify basic wall elements, terms and building codes used in commercial wall c ..., Interpret prints and plan views to find dimensions, and identify materials for j ..., Calculate loads and dimensions, and apply math formulas to determine materials, ..., Demonstrate proper use of equipment and implementation of safety precautions., and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 772",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13121,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Identify components and characteristic of several solar panel systems., Determine materials, equipment, and installation sequences necessary to maximize ..., Describe methods for laying out, orienting, and mounting modules or arrays., Assemble solar modules, panels, or support structures, as specified., and 4 more line(s)), so no SLO; its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 773",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13122,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Identify terms and characteristics of form systems., Utilize acquired safety skills in hand and power tool operation and fall protect ..., Apply mathematical formulas to design form systems and calculate materials accur ..., Identify the characteristics and functions of various manufactured forms product ..., and 5 more line(s)), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 774",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13331,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe scaffold components and applicable OSHA regulations;, Conduct scaffold safety and equipment inspections;, Properly stage, assemble, and disassemble selected scaffolding;, Meet UBC criteria for erecting and dismantling scaffolds correctly;, and 8 more line(s)), so no SLO; its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 775",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13124,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the terms, components, and materials used in storefront construction;, Explain the construction sequence for commercial storefront projects;, Categorize the types of glass used in storefront applications;, Select the correct metal framing components used in storefront systems;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 776",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13125,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe the components of a total station and their functions;, Compare and contrast total station and traditional methods;, Convert dimensions to decimal unit measurements;, Calculate distances and angles of layout points;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 777",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13126,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain terms, regulations, and welding equipment components;, Discuss safety practices/PPE, and operating procedures for arc welding;, Recognize fabrication symbols on prints;, Discuss and evaluate arc welding methods, electrode characteristics, equipment u ..., and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 778",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13127,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe solid/stone surface terms and applications;, Interpret the characteristics of various solid and stone materials;, List materials, hardware, and special tooling;, Calculate dimensions and apply math formulas to determine materials;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 779",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13128,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain terms, types, classification, codes, uses, components, and styles;, Compare use of fire exit and panic hardware devices;, Apply at least four types of exit devices;, Determine component layout and installation details;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 780",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13129,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Define terms, codes, and commercial applications;, Discuss the form and function of typical dressing room layouts;, List the main construction components used in typical applications;, Interpret project print to determine layout and fitting room dimensions;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 781",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13132,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the importance of planning for the erection and dismantling of scaffoldi ..., Describe differences between types of scaffolds and components;, Describe frame scaffold terms and name components;, Discuss safety and lifting practices that can reduce risk of injury;, and 5 more line(s)), so no SLO; its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 782",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13133,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Identify and define the nomenclature of bridges and falsework;, List the sequence used in the construction of bridge falsework;, Discuss the factors that lead to falsework failures;, Explain construction building codes and state heavy highway requirements;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 783",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13333,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Explain the role of a supervisor and the differences in leadership styles;, Discuss methods for setting goals and developing action plans;, Describe methods and techniques used to motivate others;, Describe the ways supervisors, management, and crews communicate;, and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP C 797",
+   "status": 200,
+   "shape": "none",
+   "course_id": 8598,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (The course objectives will depend on the specific topic covered. A set of object ...), so no SLO; its 1 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP SC 702",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11648,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Analyze simple direct current (DC) circuits and calculate voltage drops., Apply National Electrical Code principles and select wire sizes for low line los ..., Explain the theory of magnetism., Accurately draw and explain circuits consisting of 3-way and 4-way switches and ..., and 6 more line(s)), so no SLO; its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP SC 703",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11649,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Identify various types of capacitors., Explain capacitance and capacitive reactance., Compare and contrast pure resistive circuits with circuits containing capacitanc ..., Evaluate the effect of capacitance in alternating current (AC)circuits by perfor ..., and 27 more line(s)), so no SLO; its 31 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP SC 704",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11650,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Identify and demonstrate the physical makeup of semiconductor diodes including t ..., Analyze and evaluate the condition of semiconductor diodes by using common measu ..., Identify various types of circuits which utilize diodes., Compare and contrast the operation of semiconductor devices; diodes, thyristors, ..., and 26 more line(s)), so no SLO; its 30 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP SC 706",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11652,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Identify and analyze various fire alarm components and their functions., Install, test, demonstrate and solve problems in the start-up and check-out phas ..., Identify the characteristics of simple open and closed direct current circuits., Define voltage, current and resistance., and 30 more line(s)), so no SLO; its 34 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP SM 701",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11689,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Apply the regulations of the Occupational Safety and Health Administration, Titl ..., Explain in your own words the Sheet Metal Industry's history through the ages., Utilize trade terminology used in reference to tools, materials and fundamental ..., Apply the basic principles of drafting, layout, fabrication, communication skill ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP SM 703",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11690,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Calculate intermediate math problems using basic trigonometry., Demonstrate effective communication through accurate sketches and pictorial draw ..., Accurately calculate cut-sizes for projects to be blanked out and fabricated., Apply the intermediate principles of layout and construction techniques of a mor ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP SM 704",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11691,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate the steps to organize and layout a jobsite for installation., Communicate effectively through accurately drawn sketches and pictorial drawings ..., Explain and demonstrate trade seams and terminology used in reference to archite ..., Apply the intermediate principles of layout, fabrication, and construction techn ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AP SM 711",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11695,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Describe and apply basic electrical circuit theory., Describe and apply the basic refrigeration theory, Identify and demonstrate the correct use of refrigeration tools., When given a specific scenario, troubleshoot and correctly solve problems using ...), so no SLO; its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ART 278",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11586,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Demonstrate and describe an intermediate level of knowledge in the artistic appl ..., Describe and demonstrate knowledge of adhesives and applications for bonding gla ..., Describe kiln programming, function, and layouts for kilnforming processes;, Demonstrate and describe an intermediate level of knowledge in coldworking tools ..., and 1 more line(s)), so no SLO; its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DMT 115",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11231,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Identify various types of alternative fuel and their physical and chemical prope ..., Define the internal combustion process., Identify fuel handling and safety procedures., Identify operation, function and servicing, electronic control systems and emiss ...), so no SLO; its 4 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 236444,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ETHN 100"
+  },
+  {
+   "id": 236445,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ETHN 100"
+  },
+  {
+   "id": 236446,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BIOL 295"
+  },
+  {
+   "id": 236447,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BIOL 295"
+  },
+  {
+   "id": 236448,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 300"
+  },
+  {
+   "id": 236449,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 300"
+  },
+  {
+   "id": 236450,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 320"
+  },
+  {
+   "id": 236451,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 320"
+  },
+  {
+   "id": 236452,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 340"
+  },
+  {
+   "id": 236453,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 340"
+  },
+  {
+   "id": 236454,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 350"
+  },
+  {
+   "id": 236455,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 350"
+  },
+  {
+   "id": 236456,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 360"
+  },
+  {
+   "id": 236457,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 360"
+  },
+  {
+   "id": 236458,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 370"
+  },
+  {
+   "id": 236459,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 370"
+  },
+  {
+   "id": 236460,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 380"
+  },
+  {
+   "id": 236461,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 380"
+  },
+  {
+   "id": 236462,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 390"
+  },
+  {
+   "id": 236463,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 390"
+  },
+  {
+   "id": 236464,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 400"
+  },
+  {
+   "id": 236465,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 400"
+  },
+  {
+   "id": 236466,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 420"
+  },
+  {
+   "id": 236467,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 420"
+  },
+  {
+   "id": 236468,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 430"
+  },
+  {
+   "id": 236469,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 430"
+  },
+  {
+   "id": 236470,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 440"
+  },
+  {
+   "id": 236471,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 440"
+  },
+  {
+   "id": 236472,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 450"
+  },
+  {
+   "id": 236473,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 450"
+  },
+  {
+   "id": 236474,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 460"
+  },
+  {
+   "id": 236475,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 460"
+  },
+  {
+   "id": 236476,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 470"
+  },
+  {
+   "id": 236477,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 470"
+  },
+  {
+   "id": 236478,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 481"
+  },
+  {
+   "id": 236479,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 481"
+  },
+  {
+   "id": 236480,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 482"
+  },
+  {
+   "id": 236481,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 482"
+  },
+  {
+   "id": 236482,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 483"
+  },
+  {
+   "id": 236483,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 483"
+  },
+  {
+   "id": 236484,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BPED 490"
+  },
+  {
+   "id": 236485,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BPED 490"
+  },
+  {
+   "id": 236486,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BUS 165"
+  },
+  {
+   "id": 236487,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BUS 165"
+  },
+  {
+   "id": 236488,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "BUS 170"
+  },
+  {
+   "id": 236489,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "BUS 170"
+  },
+  {
+   "id": 236490,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "EDUC 100"
+  },
+  {
+   "id": 236491,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "EDUC 100"
+  },
+  {
+   "id": 236492,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "GEOG 300"
+  },
+  {
+   "id": 236493,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "GEOG 300"
+  },
+  {
+   "id": 236494,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PWM 50"
+  },
+  {
+   "id": 236495,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PWM 50"
+  },
+  {
+   "id": 236496,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PWM 51"
+  },
+  {
+   "id": 236497,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PWM 51"
+  },
+  {
+   "id": 236498,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PWM 52"
+  },
+  {
+   "id": 236499,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PWM 52"
+  },
+  {
+   "id": 236500,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PWM 53"
+  },
+  {
+   "id": 236501,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PWM 53"
+  },
+  {
+   "id": 236502,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PWM 55"
+  },
+  {
+   "id": 236503,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PWM 55"
+  },
+  {
+   "id": 236504,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PWM 57"
+  },
+  {
+   "id": 236505,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PWM 57"
+  },
+  {
+   "id": 236506,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "SOC 300"
+  },
+  {
+   "id": 236507,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "SOC 300"
+  },
+  {
+   "id": 236508,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "SPCH 300"
+  },
+  {
+   "id": 236509,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "SPCH 300"
+  },
+  {
+   "id": 236510,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AB 50"
+  },
+  {
+   "id": 236511,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "AB 50"
+  },
+  {
+   "id": 236512,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AB 51"
+  },
+  {
+   "id": 236513,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "AB 51"
+  },
+  {
+   "id": 236514,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AB 55"
+  },
+  {
+   "id": 236515,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "AB 55"
+  },
+  {
+   "id": 236516,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AB 56"
+  },
+  {
+   "id": 236517,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "AB 56"
+  },
+  {
+   "id": 236518,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ACR 101"
+  },
+  {
+   "id": 236519,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ACR 101"
+  },
+  {
+   "id": 236520,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ACR 102"
+  },
+  {
+   "id": 236521,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ACR 102"
+  },
+  {
+   "id": 236522,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ACR 103"
+  },
+  {
+   "id": 236523,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ACR 103"
+  },
+  {
+   "id": 236524,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ACR 105"
+  },
+  {
+   "id": 236525,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ACR 105"
+  },
+  {
+   "id": 236526,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ACR 110"
+  },
+  {
+   "id": 236527,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ACR 110"
+  },
+  {
+   "id": 236528,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ANTH 125"
+  },
+  {
+   "id": 236529,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ANTH 125"
+  },
+  {
+   "id": 236530,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ANTH 210"
+  },
+  {
+   "id": 236531,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ANTH 210"
+  },
+  {
+   "id": 236532,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ANTH 225"
+  },
+  {
+   "id": 236533,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ANTH 225"
+  },
+  {
+   "id": 236534,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 701"
+  },
+  {
+   "id": 236535,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 702"
+  },
+  {
+   "id": 236536,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 703"
+  },
+  {
+   "id": 236537,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 704"
+  },
+  {
+   "id": 236538,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 705"
+  },
+  {
+   "id": 236539,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 707"
+  },
+  {
+   "id": 236540,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 708"
+  },
+  {
+   "id": 236541,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 709"
+  },
+  {
+   "id": 236542,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 710"
+  },
+  {
+   "id": 236543,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 712"
+  },
+  {
+   "id": 236544,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 713"
+  },
+  {
+   "id": 236545,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 714"
+  },
+  {
+   "id": 236546,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 716"
+  },
+  {
+   "id": 236547,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 717"
+  },
+  {
+   "id": 236548,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 718"
+  },
+  {
+   "id": 236549,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 719"
+  },
+  {
+   "id": 236550,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 721"
+  },
+  {
+   "id": 236551,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 723"
+  },
+  {
+   "id": 236552,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 725"
+  },
+  {
+   "id": 236553,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 726"
+  },
+  {
+   "id": 236554,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 727"
+  },
+  {
+   "id": 236555,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 728"
+  },
+  {
+   "id": 236556,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 729"
+  },
+  {
+   "id": 236557,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 730"
+  },
+  {
+   "id": 236558,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 735"
+  },
+  {
+   "id": 236559,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 736"
+  },
+  {
+   "id": 236560,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 737"
+  },
+  {
+   "id": 236561,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 739"
+  },
+  {
+   "id": 236562,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 745"
+  },
+  {
+   "id": 236563,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 747"
+  },
+  {
+   "id": 236564,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 748"
+  },
+  {
+   "id": 236565,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 749"
+  },
+  {
+   "id": 236566,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 750"
+  },
+  {
+   "id": 236567,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 751"
+  },
+  {
+   "id": 236568,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 752"
+  },
+  {
+   "id": 236569,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 753"
+  },
+  {
+   "id": 236570,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 754"
+  },
+  {
+   "id": 236571,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 755"
+  },
+  {
+   "id": 236572,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 756"
+  },
+  {
+   "id": 236573,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 757"
+  },
+  {
+   "id": 236574,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 758"
+  },
+  {
+   "id": 236575,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 761"
+  },
+  {
+   "id": 236576,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 764"
+  },
+  {
+   "id": 236577,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 765"
+  },
+  {
+   "id": 236578,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 770"
+  },
+  {
+   "id": 236579,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 771"
+  },
+  {
+   "id": 236580,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 772"
+  },
+  {
+   "id": 236581,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 773"
+  },
+  {
+   "id": 236582,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 774"
+  },
+  {
+   "id": 236583,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 775"
+  },
+  {
+   "id": 236584,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 776"
+  },
+  {
+   "id": 236585,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 777"
+  },
+  {
+   "id": 236586,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 778"
+  },
+  {
+   "id": 236587,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 779"
+  },
+  {
+   "id": 236588,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 780"
+  },
+  {
+   "id": 236589,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 781"
+  },
+  {
+   "id": 236590,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 782"
+  },
+  {
+   "id": 236591,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 783"
+  },
+  {
+   "id": 236592,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP C 797"
+  },
+  {
+   "id": 236593,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP SC 702"
+  },
+  {
+   "id": 236594,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP SC 703"
+  },
+  {
+   "id": 236595,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP SC 704"
+  },
+  {
+   "id": 236596,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP SC 706"
+  },
+  {
+   "id": 236597,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP SM 701"
+  },
+  {
+   "id": 236598,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP SM 703"
+  },
+  {
+   "id": 236599,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP SM 704"
+  },
+  {
+   "id": 236600,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "AP SM 711"
+  },
+  {
+   "id": 236601,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 105"
+  },
+  {
+   "id": 236602,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 105"
+  },
+  {
+   "id": 236603,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 106"
+  },
+  {
+   "id": 236604,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 106"
+  },
+  {
+   "id": 236605,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 120"
+  },
+  {
+   "id": 236606,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 120"
+  },
+  {
+   "id": 236607,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 121"
+  },
+  {
+   "id": 236608,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 121"
+  },
+  {
+   "id": 236609,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 125"
+  },
+  {
+   "id": 236610,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 125"
+  },
+  {
+   "id": 236611,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 135"
+  },
+  {
+   "id": 236612,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 135"
+  },
+  {
+   "id": 236613,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 136"
+  },
+  {
+   "id": 236614,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 136"
+  },
+  {
+   "id": 236615,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 138"
+  },
+  {
+   "id": 236616,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 138"
+  },
+  {
+   "id": 236617,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 140"
+  },
+  {
+   "id": 236618,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 140"
+  },
+  {
+   "id": 236619,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 145"
+  },
+  {
+   "id": 236620,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 145"
+  },
+  {
+   "id": 236621,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 150"
+  },
+  {
+   "id": 236622,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 150"
+  },
+  {
+   "id": 236623,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 151"
+  },
+  {
+   "id": 236624,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 151"
+  },
+  {
+   "id": 236625,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 164"
+  },
+  {
+   "id": 236626,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 164"
+  },
+  {
+   "id": 236627,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 200"
+  },
+  {
+   "id": 236628,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 200"
+  },
+  {
+   "id": 236629,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 221"
+  },
+  {
+   "id": 236630,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 221"
+  },
+  {
+   "id": 236631,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 250"
+  },
+  {
+   "id": 236632,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 250"
+  },
+  {
+   "id": 236633,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 255"
+  },
+  {
+   "id": 236634,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 255"
+  },
+  {
+   "id": 236635,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 260"
+  },
+  {
+   "id": 236636,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 260"
+  },
+  {
+   "id": 236637,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 261"
+  },
+  {
+   "id": 236638,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 261"
+  },
+  {
+   "id": 236639,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 265"
+  },
+  {
+   "id": 236640,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 265"
+  },
+  {
+   "id": 236641,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 266"
+  },
+  {
+   "id": 236642,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 266"
+  },
+  {
+   "id": 236643,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 270"
+  },
+  {
+   "id": 236644,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ART 270"
+  },
+  {
+   "id": 236645,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ART 278"
+  },
+  {
+   "id": 236646,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ARTD 100"
+  },
+  {
+   "id": 236647,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ARTD 100"
+  },
+  {
+   "id": 236648,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ARTD 150"
+  },
+  {
+   "id": 236649,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ARTD 150"
+  },
+  {
+   "id": 236650,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ARTD 220"
+  },
+  {
+   "id": 236651,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ARTD 220"
+  },
+  {
+   "id": 236652,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ARTI 100"
+  },
+  {
+   "id": 236653,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ARTI 100"
+  },
+  {
+   "id": 236654,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ARTI 210"
+  },
+  {
+   "id": 236655,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ARTI 210"
+  },
+  {
+   "id": 236656,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ARTI 246"
+  },
+  {
+   "id": 236657,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ARTI 246"
+  },
+  {
+   "id": 236658,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ARTI 247"
+  },
+  {
+   "id": 236659,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ARTI 247"
+  },
+  {
+   "id": 236660,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ARTI 248"
+  },
+  {
+   "id": 236661,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ARTI 248"
+  },
+  {
+   "id": 236662,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "CFT 100"
+  },
+  {
+   "id": 236663,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "CFT 100"
+  },
+  {
+   "id": 236664,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "CFT 187"
+  },
+  {
+   "id": 236665,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "CFT 187"
+  },
+  {
+   "id": 236666,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "CFT 188"
+  },
+  {
+   "id": 236667,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "CFT 188"
+  },
+  {
+   "id": 236668,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "CFT 189"
+  },
+  {
+   "id": 236669,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "CFT 189"
+  },
+  {
+   "id": 236670,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "CHEM 104"
+  },
+  {
+   "id": 236671,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "CHEM 104"
+  },
+  {
+   "id": 236672,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "CHEM 115"
+  },
+  {
+   "id": 236673,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "CHEM 115"
+  },
+  {
+   "id": 236674,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "CHEM 205"
+  },
+  {
+   "id": 236675,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "CHEM 205"
+  },
+  {
+   "id": 236676,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "DA 50"
+  },
+  {
+   "id": 236677,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "DA 50"
+  },
+  {
+   "id": 236678,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "DA 57"
+  },
+  {
+   "id": 236679,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "DA 57"
+  },
+  {
+   "id": 236680,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "DA 70"
+  },
+  {
+   "id": 236681,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "DA 70"
+  },
+  {
+   "id": 236682,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "DA 75"
+  },
+  {
+   "id": 236683,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "DA 75"
+  },
+  {
+   "id": 236684,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "DA 82"
+  },
+  {
+   "id": 236685,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "DA 82"
+  },
+  {
+   "id": 236686,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "DMT 100"
+  },
+  {
+   "id": 236687,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "DMT 100"
+  },
+  {
+   "id": 236688,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "DMT 105"
+  },
+  {
+   "id": 236689,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "DMT 105"
+  },
+  {
+   "id": 236690,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "DMT 115"
+  },
+  {
+   "id": 236691,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "DMT 200"
+  },
+  {
+   "id": 236692,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "DMT 200"
+  },
+  {
+   "id": 236693,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "DMT 201"
+  },
+  {
+   "id": 236694,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "DMT 201"
+  },
+  {
+   "id": 236695,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ENGR 100"
+  },
+  {
+   "id": 236696,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ENGR 100"
+  },
+  {
+   "id": 236697,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "ENGR 236"
+  },
+  {
+   "id": 236698,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "ENGR 236"
+  },
+  {
+   "id": 236699,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "FASH 115"
+  },
+  {
+   "id": 236700,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "FASH 115"
+  },
+  {
+   "id": 236701,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "FASH 126"
+  },
+  {
+   "id": 236702,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "FASH 126"
+  },
+  {
+   "id": 236703,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "FIRE 115"
+  },
+  {
+   "id": 236704,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "FIRE 115"
+  },
+  {
+   "id": 236705,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "FIRE 51"
+  },
+  {
+   "id": 236706,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "FIRE 51"
+  },
+  {
+   "id": 236707,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "GCMW 201"
+  },
+  {
+   "id": 236708,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "GCMW 201"
+  },
+  {
+   "id": 236709,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 125B"
+  },
+  {
+   "id": 236710,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 125B"
+  },
+  {
+   "id": 236711,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 125C"
+  },
+  {
+   "id": 236712,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 125C"
+  },
+  {
+   "id": 236713,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 125D"
+  },
+  {
+   "id": 236714,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 125D"
+  },
+  {
+   "id": 236715,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 166A"
+  },
+  {
+   "id": 236716,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 166A"
+  },
+  {
+   "id": 236717,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 166B"
+  },
+  {
+   "id": 236718,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 166B"
+  },
+  {
+   "id": 236719,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 166C"
+  },
+  {
+   "id": 236720,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 166C"
+  },
+  {
+   "id": 236721,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 170A"
+  },
+  {
+   "id": 236722,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 170A"
+  },
+  {
+   "id": 236723,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 170B"
+  },
+  {
+   "id": 236724,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 170B"
+  },
+  {
+   "id": 236725,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 170C"
+  },
+  {
+   "id": 236726,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 170C"
+  },
+  {
+   "id": 236727,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 170D"
+  },
+  {
+   "id": 236728,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 170D"
+  },
+  {
+   "id": 236729,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 170E"
+  },
+  {
+   "id": 236730,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 170E"
+  },
+  {
+   "id": 236731,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 170G"
+  },
+  {
+   "id": 236732,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 170G"
+  },
+  {
+   "id": 236733,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 170I"
+  },
+  {
+   "id": 236734,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 170I"
+  },
+  {
+   "id": 236735,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "KINE 170J"
+  },
+  {
+   "id": 236736,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "KINE 170J"
+  },
+  {
+   "id": 236737,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MACH 191"
+  },
+  {
+   "id": 236738,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MACH 191"
+  },
+  {
+   "id": 236739,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MACH 228"
+  },
+  {
+   "id": 236740,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MACH 228"
+  },
+  {
+   "id": 236741,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 103"
+  },
+  {
+   "id": 236742,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 103"
+  },
+  {
+   "id": 236743,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 106"
+  },
+  {
+   "id": 236744,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 106"
+  },
+  {
+   "id": 236745,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 110"
+  },
+  {
+   "id": 236746,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 110"
+  },
+  {
+   "id": 236747,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 111"
+  },
+  {
+   "id": 236748,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 111"
+  },
+  {
+   "id": 236749,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 115"
+  },
+  {
+   "id": 236750,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 115"
+  },
+  {
+   "id": 236751,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 117"
+  },
+  {
+   "id": 236752,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 117"
+  },
+  {
+   "id": 236753,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 119"
+  },
+  {
+   "id": 236754,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 119"
+  },
+  {
+   "id": 236755,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 130"
+  },
+  {
+   "id": 236756,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 130"
+  },
+  {
+   "id": 236757,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 131"
+  },
+  {
+   "id": 236758,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 131"
+  },
+  {
+   "id": 236759,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 148"
+  },
+  {
+   "id": 236760,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 148"
+  },
+  {
+   "id": 236761,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 151"
+  },
+  {
+   "id": 236762,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 151"
+  },
+  {
+   "id": 236763,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 152"
+  },
+  {
+   "id": 236764,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 152"
+  },
+  {
+   "id": 236765,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 155"
+  },
+  {
+   "id": 236766,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 155"
+  },
+  {
+   "id": 236767,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 158"
+  },
+  {
+   "id": 236768,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 158"
+  },
+  {
+   "id": 236769,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 161"
+  },
+  {
+   "id": 236770,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 161"
+  },
+  {
+   "id": 236771,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 172"
+  },
+  {
+   "id": 236772,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 172"
+  },
+  {
+   "id": 236773,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 175"
+  },
+  {
+   "id": 236774,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 175"
+  },
+  {
+   "id": 236775,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 180"
+  },
+  {
+   "id": 236776,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 180"
+  },
+  {
+   "id": 236777,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 181"
+  },
+  {
+   "id": 236778,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 181"
+  },
+  {
+   "id": 236779,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 184"
+  },
+  {
+   "id": 236780,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 184"
+  },
+  {
+   "id": 236781,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 187"
+  },
+  {
+   "id": 236782,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 187"
+  },
+  {
+   "id": 236783,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 198"
+  },
+  {
+   "id": 236784,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 198"
+  },
+  {
+   "id": 236785,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 210"
+  },
+  {
+   "id": 236786,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 210"
+  },
+  {
+   "id": 236787,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 211"
+  },
+  {
+   "id": 236788,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 211"
+  },
+  {
+   "id": 236789,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 216"
+  },
+  {
+   "id": 236790,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 216"
+  },
+  {
+   "id": 236791,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 220"
+  },
+  {
+   "id": 236792,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 220"
+  },
+  {
+   "id": 236793,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 222"
+  },
+  {
+   "id": 236794,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 222"
+  },
+  {
+   "id": 236795,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "MUS 225"
+  },
+  {
+   "id": 236796,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "MUS 225"
+  },
+  {
+   "id": 236797,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "NURS 117-MS"
+  },
+  {
+   "id": 236798,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "NURS 117-MS"
+  },
+  {
+   "id": 236799,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "NURS 118-BH"
+  },
+  {
+   "id": 236800,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "NURS 118-BH"
+  },
+  {
+   "id": 236801,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "NURS 118-OB"
+  },
+  {
+   "id": 236802,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "NURS 118-OB"
+  },
+  {
+   "id": 236803,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "NURS 118-P"
+  },
+  {
+   "id": 236804,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "NURS 118-P"
+  },
+  {
+   "id": 236805,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "NURS 217-G"
+  },
+  {
+   "id": 236806,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "NURS 217-G"
+  },
+  {
+   "id": 236807,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "NURS 217-M"
+  },
+  {
+   "id": 236808,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "NURS 217-M"
+  },
+  {
+   "id": 236809,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "NURS 217-S"
+  },
+  {
+   "id": 236810,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "NURS 217-S"
+  },
+  {
+   "id": 236811,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "NURS 218-MS"
+  },
+  {
+   "id": 236812,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "NURS 218-MS"
+  },
+  {
+   "id": 236813,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PHOT 145"
+  },
+  {
+   "id": 236814,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PHOT 145"
+  },
+  {
+   "id": 236815,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PHOT 220"
+  },
+  {
+   "id": 236816,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PHOT 220"
+  },
+  {
+   "id": 236817,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PSYC 130"
+  },
+  {
+   "id": 236818,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PSYC 130"
+  },
+  {
+   "id": 236819,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "SPCH 120"
+  },
+  {
+   "id": 236820,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "SPCH 120"
+  },
+  {
+   "id": 236821,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "TA 184"
+  },
+  {
+   "id": 236822,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "TA 184"
+  },
+  {
+   "id": 236823,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "TA 191A"
+  },
+  {
+   "id": 236824,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "TA 191A"
+  },
+  {
+   "id": 236825,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "TA 191B"
+  },
+  {
+   "id": 236826,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "TA 191B"
+  },
+  {
+   "id": 236827,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "TA 191C"
+  },
+  {
+   "id": 236828,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "TA 191C"
+  },
+  {
+   "id": 236829,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "TA 191D"
+  },
+  {
+   "id": 236830,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "TA 191D"
+  },
+  {
+   "id": 236831,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "WELD 120"
+  },
+  {
+   "id": 236832,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "WELD 120"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (236444, 236445, 236446, 236447, 236448, 236449, 236450, 236451, 236452, 236453, 236454, 236455, 236456, 236457, 236458, 236459, 236460, 236461, 236462, 236463, 236464, 236465, 236466, 236467, 236468, 236469, 236470, 236471, 236472, 236473, 236474, 236475, 236476, 236477, 236478, 236479, 236480, 236481, 236482, 236483, 236484, 236485, 236486, 236487, 236488, 236489, 236490, 236491, 236492, 236493, 236494, 236495, 236496, 236497, 236498, 236499, 236500, 236501, 236502, 236503, 236504, 236505, 236506, 236507, 236508, 236509, 236510, 236511, 236512, 236513, 236514, 236515, 236516, 236517, 236518, 236519, 236520, 236521, 236522, 236523, 236524, 236525, 236526, 236527, 236528, 236529, 236530, 236531, 236532, 236533, 236534, 236535, 236536, 236537, 236538, 236539, 236540, 236541, 236542, 236543, 236544, 236545, 236546, 236547, 236548, 236549, 236550, 236551, 236552, 236553, 236554, 236555, 236556, 236557, 236558, 236559, 236560, 236561, 236562, 236563, 236564, 236565, 236566, 236567, 236568, 236569, 236570, 236571, 236572, 236573, 236574, 236575, 236576, 236577, 236578, 236579, 236580, 236581, 236582, 236583, 236584, 236585, 236586, 236587, 236588, 236589, 236590, 236591, 236592, 236593, 236594, 236595, 236596, 236597, 236598, 236599, 236600, 236601, 236602, 236603, 236604, 236605, 236606, 236607, 236608, 236609, 236610, 236611, 236612, 236613, 236614, 236615, 236616, 236617, 236618, 236619, 236620, 236621, 236622, 236623, 236624, 236625, 236626, 236627, 236628, 236629, 236630, 236631, 236632, 236633, 236634, 236635, 236636, 236637, 236638, 236639, 236640, 236641, 236642, 236643, 236644, 236645, 236646, 236647, 236648, 236649, 236650, 236651, 236652, 236653, 236654, 236655, 236656, 236657, 236658, 236659, 236660, 236661, 236662, 236663, 236664, 236665, 236666, 236667, 236668, 236669, 236670, 236671, 236672, 236673, 236674, 236675, 236676, 236677, 236678, 236679, 236680, 236681, 236682, 236683, 236684, 236685, 236686, 236687, 236688, 236689, 236690, 236691, 236692, 236693, 236694, 236695, 236696, 236697, 236698, 236699, 236700, 236701, 236702, 236703, 236704, 236705, 236706, 236707, 236708, 236709, 236710, 236711, 236712, 236713, 236714, 236715, 236716, 236717, 236718, 236719, 236720, 236721, 236722, 236723, 236724, 236725, 236726, 236727, 236728, 236729, 236730, 236731, 236732, 236733, 236734, 236735, 236736, 236737, 236738, 236739, 236740, 236741, 236742, 236743, 236744, 236745, 236746, 236747, 236748, 236749, 236750, 236751, 236752, 236753, 236754, 236755, 236756, 236757, 236758, 236759, 236760, 236761, 236762, 236763, 236764, 236765, 236766, 236767, 236768, 236769, 236770, 236771, 236772, 236773, 236774, 236775, 236776, 236777, 236778, 236779, 236780, 236781, 236782, 236783, 236784, 236785, 236786, 236787, 236788, 236789, 236790, 236791, 236792, 236793, 236794, 236795, 236796, 236797, 236798, 236799, 236800, 236801, 236802, 236803, 236804, 236805, 236806, 236807, 236808, 236809, 236810, 236811, 236812, 236813, 236814, 236815, 236816, 236817, 236818, 236819, 236820, 236821, 236822, 236823, 236824, 236825, 236826, 236827, 236828, 236829, 236830, 236831, 236832);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_check": {
+  "by": "Sky 881, one SELECT after the loads",
+  "at": "2027-01-01T14:10:46Z",
+  "expected": {
+   "by_kind": {
+    "objective": {
+     "rows": 229,
+     "courses": 229,
+     "lines": 1730
+    },
+    "slo": {
+     "rows": 160,
+     "courses": 160,
+     "lines": 356
+    }
+   },
+   "md5": {
+    "objective": "27dfadbefe8b24fe0b564009b590d71c",
+    "slo": "33c1fd927f741ffbb9f30c2950b83db0"
+   }
+  },
+  "result": {
+   "by_kind": {
+    "objective": {
+     "rows": 229,
+     "courses": 229,
+     "lines": 1730
+    },
+    "slo": {
+     "rows": 160,
+     "courses": 160,
+     "lines": 356
+    }
+   },
+   "md5": {
+    "objective": "27dfadbefe8b24fe0b564009b590d71c",
+    "slo": "33c1fd927f741ffbb9f30c2950b83db0"
+   }
+  },
+  "md5_of": "college|course_code|kind|fingerprint, one line each, in byte order",
+  "ids": [
+   236444,
+   236832
+  ],
+  "table_rows": 185207,
+  "confidence": {
+   "objective": [
+    70,
+    90
+   ],
+   "slo": [
+    70,
+    90
+   ]
+  },
+  "active": {
+   "Palomar College": {
+    "courses": 1093,
+    "no_objectives": 5,
+    "no_slos": 72,
+    "neither": 3
+   }
+  },
+  "active_counted_with": "COURSE_KEY_SQL and FOLD_SQL of kb/course_key.py"
+ }
+}

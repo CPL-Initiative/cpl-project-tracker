@@ -2250,37 +2250,63 @@
    "district": "San Mateo County Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "Ca\u00f1ada College: no public outline route (district CurricUNET robots-disallowed; outcomes page is assessment results only)",
-   "source_url_or_location": "https://www.canadacollege.edu/assessmentsloplo/docs/completedassessmentplans/2020-2023cycle/2022-2024-slo-report.pdf is results, not outcome wording",
-   "method": "none",
-   "reader_path": [],
+   "source_system": "the college's public SLO reports, by subject or department (PDF)",
+   "source_url_or_location": "https://canadacollege.edu/assessmentsloplo/plos.php ; read file kb/course_outcomes/canada_slo_reports/read_53134658857_p1of1.json",
+   "method": "pdf_parse",
+   "reader_path": [
+    "kb/_course_outcomes_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
-   "blockers": [
-    "www.curricunet.com robots Disallow: / (whole host)",
-    "catalog.canadacollege.edu/current/ robots-disallowed"
-   ],
+   "last_run_date": "2027-01-01",
+   "blockers": [],
    "robots_status": "disallowed",
    "robots_basis": "www.curricunet.com whole host Disallow /; catalog.canadacollege.edu robots disallows (item 1 sort code E)",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_found",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 425,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_canada_slo_reports_53143124465.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
-    "collect_hunts.json row outline_source|Ca\u00f1ada College (the census found no course outline system; found 2026-12-06; frees 353 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Ca\u00f1ada College (the census found no course outline system; found 2026-12-06; frees 353 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_canada_slo_reports_53143124465.json (inserted 307, load run 53143124465)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_canada_slo_reports_53143124465.json",
+    "load_run": "53143124465",
+    "rows_inserted": 307,
+    "before": {
+     "path_state": "none_found",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "none",
+     "source_system": "Ca\u00f1ada College: no public outline route (district CurricUNET robots-disallowed; outcomes page is assessment results only)",
+     "source_url_or_location": "https://www.canadacollege.edu/assessmentsloplo/docs/completedassessmentplans/2020-2023cycle/2022-2024-slo-report.pdf is results, not outcome wording",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "www.curricunet.com robots Disallow: / (whole host)",
+      "catalog.canadacollege.edu/current/ robots-disallowed"
+     ]
+    }
+   }
   },
   {
    "college": "Ca\u00f1ada College",
