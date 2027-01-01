@@ -1,4 +1,4 @@
-/* commons_addresses.js — every old Commons address with its new home in College Collections (CC).
+/* commons_addresses.js — every old Commons address with its new home in College Collections (CC), and My College's in CPL Pathways.
  *
  * One table, so "old view" is defined once. The router (tabs.js) sends a visitor on from every row that lands today, and the link map
  * (scripts/cc_link_map.js) reads every row. A row that names what it waits for still opens its old view: the work done there has no
@@ -41,6 +41,14 @@
   /* The old Common Exhibit Reference tab, view by view. Its rules of the nightly read are the Exhibits tab's Rules. */
   var REFERENCE = { held: "exhibits/titles", unc: "exhibits/titles", noiss: "exhibits/noagency", merge: "exhibits/rename", industry: "credentials" };
   function reference(p) { return p[0] === "procs" ? "#exhibits/rules" : "#commons/lists/" + (REFERENCE[p[0]] || "exhibits"); }
+  /* My College, which left COBI for the college's page in CPL Pathways (Sam, 2027-01-01, step 2 of r-my-college-becomes-the-staff-homepage-sam-2027-01-01). A
+     college opens as its staff read it, and with no college named the front page asks for one. Its views of a district, a region and the state
+     open every college. */
+  function myCollege(p) {
+    if (/^(district|swp|statewide)$/.test(p[0])) return "#cpl-pathways/colleges";
+    var college = p[0] === "college" ? p[1] : p[0];
+    return "#cpl-pathways/" + (college ? "college/" + college + "/mine" : "mine");
+  }
   var OLD = [
     ["commons/data", function (p) { return "#collect" + (p.length ? "/" + p.join("/") : ""); }],
     ["commons/card", function (p) { return "#commons/lists" + (CARDS[p[0]] ? "/" + CARDS[p[0]] : ""); }],
@@ -68,7 +76,8 @@
     ["exhibits/list/nosubj", "#commons/lists/exhibits/job/nosubj"],
     ["credential-reference", reference],
     ["exhibits/list", exhibits],
-    ["exhibits/credentials", exhibits]
+    ["exhibits/credentials", exhibits],
+    ["college-briefing", myCollege]
   ];
   function find(address) {
     /* What follows a question mark is the view's own words (Gather), so only a home that takes them gets them. */
