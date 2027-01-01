@@ -89,4 +89,10 @@ jobs:
           git add kb/course_outline_index/
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git commit -m "Course outline index (run ${{ github.run_id }})"
-          git push origin HEAD:${{ github.ref_name }}
+          # Another push may have moved the branch while the list was read: take it in and push again (S881).
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:${{ github.ref_name }} && exit 0
+            git fetch -q --unshallow origin 2>/dev/null || true
+            git pull -q --rebase origin ${{ github.ref_name }} && sleep 2
+          done
+          exit 1
