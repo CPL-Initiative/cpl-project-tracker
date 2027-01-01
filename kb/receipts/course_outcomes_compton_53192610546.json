@@ -1,0 +1,6639 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "compton",
+ "load_run": "53192610546",
+ "reads": [
+  "kb/course_outcomes/compton/read_53173824932_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [],
+ "statewide_gives_way": 22,
+ "statewide_gives_way_rows": [
+  {
+   "college": "Compton College",
+   "course_code": "ARTH C1100",
+   "kind": "objective",
+   "live_ids": [
+    215514
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "COMM C1000",
+   "kind": "objective",
+   "live_ids": [
+    215515
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "COMM C1004",
+   "kind": "objective",
+   "live_ids": [
+    215516
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "ECON C2001",
+   "kind": "objective",
+   "live_ids": [
+    215517
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "ECON C2002",
+   "kind": "objective",
+   "live_ids": [
+    215518
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "ENGL C1000",
+   "kind": "objective",
+   "live_ids": [
+    215519
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "ENGL C1000E",
+   "kind": "objective",
+   "live_ids": [
+    215520
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "ENGL C1000H",
+   "kind": "objective",
+   "live_ids": [
+    215521
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "ENGL C1001",
+   "kind": "objective",
+   "live_ids": [
+    215522
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "ENGL C1001H",
+   "kind": "objective",
+   "live_ids": [
+    215523
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "ENGL C1002",
+   "kind": "objective",
+   "live_ids": [
+    215524
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "ENGL C1002H",
+   "kind": "objective",
+   "live_ids": [
+    215525
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "HIST C1001",
+   "kind": "objective",
+   "live_ids": [
+    215526
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "HIST C1001H",
+   "kind": "objective",
+   "live_ids": [
+    215527
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "HIST C1002",
+   "kind": "objective",
+   "live_ids": [
+    215528
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "HIST C1002H",
+   "kind": "objective",
+   "live_ids": [
+    215529
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "POLS C1000",
+   "kind": "objective",
+   "live_ids": [
+    215530
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "POLS C1000H",
+   "kind": "objective",
+   "live_ids": [
+    215531
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "PSYC C1000",
+   "kind": "objective",
+   "live_ids": [
+    215532
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "PSYC C1000H",
+   "kind": "objective",
+   "live_ids": [
+    215533
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "STAT C1000",
+   "kind": "objective",
+   "live_ids": [
+    215534
+   ]
+  },
+  {
+   "college": "Compton College",
+   "course_code": "STAT C1000H",
+   "kind": "objective",
+   "live_ids": [
+    215535
+   ]
+  }
+ ],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 2,
+  "left_out": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 1018,
+ "inserted": 1018,
+ "kept": 0,
+ "skipped": 44,
+ "skipped_rows": [
+  {
+   "course_code": "ACRP 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": 593,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ACRP 136",
+   "status": 200,
+   "shape": "none",
+   "course_id": 300,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ACRP 138",
+   "status": 200,
+   "shape": "none",
+   "course_id": 369,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ACRP 142",
+   "status": 200,
+   "shape": "none",
+   "course_id": 629,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ACRP 144",
+   "status": 200,
+   "shape": "none",
+   "course_id": 498,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ACRP 146",
+   "status": 200,
+   "shape": "none",
+   "course_id": 499,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ACRP 152",
+   "status": 200,
+   "shape": "none",
+   "course_id": 1513,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ACRP 156",
+   "status": 200,
+   "shape": "none",
+   "course_id": 501,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ATEC 114",
+   "status": 200,
+   "shape": "none",
+   "course_id": 535,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ATEC 124",
+   "status": 200,
+   "shape": "none",
+   "course_id": 573,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ATEC 143",
+   "status": 200,
+   "shape": "none",
+   "course_id": 538,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CIS 176",
+   "status": 200,
+   "shape": "none",
+   "course_id": 567,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": 262,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 120A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 172,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 130A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 195,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 130B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 196,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 140",
+   "status": 200,
+   "shape": "none",
+   "course_id": 692,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 161",
+   "status": 200,
+   "shape": "none",
+   "course_id": 394,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 162",
+   "status": 200,
+   "shape": "none",
+   "course_id": 619,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 168",
+   "status": 200,
+   "shape": "none",
+   "course_id": 45,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 220A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 173,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 220B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 194,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 230A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 197,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 230B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 198,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 240",
+   "status": 200,
+   "shape": "none",
+   "course_id": 693,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 262",
+   "status": 200,
+   "shape": "none",
+   "course_id": 621,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 243",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "course_id": 2459,
+   "why": "the objective list held only a topic of the course content (Course objectives, Significance of African American literature and social experiences, General characteristics of African American literature, Approximate Time In Hours, and 65 more line(s))"
+  },
+  {
+   "course_code": "ESL 05A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 493,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ESL 05B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 494,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ESL 8",
+   "status": 200,
+   "shape": "none",
+   "course_id": 529,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MTT 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": 228,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSI 102A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 184,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSI 113",
+   "status": 200,
+   "shape": "none",
+   "course_id": 135,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSI 145",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "course_id": 1189,
+   "why": "the objective list held only a topic of the course content (Course Objectives, Stick Selection, Mallet Selection, Grips, and 53 more line(s))"
+  },
+  {
+   "course_code": "MUSI 181B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 209,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSI 183",
+   "status": 200,
+   "shape": "none",
+   "course_id": 180,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSI 258",
+   "status": 200,
+   "shape": "none",
+   "course_id": 448,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NURS 240",
+   "status": 200,
+   "shape": "none",
+   "course_id": 686,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NURS 242",
+   "status": 200,
+   "shape": "none",
+   "course_id": 687,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NURS 244",
+   "status": 200,
+   "shape": "none",
+   "course_id": 688,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHIL 101H",
+   "status": 200,
+   "shape": "none",
+   "course_id": 658,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SLAN 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": 707,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "WELD 105",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "course_id": 2155,
+   "why": "the objective list held only a topic of the course content (Course objectives, Syllabus and text support, Approximate Time In Hours, 2.00, and 152 more line(s))"
+  },
+  {
+   "course_code": "WELD 108",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "course_id": 2157,
+   "why": "the objective list held only a topic of the course content (Course objectives, Syllabus and text support, Approximate Time In Hours, 3.00, and 154 more line(s))"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 242203,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACR 121"
+  },
+  {
+   "id": 242204,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACR 121"
+  },
+  {
+   "id": 242205,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACR 123"
+  },
+  {
+   "id": 242206,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACR 123"
+  },
+  {
+   "id": 242207,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACR 125"
+  },
+  {
+   "id": 242208,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACR 125"
+  },
+  {
+   "id": 242209,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACR 127"
+  },
+  {
+   "id": 242210,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACR 127"
+  },
+  {
+   "id": 242211,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACR 130"
+  },
+  {
+   "id": 242212,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACR 130"
+  },
+  {
+   "id": 242213,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACR 131"
+  },
+  {
+   "id": 242214,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACR 131"
+  },
+  {
+   "id": 242215,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACR 134"
+  },
+  {
+   "id": 242216,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACR 134"
+  },
+  {
+   "id": 242217,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACR 136"
+  },
+  {
+   "id": 242218,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACR 136"
+  },
+  {
+   "id": 242219,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACR 160"
+  },
+  {
+   "id": 242220,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACR 160"
+  },
+  {
+   "id": 242221,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACR 161"
+  },
+  {
+   "id": 242222,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACR 161"
+  },
+  {
+   "id": 242223,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACR 162"
+  },
+  {
+   "id": 242224,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACR 162"
+  },
+  {
+   "id": 242225,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 101"
+  },
+  {
+   "id": 242226,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 101"
+  },
+  {
+   "id": 242227,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 102"
+  },
+  {
+   "id": 242228,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 103"
+  },
+  {
+   "id": 242229,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 103"
+  },
+  {
+   "id": 242230,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 104"
+  },
+  {
+   "id": 242231,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 104"
+  },
+  {
+   "id": 242232,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 120"
+  },
+  {
+   "id": 242233,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 120"
+  },
+  {
+   "id": 242234,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 122"
+  },
+  {
+   "id": 242235,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 122"
+  },
+  {
+   "id": 242236,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 124"
+  },
+  {
+   "id": 242237,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 124"
+  },
+  {
+   "id": 242238,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 126"
+  },
+  {
+   "id": 242239,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 126"
+  },
+  {
+   "id": 242240,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 130"
+  },
+  {
+   "id": 242241,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 130"
+  },
+  {
+   "id": 242242,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 132"
+  },
+  {
+   "id": 242243,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 132"
+  },
+  {
+   "id": 242244,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 134"
+  },
+  {
+   "id": 242245,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 134"
+  },
+  {
+   "id": 242246,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 136"
+  },
+  {
+   "id": 242247,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 138"
+  },
+  {
+   "id": 242248,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 140"
+  },
+  {
+   "id": 242249,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 140"
+  },
+  {
+   "id": 242250,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 142"
+  },
+  {
+   "id": 242251,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 144"
+  },
+  {
+   "id": 242252,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 146"
+  },
+  {
+   "id": 242253,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 150"
+  },
+  {
+   "id": 242254,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 150"
+  },
+  {
+   "id": 242255,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 152"
+  },
+  {
+   "id": 242256,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 154"
+  },
+  {
+   "id": 242257,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ACRP 154"
+  },
+  {
+   "id": 242258,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ACRP 156"
+  },
+  {
+   "id": 242259,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "AJ 100"
+  },
+  {
+   "id": 242260,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "AJ 100"
+  },
+  {
+   "id": 242261,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "AJ 103"
+  },
+  {
+   "id": 242262,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "AJ 103"
+  },
+  {
+   "id": 242263,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "AJ 107"
+  },
+  {
+   "id": 242264,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "AJ 107"
+  },
+  {
+   "id": 242265,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "AJ 111"
+  },
+  {
+   "id": 242266,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "AJ 111"
+  },
+  {
+   "id": 242267,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "AJ 115"
+  },
+  {
+   "id": 242268,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "AJ 115"
+  },
+  {
+   "id": 242269,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "AJ 126"
+  },
+  {
+   "id": 242270,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "AJ 126"
+  },
+  {
+   "id": 242271,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "AJ 130"
+  },
+  {
+   "id": 242272,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "AJ 130"
+  },
+  {
+   "id": 242273,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "AJ 131"
+  },
+  {
+   "id": 242274,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "AJ 131"
+  },
+  {
+   "id": 242275,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "AJ 132"
+  },
+  {
+   "id": 242276,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "AJ 132"
+  },
+  {
+   "id": 242277,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "AJ 135"
+  },
+  {
+   "id": 242278,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "AJ 135"
+  },
+  {
+   "id": 242279,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "AJ 170"
+  },
+  {
+   "id": 242280,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "AJ 170"
+  },
+  {
+   "id": 242281,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ANAT 130"
+  },
+  {
+   "id": 242282,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ANAT 130"
+  },
+  {
+   "id": 242283,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ANAT 132"
+  },
+  {
+   "id": 242284,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ANAT 132"
+  },
+  {
+   "id": 242285,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ANTH 101"
+  },
+  {
+   "id": 242286,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ANTH 101"
+  },
+  {
+   "id": 242287,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ANTH 102"
+  },
+  {
+   "id": 242288,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ANTH 102"
+  },
+  {
+   "id": 242289,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ANTH 103"
+  },
+  {
+   "id": 242290,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ANTH 103"
+  },
+  {
+   "id": 242291,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ANTH 104"
+  },
+  {
+   "id": 242292,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ANTH 104"
+  },
+  {
+   "id": 242293,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ANTH 108"
+  },
+  {
+   "id": 242294,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ANTH 108"
+  },
+  {
+   "id": 242295,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ANTH 111"
+  },
+  {
+   "id": 242296,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ANTH 111"
+  },
+  {
+   "id": 242297,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 101"
+  },
+  {
+   "id": 242298,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 101"
+  },
+  {
+   "id": 242299,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 103"
+  },
+  {
+   "id": 242300,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 103"
+  },
+  {
+   "id": 242301,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 104"
+  },
+  {
+   "id": 242302,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 104"
+  },
+  {
+   "id": 242303,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 109"
+  },
+  {
+   "id": 242304,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 109"
+  },
+  {
+   "id": 242305,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 110"
+  },
+  {
+   "id": 242306,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 110"
+  },
+  {
+   "id": 242307,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 129"
+  },
+  {
+   "id": 242308,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 129"
+  },
+  {
+   "id": 242309,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 130"
+  },
+  {
+   "id": 242310,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 130"
+  },
+  {
+   "id": 242311,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 141"
+  },
+  {
+   "id": 242312,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 141"
+  },
+  {
+   "id": 242313,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 145"
+  },
+  {
+   "id": 242314,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 145"
+  },
+  {
+   "id": 242315,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 160"
+  },
+  {
+   "id": 242316,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 160"
+  },
+  {
+   "id": 242317,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 170"
+  },
+  {
+   "id": 242318,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 170"
+  },
+  {
+   "id": 242319,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 207"
+  },
+  {
+   "id": 242320,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 207"
+  },
+  {
+   "id": 242321,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 209"
+  },
+  {
+   "id": 242322,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 209"
+  },
+  {
+   "id": 242323,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 210"
+  },
+  {
+   "id": 242324,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 210"
+  },
+  {
+   "id": 242325,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 219"
+  },
+  {
+   "id": 242326,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 219"
+  },
+  {
+   "id": 242327,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 220"
+  },
+  {
+   "id": 242328,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 220"
+  },
+  {
+   "id": 242329,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 222"
+  },
+  {
+   "id": 242330,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 222"
+  },
+  {
+   "id": 242331,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 223"
+  },
+  {
+   "id": 242332,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 223"
+  },
+  {
+   "id": 242333,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 224"
+  },
+  {
+   "id": 242334,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 224"
+  },
+  {
+   "id": 242335,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ART 230"
+  },
+  {
+   "id": 242336,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ART 230"
+  },
+  {
+   "id": 242337,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 242338,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 242339,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ASTR 120"
+  },
+  {
+   "id": 242340,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ASTR 120"
+  },
+  {
+   "id": 242341,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ASTR 120H"
+  },
+  {
+   "id": 242342,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ASTR 120H"
+  },
+  {
+   "id": 242343,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ASTR 125"
+  },
+  {
+   "id": 242344,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ASTR 125"
+  },
+  {
+   "id": 242345,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ASTR 125H"
+  },
+  {
+   "id": 242346,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ASTR 125H"
+  },
+  {
+   "id": 242347,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ASTR 128"
+  },
+  {
+   "id": 242348,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ASTR 128"
+  },
+  {
+   "id": 242349,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ATEC 114"
+  },
+  {
+   "id": 242350,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ATEC 116"
+  },
+  {
+   "id": 242351,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ATEC 116"
+  },
+  {
+   "id": 242352,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ATEC 123"
+  },
+  {
+   "id": 242353,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ATEC 123"
+  },
+  {
+   "id": 242354,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ATEC 124"
+  },
+  {
+   "id": 242355,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ATEC 125"
+  },
+  {
+   "id": 242356,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ATEC 125"
+  },
+  {
+   "id": 242357,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ATEC 128"
+  },
+  {
+   "id": 242358,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ATEC 128"
+  },
+  {
+   "id": 242359,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ATEC 134"
+  },
+  {
+   "id": 242360,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ATEC 134"
+  },
+  {
+   "id": 242361,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ATEC 135"
+  },
+  {
+   "id": 242362,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ATEC 135"
+  },
+  {
+   "id": 242363,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ATEC 142"
+  },
+  {
+   "id": 242364,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ATEC 142"
+  },
+  {
+   "id": 242365,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ATEC 143"
+  },
+  {
+   "id": 242366,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BIOL 100"
+  },
+  {
+   "id": 242367,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BIOL 100"
+  },
+  {
+   "id": 242368,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BIOL 100H"
+  },
+  {
+   "id": 242369,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BIOL 100H"
+  },
+  {
+   "id": 242370,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BIOL 101"
+  },
+  {
+   "id": 242371,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BIOL 101"
+  },
+  {
+   "id": 242372,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BIOL 101H"
+  },
+  {
+   "id": 242373,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BIOL 101H"
+  },
+  {
+   "id": 242374,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BIOL 102"
+  },
+  {
+   "id": 242375,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BIOL 102"
+  },
+  {
+   "id": 242376,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BIOL 102H"
+  },
+  {
+   "id": 242377,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BIOL 102H"
+  },
+  {
+   "id": 242378,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BIOL 103"
+  },
+  {
+   "id": 242379,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BIOL 103"
+  },
+  {
+   "id": 242380,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BIOL 115"
+  },
+  {
+   "id": 242381,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BIOL 115"
+  },
+  {
+   "id": 242382,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BIOL 117"
+  },
+  {
+   "id": 242383,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BIOL 117"
+  },
+  {
+   "id": 242384,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BIOL 118"
+  },
+  {
+   "id": 242385,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BIOL 118"
+  },
+  {
+   "id": 242386,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BTEC 101"
+  },
+  {
+   "id": 242387,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BTEC 101"
+  },
+  {
+   "id": 242388,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BTEC 150"
+  },
+  {
+   "id": 242389,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BTEC 150"
+  },
+  {
+   "id": 242390,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BTEC 200"
+  },
+  {
+   "id": 242391,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BTEC 200"
+  },
+  {
+   "id": 242392,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BTEC 210"
+  },
+  {
+   "id": 242393,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BTEC 210"
+  },
+  {
+   "id": 242394,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BTEC 220"
+  },
+  {
+   "id": 242395,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BTEC 220"
+  },
+  {
+   "id": 242396,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 101"
+  },
+  {
+   "id": 242397,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 101"
+  },
+  {
+   "id": 242398,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 102"
+  },
+  {
+   "id": 242399,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 102"
+  },
+  {
+   "id": 242400,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 111"
+  },
+  {
+   "id": 242401,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 111"
+  },
+  {
+   "id": 242402,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 112"
+  },
+  {
+   "id": 242403,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 112"
+  },
+  {
+   "id": 242404,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 114"
+  },
+  {
+   "id": 242405,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 114"
+  },
+  {
+   "id": 242406,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 115"
+  },
+  {
+   "id": 242407,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 115"
+  },
+  {
+   "id": 242408,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 119"
+  },
+  {
+   "id": 242409,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 119"
+  },
+  {
+   "id": 242410,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 120"
+  },
+  {
+   "id": 242411,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 120"
+  },
+  {
+   "id": 242412,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 121"
+  },
+  {
+   "id": 242413,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 121"
+  },
+  {
+   "id": 242414,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 122"
+  },
+  {
+   "id": 242415,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 122"
+  },
+  {
+   "id": 242416,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 124"
+  },
+  {
+   "id": 242417,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 124"
+  },
+  {
+   "id": 242418,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 125"
+  },
+  {
+   "id": 242419,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 125"
+  },
+  {
+   "id": 242420,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 127"
+  },
+  {
+   "id": 242421,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 127"
+  },
+  {
+   "id": 242422,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 128"
+  },
+  {
+   "id": 242423,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 128"
+  },
+  {
+   "id": 242424,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "BUS 129"
+  },
+  {
+   "id": 242425,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "BUS 129"
+  },
+  {
+   "id": 242426,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 103"
+  },
+  {
+   "id": 242427,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 103"
+  },
+  {
+   "id": 242428,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 104"
+  },
+  {
+   "id": 242429,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 104"
+  },
+  {
+   "id": 242430,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 106"
+  },
+  {
+   "id": 242431,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 106"
+  },
+  {
+   "id": 242432,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 107"
+  },
+  {
+   "id": 242433,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 107"
+  },
+  {
+   "id": 242434,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 108"
+  },
+  {
+   "id": 242435,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 108"
+  },
+  {
+   "id": 242436,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 110"
+  },
+  {
+   "id": 242437,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 110"
+  },
+  {
+   "id": 242438,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 112"
+  },
+  {
+   "id": 242439,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 112"
+  },
+  {
+   "id": 242440,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 114"
+  },
+  {
+   "id": 242441,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 114"
+  },
+  {
+   "id": 242442,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 115"
+  },
+  {
+   "id": 242443,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 115"
+  },
+  {
+   "id": 242444,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 116"
+  },
+  {
+   "id": 242445,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 116"
+  },
+  {
+   "id": 242446,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 117"
+  },
+  {
+   "id": 242447,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 117"
+  },
+  {
+   "id": 242448,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 118"
+  },
+  {
+   "id": 242449,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 118"
+  },
+  {
+   "id": 242450,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 119"
+  },
+  {
+   "id": 242451,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 119"
+  },
+  {
+   "id": 242452,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 125"
+  },
+  {
+   "id": 242453,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 125"
+  },
+  {
+   "id": 242454,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 126"
+  },
+  {
+   "id": 242455,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 126"
+  },
+  {
+   "id": 242456,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 129"
+  },
+  {
+   "id": 242457,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 129"
+  },
+  {
+   "id": 242458,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 130"
+  },
+  {
+   "id": 242459,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 130"
+  },
+  {
+   "id": 242460,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 131"
+  },
+  {
+   "id": 242461,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 131"
+  },
+  {
+   "id": 242462,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 150"
+  },
+  {
+   "id": 242463,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 150"
+  },
+  {
+   "id": 242464,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 152"
+  },
+  {
+   "id": 242465,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 152"
+  },
+  {
+   "id": 242466,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 154"
+  },
+  {
+   "id": 242467,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 154"
+  },
+  {
+   "id": 242468,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 165"
+  },
+  {
+   "id": 242469,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 165"
+  },
+  {
+   "id": 242470,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CDEV 169"
+  },
+  {
+   "id": 242471,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CDEV 169"
+  },
+  {
+   "id": 242472,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CH 101"
+  },
+  {
+   "id": 242473,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CH 101"
+  },
+  {
+   "id": 242474,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CHEM 102"
+  },
+  {
+   "id": 242475,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CHEM 102"
+  },
+  {
+   "id": 242476,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CHEM 104"
+  },
+  {
+   "id": 242477,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CHEM 104"
+  },
+  {
+   "id": 242478,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CHEM 104H"
+  },
+  {
+   "id": 242479,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CHEM 104H"
+  },
+  {
+   "id": 242480,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CHEM 150"
+  },
+  {
+   "id": 242481,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CHEM 150"
+  },
+  {
+   "id": 242482,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CHEM 152"
+  },
+  {
+   "id": 242483,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CHEM 152"
+  },
+  {
+   "id": 242484,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 113"
+  },
+  {
+   "id": 242485,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 113"
+  },
+  {
+   "id": 242486,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 116"
+  },
+  {
+   "id": 242487,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 116"
+  },
+  {
+   "id": 242488,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 119"
+  },
+  {
+   "id": 242489,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 119"
+  },
+  {
+   "id": 242490,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 120"
+  },
+  {
+   "id": 242491,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 120"
+  },
+  {
+   "id": 242492,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 124"
+  },
+  {
+   "id": 242493,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 124"
+  },
+  {
+   "id": 242494,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 126"
+  },
+  {
+   "id": 242495,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 126"
+  },
+  {
+   "id": 242496,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 131"
+  },
+  {
+   "id": 242497,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 131"
+  },
+  {
+   "id": 242498,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 132"
+  },
+  {
+   "id": 242499,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 132"
+  },
+  {
+   "id": 242500,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 140"
+  },
+  {
+   "id": 242501,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 140"
+  },
+  {
+   "id": 242502,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 141"
+  },
+  {
+   "id": 242503,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 141"
+  },
+  {
+   "id": 242504,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 160"
+  },
+  {
+   "id": 242505,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 160"
+  },
+  {
+   "id": 242506,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 170"
+  },
+  {
+   "id": 242507,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 170"
+  },
+  {
+   "id": 242508,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 174"
+  },
+  {
+   "id": 242509,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 174"
+  },
+  {
+   "id": 242510,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 176"
+  },
+  {
+   "id": 242511,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 180"
+  },
+  {
+   "id": 242512,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 180"
+  },
+  {
+   "id": 242513,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 182"
+  },
+  {
+   "id": 242514,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 182"
+  },
+  {
+   "id": 242515,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 61"
+  },
+  {
+   "id": 242516,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 61"
+  },
+  {
+   "id": 242517,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 62"
+  },
+  {
+   "id": 242518,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 62"
+  },
+  {
+   "id": 242519,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 63"
+  },
+  {
+   "id": 242520,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 63"
+  },
+  {
+   "id": 242521,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 64"
+  },
+  {
+   "id": 242522,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 64"
+  },
+  {
+   "id": 242523,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CIS 65"
+  },
+  {
+   "id": 242524,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CIS 65"
+  },
+  {
+   "id": 242525,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 242526,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 242527,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COMS 120"
+  },
+  {
+   "id": 242528,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COMS 120"
+  },
+  {
+   "id": 242529,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COMS 130"
+  },
+  {
+   "id": 242530,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COMS 130"
+  },
+  {
+   "id": 242531,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COMS 140"
+  },
+  {
+   "id": 242532,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COMS 140"
+  },
+  {
+   "id": 242533,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COMS 250"
+  },
+  {
+   "id": 242534,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COMS 250"
+  },
+  {
+   "id": 242535,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COMS 260"
+  },
+  {
+   "id": 242536,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COMS 260"
+  },
+  {
+   "id": 242537,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COMS 270"
+  },
+  {
+   "id": 242538,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COMS 270"
+  },
+  {
+   "id": 242539,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COSM 101"
+  },
+  {
+   "id": 242540,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COSM 101"
+  },
+  {
+   "id": 242541,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COSM 104"
+  },
+  {
+   "id": 242542,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COSM 104"
+  },
+  {
+   "id": 242543,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COSM 105"
+  },
+  {
+   "id": 242544,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COSM 105"
+  },
+  {
+   "id": 242545,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COSM 110"
+  },
+  {
+   "id": 242546,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COSM 110"
+  },
+  {
+   "id": 242547,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COSM 112"
+  },
+  {
+   "id": 242548,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COSM 112"
+  },
+  {
+   "id": 242549,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CSCI 101"
+  },
+  {
+   "id": 242550,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CSCI 101"
+  },
+  {
+   "id": 242551,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CSCI 103"
+  },
+  {
+   "id": 242552,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CSCI 103"
+  },
+  {
+   "id": 242553,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "CSCI 114"
+  },
+  {
+   "id": 242554,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "CSCI 114"
+  },
+  {
+   "id": 242555,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 101"
+  },
+  {
+   "id": 242556,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "DANC 101"
+  },
+  {
+   "id": 242557,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 103"
+  },
+  {
+   "id": 242558,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 110"
+  },
+  {
+   "id": 242559,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "DANC 110"
+  },
+  {
+   "id": 242560,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 120A"
+  },
+  {
+   "id": 242561,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 120B"
+  },
+  {
+   "id": 242562,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "DANC 120B"
+  },
+  {
+   "id": 242563,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 130A"
+  },
+  {
+   "id": 242564,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 130B"
+  },
+  {
+   "id": 242565,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 140"
+  },
+  {
+   "id": 242566,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 161"
+  },
+  {
+   "id": 242567,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 162"
+  },
+  {
+   "id": 242568,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 165"
+  },
+  {
+   "id": 242569,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "DANC 165"
+  },
+  {
+   "id": 242570,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 168"
+  },
+  {
+   "id": 242571,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 220A"
+  },
+  {
+   "id": 242572,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 220B"
+  },
+  {
+   "id": 242573,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 230A"
+  },
+  {
+   "id": 242574,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 230B"
+  },
+  {
+   "id": 242575,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 240"
+  },
+  {
+   "id": 242576,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 250"
+  },
+  {
+   "id": 242577,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "DANC 250"
+  },
+  {
+   "id": 242578,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "DANC 262"
+  },
+  {
+   "id": 242579,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ECON 105"
+  },
+  {
+   "id": 242580,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ECON 105"
+  },
+  {
+   "id": 242581,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 242582,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 242583,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 242584,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 242585,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "EDUC 201"
+  },
+  {
+   "id": 242586,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "EDUC 201"
+  },
+  {
+   "id": 242587,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 123"
+  },
+  {
+   "id": 242588,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 123"
+  },
+  {
+   "id": 242589,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 127"
+  },
+  {
+   "id": 242590,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 127"
+  },
+  {
+   "id": 242591,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 150"
+  },
+  {
+   "id": 242592,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 150"
+  },
+  {
+   "id": 242593,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 152"
+  },
+  {
+   "id": 242594,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 152"
+  },
+  {
+   "id": 242595,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 227"
+  },
+  {
+   "id": 242596,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 227"
+  },
+  {
+   "id": 242597,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 228"
+  },
+  {
+   "id": 242598,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 228"
+  },
+  {
+   "id": 242599,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 229"
+  },
+  {
+   "id": 242600,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 229"
+  },
+  {
+   "id": 242601,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 239"
+  },
+  {
+   "id": 242602,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 239"
+  },
+  {
+   "id": 242603,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 240"
+  },
+  {
+   "id": 242604,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 240"
+  },
+  {
+   "id": 242605,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 241"
+  },
+  {
+   "id": 242606,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 241"
+  },
+  {
+   "id": 242607,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 242"
+  },
+  {
+   "id": 242608,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 242"
+  },
+  {
+   "id": 242609,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 243"
+  },
+  {
+   "id": 242610,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 244"
+  },
+  {
+   "id": 242611,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 244"
+  },
+  {
+   "id": 242612,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL 245"
+  },
+  {
+   "id": 242613,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL 245"
+  },
+  {
+   "id": 242614,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 242615,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 242616,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 242617,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 242618,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 242619,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 242620,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 242621,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 242622,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 242623,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 242624,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 242625,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 242626,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 242627,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 242628,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 04A"
+  },
+  {
+   "id": 242629,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESL 04A"
+  },
+  {
+   "id": 242630,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 04B"
+  },
+  {
+   "id": 242631,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESL 04B"
+  },
+  {
+   "id": 242632,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 05A"
+  },
+  {
+   "id": 242633,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 05B"
+  },
+  {
+   "id": 242634,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 11"
+  },
+  {
+   "id": 242635,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESL 11"
+  },
+  {
+   "id": 242636,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 12"
+  },
+  {
+   "id": 242637,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESL 12"
+  },
+  {
+   "id": 242638,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 13"
+  },
+  {
+   "id": 242639,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESL 13"
+  },
+  {
+   "id": 242640,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 14"
+  },
+  {
+   "id": 242641,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESL 14"
+  },
+  {
+   "id": 242642,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 15"
+  },
+  {
+   "id": 242643,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESL 15"
+  },
+  {
+   "id": 242644,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 16"
+  },
+  {
+   "id": 242645,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESL 16"
+  },
+  {
+   "id": 242646,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 17"
+  },
+  {
+   "id": 242647,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESL 17"
+  },
+  {
+   "id": 242648,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 6"
+  },
+  {
+   "id": 242649,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESL 6"
+  },
+  {
+   "id": 242650,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 7"
+  },
+  {
+   "id": 242651,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESL 7"
+  },
+  {
+   "id": 242652,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESL 8"
+  },
+  {
+   "id": 242653,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESTU 101"
+  },
+  {
+   "id": 242654,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESTU 101"
+  },
+  {
+   "id": 242655,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESTU 101H"
+  },
+  {
+   "id": 242656,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESTU 101H"
+  },
+  {
+   "id": 242657,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESTU 102"
+  },
+  {
+   "id": 242658,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESTU 102"
+  },
+  {
+   "id": 242659,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESTU 103"
+  },
+  {
+   "id": 242660,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESTU 103"
+  },
+  {
+   "id": 242661,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESTU 104"
+  },
+  {
+   "id": 242662,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESTU 104"
+  },
+  {
+   "id": 242663,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESTU 105"
+  },
+  {
+   "id": 242664,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESTU 105"
+  },
+  {
+   "id": 242665,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESTU 106"
+  },
+  {
+   "id": 242666,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESTU 106"
+  },
+  {
+   "id": 242667,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESTU 108"
+  },
+  {
+   "id": 242668,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESTU 108"
+  },
+  {
+   "id": 242669,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ESTU 150"
+  },
+  {
+   "id": 242670,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ESTU 150"
+  },
+  {
+   "id": 242671,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 110"
+  },
+  {
+   "id": 242672,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 110"
+  },
+  {
+   "id": 242673,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 110A"
+  },
+  {
+   "id": 242674,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 110A"
+  },
+  {
+   "id": 242675,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 110B"
+  },
+  {
+   "id": 242676,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 110B"
+  },
+  {
+   "id": 242677,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 112"
+  },
+  {
+   "id": 242678,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 112"
+  },
+  {
+   "id": 242679,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 112A"
+  },
+  {
+   "id": 242680,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 112A"
+  },
+  {
+   "id": 242681,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 112B"
+  },
+  {
+   "id": 242682,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 112B"
+  },
+  {
+   "id": 242683,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 114"
+  },
+  {
+   "id": 242684,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 114"
+  },
+  {
+   "id": 242685,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 114A"
+  },
+  {
+   "id": 242686,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 114A"
+  },
+  {
+   "id": 242687,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 114B"
+  },
+  {
+   "id": 242688,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 114B"
+  },
+  {
+   "id": 242689,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 115"
+  },
+  {
+   "id": 242690,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 115"
+  },
+  {
+   "id": 242691,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 115A"
+  },
+  {
+   "id": 242692,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 115A"
+  },
+  {
+   "id": 242693,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 115B"
+  },
+  {
+   "id": 242694,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 115B"
+  },
+  {
+   "id": 242695,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 116"
+  },
+  {
+   "id": 242696,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 116"
+  },
+  {
+   "id": 242697,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 116A"
+  },
+  {
+   "id": 242698,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 116A"
+  },
+  {
+   "id": 242699,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 116B"
+  },
+  {
+   "id": 242700,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 116B"
+  },
+  {
+   "id": 242701,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 118"
+  },
+  {
+   "id": 242702,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 118"
+  },
+  {
+   "id": 242703,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 118A"
+  },
+  {
+   "id": 242704,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 118A"
+  },
+  {
+   "id": 242705,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "ETEC 118B"
+  },
+  {
+   "id": 242706,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "ETEC 118B"
+  },
+  {
+   "id": 242707,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FAID 101"
+  },
+  {
+   "id": 242708,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FAID 101"
+  },
+  {
+   "id": 242709,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 110"
+  },
+  {
+   "id": 242710,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 110"
+  },
+  {
+   "id": 242711,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 113"
+  },
+  {
+   "id": 242712,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 113"
+  },
+  {
+   "id": 242713,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 114"
+  },
+  {
+   "id": 242714,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 114"
+  },
+  {
+   "id": 242715,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 115"
+  },
+  {
+   "id": 242716,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 115"
+  },
+  {
+   "id": 242717,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 116"
+  },
+  {
+   "id": 242718,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 116"
+  },
+  {
+   "id": 242719,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 121"
+  },
+  {
+   "id": 242720,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 121"
+  },
+  {
+   "id": 242721,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 122"
+  },
+  {
+   "id": 242722,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 122"
+  },
+  {
+   "id": 242723,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 124"
+  },
+  {
+   "id": 242724,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 124"
+  },
+  {
+   "id": 242725,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 128"
+  },
+  {
+   "id": 242726,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 128"
+  },
+  {
+   "id": 242727,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 130"
+  },
+  {
+   "id": 242728,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 130"
+  },
+  {
+   "id": 242729,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 232"
+  },
+  {
+   "id": 242730,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 232"
+  },
+  {
+   "id": 242731,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "FILM 234"
+  },
+  {
+   "id": 242732,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "FILM 234"
+  },
+  {
+   "id": 242733,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "GEOG 101"
+  },
+  {
+   "id": 242734,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "GEOG 101"
+  },
+  {
+   "id": 242735,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "GEOG 102"
+  },
+  {
+   "id": 242736,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "GEOG 102"
+  },
+  {
+   "id": 242737,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "GEOG 105"
+  },
+  {
+   "id": 242738,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "GEOG 105"
+  },
+  {
+   "id": 242739,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "GEOG 105H"
+  },
+  {
+   "id": 242740,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "GEOG 105H"
+  },
+  {
+   "id": 242741,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "GEOG 106"
+  },
+  {
+   "id": 242742,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "GEOG 106"
+  },
+  {
+   "id": 242743,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "GEOG 107"
+  },
+  {
+   "id": 242744,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "GEOG 107"
+  },
+  {
+   "id": 242745,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "GEOG 109"
+  },
+  {
+   "id": 242746,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "GEOG 109"
+  },
+  {
+   "id": 242747,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "GEOL 101"
+  },
+  {
+   "id": 242748,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "GEOL 101"
+  },
+  {
+   "id": 242749,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "GEOL 103"
+  },
+  {
+   "id": 242750,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "GEOL 103"
+  },
+  {
+   "id": 242751,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "GEOL 104"
+  },
+  {
+   "id": 242752,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "GEOL 104"
+  },
+  {
+   "id": 242753,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "GEOL 106"
+  },
+  {
+   "id": 242754,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "GEOL 106"
+  },
+  {
+   "id": 242755,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HDEV 110"
+  },
+  {
+   "id": 242756,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HDEV 110"
+  },
+  {
+   "id": 242757,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 110"
+  },
+  {
+   "id": 242758,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 110"
+  },
+  {
+   "id": 242759,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 111"
+  },
+  {
+   "id": 242760,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 111"
+  },
+  {
+   "id": 242761,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 112"
+  },
+  {
+   "id": 242762,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 112"
+  },
+  {
+   "id": 242763,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 115"
+  },
+  {
+   "id": 242764,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 115"
+  },
+  {
+   "id": 242765,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 116"
+  },
+  {
+   "id": 242766,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 116"
+  },
+  {
+   "id": 242767,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 128"
+  },
+  {
+   "id": 242768,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 128"
+  },
+  {
+   "id": 242769,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 129"
+  },
+  {
+   "id": 242770,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 129"
+  },
+  {
+   "id": 242771,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 140"
+  },
+  {
+   "id": 242772,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 140"
+  },
+  {
+   "id": 242773,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 141"
+  },
+  {
+   "id": 242774,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 141"
+  },
+  {
+   "id": 242775,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 154"
+  },
+  {
+   "id": 242776,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 154"
+  },
+  {
+   "id": 242777,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 183"
+  },
+  {
+   "id": 242778,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 183"
+  },
+  {
+   "id": 242779,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 184"
+  },
+  {
+   "id": 242780,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 184"
+  },
+  {
+   "id": 242781,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST 190"
+  },
+  {
+   "id": 242782,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST 190"
+  },
+  {
+   "id": 242783,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 242784,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 242785,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 242786,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 242787,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 242788,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 242789,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 242790,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 242791,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HSED 10"
+  },
+  {
+   "id": 242792,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HSED 10"
+  },
+  {
+   "id": 242793,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HSED 12"
+  },
+  {
+   "id": 242794,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HSED 12"
+  },
+  {
+   "id": 242795,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HSED 14"
+  },
+  {
+   "id": 242796,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HSED 14"
+  },
+  {
+   "id": 242797,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HSED 15"
+  },
+  {
+   "id": 242798,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HSED 15"
+  },
+  {
+   "id": 242799,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HSED 16"
+  },
+  {
+   "id": 242800,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HSED 16"
+  },
+  {
+   "id": 242801,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HSED 17"
+  },
+  {
+   "id": 242802,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HSED 17"
+  },
+  {
+   "id": 242803,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HSED 5"
+  },
+  {
+   "id": 242804,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HSED 5"
+  },
+  {
+   "id": 242805,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HSED 6"
+  },
+  {
+   "id": 242806,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HSED 6"
+  },
+  {
+   "id": 242807,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HSED 7"
+  },
+  {
+   "id": 242808,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HSED 7"
+  },
+  {
+   "id": 242809,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "HUMA 101"
+  },
+  {
+   "id": 242810,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "HUMA 101"
+  },
+  {
+   "id": 242811,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "JAPA 101"
+  },
+  {
+   "id": 242812,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "JAPA 101"
+  },
+  {
+   "id": 242813,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "JAPA 102"
+  },
+  {
+   "id": 242814,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "JAPA 102"
+  },
+  {
+   "id": 242815,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "LAW 104"
+  },
+  {
+   "id": 242816,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "LAW 104"
+  },
+  {
+   "id": 242817,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "LAW 105"
+  },
+  {
+   "id": 242818,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "LAW 105"
+  },
+  {
+   "id": 242819,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "LIBR 101"
+  },
+  {
+   "id": 242820,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "LIBR 101"
+  },
+  {
+   "id": 242821,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 110"
+  },
+  {
+   "id": 242822,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 110"
+  },
+  {
+   "id": 242823,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 120"
+  },
+  {
+   "id": 242824,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 120"
+  },
+  {
+   "id": 242825,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 130"
+  },
+  {
+   "id": 242826,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 130"
+  },
+  {
+   "id": 242827,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 140"
+  },
+  {
+   "id": 242828,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 140"
+  },
+  {
+   "id": 242829,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 165"
+  },
+  {
+   "id": 242830,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 165"
+  },
+  {
+   "id": 242831,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 170"
+  },
+  {
+   "id": 242832,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 170"
+  },
+  {
+   "id": 242833,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 180"
+  },
+  {
+   "id": 242834,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 180"
+  },
+  {
+   "id": 242835,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 190"
+  },
+  {
+   "id": 242836,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 190"
+  },
+  {
+   "id": 242837,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 191"
+  },
+  {
+   "id": 242838,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 191"
+  },
+  {
+   "id": 242839,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 210"
+  },
+  {
+   "id": 242840,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 210"
+  },
+  {
+   "id": 242841,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 220"
+  },
+  {
+   "id": 242842,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 220"
+  },
+  {
+   "id": 242843,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MATH 270"
+  },
+  {
+   "id": 242844,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MATH 270"
+  },
+  {
+   "id": 242845,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MICR 133"
+  },
+  {
+   "id": 242846,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MICR 133"
+  },
+  {
+   "id": 242847,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 101"
+  },
+  {
+   "id": 242848,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MTT 101"
+  },
+  {
+   "id": 242849,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 103"
+  },
+  {
+   "id": 242850,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MTT 103"
+  },
+  {
+   "id": 242851,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 105"
+  },
+  {
+   "id": 242852,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MTT 105"
+  },
+  {
+   "id": 242853,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 107"
+  },
+  {
+   "id": 242854,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MTT 107"
+  },
+  {
+   "id": 242855,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 110"
+  },
+  {
+   "id": 242856,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MTT 110"
+  },
+  {
+   "id": 242857,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 112"
+  },
+  {
+   "id": 242858,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MTT 112"
+  },
+  {
+   "id": 242859,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 115"
+  },
+  {
+   "id": 242860,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MTT 115"
+  },
+  {
+   "id": 242861,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 118"
+  },
+  {
+   "id": 242862,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MTT 118"
+  },
+  {
+   "id": 242863,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 120"
+  },
+  {
+   "id": 242864,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MTT 120"
+  },
+  {
+   "id": 242865,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 140"
+  },
+  {
+   "id": 242866,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MTT 140"
+  },
+  {
+   "id": 242867,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 160"
+  },
+  {
+   "id": 242868,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MTT 160"
+  },
+  {
+   "id": 242869,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MTT 99"
+  },
+  {
+   "id": 242870,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 101"
+  },
+  {
+   "id": 242871,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 101"
+  },
+  {
+   "id": 242872,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 102A"
+  },
+  {
+   "id": 242873,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 103A"
+  },
+  {
+   "id": 242874,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 103A"
+  },
+  {
+   "id": 242875,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 103B"
+  },
+  {
+   "id": 242876,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 103B"
+  },
+  {
+   "id": 242877,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 111"
+  },
+  {
+   "id": 242878,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 111"
+  },
+  {
+   "id": 242879,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 112"
+  },
+  {
+   "id": 242880,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 112"
+  },
+  {
+   "id": 242881,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 113"
+  },
+  {
+   "id": 242882,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 116"
+  },
+  {
+   "id": 242883,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 116"
+  },
+  {
+   "id": 242884,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 120"
+  },
+  {
+   "id": 242885,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 120"
+  },
+  {
+   "id": 242886,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 131A"
+  },
+  {
+   "id": 242887,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 131A"
+  },
+  {
+   "id": 242888,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 131B"
+  },
+  {
+   "id": 242889,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 131B"
+  },
+  {
+   "id": 242890,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 143"
+  },
+  {
+   "id": 242891,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 143"
+  },
+  {
+   "id": 242892,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 144"
+  },
+  {
+   "id": 242893,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 144"
+  },
+  {
+   "id": 242894,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 145"
+  },
+  {
+   "id": 242895,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 146"
+  },
+  {
+   "id": 242896,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 146"
+  },
+  {
+   "id": 242897,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 147A"
+  },
+  {
+   "id": 242898,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 147A"
+  },
+  {
+   "id": 242899,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 147B"
+  },
+  {
+   "id": 242900,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 147B"
+  },
+  {
+   "id": 242901,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 152"
+  },
+  {
+   "id": 242902,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 152"
+  },
+  {
+   "id": 242903,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 180"
+  },
+  {
+   "id": 242904,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 180"
+  },
+  {
+   "id": 242905,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 181A"
+  },
+  {
+   "id": 242906,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 181A"
+  },
+  {
+   "id": 242907,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 181B"
+  },
+  {
+   "id": 242908,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 182"
+  },
+  {
+   "id": 242909,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 182"
+  },
+  {
+   "id": 242910,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 183"
+  },
+  {
+   "id": 242911,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 203"
+  },
+  {
+   "id": 242912,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 203"
+  },
+  {
+   "id": 242913,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 215A"
+  },
+  {
+   "id": 242914,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 215A"
+  },
+  {
+   "id": 242915,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 215B"
+  },
+  {
+   "id": 242916,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 215B"
+  },
+  {
+   "id": 242917,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 220"
+  },
+  {
+   "id": 242918,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 220"
+  },
+  {
+   "id": 242919,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 231A"
+  },
+  {
+   "id": 242920,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 231A"
+  },
+  {
+   "id": 242921,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 231B"
+  },
+  {
+   "id": 242922,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 231B"
+  },
+  {
+   "id": 242923,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 258"
+  },
+  {
+   "id": 242924,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 260"
+  },
+  {
+   "id": 242925,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 260"
+  },
+  {
+   "id": 242926,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 261"
+  },
+  {
+   "id": 242927,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 261"
+  },
+  {
+   "id": 242928,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 262"
+  },
+  {
+   "id": 242929,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 262"
+  },
+  {
+   "id": 242930,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 264"
+  },
+  {
+   "id": 242931,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 264"
+  },
+  {
+   "id": 242932,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 267"
+  },
+  {
+   "id": 242933,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 267"
+  },
+  {
+   "id": 242934,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 269"
+  },
+  {
+   "id": 242935,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 269"
+  },
+  {
+   "id": 242936,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 284"
+  },
+  {
+   "id": 242937,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 284"
+  },
+  {
+   "id": 242938,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "MUSI 285"
+  },
+  {
+   "id": 242939,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "MUSI 285"
+  },
+  {
+   "id": 242940,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NFOO 110"
+  },
+  {
+   "id": 242941,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NFOO 110"
+  },
+  {
+   "id": 242942,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NFOO 115"
+  },
+  {
+   "id": 242943,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NFOO 115"
+  },
+  {
+   "id": 242944,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 03A"
+  },
+  {
+   "id": 242945,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 03A"
+  },
+  {
+   "id": 242946,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 03B"
+  },
+  {
+   "id": 242947,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 03B"
+  },
+  {
+   "id": 242948,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 149"
+  },
+  {
+   "id": 242949,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 149"
+  },
+  {
+   "id": 242950,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 220"
+  },
+  {
+   "id": 242951,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 220"
+  },
+  {
+   "id": 242952,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 222"
+  },
+  {
+   "id": 242953,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 222"
+  },
+  {
+   "id": 242954,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 224"
+  },
+  {
+   "id": 242955,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 224"
+  },
+  {
+   "id": 242956,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 226"
+  },
+  {
+   "id": 242957,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 226"
+  },
+  {
+   "id": 242958,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 230"
+  },
+  {
+   "id": 242959,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 230"
+  },
+  {
+   "id": 242960,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 232"
+  },
+  {
+   "id": 242961,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 232"
+  },
+  {
+   "id": 242962,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 234"
+  },
+  {
+   "id": 242963,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 234"
+  },
+  {
+   "id": 242964,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 238"
+  },
+  {
+   "id": 242965,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 238"
+  },
+  {
+   "id": 242966,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 240"
+  },
+  {
+   "id": 242967,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 242"
+  },
+  {
+   "id": 242968,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 244"
+  },
+  {
+   "id": 242969,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 247"
+  },
+  {
+   "id": 242970,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 247"
+  },
+  {
+   "id": 242971,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "NURS 248"
+  },
+  {
+   "id": 242972,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "NURS 248"
+  },
+  {
+   "id": 242973,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 102"
+  },
+  {
+   "id": 242974,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 102"
+  },
+  {
+   "id": 242975,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 103"
+  },
+  {
+   "id": 242976,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 103"
+  },
+  {
+   "id": 242977,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 104"
+  },
+  {
+   "id": 242978,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 104"
+  },
+  {
+   "id": 242979,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 107"
+  },
+  {
+   "id": 242980,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 107"
+  },
+  {
+   "id": 242981,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 108"
+  },
+  {
+   "id": 242982,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 108"
+  },
+  {
+   "id": 242983,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 110A"
+  },
+  {
+   "id": 242984,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 110A"
+  },
+  {
+   "id": 242985,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 110B"
+  },
+  {
+   "id": 242986,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 110B"
+  },
+  {
+   "id": 242987,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 110C"
+  },
+  {
+   "id": 242988,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 110C"
+  },
+  {
+   "id": 242989,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 113"
+  },
+  {
+   "id": 242990,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 113"
+  },
+  {
+   "id": 242991,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 118"
+  },
+  {
+   "id": 242992,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 118"
+  },
+  {
+   "id": 242993,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 119"
+  },
+  {
+   "id": 242994,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 119"
+  },
+  {
+   "id": 242995,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 122"
+  },
+  {
+   "id": 242996,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 122"
+  },
+  {
+   "id": 242997,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 125A"
+  },
+  {
+   "id": 242998,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 125A"
+  },
+  {
+   "id": 242999,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 125B"
+  },
+  {
+   "id": 243000,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 125B"
+  },
+  {
+   "id": 243001,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 125C"
+  },
+  {
+   "id": 243002,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 125C"
+  },
+  {
+   "id": 243003,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 127"
+  },
+  {
+   "id": 243004,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 127"
+  },
+  {
+   "id": 243005,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 128"
+  },
+  {
+   "id": 243006,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 128"
+  },
+  {
+   "id": 243007,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 130"
+  },
+  {
+   "id": 243008,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 130"
+  },
+  {
+   "id": 243009,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 131"
+  },
+  {
+   "id": 243010,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 131"
+  },
+  {
+   "id": 243011,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 134"
+  },
+  {
+   "id": 243012,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 134"
+  },
+  {
+   "id": 243013,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 138"
+  },
+  {
+   "id": 243014,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 138"
+  },
+  {
+   "id": 243015,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 154"
+  },
+  {
+   "id": 243016,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 154"
+  },
+  {
+   "id": 243017,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 155"
+  },
+  {
+   "id": 243018,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 155"
+  },
+  {
+   "id": 243019,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 162"
+  },
+  {
+   "id": 243020,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 162"
+  },
+  {
+   "id": 243021,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 163"
+  },
+  {
+   "id": 243022,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 163"
+  },
+  {
+   "id": 243023,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 164"
+  },
+  {
+   "id": 243024,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 164"
+  },
+  {
+   "id": 243025,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 165"
+  },
+  {
+   "id": 243026,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 165"
+  },
+  {
+   "id": 243027,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 174"
+  },
+  {
+   "id": 243028,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 174"
+  },
+  {
+   "id": 243029,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 175"
+  },
+  {
+   "id": 243030,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 175"
+  },
+  {
+   "id": 243031,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 177"
+  },
+  {
+   "id": 243032,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 177"
+  },
+  {
+   "id": 243033,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 178"
+  },
+  {
+   "id": 243034,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 178"
+  },
+  {
+   "id": 243035,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 180"
+  },
+  {
+   "id": 243036,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 180"
+  },
+  {
+   "id": 243037,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 181"
+  },
+  {
+   "id": 243038,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 181"
+  },
+  {
+   "id": 243039,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 186"
+  },
+  {
+   "id": 243040,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 186"
+  },
+  {
+   "id": 243041,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 187"
+  },
+  {
+   "id": 243042,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 187"
+  },
+  {
+   "id": 243043,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 217"
+  },
+  {
+   "id": 243044,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 217"
+  },
+  {
+   "id": 243045,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 270"
+  },
+  {
+   "id": 243046,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 270"
+  },
+  {
+   "id": 243047,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 272"
+  },
+  {
+   "id": 243048,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 272"
+  },
+  {
+   "id": 243049,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 275"
+  },
+  {
+   "id": 243050,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 275"
+  },
+  {
+   "id": 243051,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 277"
+  },
+  {
+   "id": 243052,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 277"
+  },
+  {
+   "id": 243053,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 280"
+  },
+  {
+   "id": 243054,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 280"
+  },
+  {
+   "id": 243055,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PE 290"
+  },
+  {
+   "id": 243056,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PE 290"
+  },
+  {
+   "id": 243057,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHIL 101"
+  },
+  {
+   "id": 243058,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PHIL 101"
+  },
+  {
+   "id": 243059,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHIL 101H"
+  },
+  {
+   "id": 243060,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHIL 103"
+  },
+  {
+   "id": 243061,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PHIL 103"
+  },
+  {
+   "id": 243062,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHIL 105"
+  },
+  {
+   "id": 243063,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PHIL 105"
+  },
+  {
+   "id": 243064,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHYO 131"
+  },
+  {
+   "id": 243065,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PHYO 131"
+  },
+  {
+   "id": 243066,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHYS 101"
+  },
+  {
+   "id": 243067,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PHYS 101"
+  },
+  {
+   "id": 243068,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHYS 102"
+  },
+  {
+   "id": 243069,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PHYS 102"
+  },
+  {
+   "id": 243070,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHYS 103"
+  },
+  {
+   "id": 243071,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PHYS 103"
+  },
+  {
+   "id": 243072,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHYS 111"
+  },
+  {
+   "id": 243073,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PHYS 111"
+  },
+  {
+   "id": 243074,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHYS 112"
+  },
+  {
+   "id": 243075,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PHYS 112"
+  },
+  {
+   "id": 243076,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHYS 120"
+  },
+  {
+   "id": 243077,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PHYS 120"
+  },
+  {
+   "id": 243078,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PHYS 122"
+  },
+  {
+   "id": 243079,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PHYS 122"
+  },
+  {
+   "id": 243080,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "POLI 102"
+  },
+  {
+   "id": 243081,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "POLI 102"
+  },
+  {
+   "id": 243082,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "POLI 103"
+  },
+  {
+   "id": 243083,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "POLI 103"
+  },
+  {
+   "id": 243084,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "POLI 105"
+  },
+  {
+   "id": 243085,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "POLI 105"
+  },
+  {
+   "id": 243086,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "POLI 106"
+  },
+  {
+   "id": 243087,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "POLI 106"
+  },
+  {
+   "id": 243088,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "POLI 107"
+  },
+  {
+   "id": 243089,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "POLI 107"
+  },
+  {
+   "id": 243090,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "POLI 110"
+  },
+  {
+   "id": 243091,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "POLI 110"
+  },
+  {
+   "id": 243092,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "POLI 110H"
+  },
+  {
+   "id": 243093,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "POLI 110H"
+  },
+  {
+   "id": 243094,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 243095,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 243096,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 243097,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 243098,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSCI 125"
+  },
+  {
+   "id": 243099,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSCI 125"
+  },
+  {
+   "id": 243100,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC 102"
+  },
+  {
+   "id": 243101,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC 102"
+  },
+  {
+   "id": 243102,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC 107"
+  },
+  {
+   "id": 243103,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC 107"
+  },
+  {
+   "id": 243104,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC 108"
+  },
+  {
+   "id": 243105,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC 108"
+  },
+  {
+   "id": 243106,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC 110"
+  },
+  {
+   "id": 243107,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC 110"
+  },
+  {
+   "id": 243108,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC 112"
+  },
+  {
+   "id": 243109,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC 112"
+  },
+  {
+   "id": 243110,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC 115"
+  },
+  {
+   "id": 243111,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC 115"
+  },
+  {
+   "id": 243112,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC 116"
+  },
+  {
+   "id": 243113,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC 116"
+  },
+  {
+   "id": 243114,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC 119"
+  },
+  {
+   "id": 243115,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC 119"
+  },
+  {
+   "id": 243116,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC 120"
+  },
+  {
+   "id": 243117,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC 120"
+  },
+  {
+   "id": 243118,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC 122"
+  },
+  {
+   "id": 243119,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC 122"
+  },
+  {
+   "id": 243120,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 243121,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 243122,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 243123,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 243124,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "RE 111"
+  },
+  {
+   "id": 243125,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "RE 111"
+  },
+  {
+   "id": 243126,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "RE 113"
+  },
+  {
+   "id": 243127,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "RE 113"
+  },
+  {
+   "id": 243128,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "RE 140"
+  },
+  {
+   "id": 243129,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "RE 140"
+  },
+  {
+   "id": 243130,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SLAN 111"
+  },
+  {
+   "id": 243131,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SLAN 111"
+  },
+  {
+   "id": 243132,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SLAN 112"
+  },
+  {
+   "id": 243133,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SLAN 112"
+  },
+  {
+   "id": 243134,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SLAN 130"
+  },
+  {
+   "id": 243135,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SOCI 101"
+  },
+  {
+   "id": 243136,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SOCI 101"
+  },
+  {
+   "id": 243137,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SOCI 101H"
+  },
+  {
+   "id": 243138,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SOCI 101H"
+  },
+  {
+   "id": 243139,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SOCI 102"
+  },
+  {
+   "id": 243140,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SOCI 102"
+  },
+  {
+   "id": 243141,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SOCI 104"
+  },
+  {
+   "id": 243142,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SOCI 104"
+  },
+  {
+   "id": 243143,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SOCI 107"
+  },
+  {
+   "id": 243144,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SOCI 107"
+  },
+  {
+   "id": 243145,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SOCI 108"
+  },
+  {
+   "id": 243146,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SOCI 108"
+  },
+  {
+   "id": 243147,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SOCI 112"
+  },
+  {
+   "id": 243148,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SOCI 112"
+  },
+  {
+   "id": 243149,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SOCI 115"
+  },
+  {
+   "id": 243150,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SOCI 115"
+  },
+  {
+   "id": 243151,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SOCI 201"
+  },
+  {
+   "id": 243152,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SOCI 201"
+  },
+  {
+   "id": 243153,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SPAN 101"
+  },
+  {
+   "id": 243154,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SPAN 101"
+  },
+  {
+   "id": 243155,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SPAN 101H"
+  },
+  {
+   "id": 243156,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SPAN 101H"
+  },
+  {
+   "id": 243157,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SPAN 102"
+  },
+  {
+   "id": 243158,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SPAN 102"
+  },
+  {
+   "id": 243159,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SPAN 103"
+  },
+  {
+   "id": 243160,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SPAN 103"
+  },
+  {
+   "id": 243161,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SPAN 104"
+  },
+  {
+   "id": 243162,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SPAN 104"
+  },
+  {
+   "id": 243163,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SPAN 105"
+  },
+  {
+   "id": 243164,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SPAN 105"
+  },
+  {
+   "id": 243165,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SPAN 106"
+  },
+  {
+   "id": 243166,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SPAN 106"
+  },
+  {
+   "id": 243167,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SPAN 121"
+  },
+  {
+   "id": 243168,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SPAN 121"
+  },
+  {
+   "id": 243169,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SPAN 122"
+  },
+  {
+   "id": 243170,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SPAN 122"
+  },
+  {
+   "id": 243171,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SPAN 152"
+  },
+  {
+   "id": 243172,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SPAN 152"
+  },
+  {
+   "id": 243173,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "SPAN 153"
+  },
+  {
+   "id": 243174,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "SPAN 153"
+  },
+  {
+   "id": 243175,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 243176,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 243177,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 243178,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 243179,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "THEA 103"
+  },
+  {
+   "id": 243180,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "THEA 103"
+  },
+  {
+   "id": 243181,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "THEA 113"
+  },
+  {
+   "id": 243182,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "THEA 113"
+  },
+  {
+   "id": 243183,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "THEA 114"
+  },
+  {
+   "id": 243184,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "THEA 114"
+  },
+  {
+   "id": 243185,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "THEA 184"
+  },
+  {
+   "id": 243186,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "THEA 184"
+  },
+  {
+   "id": 243187,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "THEA 185"
+  },
+  {
+   "id": 243188,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "THEA 185"
+  },
+  {
+   "id": 243189,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "THEA 189"
+  },
+  {
+   "id": 243190,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "THEA 189"
+  },
+  {
+   "id": 243191,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "THEA 217"
+  },
+  {
+   "id": 243192,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "THEA 217"
+  },
+  {
+   "id": 243193,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 105"
+  },
+  {
+   "id": 243194,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 108"
+  },
+  {
+   "id": 243195,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WELD 109"
+  },
+  {
+   "id": 243196,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 109"
+  },
+  {
+   "id": 243197,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WELD 111"
+  },
+  {
+   "id": 243198,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 111"
+  },
+  {
+   "id": 243199,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WELD 113"
+  },
+  {
+   "id": 243200,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 113"
+  },
+  {
+   "id": 243201,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WELD 123"
+  },
+  {
+   "id": 243202,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 123"
+  },
+  {
+   "id": 243203,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WELD 125"
+  },
+  {
+   "id": 243204,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 125"
+  },
+  {
+   "id": 243205,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WELD 128"
+  },
+  {
+   "id": 243206,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 128"
+  },
+  {
+   "id": 243207,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WELD 129"
+  },
+  {
+   "id": 243208,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 129"
+  },
+  {
+   "id": 243209,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WELD 140"
+  },
+  {
+   "id": 243210,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 140"
+  },
+  {
+   "id": 243211,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WELD 142"
+  },
+  {
+   "id": 243212,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 142"
+  },
+  {
+   "id": 243213,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WELD 144"
+  },
+  {
+   "id": 243214,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 144"
+  },
+  {
+   "id": 243215,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WELD 150"
+  },
+  {
+   "id": 243216,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WELD 150"
+  },
+  {
+   "id": 243217,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "WSTU 101"
+  },
+  {
+   "id": 243218,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "WSTU 101"
+  },
+  {
+   "id": 243219,
+   "kind": "slo",
+   "college": "Compton College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 243220,
+   "kind": "objective",
+   "college": "Compton College",
+   "course_code": "COMM C1004"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (242203, 242204, 242205, 242206, 242207, 242208, 242209, 242210, 242211, 242212, 242213, 242214, 242215, 242216, 242217, 242218, 242219, 242220, 242221, 242222, 242223, 242224, 242225, 242226, 242227, 242228, 242229, 242230, 242231, 242232, 242233, 242234, 242235, 242236, 242237, 242238, 242239, 242240, 242241, 242242, 242243, 242244, 242245, 242246, 242247, 242248, 242249, 242250, 242251, 242252, 242253, 242254, 242255, 242256, 242257, 242258, 242259, 242260, 242261, 242262, 242263, 242264, 242265, 242266, 242267, 242268, 242269, 242270, 242271, 242272, 242273, 242274, 242275, 242276, 242277, 242278, 242279, 242280, 242281, 242282, 242283, 242284, 242285, 242286, 242287, 242288, 242289, 242290, 242291, 242292, 242293, 242294, 242295, 242296, 242297, 242298, 242299, 242300, 242301, 242302, 242303, 242304, 242305, 242306, 242307, 242308, 242309, 242310, 242311, 242312, 242313, 242314, 242315, 242316, 242317, 242318, 242319, 242320, 242321, 242322, 242323, 242324, 242325, 242326, 242327, 242328, 242329, 242330, 242331, 242332, 242333, 242334, 242335, 242336, 242337, 242338, 242339, 242340, 242341, 242342, 242343, 242344, 242345, 242346, 242347, 242348, 242349, 242350, 242351, 242352, 242353, 242354, 242355, 242356, 242357, 242358, 242359, 242360, 242361, 242362, 242363, 242364, 242365, 242366, 242367, 242368, 242369, 242370, 242371, 242372, 242373, 242374, 242375, 242376, 242377, 242378, 242379, 242380, 242381, 242382, 242383, 242384, 242385, 242386, 242387, 242388, 242389, 242390, 242391, 242392, 242393, 242394, 242395, 242396, 242397, 242398, 242399, 242400, 242401, 242402, 242403, 242404, 242405, 242406, 242407, 242408, 242409, 242410, 242411, 242412, 242413, 242414, 242415, 242416, 242417, 242418, 242419, 242420, 242421, 242422, 242423, 242424, 242425, 242426, 242427, 242428, 242429, 242430, 242431, 242432, 242433, 242434, 242435, 242436, 242437, 242438, 242439, 242440, 242441, 242442, 242443, 242444, 242445, 242446, 242447, 242448, 242449, 242450, 242451, 242452, 242453, 242454, 242455, 242456, 242457, 242458, 242459, 242460, 242461, 242462, 242463, 242464, 242465, 242466, 242467, 242468, 242469, 242470, 242471, 242472, 242473, 242474, 242475, 242476, 242477, 242478, 242479, 242480, 242481, 242482, 242483, 242484, 242485, 242486, 242487, 242488, 242489, 242490, 242491, 242492, 242493, 242494, 242495, 242496, 242497, 242498, 242499, 242500, 242501, 242502, 242503, 242504, 242505, 242506, 242507, 242508, 242509, 242510, 242511, 242512, 242513, 242514, 242515, 242516, 242517, 242518, 242519, 242520, 242521, 242522, 242523, 242524, 242525, 242526, 242527, 242528, 242529, 242530, 242531, 242532, 242533, 242534, 242535, 242536, 242537, 242538, 242539, 242540, 242541, 242542, 242543, 242544, 242545, 242546, 242547, 242548, 242549, 242550, 242551, 242552, 242553, 242554, 242555, 242556, 242557, 242558, 242559, 242560, 242561, 242562, 242563, 242564, 242565, 242566, 242567, 242568, 242569, 242570, 242571, 242572, 242573, 242574, 242575, 242576, 242577, 242578, 242579, 242580, 242581, 242582, 242583, 242584, 242585, 242586, 242587, 242588, 242589, 242590, 242591, 242592, 242593, 242594, 242595, 242596, 242597, 242598, 242599, 242600, 242601, 242602, 242603, 242604, 242605, 242606, 242607, 242608, 242609, 242610, 242611, 242612, 242613, 242614, 242615, 242616, 242617, 242618, 242619, 242620, 242621, 242622, 242623, 242624, 242625, 242626, 242627, 242628, 242629, 242630, 242631, 242632, 242633, 242634, 242635, 242636, 242637, 242638, 242639, 242640, 242641, 242642, 242643, 242644, 242645, 242646, 242647, 242648, 242649, 242650, 242651, 242652, 242653, 242654, 242655, 242656, 242657, 242658, 242659, 242660, 242661, 242662, 242663, 242664, 242665, 242666, 242667, 242668, 242669, 242670, 242671, 242672, 242673, 242674, 242675, 242676, 242677, 242678, 242679, 242680, 242681, 242682, 242683, 242684, 242685, 242686, 242687, 242688, 242689, 242690, 242691, 242692, 242693, 242694, 242695, 242696, 242697, 242698, 242699, 242700, 242701, 242702, 242703, 242704, 242705, 242706, 242707, 242708, 242709, 242710, 242711, 242712, 242713, 242714, 242715, 242716, 242717, 242718, 242719, 242720, 242721, 242722, 242723, 242724, 242725, 242726, 242727, 242728, 242729, 242730, 242731, 242732, 242733, 242734, 242735, 242736, 242737, 242738, 242739, 242740, 242741, 242742, 242743, 242744, 242745, 242746, 242747, 242748, 242749, 242750, 242751, 242752, 242753, 242754, 242755, 242756, 242757, 242758, 242759, 242760, 242761, 242762, 242763, 242764, 242765, 242766, 242767, 242768, 242769, 242770, 242771, 242772, 242773, 242774, 242775, 242776, 242777, 242778, 242779, 242780, 242781, 242782, 242783, 242784, 242785, 242786, 242787, 242788, 242789, 242790, 242791, 242792, 242793, 242794, 242795, 242796, 242797, 242798, 242799, 242800, 242801, 242802, 242803, 242804, 242805, 242806, 242807, 242808, 242809, 242810, 242811, 242812, 242813, 242814, 242815, 242816, 242817, 242818, 242819, 242820, 242821, 242822, 242823, 242824, 242825, 242826, 242827, 242828, 242829, 242830, 242831, 242832, 242833, 242834, 242835, 242836, 242837, 242838, 242839, 242840, 242841, 242842, 242843, 242844, 242845, 242846, 242847, 242848, 242849, 242850, 242851, 242852, 242853, 242854, 242855, 242856, 242857, 242858, 242859, 242860, 242861, 242862, 242863, 242864, 242865, 242866, 242867, 242868, 242869, 242870, 242871, 242872, 242873, 242874, 242875, 242876, 242877, 242878, 242879, 242880, 242881, 242882, 242883, 242884, 242885, 242886, 242887, 242888, 242889, 242890, 242891, 242892, 242893, 242894, 242895, 242896, 242897, 242898, 242899, 242900, 242901, 242902, 242903, 242904, 242905, 242906, 242907, 242908, 242909, 242910, 242911, 242912, 242913, 242914, 242915, 242916, 242917, 242918, 242919, 242920, 242921, 242922, 242923, 242924, 242925, 242926, 242927, 242928, 242929, 242930, 242931, 242932, 242933, 242934, 242935, 242936, 242937, 242938, 242939, 242940, 242941, 242942, 242943, 242944, 242945, 242946, 242947, 242948, 242949, 242950, 242951, 242952, 242953, 242954, 242955, 242956, 242957, 242958, 242959, 242960, 242961, 242962, 242963, 242964, 242965, 242966, 242967, 242968, 242969, 242970, 242971, 242972, 242973, 242974, 242975, 242976, 242977, 242978, 242979, 242980, 242981, 242982, 242983, 242984, 242985, 242986, 242987, 242988, 242989, 242990, 242991, 242992, 242993, 242994, 242995, 242996, 242997, 242998, 242999, 243000, 243001, 243002, 243003, 243004, 243005, 243006, 243007, 243008, 243009, 243010, 243011, 243012, 243013, 243014, 243015, 243016, 243017, 243018, 243019, 243020, 243021, 243022, 243023, 243024, 243025, 243026, 243027, 243028, 243029, 243030, 243031, 243032, 243033, 243034, 243035, 243036, 243037, 243038, 243039, 243040, 243041, 243042, 243043, 243044, 243045, 243046, 243047, 243048, 243049, 243050, 243051, 243052, 243053, 243054, 243055, 243056, 243057, 243058, 243059, 243060, 243061, 243062, 243063, 243064, 243065, 243066, 243067, 243068, 243069, 243070, 243071, 243072, 243073, 243074, 243075, 243076, 243077, 243078, 243079, 243080, 243081, 243082, 243083, 243084, 243085, 243086, 243087, 243088, 243089, 243090, 243091, 243092, 243093, 243094, 243095, 243096, 243097, 243098, 243099, 243100, 243101, 243102, 243103, 243104, 243105, 243106, 243107, 243108, 243109, 243110, 243111, 243112, 243113, 243114, 243115, 243116, 243117, 243118, 243119, 243120, 243121, 243122, 243123, 243124, 243125, 243126, 243127, 243128, 243129, 243130, 243131, 243132, 243133, 243134, 243135, 243136, 243137, 243138, 243139, 243140, 243141, 243142, 243143, 243144, 243145, 243146, 243147, 243148, 243149, 243150, 243151, 243152, 243153, 243154, 243155, 243156, 243157, 243158, 243159, 243160, 243161, 243162, 243163, 243164, 243165, 243166, 243167, 243168, 243169, 243170, 243171, 243172, 243173, 243174, 243175, 243176, 243177, 243178, 243179, 243180, 243181, 243182, 243183, 243184, 243185, 243186, 243187, 243188, 243189, 243190, 243191, 243192, 243193, 243194, 243195, 243196, 243197, 243198, 243199, 243200, 243201, 243202, 243203, 243204, 243205, 243206, 243207, 243208, 243209, 243210, 243211, 243212, 243213, 243214, 243215, 243216, 243217, 243218, 243219, 243220);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
